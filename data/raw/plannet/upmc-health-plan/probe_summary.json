@@ -1,0 +1,61 @@
+{
+  "payer_id": "upmc-health-plan",
+  "display_name": "UPMC Health Plan",
+  "parent_org": "University of Pittsburgh Medical Center",
+  "segment": "Medicaid MCO / Integrated / Digital-Native",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Medicaid",
+    "ACA QHP",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://www.upmchealthplan.com/interop/api-documentation",
+  "plannet_base_url": "https://apis.upmchp.com/FHIR/R4",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T17:23:38Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 1290,
+  "metadata_sha256": "1e4b15cfd1024850c5220afbbb8ee1abcbf5240edde9a311503e099a9326bd41",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": null,
+  "software_version": null,
+  "total_resources_declared": 7,
+  "plannet_resources_declared": 2,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": false,
+    "Organization": true,
+    "OrganizationAffiliation": false,
+    "Location": false,
+    "HealthcareService": false,
+    "InsurancePlan": false,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": false,
+    "specialty": false,
+    "network": false,
+    "_lastUpdated": true
+  },
+  "ig_versions": [
+    "Plan-Net 1.0",
+    "Plan-Net 1.1"
+  ],
+  "bulk_publish_supported": true,
+  "bulk_publish_evidence": "Advertised bulk operations: Group/$group-export",
+  "smoke_http_status": 404,
+  "smoke_latency_ms": 42,
+  "smoke_bundle_entries": 0,
+  "smoke_bundle_total": null,
+  "smoke_sha256": "3494d22a0b9ae1678a72df5841b7a6ec60e75499b91341f9763a556d6b8cb1f9",
+  "smoke_error": null,
+  "live_resource_checks": {},
+  "pagination_status": "not_applicable",
+  "access_posture": "A1",
+  "access_posture_label": "Public /metadata Only (Search HTTP 404)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1), while unauthenticated search returned HTTP 404.",
+  "access_notes": "Public /metadata returns HTTP 200 FHIR R4 CapabilityStatement (7 resources); unauthenticated /Location and /PractitionerRole return HTTP 404 (portal requires Subscription Key)."
+}

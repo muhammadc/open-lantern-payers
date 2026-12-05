@@ -1,0 +1,64 @@
+{
+  "payer_id": "bcbs-mn",
+  "display_name": "Blue Cross and Blue Shield of Minnesota",
+  "parent_org": "Stella Health / BCBS Minnesota",
+  "segment": "Major BCBS & Regional",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Medicaid",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://fhir-developer.bluecrossmn.com/provider-directory",
+  "plannet_base_url": "https://api.bluecrossmn.com/fhir/provider",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T17:23:32Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 248,
+  "metadata_sha256": "cd5656042e6081e0df251ddc118e0930c5365e25b6bcef7030a6e5f7de3a0a35",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": "BCBS MN FHIR Server",
+  "software_version": "0.3.0",
+  "total_resources_declared": 7,
+  "plannet_resources_declared": 7,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [
+    "Plan-Net (unversioned profile)"
+  ],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 797,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": 2,
+  "smoke_sha256": "bc8e6e99fcbb260d2a99ba2cc056df30457adb782a5c02428c746807e6f14855",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "single_page",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 7/8 Plan-Net resources) + live HTTP 200 Bundles (single_page).",
+  "access_notes": "Open unauthenticated FHIR R4 Plan-Net API; /metadata defaults to XML unless _format=json or Accept header is parsed; portal notes Endpoint resource is omitted."
+}

@@ -1,0 +1,492 @@
+{
+  "resourceType": "Bundle",
+  "meta": {
+    "lastUpdated": "2026-12-05T17:23:35.615+00:00"
+  },
+  "type": "searchset",
+  "total": 1012,
+  "link": [
+    {
+      "relation": "self",
+      "url": "https://molina.sapphirethreesixtyfive.com/fhir/Location?_count=2&address-postalcode=33136&cursorMark=%2A&format=json"
+    },
+    {
+      "relation": "next",
+      "url": "https://molina.sapphirethreesixtyfive.com/fhir/Location?_count=2&address-postalcode=33136&cursorMark=AoE%2FDlBsYXRmb3JtU2VhcmNoOjpEb2N1bWVudHM6OkxvY2F0aW9uIDYzMDAwMDQxNg%3D%3D&format=json"
+    }
+  ],
+  "entry": [
+    {
+      "fullUrl": "https://molina.sapphirethreesixtyfive.com/fhir/Location/630000403",
+      "resource": {
+        "id": "630000403",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: 630000403</p><p><b>meta</b>: http%3A%2F%2Fhl7.org%2Ffhir%2Fus%2Fdavinci-pdex-plan-net%2FStructureDefinition%2Fplannet-Location</p><p><b>name</b>: UMIAMI+MEDICINE+FAMILY+MEDICINE</p><p><b>address</b>: 1009+NW+5th+Ave+Miami+FL+33136</p><p><b>telecom</b>: phone%3A+7864664001%2C+fax%3A+3055854405</p></div>"
+        },
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS",
+                  "code": "nopt",
+                  "display": "Not Accepting New Patients"
+                }
+              ]
+            }
+          }
+        ],
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "INID"
+                }
+              ],
+              "text": "Internal location ID"
+            },
+            "value": "630000403"
+          }
+        ],
+        "status": "active",
+        "name": "UMIAMI MEDICINE FAMILY MEDICINE",
+        "alias": [
+          "UMIAMI MEDICINE FAMILY MEDICINE"
+        ],
+        "description": "1009 NW 5th Ave",
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "S",
+                "display": "Site address"
+              }
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "extension": [
+              {
+                "extension": [
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "mon"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "tue"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "wed"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "thu"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "fri"
+                  },
+                  {
+                    "url": "availableStartTime",
+                    "valueTime": "09:00"
+                  },
+                  {
+                    "url": "availableEndTime",
+                    "valueTime": "17:00"
+                  }
+                ],
+                "url": "http://hl7.org/fhir/StructureDefinition/contactpoint-availableTime"
+              },
+              {
+                "extension": [
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "sat"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "sun"
+                  },
+                  {
+                    "url": "allDay",
+                    "valueBoolean": true
+                  }
+                ],
+                "url": "http://hl7.org/fhir/StructureDefinition/contactpoint-availableTime"
+              },
+              {
+                "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/via-intermediary",
+                "valueReference": {
+                  "reference": "There is no data for this location."
+                }
+              }
+            ],
+            "system": "phone",
+            "value": "7864664001",
+            "use": "work",
+            "rank": 1
+          },
+          {
+            "extension": [
+              {
+                "extension": [
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "mon"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "tue"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "wed"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "thu"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "fri"
+                  },
+                  {
+                    "url": "availableStartTime",
+                    "valueTime": "09:00"
+                  },
+                  {
+                    "url": "availableEndTime",
+                    "valueTime": "17:00"
+                  }
+                ],
+                "url": "http://hl7.org/fhir/StructureDefinition/contactpoint-availableTime"
+              },
+              {
+                "extension": [
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "sat"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "sun"
+                  },
+                  {
+                    "url": "allDay",
+                    "valueBoolean": true
+                  }
+                ],
+                "url": "http://hl7.org/fhir/StructureDefinition/contactpoint-availableTime"
+              },
+              {
+                "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/via-intermediary",
+                "valueReference": {
+                  "reference": "There is no data for this location."
+                }
+              }
+            ],
+            "system": "fax",
+            "value": "3055854405",
+            "use": "work",
+            "rank": 2
+          }
+        ],
+        "address": {
+          "line": [
+            "1009 NW 5th Ave"
+          ],
+          "city": "Miami",
+          "state": "FL",
+          "postalCode": "33136"
+        },
+        "position": {
+          "longitude": -80.202593,
+          "latitude": 25.783805
+        },
+        "managingOrganization": {
+          "reference": "Organization/1000193140",
+          "identifier": {
+            "value": "1000193140"
+          },
+          "display": "UMIAMI MEDICINE FAMILY MEDICINE"
+        },
+        "partOf": {
+          "reference": "Location/630000416",
+          "identifier": {
+            "value": "630000416"
+          }
+        },
+        "hoursOfOperation": [
+          {
+            "daysOfWeek": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "allDay": false,
+            "openingTime": "09:00",
+            "closingTime": "17:00"
+          }
+        ],
+        "availabilityExceptions": "There is no data for this location.",
+        "endpoint": [
+          {
+            "display": "There is no data for this location."
+          }
+        ],
+        "resourceType": "Location"
+      }
+    },
+    {
+      "fullUrl": "https://molina.sapphirethreesixtyfive.com/fhir/Location/630000416",
+      "resource": {
+        "id": "630000416",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Generated Narrative with Details</b></p><p><b>id</b>: 630000416</p><p><b>meta</b>: http%3A%2F%2Fhl7.org%2Ffhir%2Fus%2Fdavinci-pdex-plan-net%2FStructureDefinition%2Fplannet-Location</p><p><b>name</b>: UMIAMI+MEDICINE+FAMILY+MEDICINE</p><p><b>address</b>: 1150+NW+14th+St+Ste+502+Miami+FL+33136</p><p><b>telecom</b>: phone%3A+3052437429%2C+fax%3A+3052437440</p></div>"
+        },
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS",
+                  "code": "nopt",
+                  "display": "Not Accepting New Patients"
+                }
+              ]
+            }
+          }
+        ],
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "INID"
+                }
+              ],
+              "text": "Internal location ID"
+            },
+            "value": "630000416"
+          }
+        ],
+        "status": "active",
+        "name": "UMIAMI MEDICINE FAMILY MEDICINE",
+        "alias": [
+          "UMIAMI MEDICINE FAMILY MEDICINE"
+        ],
+        "description": "1150 NW 14th St Ste 502",
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "S",
+                "display": "Site address"
+              }
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "extension": [
+              {
+                "extension": [
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "mon"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "tue"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "wed"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "thu"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "fri"
+                  },
+                  {
+                    "url": "availableStartTime",
+                    "valueTime": "08:00"
+                  },
+                  {
+                    "url": "availableEndTime",
+                    "valueTime": "17:00"
+                  }
+                ],
+                "url": "http://hl7.org/fhir/StructureDefinition/contactpoint-availableTime"
+              },
+              {
+                "extension": [
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "sat"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "sun"
+                  },
+                  {
+                    "url": "allDay",
+                    "valueBoolean": true
+                  }
+                ],
+                "url": "http://hl7.org/fhir/StructureDefinition/contactpoint-availableTime"
+              },
+              {
+                "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/via-intermediary",
+                "valueReference": {
+                  "reference": "There is no data for this location."
+                }
+              }
+            ],
+            "system": "phone",
+            "value": "3052437429",
+            "use": "work",
+            "rank": 1
+          },
+          {
+            "extension": [
+              {
+                "extension": [
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "mon"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "tue"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "wed"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "thu"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "fri"
+                  },
+                  {
+                    "url": "availableStartTime",
+                    "valueTime": "08:00"
+                  },
+                  {
+                    "url": "availableEndTime",
+                    "valueTime": "17:00"
+                  }
+                ],
+                "url": "http://hl7.org/fhir/StructureDefinition/contactpoint-availableTime"
+              },
+              {
+                "extension": [
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "sat"
+                  },
+                  {
+                    "url": "daysOfWeek",
+                    "valueCode": "sun"
+                  },
+                  {
+                    "url": "allDay",
+                    "valueBoolean": true
+                  }
+                ],
+                "url": "http://hl7.org/fhir/StructureDefinition/contactpoint-availableTime"
+              },
+              {
+                "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/via-intermediary",
+                "valueReference": {
+                  "reference": "There is no data for this location."
+                }
+              }
+            ],
+            "system": "fax",
+            "value": "3052437440",
+            "use": "work",
+            "rank": 2
+          }
+        ],
+        "address": {
+          "line": [
+            "1150 NW 14th St Ste 502"
+          ],
+          "city": "Miami",
+          "state": "FL",
+          "postalCode": "33136"
+        },
+        "position": {
+          "longitude": -80.213757,
+          "latitude": 25.787411
+        },
+        "managingOrganization": {
+          "reference": "Organization/1000193140",
+          "identifier": {
+            "value": "1000193140"
+          },
+          "display": "UMIAMI MEDICINE FAMILY MEDICINE"
+        },
+        "partOf": {
+          "reference": "Location/630000416",
+          "identifier": {
+            "value": "630000416"
+          }
+        },
+        "hoursOfOperation": [
+          {
+            "daysOfWeek": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "allDay": false,
+            "openingTime": "08:00",
+            "closingTime": "17:00"
+          }
+        ],
+        "availabilityExceptions": "There is no data for this location.",
+        "endpoint": [
+          {
+            "display": "There is no data for this location."
+          }
+        ],
+        "resourceType": "Location"
+      }
+    }
+  ]
+}

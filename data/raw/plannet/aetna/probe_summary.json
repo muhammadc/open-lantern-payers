@@ -1,0 +1,60 @@
+{
+  "payer_id": "aetna",
+  "display_name": "Aetna (CVS Health)",
+  "parent_org": "CVS Health",
+  "segment": "National Diversified / MA",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Medicaid",
+    "ACA QHP",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://developerportal.aetna.com/gettingstarted",
+  "plannet_base_url": "https://apif1.aetna.com/fhir/v1/providerdirectorydata",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T17:23:32Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 246,
+  "metadata_sha256": "378918daffc95489eaaeb87dda27fa4314761b33c8f95169340e48c2cf250aa5",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": null,
+  "software_version": null,
+  "total_resources_declared": 7,
+  "plannet_resources_declared": 7,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": false,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [
+    "Plan-Net (unversioned profile)"
+  ],
+  "bulk_publish_supported": true,
+  "bulk_publish_evidence": "Advertised bulk operations: export, exportstatus",
+  "smoke_http_status": 401,
+  "smoke_latency_ms": 249,
+  "smoke_bundle_entries": 0,
+  "smoke_bundle_total": null,
+  "smoke_sha256": "fa10917cfaea92334d12d45b82ec722160d9ba7050b3e9c991235c0b956b983a",
+  "smoke_error": null,
+  "live_resource_checks": {},
+  "pagination_status": "not_applicable",
+  "access_posture": "A1",
+  "access_posture_label": "Public /metadata Only (Search HTTP 401)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1), while unauthenticated search returned HTTP 401.",
+  "access_notes": "Public /metadata returns HTTP 200 FHIR R4 CapabilityStatement; unauthenticated resource searches return HTTP 401 (OAuth2 client credentials required per Aetna developer portal docs)."
+}

@@ -1,0 +1,348 @@
+{
+  "captured_at_utc": "2026-12-05T17:34:37Z",
+  "testbed_state": "FL",
+  "resolved_urls": {
+    "nppes_full_zip": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2026_V2.zip",
+    "nppes_deactivated_zip": "https://download.cms.gov/nppes/NPPES_Deactivated_NPI_Report_110926_V2.zip",
+    "cms_missing_digital_csv": "https://data.cms.gov/sites/default/files/2026-09/490847e8-382d-4a0a-a5d1-bfdf7bc1ed41/Q3_2026_Providers%20without%20Endpoints%20-30Sep2026%2003-01-16.csv",
+    "pecos_ppef_csv": "https://data.cms.gov/sites/default/files/2026-09/b840a66b-6781-4630-9238-d056ecd633ce/PPEF_Enrollment_Extract_2026.09.29.csv",
+    "pecos_reassignment_csv": "https://data.cms.gov/sites/default/files/2026-11/d28a1c32-6cdf-4f32-bbee-94836e5db5e0/revalidation_group_reassignment_pa_xref.csv",
+    "order_referring_csv": "https://data.cms.gov/sites/default/files/2026-12/907baca0-cf6d-4001-851c-36676e1dc4c5/OrderReferring_20261203.csv",
+    "oig_leie_csv": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+    "qhp_mr_puf_xlsx": "https://data.healthcare.gov/datafile/py2027/machine_readable_PUF.xlsx",
+    "nucc_taxonomy_csv": "https://www.nucc.org/images/stories/CSV/nucc_taxonomy_261.csv",
+    "hrsa_hpsa_pc_csv": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+    "usda_ruca_2020_xlsx": "https://www.ers.usda.gov/media/5442/2020-rural-urban-commuting-area-codes-zip-codes.xlsx"
+  },
+  "nppes_national": {
+    "total_npis": 9891116,
+    "active_npis": 9531103,
+    "deactivated_npis": 360013,
+    "active_type1_individuals": 7523943,
+    "active_type2_orgs": 1987784,
+    "active_with_endpoint": 495895,
+    "active_without_endpoint": 9015832,
+    "state_total_npis": 660129,
+    "state_active_npis": 658742,
+    "deactivated_report_rows": 360673
+  },
+  "cms_missing_digital_contact_official": {
+    "total_rows": 4033711,
+    "unique_npis": 4033711
+  },
+  "pecos_national": {
+    "ppef_unique_npis": 2576755,
+    "ppef_state_unique_npis": 167357,
+    "revalidation_reassignment_unique_npis": 1955031,
+    "order_referring_unique_npis": 2078952
+  },
+  "oig_leie": {
+    "total_rows": 84224,
+    "active_excluded_unique_npis": 8844
+  },
+  "auxiliary": {
+    "usda_ruca_2020_zip_rows": 41146,
+    "qhp_mr_puf_py2027_rows": 317,
+    "qhp_mr_puf_states_count": 29,
+    "qhp_mr_puf_by_state": [
+      {
+        "state": "AK",
+        "issuer_records": 4,
+        "unique_issuers": 4,
+        "with_mr_url": 4
+      },
+      {
+        "state": "AL",
+        "issuer_records": 11,
+        "unique_issuers": 11,
+        "with_mr_url": 11
+      },
+      {
+        "state": "AR",
+        "issuer_records": 6,
+        "unique_issuers": 6,
+        "with_mr_url": 6
+      },
+      {
+        "state": "AZ",
+        "issuer_records": 17,
+        "unique_issuers": 17,
+        "with_mr_url": 17
+      },
+      {
+        "state": "DE",
+        "issuer_records": 4,
+        "unique_issuers": 4,
+        "with_mr_url": 4
+      },
+      {
+        "state": "FL",
+        "issuer_records": 23,
+        "unique_issuers": 23,
+        "with_mr_url": 23
+      },
+      {
+        "state": "HI",
+        "issuer_records": 6,
+        "unique_issuers": 6,
+        "with_mr_url": 6
+      },
+      {
+        "state": "IA",
+        "issuer_records": 9,
+        "unique_issuers": 9,
+        "with_mr_url": 9
+      },
+      {
+        "state": "IN",
+        "issuer_records": 12,
+        "unique_issuers": 12,
+        "with_mr_url": 12
+      },
+      {
+        "state": "KS",
+        "issuer_records": 10,
+        "unique_issuers": 10,
+        "with_mr_url": 10
+      },
+      {
+        "state": "LA",
+        "issuer_records": 12,
+        "unique_issuers": 12,
+        "with_mr_url": 12
+      },
+      {
+        "state": "MI",
+        "issuer_records": 15,
+        "unique_issuers": 15,
+        "with_mr_url": 15
+      },
+      {
+        "state": "MO",
+        "issuer_records": 14,
+        "unique_issuers": 14,
+        "with_mr_url": 14
+      },
+      {
+        "state": "MS",
+        "issuer_records": 8,
+        "unique_issuers": 8,
+        "with_mr_url": 8
+      },
+      {
+        "state": "MT",
+        "issuer_records": 6,
+        "unique_issuers": 6,
+        "with_mr_url": 6
+      },
+      {
+        "state": "NC",
+        "issuer_records": 13,
+        "unique_issuers": 13,
+        "with_mr_url": 13
+      },
+      {
+        "state": "ND",
+        "issuer_records": 5,
+        "unique_issuers": 5,
+        "with_mr_url": 5
+      },
+      {
+        "state": "NE",
+        "issuer_records": 9,
+        "unique_issuers": 9,
+        "with_mr_url": 9
+      },
+      {
+        "state": "NH",
+        "issuer_records": 6,
+        "unique_issuers": 6,
+        "with_mr_url": 6
+      },
+      {
+        "state": "OH",
+        "issuer_records": 19,
+        "unique_issuers": 19,
+        "with_mr_url": 19
+      },
+      {
+        "state": "OK",
+        "issuer_records": 10,
+        "unique_issuers": 10,
+        "with_mr_url": 10
+      },
+      {
+        "state": "SC",
+        "issuer_records": 12,
+        "unique_issuers": 12,
+        "with_mr_url": 12
+      },
+      {
+        "state": "SD",
+        "issuer_records": 4,
+        "unique_issuers": 4,
+        "with_mr_url": 4
+      },
+      {
+        "state": "TN",
+        "issuer_records": 12,
+        "unique_issuers": 12,
+        "with_mr_url": 12
+      },
+      {
+        "state": "TX",
+        "issuer_records": 30,
+        "unique_issuers": 30,
+        "with_mr_url": 30
+      },
+      {
+        "state": "UT",
+        "issuer_records": 13,
+        "unique_issuers": 13,
+        "with_mr_url": 13
+      },
+      {
+        "state": "WI",
+        "issuer_records": 19,
+        "unique_issuers": 19,
+        "with_mr_url": 19
+      },
+      {
+        "state": "WV",
+        "issuer_records": 3,
+        "unique_issuers": 3,
+        "with_mr_url": 3
+      },
+      {
+        "state": "WY",
+        "issuer_records": 5,
+        "unique_issuers": 5,
+        "with_mr_url": 5
+      }
+    ]
+  },
+  "care_compare_note": "CMS Provider Data Catalog (data.cms.gov/provider-data) returned HTTP 403 WAF from cloud VM IPs. L3 liveness is anchored deterministically on CMS's upstream authoritative PECOS PPEF Active Enrollment and Revalidation Reassignment files (HTTP 200).",
+  "provenance": {
+    "oig_leie_csv": {
+      "artifact_path": "data/raw/federal/oig_leie_updated.csv",
+      "source_url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+      "fetched_at_utc": "2026-12-05T17:20:29Z",
+      "http_status": 200,
+      "latency_ms": 832,
+      "content_type": "text/csv",
+      "content_length": 10820754,
+      "sha256": "e3c50a291e7ff5e333959fb44173552caaf1c3e8f3d5e1c95b4a79f05346f1eb",
+      "notes": "HHS-OIG LEIE monthly exclusions"
+    },
+    "cms_missing_digital_csv": {
+      "artifact_path": "data/raw/federal/cms_missing_digital_contact.csv",
+      "source_url": "https://data.cms.gov/sites/default/files/2026-09/490847e8-382d-4a0a-a5d1-bfdf7bc1ed41/Q3_2026_Providers%20without%20Endpoints%20-30Sep2026%2003-01-16.csv",
+      "fetched_at_utc": "2026-12-05T17:20:32Z",
+      "http_status": 200,
+      "latency_ms": 2893,
+      "content_type": "text/csv",
+      "content_length": 120482286,
+      "sha256": "ba5490449ea6134ea70949c919bc697a0a676fb2752d448e4db2b23611a683df",
+      "notes": "CMS Public Reporting of Missing Digital Contact Info"
+    },
+    "pecos_ppef_csv": {
+      "artifact_path": "data/raw/federal/pecos_ppef_enrollment.csv",
+      "source_url": "https://data.cms.gov/sites/default/files/2026-09/b840a66b-6781-4630-9238-d056ecd633ce/PPEF_Enrollment_Extract_2026.09.29.csv",
+      "fetched_at_utc": "2026-12-05T17:20:38Z",
+      "http_status": 200,
+      "latency_ms": 5878,
+      "content_type": "text/csv",
+      "content_length": 325955435,
+      "sha256": "c80bda03a8328b838d001aa696d0a26d9113de305fad236fb9eaa182d756ee30",
+      "notes": "CMS PECOS PPEF Active Enrollment"
+    },
+    "pecos_reassignment_csv": {
+      "artifact_path": "data/raw/federal/pecos_reassignment.csv",
+      "source_url": "https://data.cms.gov/sites/default/files/2026-11/d28a1c32-6cdf-4f32-bbee-94836e5db5e0/revalidation_group_reassignment_pa_xref.csv",
+      "fetched_at_utc": "2026-12-05T17:21:02Z",
+      "http_status": 200,
+      "latency_ms": 23668,
+      "content_type": "text/csv",
+      "content_length": 804622803,
+      "sha256": "c547199aa1034a001acee79b5e28c0f1f3e124e4f53fe80ebf7d54900390c289",
+      "notes": "CMS PECOS Revalidation Reassignment List"
+    },
+    "order_referring_csv": {
+      "artifact_path": "data/raw/federal/cms_order_referring.csv",
+      "source_url": "https://data.cms.gov/sites/default/files/2026-12/907baca0-cf6d-4001-851c-36676e1dc4c5/OrderReferring_20261203.csv",
+      "fetched_at_utc": "2026-12-05T17:21:04Z",
+      "http_status": 200,
+      "latency_ms": 1910,
+      "content_type": "text/csv",
+      "content_length": 74331693,
+      "sha256": "5c188750a63516dc34762d841e6809cfcb4689642d4ba89b64d7e8dcfa75f553",
+      "notes": "CMS Order and Referring Eligibility"
+    },
+    "qhp_mr_puf_xlsx": {
+      "artifact_path": "data/raw/federal/cms_qhp_mr_puf_py2027.xlsx",
+      "source_url": "https://data.healthcare.gov/datafile/py2027/machine_readable_PUF.xlsx",
+      "fetched_at_utc": "2026-12-05T17:21:04Z",
+      "http_status": 200,
+      "latency_ms": 237,
+      "content_type": "application/octet-stream",
+      "content_length": 20146,
+      "sha256": "2dd92209a0ec2e3d108ee8268f0ea7741b891d0139c8f65feea52c40cd94fa70",
+      "notes": "CMS Exchange PY2027 Machine-Readable URL PUF"
+    },
+    "nucc_taxonomy_csv": {
+      "artifact_path": "data/raw/federal/nucc_taxonomy_261.csv",
+      "source_url": "https://www.nucc.org/images/stories/CSV/nucc_taxonomy_261.csv",
+      "fetched_at_utc": "2026-12-05T17:21:04Z",
+      "http_status": 200,
+      "latency_ms": 410,
+      "content_type": "text/csv",
+      "content_length": 529245,
+      "sha256": "0615cce1dac2fae75e8a0497657fd3ad81f9505c829fb6129a6551583f4fe0fb",
+      "notes": "NUCC Provider Taxonomy v26.1"
+    },
+    "hrsa_hpsa_pc_csv": {
+      "artifact_path": "data/raw/federal/hrsa_hpsa_primary_care.csv",
+      "source_url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+      "fetched_at_utc": "2026-12-05T17:21:08Z",
+      "http_status": 200,
+      "latency_ms": 3359,
+      "content_type": "application/octet-stream",
+      "content_length": 44699448,
+      "sha256": "ae3dfe8adbfbfbc21073cfb05b5e819821577af4bcb9399d70546f7f01186360",
+      "notes": "HRSA HPSA Primary Care Designations"
+    },
+    "usda_ruca_2020_xlsx": {
+      "artifact_path": "data/raw/federal/usda_ruca_2020_zips.xlsx",
+      "source_url": "https://www.ers.usda.gov/media/5442/2020-rural-urban-commuting-area-codes-zip-codes.xlsx",
+      "fetched_at_utc": "2026-12-05T17:21:09Z",
+      "http_status": 200,
+      "latency_ms": 716,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content_length": 1566381,
+      "sha256": "76a56446af901fd8c56a74caf7186e4fb5dee0a4f5bc9004297ea3880babf11d",
+      "notes": "USDA ERS 2020 RUCA ZIP Codes"
+    },
+    "nppes_deactivated_zip": {
+      "artifact_path": "data/raw/federal/nppes_deactivated_v2.zip",
+      "source_url": "https://download.cms.gov/nppes/NPPES_Deactivated_NPI_Report_110926_V2.zip",
+      "fetched_at_utc": "2026-12-05T17:21:09Z",
+      "http_status": 200,
+      "latency_ms": 334,
+      "content_type": "application/zip",
+      "content_length": 2693475,
+      "sha256": "3bc64ebb331b72d2fc80a15c4b4a89d57810c69991b33985c5bc31b763504190",
+      "notes": "CMS NPPES Deactivated NPI Report V2"
+    },
+    "nppes_full_zip": {
+      "artifact_path": "data/raw/federal/nppes_full_v2.zip",
+      "source_url": "https://download.cms.gov/nppes/NPPES_Data_Dissemination_November_2026_V2.zip",
+      "fetched_at_utc": "2026-12-05T17:22:02Z",
+      "http_status": 200,
+      "latency_ms": 53131,
+      "content_type": "application/zip",
+      "content_length": 1130479129,
+      "sha256": "c5a34fba9b2e04bcb87358a1e3f9f4bbfc79b49b71fb37b71f9de43570c18713",
+      "notes": "CMS NPPES Full Monthly Dissemination V2"
+    }
+  }
+}

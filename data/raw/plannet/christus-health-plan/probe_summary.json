@@ -1,0 +1,64 @@
+{
+  "payer_id": "christus-health-plan",
+  "display_name": "CHRISTUS Health Plan",
+  "parent_org": "CHRISTUS Health",
+  "segment": "Medicaid MCO / Integrated / Digital-Native",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "ACA QHP",
+    "TRICARE"
+  ],
+  "developer_portal_url": "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/provider-directory-api",
+  "plannet_base_url": "https://doctors.christushealthplan.org/fhir/provider-directory",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T17:23:37Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 302,
+  "metadata_sha256": "f74d65592531f0a96580ed5419c7d27c62b6f23074a1d7ee428d601568457473",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": null,
+  "software_version": null,
+  "total_resources_declared": 7,
+  "plannet_resources_declared": 7,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": false,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [
+    "Plan-Net (unversioned profile)"
+  ],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 518,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": 102920,
+  "smoke_sha256": "bd1a52f51ca4ebf994a1f66d75ad6ee743a6723b41258c51384395e2f5790f93",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "working",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 7/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
+  "access_notes": "Open unauthenticated FHIR R4 Plan-Net API; explicitly documents zero registration/key requirement and full 7-resource directory model."
+}

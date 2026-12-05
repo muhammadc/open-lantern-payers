@@ -1,0 +1,65 @@
+{
+  "payer_id": "bcbs-nc",
+  "display_name": "Blue Cross NC",
+  "parent_org": "Blue Cross and Blue Shield of North Carolina",
+  "segment": "Major BCBS & Regional",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Medicaid",
+    "ACA QHP",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://developer.bcbsnc.com/fhir/bcbsnc/product/18/api/9",
+  "plannet_base_url": "https://apiservices-ext.bcbsnc.com/fhir/prod/R4/providerdirectory",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T17:23:32Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 294,
+  "metadata_sha256": "f2a0a064ddb9141c02c4efdc420b9cc4e0936e20c7ebd7975faa937ee1712b67",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": null,
+  "software_version": null,
+  "total_resources_declared": 6,
+  "plannet_resources_declared": 6,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": false,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": false
+  },
+  "ig_versions": [
+    "Plan-Net (unversioned profile)"
+  ],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 206,
+  "smoke_latency_ms": 326,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": 139240,
+  "smoke_sha256": "df8db49ad9ae6034eb685a2c886a383ddb89709522e691c142feeb20ca3a632d",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 206,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 206
+  },
+  "pagination_status": "working",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 6/8 Plan-Net resources) + live HTTP 206 Bundles (working).",
+  "access_notes": "Open unauthenticated FHIR R4 Plan-Net API; search bundles return HTTP 206 Partial Content with valid FHIR searchset JSON."
+}

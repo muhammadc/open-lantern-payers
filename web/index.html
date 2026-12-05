@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Lantern for Payers — Public US Health Plan FHIR Plan-Net Telemetry</title>
+  <meta name="description" content="Open-source, EHR-vendor-neutral primary-source telemetry monitor and 2-county ground-truth accuracy audit for public US Health Plan FHIR Plan-Net Provider Directory APIs under CMS-9115-F, CMS-4208-F2, and CMS-0057-F." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">OL</span>
+        <div class="brand-text">
+          <div class="brand-title">Open Lantern <span class="brand-sub">for Payers</span></div>
+          <div class="brand-meta" id="header-meta">Loading live primary-source telemetry…</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="btn-correct-header" title="Submit a payer endpoint correction via GitHub Issues">
+          Correct the Record
+        </button>
+        <button type="button" class="btn btn-outline" id="btn-theme-toggle" aria-label="Toggle light or dark theme">
+          Dark Theme
+        </button>
+      </div>
+    </div>
+
+    <nav class="primary-nav" aria-label="Primary sections">
+      <div class="container nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-view="scorecard" id="tab-scorecard">
+          <span class="tab-num">01</span> Payer Plan-Net Scorecard
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="matrix" id="tab-matrix">
+          <span class="tab-num">02</span> Resource &amp; Search Matrix
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="counties" id="tab-counties">
+          <span class="tab-num">03</span> 2-County Ground-Truth Audit
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="explorer" id="tab-explorer">
+          <span class="tab-num">04</span> NPI Discordance Explorer
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="opendata" id="tab-opendata">
+          <span class="tab-num">05</span> Open Data &amp; Methodology
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container main-shell">
+    <section class="editorial-intro">
+      <h1>Public Health Plan FHIR Plan-Net Provider Directory Telemetry</h1>
+      <p class="lead">
+        An EHR-vendor-neutral, primary-source monitor auditing unauthenticated HL7 Da Vinci PDex Plan-Net conformance
+        across 24 major US health plans alongside a 2-county Florida ground-truth reconciliation against CMS NPPES V2,
+        PECOS Active Enrollment, and HHS-OIG LEIE.
+      </p>
+      <div class="kpi-strip" id="kpi-strip" aria-live="polite"></div>
+    </section>
+
+    <!-- VIEW 01: SCORECARD -->
+    <section class="view-panel active" id="view-scorecard" role="tabpanel" aria-labelledby="tab-scorecard">
+      <div class="toolbar">
+        <div class="filter-group" id="posture-filters" role="group" aria-label="Filter by Access Posture">
+          <button type="button" class="chip active" data-posture="ALL">All Payers</button>
+          <button type="button" class="chip" data-posture="A3">A3 Open Anonymous</button>
+          <button type="button" class="chip" data-posture="A2">A2 Open / Quirk</button>
+          <button type="button" class="chip" data-posture="A1">A1 Metadata Only</button>
+          <button type="button" class="chip" data-posture="A0">A0 Gated / Unavail</button>
+        </div>
+        <div class="filter-controls">
+          <select id="segment-filter" aria-label="Filter by market segment" class="input-select">
+            <option value="ALL">All Market Segments</option>
+          </select>
+          <input type="search" id="payer-search" class="input-search" placeholder="Filter health plans…" aria-label="Filter health plans" />
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="ledger-pane">
+          <div class="table-wrap">
+            <table class="data-table" id="scorecard-table">
+              <thead>
+                <tr>
+                  <th>Health Plan</th>
+                  <th>Posture</th>
+                  <th class="num">/metadata</th>
+                  <th class="num">Latency</th>
+                  <th class="num">Plan-Net Res.</th>
+                  <th>Search</th>
+                  <th>Bulk (4208-F2)</th>
+                </tr>
+              </thead>
+              <tbody id="scorecard-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="dossier-pane" id="payer-dossier" aria-label="Selected Payer Telemetry Dossier">
+          <div class="dossier-empty">Select any health plan to inspect its raw CapabilityStatement telemetry and provenance.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 02: MATRIX -->
+    <section class="view-panel" id="view-matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden>
+      <div class="section-head">
+        <h2>Plan-Net 8-Resource &amp; Search-Parameter Conformance Matrix</h2>
+        <p class="section-sub">
+          Live extraction from each payer's <code>/metadata</code> CapabilityStatement combined with unauthenticated live search probes.
+          Cells marked <strong>Declared</strong> were confirmed in the server's CapabilityStatement or live HTTP 200 search response.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table matrix-table" id="resource-matrix-table">
+          <thead id="resource-matrix-thead"></thead>
+          <tbody id="resource-matrix-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head spaced-top">
+        <h2>CMS PY2027 ACA Exchange Machine-Readable URL PUF Coverage</h2>
+        <p class="section-sub" id="qhp-subtitle">
+          Federal QHP issuers are exempt from CMS-9115-F FHIR Plan-Net APIs and instead publish machine-readable directory index JSON URLs via Healthcare.gov PY2027 MR-PUF.
+        </p>
+      </div>
+      <div class="chart-frame" id="qhp-chart-container"></div>
+    </section>
+
+    <!-- VIEW 03: 2-COUNTY GROUND TRUTH AUDIT -->
+    <section class="view-panel" id="view-counties" role="tabpanel" aria-labelledby="tab-counties" hidden>
+      <div class="section-head">
+        <h2>2-County Ground-Truth Audit: Urban Metro vs. Rural HRSA HPSA (Florida)</h2>
+        <p class="section-sub" id="county-rationale"></p>
+      </div>
+
+      <div class="county-compare-grid" id="county-compare-grid"></div>
+
+      <div class="two-col-section spaced-top">
+        <div class="panel-box">
+          <h3>Discrepancy Profile &amp; CMS Benchmark Triangulation</h3>
+          <div id="county-svg-chart"></div>
+          <p class="benchmark-note" id="triangulation-note"></p>
+        </div>
+
+        <div class="panel-box">
+          <h3>Federal Registry Reconciliation Context</h3>
+          <div id="federal-reconciliation-box"></div>
+        </div>
+      </div>
+
+      <div class="section-head spaced-top">
+        <h3>Per-Payer County Directory Breakdown (7 Open Florida Plan-Net APIs)</h3>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="payer-county-table">
+          <thead>
+            <tr>
+              <th>County</th>
+              <th>Health Plan</th>
+              <th class="num">Listings</th>
+              <th class="num">Unique NPIs</th>
+              <th class="num">L3 PECOS</th>
+              <th class="num">L1 NPPES-Only</th>
+              <th class="num">Deactivated</th>
+              <th class="num">OIG LEIE</th>
+              <th class="num">NPPES Addr. Mismatch</th>
+            </tr>
+          </thead>
+          <tbody id="payer-county-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 04: NPI DISCORDANCE EXPLORER -->
+    <section class="view-panel" id="view-explorer" role="tabpanel" aria-labelledby="tab-explorer" hidden>
+      <div class="section-head">
+        <h2>NPI-Level Cross-Payer Discordance &amp; Provenance Explorer</h2>
+        <p class="section-sub">
+          Public NPI listings captured from live Plan-Net APIs in Miami-Dade &amp; Hendry County, normalized via USPS Publication 28
+          and E.164 phone parsing before cross-payer comparison. Click any row for full side-by-side provenance.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-controls wide-controls">
+          <select id="exp-county-filter" class="input-select" aria-label="Filter by county">
+            <option value="ALL">Both Florida Counties</option>
+          </select>
+          <select id="exp-tier-filter" class="input-select" aria-label="Filter by Practice Liveness tier">
+            <option value="ALL">All Liveness Tiers (L0–L3)</option>
+            <option value="L0">L0 — Deactivated or OIG Excluded</option>
+            <option value="L1">L1 — NPPES-Only (Uncorroborated)</option>
+            <option value="L2">L2 — Order &amp; Referring Only</option>
+            <option value="L3">L3 — PECOS Active Verified</option>
+          </select>
+          <select id="exp-issue-filter" class="input-select" aria-label="Filter by discrepancy type">
+            <option value="ALL">All Public NPIs</option>
+            <option value="ADDR">Address Discordance Across Payers</option>
+            <option value="PHONE">Phone Discordance Across Payers</option>
+            <option value="SPEC">Specialty Discordance Across Payers</option>
+            <option value="L0_ALERT">Deactivated or OIG-Excluded In-Network</option>
+            <option value="CLEAN">Zero Detected Discrepancies</option>
+          </select>
+          <input type="search" id="exp-search" class="input-search" placeholder="Search NPI, provider name, or taxonomy…" aria-label="Search NPI records" />
+        </div>
+        <div class="result-count" id="exp-result-count"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="explorer-table">
+          <thead>
+            <tr>
+              <th>NPI</th>
+              <th>Provider / Taxonomy</th>
+              <th>County</th>
+              <th>Liveness</th>
+              <th class="num">Payers</th>
+              <th>Signals</th>
+              <th>Inspect</th>
+            </tr>
+          </thead>
+          <tbody id="explorer-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 05: OPEN DATA & METHODOLOGY -->
+    <section class="view-panel" id="view-opendata" role="tabpanel" aria-labelledby="tab-opendata" hidden>
+      <div class="section-head">
+        <h2>Open Data Downloads, DuckDB Recipes &amp; Primary-Source Provenance</h2>
+        <p class="section-sub">
+          Code is licensed under <strong>Apache 2.0</strong>; aggregated telemetry datasets and audit tables are licensed under
+          <strong>CC BY 4.0</strong>. All records derive strictly from public federal registries and public health-plan Plan-Net endpoints — zero EHR vendor comparisons and zero PHI.
+        </p>
+      </div>
+
+      <div class="two-col-section">
+        <div class="panel-box">
+          <h3>Downloadable Open Slices &amp; Audit Samples</h3>
+          <div class="table-wrap">
+            <table class="data-table" id="exports-table">
+              <thead>
+                <tr>
+                  <th>Artifact</th>
+                  <th>Format</th>
+                  <th class="num">Rows</th>
+                  <th class="num">Size</th>
+                </tr>
+              </thead>
+              <tbody id="exports-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Reproducible DuckDB SQL Recipes</h3>
+          <pre class="code-block"><code>-- 1. Rank payers by Access Posture &amp; Plan-Net resource coverage
+SELECT display_name, access_posture, plannet_resources_declared,
+       metadata_latency_ms, pagination_status
+FROM read_parquet('data/exports/payer_plannet_scorecard.parquet')
+ORDER BY access_posture DESC, plannet_resources_declared DESC;
+
+-- 2. Inspect cross-payer address conflicts in Hendry vs. Miami-Dade
+SELECT county_name, COUNT(*) AS multi_payer_npis,
+       ROUND(100.0 * AVG(has_address_discordance::INT), 1) AS addr_conflict_pct,
+       ROUND(100.0 * AVG(has_phone_discordance::INT), 1) AS phone_conflict_pct
+FROM read_parquet('data/exports/county_cross_payer_discordance.parquet')
+WHERE payer_count &gt;= 2
+GROUP BY county_name;</code></pre>
+        </div>
+      </div>
+
+      <div class="panel-box spaced-top">
+        <h3>Methodology, Rubrics &amp; Regulatory Scope</h3>
+        <div class="methodology-grid">
+          <div>
+            <h4>Access Posture Rubric (A0–A3)</h4>
+            <ul class="clean-list">
+              <li><strong>A3 (Open Anonymous):</strong> Valid FHIR R4 <code>/metadata</code> + live unauthenticated Bundles + verified pagination.</li>
+              <li><strong>A2 (Open / Quirk):</strong> Live unauthenticated FHIR Bundles returned, with a metadata or pagination conformance quirk (e.g., <code>/metadata</code> HTTP 404/400).</li>
+              <li><strong>A1 (Public /metadata Only):</strong> Valid CapabilityStatement served publicly, while unauthenticated resource search returns HTTP 401/403/404/500/502.</li>
+              <li><strong>A0 (Gated / Unavailable):</strong> No public unauthenticated Plan-Net base URL published, portal API-key/OAuth2 gate, or HTTP 503 outage.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Practice Liveness Rubric (L0–L3)</h4>
+            <ul class="clean-list">
+              <li><strong>L3 (PECOS Verified):</strong> Active in NPPES V2 and actively enrolled/reassigned in CMS PECOS PPEF or Revalidation Reassignment.</li>
+              <li><strong>L2 (Order &amp; Referring):</strong> Active in NPPES V2 and present in CMS Order &amp; Referring eligibility.</li>
+              <li><strong>L1 (NPPES-Only):</strong> Active in NPPES V2 without corroborating Medicare enrollment/ordering records.</li>
+              <li><strong>L0 (Deactivated / OIG Excluded):</strong> Deactivated in NPPES or matched to an active HHS-OIG LEIE exclusion (separated explicitly).</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Regulatory Anchors &amp; Limitations</h4>
+            <ul class="clean-list">
+              <li><strong>CMS-9115-F (2020):</strong> Mandated public, unauthenticated Provider Directory FHIR APIs for MA, Medicaid, and CHIP plans (QHP issuers exempt; covered by MR-PUF).</li>
+              <li><strong>CMS-4208-F2 (Oct 2026):</strong> Requires Medicare Advantage plans to supply Medicare Plan Finder directory feeds (FHIR Plan-Net or JSON).</li>
+              <li><strong>CMS-0057-F (Jan 2027):</strong> Prior Authorization, Provider Access, and Payer-to-Payer FHIR APIs.</li>
+              <li><strong>Scope Disclosure:</strong> <span id="care-compare-disclosure"></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box spaced-top">
+        <h3>SHA-256 Primary-Source Provenance Manifest</h3>
+        <div class="table-wrap">
+          <table class="data-table" id="provenance-table">
+            <thead>
+              <tr>
+                <th>Artifact</th>
+                <th>Fetched (UTC)</th>
+                <th class="num">HTTP</th>
+                <th>SHA-256</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="provenance-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Open Lantern for Payers</strong> · Neutral technical telemetry · Code: Apache 2.0 · Data: CC BY 4.0
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/muhammadc/open-lantern-payers" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="#opendata" id="footer-methodology-link">Methodology &amp; Provenance</a>
+        <a href="?correct=1" id="footer-correct-link">Correct the Record</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: NPI Provenance / Correct the Record -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Details</h3>
+        <button type="button" class="btn btn-ghost modal-close" id="modal-close" aria-label="Close modal">Close</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

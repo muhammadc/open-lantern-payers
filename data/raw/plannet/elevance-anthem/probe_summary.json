@@ -1,0 +1,60 @@
+{
+  "payer_id": "elevance-anthem",
+  "display_name": "Elevance Health (Anthem)",
+  "parent_org": "Elevance Health",
+  "segment": "National Diversified / MA",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Medicaid",
+    "ACA QHP",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://www.anthem.com/developers",
+  "plannet_base_url": "https://totalview.healthos.elevancehealth.com/resources/unregistered/api/v1/fhir/cms_mandate/mcd",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T17:23:32Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 213,
+  "metadata_sha256": "ee47bf60725c7185c6084886d6e3937c00e440ee2980810625a34f40272a9959",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": "hos-fhir-server",
+  "software_version": "1.0.0",
+  "total_resources_declared": 8,
+  "plannet_resources_declared": 7,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [
+    "Plan-Net (unversioned profile)"
+  ],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 500,
+  "smoke_latency_ms": 118,
+  "smoke_bundle_entries": 0,
+  "smoke_bundle_total": null,
+  "smoke_sha256": "bfda8051641aa63c7ff77bdc11debc8f2483390479790e89ae3a99ecf03de9b4",
+  "smoke_error": null,
+  "live_resource_checks": {},
+  "pagination_status": "not_applicable",
+  "access_posture": "A1",
+  "access_posture_label": "Public /metadata Only (Search HTTP 500)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1), while unauthenticated search returned HTTP 500.",
+  "access_notes": "Public /metadata returns HTTP 200 FHIR R4 CapabilityStatement; unauthenticated resource searches return HTTP 500 without token/registration."
+}

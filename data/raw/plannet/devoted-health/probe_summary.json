@@ -1,0 +1,60 @@
+{
+  "payer_id": "devoted-health",
+  "display_name": "Devoted Health",
+  "parent_org": "Devoted Health Inc.",
+  "segment": "Medicaid MCO / Integrated / Digital-Native",
+  "lines_of_business": [
+    "Medicare Advantage"
+  ],
+  "developer_portal_url": "https://www.devoted.com/developers/",
+  "plannet_base_url": "https://fhir.devoted.com/fhir",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T17:23:37Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 101,
+  "metadata_sha256": "d77a99ec59bdfdeca4910d359c95a026aae1a8a8b279ba354a404c72d17e30cb",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": "HAPI FHIR Server",
+  "software_version": "6.6.0",
+  "total_resources_declared": 15,
+  "plannet_resources_declared": 7,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 34,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": null,
+  "smoke_sha256": "41e216d05edd8c885302a85845dc8c099362af592c8e1bed27fc485a43232be3",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "working",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 7/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
+  "access_notes": "Open unauthenticated HAPI FHIR R4 Plan-Net server (requires ?_format=json on /metadata); live Medicare Advantage coverage in Miami-Dade & Hendry County, FL."
+}

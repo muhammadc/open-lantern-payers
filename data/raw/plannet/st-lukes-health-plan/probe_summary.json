@@ -1,0 +1,58 @@
+{
+  "payer_id": "st-lukes-health-plan",
+  "display_name": "St. Luke's Health Plan",
+  "parent_org": "St. Luke's Health System",
+  "segment": "Medicaid MCO / Integrated / Digital-Native",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://developer.stlukeshealthplan.org/",
+  "plannet_base_url": "https://developer.stlukeshealthplan.org/api/FHIR",
+  "bulk_publish_url": "https://developer.stlukeshealthplan.org/swagger",
+  "probed_at_utc": "2026-12-05T17:23:38Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 464,
+  "metadata_sha256": "fe06e6727ad9b69eec38390ed8b701c777353287dd1332ff7b65f2be7cb415c3",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": null,
+  "software_version": null,
+  "total_resources_declared": 7,
+  "plannet_resources_declared": 7,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": false,
+    "address-postalcode": false,
+    "specialty": false,
+    "network": false,
+    "_lastUpdated": true
+  },
+  "ig_versions": [
+    "Plan-Net (unversioned profile)"
+  ],
+  "bulk_publish_supported": true,
+  "bulk_publish_evidence": "Documented BulkPublish API spec: https://developer.stlukeshealthplan.org/swagger",
+  "smoke_http_status": 502,
+  "smoke_latency_ms": 8652,
+  "smoke_bundle_entries": 0,
+  "smoke_bundle_total": null,
+  "smoke_sha256": "ec65f2889309580bfcc3da2a27e4418e1a7cba0d7ae794cce2360dde8a1e4fbe",
+  "smoke_error": null,
+  "live_resource_checks": {},
+  "pagination_status": "not_applicable",
+  "access_posture": "A1",
+  "access_posture_label": "Public /metadata Only (Search HTTP 502)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1), while unauthenticated search returned HTTP 502.",
+  "access_notes": "Public FHIR R4 /metadata (7 Plan-Net resources) plus explicit CMS-4208-F2 /api/FHIR/BulkPublish/Public/{bulkPublishId} manifest endpoints in OpenAPI 3.1 spec."
+}

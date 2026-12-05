@@ -1,0 +1,65 @@
+{
+  "payer_id": "kaiser-permanente",
+  "display_name": "Kaiser Permanente",
+  "parent_org": "Kaiser Foundation Health Plan",
+  "segment": "Medicaid MCO / Integrated / Digital-Native",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Medicaid",
+    "ACA QHP",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://developer.kp.org/",
+  "plannet_base_url": "https://kpx-service-bus.kp.org/service/hp/mhpo/healthplanproviderv1rc",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T17:23:34Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 541,
+  "metadata_sha256": "aea8e8d2348accab34943355c9724cf8c849f72bf31d504abf8b293a6860b825",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": null,
+  "software_version": null,
+  "total_resources_declared": 14,
+  "plannet_resources_declared": 7,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": false,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [
+    "Plan-Net (unversioned profile)"
+  ],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 307,
+  "smoke_bundle_entries": 1,
+  "smoke_bundle_total": 339319,
+  "smoke_sha256": "2fd388e423404fef74d193ebb60492f1b8defabb6fbb93f9e70040aecec46f3e",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "working",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 7/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
+  "access_notes": "Open unauthenticated FHIR R4 Plan-Net server publishing ~339K Locations and ~556K PractitionerRoles across KP regions."
+}

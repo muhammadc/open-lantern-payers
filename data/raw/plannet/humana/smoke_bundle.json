@@ -1,0 +1,135 @@
+{
+  "resourceType": "Bundle",
+  "type": "searchset",
+  "timestamp": "2026-12-05T17:23:33.374+00:00",
+  "meta": {
+    "lastUpdated": "2026-12-05T17:23:33.374+00:00",
+    "versionId": "f34dc2e3-8c7a-449e-b172-89f5c8c52b50"
+  },
+  "entry": [
+    {
+      "fullUrl": "https://fhir.humana.com/api/Location/ea30bd0f0891489923b59572902229c0b1ac57cd6784b18a78ade3e6af869412",
+      "search": {
+        "mode": "match"
+      },
+      "resource": {
+        "resourceType": "Location",
+        "id": "ea30bd0f0891489923b59572902229c0b1ac57cd6784b18a78ade3e6af869412",
+        "meta": {
+          "versionId": "7a8dbfa0-ef57-4ef7-8fd1-d0b9f1fce0a3",
+          "lastUpdated": "2024-12-18T04:03:00.497+00:00"
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "TAX",
+                  "display": "Tax ID number"
+                }
+              ]
+            },
+            "value": "204086611"
+          }
+        ],
+        "status": "active",
+        "name": "Gateway Dental, Miami",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "3053250050",
+            "use": "work"
+          },
+          {
+            "system": "fax",
+            "value": "3053250935",
+            "use": "work"
+          }
+        ],
+        "address": {
+          "line": [
+            "1050 NW 14th St, Fl 1"
+          ],
+          "city": "Miami",
+          "district": "Miami-Dade",
+          "state": "FL",
+          "postalCode": "33136"
+        },
+        "position": {
+          "longitude": -80.212169,
+          "latitude": 25.787422
+        },
+        "managingOrganization": {
+          "reference": "https://fhir.humana.com/api/Organization/ea536fecf5e979ec5715aa59896d9552ba355f4912614747a8287552cdaae971",
+          "display": "Gateway Dental"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://fhir.humana.com/api/Location/cf302dc3acf0517a4273d10e1c839aa95c9ea00cae9f42b610877d076a37e1a7",
+      "search": {
+        "mode": "match"
+      },
+      "resource": {
+        "resourceType": "Location",
+        "id": "cf302dc3acf0517a4273d10e1c839aa95c9ea00cae9f42b610877d076a37e1a7",
+        "meta": {
+          "versionId": "ecbf1aef-19df-4327-aa7c-07954e763c2e",
+          "lastUpdated": "2024-12-18T04:53:00.292+00:00"
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "TAX",
+                  "display": "Tax ID number"
+                }
+              ]
+            },
+            "value": "841870154"
+          }
+        ],
+        "status": "active",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "7864012068",
+            "use": "work"
+          }
+        ],
+        "address": {
+          "line": [
+            "111 NW 8th St"
+          ],
+          "city": "Miami",
+          "district": "Miami-Dade",
+          "state": "FL",
+          "postalCode": "33136"
+        },
+        "position": {
+          "longitude": -80.197068,
+          "latitude": 25.781942
+        }
+      }
+    }
+  ],
+  "total": 504,
+  "link": [
+    {
+      "relation": "self",
+      "url": "https://fhir.humana.com/api/Location?address-postalcode=33136&_total=estimate&_count=2&_skip=0"
+    },
+    {
+      "relation": "next",
+      "url": "https://fhir.humana.com/api/Location?address-postalcode=33136&_total=estimate&_count=2&_skip=2"
+    },
+    {
+      "relation": "last",
+      "url": "https://fhir.humana.com/api/Location?address-postalcode=33136&_total=estimate&_count=2&_skip=502"
+    }
+  ],
+  "id": "ecbf76bd-55f2-4c67-948a-c99fa13be5a8"
+}

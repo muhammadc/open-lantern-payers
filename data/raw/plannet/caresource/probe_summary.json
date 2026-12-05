@@ -1,0 +1,65 @@
+{
+  "payer_id": "caresource",
+  "display_name": "CareSource",
+  "parent_org": "CareSource Management Group",
+  "segment": "Medicaid MCO / Integrated / Digital-Native",
+  "lines_of_business": [
+    "Medicaid",
+    "Medicare Advantage",
+    "ACA QHP"
+  ],
+  "developer_portal_url": "https://www.caresource.com/about-us/legal/interoperability-apis/",
+  "plannet_base_url": "https://orchestrateserver.caresource.careevolution.com/api/fhir/provider-directory",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T17:23:36Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 377,
+  "metadata_sha256": "97a08e3d007913fdcc907599b7e2b3c1056aa394dd6f162383aee5126c8d20b3",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": "Orchestrate Server",
+  "software_version": "0.62.0",
+  "total_resources_declared": 45,
+  "plannet_resources_declared": 8,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": true
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [
+    "Plan-Net 1.2",
+    "Plan-Net 2.0"
+  ],
+  "bulk_publish_supported": true,
+  "bulk_publish_evidence": "Advertised bulk operations: Group/$bulk-member-match, Group/$davinci-data-export, Group/$export, Patient/$export",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 961,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": null,
+  "smoke_sha256": "f30384f796841d1e1b52b26f229ba680b9100533d5ce0d6ed7279a86a83048db",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "working",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 8/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
+  "access_notes": "Open unauthenticated FHIR R4 Plan-Net server hosted on CareEvolution Orchestrate; explicitly documents CMS-9115-F, CMS-4208-F2, and CMS-0057-F support."
+}

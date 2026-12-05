@@ -1,0 +1,28 @@
+# Python & virtualenvs
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Heavy raw federal downloads & temporary DuckDB scratch (reproducible via pipeline)
+data/raw/federal/*.zip
+data/raw/federal/*.csv
+data/raw/federal/*.xlsx
+data/raw/federal/*.parquet
+data/raw/federal/nppes_extracted/
+data/raw/counties/
+data/db/*.duckdb
+data/db/*.duckdb.wal
+data/tmp/
+
+# Keep provenance sidecars, probes, history, audits, and compact open exports!
+!data/raw/federal/*.meta.json
+!data/raw/plannet/
+!data/audits/
+!data/exports/
+!data/history/
+
+# OS / Editor
+.DS_Store
+*.swp

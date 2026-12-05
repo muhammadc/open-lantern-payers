@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-lantern-payers"
+version = "0.1.0"
+description = "Open Lantern for Payers: EHR-vendor-neutral, primary-source telemetry monitor and 2-county ground-truth audit for public US Health Plan FHIR Plan-Net Provider Directory APIs."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "Apache-2.0 (code) / CC-BY-4.0 (data)"}
+dependencies = [
+    "duckdb>=1.1.0",
+    "pyarrow>=17.0.0",
+    "httpx>=0.27.0",
+    "usaddress>=0.5.10",
+    "phonenumbers>=8.13.0",
+    "pydantic>=2.9.0",
+    "openpyxl>=3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "playwright>=1.48.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

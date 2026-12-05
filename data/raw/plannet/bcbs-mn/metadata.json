@@ -1,0 +1,905 @@
+﻿{
+  "resourceType": "CapabilityStatement",
+  "id": "plan-net",
+  "version": "0.4.0",
+  "name": "DavinciPdexPlanNetCapabilityStatement",
+  "title": "Plan-Net CapabilityStatement",
+  "status": "active",
+  "experimental": false,
+  "date": "2020-07-01",
+  "publisher": "BlueCross BlueShield of Minnesota",
+  "software": {
+      "name": "BCBS MN FHIR Server",
+      "version": "0.3.0"
+  },
+  "implementation": {
+    "description": "CMS Provider Directory API",
+    "url": "https://api.bluecrossmn.com/fhir/provider/"
+  },
+  "contact": [
+      {
+          "telecom": [
+            {
+                "system": "other",
+                "value": "https://fhir-developer.bluecrossmn.com/"
+            }
+          ]
+      }
+  ],
+  "description": "This Section describes the expected capabilities of the Plan-Net Server actor which is responsible for providing responses to the queries submitted by the Plan-Net Requestors. The complete list of FHIR profiles, RESTful operations, and search parameters supported by Plan-Net Servers are defined. Systems implementing this capability statement should meet the CMS FInal Rule requirement for provider directory access.  Plan-Net  Clients can use the required capabilities to access necessary data based on their local use cases and other contextual requirements.",
+  "jurisdiction": [
+      {
+          "coding": [
+              {
+                  "system": "urn:iso:std:iso:3166",
+                  "code": "US"
+              }
+          ]
+      }
+  ],
+  "kind": "instance",
+  "fhirVersion": "4.0.1",
+  "format": [
+      "json"
+  ],
+  "patchFormat": [
+      "application/json-patch+json"
+  ],
+  "implementationGuide": [
+      "http://hl7.org/fhir/us/davinci-pdex-plan-net/ImplementationGuide/hl7.fhir.us.davinci-pdex-plan-net"
+  ],
+  "rest": [
+      {
+          "mode": "server",
+          "documentation": "BlueCross BlueShield Plan-Net Server",
+          "security": {
+              "description": "None."
+          },
+          "resource": [
+              {
+                  "type": "HealthcareService",
+                  "profile": "http://hl7.org/fhir/StructureDefinition/HealthcareService",
+                  "supportedProfile": [
+                      "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-HealthcareService"
+                  ],
+                  "interaction": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "search-type"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "read"
+                      }
+                  ],
+                  "referencePolicy": [
+                      "resolves"
+                  ],
+                  "searchInclude": [
+                      "HealthcareService:location",
+                      "HealthcareService:organization"
+                  ],
+                  "searchRevInclude": [
+                      "PractitionerRole:service",
+                      "OrganizationAffiliation:service"
+                  ],
+                  "searchParam": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "location",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/healthcareservice-location",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "organization",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/healthcareservice-organization",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "service-category",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/healthcareservice-service-category",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "service-type",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/healthcareservice-service-type",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_id",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_lastUpdated",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+                          "type": "date"
+                      }
+                  ]
+              },
+              {
+                  "type": "InsurancePlan",
+                  "profile": "http://hl7.org/fhir/StructureDefinition/InsurancePlan",
+                  "supportedProfile": [
+                      "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-InsurancePlan"
+                  ],
+                  "interaction": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "search-type"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "read"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHOULD"
+                              }
+                          ],
+                          "code": "vread"
+                      }
+                  ],
+                  "referencePolicy": [
+                      "resolves"
+                  ],
+                  "searchInclude": [
+                      "InsurancePlan:administered-by",
+                      "InsurancePlan:owned-by"
+                  ],
+                  "searchParam": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "administered-by",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/insuranceplan-administered-by",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "owned-by",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/insuranceplan-owned-by",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "name",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/insuranceplan-name",
+                          "type": "string"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_id",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_lastUpdated",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+                          "type": "date"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "type",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/insuranceplan-type",
+                          "type": "token"
+                      }
+                  ]
+              },
+              {
+                  "type": "Location",
+                  "profile": "http://hl7.org/fhir/StructureDefinition/Location",
+                  "supportedProfile": [
+                      "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location"
+                  ],
+                  "interaction": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "search-type"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "read"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHOULD"
+                              }
+                          ],
+                          "code": "vread"
+                      }
+                  ],
+                  "referencePolicy": [
+                      "resolves"
+                  ],
+                  "searchInclude": [
+                      "Location:organization"
+                  ],
+                  "searchRevInclude": [
+                      "HealthcareService:location",
+                      "OrganizationAffiliation:location",
+                      "PractitionerRole:location"
+                  ],
+                  "searchParam": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "organization",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/location-organization",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "address-city",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/location-address-city",
+                          "type": "string"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "address-state",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/location-address-state",
+                          "type": "string"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "address-postalcode",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/location-address-postalcode",
+                          "type": "string"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "address",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/location-address",
+                          "type": "string"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "type",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/location-type",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_id",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_lastUpdated",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+                          "type": "date"
+                      }
+                  ]
+              },
+              {
+                  "type": "Organization",
+                  "profile": "http://hl7.org/fhir/StructureDefinition/Organization",
+                  "supportedProfile": [
+                      "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Network",
+                      "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Organization"
+                  ],
+                  "interaction": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "search-type"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "read"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHOULD"
+                              }
+                          ],
+                          "code": "vread"
+                      }
+                  ],
+                  "referencePolicy": [
+                      "resolves"
+                  ],
+                  "searchInclude": [
+                  ],
+                  "searchRevInclude": [
+                      "HealthcareService:organization",
+                      "InsurancePlan:administered-by",
+                      "InsurancePlan:owned-by",
+                      "OrganizationAffiliation:primary-organization",
+                      "PractitionerRole:organization",
+                      "OrganizationAffiliation:participating-organization"
+                  ],
+                  "searchParam": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "name",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/organization-name",
+                          "type": "string"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_id",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_lastUpdated",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+                          "type": "date"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "type",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/organization-type",
+                          "type": "token"
+                      }
+                  ]
+              },
+              {
+                  "type": "OrganizationAffiliation",
+                  "profile": "http://hl7.org/fhir/StructureDefinition/OrganizationAffiliation",
+                  "supportedProfile": [
+                      "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-OrganizationAffiliation"
+                  ],
+                  "interaction": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "search-type"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "read"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHOULD"
+                              }
+                          ],
+                          "code": "vread"
+                      }
+                  ],
+                  "referencePolicy": [
+                      "resolves"
+                  ],
+                  "searchInclude": [
+                      "OrganizationAffiliation:primary-organization",
+                      "OrganizationAffiliation:participating-organization",
+                      "OrganizationAffiliation:location",
+                      "OrganizationAffiliation:service",
+                      "OrganizationAffiliation:network"
+                  ],
+                  "searchParam": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "primary-organization",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/organizationaffiliation-primary-organization",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "participating-organization",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/organizationaffiliation-participating-organization",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "location",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/organizationaffiliation-location",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "service",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/organizationaffiliation-service",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "network",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/organizationaffiliation-network",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "role",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/organizationaffiliation-role",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "specialty",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/organizationaffiliation-specialty",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_id",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_lastUpdated",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+                          "type": "date"
+                      }
+                  ]
+              },
+              {
+                  "type": "Practitioner",
+                  "profile": "http://hl7.org/fhir/StructureDefinition/Practitioner",
+                  "supportedProfile": [
+                      "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Practitioner"
+                  ],
+                  "interaction": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "search-type"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "read"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHOULD"
+                              }
+                          ],
+                          "code": "vread"
+                      }
+                  ],
+                  "referencePolicy": [
+                      "resolves"
+                  ],
+                  "searchRevInclude": [
+                      "PractitionerRole:practitioner"
+                  ],
+                  "searchParam": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "name",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/practitioner-name",
+                          "type": "string"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_id",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_lastUpdated",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+                          "type": "date"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "family",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/practitioner-family-name",
+                          "type": "string"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "given",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/practitioner-given-name",
+                          "type": "string"
+                      }
+                  ]
+              },
+              {
+                  "type": "PractitionerRole",
+                  "profile": "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
+                  "supportedProfile": [
+                      "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-PractitionerRole"
+                  ],
+                  "interaction": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "search-type"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "code": "read"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHOULD"
+                              }
+                          ],
+                          "code": "vread"
+                      }
+                  ],
+                  "referencePolicy": [
+                      "resolves"
+                  ],
+                  "searchInclude": [
+                      "PractitionerRole:practitioner",
+                      "PractitionerRole:organization",
+                      "PractitionerRole:location",
+                      "PractitionerRole:service",
+                      "PractitionerRole:network"
+                  ],
+                  "searchParam": [
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "practitioner",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/practitionerrole-practitioner",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "organization",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/practitionerrole-organization",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "location",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/practitionerrole-location",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "service",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/practitionerrole-service",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "network",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/practitionerrole-network",
+                          "type": "reference"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "role",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/practitionerrole-role",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "specialty",
+                          "definition": "http://hl7.org/fhir/us/davinci-pdex-plan-net/SearchParameter/practitionerrole-specialty",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_id",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+                          "type": "token"
+                      },
+                      {
+                          "extension": [
+                              {
+                                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                  "valueCode": "SHALL"
+                              }
+                          ],
+                          "name": "_lastUpdated",
+                          "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+                          "type": "date"
+                      }
+                  ]
+              }
+          ]
+      }
+  ]
+}

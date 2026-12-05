@@ -1,0 +1,62 @@
+{
+  "payer_id": "uhc-optum",
+  "display_name": "UnitedHealthcare (Optum)",
+  "parent_org": "UnitedHealth Group",
+  "segment": "National Diversified / MA",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Medicaid",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://www.uhc.com/legal/interoperability-apis",
+  "plannet_base_url": "https://flex.optum.com/fhirpublic/R4",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T17:23:32Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 283,
+  "metadata_sha256": "56c27529d2090f36133c776feaf204775f07de862e6e3e8f0ddb5d7998898f7f",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": "optum-flex-server-default",
+  "software_version": "4.7.0.4",
+  "total_resources_declared": 9,
+  "plannet_resources_declared": 8,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": true
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 3931,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": 508,
+  "smoke_sha256": "d1f573165616e45d942c75e7d3d18efb284cd6ba31cf1bc2a66c36a245dee4f0",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "working",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 8/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
+  "access_notes": "Public unauthenticated FHIR R4 Plan-Net endpoint operated via Optum Flex gateway."
+}

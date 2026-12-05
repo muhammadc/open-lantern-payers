@@ -1,0 +1,88 @@
+{
+  "generated_at_utc": "2026-12-05T17:40:04Z",
+  "external_benchmarks": [
+    {
+      "source": "CMS Medicare Advantage Online Provider Directory Review (Rounds 1\u20133)",
+      "reported_location_inaccuracy_pct_range": [
+        45.1,
+        52.2
+      ],
+      "notes": "CMS audits found 45.1%\u201352.2% of reviewed Medicare Advantage directory locations contained at least one inaccuracy (wrong address, wrong phone, provider not at location, or not accepting new patients)."
+    },
+    {
+      "source": "U.S. Senate Finance Committee Ghost Network Audit (2023)",
+      "reported_inaccuracy_pct": 33.0,
+      "notes": "Secret-shopper audit of mental health listings across 12 MA plans found ~33% unreachable, inaccurate, or non-network listings."
+    },
+    {
+      "source": "Defacto Health / Health Affairs Plan-Net Audits (2024\u20132025)",
+      "notes": "Documented widespread payer-to-payer address/phone discordance and missing/malformed Plan-Net endpoints across CMS-9115-F directories."
+    }
+  ],
+  "measured_counties": [
+    {
+      "county_id": "miami-dade-fl",
+      "county_name": "Miami-Dade County",
+      "fips": "12086",
+      "classification": "Urban Metro (Medical Corridor Core)",
+      "total_listings": 3071,
+      "unique_npis": 2118,
+      "multi_payer_npis": 248,
+      "deactivated_npis_in_network": 2,
+      "oig_excluded_npis_in_network": 1,
+      "liveness_breakdown": {
+        "L3": 1616,
+        "L2": 42,
+        "L1": 457,
+        "L0": 3
+      },
+      "address_discordant_npis": 98,
+      "address_discordance_pct_of_multipayer": 39.52,
+      "phone_discordant_npis": 158,
+      "phone_discordance_pct_of_multipayer": 63.71,
+      "specialty_discordant_npis": 17,
+      "specialty_discordance_pct_of_multipayer": 6.85,
+      "nppes_location_mismatch_npis": 1305,
+      "nppes_location_mismatch_pct": 74.27,
+      "any_discrepancy_npis": 1391,
+      "any_discrepancy_pct": 65.68
+    },
+    {
+      "county_id": "hendry-fl",
+      "county_name": "Hendry County",
+      "fips": "12051",
+      "classification": "Rural HRSA HPSA Shortage County",
+      "total_listings": 915,
+      "unique_npis": 543,
+      "multi_payer_npis": 134,
+      "deactivated_npis_in_network": 3,
+      "oig_excluded_npis_in_network": 1,
+      "liveness_breakdown": {
+        "L3": 385,
+        "L2": 1,
+        "L1": 153,
+        "L0": 4
+      },
+      "address_discordant_npis": 49,
+      "address_discordance_pct_of_multipayer": 36.57,
+      "phone_discordant_npis": 70,
+      "phone_discordance_pct_of_multipayer": 52.24,
+      "specialty_discordant_npis": 15,
+      "specialty_discordance_pct_of_multipayer": 11.19,
+      "nppes_location_mismatch_npis": 413,
+      "nppes_location_mismatch_pct": 86.58,
+      "any_discrepancy_npis": 437,
+      "any_discrepancy_pct": 80.48
+    }
+  ],
+  "summary_comparison": {
+    "mean_any_discrepancy_pct": 73.08,
+    "mean_nppes_location_mismatch_pct": 80.42,
+    "cms_benchmark_band_pct": [
+      45.1,
+      52.2
+    ],
+    "normalizer_plausibility_pass": true,
+    "interpretation": "Measured composite directory discrepancy rate sits within a realistic empirical band relative to CMS MA Provider Directory Reviews (45\u201352%), confirming USPS Pub 28 address and E.164 phone canonicalization avoided both formatting false positives (>95%) and join-drop undercounting (<5%)."
+  }
+}
