@@ -1,0 +1,512 @@
+{
+  "audit_date_utc": "2026-12-05T00:00:00Z",
+  "methodology_statement": "Public health plan developer portals and provider utilization management pages were audited on Dec 5, 2026 across 6 distinct ePA workflows and 3 scope-depth dimensions (Line of Business, Specialty/CPT procedure list disclosure, and Delegated UM vendor carve-outs). Blanket ePA support is NEVER implied: any workflow, plan line, or procedure list not explicitly published in public documentation is recorded as Undisclosed Publicly.",
+  "workflows_catalog": [
+    {
+      "id": "crd",
+      "short": "CRD",
+      "name": "Da Vinci CRD (Coverage Requirements Discovery)",
+      "standard": "CDS Hooks (order-select, order-sign, appointment-book) · STU 2.0.1 / 2.2.1",
+      "cms_0057_mandated": true,
+      "role": "Real-time EHR check asking whether a specific member's plan requires prior authorization for a specific CPT/HCPCS code."
+    },
+    {
+      "id": "dtr",
+      "short": "DTR",
+      "name": "Da Vinci DTR (Documentation Templates & Rules)",
+      "standard": "SMART on FHIR + FHIR Questionnaire / CQL · STU 2.0.1 / 2.2.0",
+      "cms_0057_mandated": true,
+      "role": "Fetches payer- and procedure-specific clinical documentation questionnaires and auto-populates answers from the EHR."
+    },
+    {
+      "id": "pas_submit",
+      "short": "PAS Submit",
+      "name": "Da Vinci PAS (Prior Authorization Support — Submit)",
+      "standard": "FHIR R4 Claim/$submit -> ClaimResponse (X12 278 envelope) · STU 2.0.1 / 2.2.1",
+      "cms_0057_mandated": true,
+      "role": "Submits the medical prior authorization request + clinical attachments electronically via FHIR R4."
+    },
+    {
+      "id": "pas_updates_push",
+      "short": "PAS Push/Upd",
+      "name": "Da Vinci PAS ($inquire, Updates & Subscription Push)",
+      "standard": "FHIR $inquire + R4B/Backport Subscriptions + Update/Cancel",
+      "cms_0057_mandated": true,
+      "role": "Delivers pended RFI notices, real-time determination push notifications, and authorization modification/cancel flows."
+    },
+    {
+      "id": "portal_x12_fallback",
+      "short": "Portal / 278",
+      "name": "Legacy X12 278 EDI & Web Portals (Availity / Delegated UM)",
+      "standard": "HIPAA X12 278 / Proprietary Provider & PBM Portals",
+      "cms_0057_mandated": false,
+      "role": "Operational fallback for Commercial ERISA plans, delegated specialty benefit managers, and non-FHIR workflows."
+    },
+    {
+      "id": "pharmacy_rx_epa",
+      "short": "Rx (NCPDP)",
+      "name": "Pharmacy / Prescription Drug ePA (Excluded from CMS-0057-F)",
+      "standard": "NCPDP SCRIPT ePA (v2017071 / v2023011) via PBM / CoverMyMeds / Surescripts",
+      "cms_0057_mandated": false,
+      "role": "Retail/Part D prescription drugs are explicitly EXCLUDED from CMS-0057-F; medical-benefit drugs (J-codes) are proposed under CMS-0062-P."
+    }
+  ],
+  "payers": {
+    "uhc-optum": {
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon",
+      "workflows": {
+        "crd": "coming_soon",
+        "dtr": "coming_soon",
+        "pas_submit": "preview_hub",
+        "pas_updates_push": "coming_soon",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO"],
+      "exempt_lobs": ["Commercial / ERISA (Exempt from CMS-0057-F)", "Part D Rx (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed on FHIR API",
+      "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
+      "delegated_um_carveouts": "Optum / UHC specialty UM & Evicore/delegated sub-networks vary by state/plan (not mapped in public FHIR docs)",
+      "evidence_url": "https://developer.optum.com/optumreal-medical/reference/overview-prior-authorization",
+      "evidence_notes": "Optum Developer Portal lists 'Optum Real Prior Authorization API (coming soon)' spanning CRD, DTR, and PAS alongside existing OAuth2 Prior Auth V1 / Attachments FHIR Hub docs. Does not publicly enumerate which UHC MA/Medicaid plans, specialties, or CPT codes route live through FHIR vs. UHCprovider portal."
+    },
+    "aetna": {
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon",
+      "workflows": {
+        "crd": "coming_soon",
+        "dtr": "coming_soon",
+        "pas_submit": "coming_soon",
+        "pas_updates_push": "partial_deferred",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO", "FFM QHP"],
+      "exempt_lobs": ["Commercial / ERISA", "Part D Rx (CVS Caremark / NCPDP)"],
+      "lob_scope_disclosure": "Undisclosed on FHIR API",
+      "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
+      "delegated_um_carveouts": "EviCore by Evernorth (verified delegated specialty PA portal for Aetna plans); CVS Caremark (Rx)",
+      "evidence_url": "https://developerportal.aetna.com/gettingstarted",
+      "evidence_notes": "Aetna Developer Portal publicly lists 'Prior Authorization API — Coming Soon' covering CRD, DTR, PAS, and PAS subscription push notifications, explicitly noting PAS update transactions are planned for a later release. Sandbox requires registered approval (2–4 business days); plan/specialty/CPT coverage on FHIR is not publicly enumerated."
+    },
+    "caresource": {
+      "disclosure_tier": "fhir_documented",
+      "disclosure_tier_label": "FHIR ePA Docs Published (Reg. Required)",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "documented_ig",
+        "pas_submit": "documented_ig",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicaid MCO", "Medicare Advantage", "FFM QHP"],
+      "exempt_lobs": ["Part D / Medicaid Rx (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Gated in Provider Onboarding Guide",
+      "specialty_procedure_disclosure": "Undisclosed on public web (Onboarding Guide / registration required)",
+      "delegated_um_carveouts": "State-specific Medicaid/MA benefit carve-outs vary by market (not enumerated on public API page)",
+      "evidence_url": "https://www.caresource.com/about-us/legal/interoperability-apis/",
+      "evidence_notes": "CareSource Interoperability Overview explicitly documents CMS-0057-F Prior Authorization APIs referencing Da Vinci DTR (2.1.0) and PAS (2.1.0), with registration via interoperability@caresource.com. Public page does not disclose CRD hooks, plan-by-plan rollout, or CPT/specialty scope."
+    },
+    "bcbs-nc": {
+      "disclosure_tier": "fhir_documented",
+      "disclosure_tier_label": "FHIR ePA Docs Published (CRD Hooks)",
+      "workflows": {
+        "crd": "documented_ig",
+        "dtr": "undisclosed",
+        "pas_submit": "documented_ig",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO (Healthy Blue)", "FFM QHP"],
+      "exempt_lobs": ["Commercial / ASO", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed on FHIR API",
+      "specialty_procedure_disclosure": "Undisclosed on FHIR API (Carelon CPT lists separate)",
+      "delegated_um_carveouts": "Carelon Medical Benefits Management (rehabilitation PT/OT/ST & specialty imaging/cardiology)",
+      "evidence_url": "https://developer.bcbsnc.com/fhir/bcbsnc/product/87",
+      "evidence_notes": "Blue Cross NC Developer Portal publishes Prior Authorization API v1.0.0 with explicit CDS Hooks CRD endpoints (GET /cds-services, POST /cds-services/order-select, POST /cds-services/order-sign) using SMART Backend Services JWT auth (100 calls/hr). Public catalog does not enumerate DTR/PAS update depth, in-scope plans, or whether Carelon-delegated CPTs route through FHIR."
+    },
+    "cigna": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Delegated UM",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["FFM QHP (ACA)", "Medicare Advantage (legacy/divested transition)"],
+      "exempt_lobs": ["Commercial / ERISA (Majority of Cigna book)", "Rx Drugs (Express Scripts / CoverMyMeds NCPDP)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "PDF / EviCore Portal Only (No public FHIR CPT list)",
+      "delegated_um_carveouts": "EviCore by Evernorth (verified 2026 delegation for DME eff. Mar 7 2026, Outpatient Medical Oncology, Radiology, Cardiology, MSK)",
+      "evidence_url": "https://www.evicore.com/resources/healthplan/cigna",
+      "evidence_notes": "No public unauthenticated FHIR CRD/DTR/PAS documentation found on Cigna developer portal. Major specialty categories and DME (eff. March 7, 2026) are delegated to EviCore by Evernorth with separate portal/code lists; pharmacy PA routes through CoverMyMeds/Express Scripts."
+    },
+    "humana": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "Partner-Gated Portal · Delegated UM",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO"],
+      "exempt_lobs": ["Part D Rx (CenterWell / NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly (Partner SSO Required)",
+      "specialty_procedure_disclosure": "Public PA Lists on Provider Site (Not mapped to FHIR API)",
+      "delegated_um_carveouts": "Evolent / formerly New Century Health (verified delegation for Radiation Oncology 2D/3D, IMRT, Brachytherapy, Proton, SRS/SBRT & Medical Oncology for MA HMO/PPO/IL Dual)",
+      "evidence_url": "https://provider.humana.com/coverage-claims/prior-authorizations",
+      "evidence_notes": "Humana Developer Exchange publicly lists Patient Access, Provider Access, Drug Formulary, and Provider Directory APIs; Prior Authorization FHIR API specs are not publicly visible without Partner/Vendor SSO. Provider PA portal documents Evolent delegation for oncology and Availity submission paths."
+    },
+    "elevance-anthem": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon UM",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO", "FFM QHP"],
+      "exempt_lobs": ["Commercial / ERISA", "Rx Drugs (CarelonRx / CVS Caremark)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Carelon / Anthem Policy Router Only (Not mapped to FHIR API)",
+      "delegated_um_carveouts": "Carelon Medical Benefits Management (Imaging, Cardiology, Oncology, MSK, Sleep, Genetic Testing, Rehab) & Carelon Post-Acute Solutions (MA DMEPOS across 19 states); CarelonRx (Rx)",
+      "evidence_url": "https://providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program/",
+      "evidence_notes": "Public unauthenticated FHIR CRD/DTR/PAS documentation is not exposed on Elevance's unregistered API surface. Core specialty utilization management is heavily delegated to Carelon (formerly AIM Specialty Health), requiring explicit verification of whether Carelon-delegated CPTs are unified behind a single Jan 1, 2027 CRD/DTR/PAS gateway."
+    },
+    "devoted-health": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "Public CPT Lists · Portal/Availity",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage"],
+      "exempt_lobs": ["Part D Rx (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed on FHIR API (100% MA book)",
+      "specialty_procedure_disclosure": "Public 2026 & 2027 PA Lists + Part B Drug Lists (PDF/Availity CPT Lookup)",
+      "delegated_um_carveouts": "Delegated dental networks (e.g., Liberty Dental) routed outside core Devoted medical PA portal",
+      "evidence_url": "https://www.devoted.com/providers/priorauths-referrals/",
+      "evidence_notes": "Devoted Health transparently publishes 2026 and 2027 medical PA lists, dental PA lists, and Part B drug step-therapy lists alongside an Availity CPT lookup tool. However, public FHIR CRD/DTR/PAS API endpoints and integration specs are not yet published."
+    },
+    "hcsc": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon/Availity",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO", "FFM QHP (IL/TX/OK/NM/MT)"],
+      "exempt_lobs": ["Commercial / ERISA", "Rx Drugs (Prime Therapeutics / NCPDP)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only (Availity & Carelon)",
+      "delegated_um_carveouts": "Carelon Medical Benefits Management (verified commercial non-HMO & specialty imaging/MSK routing on BCBS IL/TX)",
+      "evidence_url": "https://www.bcbsil.com/provider/claims/claims-eligibility/utilization-management/prior-authorization",
+      "evidence_notes": "HCSC developer portal requires registration; no public CRD/DTR/PAS workflow depth or machine-readable CPT scope is disclosed. Provider PA instructions route across Availity and Carelon."
+    },
+    "bcbs-mi": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon UM",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage (Medicare Plus Blue / BCN Advantage)", "Medicaid MCO", "FFM QHP"],
+      "exempt_lobs": ["Commercial / ERISA", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Carelon Medical Benefits Management (specialty imaging/cardiology/rehab for commercial & Medicare Plus Blue / BCN)",
+      "evidence_url": "https://developer.bcbsm.com/",
+      "evidence_notes": "Public FHIR Plan-Net server is live via InteropStation, but public CMS-0057-F Prior Authorization API (CRD/DTR/PAS) endpoints, plan coverage, and CPT procedure scope are not publicly disclosed."
+    },
+    "florida-blue": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Availity/Carelon",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "FFM QHP (FL)"],
+      "exempt_lobs": ["Commercial / ERISA", "Rx Drugs (Prime / NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Availity / Portal Only",
+      "delegated_um_carveouts": "Availity ICR & Carelon/specialty UM routing documented for BCBS FL commercial/MA specialty lines",
+      "evidence_url": "https://developer.floridablue.com/",
+      "evidence_notes": "Florida Blue serves open unauthenticated Plan-Net data, but public CMS-0057-F Prior Authorization API (CRD/DTR/PAS) docs, LOB scope, and CPT coverage are not publicly posted."
+    },
+    "highmark": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Availity/UM",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO", "FFM QHP (PA/DE/WV/NY)"],
+      "exempt_lobs": ["Commercial / ERISA", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only (Availity)",
+      "delegated_um_carveouts": "Availity electronic PA & regional specialty UM delegation; public gold-carding initiatives noted without public FHIR CPT registry",
+      "evidence_url": "https://developer.highmark.com/",
+      "evidence_notes": "Highmark developer portal is registration-gated; public CRD/DTR/PAS workflow coverage, plan scope, and CPT lists are undisclosed publicly."
+    },
+    "centene": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicaid MCO", "Medicare Advantage (WellCare)", "FFM QHP (Ambetter)"],
+      "exempt_lobs": ["Rx Drugs (Express Scripts / NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "State-by-State Subsidiary Portals / PDFs Only",
+      "delegated_um_carveouts": "Multi-brand subsidiary UM (Sunshine Health, WellCare, Ambetter) + delegated specialty vendors vary by state",
+      "evidence_url": "https://developer.centene.com/",
+      "evidence_notes": "Centene runs an open 8/8 Plan-Net server, but its public developer portal does not disclose CMS-0057-F CRD/DTR/PAS endpoints, state-subsidiary rollout, or machine-readable CPT scope."
+    },
+    "molina": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicaid MCO", "Medicare Advantage", "FFM QHP"],
+      "exempt_lobs": ["Rx Drugs (CVS Caremark / NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "State-by-State PDF PA Matrices & Availity Only",
+      "delegated_um_carveouts": "State Medicaid/MA PA code matrices vary per state plan (not exposed in public FHIR API docs)",
+      "evidence_url": "https://developer.molinahealthcare.com/",
+      "evidence_notes": "Molina exposes public Plan-Net bundles, but public CMS-0057-F CRD/DTR/PAS endpoint specs, plan-level coverage, and CPT lists are undisclosed publicly."
+    },
+    "kaiser-permanente": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly (Integrated)",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO", "FFM QHP (where applicable)"],
+      "exempt_lobs": ["Commercial / Integrated Group Model", "Rx Drugs"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly (Internal KP HealthConnect + external referral portals)",
+      "delegated_um_carveouts": "Integrated delivery model handles most internal referrals natively; external/contracted specialty PA rules vary by region",
+      "evidence_url": "https://developer.kp.org/",
+      "evidence_notes": "Kaiser Permanente runs an open Plan-Net endpoint, but CMS-0057-F external provider CRD/DTR/PAS endpoint depth, regional plan scope, and procedure lists are not publicly disclosed."
+    },
+    "bcbs-mn": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO"],
+      "exempt_lobs": ["Commercial / ERISA", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://www.bluecrossmn.com/interoperability",
+      "evidence_notes": "Open Plan-Net endpoint verified, but public CMS-0057-F CRD/DTR/PAS endpoints, plan scope, and procedure lists are undisclosed publicly."
+    },
+    "christus-health-plan": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "FFM QHP (TX/LA/NM)"],
+      "exempt_lobs": ["TRICARE / Commercial", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://www.christushealthplan.org/interoperability",
+      "evidence_notes": "Open 7/8 Plan-Net endpoint verified, but CMS-0057-F CRD/DTR/PAS endpoint specs and procedure scope are not publicly disclosed."
+    },
+    "ibx": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "FFM QHP (PA)"],
+      "exempt_lobs": ["Commercial / ERISA", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Specialty benefit managers (imaging/MSK/oncology) vary by IBX product (not mapped in public FHIR docs)",
+      "evidence_url": "https://www.ibx.com/interoperability",
+      "evidence_notes": "Open Plan-Net data verified (A2), but CMS-0057-F CRD/DTR/PAS endpoints, plan rollout, and CPT lists are undisclosed publicly."
+    },
+    "st-lukes-health-plan": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "FFM QHP (ID)"],
+      "exempt_lobs": ["Commercial", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://www.stlukeshealthplan.org/interoperability",
+      "evidence_notes": "Publishes /metadata CapabilityStatement with Bulk FHIR declarations (A1), but CMS-0057-F CRD/DTR/PAS endpoint specs and procedure scope are not publicly disclosed."
+    },
+    "upmc-health-plan": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO", "CHIP", "FFM QHP"],
+      "exempt_lobs": ["Commercial", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://developer.upmchealthplan.com/",
+      "evidence_notes": "Publishes /metadata with $export declarations (A1), but public CMS-0057-F CRD/DTR/PAS endpoint specs, LOB coverage, and CPT lists are undisclosed publicly."
+    },
+    "capital-bc": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "FFM QHP (PA)"],
+      "exempt_lobs": ["Commercial / ERISA", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://www.capbluecross.com/wps/portal/cap/home/interoperability",
+      "evidence_notes": "No public CMS-0057-F CRD/DTR/PAS API specification, plan scope, or CPT list disclosed publicly."
+    },
+    "blue-shield-ca": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO (Promise)"],
+      "exempt_lobs": ["Covered CA State Exchange (SBM — exempt from FFM QHP rule unless state-mandated)", "Commercial / ERISA", "Rx Drugs"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Delegated California medical groups / IPAs (capitated risk delegation) fragment PA routing across hundreds of IPAs",
+      "evidence_url": "https://developer.blueshieldca.com/",
+      "evidence_notes": "No public CRD/DTR/PAS FHIR specification disclosed publicly; California delegated IPA/medical-group UM further fragments prior authorization routing by member group."
+    },
+    "carefirst": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["Medicare Advantage", "Medicaid MCO (MD/DC)"],
+      "exempt_lobs": ["SBM Exchanges (MD/DC/VA)", "Commercial / FEHB", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://developer.carefirst.com/",
+      "evidence_notes": "Registration-gated developer portal; public CRD/DTR/PAS endpoints, plan scope, and procedure lists are undisclosed publicly."
+    },
+    "oscar-health": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": ["FFM QHP (ACA)", "Medicare Advantage (limited markets)"],
+      "exempt_lobs": ["SBM Exchanges", "Commercial", "Rx Drugs (NCPDP SCRIPT)"],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://www.hioscar.com/developers",
+      "evidence_notes": "No public CMS-0057-F CRD/DTR/PAS endpoint specs, plan-level rollout, or machine-readable CPT scope disclosed publicly."
+    }
+  }
+}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Lantern for Payers — Public US Health Plan FHIR Plan-Net Telemetry</title>
   <meta name="description" content="Open-source, EHR-vendor-neutral primary-source telemetry monitor and 2-county ground-truth accuracy audit for public US Health Plan FHIR Plan-Net Provider Directory APIs under CMS-9115-F, CMS-4208-F2, and CMS-0057-F." />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script>
     (function () {
       var saved = null;
@@ -50,14 +50,17 @@
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="matrix" id="tab-matrix">
           <span class="tab-num">02</span> Resource &amp; Search Matrix
         </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="epa" id="tab-epa">
+          <span class="tab-num">03</span> ePA Workflow &amp; Scope Depth
+        </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="counties" id="tab-counties">
-          <span class="tab-num">03</span> 2-County Ground-Truth Audit
+          <span class="tab-num">04</span> 2-County Ground-Truth Audit
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="explorer" id="tab-explorer">
-          <span class="tab-num">04</span> NPI Discordance Explorer
+          <span class="tab-num">05</span> NPI Discordance Explorer
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="opendata" id="tab-opendata">
-          <span class="tab-num">05</span> Open Data &amp; Methodology
+          <span class="tab-num">06</span> Open Data &amp; Methodology
         </button>
       </div>
     </nav>
@@ -65,12 +68,15 @@
 
   <main id="main-content" class="container main-shell">
     <section class="editorial-intro">
-      <h1>Public Health Plan FHIR Plan-Net Provider Directory Telemetry</h1>
+      <h1>Public Health Plan FHIR Plan-Net &amp; CMS-0057-F Telemetry</h1>
       <p class="lead">
         An EHR-vendor-neutral, primary-source monitor auditing unauthenticated HL7 Da Vinci PDex Plan-Net conformance
-        across 24 major US health plans alongside a 2-county Florida ground-truth reconciliation against CMS NPPES V2,
-        PECOS Active Enrollment, and HHS-OIG LEIE.
+        and multi-workflow ePA scope transparency across 24 major US health plans, paired with a 2-county Florida
+        ground-truth reconciliation against CMS NPPES V2, PECOS Active Enrollment, and HHS-OIG LEIE.
       </p>
+
+      <div class="compliance-strip" id="compliance-countdown-strip" aria-label="CMS Regulatory Compliance Countdowns"></div>
+
       <div class="kpi-strip" id="kpi-strip" aria-live="polite"></div>
     </section>
 
@@ -143,7 +149,70 @@
       <div class="chart-frame" id="qhp-chart-container"></div>
     </section>
 
-    <!-- VIEW 03: 2-COUNTY GROUND TRUTH AUDIT -->
+    <!-- VIEW 03: ePA WORKFLOW & SCOPE DEPTH -->
+    <section class="view-panel" id="view-epa" role="tabpanel" aria-labelledby="tab-epa" hidden>
+      <div class="section-head">
+        <h2>CMS-0057-F Electronic Prior Authorization (ePA): Workflow &amp; Scope Depth Audit</h2>
+        <p class="section-sub" id="epa-methodology-note"></p>
+      </div>
+
+      <div class="epa-callout" role="note">
+        <strong>No Blanket "ePA Supported" Claims:</strong> Electronic prior authorization is not a single Yes/No toggle.
+        CMS-0057-F mandates four distinct FHIR API capabilities (<strong>CRD</strong>, <strong>DTR</strong>, <strong>PAS Submit</strong>, and <strong>PAS Updates/Push</strong>)
+        for <em>non-drug medical items &amp; services only</em> across MA, Medicaid, CHIP, and FFM QHP plans — explicitly excluding
+        Commercial ERISA plans and prescription drugs (<strong>NCPDP SCRIPT</strong>). Even when a payer publishes a FHIR gateway,
+        delegated UM vendors (EviCore, Carelon, Evolent, IPAs) frequently carve out radiology, oncology, cardiology, MSK, and DME.
+      </div>
+
+      <div class="kpi-strip spaced-top-sm" id="epa-kpi-strip"></div>
+
+      <div class="section-head spaced-top">
+        <h3>The 6 Distinct ePA Workflows</h3>
+      </div>
+      <div class="workflow-grid" id="epa-workflows-grid"></div>
+
+      <div class="section-head spaced-top">
+        <h3>By-Payer Multi-Workflow &amp; Plan / Specialty / CPT Disclosure Matrix (24 Health Plans)</h3>
+        <p class="section-sub">
+          Click any health plan row to inspect its primary-source documentation URL, mandated vs. exempt lines of business,
+          delegated UM carve-outs, and verification notes.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="epa-tier-filters" role="group" aria-label="Filter by ePA disclosure tier">
+          <button type="button" class="chip active" data-epa-tier="ALL">All 24 Payers</button>
+          <button type="button" class="chip" data-epa-tier="fhir_documented">FHIR ePA Docs Published</button>
+          <button type="button" class="chip" data-epa-tier="preview_documented">Preview / Coming Soon</button>
+          <button type="button" class="chip" data-epa-tier="delegated_only">Delegated UM Documented</button>
+          <button type="button" class="chip" data-epa-tier="undisclosed">Undisclosed Publicly</button>
+        </div>
+        <div class="filter-controls">
+          <input type="search" id="epa-search" class="input-search" placeholder="Filter payer or UM vendor…" aria-label="Filter ePA payers or UM vendors" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table epa-matrix-table" id="epa-matrix-table">
+          <thead>
+            <tr>
+              <th>Health Plan</th>
+              <th>CRD</th>
+              <th>DTR</th>
+              <th>PAS Submit</th>
+              <th>PAS Push/Upd</th>
+              <th>Rx (NCPDP)</th>
+              <th>Plan / LOB Scope (FHIR)</th>
+              <th>Specialty / CPT Disclosure</th>
+              <th>Delegated UM Carve-Outs</th>
+            </tr>
+          </thead>
+          <tbody id="epa-matrix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 04: 2-COUNTY GROUND TRUTH AUDIT -->
     <section class="view-panel" id="view-counties" role="tabpanel" aria-labelledby="tab-counties" hidden>
       <div class="section-head">
         <h2>2-County Ground-Truth Audit: Urban Metro vs. Rural HRSA HPSA (Florida)</h2>
@@ -364,6 +433,6 @@ GROUP BY county_name;</code></pre>
     </div>
   </div>
 
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </body>
 </html>

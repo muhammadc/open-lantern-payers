@@ -69,20 +69,35 @@ def run_ui_verification() -> None:
             href = page.locator("#payer-dossier a:has-text('Correct the Record')").get_attribute("href")
             assert href and "github.com/muhammadc/open-lantern-payers/issues/new" in href, f"Bad triage link: {href}"
 
+            # Verify 4 regulatory countdown cards & Federal Register / CMS links
+            cd_count = page.locator("#compliance-countdown-strip .countdown-card").count()
+            assert cd_count == 4, f"Expected 4 compliance countdown cards, got {cd_count}"
+            assert page.locator("#compliance-countdown-strip a[href*='federalregister.gov']").count() >= 2
+
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_scorecard_light.png"), full_page=False)
 
-            # Switch through all 5 views + verify zero overflow on each
+            # Switch through all remaining views + verify zero overflow on each
             for tab_id, shot_name in [
                 ("#tab-matrix", "desktop_02_matrix_light.png"),
-                ("#tab-counties", "desktop_03_counties_light.png"),
-                ("#tab-explorer", "desktop_04_explorer_light.png"),
-                ("#tab-opendata", "desktop_05_opendata_light.png"),
+                ("#tab-epa", "desktop_03_epa_light.png"),
+                ("#tab-counties", "desktop_04_counties_light.png"),
+                ("#tab-explorer", "desktop_05_explorer_light.png"),
+                ("#tab-opendata", "desktop_06_opendata_light.png"),
             ]:
                 page.click(tab_id)
                 page.wait_for_timeout(180)
                 ov = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
                 assert not ov, f"Desktop horizontal overflow on {tab_id}"
                 page.screenshot(path=str(SCREENSHOT_DIR / shot_name), full_page=False)
+
+            # Test ePA 6-workflow detail modal
+            page.click("#tab-epa")
+            page.wait_for_selector("#epa-matrix-tbody tr.clickable")
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 24
+            page.locator("#epa-matrix-tbody tr.clickable").first.click()
+            page.wait_for_selector("#modal-backdrop:not([hidden])")
+            assert "ePA Workflow & Scope Depth" in page.locator("#modal-title").inner_text()
+            page.click("#modal-close")
 
             # Test NPI Provenance Modal from Explorer
             page.click("#tab-explorer")
@@ -123,7 +138,7 @@ def run_ui_verification() -> None:
 
             mpage.goto(base_url, wait_until="networkidle")
             mpage.wait_for_selector("#scorecard-tbody tr.clickable")
-            for tab_id in ("#tab-scorecard", "#tab-matrix", "#tab-counties", "#tab-explorer", "#tab-opendata"):
+            for tab_id in ("#tab-scorecard", "#tab-matrix", "#tab-epa", "#tab-counties", "#tab-explorer", "#tab-opendata"):
                 mpage.click(tab_id)
                 mpage.wait_for_timeout(150)
                 sw, iw = mpage.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")

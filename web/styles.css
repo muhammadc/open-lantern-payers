@@ -204,9 +204,9 @@ code, pre, .mono {
   background: transparent;
   color: var(--ink-muted);
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: 0.83rem;
   font-weight: 600;
-  padding: 11px 14px;
+  padding: 10px 10px;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.15s ease, border-color 0.15s ease;
@@ -793,16 +793,237 @@ code, pre, .mono {
 
 .footer-links {
   display: flex;
+  align-items: center;
   gap: 16px;
   flex-wrap: wrap;
 }
 
+/* Compliance Countdown Strip */
+.compliance-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.countdown-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.countdown-card.urgent {
+  border-left-color: var(--a1-ink);
+}
+
+.countdown-card.upcoming {
+  border-left-color: var(--accent);
+}
+
+.countdown-card.proposed {
+  border-left-color: var(--a2-ink);
+}
+
+.countdown-card.in-effect {
+  border-left-color: var(--a3-ink);
+}
+
+.countdown-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.countdown-rule {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.countdown-date-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.countdown-card.urgent .countdown-date-pill {
+  background: var(--a1-bg);
+  color: var(--a1-ink);
+}
+
+.countdown-card.in-effect .countdown-date-pill {
+  background: var(--a3-bg);
+  color: var(--a3-ink);
+}
+
+.countdown-clock {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-clock-sub {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+.countdown-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.countdown-scope {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.countdown-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ePA Workflow & Scope Depth View */
+.epa-callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.spaced-top-sm {
+  margin-top: 16px;
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.workflow-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.workflow-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.workflow-card h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.workflow-std {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.workflow-role {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.epa-matrix-table th,
+.epa-matrix-table td {
+  padding: 9px 10px;
+  font-size: 0.8rem;
+}
+
+.wf-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.wf-doc { background: var(--a3-bg); color: var(--a3-ink); }
+.wf-preview { background: var(--a2-bg); color: var(--a2-ink); }
+.wf-partial { background: var(--a1-bg); color: var(--a1-ink); }
+.wf-rx { background: var(--accent-soft); color: var(--accent-ink); }
+.wf-none { background: var(--a0-bg); color: var(--a0-ink); }
+
+.dossier-epa-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 0.8rem;
+}
+
+.dossier-epa-title {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
 /* Responsive Breakpoints (Zero Overflow at 390x844) */
+@media (max-width: 1120px) {
+  .compliance-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 960px) {
   .split-layout,
   .county-compare-grid,
   .two-col-section,
-  .methodology-grid {
+  .methodology-grid,
+  .workflow-grid {
     grid-template-columns: 1fr;
   }
   .dossier-pane {
@@ -811,6 +1032,9 @@ code, pre, .mono {
 }
 
 @media (max-width: 600px) {
+  .compliance-strip {
+    grid-template-columns: 1fr;
+  }
   .container {
     padding: 0 14px;
   }

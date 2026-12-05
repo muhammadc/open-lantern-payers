@@ -1,0 +1,85 @@
+{
+  "as_of_note": "Authoritative federal regulatory compliance milestones and primary-source Federal Register / CMS.gov citations for US health plan interoperability and electronic prior authorization (ePA).",
+  "milestones": [
+    {
+      "id": "cms-0057-f-apis",
+      "rule_code": "CMS-0057-F",
+      "title": "4 Mandated FHIR APIs (Prior Auth, Provider Access, Payer-to-Payer, Patient Access+)",
+      "target_utc": "2027-01-01T00:00:00Z",
+      "deadline_label": "Jan 1, 2027",
+      "status_kind": "upcoming_urgent",
+      "cfr_citation": "89 FR 8758 · 42 CFR §§422.119, 422.121–122, 438.242; 45 CFR §§156.221–223",
+      "scope_summary": "Mandates Da Vinci CRD/DTR/PAS Prior Auth API, Provider Access API, Payer-to-Payer API, and expanded Patient Access API for MA, Medicaid, CHIP, and FFM QHP issuers. Non-drug medical items & services only (Commercial ERISA & Rx drugs excluded).",
+      "links": [
+        {
+          "label": "89 FR 8758 (Federal Register)",
+          "url": "https://www.federalregister.gov/documents/2024/02/08/2024-00895/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-advancing-interoperability"
+        },
+        {
+          "label": "CMS-0057-F Rule Page",
+          "url": "https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-prior-authorization-final-rule-cms-0057-f"
+        }
+      ]
+    },
+    {
+      "id": "cms-0057-f-metrics",
+      "rule_code": "CMS-0057-F",
+      "title": "Annual Public PA Metrics Reporting (2nd Cycle)",
+      "target_utc": "2027-03-31T23:59:59Z",
+      "deadline_label": "Mar 31, 2027",
+      "status_kind": "upcoming",
+      "cfr_citation": "89 FR 8758 · Annual Website Disclosure (72h urgent / 7d standard in effect Jan 1, 2026)",
+      "scope_summary": "Impacted payers must publish annual aggregated prior authorization metrics (approval, denial, appeal-overturn rates, and mean/median turnaround times) on a public website.",
+      "links": [
+        {
+          "label": "CMS-0057-F Fact Sheet",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f"
+        },
+        {
+          "label": "CMS PA API Workflow PDF",
+          "url": "https://www.cms.gov/files/document/prior-authorization-api-workflow-cms-0057-f.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cms-0062-p-drugs",
+      "rule_code": "CMS-0062-P / CY28 PI",
+      "title": "Proposed Drug ePA (Medical FHIR + Rx NCPDP) & Mandatory CY 2028 MIPS ePA",
+      "target_utc": "2027-10-01T00:00:00Z",
+      "deadline_label": "Oct 1, 2027 (Proposed)",
+      "status_kind": "proposed",
+      "cfr_citation": "91 FR 19890 (Proposed) · 45 CFR §170.215 (CRD 2.2.1 / DTR 2.2.0 / PAS 2.2.1 eff. Oct 1, 2026)",
+      "scope_summary": "Proposed extension of ePA to medical-benefit drugs via FHIR PA API & pharmacy-benefit drugs via NCPDP SCRIPT (pending final rule). Provider MIPS/Hospital PI ePA attestation is optional bonus in CY 2027 and mandatory Jan 1, 2028.",
+      "links": [
+        {
+          "label": "HL7 Da Vinci PAS IG",
+          "url": "https://build.fhir.org/ig/HL7/davinci-pas/"
+        },
+        {
+          "label": "CMS Interoperability Policies",
+          "url": "https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-prior-authorization-final-rule-cms-0057-f"
+        }
+      ]
+    },
+    {
+      "id": "cms-4208-f2-mpf",
+      "rule_code": "CMS-4208-F2 & 9115-F",
+      "title": "Provider Directory API & Medicare Plan Finder Daily Feed",
+      "target_utc": "2026-10-01T00:00:00Z",
+      "deadline_label": "In Effect (Oct 1, 2026)",
+      "status_kind": "in_effect",
+      "cfr_citation": "42 CFR §422.111(m) (CMS-4208-F2) · 85 FR 25510 / 42 CFR §422.120 (CMS-9115-F, Jul 2021)",
+      "scope_summary": "MA organizations must publish public Plan-Net / JSON directories for daily Medicare Plan Finder ingestion (eff. Oct 1, 2026) with 30-day updates & annual HPMS attestation; public Plan-Net APIs enforced since Jul 1, 2021.",
+      "links": [
+        {
+          "label": "CMS-4208-F2 (Federal Register)",
+          "url": "https://www.federalregister.gov/documents/2025/09/19/2025-18236/medicare-and-medicaid-programs-contract-year-2026-policy-and-technical-changes-to-the-medicare"
+        },
+        {
+          "label": "CMS-9115-F (85 FR 25510)",
+          "url": "https://www.federalregister.gov/documents/2020/05/01/2020-05050/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-and"
+        }
+      ]
+    }
+  ]
+}

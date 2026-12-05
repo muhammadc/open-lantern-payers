@@ -185,5 +185,8 @@ def test_gate5_stratified_audit_csv_and_exports() -> None:
     ds = json.loads(ds_path.read_text(encoding="utf-8"))
     assert ds["headline"]["total_payers_audited"] >= 20
     assert len(ds["explorer_records"]) >= 50
+    assert len(ds["regulatory_deadlines"]["milestones"]) >= 4
+    assert len(ds["epa_audit"]["workflows_catalog"]) == 6
+    assert all("epa_depth" in p and len(p["epa_depth"]["workflows"]) == 6 for p in ds["payers"])
     for exp in ("payer_plannet_scorecard.parquet", "county_cross_payer_discordance.parquet"):
         assert (EXPORTS_DIR / exp).exists()
