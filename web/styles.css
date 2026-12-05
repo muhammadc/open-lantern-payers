@@ -128,7 +128,7 @@ code, pre, .mono {
   padding: 0 24px;
 }
 
-/* Header & Navigation */
+/* Single-Row Header & Navigation */
 .site-header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -137,45 +137,45 @@ code, pre, .mono {
   z-index: 30;
 }
 
-.header-inner {
+.header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 12px;
-  padding-bottom: 10px;
+  min-height: 54px;
   flex-wrap: wrap;
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  flex-shrink: 0;
 }
+.brand:hover { text-decoration: none; }
 
 .brand-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 5px;
   background: var(--accent);
   color: var(--accent-on);
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.04em;
-  flex-shrink: 0;
 }
 
 .brand-title {
   font-family: var(--font-serif);
-  font-size: 1.16rem;
+  font-size: 1.08rem;
   font-weight: 700;
   letter-spacing: -0.015em;
-  line-height: 1.2;
 }
 
 .brand-sub {
@@ -183,26 +183,14 @@ code, pre, .mono {
   color: var(--ink-muted);
 }
 
-.brand-meta {
-  font-size: 0.74rem;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-}
-
-.header-actions {
+.header-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.primary-nav {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
 }
 
 .nav-tabs {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: thin;
 }
@@ -214,9 +202,9 @@ code, pre, .mono {
   background: transparent;
   color: var(--ink-muted);
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 10px 10px;
+  padding: 16px 12px 14px 12px;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.15s ease, border-color 0.15s ease;
@@ -229,6 +217,12 @@ code, pre, .mono {
 .nav-tab.active {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .tab-num {
@@ -996,36 +990,39 @@ code, pre, .mono {
   background: var(--accent-on);
 }
 
-.state-payers-bar {
-  margin-top: 14px;
-  padding-top: 14px;
+.state-results-wrap {
+  margin-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
 }
-.state-payers-bar:empty { display: none; }
-.state-payers-head { font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 8px; }
 
-.state-payer-chips {
+.state-results-head {
   display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   flex-wrap: wrap;
-  gap: 6px;
+  margin-bottom: 10px;
 }
 
-.state-payer-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-alt);
+.state-results-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
   color: var(--ink);
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
 }
-.state-payer-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
-.state-payer-chip.selected { border-color: var(--accent); background: var(--accent); color: var(--accent-on); }
-.state-payer-chip .chip-tag { font-family: var(--font-mono); font-size: 0.66rem; opacity: 0.78; }
+
+.state-results-sub {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.state-empty-hint {
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 12px 10px 4px 10px;
+}
 
 /* Compact Selected Payer Summary Card */
 .finder-summary-card {
@@ -1351,12 +1348,12 @@ code, pre, .mono {
 
 @media (max-width: 600px) {
   .container { padding: 0 14px; }
-  .exec-kpi-strip { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .finder-summary-metrics { grid-template-columns: 1fr; }
+  .header-bar { padding-top: 8px; gap: 6px; }
+  .header-nav { order: 3; width: 100%; border-top: 1px solid var(--border); }
+  .nav-tab { padding: 10px 10px 8px 10px; font-size: 0.8rem; }
   .us-tile-map { gap: 3px; }
   .us-tile { font-size: 0.58rem; border-radius: 3px; }
   .us-tile.has-regional::after { width: 3px; height: 3px; top: 2px; right: 2px; }
   .input-search, .input-select { width: 100%; }
-  .header-actions { width: 100%; justify-content: flex-start; }
   .dossier-kv, .county-stat-grid { grid-template-columns: 1fr; }
 }

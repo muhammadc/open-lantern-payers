@@ -57,9 +57,13 @@ def run_ui_verification() -> None:
             page.goto(base_url, wait_until="networkidle")
             page.wait_for_selector("#top-payers-tbody tr.clickable")
 
-            # Assert 3 focused provider compliance ribbon cells & Federal Register / CMS links
+            # Assert simplified 3-tab single-row header
+            assert page.locator(".nav-tab").count() == 3, "Expected simplified 3-tab navigation"
+            assert page.locator("#btn-geolocate").count() == 0, "Use My Location button should be removed"
+
+            # Assert 3 focused provider compliance ribbon cells & Federal Register links
             cd_count = page.locator("#compliance-countdown-strip .ribbon-cell").count()
-            assert cd_count == 3, f"Expected 3 focused compliance ribbon cells, got {cd_count}"
+            assert cd_count == 3, f"Expected 3 compliance ribbon cells, got {cd_count}"
             assert page.locator("#compliance-countdown-strip a[href*='federalregister.gov']").count() >= 2
 
             # Assert regulatory scope accordion expands cleanly
@@ -67,34 +71,14 @@ def run_ui_verification() -> None:
             assert page.locator("#reg-scope-drawer").evaluate("el => el.open") is True
             page.locator("#reg-scope-drawer summary").click()
 
-            # Assert geolocation button is removed
-            assert page.locator("#btn-geolocate").count() == 0, "Use My Location button should be removed"
-
-            # Assert Top Payers ePA Readiness loaded
+            # Assert Top Payers table loaded & zero horizontal overflow
             top_rows = page.locator("#top-payers-tbody tr.clickable").count()
             assert top_rows >= 10, f"Expected >=10 top payer rows, got {top_rows}"
-
-            # Assert all 6 nav tabs fit on one line without clipping at 1440px
-            nav_fit = page.evaluate(
-                "document.querySelector('.nav-tabs').scrollWidth <= document.querySelector('.nav-tabs').clientWidth"
-            )
-            assert nav_fit, "6 nav tabs overflowed horizontally at 1440px"
-
-            # Assert zero desktop horizontal overflow
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
 
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_light.png"), full_page=False)
 
-            # Test Slide-Over Executive Payer Drawer opens on Top Payers row click
-            page.locator("#top-payers-tbody tr.clickable").first.click()
-            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
-            assert page.locator("#drawer-title").inner_text().strip() != ""
-            assert page.locator("#payer-drawer details.drawer-section").count() == 4
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01c_payer_drawer.png"), full_page=False)
-            page.click("#drawer-close")
-            page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
-
-            # Assert 51 equal-square US map tiles with clean 2-letter labels only (no numbers inside tiles)
+            # Assert 51 equal-square US map tiles with clean 2-letter labels only
             tile_check = page.evaluate(
                 """() => {
                     const tiles = Array.from(document.querySelectorAll('#us-tile-map .us-tile'));
@@ -108,55 +92,53 @@ def run_ui_verification() -> None:
             )
             assert tile_check == {"count": 51, "allSquare": True, "cleanLabels": True}, f"Bad US tile map: {tile_check}"
 
-            # Test Find My Payer Typeahead (new regional payer: 'Premera')
-            page.locator("#find-payer-input").scroll_into_view_if_needed()
+            # Test clicking a state square (WA) loads FULL table of all WA payers (regional + national)
+            page.locator("#find-my-payer").scroll_into_view_if_needed()
+            page.click("#us-tile-map [data-tile-state='WA']")
+            page.wait_for_selector("#state-results-tbody tr.clickable")
+            wa_rows = page.locator("#state-results-tbody tr.clickable").count()
+            assert wa_rows >= 10, f"Expected full WA payer list (>=10 rows), got {wa_rows}"
+            wa_text = page.locator("#state-results-wrap").inner_text()
+            assert "Premera Blue Cross" in wa_text and "Regence" in wa_text and "UnitedHealthcare" in wa_text
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_state_table_wa.png"), full_page=False)
+
+            # Test clicking a state table row opens the Slide-Over Executive Payer Drawer
+            page.locator("#state-results-tbody tr.clickable").first.click()
+            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
+            assert page.locator("#drawer-title").inner_text().strip() != ""
+            assert page.locator("#payer-drawer details.drawer-section").count() == 4
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01c_payer_drawer.png"), full_page=False)
+            page.click("#drawer-close")
+            page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
+
+            # Test typeahead search opens drawer on Enter
             page.fill("#find-payer-input", "Premera")
             page.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer]")
-            assert "Premera Blue Cross" in page.locator("#find-payer-dropdown").inner_text()
             page.press("#find-payer-input", "Enter")
-            page.wait_for_timeout(120)
-            assert "Premera Blue Cross" in page.locator("#find-payer-result").inner_text()
+            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
+            assert "Premera Blue Cross" in page.locator("#drawer-title").inner_text()
+            page.click("#drawer-close")
 
-            # Test Geometric US Tile Map Click (click WA square -> selects Washington & shows Premera + Regence)
-            page.click("#us-tile-map [data-tile-state='WA']")
-            page.wait_for_timeout(180)
-            assert page.locator("#find-state-select").input_value() == "WA"
-            assert "Washington (WA)" in page.locator("#us-tile-callout").inner_text()
-            assert "Premera Blue Cross" in page.locator("#state-payers-bar").inner_text()
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_us_tile_map_wa.png"), full_page=False)
-
-            # Test My Payer Mix Watchlist tracking (auto-opens collapsible drawer)
-            page.click("#btn-result-track")
+            # Test tracking a payer from the state table auto-opens My Practice Payer Mix drawer
+            page.locator("#state-results-tbody [data-track-payer]").first.click()
             page.wait_for_timeout(120)
             assert page.locator("#watchlist-drawer").evaluate("el => el.open") is True
             assert page.locator("#my-payer-mix-body tbody tr").count() >= 1
 
-            # Switch through all remaining views + verify zero overflow
-            for tab_id, shot_name in [
-                ("#tab-epa", "desktop_02_epa_matrix_light.png"),
-                ("#tab-plannet", "desktop_03_plannet_light.png"),
-                ("#tab-counties", "desktop_04_counties_light.png"),
-                ("#tab-explorer", "desktop_05_explorer_light.png"),
-                ("#tab-opendata", "desktop_06_opendata_light.png"),
-            ]:
-                page.click(tab_id)
-                page.wait_for_timeout(180)
-                ov = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
-                assert not ov, f"Desktop horizontal overflow on {tab_id}"
-                page.screenshot(path=str(SCREENSHOT_DIR / shot_name), full_page=False)
-
-            # Verify Full ePA Matrix has 40 payers
-            page.click("#tab-epa")
+            # Test View 2: All 40 Payers
+            page.click("#tab-payers")
+            page.wait_for_timeout(150)
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == 40
+            assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02_all_payers.png"), full_page=False)
 
-            # Verify Plan-Net 40 payers & Correct the Record link in Plan-Net dossier
-            page.click("#tab-plannet")
-            assert page.locator("#scorecard-tbody tr.clickable").count() == 40
-            href = page.locator("#payer-dossier a:has-text('Correct the Record')").get_attribute("href")
-            assert href and "github.com/muhammadc/open-lantern-payers/issues/new" in href
+            # Test View 3: Research & Data (2-County Audit + NPI Explorer inside drawers)
+            page.click("#tab-research")
+            page.wait_for_timeout(150)
+            assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03_research.png"), full_page=False)
 
-            # Test NPI Provenance Modal from Explorer
-            page.click("#tab-explorer")
+            page.locator("#research-explorer-drawer summary").click()
             page.wait_for_selector("#explorer-tbody tr.clickable")
             page.locator("#explorer-tbody tr.clickable").first.click()
             page.wait_for_selector("#modal-backdrop:not([hidden])")
@@ -170,18 +152,18 @@ def run_ui_verification() -> None:
             assert "Correct the Record" in page.locator("#modal-title").inner_text()
             page.click("#modal-close")
 
-            # Test Dark Theme Toggle on Landing (Light -> Dark -> Light with computed style checks)
+            # Test Dark Theme Toggle on Landing
             page.click("#tab-readiness")
             bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             page.click("#btn-theme-toggle")
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
             page.evaluate("document.activeElement && document.activeElement.blur()")
-            page.wait_for_timeout(250)
+            page.wait_for_timeout(200)
             bg_dark = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert bg_dark != bg_light and bg_dark == "rgb(11, 17, 26)", f"Dark mode bg failed: {bg_dark}"
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_dark.png"), full_page=False)
             page.click("#btn-theme-toggle")
-            page.wait_for_timeout(150)
+            page.wait_for_timeout(120)
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
             assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(248, 249, 250)"
             ctx.close()
@@ -194,7 +176,7 @@ def run_ui_verification() -> None:
 
             mpage.goto(base_url, wait_until="networkidle")
             mpage.wait_for_selector("#top-payers-tbody tr.clickable")
-            for tab_id in ("#tab-readiness", "#tab-epa", "#tab-plannet", "#tab-counties", "#tab-explorer", "#tab-opendata"):
+            for tab_id in ("#tab-readiness", "#tab-payers", "#tab-research"):
                 mpage.click(tab_id)
                 mpage.wait_for_timeout(150)
                 sw, iw = mpage.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
@@ -202,7 +184,6 @@ def run_ui_verification() -> None:
             mpage.click("#tab-readiness")
             mpage.screenshot(path=str(SCREENSHOT_DIR / "mobile_390x844_readiness.png"), full_page=False)
 
-            # Verify ?correct=1 deep link opens Correct the Record modal
             mpage.goto(f"{base_url}/?correct=1", wait_until="networkidle")
             mpage.wait_for_selector("#modal-backdrop:not([hidden])")
             assert "Correct the Record" in mpage.locator("#modal-title").inner_text()
@@ -214,7 +195,7 @@ def run_ui_verification() -> None:
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
     assert not failed_requests, f"Failed requests: {failed_requests}"
-    print("[ui-verify] PASS — Provider ePA Landing, Find My Payer (typeahead + geolocation + watchlist), Desktop 1440x900 & Mobile 390x844 verified across all 6 views with zero errors and zero overflow.")
+    print("[ui-verify] PASS — Simplified 3-tab header, full state payer table on map click, slide-over drawer, Desktop 1440x900 & Mobile 390x844 verified with zero errors and zero overflow.")
 
 
 if __name__ == "__main__":
