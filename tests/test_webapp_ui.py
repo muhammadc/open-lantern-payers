@@ -57,8 +57,11 @@ def run_ui_verification() -> None:
             page.goto(base_url, wait_until="networkidle")
             page.wait_for_selector("#top-payers-tbody tr.clickable")
 
-            # Assert simplified 3-tab single-row header
+            # Assert simplified 3-tab single-row header, Lantern SVG icon, hero graphic & ONC Lantern links
             assert page.locator(".nav-tab").count() == 3, "Expected simplified 3-tab navigation"
+            assert page.locator(".brand-lantern svg").count() == 1, "Expected Open Lantern SVG mark"
+            assert page.locator(".hero-beacon-svg").count() == 1, "Expected hero Lantern beacon backdrop"
+            assert page.locator("a[href*='lantern.healthit.gov']").count() >= 2, "Expected ONC Lantern attribution links"
             assert page.locator("#btn-geolocate").count() == 0, "Use My Location button should be removed"
 
             # Assert 3 focused provider compliance ribbon cells (days only, no hours/minutes) & Federal Register links

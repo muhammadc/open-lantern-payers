@@ -1,4 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#0a4d5c"/>
-  <text x="32" y="42" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="700" letter-spacing="1">OL</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0a4d5c"/>
+  <!-- Handle arc -->
+  <path d="M24 16 C24 10.5 40 10.5 40 16" stroke="#b9eef4" stroke-width="3" stroke-linecap="round"/>
+  <!-- Top cap -->
+  <path d="M18 19 L46 19 L42 15 L22 15 Z" fill="#ffffff"/>
+  <!-- Lantern glass body frame -->
+  <rect x="20" y="21" width="24" height="26" rx="3" stroke="#ffffff" stroke-width="3" fill="#0f6477"/>
+  <!-- Inner vertical mullions -->
+  <line x1="27.5" y1="21" x2="27.5" y2="47" stroke="#8ad8e3" stroke-width="1.6" opacity="0.65"/>
+  <line x1="36.5" y1="21" x2="36.5" y2="47" stroke="#8ad8e3" stroke-width="1.6" opacity="0.65"/>
+  <!-- Warm glowing beacon flame -->
+  <circle cx="32" cy="34" r="6.5" fill="#fbbf4c" opacity="0.32"/>
+  <path d="M32 26.5 C35 30.5 36 33.5 36 36 C36 38.6 34.2 40.5 32 40.5 C29.8 40.5 28 38.6 28 36 C28 33.5 29 30.5 32 26.5 Z" fill="#fbbf4c"/>
+  <circle cx="32" cy="36.2" r="2" fill="#fff7e0"/>
+  <!-- Lantern base -->
+  <rect x="17" y="48" width="30" height="4.5" rx="2" fill="#ffffff"/>
 </svg>
