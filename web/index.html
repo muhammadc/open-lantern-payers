@@ -5,7 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Lantern for Payers — Public US Health Plan FHIR Plan-Net Telemetry</title>
   <meta name="description" content="Open-source, EHR-vendor-neutral primary-source telemetry monitor and 2-county ground-truth accuracy audit for public US Health Plan FHIR Plan-Net Provider Directory APIs under CMS-9115-F, CMS-4208-F2, and CMS-0057-F." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <script>
+    (function () {
+      var saved = null;
+      try {
+        saved = window.localStorage.getItem("olp-theme");
+      } catch (e) {}
+      var theme = "light";
+      if (saved === "dark" || saved === "light") {
+        theme = saved;
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        theme = "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -21,10 +36,7 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-ghost" id="btn-correct-header" title="Submit a payer endpoint correction via GitHub Issues">
-          Correct the Record
-        </button>
-        <button type="button" class="btn btn-outline" id="btn-theme-toggle" aria-label="Toggle light or dark theme">
+        <button type="button" class="btn btn-outline" id="btn-theme-toggle" aria-label="Toggle light or dark theme" aria-pressed="false">
           Dark Theme
         </button>
       </div>
@@ -336,7 +348,7 @@ GROUP BY county_name;</code></pre>
       <div class="footer-links">
         <a href="https://github.com/muhammadc/open-lantern-payers" target="_blank" rel="noopener">GitHub Repository</a>
         <a href="#opendata" id="footer-methodology-link">Methodology &amp; Provenance</a>
-        <a href="?correct=1" id="footer-correct-link">Correct the Record</a>
+        <a href="?correct=1" id="footer-correct-link" class="btn btn-outline btn-sm">Correct the Record</a>
       </div>
     </div>
   </footer>
@@ -352,6 +364,6 @@ GROUP BY county_name;</code></pre>
     </div>
   </div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 /* Open Lantern for Payers — Editorial Telemetry Design System (Light + Dark) */
 
 :root {
+  color-scheme: light;
   --bg: #f7f5f0;
   --surface: #ffffff;
   --surface-alt: #f0ede6;
@@ -9,6 +10,7 @@
   --border: #dfdbd2;
   --border-strong: #c8c2b6;
   --accent: #0f5e66;
+  --accent-on: #ffffff;
   --accent-soft: #e6f2f3;
   --accent-ink: #093d42;
 
@@ -29,7 +31,9 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-html[data-theme="dark"] {
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0f1318;
   --surface: #171d25;
   --surface-alt: #1e2631;
@@ -38,6 +42,7 @@ html[data-theme="dark"] {
   --border: #283342;
   --border-strong: #39485d;
   --accent: #3fb8c4;
+  --accent-on: #071e22;
   --accent-soft: #152b30;
   --accent-ink: #b9eef3;
 
@@ -145,7 +150,7 @@ code, pre, .mono {
   height: 36px;
   border-radius: 6px;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--accent-on);
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 14px;
@@ -242,7 +247,7 @@ code, pre, .mono {
 
 .btn-primary {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--accent-on);
 }
 .btn-primary:hover {
   opacity: 0.92;
@@ -397,7 +402,7 @@ code, pre, .mono {
 .chip.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--accent-on);
 }
 
 .result-count {

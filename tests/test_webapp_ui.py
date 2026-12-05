@@ -92,13 +92,27 @@ def run_ui_verification() -> None:
             assert "NPI " in page.locator("#modal-title").inner_text()
             page.click("#modal-close")
 
-            # Test Dark Theme Toggle on Scorecard
+            # Verify Correct the Record is in footer (not header) and opens modal
+            assert page.locator("#btn-correct-header").count() == 0, "Correct the Record should not be in header"
+            page.locator("#footer-correct-link").click()
+            page.wait_for_selector("#modal-backdrop:not([hidden])")
+            assert "Correct the Record" in page.locator("#modal-title").inner_text()
+            page.click("#modal-close")
+
+            # Test Dark Theme Toggle on Scorecard (Light -> Dark -> Light with computed style checks)
             page.click("#tab-scorecard")
+            bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             page.click("#btn-theme-toggle")
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
             page.evaluate("document.activeElement && document.activeElement.blur()")
             page.wait_for_timeout(250)
+            bg_dark = page.evaluate("getComputedStyle(document.body).backgroundColor")
+            assert bg_dark != bg_light and bg_dark == "rgb(15, 19, 24)", f"Dark mode bg failed: {bg_dark}"
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_scorecard_dark.png"), full_page=False)
+            page.click("#btn-theme-toggle")
+            page.wait_for_timeout(150)
+            assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
+            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(247, 245, 240)"
             ctx.close()
 
             # --- 2. Mobile 390x844 Zero-Overflow Verification ---
