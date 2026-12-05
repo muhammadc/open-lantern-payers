@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Lantern for Payers — Provider &amp; Health System ePA Readiness Monitor</title>
   <meta name="description" content="Provider, health system, and ambulatory-facing monitor to check if your key US health plans are ready for CMS-0057-F electronic prior authorization (CRD, DTR, PAS) alongside live FHIR Plan-Net telemetry and 2-county ground-truth directory audits." />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
   <script>
     (function () {
       var saved = null;
@@ -118,13 +118,13 @@
         </div>
       </section>
 
-      <!-- PART 2: FIND MY PAYER (TYPEAHEAD + GEOLOCATION + STATE DISCOVERY + RESULT DOSSIER) -->
+      <!-- PART 2: FIND MY PAYER (TYPEAHEAD + GEOMETRIC US TILE MAP + RESULT DOSSIER) -->
       <section class="landing-block spaced-top" id="find-my-payer" aria-labelledby="find-payer-heading">
         <div class="section-head">
-          <h2 id="find-payer-heading">2. Find My Payer — Search, Discover by Location &amp; Check ePA Depth</h2>
+          <h2 id="find-payer-heading">2. Find My Payer — Search or Click Your State on the Map</h2>
           <p class="section-sub">
-            Type any payer name, subsidiary brand (<em>Anthem, Ambetter, WellCare, Optum, BCBSIL, Sunshine, CVS</em>), delegated UM vendor
-            (<em>EviCore, Carelon, Evolent</em>), or use geolocation / state selection to see local plans operating in your market.
+            Type any health plan, subsidiary brand (<em>Anthem, Ambetter, WellCare, Optum, BCBSIL, Sunshine, CVS</em>), or delegated UM vendor
+            (<em>EviCore, Carelon, Evolent</em>) — or click any state square below to inspect the regional &amp; national plans active in that market.
           </p>
         </div>
 
@@ -148,14 +148,23 @@
             <select id="find-state-select" class="input-select finder-state-select" aria-label="Filter payers by US state">
               <option value="ALL">All US States (National)</option>
             </select>
-
-            <button type="button" class="btn btn-outline finder-geo-btn" id="btn-geolocate" title="Detect your US state locally in your browser (no location data leaves your device)">
-              Use My Location
-            </button>
           </div>
 
-          <div class="quick-state-row" id="quick-state-pills" role="group" aria-label="Quick state filter"></div>
-          <div class="geo-status-bar" id="geo-status-bar" aria-live="polite"></div>
+          <div class="us-tile-map-panel" id="us-tile-map-panel">
+            <div class="us-tile-header">
+              <div class="us-tile-legend" aria-label="Map legend">
+                <span class="legend-item"><span class="legend-swatch swatch-regional"></span> Regional + National Payers</span>
+                <span class="legend-item"><span class="legend-swatch swatch-national"></span> National Payers Active</span>
+                <span class="legend-item"><span class="legend-swatch swatch-selected"></span> Selected State</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-state">All US</button>
+            </div>
+            <div class="us-tile-callout" id="us-tile-callout" aria-live="polite">
+              Click any state square below to inspect monitored health plans operating in that market.
+            </div>
+            <div class="us-tile-map" id="us-tile-map" role="group" aria-label="Geometric US state tile map"></div>
+          </div>
+
           <div class="state-payers-bar" id="state-payers-bar" aria-live="polite"></div>
         </div>
 
@@ -535,6 +544,6 @@ GROUP BY county_name;</code></pre>
     </div>
   </div>
 
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>

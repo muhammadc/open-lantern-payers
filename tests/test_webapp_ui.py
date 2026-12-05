@@ -47,12 +47,8 @@ def run_ui_verification() -> None:
         with sync_playwright() as p:
             browser = p.chromium.launch()
 
-            # --- 1. Desktop 1440x900 Verification (with Geolocation mock for Miami, FL) ---
-            ctx = browser.new_context(
-                viewport={"width": 1440, "height": 900},
-                geolocation={"latitude": 25.7617, "longitude": -80.1918},
-                permissions=["geolocation"],
-            )
+            # --- 1. Desktop 1440x900 Verification ---
+            ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             page = ctx.new_page()
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
@@ -61,10 +57,13 @@ def run_ui_verification() -> None:
             page.goto(base_url, wait_until="networkidle")
             page.wait_for_selector("#top-payers-tbody tr.clickable")
 
-            # Assert 4 compliance countdown cards & Federal Register links
+            # Assert 3 focused provider compliance countdown cards & Federal Register / CMS links
             cd_count = page.locator("#compliance-countdown-strip .countdown-card").count()
-            assert cd_count == 4, f"Expected 4 compliance countdown cards, got {cd_count}"
+            assert cd_count == 3, f"Expected 3 focused compliance countdown cards, got {cd_count}"
             assert page.locator("#compliance-countdown-strip a[href*='federalregister.gov']").count() >= 2
+
+            # Assert geolocation button is removed
+            assert page.locator("#btn-geolocate").count() == 0, "Use My Location button should be removed"
 
             # Assert Top Payers ePA Readiness loaded
             top_rows = page.locator("#top-payers-tbody tr.clickable").count()
@@ -81,6 +80,20 @@ def run_ui_verification() -> None:
 
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_light.png"), full_page=False)
 
+            # Assert 51 equal-square US map tiles with clean 2-letter labels only (no numbers inside tiles)
+            tile_check = page.evaluate(
+                """() => {
+                    const tiles = Array.from(document.querySelectorAll('#us-tile-map .us-tile'));
+                    const allSquare = tiles.every(t => {
+                        const r = t.getBoundingClientRect();
+                        return r.width > 20 && Math.abs(r.width - r.height) <= 1.5;
+                    });
+                    const cleanLabels = tiles.every(t => /^[A-Z]{2}$/.test(t.textContent.trim()));
+                    return { count: tiles.length, allSquare, cleanLabels };
+                }"""
+            )
+            assert tile_check == {"count": 51, "allSquare": True, "cleanLabels": True}, f"Bad US tile map: {tile_check}"
+
             # Test Find My Payer Typeahead (brand alias search: 'Ambetter' -> Centene)
             page.locator("#find-payer-input").scroll_into_view_if_needed()
             page.fill("#find-payer-input", "Ambetter")
@@ -90,13 +103,13 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(120)
             assert "Centene" in page.locator("#find-payer-result").inner_text()
 
-            # Test Client-Side Geolocation ('Use My Location' -> Florida FL)
-            page.click("#btn-geolocate")
-            page.wait_for_timeout(200)
+            # Test Geometric US Tile Map Click (click FL square -> selects Florida & shows FL payers)
+            page.click("#us-tile-map [data-tile-state='FL']")
+            page.wait_for_timeout(180)
             assert page.locator("#find-state-select").input_value() == "FL"
-            assert "Florida (FL)" in page.locator("#geo-status-bar").inner_text()
+            assert "Florida (FL)" in page.locator("#us-tile-callout").inner_text()
             assert "Florida Blue" in page.locator("#state-payers-bar").inner_text()
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_find_payer_fl.png"), full_page=False)
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_us_tile_map_fl.png"), full_page=False)
 
             # Test My Payer Mix Watchlist tracking
             page.click("#btn-result-track")

@@ -3,26 +3,25 @@
 (function () {
   "use strict";
 
+  // Canonical 12x8 equal-square US tile grid coordinates: [code, name, col, row]
   const US_STATES = [
-    ["AL", "Alabama", 32.8, -86.8], ["AK", "Alaska", 64.0, -152.0], ["AZ", "Arizona", 34.3, -111.7],
-    ["AR", "Arkansas", 34.9, -92.4], ["CA", "California", 36.8, -119.4], ["CO", "Colorado", 39.0, -105.5],
-    ["CT", "Connecticut", 41.6, -72.7], ["DE", "Delaware", 39.0, -75.5], ["DC", "District of Columbia", 38.9, -77.0],
-    ["FL", "Florida", 27.8, -81.7], ["GA", "Georgia", 32.7, -83.4], ["HI", "Hawaii", 20.8, -156.3],
-    ["ID", "Idaho", 44.4, -114.6], ["IL", "Illinois", 40.0, -89.2], ["IN", "Indiana", 39.9, -86.3],
-    ["IA", "Iowa", 42.0, -93.5], ["KS", "Kansas", 38.5, -98.3], ["KY", "Kentucky", 37.5, -85.3],
-    ["LA", "Louisiana", 31.1, -92.0], ["ME", "Maine", 45.3, -69.2], ["MD", "Maryland", 39.0, -76.7],
-    ["MA", "Massachusetts", 42.3, -71.8], ["MI", "Michigan", 44.3, -85.4], ["MN", "Minnesota", 46.3, -94.3],
-    ["MS", "Mississippi", 32.7, -89.7], ["MO", "Missouri", 38.4, -92.5], ["MT", "Montana", 47.0, -109.6],
-    ["NE", "Nebraska", 41.5, -99.8], ["NV", "Nevada", 39.3, -116.6], ["NH", "New Hampshire", 43.7, -71.6],
-    ["NJ", "New Jersey", 40.1, -74.7], ["NM", "New Mexico", 34.4, -106.1], ["NY", "New York", 42.9, -75.5],
-    ["NC", "North Carolina", 35.5, -79.4], ["ND", "North Dakota", 47.4, -100.5], ["OH", "Ohio", 40.4, -82.8],
-    ["OK", "Oklahoma", 35.6, -97.5], ["OR", "Oregon", 43.9, -120.6], ["PA", "Pennsylvania", 40.9, -77.8],
-    ["RI", "Rhode Island", 41.7, -71.5], ["SC", "South Carolina", 33.9, -80.9], ["SD", "South Dakota", 44.4, -100.2],
-    ["TN", "Tennessee", 35.9, -86.4], ["TX", "Texas", 31.5, -99.3], ["UT", "Utah", 39.3, -111.7],
-    ["VT", "Vermont", 44.0, -72.7], ["VA", "Virginia", 37.5, -78.8], ["WA", "Washington", 47.4, -120.5],
-    ["WV", "West Virginia", 38.6, -80.6], ["WI", "Wisconsin", 44.6, -89.7], ["WY", "Wyoming", 43.0, -107.5],
+    ["AK", "Alaska", 1, 1], ["ME", "Maine", 12, 1],
+    ["VT", "Vermont", 11, 2], ["NH", "New Hampshire", 12, 2],
+    ["WA", "Washington", 2, 3], ["ID", "Idaho", 3, 3], ["MT", "Montana", 4, 3], ["ND", "North Dakota", 5, 3],
+    ["MN", "Minnesota", 6, 3], ["WI", "Wisconsin", 7, 3], ["MI", "Michigan", 9, 3], ["NY", "New York", 10, 3],
+    ["MA", "Massachusetts", 11, 3], ["RI", "Rhode Island", 12, 3],
+    ["OR", "Oregon", 2, 4], ["NV", "Nevada", 3, 4], ["WY", "Wyoming", 4, 4], ["SD", "South Dakota", 5, 4],
+    ["IA", "Iowa", 6, 4], ["IL", "Illinois", 7, 4], ["IN", "Indiana", 8, 4], ["OH", "Ohio", 9, 4],
+    ["PA", "Pennsylvania", 10, 4], ["NJ", "New Jersey", 11, 4], ["CT", "Connecticut", 12, 4],
+    ["CA", "California", 2, 5], ["UT", "Utah", 3, 5], ["CO", "Colorado", 4, 5], ["NE", "Nebraska", 5, 5],
+    ["MO", "Missouri", 6, 5], ["KY", "Kentucky", 7, 5], ["WV", "West Virginia", 8, 5], ["VA", "Virginia", 9, 5],
+    ["MD", "Maryland", 10, 5], ["DE", "Delaware", 11, 5],
+    ["AZ", "Arizona", 3, 6], ["NM", "New Mexico", 4, 6], ["KS", "Kansas", 5, 6], ["AR", "Arkansas", 6, 6],
+    ["TN", "Tennessee", 7, 6], ["NC", "North Carolina", 8, 6], ["SC", "South Carolina", 9, 6], ["DC", "District of Columbia", 10, 6],
+    ["OK", "Oklahoma", 5, 7], ["LA", "Louisiana", 6, 7], ["MS", "Mississippi", 7, 7], ["AL", "Alabama", 8, 7], ["GA", "Georgia", 9, 7],
+    ["HI", "Hawaii", 1, 8], ["TX", "Texas", 5, 8], ["FL", "Florida", 10, 8],
   ];
-  const QUICK_STATES = ["FL", "CA", "TX", "PA", "OH", "NC", "MI", "IL", "NY", "MN"];
+  const US_STATES_ALPHA = [...US_STATES].sort((a, b) => a[1].localeCompare(b[1]));
 
   const state = {
     data: null,
@@ -336,19 +335,60 @@
     return m ? m[1] : code;
   }
 
-  function findNearestUsState(lat, lon) {
-    let best = US_STATES[0];
-    let bestDist = Infinity;
-    for (const st of US_STATES) {
-      const dLat = lat - st[2];
-      const dLon = (lon - st[3]) * Math.cos((lat * Math.PI) / 180);
-      const d2 = dLat * dLat + dLon * dLon;
-      if (d2 < bestDist) {
-        bestDist = d2;
-        best = st;
-      }
+  function statePayerCounts(stCode) {
+    const all = state.data ? state.data.payers : [];
+    let regional = 0;
+    let national = 0;
+    for (const p of all) {
+      if (isRegionalMatch(p, stCode)) regional += 1;
+      else if (payerMatchesState(p, stCode)) national += 1;
     }
-    return { code: best[0], name: best[1] };
+    return { total: regional + national, regional, national };
+  }
+
+  function updateTileCallout(hoverCode = null) {
+    const el = $("#us-tile-callout");
+    if (!el || !state.data) return;
+    const target = hoverCode || (state.selectedState !== "ALL" ? state.selectedState : null);
+    if (!target) {
+      el.innerHTML = `Click any state square below to view monitored health plans active in that market.`;
+      return;
+    }
+    const counts = statePayerCounts(target);
+    const regionalText = counts.regional > 0 ? `${counts.regional} regional + ${counts.national} national` : `${counts.national} national plans`;
+    const verb = hoverCode && hoverCode !== state.selectedState ? "Click to filter:" : "Selected market:";
+    el.innerHTML = `${verb} <strong>${esc(stateNameFor(target))} (${esc(target)})</strong> — <strong>${counts.total}</strong> monitored payers (${regionalText}).`;
+  }
+
+  function renderUsTileMap() {
+    const mapEl = $("#us-tile-map");
+    if (!mapEl || !state.data) return;
+
+    mapEl.innerHTML = US_STATES.map(([code, name, col, row]) => {
+      const counts = statePayerCounts(code);
+      const cls = [
+        "us-tile",
+        counts.regional > 0 ? "has-regional" : "national-only",
+        state.selectedState === code ? "selected" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      const tip = `${name} (${code}) — ${counts.total} monitored payers (${counts.regional} regional, ${counts.national} national). Click to inspect.`;
+      return `<button type="button" class="${cls}" data-tile-state="${code}" style="grid-column:${col};grid-row:${row}" title="${esc(tip)}" aria-label="${esc(tip)}" aria-pressed="${state.selectedState === code}">${code}</button>`;
+    }).join("");
+
+    mapEl.querySelectorAll("[data-tile-state]").forEach((btn) => {
+      const st = btn.dataset.tileState;
+      btn.addEventListener("mouseenter", () => updateTileCallout(st));
+      btn.addEventListener("focus", () => updateTileCallout(st));
+      btn.addEventListener("mouseleave", () => updateTileCallout(null));
+      btn.addEventListener("blur", () => updateTileCallout(null));
+      btn.addEventListener("click", () => {
+        setSelectedState(state.selectedState === st ? "ALL" : st);
+      });
+    });
+
+    updateTileCallout(null);
   }
 
   function searchPayersTypeahead(query) {
@@ -447,51 +487,35 @@
         .join("");
     }
 
-    // Populate State Select & Quick State Pills
+    // Populate Alphabetical State Select
     const sel = $("#find-state-select");
     if (sel && sel.options.length <= 1) {
       sel.innerHTML =
         `<option value="ALL">All US States (National)</option>` +
-        US_STATES.map((s) => `<option value="${s[0]}">${s[1]} (${s[0]})</option>`).join("");
-    }
-    const quickWrap = $("#quick-state-pills");
-    if (quickWrap) {
-      quickWrap.innerHTML =
-        `<span class="quick-state-label">Quick market:</span>` +
-        `<button type="button" class="chip ${state.selectedState === "ALL" ? "active" : ""}" data-qstate="ALL">All US</button>` +
-        QUICK_STATES.map(
-          (st) =>
-            `<button type="button" class="chip ${state.selectedState === st ? "active" : ""}" data-qstate="${st}">${st}</button>`
-        ).join("");
-      quickWrap.querySelectorAll("[data-qstate]").forEach((btn) => {
-        btn.addEventListener("click", () => setSelectedState(btn.dataset.qstate));
-      });
+        US_STATES_ALPHA.map((s) => `<option value="${s[0]}">${s[1]} (${s[0]})</option>`).join("");
     }
 
+    renderUsTileMap();
     renderTopPayers();
     renderStateDiscovery();
     renderFinderResult();
     renderPayerMix();
   }
 
-  function setSelectedState(stCode, geoNote = "") {
+  function setSelectedState(stCode) {
     state.selectedState = stCode || "ALL";
     const sel = $("#find-state-select");
     if (sel) sel.value = state.selectedState;
-    $$("#quick-state-pills [data-qstate]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.qstate === state.selectedState);
-    });
-    const geoBar = $("#geo-status-bar");
-    if (geoBar) {
-      geoBar.textContent = geoNote;
-    }
+
     // If current selected payer doesn't operate in chosen state, switch to top local plan
     const cur = state.data.payers.find((p) => p.payer_id === state.selectedFinderPayerId);
     if (state.selectedState !== "ALL" && (!cur || !payerMatchesState(cur, state.selectedState))) {
-      const local = state.data.payers.find((p) => isRegionalMatch(p, state.selectedState)) ||
+      const local =
+        state.data.payers.find((p) => isRegionalMatch(p, state.selectedState)) ||
         state.data.payers.find((p) => payerMatchesState(p, state.selectedState));
       if (local) state.selectedFinderPayerId = local.payer_id;
     }
+    renderUsTileMap();
     renderTopPayers();
     renderStateDiscovery();
     renderFinderResult();
@@ -873,31 +897,6 @@
         togglePayerMix(btn.dataset.mixRemove);
       });
     });
-  }
-
-  function runBrowserGeolocation() {
-    const geoBar = $("#geo-status-bar");
-    if (!navigator.geolocation) {
-      if (geoBar) geoBar.textContent = "Browser geolocation is unavailable — choose your state from the dropdown or quick-market pills above.";
-      return;
-    }
-    if (geoBar) geoBar.textContent = "Detecting your US state locally in your browser (no coordinates leave your device)…";
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const nearest = findNearestUsState(pos.coords.latitude, pos.coords.longitude);
-        setSelectedState(
-          nearest.code,
-          `Detected ${nearest.name} (${nearest.code}) locally via browser geolocation — prioritizing regional plans & national payers active in ${nearest.code}.`
-        );
-      },
-      () => {
-        if (geoBar) {
-          geoBar.textContent =
-            "Location permission was declined or unavailable — pick your state from the dropdown or quick-market pills above.";
-        }
-      },
-      { timeout: 8000, maximumAge: 600000 }
-    );
   }
 
   function renderEpaView() {
@@ -1681,9 +1680,9 @@
       stateSel.addEventListener("change", (e) => setSelectedState(e.target.value));
     }
 
-    const geoBtn = $("#btn-geolocate");
-    if (geoBtn) {
-      geoBtn.addEventListener("click", runBrowserGeolocation);
+    const resetStateBtn = $("#btn-reset-state");
+    if (resetStateBtn) {
+      resetStateBtn.addEventListener("click", () => setSelectedState("ALL"));
     }
 
     const clearMixBtn = $("#btn-clear-mix");
