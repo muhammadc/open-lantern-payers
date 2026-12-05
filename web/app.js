@@ -270,39 +270,66 @@
     return `<span class="wf-badge ${cls}" title="${esc(title)}">${esc(label)}</span>`;
   }
 
-  function harveyBallSvg(status) {
-    if (status === "documented_ig") {
+  function harveyBallSvg(level) {
+    // 5-state McKinsey Harvey Ball: 0 (0%), 1 (25%), 2 (50%), 3 (75%), 4 (100%)
+    if (level >= 4) {
       return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="var(--a3-ink)" stroke="var(--a3-ink)" stroke-width="1.4"/></svg>`;
     }
-    if (status === "preview_hub" || status === "coming_soon") {
-      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--a2-ink)" stroke-width="1.4"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="var(--a2-ink)"/></svg>`;
+    if (level === 3) {
+      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--a3-ink)" stroke-width="1.4"/><path d="M8 8 L8 1.5 A6.5 6.5 0 1 1 1.5 8 Z" fill="var(--a3-ink)"/></svg>`;
     }
-    if (status === "partial_deferred") {
-      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--a1-ink)" stroke-width="1.4"/><path d="M8 8 L8 1.5 A6.5 6.5 0 0 1 14.5 8 Z" fill="var(--a1-ink)"/></svg>`;
+    if (level === 2) {
+      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--a3-ink)" stroke-width="1.4"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="var(--a3-ink)"/></svg>`;
+    }
+    if (level === 1) {
+      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--a2-ink)" stroke-width="1.4"/><path d="M8 8 L8 1.5 A6.5 6.5 0 0 1 14.5 8 Z" fill="var(--a2-ink)"/></svg>`;
     }
     return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--border-strong)" stroke-width="1.4"/></svg>`;
   }
 
   function wfMiniStrip(wf) {
     const w = wf || {};
-    const statusMeta = (s) => {
-      if (s === "documented_ig") return ["is-doc", "Public FHIR IG Docs Published"];
-      if (s === "preview_hub" || s === "coming_soon") return ["is-preview", "Preview / Coming Soon"];
-      if (s === "partial_deferred") return ["is-partial", "Partial / Deferred"];
-      return ["is-none", "Undisclosed Publicly"];
-    };
-    const items = [
-      ["CRD", w.crd],
-      ["DTR", w.dtr],
-      ["PAS", w.pas_submit],
-      ["Push", w.pas_updates_push],
-    ];
-    return `<div class="harvey-strip">${items
-      .map(([lbl, st]) => {
-        const [cls, desc] = statusMeta(st);
-        return `<span class="harvey-cell ${cls}" title="${lbl}: ${esc(desc)}">${harveyBallSvg(st)}<span class="harvey-lbl">${lbl}</span></span>`;
-      })
-      .join("")}</div>`;
+    const vals = [w.crd, w.dtr, w.pas_submit, w.pas_updates_push];
+    const docsCount = vals.filter((s) => s === "documented_ig").length;
+    const previewCount = vals.filter((s) => s === "preview_hub" || s === "coming_soon" || s === "partial_deferred").length;
+
+    let level = 0;
+    let cls = "is-empty";
+    let label = "0/4";
+    if (docsCount >= 4) {
+      level = 4;
+      cls = "is-full";
+      label = "4/4 Docs";
+    } else if (docsCount === 3) {
+      level = 3;
+      cls = "is-threeq";
+      label = "3/4 Docs";
+    } else if (docsCount === 2) {
+      level = 2;
+      cls = "is-half";
+      label = "2/4 Docs";
+    } else if (docsCount === 1) {
+      level = 1;
+      cls = "is-quarter";
+      label = "1/4 Docs";
+    } else if (previewCount > 0) {
+      level = 1;
+      cls = "is-quarter";
+      label = "Preview";
+    }
+
+    const fmtOne = (s) =>
+      s === "documented_ig"
+        ? "Docs Pub."
+        : s === "preview_hub"
+        ? "Preview"
+        : s === "coming_soon"
+        ? "Coming Soon"
+        : s === "partial_deferred"
+        ? "Deferred"
+        : "Undisclosed";
+    const tip = `CRD: ${fmtOne(w.crd)} · DTR: ${fmtOne(w.dtr)} · PAS Submit: ${fmtOne(w.pas_submit)} · PAS Push: ${fmtOne(w.pas_updates_push)}`;
+    return `<span class="harvey-single ${cls}" title="${esc(tip)}">${harveyBallSvg(level)}<span class="harvey-lbl">${label}</span></span>`;
   }
 
   function umTagsHtml(epa) {
@@ -619,10 +646,11 @@
     const legendEl = $("#harvey-legend-bar");
     if (legendEl) {
       legendEl.innerHTML =
-        `<span class="harvey-legend-item">${harveyBallSvg("documented_ig")} Public FHIR Docs</span>` +
-        `<span class="harvey-legend-item">${harveyBallSvg("coming_soon")} Preview / Coming Soon</span>` +
-        `<span class="harvey-legend-item">${harveyBallSvg("partial_deferred")} Partial / Deferred</span>` +
-        `<span class="harvey-legend-item">${harveyBallSvg("undisclosed")} Undisclosed Publicly</span>`;
+        `<span class="harvey-legend-item">${harveyBallSvg(4)} 4/4 Docs</span>` +
+        `<span class="harvey-legend-item">${harveyBallSvg(3)} 3/4 Docs</span>` +
+        `<span class="harvey-legend-item">${harveyBallSvg(2)} 2/4 Docs</span>` +
+        `<span class="harvey-legend-item">${harveyBallSvg(1)} Preview / 1/4</span>` +
+        `<span class="harvey-legend-item">${harveyBallSvg(0)} 0/4 Undisclosed</span>`;
     }
 
     const explainerEl = $("#epa-explainer-body");
@@ -710,9 +738,9 @@
     const tracked = state.payerMix.includes(p.payer_id);
     const isLocal = localStateCode && isRegionalMatch(p, localStateCode);
     const localTag = isLocal
-      ? ` <span class="badge badge-a3">${esc(localStateCode)} Local</span>`
+      ? ` <span class="badge badge-a3">${esc(localStateCode)}</span>`
       : localStateCode
-      ? ` <span class="badge badge-a0">National</span>`
+      ? ` <span class="badge badge-a0">Nat</span>`
       : "";
     const latCell = includeLatency
       ? `<td class="num mono">${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"}</td>`
@@ -754,7 +782,18 @@
     const st = state.selectedState;
 
     if (st === "ALL") {
-      wrap.innerHTML = `<div class="state-empty-hint">Click any state square above to load the full list of regional and national health plans active in that state.</div>`;
+      const quickStates = ["CA", "TX", "FL", "NY", "WA", "MA", "PA", "IL"];
+      wrap.innerHTML = `
+        <div class="state-empty-box">
+          <div class="state-results-title">Select a State on the Map</div>
+          <div>Click any state square on the left to load the full list of regional and national health plans active in that state.</div>
+          <div class="quick-state-pills">
+            ${quickStates.map((code) => `<button type="button" class="btn btn-outline btn-sm" data-quick-state="${code}">${code}</button>`).join("")}
+          </div>
+        </div>`;
+      wrap.querySelectorAll("[data-quick-state]").forEach((btn) => {
+        btn.addEventListener("click", () => setSelectedState(btn.dataset.quickState));
+      });
       return;
     }
 
@@ -769,29 +808,52 @@
     const regionalCount = matching.filter((p) => isRegionalMatch(p, st)).length;
     const nationalCount = matching.length - regionalCount;
     const qhpRow = ((state.data.federal_context || {}).qhp_mr_puf_by_state || []).find((r) => r.state === st);
-    const qhpNote = qhpRow ? ` · ${fmtInt(qhpRow.unique_issuers)} PY2027 ACA QHP issuers` : "";
+    const qhpNote = qhpRow ? ` · ${fmtInt(qhpRow.unique_issuers)} ACA QHP issuers` : "";
 
     wrap.innerHTML = `
       <div class="state-results-head">
         <div>
-          <div class="state-results-title">${matching.length} Health Plans in ${esc(stateNameFor(st))} (${esc(st)})</div>
-          <div class="state-results-sub">${regionalCount} regional + ${nationalCount} national plans${qhpNote} · Click any row for full ePA readiness details.</div>
+          <div class="state-results-title">${matching.length} Payers in ${esc(stateNameFor(st))} (${esc(st)})</div>
+          <div class="state-results-sub">${regionalCount} regional + ${nationalCount} national${qhpNote} · Click any row for full dossier</div>
         </div>
       </div>
-      <div class="table-wrap">
+      <div class="state-list-scroll">
         <table class="data-table exec-table" id="state-results-table">
           <thead>
             <tr>
               <th>Health Plan</th>
-              <th>CMS-0057-F Workflows</th>
-              <th>FHIR Scope</th>
-              <th>Delegated UM</th>
+              <th>ePA</th>
               <th>Plan-Net</th>
               <th class="num">Mix</th>
             </tr>
           </thead>
           <tbody id="state-results-tbody">
-            ${matching.map((p) => renderPayerRow(p, st, false)).join("")}
+            ${matching
+              .map((p) => {
+                const epa = p.epa_depth || {};
+                const wf = epa.workflows || {};
+                const tracked = state.payerMix.includes(p.payer_id);
+                const isLocal = isRegionalMatch(p, st);
+                const tag = isLocal
+                  ? `<span class="badge badge-a3">${esc(st)}</span>`
+                  : `<span class="badge badge-a0">Nat</span>`;
+                const umShort = (epa.delegated_um_short || []).filter((x) => x !== "Undisclosed").join(", ");
+                return `
+                <tr class="clickable" data-payer-row="${esc(p.payer_id)}">
+                  <td>
+                    <div class="payer-name-cell">${esc(p.display_name)} ${tag}</div>
+                    ${umShort ? `<div class="payer-seg-sub">UM: ${esc(umShort)}</div>` : ""}
+                  </td>
+                  <td>${wfMiniStrip(wf)}</td>
+                  <td>${postureBadge(p.access_posture)}</td>
+                  <td class="num">
+                    <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" data-track-payer="${esc(p.payer_id)}">
+                      ${tracked ? "✓" : "+"}
+                    </button>
+                  </td>
+                </tr>`;
+              })
+              .join("")}
           </tbody>
         </table>
       </div>

@@ -7,7 +7,7 @@
   <meta name="description" content="Provider and health system monitor tracking US health plan readiness for CMS-0057-F electronic prior authorization (CRD, DTR, PAS) and live public FHIR Plan-Net APIs." />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
   <script>
     (function () {
       var saved = null;
@@ -75,7 +75,7 @@
       </details>
     </section>
 
-    <!-- VIEW 1: ePA READINESS (TOP PAYERS + FIND MY PAYER WITH STATE MAP) -->
+    <!-- VIEW 1: ePA READINESS (TOP PAYERS + FIND MY PAYER WITH 50/50 MAP & LIST) -->
     <section class="view-panel active" id="view-readiness" role="tabpanel" aria-labelledby="tab-readiness">
       <!-- SECTION 1: TOP HEALTH PLANS -->
       <section class="landing-block" id="top-payers-section" aria-labelledby="top-payers-heading">
@@ -105,7 +105,7 @@
             <thead>
               <tr>
                 <th>Health Plan</th>
-                <th>CMS-0057-F Workflows</th>
+                <th>ePA Readiness</th>
                 <th>FHIR Scope</th>
                 <th>Delegated UM</th>
                 <th>Plan-Net</th>
@@ -117,54 +117,57 @@
         </div>
       </section>
 
-      <!-- SECTION 2: FIND MY PAYER (SEARCH + 51-SQUARE US MAP + FULL STATE PAYER TABLE) -->
+      <!-- SECTION 2: FIND MY PAYER (50% US MAP LEFT + 50% FULL STATE PAYER LIST RIGHT) -->
       <section class="landing-block spaced-top-lg" id="find-my-payer" aria-labelledby="find-payer-heading">
         <div class="section-head">
           <h2 id="find-payer-heading">Find My Payer</h2>
           <p class="section-sub">
-            Search by health plan, brand (<em>Anthem, Ambetter, Premera, Horizon</em>), or UM vendor — or click any state square to load every monitored payer in that state.
+            Search by health plan, brand, or UM vendor — or click any state square on the left to load every monitored payer in that state on the right.
           </p>
         </div>
 
-        <div class="finder-card">
-          <div class="finder-controls">
-            <div class="typeahead-wrap">
-              <label for="find-payer-input" class="sr-only">Search for your health plan</label>
-              <input
-                type="search"
-                id="find-payer-input"
-                class="finder-input"
-                autocomplete="off"
-                placeholder="Search payer, brand, state, or UM vendor (e.g. Anthem, Premera, WA, EviCore)…"
-                aria-autocomplete="list"
-                aria-controls="find-payer-dropdown"
-                aria-expanded="false"
-              />
-              <div class="typeahead-dropdown" id="find-payer-dropdown" role="listbox" hidden></div>
-            </div>
-
-            <select id="find-state-select" class="input-select finder-state-select" aria-label="Filter payers by US state">
-              <option value="ALL">All US States</option>
-            </select>
-          </div>
-
-          <div class="us-tile-map-panel" id="us-tile-map-panel">
-            <div class="us-tile-header">
-              <div class="us-tile-legend" aria-label="Map legend">
-                <span class="legend-item"><span class="legend-swatch swatch-regional"></span> Regional + National</span>
-                <span class="legend-item"><span class="legend-swatch swatch-national"></span> National Plans</span>
-                <span class="legend-item"><span class="legend-swatch swatch-selected"></span> Selected</span>
+        <div class="finder-split">
+          <!-- LEFT 1/2: SEARCH + GEOMETRIC US TILE MAP -->
+          <div class="finder-card finder-map-pane">
+            <div class="finder-controls">
+              <div class="typeahead-wrap">
+                <label for="find-payer-input" class="sr-only">Search for your health plan</label>
+                <input
+                  type="search"
+                  id="find-payer-input"
+                  class="finder-input"
+                  autocomplete="off"
+                  placeholder="Search payer, brand, or UM (e.g. Anthem, Premera, EviCore)…"
+                  aria-autocomplete="list"
+                  aria-controls="find-payer-dropdown"
+                  aria-expanded="false"
+                />
+                <div class="typeahead-dropdown" id="find-payer-dropdown" role="listbox" hidden></div>
               </div>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-state">Reset</button>
+
+              <select id="find-state-select" class="input-select finder-state-select" aria-label="Filter payers by US state">
+                <option value="ALL">All US States</option>
+              </select>
             </div>
-            <div class="us-tile-callout" id="us-tile-callout" aria-live="polite">
-              Click any state square to load all monitored health plans operating in that market.
+
+            <div class="us-tile-map-panel" id="us-tile-map-panel">
+              <div class="us-tile-header">
+                <div class="us-tile-legend" aria-label="Map legend">
+                  <span class="legend-item"><span class="legend-swatch swatch-regional"></span> Regional + National</span>
+                  <span class="legend-item"><span class="legend-swatch swatch-national"></span> National</span>
+                  <span class="legend-item"><span class="legend-swatch swatch-selected"></span> Selected</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-state">Reset</button>
+              </div>
+              <div class="us-tile-callout" id="us-tile-callout" aria-live="polite">
+                Click any state square to view every monitored health plan in that market.
+              </div>
+              <div class="us-tile-map" id="us-tile-map" role="group" aria-label="Geometric US state tile map"></div>
             </div>
-            <div class="us-tile-map" id="us-tile-map" role="group" aria-label="Geometric US state tile map"></div>
           </div>
 
-          <!-- FULL LIST OF PAYERS FOR SELECTED STATE (OR SEARCH PROMPT) -->
-          <div class="state-results-wrap" id="state-results-wrap" aria-live="polite"></div>
+          <!-- RIGHT 1/2: FULL LIST OF PAYERS FOR SELECTED STATE -->
+          <div class="finder-card finder-list-pane" id="state-results-wrap" aria-live="polite"></div>
         </div>
 
         <!-- COLLAPSIBLE PRACTICE PAYER MIX WATCHLIST -->
@@ -216,7 +219,7 @@
           <thead>
             <tr>
               <th>Health Plan</th>
-              <th>CMS-0057-F Workflows</th>
+              <th>ePA Readiness</th>
               <th>FHIR Scope</th>
               <th>Delegated UM</th>
               <th>Plan-Net</th>
@@ -496,6 +499,6 @@ ORDER BY access_posture DESC, plannet_resources_declared DESC;</code></pre>
     </div>
   </div>
 
-  <script src="app.js?v=8" defer></script>
+  <script src="app.js?v=9" defer></script>
 </body>
 </html>

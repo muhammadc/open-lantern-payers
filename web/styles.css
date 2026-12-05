@@ -702,39 +702,33 @@ code, pre, .mono {
 .wf-rx { background: var(--accent-soft); color: var(--accent-ink); }
 .wf-none { background: var(--a0-bg); color: var(--a0-ink); }
 
-/* McKinsey Harvey Balls for 4 CMS-0057-F Workflows */
-.harvey-strip {
+/* McKinsey Composite Harvey Ball (1 per Payer across 4 CMS-0057-F Workflows) */
+.harvey-single {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
-  flex-wrap: nowrap;
-}
-
-.harvey-cell {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  gap: 7px;
   white-space: nowrap;
 }
 
 .harvey-svg {
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
   display: block;
   flex-shrink: 0;
 }
 
 .harvey-lbl {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--ink-muted);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
-.harvey-cell.is-doc .harvey-lbl { color: var(--a3-ink); font-weight: 700; }
-.harvey-cell.is-preview .harvey-lbl { color: var(--a2-ink); font-weight: 700; }
-.harvey-cell.is-partial .harvey-lbl { color: var(--a1-ink); font-weight: 700; }
+.harvey-single.is-full .harvey-lbl,
+.harvey-single.is-threeq .harvey-lbl,
+.harvey-single.is-half .harvey-lbl { color: var(--a3-ink); font-weight: 700; }
+.harvey-single.is-quarter .harvey-lbl { color: var(--a2-ink); font-weight: 700; }
 
 .harvey-legend-bar {
   display: flex;
@@ -919,19 +913,32 @@ code, pre, .mono {
   color: var(--accent-ink);
 }
 
-/* Find My Payer Card & Geometric Equal-Square US Tile Map */
+/* Find My Payer: 50% US Tile Map Left + 50% State Payer List Right */
+.finder-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
 .finder-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px 22px;
+  padding: 18px 20px;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.finder-list-pane {
+  display: flex;
+  flex-direction: column;
 }
 
 .finder-controls {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  gap: 8px;
   align-items: stretch;
 }
 
@@ -943,8 +950,8 @@ code, pre, .mono {
 .finder-input {
   width: 100%;
   font-family: var(--font-sans);
-  font-size: 0.94rem;
-  padding: 10px 14px;
+  font-size: 0.88rem;
+  padding: 9px 12px;
   border-radius: 5px;
   border: 1px solid var(--border-strong);
   background: var(--bg);
@@ -989,8 +996,8 @@ code, pre, .mono {
 .typeahead-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
 .us-tile-map-panel {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 14px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 
@@ -998,30 +1005,30 @@ code, pre, .mono {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .us-tile-legend {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   color: var(--ink-muted);
 }
 
-.legend-item { display: inline-flex; align-items: center; gap: 6px; }
-.legend-swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; border: 1px solid var(--border-strong); }
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; border: 1px solid var(--border-strong); }
 .swatch-regional { background: var(--accent-soft); border-color: var(--accent); }
 .swatch-national { background: var(--surface-alt); border-color: var(--border-strong); }
 .swatch-selected { background: var(--accent); border-color: var(--accent); }
 
 .us-tile-callout {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--ink-muted);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   min-height: 1.3em;
 }
 .us-tile-callout strong { color: var(--ink); }
@@ -1029,9 +1036,9 @@ code, pre, .mono {
 .us-tile-map {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 6px;
-  max-width: 660px;
-  margin: 0 auto 4px auto;
+  gap: 5px;
+  width: 100%;
+  margin: 0 auto 2px auto;
 }
 
 .us-tile {
@@ -1045,9 +1052,9 @@ code, pre, .mono {
   background: var(--surface-alt);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1064,8 +1071,8 @@ code, pre, .mono {
 .us-tile.has-regional::after {
   content: "";
   position: absolute;
-  top: 4px;
-  right: 4px;
+  top: 3px;
+  right: 3px;
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -1091,38 +1098,61 @@ code, pre, .mono {
   background: var(--accent-on);
 }
 
-.state-results-wrap {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-
 .state-results-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
 }
 
 .state-results-title {
   font-family: var(--font-serif);
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--ink);
 }
 
 .state-results-sub {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--ink-muted);
+  margin-top: 2px;
 }
 
-.state-empty-hint {
-  font-size: 0.83rem;
-  color: var(--ink-muted);
+.state-list-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.state-list-scroll .data-table th,
+.state-list-scroll .data-table td {
+  padding: 9px 10px;
+  font-size: 0.81rem;
+}
+
+.state-empty-box {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 12px 10px 4px 10px;
+  padding: 28px 18px;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  gap: 12px;
+}
+
+.quick-state-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
 }
 
 /* Compact Selected Payer Summary Card */
@@ -1439,7 +1469,7 @@ code, pre, .mono {
 }
 
 @media (max-width: 960px) {
-  .split-layout, .county-compare-grid, .two-col-section, .methodology-grid { grid-template-columns: 1fr; }
+  .split-layout, .finder-split, .county-compare-grid, .two-col-section, .methodology-grid { grid-template-columns: 1fr; }
   .finder-controls { grid-template-columns: 1fr; }
   .dossier-pane { position: static; }
   .compliance-ribbon { grid-template-columns: 1fr; }

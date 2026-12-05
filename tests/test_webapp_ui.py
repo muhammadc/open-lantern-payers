@@ -72,9 +72,11 @@ def run_ui_verification() -> None:
             ico_status = page.evaluate("fetch('favicon.ico').then(r => r.status)")
             assert ico_status == 200, f"favicon.ico failed: HTTP {ico_status}"
 
-            # Assert Harvey Balls & legend rendered + ePA workflow explainer expands cleanly
-            assert page.locator("#top-payers-tbody svg.harvey-svg").count() >= 40
-            assert page.locator("#harvey-legend-bar svg.harvey-svg").count() == 4
+            # Assert 1 Harvey Ball per payer row + 5-level Harvey legend + ePA workflow explainer
+            top_rows = page.locator("#top-payers-tbody tr.clickable").count()
+            assert top_rows >= 10, f"Expected >=10 top payer rows, got {top_rows}"
+            assert page.locator("#top-payers-tbody svg.harvey-svg").count() == top_rows, "Expected exactly 1 Harvey Ball per payer row"
+            assert page.locator("#harvey-legend-bar svg.harvey-svg").count() == 5
             page.locator("#epa-explainer-drawer summary").click()
             assert page.locator("#epa-explainer-drawer").evaluate("el => el.open") is True
             assert page.locator("#epa-explainer-body .explainer-step").count() == 4
@@ -86,9 +88,7 @@ def run_ui_verification() -> None:
             assert page.locator("#reg-scope-drawer").evaluate("el => el.open") is True
             page.locator("#reg-scope-drawer summary").click()
 
-            # Assert Top Payers table loaded & zero horizontal overflow
-            top_rows = page.locator("#top-payers-tbody tr.clickable").count()
-            assert top_rows >= 10, f"Expected >=10 top payer rows, got {top_rows}"
+            # Assert zero horizontal overflow
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
 
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_light.png"), full_page=False)
@@ -107,12 +107,26 @@ def run_ui_verification() -> None:
             )
             assert tile_check == {"count": 51, "allSquare": True, "cleanLabels": True}, f"Bad US tile map: {tile_check}"
 
-            # Test clicking a state square (WA) loads FULL table of all WA payers (regional + national)
+            # Assert 50/50 split: map on left half, payer list on right half
+            split_check = page.evaluate(
+                """() => {
+                    const left = document.querySelector('.finder-map-pane').getBoundingClientRect();
+                    const right = document.querySelector('.finder-list-pane').getBoundingClientRect();
+                    return {
+                        sideBySide: Math.abs(left.top - right.top) <= 2 && right.left > left.left + 100,
+                        equalWidth: Math.abs(left.width - right.width) <= 4,
+                    };
+                }"""
+            )
+            assert split_check == {"sideBySide": True, "equalWidth": True}, f"Expected 50/50 split: {split_check}"
+
+            # Test clicking a state square (WA) loads FULL table of all WA payers on the right half
             page.locator("#find-my-payer").scroll_into_view_if_needed()
             page.click("#us-tile-map [data-tile-state='WA']")
             page.wait_for_selector("#state-results-tbody tr.clickable")
             wa_rows = page.locator("#state-results-tbody tr.clickable").count()
             assert wa_rows >= 10, f"Expected full WA payer list (>=10 rows), got {wa_rows}"
+            assert page.locator("#state-results-tbody svg.harvey-svg").count() == wa_rows
             wa_text = page.locator("#state-results-wrap").inner_text()
             assert "Premera Blue Cross" in wa_text and "Regence" in wa_text and "UnitedHealthcare" in wa_text
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_state_table_wa.png"), full_page=False)
