@@ -91,6 +91,10 @@
         "Oxford Health",
         "AARP MedicareComplete",
         "UnitedHealthcare Community Plan"
+      ],
+      "delegated_um_short": [
+        "Optum UM",
+        "EviCore (Select)"
       ]
     },
     "aetna": {
@@ -132,6 +136,10 @@
         "Aetna Medicare",
         "Meritain",
         "EviCore"
+      ],
+      "delegated_um_short": [
+        "EviCore",
+        "CVS Caremark (Rx)"
       ]
     },
     "caresource": {
@@ -174,6 +182,9 @@
         "CareSource",
         "CareSource PASSE",
         "MyCare Ohio"
+      ],
+      "delegated_um_short": [
+        "State Carve-Outs"
       ]
     },
     "bcbs-nc": {
@@ -213,6 +224,9 @@
         "BCBS North Carolina",
         "Healthy Blue NC",
         "Carelon"
+      ],
+      "delegated_um_short": [
+        "Carelon (Rehab/Spec)"
       ]
     },
     "cigna": {
@@ -251,6 +265,9 @@
         "Express Scripts",
         "EviCore",
         "Cigna Healthcare"
+      ],
+      "delegated_um_short": [
+        "EviCore (DME/Onc/Rad)"
       ]
     },
     "humana": {
@@ -289,6 +306,9 @@
         "CenterWell",
         "Evolent",
         "New Century Health"
+      ],
+      "delegated_um_short": [
+        "Evolent (Onc/RadOnc)"
       ]
     },
     "elevance-anthem": {
@@ -352,6 +372,10 @@
         "Carelon",
         "BCBS Georgia",
         "Anthem Blue Cross"
+      ],
+      "delegated_um_short": [
+        "Carelon MBM",
+        "Carelon Post-Acute"
       ]
     },
     "devoted-health": {
@@ -413,6 +437,9 @@
         "Devoted",
         "Devoted Health",
         "Devoted Medicare"
+      ],
+      "delegated_um_short": [
+        "Liberty Dental"
       ]
     },
     "hcsc": {
@@ -460,6 +487,10 @@
         "BCBS New Mexico",
         "BCBS Montana",
         "Carelon"
+      ],
+      "delegated_um_short": [
+        "Carelon",
+        "Availity"
       ]
     },
     "bcbs-mi": {
@@ -499,6 +530,9 @@
         "Blue Care Network",
         "BCN Advantage",
         "Medicare Plus Blue"
+      ],
+      "delegated_um_short": [
+        "Carelon MBM"
       ]
     },
     "florida-blue": {
@@ -537,6 +571,10 @@
         "BCBS Florida",
         "GuideWell",
         "Truli for Health"
+      ],
+      "delegated_um_short": [
+        "Carelon",
+        "Availity ICR"
       ]
     },
     "highmark": {
@@ -580,6 +618,9 @@
         "BCBS Western NY",
         "BCBS Delaware",
         "BCBS West Virginia"
+      ],
+      "delegated_um_short": [
+        "Availity / Regional"
       ]
     },
     "centene": {
@@ -622,6 +663,9 @@
         "Buckeye Health",
         "Health Net",
         "Fidelis Care"
+      ],
+      "delegated_um_short": [
+        "Multi-Brand State UM"
       ]
     },
     "molina": {
@@ -675,6 +719,9 @@
         "Molina",
         "Molina Healthcare",
         "Passport Health Plan"
+      ],
+      "delegated_um_short": [
+        "State Plan Matrices"
       ]
     },
     "kaiser-permanente": {
@@ -721,6 +768,9 @@
         "Kaiser Permanente",
         "KP",
         "Kaiser Foundation Health Plan"
+      ],
+      "delegated_um_short": [
+        "Integrated Group UM"
       ]
     },
     "bcbs-mn": {
@@ -757,6 +807,9 @@
         "BCBS Minnesota",
         "BCBSMN",
         "Blue Plus"
+      ],
+      "delegated_um_short": [
+        "Undisclosed"
       ]
     },
     "christus-health-plan": {
@@ -795,6 +848,9 @@
         "CHRISTUS",
         "CHRISTUS Health Plan",
         "USFHP"
+      ],
+      "delegated_um_short": [
+        "Undisclosed"
       ]
     },
     "ibx": {
@@ -834,6 +890,9 @@
         "Independence Blue Cross",
         "Keystone Health Plan East",
         "AmeriHealth"
+      ],
+      "delegated_um_short": [
+        "Regional Specialty UM"
       ]
     },
     "st-lukes-health-plan": {
@@ -871,6 +930,9 @@
         "St. Lukes",
         "St Luke Health Plan",
         "Saint Lukes Idaho"
+      ],
+      "delegated_um_short": [
+        "Undisclosed"
       ]
     },
     "upmc-health-plan": {
@@ -913,6 +975,9 @@
         "UPMC Health Plan",
         "UPMC for You",
         "UPMC for Life"
+      ],
+      "delegated_um_short": [
+        "Undisclosed"
       ]
     },
     "capital-bc": {
@@ -949,6 +1014,9 @@
         "Capital Blue Cross",
         "Capital BC",
         "CBC"
+      ],
+      "delegated_um_short": [
+        "Undisclosed"
       ]
     },
     "blue-shield-ca": {
@@ -987,6 +1055,9 @@
         "BSC",
         "Blue Shield CA",
         "Blue Shield Promise"
+      ],
+      "delegated_um_short": [
+        "CA Capitated IPAs"
       ]
     },
     "carefirst": {
@@ -1027,6 +1098,9 @@
         "CareFirst BCBS",
         "BCBS Maryland",
         "BCBS DC"
+      ],
+      "delegated_um_short": [
+        "Undisclosed"
       ]
     },
     "oscar-health": {
@@ -1083,6 +1157,679 @@
         "Oscar",
         "Oscar Health",
         "Oscar Insurance"
+      ],
+      "delegated_um_short": [
+        "Undisclosed"
+      ]
+    },
+    "premera-bc": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon UM",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "FFM QHP (AK)"
+      ],
+      "exempt_lobs": [
+        "WA Healthplanfinder (SBM)",
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Carelon Code Lists & Provider Portal Only",
+      "delegated_um_carveouts": "Carelon Medical Benefits Management (verified delegation for Genetic Testing, Imaging CT/MRI/PET/Echo, Radiation Oncology, Sleep Medicine)",
+      "delegated_um_short": [
+        "Carelon"
+      ],
+      "evidence_url": "https://www.premera.com/wa/provider/utilization-review/carelon-medical-benefits-management/",
+      "evidence_notes": "Premera hosts an open Opala Plan-Net R4 directory, but public CMS-0057-F CRD/DTR/PAS endpoint specs and CPT scope are undisclosed. High-cost specialty PA routes through Carelon.",
+      "is_top_payer": false,
+      "top_rank": 25,
+      "footprint_label": "WA / AK (Pacific Northwest)",
+      "states": [
+        "WA",
+        "AK"
+      ],
+      "aliases": [
+        "Premera",
+        "Premera Blue Cross",
+        "LifeWise",
+        "Carelon"
+      ]
+    },
+    "bcbs-al": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "FFM QHP (AL)"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (Prime / NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Availity / Provider Portal Only",
+      "delegated_um_carveouts": "Regional specialty UM (eviCore/Carelon) varies by benefit plan (not mapped in public FHIR docs)",
+      "delegated_um_short": [
+        "Availity / Portal"
+      ],
+      "evidence_url": "https://www.bcbsal.org/web/documents/d/portal/fhir-documentation-1-",
+      "evidence_notes": "BCBS Alabama publishes an open safhir.io Plan-Net R4 endpoint, but public CMS-0057-F CRD/DTR/PAS workflow specs and CPT lists are undisclosed.",
+      "is_top_payer": false,
+      "top_rank": 26,
+      "footprint_label": "Alabama (AL)",
+      "states": [
+        "AL"
+      ],
+      "aliases": [
+        "BCBSAL",
+        "BCBS Alabama",
+        "Blue Cross Alabama"
+      ]
+    },
+    "excellus-bcbs": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO (NY)"
+      ],
+      "exempt_lobs": [
+        "NY State of Health (SBM)",
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Provider Portal / PDF Only",
+      "delegated_um_carveouts": "Specialty benefit managers vary by Upstate NY product (not mapped in public FHIR docs)",
+      "delegated_um_short": [
+        "Undisclosed"
+      ],
+      "evidence_url": "https://news.excellusbcbs.com/developer-info/interoperability-apis",
+      "evidence_notes": "Excellus runs an open FHIR R4 Plan-Net endpoint, but CMS-0057-F CRD/DTR/PAS specs and CPT procedure scope are not publicly disclosed.",
+      "is_top_payer": false,
+      "top_rank": 27,
+      "footprint_label": "Upstate New York (NY)",
+      "states": [
+        "NY"
+      ],
+      "aliases": [
+        "Excellus",
+        "Excellus BCBS",
+        "Univera Healthcare"
+      ]
+    },
+    "healthpartners": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO (MN)"
+      ],
+      "exempt_lobs": [
+        "MNsure (SBM)",
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Provider Portal / PDF Only",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "delegated_um_short": [
+        "Undisclosed"
+      ],
+      "evidence_url": "https://developerportal.healthpartners.com/provider-directory/",
+      "evidence_notes": "HealthPartners exposes a public /metadata CapabilityStatement on its Provider Directory API (search requires Client Credentials token); CMS-0057-F CRD/DTR/PAS specs are not publicly posted.",
+      "is_top_payer": false,
+      "top_rank": 28,
+      "footprint_label": "MN / WI / IA / ND / SD",
+      "states": [
+        "MN",
+        "WI",
+        "IA",
+        "ND",
+        "SD"
+      ],
+      "aliases": [
+        "HealthPartners",
+        "HealthPartners UnityPoint"
+      ]
+    },
+    "bcbs-sc": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "FFM QHP (SC)"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "My Insurance Manager Portal Only",
+      "delegated_um_carveouts": "Avalon / Carelon specialty programs vary by SC plan (not mapped in public FHIR docs)",
+      "delegated_um_short": [
+        "Portal Only"
+      ],
+      "evidence_url": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/provider-directory-api.html",
+      "evidence_notes": "BCBSSC gates its Provider Directory API behind X-IBM-Client-id onboarding; CMS-0057-F CRD/DTR/PAS workflow specs and CPT scope are undisclosed publicly.",
+      "is_top_payer": false,
+      "top_rank": 29,
+      "footprint_label": "South Carolina (SC)",
+      "states": [
+        "SC"
+      ],
+      "aliases": [
+        "BCBSSC",
+        "BlueCross SC",
+        "South Carolina Blues",
+        "BlueChoice HealthPlan"
+      ]
+    },
+    "bcbs-la": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "FFM QHP (LA)"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "iLinkBlue Portal Only",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "delegated_um_short": [
+        "Undisclosed"
+      ],
+      "evidence_url": "https://www.lablue.com/footer/third-party-apps",
+      "evidence_notes": "Louisiana Blue lists ProviderDirectory URLs on gateway.api.lablue.com (403 unauthenticated); CMS-0057-F CRD/DTR/PAS specs are undisclosed publicly.",
+      "is_top_payer": false,
+      "top_rank": 30,
+      "footprint_label": "Louisiana (LA)",
+      "states": [
+        "LA"
+      ],
+      "aliases": [
+        "BCBSLA",
+        "Louisiana Blue",
+        "Blue Cross Louisiana",
+        "HMO Louisiana"
+      ]
+    },
+    "bcbs-ma": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon UM",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage (MA)"
+      ],
+      "exempt_lobs": [
+        "MA Health Connector (SBM)",
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Authorization Quick Lookup eTool (Portal Only \u2014 No FHIR CPT list)",
+      "delegated_um_carveouts": "Carelon Medical Benefits Management (verified utilization management delegation for BCBS MA specialty services)",
+      "delegated_um_short": [
+        "Carelon"
+      ],
+      "evidence_url": "https://provider.bluecrossma.com/ProviderHome/portal/home/etools/etools/authorization-quick-lookup",
+      "evidence_notes": "BCBS Massachusetts offers a web Authorization Quick Lookup eTool and delegates specialty UM to Carelon, but public CMS-0057-F FHIR CRD/DTR/PAS specs are undisclosed.",
+      "is_top_payer": false,
+      "top_rank": 31,
+      "footprint_label": "Massachusetts (MA)",
+      "states": [
+        "MA"
+      ],
+      "aliases": [
+        "BCBSMA",
+        "BCBS Massachusetts",
+        "Blue Cross MA",
+        "Carelon"
+      ]
+    },
+    "horizon-bcbsnj": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 EviCore UM",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage (Braven Health)",
+        "Medicaid MCO (Horizon NJ Health)"
+      ],
+      "exempt_lobs": [
+        "Get Covered NJ (SBM)",
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "NaviNet / Availity & EviCore Portals Only",
+      "delegated_um_carveouts": "EviCore by Evernorth & TurningPoint (radiology, cardiology, MSK, oncology, pain management for Horizon NJ plans)",
+      "delegated_um_short": [
+        "EviCore",
+        "TurningPoint"
+      ],
+      "evidence_url": "https://developer.interop.horizonblue.com/",
+      "evidence_notes": "Horizon's Cognizant-hosted developer portal documents Patient Access, Formulary, and Plan-Net Directory APIs; CMS-0057-F CRD/DTR/PAS specs are undisclosed publicly.",
+      "is_top_payer": false,
+      "top_rank": 32,
+      "footprint_label": "New Jersey (NJ)",
+      "states": [
+        "NJ"
+      ],
+      "aliases": [
+        "Horizon",
+        "Horizon BCBSNJ",
+        "Braven Health",
+        "Horizon NJ Health",
+        "EviCore"
+      ]
+    },
+    "bcbs-tn": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO (BlueCare TN)",
+        "FFM QHP (TN)"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Availity / Portal Only",
+      "delegated_um_carveouts": "EviCore / specialty UM varies by TN plan (not mapped in public FHIR docs)",
+      "delegated_um_short": [
+        "EviCore"
+      ],
+      "evidence_url": "https://www.bcbst.com/developer-resources",
+      "evidence_notes": "BCBST connects FHIR APIs through 1upHealth; public CMS-0057-F CRD/DTR/PAS workflow specs and CPT scope are undisclosed.",
+      "is_top_payer": false,
+      "top_rank": 33,
+      "footprint_label": "Tennessee (TN)",
+      "states": [
+        "TN"
+      ],
+      "aliases": [
+        "BCBST",
+        "BCBS Tennessee",
+        "BlueCare Tennessee",
+        "BlueCare Plus"
+      ]
+    },
+    "regence": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "FFM QHP (UT)"
+      ],
+      "exempt_lobs": [
+        "SBM Exchanges (OR/WA/ID)",
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Availity / Carelon Portals Only",
+      "delegated_um_carveouts": "Carelon / Evolent specialty UM programs across Cambia/Regence states (not mapped in public FHIR docs)",
+      "delegated_um_short": [
+        "Carelon",
+        "Availity"
+      ],
+      "evidence_url": "https://www.regence.com/developer",
+      "evidence_notes": "Cambia Health Solutions (Regence) participates in HL7 Da Vinci pilots, but public CMS-0057-F CRD/DTR/PAS endpoints and CPT lists are undisclosed publicly.",
+      "is_top_payer": false,
+      "top_rank": 34,
+      "footprint_label": "OR / WA / ID / UT (Cambia)",
+      "states": [
+        "OR",
+        "WA",
+        "ID",
+        "UT"
+      ],
+      "aliases": [
+        "Regence",
+        "Cambia",
+        "Regence BCBS Oregon",
+        "Regence BlueShield",
+        "Asuris"
+      ]
+    },
+    "bcbs-az": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO (Health Choice AZ)",
+        "FFM QHP (AZ)"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "delegated_um_short": [
+        "Undisclosed"
+      ],
+      "evidence_url": "https://www.azblue.com/interoperability",
+      "evidence_notes": "AZ Blue developer APIs are registration-gated; public CMS-0057-F CRD/DTR/PAS endpoint specs and CPT scope are undisclosed.",
+      "is_top_payer": false,
+      "top_rank": 35,
+      "footprint_label": "Arizona (AZ)",
+      "states": [
+        "AZ"
+      ],
+      "aliases": [
+        "AZ Blue",
+        "BCBSAZ",
+        "BCBS Arizona",
+        "Blue Cross Arizona",
+        "Health Choice AZ"
+      ]
+    },
+    "selecthealth": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO (UT)",
+        "FFM QHP (UT)"
+      ],
+      "exempt_lobs": [
+        "SBM Exchanges (ID/NV/CO)",
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Provider Benefit Point Portal Only",
+      "delegated_um_carveouts": "Integrated Intermountain Health UM; external specialty rules not mapped in public FHIR docs",
+      "delegated_um_short": [
+        "Integrated UM"
+      ],
+      "evidence_url": "https://selecthealth.org/interoperability",
+      "evidence_notes": "Intermountain Health's Select Health does not publicly publish CMS-0057-F CRD/DTR/PAS specs or machine-readable CPT scope.",
+      "is_top_payer": false,
+      "top_rank": 36,
+      "footprint_label": "UT / ID / NV / CO (Intermountain)",
+      "states": [
+        "UT",
+        "ID",
+        "NV",
+        "CO"
+      ],
+      "aliases": [
+        "Select Health",
+        "SelectHealth",
+        "Intermountain Health Plan"
+      ]
+    },
+    "priority-health": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO (MI)",
+        "FFM QHP (MI)"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "prism Portal / eviCore Only",
+      "delegated_um_carveouts": "EviCore specialty UM for select imaging/MSK/oncology services (not mapped in public FHIR docs)",
+      "delegated_um_short": [
+        "EviCore",
+        "prism"
+      ],
+      "evidence_url": "https://www.priorityhealth.com/interoperability",
+      "evidence_notes": "Priority Health (Corewell Health) does not publicly disclose CMS-0057-F CRD/DTR/PAS specs or FHIR-linked CPT lists.",
+      "is_top_payer": false,
+      "top_rank": 37,
+      "footprint_label": "Michigan (MI)",
+      "states": [
+        "MI"
+      ],
+      "aliases": [
+        "Priority Health",
+        "Corewell Health Plan"
+      ]
+    },
+    "geisinger": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage (Geisinger Gold)",
+        "Medicaid MCO (GHP Family)"
+      ],
+      "exempt_lobs": [
+        "Pennie (SBM)",
+        "Commercial",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "NaviNet / Portal Only",
+      "delegated_um_carveouts": "Integrated delivery UM + regional specialty vendors (not mapped in public FHIR docs)",
+      "delegated_um_short": [
+        "Integrated UM"
+      ],
+      "evidence_url": "https://www.geisinger.org/health-plan/interoperability",
+      "evidence_notes": "Geisinger Health Plan (Risant Health) does not publicly publish CMS-0057-F CRD/DTR/PAS endpoint specs or CPT scope.",
+      "is_top_payer": false,
+      "top_rank": 38,
+      "footprint_label": "Pennsylvania (PA)",
+      "states": [
+        "PA"
+      ],
+      "aliases": [
+        "Geisinger",
+        "Geisinger Gold",
+        "GHP Family",
+        "Risant Health"
+      ]
+    },
+    "emblemhealth": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO (NY)"
+      ],
+      "exempt_lobs": [
+        "NY State of Health (SBM)",
+        "Commercial / Municipal",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / EviCore Only",
+      "delegated_um_carveouts": "EviCore & Carelon specialty UM carve-outs on NY metro plans (not mapped in public FHIR docs)",
+      "delegated_um_short": [
+        "EviCore",
+        "Carelon"
+      ],
+      "evidence_url": "https://www.emblemhealth.com/interoperability",
+      "evidence_notes": "EmblemHealth (HIP / GHI / ConnectiCare) does not publicly publish CMS-0057-F CRD/DTR/PAS specs or machine-readable CPT scope.",
+      "is_top_payer": false,
+      "top_rank": 39,
+      "footprint_label": "NY / CT (Metro NY)",
+      "states": [
+        "NY",
+        "CT"
+      ],
+      "aliases": [
+        "EmblemHealth",
+        "Emblem",
+        "HIP",
+        "GHI",
+        "ConnectiCare"
+      ]
+    },
+    "point32health": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO (Tufts Health Together)"
+      ],
+      "exempt_lobs": [
+        "New England SBM Exchanges",
+        "Commercial / ERISA",
+        "Rx Drugs"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only",
+      "delegated_um_carveouts": "Separate Harvard Pilgrim vs. Tufts Health Plan PA portals & specialty UM vendors (not mapped in public FHIR docs)",
+      "delegated_um_short": [
+        "Dual Portal Split"
+      ],
+      "evidence_url": "https://www.point32health.org/interoperability",
+      "evidence_notes": "Point32Health (Harvard Pilgrim + Tufts Health Plan) does not publicly disclose CMS-0057-F CRD/DTR/PAS endpoint specs or CPT scope.",
+      "is_top_payer": false,
+      "top_rank": 40,
+      "footprint_label": "MA / ME / NH / RI / CT (New England)",
+      "states": [
+        "MA",
+        "ME",
+        "NH",
+        "RI",
+        "CT"
+      ],
+      "aliases": [
+        "Point32Health",
+        "Harvard Pilgrim",
+        "Tufts Health Plan",
+        "Tufts Health Together"
       ]
     }
   }

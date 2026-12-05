@@ -1,0 +1,63 @@
+{
+  "payer_id": "excellus-bcbs",
+  "display_name": "Excellus BlueCross BlueShield",
+  "parent_org": "Lifetime Healthcare Companies",
+  "segment": "Major BCBS & Regional",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Medicaid MCO",
+    "Commercial",
+    "ACA QHP"
+  ],
+  "developer_portal_url": "https://news.excellusbcbs.com/developer-info/interoperability-apis",
+  "plannet_base_url": "https://fhir.excellusbcbs.com/fhir/api",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T19:16:56Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 295,
+  "metadata_sha256": "93d8782b6a5d79d47f1f79d0ad7bb009fc349aef6071af9ffff4fea9278dd92c",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": "HAPI FHIR Server",
+  "software_version": "8.6.0",
+  "total_resources_declared": 18,
+  "plannet_resources_declared": 7,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": false,
+    "network": true,
+    "_lastUpdated": false
+  },
+  "ig_versions": [],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 907,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": null,
+  "smoke_sha256": "e266e91257ad7ea27a0812f3c7ed19a41cd61bc2fdd3de4b2a9357d34e820b24",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 400,
+    "Organization": 400,
+    "InsurancePlan": 400
+  },
+  "pagination_status": "working",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 7/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
+  "access_notes": "Public Plan-Net R4 endpoint serving Upstate NY; requires a search parameter on /Location."
+}

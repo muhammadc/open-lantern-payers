@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Lantern for Payers — Provider &amp; Health System ePA Readiness Monitor</title>
   <meta name="description" content="Provider, health system, and ambulatory-facing monitor to check if your key US health plans are ready for CMS-0057-F electronic prior authorization (CRD, DTR, PAS) alongside live FHIR Plan-Net telemetry and 2-county ground-truth directory audits." />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
   <script>
     (function () {
       var saved = null;
@@ -49,19 +49,19 @@
           <span class="tab-num">01</span> ePA Readiness &amp; Find My Payer
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="epa" id="tab-epa">
-          <span class="tab-num">02</span> Full ePA Workflow Matrix
+          <span class="tab-num">02</span> Full ePA Matrix
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="plannet" id="tab-plannet">
-          <span class="tab-num">03</span> Plan-Net API Telemetry
+          <span class="tab-num">03</span> Plan-Net Telemetry
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="counties" id="tab-counties">
-          <span class="tab-num">04</span> 2-County Accuracy Audit
+          <span class="tab-num">04</span> 2-County Audit
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="explorer" id="tab-explorer">
           <span class="tab-num">05</span> NPI Explorer
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="opendata" id="tab-opendata">
-          <span class="tab-num">06</span> Open Data &amp; Methodology
+          <span class="tab-num">06</span> Open Data &amp; Methods
         </button>
       </div>
     </nav>
@@ -69,48 +69,53 @@
 
   <main id="main-content" class="container main-shell">
     <section class="editorial-intro">
-      <h1>Are Your Health Plans Ready for CMS-0057-F Electronic Prior Authorization?</h1>
+      <div class="eyebrow">CMS-0057-F Interoperability Telemetry · Provider &amp; Health System Edition</div>
+      <h1>Are Your Key Health Plans Ready for Electronic Prior Authorization?</h1>
       <p class="lead">
-        A neutral, primary-source readiness monitor built for <strong>health systems, ambulatory practices, and revenue cycle teams</strong>.
-        Inspect real payer disclosure depth across all 6 ePA workflows (<strong>CRD</strong>, <strong>DTR</strong>, <strong>PAS Submit</strong>, <strong>PAS Push/Updates</strong>, <strong>Portal/X12 278</strong>, and <strong>Rx NCPDP</strong>),
-        plan &amp; CPT scope gaps, delegated UM carve-outs, and live public FHIR Plan-Net infrastructure.
+        Primary-source readiness tracking across <strong id="hero-payer-count">40</strong> US health plans — auditing all 6 ePA workflows,
+        plan &amp; CPT scope transparency, delegated UM carve-outs, and live public FHIR Plan-Net APIs.
       </p>
 
-      <div class="compliance-strip" id="compliance-countdown-strip" aria-label="CMS Regulatory Compliance Countdowns"></div>
+      <div class="compliance-ribbon" id="compliance-countdown-strip" aria-label="CMS Regulatory Compliance Countdowns"></div>
+
+      <details class="exec-accordion" id="reg-scope-drawer">
+        <summary>
+          <span class="accordion-title">Regulatory scope, CFR citations &amp; exemption details</span>
+          <span class="accordion-hint">Expand details</span>
+        </summary>
+        <div class="accordion-body" id="reg-scope-body"></div>
+      </details>
     </section>
 
     <!-- VIEW 01: PROVIDER LANDING — TOP PAYERS ePA READINESS + FIND MY PAYER -->
     <section class="view-panel active" id="view-readiness" role="tabpanel" aria-labelledby="tab-readiness">
-      <div class="kpi-strip" id="readiness-kpi-strip" aria-live="polite"></div>
+      <div class="exec-kpi-strip" id="readiness-kpi-strip" aria-live="polite"></div>
 
       <!-- PART 1: TOP PAYERS AND THEIR ePA READINESS -->
       <section class="landing-block" id="top-payers-section" aria-labelledby="top-payers-heading">
         <div class="section-head-row">
           <div>
-            <h2 id="top-payers-heading">1. Top Health Plans &amp; ePA Readiness at a Glance</h2>
+            <div class="section-kicker">Section 01</div>
+            <h2 id="top-payers-heading">Top Health Plans &amp; ePA Readiness</h2>
             <p class="section-sub" id="top-payers-sub">
-              No blanket "Yes/No" claims: each plan is audited across the 4 CMS-0057-F FHIR workflows, plan/CPT scope transparency,
-              delegated UM carve-outs (EviCore, Carelon, Evolent), and live Plan-Net FHIR infrastructure. Click any payer to inspect full provider readiness below.
+              Click any health plan row to open the full 6-workflow readiness drawer, mandated vs. exempt LOBs, and live FHIR telemetry.
             </p>
           </div>
           <div class="section-head-actions">
-            <button type="button" class="btn btn-outline btn-sm" id="btn-view-all-epa">View All 24 Payers &rarr;</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-view-all-epa">All 40 Payers &rarr;</button>
           </div>
         </div>
 
         <div class="table-wrap">
-          <table class="data-table epa-matrix-table" id="top-payers-table">
+          <table class="data-table exec-table" id="top-payers-table">
             <thead>
               <tr>
-                <th>Health Plan &amp; Brands</th>
-                <th>CRD</th>
-                <th>DTR</th>
-                <th>PAS Submit</th>
-                <th>PAS Push/Upd</th>
-                <th>Plan &amp; CPT Scope (FHIR)</th>
-                <th>Delegated UM Carve-Outs</th>
-                <th>Live FHIR</th>
-                <th class="num">My Mix</th>
+                <th>Health Plan</th>
+                <th>CMS-0057-F Workflows</th>
+                <th>FHIR Scope</th>
+                <th>Delegated UM</th>
+                <th>Plan-Net</th>
+                <th class="num">Actions</th>
               </tr>
             </thead>
             <tbody id="top-payers-tbody"></tbody>
@@ -118,13 +123,13 @@
         </div>
       </section>
 
-      <!-- PART 2: FIND MY PAYER (TYPEAHEAD + GEOMETRIC US TILE MAP + RESULT DOSSIER) -->
-      <section class="landing-block spaced-top" id="find-my-payer" aria-labelledby="find-payer-heading">
+      <!-- PART 2: FIND MY PAYER (TYPEAHEAD + GEOMETRIC US TILE MAP + COMPACT RESULT) -->
+      <section class="landing-block spaced-top-lg" id="find-my-payer" aria-labelledby="find-payer-heading">
         <div class="section-head">
-          <h2 id="find-payer-heading">2. Find My Payer — Search or Click Your State on the Map</h2>
+          <div class="section-kicker">Section 02</div>
+          <h2 id="find-payer-heading">Find My Payer</h2>
           <p class="section-sub">
-            Type any health plan, subsidiary brand (<em>Anthem, Ambetter, WellCare, Optum, BCBSIL, Sunshine, CVS</em>), or delegated UM vendor
-            (<em>EviCore, Carelon, Evolent</em>) — or click any state square below to inspect the regional &amp; national plans active in that market.
+            Search by health plan, brand alias (<em>Anthem, Ambetter, Premera, Horizon, Optum</em>), or UM vendor (<em>EviCore, Carelon, Evolent</em>) — or select any state square below.
           </p>
         </div>
 
@@ -137,7 +142,7 @@
                 id="find-payer-input"
                 class="finder-input"
                 autocomplete="off"
-                placeholder="Search payer, brand, state, or UM vendor (e.g. Anthem, Ambetter, UHC, FL, EviCore)…"
+                placeholder="Search payer, brand, state, or UM vendor (e.g. Anthem, Ambetter, Premera, FL, EviCore)…"
                 aria-autocomplete="list"
                 aria-controls="find-payer-dropdown"
                 aria-expanded="false"
@@ -168,79 +173,73 @@
           <div class="state-payers-bar" id="state-payers-bar" aria-live="polite"></div>
         </div>
 
-        <!-- SELECTED PAYER PROVIDER READINESS RESULT -->
+        <!-- SELECTED PAYER COMPACT SUMMARY CARD -->
         <div class="finder-result-shell spaced-top-sm" id="find-payer-result" aria-live="polite"></div>
 
-        <!-- MY PAYER MIX WATCHLIST (MULTI-PAYER COMPARE FOR PRACTICES) -->
-        <div class="panel-box spaced-top" id="my-payer-mix-box">
-          <div class="section-head-row">
-            <div>
-              <h3>My Practice Payer Mix Watchlist</h3>
-              <p class="section-sub" style="margin-bottom:0">
-                Pin your clinic's or health system's top payers (+ Track) to compare their CMS-0057-F workflow readiness and delegated UM risks side by side.
-              </p>
+        <!-- COLLAPSIBLE PRACTICE PAYER MIX WATCHLIST DRAWER -->
+        <details class="exec-accordion spaced-top-sm" id="watchlist-drawer">
+          <summary>
+            <span class="accordion-title" id="watchlist-summary-title">My Practice Payer Mix Watchlist (0)</span>
+            <span class="accordion-hint">Compare pinned payers</span>
+          </summary>
+          <div class="accordion-body">
+            <div class="watchlist-toolbar">
+              <span class="payer-seg-sub">Pin your clinic's or health system's top payers (+ Track) to compare workflow readiness side by side.</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-mix">Clear Watchlist</button>
             </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-mix">Clear Watchlist</button>
+            <div id="my-payer-mix-body" class="spaced-top-xs"></div>
           </div>
-          <div id="my-payer-mix-body" class="spaced-top-sm"></div>
-        </div>
+        </details>
       </section>
     </section>
 
-    <!-- VIEW 02: FULL 24-PAYER ePA WORKFLOW & SCOPE DEPTH MATRIX -->
+    <!-- VIEW 02: FULL 40-PAYER ePA WORKFLOW & SCOPE DEPTH MATRIX -->
     <section class="view-panel" id="view-epa" role="tabpanel" aria-labelledby="tab-epa" hidden>
       <div class="section-head">
-        <h2>Full 24-Payer CMS-0057-F ePA Workflow &amp; Scope Depth Matrix</h2>
+        <div class="section-kicker">Full Audit Ledger</div>
+        <h2 id="epa-view-heading">All 40 Health Plans — CMS-0057-F ePA Workflow Matrix</h2>
         <p class="section-sub" id="epa-methodology-note"></p>
       </div>
 
-      <div class="epa-callout" role="note">
-        <strong>No Blanket "ePA Supported" Claims:</strong> Electronic prior authorization is not a single Yes/No toggle.
-        CMS-0057-F mandates four distinct FHIR API capabilities (<strong>CRD</strong>, <strong>DTR</strong>, <strong>PAS Submit</strong>, and <strong>PAS Updates/Push</strong>)
-        for <em>non-drug medical items &amp; services only</em> across MA, Medicaid, CHIP, and FFM QHP plans — explicitly excluding
-        Commercial ERISA plans and prescription drugs (<strong>NCPDP SCRIPT</strong>). Even when a payer publishes a FHIR gateway,
-        delegated UM vendors (EviCore, Carelon, Evolent, IPAs) frequently carve out radiology, oncology, cardiology, MSK, and DME.
-      </div>
+      <details class="exec-accordion" id="workflows-ref-drawer">
+        <summary>
+          <span class="accordion-title">Reference: The 6 Distinct ePA Workflows &amp; Why Blanket "Yes/No" Claims Mislead</span>
+          <span class="accordion-hint">Expand framework</span>
+        </summary>
+        <div class="accordion-body">
+          <p class="accordion-lead">
+            CMS-0057-F mandates four distinct FHIR API capabilities (<strong>CRD</strong>, <strong>DTR</strong>, <strong>PAS Submit</strong>, and <strong>PAS Push/Updates</strong>)
+            for <em>non-drug medical items &amp; services only</em> across MA, Medicaid, CHIP, and FFM QHP plans — excluding Commercial ERISA and pharmacy drugs (<strong>NCPDP SCRIPT</strong>).
+            Delegated UM vendors (EviCore, Carelon, Evolent, IPAs) frequently carve out high-volume specialties.
+          </p>
+          <div class="workflow-grid" id="epa-workflows-grid"></div>
+        </div>
+      </details>
 
-      <div class="section-head spaced-top">
-        <h3>The 6 Distinct ePA Workflows</h3>
-      </div>
-      <div class="workflow-grid" id="epa-workflows-grid"></div>
-
-      <div class="section-head spaced-top">
-        <h3>All 24 Audited Health Plans — Multi-Workflow &amp; Scope Disclosure Table</h3>
-        <p class="section-sub">
-          Click any health plan row to inspect its primary-source documentation URL, mandated vs. exempt lines of business,
-          delegated UM carve-outs, and verification notes.
-        </p>
-      </div>
-
-      <div class="toolbar">
+      <div class="toolbar spaced-top-sm">
         <div class="filter-group" id="epa-tier-filters" role="group" aria-label="Filter by ePA disclosure tier">
-          <button type="button" class="chip active" data-epa-tier="ALL">All 24 Payers</button>
-          <button type="button" class="chip" data-epa-tier="fhir_documented">FHIR ePA Docs Published</button>
+          <button type="button" class="chip active" data-epa-tier="ALL" id="chip-epa-all">All 40 Payers</button>
+          <button type="button" class="chip" data-epa-tier="fhir_documented">FHIR ePA Docs</button>
           <button type="button" class="chip" data-epa-tier="preview_documented">Preview / Coming Soon</button>
-          <button type="button" class="chip" data-epa-tier="delegated_only">Delegated UM Documented</button>
-          <button type="button" class="chip" data-epa-tier="undisclosed">Undisclosed Publicly</button>
+          <button type="button" class="chip" data-epa-tier="delegated_only">Delegated UM Noted</button>
+          <button type="button" class="chip" data-epa-tier="undisclosed">Undisclosed</button>
         </div>
         <div class="filter-controls">
-          <input type="search" id="epa-search" class="input-search" placeholder="Filter payer, brand, or UM vendor…" aria-label="Filter ePA payers or UM vendors" />
+          <input type="search" id="epa-search" class="input-search" placeholder="Filter payer, brand, state, or UM…" aria-label="Filter ePA payers or UM vendors" />
         </div>
       </div>
 
       <div class="table-wrap">
-        <table class="data-table epa-matrix-table" id="epa-matrix-table">
+        <table class="data-table exec-table" id="epa-matrix-table">
           <thead>
             <tr>
               <th>Health Plan</th>
-              <th>CRD</th>
-              <th>DTR</th>
-              <th>PAS Submit</th>
-              <th>PAS Push/Upd</th>
+              <th>CMS-0057-F Workflows</th>
               <th>Rx (NCPDP)</th>
-              <th>Plan / LOB Scope (FHIR)</th>
-              <th>Specialty / CPT Disclosure</th>
-              <th>Delegated UM Carve-Outs</th>
+              <th>FHIR Scope</th>
+              <th>Delegated UM</th>
+              <th>Plan-Net</th>
+              <th class="num">Dossier</th>
             </tr>
           </thead>
           <tbody id="epa-matrix-tbody"></tbody>
@@ -251,14 +250,14 @@
     <!-- VIEW 03: PLAN-NET INFRASTRUCTURE TELEMETRY (SCORECARD + 8-RESOURCE MATRIX) -->
     <section class="view-panel" id="view-plannet" role="tabpanel" aria-labelledby="tab-plannet" hidden>
       <div class="section-head">
-        <h2>Live Public FHIR Plan-Net Provider Directory Telemetry (CMS-9115-F &amp; CMS-4208-F2)</h2>
+        <div class="section-kicker">Live Primary-Source Probes</div>
+        <h2>Public FHIR Plan-Net Provider Directory Telemetry (CMS-9115-F &amp; CMS-4208-F2)</h2>
         <p class="section-sub">
-          Live unauthenticated probes of each payer's public FHIR Provider Directory API — an objective operational indicator
-          of public FHIR maturity alongside CMS-4208-F2 Bulk FHIR Publish readiness.
+          Live unauthenticated probes of each payer's public FHIR Provider Directory API — an objective indicator of public FHIR maturity alongside CMS-4208-F2 Bulk FHIR Publish readiness.
         </p>
       </div>
 
-      <div class="kpi-strip" id="kpi-strip"></div>
+      <div class="exec-kpi-strip" id="kpi-strip"></div>
 
       <div class="toolbar">
         <div class="filter-group" id="posture-filters" role="group" aria-label="Filter by Access Posture">
@@ -286,9 +285,9 @@
                   <th>Posture</th>
                   <th class="num">/metadata</th>
                   <th class="num">Latency</th>
-                  <th class="num">Plan-Net Res.</th>
+                  <th class="num">Res.</th>
                   <th>Search</th>
-                  <th>Bulk (4208-F2)</th>
+                  <th>Bulk</th>
                 </tr>
               </thead>
               <tbody id="scorecard-tbody"></tbody>
@@ -301,31 +300,37 @@
         </aside>
       </div>
 
-      <div class="section-head spaced-top">
-        <h3>Plan-Net 8-Resource &amp; Search-Parameter Conformance Matrix</h3>
-        <p class="section-sub">
-          Live extraction from each payer's <code>/metadata</code> CapabilityStatement combined with unauthenticated live search probes.
-        </p>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table matrix-table" id="resource-matrix-table">
-          <thead id="resource-matrix-thead"></thead>
-          <tbody id="resource-matrix-tbody"></tbody>
-        </table>
-      </div>
+      <details class="exec-accordion spaced-top">
+        <summary>
+          <span class="accordion-title">Plan-Net 8-Resource &amp; Search-Parameter Conformance Matrix</span>
+          <span class="accordion-hint">Expand 40-payer matrix</span>
+        </summary>
+        <div class="accordion-body">
+          <div class="table-wrap">
+            <table class="data-table matrix-table" id="resource-matrix-table">
+              <thead id="resource-matrix-thead"></thead>
+              <tbody id="resource-matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
 
-      <div class="section-head spaced-top">
-        <h3>CMS PY2027 ACA Exchange Machine-Readable URL PUF Coverage</h3>
-        <p class="section-sub" id="qhp-subtitle">
-          Federal QHP issuers are exempt from CMS-9115-F FHIR Plan-Net APIs and instead publish machine-readable directory index JSON URLs via Healthcare.gov PY2027 MR-PUF.
-        </p>
-      </div>
-      <div class="chart-frame" id="qhp-chart-container"></div>
+      <details class="exec-accordion spaced-top-xs">
+        <summary>
+          <span class="accordion-title">CMS PY2027 ACA Exchange Machine-Readable URL PUF Coverage</span>
+          <span class="accordion-hint">Expand chart</span>
+        </summary>
+        <div class="accordion-body">
+          <p class="section-sub" id="qhp-subtitle"></p>
+          <div class="chart-frame" id="qhp-chart-container"></div>
+        </div>
+      </details>
     </section>
 
     <!-- VIEW 04: 2-COUNTY GROUND TRUTH AUDIT -->
     <section class="view-panel" id="view-counties" role="tabpanel" aria-labelledby="tab-counties" hidden>
       <div class="section-head">
+        <div class="section-kicker">Ground-Truth Verification</div>
         <h2>2-County Ground-Truth Audit: Urban Metro vs. Rural HRSA HPSA (Florida)</h2>
         <p class="section-sub" id="county-rationale"></p>
       </div>
@@ -371,6 +376,7 @@
     <!-- VIEW 05: NPI DISCORDANCE EXPLORER -->
     <section class="view-panel" id="view-explorer" role="tabpanel" aria-labelledby="tab-explorer" hidden>
       <div class="section-head">
+        <div class="section-kicker">Record-Level Evidence</div>
         <h2>NPI-Level Cross-Payer Discordance &amp; Provenance Explorer</h2>
         <p class="section-sub">
           Public NPI listings captured from live Plan-Net APIs in Miami-Dade &amp; Hendry County, normalized via USPS Publication 28
@@ -392,11 +398,11 @@
           </select>
           <select id="exp-issue-filter" class="input-select" aria-label="Filter by discrepancy type">
             <option value="ALL">All Public NPIs</option>
-            <option value="MULTI">Multi-Payer Overlapping (≥2 Payers)</option>
+            <option value="MULTI">Multi-Payer Overlapping (&ge;2 Payers)</option>
             <option value="ADDR">Cross-Payer Address Discordance</option>
             <option value="PHONE">Cross-Payer Phone Discordance</option>
             <option value="SPEC">Cross-Payer Specialty Discordance</option>
-            <option value="L0_ONLY">Deactivated or OIG LEIE Excluded</option>
+            <option value="L0_ALERT">Deactivated or OIG LEIE Excluded</option>
           </select>
           <input type="search" id="exp-search" class="input-search" placeholder="Search NPI, provider name, or taxonomy…" aria-label="Search NPIs" />
         </div>
@@ -424,10 +430,11 @@
     <!-- VIEW 06: OPEN DATA, DUCKDB RECIPES & METHODOLOGY -->
     <section class="view-panel" id="view-opendata" role="tabpanel" aria-labelledby="tab-opendata" hidden>
       <div class="section-head">
-        <h2>Open Data Downloads, DuckDB Recipes &amp; Primary-Source Provenance</h2>
+        <div class="section-kicker">Reproducibility &amp; Provenance</div>
+        <h2>Open Data Downloads, DuckDB Recipes &amp; Methodology</h2>
         <p class="section-sub">
           Code is licensed under <strong>Apache 2.0</strong>; aggregated telemetry datasets and audit tables are licensed under
-          <strong>CC BY 4.0</strong>. All records derive strictly from public federal registries, public payer developer portals, and public Plan-Net endpoints — zero EHR vendor comparisons and zero PHI.
+          <strong>CC BY 4.0</strong>. Strictly EHR-vendor-neutral and zero PHI.
         </p>
       </div>
 
@@ -467,56 +474,66 @@ GROUP BY county_name;</code></pre>
         </div>
       </div>
 
-      <div class="panel-box spaced-top">
-        <h3>Classification Rubrics &amp; Regulatory Scope</h3>
-        <div class="methodology-grid">
-          <div>
-            <h4>Plan-Net Access Posture (A0–A3)</h4>
-            <ul class="clean-list">
-              <li><strong>A3 (Open Anonymous):</strong> Valid FHIR R4 <code>/metadata</code> HTTP 200 + live unauthenticated HTTP 200/206 Bundles.</li>
-              <li><strong>A2 (Open w/ Quirk):</strong> Live unauthenticated FHIR Bundles (HTTP 200), but <code>/metadata</code> returns 400/404.</li>
-              <li><strong>A1 (Metadata Only):</strong> Public <code>/metadata</code> HTTP 200, while unauthenticated search returns 401/404/500/502.</li>
-              <li><strong>A0 (Gated / Unavailable):</strong> Requires OAuth2/API key registration or returns 500/503 on <code>/metadata</code>.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Practice Liveness Rubric (L0–L3)</h4>
-            <ul class="clean-list">
-              <li><strong>L3 (PECOS Verified):</strong> Active in NPPES V2 and actively enrolled/reassigned in CMS PECOS PPEF or Revalidation Reassignment.</li>
-              <li><strong>L2 (Order &amp; Referring):</strong> Active in NPPES V2 and present in CMS Order &amp; Referring eligibility.</li>
-              <li><strong>L1 (NPPES-Only):</strong> Active in NPPES V2 without corroborating Medicare enrollment/ordering records.</li>
-              <li><strong>L0 (Deactivated / OIG Excluded):</strong> Deactivated in NPPES or matched to an active HHS-OIG LEIE exclusion (separated explicitly).</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Regulatory Anchors &amp; Limitations</h4>
-            <ul class="clean-list">
-              <li><strong>CMS-9115-F (2020):</strong> Mandated public, unauthenticated Provider Directory FHIR APIs for MA, Medicaid, and CHIP plans (QHP issuers exempt; covered by MR-PUF).</li>
-              <li><strong>CMS-4208-F2 (Oct 2026):</strong> Requires Medicare Advantage plans to supply Medicare Plan Finder directory feeds (FHIR Plan-Net or JSON).</li>
-              <li><strong>CMS-0057-F (Jan 2027):</strong> Prior Authorization (CRD/DTR/PAS), Provider Access, and Payer-to-Payer FHIR APIs (non-drug medical only; Commercial ERISA &amp; Rx excluded).</li>
-              <li><strong>Scope Disclosure:</strong> <span id="care-compare-disclosure"></span></li>
-            </ul>
+      <details class="exec-accordion spaced-top" open>
+        <summary>
+          <span class="accordion-title">Classification Rubrics &amp; Regulatory Scope</span>
+          <span class="accordion-hint">Toggle rubrics</span>
+        </summary>
+        <div class="accordion-body">
+          <div class="methodology-grid">
+            <div>
+              <h4>Plan-Net Access Posture (A0–A3)</h4>
+              <ul class="clean-list">
+                <li><strong>A3 (Open Anonymous):</strong> Valid FHIR R4 <code>/metadata</code> HTTP 200 + live unauthenticated HTTP 200/206 Bundles.</li>
+                <li><strong>A2 (Open w/ Quirk):</strong> Live unauthenticated FHIR Bundles (HTTP 200), but <code>/metadata</code> returns 400/404.</li>
+                <li><strong>A1 (Metadata Only):</strong> Public <code>/metadata</code> HTTP 200, while unauthenticated search returns 401/404/500/502.</li>
+                <li><strong>A0 (Gated / Unavailable):</strong> Requires OAuth2/API key registration or returns 500/503 on <code>/metadata</code>.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Practice Liveness Rubric (L0–L3)</h4>
+              <ul class="clean-list">
+                <li><strong>L3 (PECOS Verified):</strong> Active in NPPES V2 and actively enrolled/reassigned in CMS PECOS PPEF or Revalidation Reassignment.</li>
+                <li><strong>L2 (Order &amp; Referring):</strong> Active in NPPES V2 and present in CMS Order &amp; Referring eligibility.</li>
+                <li><strong>L1 (NPPES-Only):</strong> Active in NPPES V2 without corroborating Medicare enrollment/ordering records.</li>
+                <li><strong>L0 (Deactivated / OIG Excluded):</strong> Deactivated in NPPES or matched to an active HHS-OIG LEIE exclusion (separated explicitly).</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Regulatory Anchors &amp; Limitations</h4>
+              <ul class="clean-list">
+                <li><strong>CMS-9115-F (2020):</strong> Mandated public, unauthenticated Provider Directory FHIR APIs for MA, Medicaid, and CHIP plans (QHP issuers exempt; covered by MR-PUF).</li>
+                <li><strong>CMS-4208-F2 (Oct 2026):</strong> Requires Medicare Advantage plans to supply Medicare Plan Finder directory feeds (FHIR Plan-Net or JSON).</li>
+                <li><strong>CMS-0057-F (Jan 2027):</strong> Prior Authorization (CRD/DTR/PAS), Provider Access, and Payer-to-Payer FHIR APIs (non-drug medical only; Commercial ERISA &amp; Rx excluded).</li>
+                <li><strong>Scope Disclosure:</strong> <span id="care-compare-disclosure"></span></li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
+      </details>
 
-      <div class="panel-box spaced-top">
-        <h3>SHA-256 Primary-Source Provenance Manifest</h3>
-        <div class="table-wrap">
-          <table class="data-table" id="provenance-table">
-            <thead>
-              <tr>
-                <th>Artifact</th>
-                <th>Fetched (UTC)</th>
-                <th class="num">HTTP</th>
-                <th>SHA-256</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody id="provenance-tbody"></tbody>
-          </table>
+      <details class="exec-accordion spaced-top-xs">
+        <summary>
+          <span class="accordion-title">SHA-256 Primary-Source Provenance Manifest</span>
+          <span class="accordion-hint">Expand manifest</span>
+        </summary>
+        <div class="accordion-body">
+          <div class="table-wrap">
+            <table class="data-table" id="provenance-table">
+              <thead>
+                <tr>
+                  <th>Artifact</th>
+                  <th>Fetched (UTC)</th>
+                  <th class="num">HTTP</th>
+                  <th>SHA-256</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="provenance-tbody"></tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      </details>
     </section>
   </main>
 
@@ -533,7 +550,23 @@ GROUP BY county_name;</code></pre>
     </div>
   </footer>
 
-  <!-- MODAL: NPI Provenance / ePA Depth / Correct the Record -->
+  <!-- SLIDE-OVER EXECUTIVE PAYER READINESS DRAWER -->
+  <div class="drawer-backdrop" id="payer-drawer-backdrop" hidden>
+    <aside class="exec-drawer" id="payer-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <div class="section-kicker" id="drawer-kicker">Payer Readiness Dossier</div>
+          <h3 id="drawer-title">Health Plan</h3>
+          <div class="payer-seg-sub" id="drawer-subtitle"></div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm drawer-close" id="drawer-close" aria-label="Close drawer">Close &times;</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-footer" id="drawer-footer"></div>
+    </aside>
+  </div>
+
+  <!-- MODAL: NPI Provenance / Correct the Record -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
@@ -544,6 +577,6 @@ GROUP BY county_name;</code></pre>
     </div>
   </div>
 
-  <script src="app.js?v=5" defer></script>
+  <script src="app.js?v=6" defer></script>
 </body>
 </html>

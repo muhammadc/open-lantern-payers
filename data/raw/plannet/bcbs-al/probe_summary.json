@@ -1,0 +1,64 @@
+{
+  "payer_id": "bcbs-al",
+  "display_name": "Blue Cross and Blue Shield of Alabama",
+  "parent_org": "Blue Cross and Blue Shield of Alabama",
+  "segment": "Major BCBS & Regional",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Commercial",
+    "ACA QHP"
+  ],
+  "developer_portal_url": "https://www.bcbsal.org/web/documents/d/portal/fhir-documentation-1-",
+  "plannet_base_url": "https://api-bcbsal-prd.safhir.io/v1/api/provider-directory",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-05T19:16:56Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 612,
+  "metadata_sha256": "964b7de11d8e6def316d0c5b1aa7b25ea766689fe6a8147a057ace2e9aefdca0",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": null,
+  "software_version": null,
+  "total_resources_declared": 8,
+  "plannet_resources_declared": 8,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": true
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [
+    "Plan-Net (unversioned profile)"
+  ],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 911,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": null,
+  "smoke_sha256": "b661a39d5d51940e8d06cb0f5e733f88654b6b4c1cd34ec6589237cfd8122a14",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "working",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 8/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
+  "access_notes": "Public unauthenticated Plan-Net R4 endpoint hosted on safhir.io (AL)."
+}

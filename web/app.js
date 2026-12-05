@@ -174,11 +174,10 @@
       const totalMins = Math.floor(diffMs / 60000);
       const days = Math.floor(totalMins / (60 * 24));
       const hrs = Math.floor((totalMins % (60 * 24)) / 60);
-      const mins = totalMins % 60;
-      return `${days}d ${String(hrs).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m<span class="countdown-clock-sub">until compliance</span>`;
+      return `${days}d ${String(hrs).padStart(2, "0")}h<span class="ribbon-clock-sub">remaining</span>`;
     }
     const elapsedDays = Math.floor(Math.abs(diffMs) / (1000 * 60 * 60 * 24));
-    return `In Effect<span class="countdown-clock-sub">· ${fmtInt(elapsedDays)}d active</span>`;
+    return `In Effect<span class="ribbon-clock-sub">· ${fmtInt(elapsedDays)}d</span>`;
   }
 
   let countdownTimerId = null;
@@ -203,24 +202,48 @@
     strip.innerHTML = milestones
       .map((m) => {
         const cls = kindClass[m.status_kind] || "upcoming";
-        const linksHtml = (m.links || [])
-          .map((lnk) => `<a href="${esc(lnk.url)}" target="_blank" rel="noopener">${esc(lnk.label)} &nearr;</a>`)
-          .join("");
+        const primaryLink =
+          (m.links || []).find((l) => (l.url || "").includes("federalregister.gov")) || (m.links || [])[0];
+        const linkHtml = primaryLink
+          ? `<a class="ribbon-link" href="${esc(primaryLink.url)}" target="_blank" rel="noopener">Rule &nearr;</a>`
+          : "";
         return `
-        <article class="countdown-card ${cls}">
-          <div>
-            <div class="countdown-top">
-              <span class="countdown-rule">${esc(m.rule_code)}</span>
-              <span class="countdown-date-pill">${esc(m.deadline_label)}</span>
-            </div>
-            <div class="countdown-clock" data-countdown-target="${esc(m.target_utc)}">${formatCountdownHtml(m.target_utc)}</div>
-            <div class="countdown-title">${esc(m.title)}</div>
-            <div class="countdown-scope">${esc(m.scope_summary)}</div>
+        <article class="ribbon-cell ${cls}">
+          <div class="ribbon-meta">
+            <span>${esc(m.rule_code)}</span>
+            <span>${esc(m.deadline_label)}</span>
           </div>
-          <div class="countdown-links" title="${esc(m.cfr_citation)}">${linksHtml}</div>
+          <div class="ribbon-clock-row">
+            <div class="ribbon-clock" data-countdown-target="${esc(m.target_utc)}">${formatCountdownHtml(m.target_utc)}</div>
+            ${linkHtml}
+          </div>
+          <div class="ribbon-title-row">
+            <span class="ribbon-title">${esc(m.title)}</span>
+          </div>
         </article>`;
       })
       .join("");
+
+    const scopeBody = $("#reg-scope-body");
+    if (scopeBody) {
+      scopeBody.innerHTML = `
+        <div class="reg-scope-grid">
+          ${milestones
+            .map((m) => {
+              const linksHtml = (m.links || [])
+                .map((lnk) => `<a href="${esc(lnk.url)}" target="_blank" rel="noopener">${esc(lnk.label)} &nearr;</a>`)
+                .join("");
+              return `
+              <div class="reg-scope-item">
+                <h4>${esc(m.rule_code)} · ${esc(m.deadline_label)}</h4>
+                <p>${esc(m.scope_summary)}</p>
+                <div class="payer-seg-sub" style="margin-bottom:6px">${esc(m.cfr_citation)}</div>
+                <div class="reg-scope-links">${linksHtml}</div>
+              </div>`;
+            })
+            .join("")}
+        </div>`;
+    }
 
     if (countdownTimerId) clearInterval(countdownTimerId);
     countdownTimerId = setInterval(updateCountdownClocks, 60000);
@@ -229,60 +252,165 @@
   function wfBadge(status) {
     const map = {
       documented_ig: ["Docs Pub.", "wf-doc", "Explicitly documented in public developer portal (registration required for tokens)"],
-      preview_hub: ["Preview Hub", "wf-preview", "Preview / FHIR Hub documented; production plan/CPT scope undisclosed"],
+      preview_hub: ["Preview", "wf-preview", "Preview / FHIR Hub documented; production plan/CPT scope undisclosed"],
       coming_soon: ["Coming Soon", "wf-preview", "Listed as Coming Soon on public developer portal"],
       partial_deferred: ["Deferred", "wf-partial", "Explicitly deferred or partial in public developer portal"],
       active_portal: ["Portal / 278", "wf-rx", "Legacy provider portal (e.g., Availity) or X12 278 fallback"],
-      separate_pbm_ncpdp: ["NCPDP (Non-0057)", "wf-rx", "Pharmacy/Part D drugs are excluded from CMS-0057-F and route via separate PBM/NCPDP SCRIPT rails"],
+      separate_pbm_ncpdp: ["NCPDP Rx", "wf-rx", "Pharmacy/Part D drugs are excluded from CMS-0057-F and route via separate PBM/NCPDP SCRIPT rails"],
       undisclosed: ["Undisclosed", "wf-none", "Not disclosed in public unauthenticated developer documentation"],
     };
     const [label, cls, title] = map[status] || ["Undisclosed", "wf-none", "Undisclosed publicly"];
     return `<span class="wf-badge ${cls}" title="${esc(title)}">${esc(label)}</span>`;
   }
 
-  function openEpaPayerModal(p) {
+  function wfMiniStrip(wf) {
+    const w = wf || {};
+    const clsFor = (s) =>
+      s === "documented_ig"
+        ? "wf-doc"
+        : s === "preview_hub" || s === "coming_soon"
+        ? "wf-preview"
+        : s === "partial_deferred"
+        ? "wf-partial"
+        : "wf-none";
+    const items = [
+      ["CRD", w.crd],
+      ["DTR", w.dtr],
+      ["PAS", w.pas_submit],
+      ["Push", w.pas_updates_push],
+    ];
+    return `<div class="wf-mini-strip">${items
+      .map(([lbl, st]) => `<span class="wf-mini ${clsFor(st)}" title="${lbl}: ${esc(st || "undisclosed")}">${lbl}</span>`)
+      .join("")}</div>`;
+  }
+
+  function umTagsHtml(epa) {
+    const shortList = (epa && Array.isArray(epa.delegated_um_short) && epa.delegated_um_short.length)
+      ? epa.delegated_um_short
+      : ["Undisclosed"];
+    return `<div class="um-tags">${shortList
+      .map((t) => `<span class="um-tag ${t === "Undisclosed" ? "muted" : ""}">${esc(t)}</span>`)
+      .join("")}</div>`;
+  }
+
+  function shortScopeLabel(epa) {
+    const tier = (epa || {}).disclosure_tier;
+    if (tier === "fhir_documented") return `<span class="wf-badge wf-doc">Docs · No CPT List</span>`;
+    if (tier === "preview_documented") return `<span class="wf-badge wf-preview">Preview Only</span>`;
+    return `<span class="wf-badge wf-none">Undisclosed</span>`;
+  }
+
+  function openPayerDrawer(p) {
+    if (!p) return;
     const epa = p.epa_depth || {};
     const wf = epa.workflows || {};
+    const tracked = state.payerMix.includes(p.payer_id);
     const issueUrl = buildCorrectRecordUrl(p);
-    openModal(
-      `${p.display_name} — CMS-0057-F ePA Workflow & Scope Depth`,
-      `
-      <div class="dossier-kv">
-        <div class="kv-item"><div class="kv-k">Public Disclosure Status</div><div class="kv-v">${esc(epa.disclosure_tier_label || "Undisclosed")}</div></div>
-        <div class="kv-item"><div class="kv-k">Plan / LOB Scope on FHIR API</div><div class="kv-v">${esc(epa.lob_scope_disclosure || "Undisclosed Publicly")}</div></div>
-        <div class="kv-item"><div class="kv-k">Specialty / CPT Code Disclosure</div><div class="kv-v">${esc(epa.specialty_procedure_disclosure || "Undisclosed Publicly")}</div></div>
-        <div class="kv-item"><div class="kv-k">Plan-Net Posture (Baseline)</div><div class="kv-v">${esc(p.access_posture)} · ${esc(p.access_posture_label)}</div></div>
+    const aliases = (epa.aliases || []).join(", ");
+
+    $("#drawer-kicker").textContent = `${p.segment} · ${epa.footprint_label || "United States"}`;
+    $("#drawer-title").textContent = p.display_name;
+    $("#drawer-subtitle").textContent = `${p.parent_org}${aliases ? " · Also: " + aliases : ""}`;
+
+    const resPills = (state.data.plannet_resources || [])
+      .map((r) => {
+        const ok = p.resource_matrix && p.resource_matrix[r];
+        return `<span class="res-pill ${ok ? "present" : "missing"}">${ok ? "✓" : "–"} ${esc(r)}</span>`;
+      })
+      .join("");
+
+    $("#drawer-body").innerHTML = `
+      <div class="drawer-badges">
+        <span class="badge ${epa.disclosure_tier === "fhir_documented" ? "badge-a3" : epa.disclosure_tier === "preview_documented" ? "badge-a2" : "badge-a0"}">${esc(epa.disclosure_tier_label || "Undisclosed Publicly")}</span>
+        ${postureBadge(p.access_posture)}
+        <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" id="drawer-track-btn">
+          ${tracked ? "✓ In My Payer Mix" : "+ Track in My Mix"}
+        </button>
       </div>
 
-      <h4 style="margin:12px 0 8px 0">6-Workflow Breakdown (No Blanket ePA Support Implied)</h4>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Workflow</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td><strong>1. Da Vinci CRD</strong> (CDS Hooks order-select / order-sign)</td><td>${wfBadge(wf.crd)}</td></tr>
-            <tr><td><strong>2. Da Vinci DTR</strong> (SMART Questionnaires &amp; CQL rules)</td><td>${wfBadge(wf.dtr)}</td></tr>
-            <tr><td><strong>3. Da Vinci PAS Submit</strong> (FHIR Claim/$submit)</td><td>${wfBadge(wf.pas_submit)}</td></tr>
-            <tr><td><strong>4. Da Vinci PAS Push / Updates</strong> ($inquire, Subscriptions, Cancel/Update)</td><td>${wfBadge(wf.pas_updates_push)}</td></tr>
-            <tr><td><strong>5. Legacy X12 278 / Portal Fallback</strong> (Availity / Delegated UM)</td><td>${wfBadge(wf.portal_x12_fallback)}</td></tr>
-            <tr><td><strong>6. Pharmacy / Rx ePA</strong> (NCPDP SCRIPT — Excluded from CMS-0057-F)</td><td>${wfBadge(wf.pharmacy_rx_epa)}</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <details class="drawer-section" open>
+        <summary><span>1. 6-Workflow ePA Readiness Breakdown</span><span class="accordion-hint">CMS-0057-F</span></summary>
+        <div class="drawer-section-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <tbody>
+                <tr><td><strong>CRD</strong> <span class="payer-seg-sub">(CDS Hooks)</span></td><td class="num">${wfBadge(wf.crd)}</td></tr>
+                <tr><td><strong>DTR</strong> <span class="payer-seg-sub">(SMART Questionnaires)</span></td><td class="num">${wfBadge(wf.dtr)}</td></tr>
+                <tr><td><strong>PAS Submit</strong> <span class="payer-seg-sub">(Claim/$submit)</span></td><td class="num">${wfBadge(wf.pas_submit)}</td></tr>
+                <tr><td><strong>PAS Push / Upd</strong> <span class="payer-seg-sub">($inquire / Sub)</span></td><td class="num">${wfBadge(wf.pas_updates_push)}</td></tr>
+                <tr><td><strong>Portal / X12 278</strong> <span class="payer-seg-sub">(Fallback)</span></td><td class="num">${wfBadge(wf.portal_x12_fallback)}</td></tr>
+                <tr><td><strong>Pharmacy Rx</strong> <span class="payer-seg-sub">(NCPDP · Exempt)</span></td><td class="num">${wfBadge(wf.pharmacy_rx_epa)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
 
-      <div class="dossier-url" style="margin-top:12px">
-        <div><strong>CMS-0057-F Mandated LOBs:</strong> ${esc((epa.mandated_lobs || []).join(", ") || "—")}</div>
-        <div><strong>Exempt / Separate LOBs:</strong> ${esc((epa.exempt_lobs || []).join(", ") || "—")}</div>
-        <div><strong>Delegated UM Carve-Outs:</strong> ${esc(epa.delegated_um_carveouts || "Undisclosed")}</div>
-      </div>
+      <details class="drawer-section" open>
+        <summary><span>2. Plan / LOB &amp; CPT Procedure Scope</span><span class="accordion-hint">Scope Audit</span></summary>
+        <div class="drawer-section-body">
+          <div class="dossier-kv" style="margin-bottom:10px">
+            <div class="kv-item"><div class="kv-k">Plan Scope on FHIR</div><div class="kv-v">${esc(epa.lob_scope_disclosure || "Undisclosed")}</div></div>
+            <div class="kv-item"><div class="kv-k">Specialty / CPT List</div><div class="kv-v">${esc(epa.specialty_procedure_disclosure || "Undisclosed")}</div></div>
+          </div>
+          <div style="margin-bottom:6px"><strong>CMS-0057-F Mandated LOBs:</strong> ${esc((epa.mandated_lobs || []).join(", ") || "—")}</div>
+          <div><strong>Exempt / Separate LOBs:</strong> ${esc((epa.exempt_lobs || []).join(", ") || "—")}</div>
+        </div>
+      </details>
 
-      <p class="dossier-notes">${esc(epa.evidence_notes || "")}</p>
+      <details class="drawer-section" open>
+        <summary><span>3. Delegated UM Carve-Outs &amp; Verification Notes</span><span class="accordion-hint">Routing Risk</span></summary>
+        <div class="drawer-section-body">
+          <div style="margin-bottom:8px">${umTagsHtml(epa)}</div>
+          <p class="dossier-notes" style="margin-top:0">${esc(epa.delegated_um_carveouts || "Undisclosed in public FHIR docs.")}</p>
+          <p class="dossier-notes" style="margin-bottom:0">${esc(epa.evidence_notes || "")}</p>
+        </div>
+      </details>
 
-      <div class="dossier-actions">
-        ${epa.evidence_url ? `<a class="btn btn-outline btn-sm" href="${esc(epa.evidence_url)}" target="_blank" rel="noopener">Primary Evidence Source &nearr;</a>` : ""}
-        <a class="btn btn-primary btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Publish Verified ePA Scope (Correct the Record) &rarr;</a>
+      <details class="drawer-section">
+        <summary><span>4. Live Public FHIR Plan-Net Telemetry</span><span class="accordion-hint">${esc(p.access_posture)} · ${p.plannet_resources_declared}/8 Res</span></summary>
+        <div class="drawer-section-body">
+          <div class="dossier-kv">
+            <div class="kv-item"><div class="kv-k">/metadata HTTP</div><div class="kv-v">${p.metadata_http_status ?? "Portal-Gated"} (${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"})</div></div>
+            <div class="kv-item"><div class="kv-k">Live Search / Pagination</div><div class="kv-v">HTTP ${p.smoke_http_status ?? "—"} · ${esc(p.pagination_status)}</div></div>
+            <div class="kv-item"><div class="kv-k">FHIR Server</div><div class="kv-v">${esc(p.software_name || "Undisclosed")}</div></div>
+            <div class="kv-item"><div class="kv-k">CMS-4208-F2 Bulk</div><div class="kv-v">${esc(p.bulk_publish_evidence)}</div></div>
+          </div>
+          <div class="pill-grid">${resPills}</div>
+          <div class="dossier-url" style="margin-bottom:0">
+            <div><strong>Base URL:</strong> ${esc(p.plannet_base_url || "None published (portal gated)")}</div>
+            <div><strong>SHA-256:</strong> ${esc(p.metadata_sha256 ? p.metadata_sha256.slice(0, 24) + "…" : "—")}</div>
+          </div>
+        </div>
+      </details>
+    `;
+
+    $("#drawer-footer").innerHTML = `
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${epa.evidence_url ? `<a class="btn btn-primary btn-sm" href="${esc(epa.evidence_url)}" target="_blank" rel="noopener">Primary Evidence &nearr;</a>` : ""}
+        <a class="btn btn-outline btn-sm" href="${esc(p.developer_portal_url)}" target="_blank" rel="noopener">Developer Portal &nearr;</a>
       </div>
-      `
-    );
+      <a class="btn btn-ghost btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct the Record &rarr;</a>
+    `;
+
+    const dTrack = $("#drawer-track-btn");
+    if (dTrack) {
+      dTrack.addEventListener("click", () => {
+        togglePayerMix(p.payer_id);
+        openPayerDrawer(p);
+      });
+    }
+
+    $("#payer-drawer-backdrop").hidden = false;
+  }
+
+  function closePayerDrawer() {
+    const bd = $("#payer-drawer-backdrop");
+    if (bd) bd.hidden = true;
+  }
+
+  function openEpaPayerModal(p) {
+    openPayerDrawer(p);
   }
 
   function loadPayerMix() {
@@ -447,33 +575,37 @@
     const sum = state.data.epa_audit.summary;
     const h = state.data.headline;
 
+    const heroCnt = $("#hero-payer-count");
+    if (heroCnt) heroCnt.textContent = String(h.total_payers_audited);
+    const allBtn = $("#btn-view-all-epa");
+    if (allBtn) allBtn.innerHTML = `All ${h.total_payers_audited} Payers &rarr;`;
+    const epaHead = $("#epa-view-heading");
+    if (epaHead) epaHead.textContent = `All ${h.total_payers_audited} Health Plans — CMS-0057-F ePA Workflow Matrix`;
+    const chipAll = $("#chip-epa-all");
+    if (chipAll) chipAll.textContent = `All ${h.total_payers_audited} Payers`;
+
     const kpiEl = $("#readiness-kpi-strip");
     if (kpiEl) {
       kpiEl.innerHTML = [
         {
-          label: "FHIR ePA Docs Published",
+          label: "Health Plans Monitored",
+          val: fmtInt(h.total_payers_audited),
+          sub: "National, Regional Blues & Integrated",
+        },
+        {
+          label: "Public FHIR ePA Docs",
           val: `${sum.fhir_docs_published} / ${sum.total_payers}`,
-          sub: "Public CRD/DTR/PAS IG docs (CareSource, BCBS NC)",
+          sub: `+ ${sum.preview_coming_soon} listed Preview / Coming Soon`,
         },
         {
-          label: "Preview / Coming Soon",
-          val: `${sum.preview_coming_soon} / ${sum.total_payers}`,
-          sub: "Listed Coming Soon (Optum/UHC, Aetna)",
-        },
-        {
-          label: "Machine-Readable CPT Scope",
+          label: "Public FHIR CPT Scope",
           val: `${sum.machine_readable_cpt_disclosed} / ${sum.total_payers}`,
-          sub: "Zero payers publish public FHIR CPT/LOB lists",
+          sub: "No payer publishes FHIR CPT lists",
         },
         {
-          label: "Delegated UM Carve-Outs",
-          val: `${sum.delegated_um_documented} / ${sum.total_payers}`,
-          sub: "EviCore, Carelon, Evolent, Dental or IPA splits",
-        },
-        {
-          label: "Live Open Plan-Net FHIR",
+          label: "Open Plan-Net FHIR APIs",
           val: `${h.open_data_payers} / ${h.total_payers_audited}`,
-          sub: `${h.posture_counts.A3} A3 open + ${h.posture_counts.A2} A2 w/ quirk`,
+          sub: `${h.posture_counts.A3} A3 open · ${h.posture_counts.A2} A2 w/ quirk`,
         },
       ]
         .map(
@@ -487,7 +619,6 @@
         .join("");
     }
 
-    // Populate Alphabetical State Select
     const sel = $("#find-state-select");
     if (sel && sel.options.length <= 1) {
       sel.innerHTML =
@@ -507,7 +638,6 @@
     const sel = $("#find-state-select");
     if (sel) sel.value = state.selectedState;
 
-    // If current selected payer doesn't operate in chosen state, switch to top local plan
     const cur = state.data.payers.find((p) => p.payer_id === state.selectedFinderPayerId);
     if (state.selectedState !== "ALL" && (!cur || !payerMatchesState(cur, state.selectedState))) {
       const local =
@@ -525,31 +655,9 @@
     const tbody = $("#top-payers-tbody");
     if (!tbody || !state.data) return;
 
-    const st = state.selectedState;
-    let list;
-    if (st !== "ALL") {
-      list = state.data.payers
-        .filter((p) => payerMatchesState(p, st))
-        .sort(
-          (a, b) =>
-            (isRegionalMatch(b, st) ? 1 : 0) - (isRegionalMatch(a, st) ? 1 : 0) ||
-            ((a.epa_depth || {}).top_rank || 99) - ((b.epa_depth || {}).top_rank || 99)
-        )
-        .slice(0, 12);
-      const sub = $("#top-payers-sub");
-      if (sub) {
-        sub.textContent = `Showing regional & national plans operating in ${stateNameFor(st)} (${st}) — regional plans listed first. Click any row to inspect full 6-workflow ePA readiness below.`;
-      }
-    } else {
-      list = state.data.payers
-        .filter((p) => (p.epa_depth || {}).is_top_payer)
-        .sort((a, b) => ((a.epa_depth || {}).top_rank || 99) - ((b.epa_depth || {}).top_rank || 99));
-      const sub = $("#top-payers-sub");
-      if (sub) {
-        sub.textContent =
-          'No blanket "Yes/No" claims: each major health plan is audited across the 4 CMS-0057-F FHIR workflows, plan/CPT scope transparency, delegated UM carve-outs (EviCore, Carelon, Evolent), and live Plan-Net FHIR infrastructure. Click any row to inspect full provider readiness below.';
-      }
-    }
+    const list = state.data.payers
+      .filter((p) => (p.epa_depth || {}).is_top_payer)
+      .sort((a, b) => ((a.epa_depth || {}).top_rank || 99) - ((b.epa_depth || {}).top_rank || 99));
 
     tbody.innerHTML = list
       .map((p) => {
@@ -557,25 +665,23 @@
         const wf = epa.workflows || {};
         const tracked = state.payerMix.includes(p.payer_id);
         const selCls = p.payer_id === state.selectedFinderPayerId ? "selected" : "";
-        const aliasPreview = (epa.aliases || []).slice(0, 3).join(", ");
-        const localTag = isRegionalMatch(p, st) ? ` · <span class="badge badge-a3">${esc(st)} Local</span>` : "";
         return `
         <tr class="clickable ${selCls}" data-top-payer="${esc(p.payer_id)}">
           <td>
-            <div class="payer-name-cell">${esc(p.display_name)}${localTag}</div>
-            <div class="payer-seg-sub">${esc(aliasPreview || epa.footprint_label || p.parent_org)}</div>
+            <div class="payer-name-cell">${esc(p.display_name)}</div>
+            <div class="payer-seg-sub">${esc(epa.footprint_label || p.parent_org)}</div>
           </td>
-          <td>${wfBadge(wf.crd)}</td>
-          <td>${wfBadge(wf.dtr)}</td>
-          <td>${wfBadge(wf.pas_submit)}</td>
-          <td>${wfBadge(wf.pas_updates_push)}</td>
-          <td>${esc(epa.lob_scope_disclosure || "Undisclosed")}</td>
-          <td>${esc(epa.delegated_um_carveouts || "Undisclosed")}</td>
+          <td>${wfMiniStrip(wf)}</td>
+          <td>${shortScopeLabel(epa)}</td>
+          <td>${umTagsHtml(epa)}</td>
           <td>${postureBadge(p.access_posture)}</td>
           <td class="num">
-            <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" data-track-payer="${esc(p.payer_id)}">
-              ${tracked ? "✓ Tracked" : "+ Track"}
-            </button>
+            <div class="row-actions">
+              <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" data-track-payer="${esc(p.payer_id)}">
+                ${tracked ? "✓ Mix" : "+ Track"}
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" data-drawer-payer="${esc(p.payer_id)}">Inspect &rsaquo;</button>
+            </div>
           </td>
         </tr>`;
       })
@@ -584,14 +690,24 @@
     tbody.querySelectorAll("tr.clickable").forEach((tr) => {
       tr.addEventListener("click", (e) => {
         if (e.target.closest("[data-track-payer]")) return;
-        selectFinderPayer(tr.dataset.topPayer, true);
+        const pid = tr.dataset.topPayer;
+        const payer = state.data.payers.find((x) => x.payer_id === pid);
+        state.selectedFinderPayerId = pid;
+        renderTopPayers();
+        renderFinderResult();
+        if (payer) openPayerDrawer(payer);
       });
     });
 
     tbody.querySelectorAll("[data-track-payer]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
+        const wasTracked = state.payerMix.includes(btn.dataset.trackPayer);
         togglePayerMix(btn.dataset.trackPayer);
+        if (!wasTracked) {
+          const wd = $("#watchlist-drawer");
+          if (wd) wd.open = true;
+        }
       });
     });
   }
@@ -620,7 +736,7 @@
 
     bar.innerHTML = `
       <div class="state-payers-head">
-        <strong>${matching.length} monitored health plans</strong> active in <strong>${esc(stateNameFor(st))} (${esc(st)})</strong>${qhpNote} Click any plan to inspect its ePA readiness:
+        <strong>${matching.length} monitored health plans</strong> active in <strong>${esc(stateNameFor(st))} (${esc(st)})</strong>${qhpNote}
       </div>
       <div class="state-payer-chips">
         ${matching
@@ -653,7 +769,7 @@
 
     const matches = searchPayersTypeahead(state.typeaheadQuery);
     if (!matches.length) {
-      dd.innerHTML = `<div class="typeahead-item"><div class="typeahead-sub">No monitored health plan matched "${esc(state.typeaheadQuery)}". Try Anthem, Ambetter, UHC, EviCore, or a 2-letter state code.</div></div>`;
+      dd.innerHTML = `<div class="typeahead-item"><div class="typeahead-sub">No monitored health plan matched "${esc(state.typeaheadQuery)}". Try Anthem, Ambetter, Premera, EviCore, or a 2-letter state code.</div></div>`;
       dd.hidden = false;
       inp.setAttribute("aria-expanded", "true");
       return;
@@ -662,7 +778,7 @@
     dd.innerHTML = matches
       .map((p, i) => {
         const epa = p.epa_depth || {};
-        const aliases = (epa.aliases || []).slice(0, 4).join(", ");
+        const aliases = (epa.aliases || []).slice(0, 3).join(", ");
         const act = i === state.typeaheadIndex ? "active" : "";
         return `
         <div class="typeahead-item ${act}" role="option" data-ta-payer="${esc(p.payer_id)}" data-ta-idx="${i}">
@@ -671,7 +787,7 @@
             <div class="typeahead-sub">${esc(epa.footprint_label || p.segment)}${aliases ? " · " + esc(aliases) : ""}</div>
           </div>
           <div class="typeahead-right">
-            ${wfBadge((epa.workflows || {}).pas_submit)}
+            ${shortScopeLabel(epa)}
             ${postureBadge(p.access_posture)}
           </div>
         </div>`;
@@ -712,109 +828,72 @@
     const epa = p.epa_depth || {};
     const wf = epa.workflows || {};
     const tracked = state.payerMix.includes(p.payer_id);
-    const issueUrl = buildCorrectRecordUrl(p);
-    const aliases = (epa.aliases || []).join(", ");
 
     shell.innerHTML = `
-      <div class="finder-result-card">
-        <div class="result-head">
+      <div class="finder-summary-card">
+        <div class="finder-summary-top">
           <div>
+            <div class="section-kicker">Selected Health Plan</div>
             <h3>${esc(p.display_name)}</h3>
             <div class="payer-seg-sub">${esc(p.parent_org)} · ${esc(epa.footprint_label || p.segment)}</div>
-            ${aliases ? `<div class="result-aliases"><strong>Also searched as:</strong> ${esc(aliases)}</div>` : ""}
           </div>
-          <div class="result-head-badges">
-            <span class="badge ${epa.disclosure_tier === "fhir_documented" ? "badge-a3" : epa.disclosure_tier === "preview_documented" ? "badge-a2" : "badge-a0"}">${esc(epa.disclosure_tier_label || "Undisclosed Publicly")}</span>
+          <div class="row-actions">
             ${postureBadge(p.access_posture)}
             <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" id="btn-result-track">
-              ${tracked ? "✓ In My Payer Mix" : "+ Add to My Payer Mix"}
+              ${tracked ? "✓ In My Mix" : "+ Add to My Mix"}
             </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-open-result-drawer">Open Full Readiness Drawer &rarr;</button>
           </div>
         </div>
 
-        <div class="result-workflow-strip">
-          <div class="rwf-cell">
-            <div class="rwf-name">1. Da Vinci CRD</div>
-            <div>${wfBadge(wf.crd)}</div>
-            <div class="rwf-sub">Real-time CDS Hooks PA check (CMS-0057-F)</div>
+        <div class="finder-summary-metrics">
+          <div class="fsm-item">
+            <div class="fsm-k">CMS-0057-F Workflows</div>
+            <div class="fsm-v">${wfMiniStrip(wf)}</div>
           </div>
-          <div class="rwf-cell">
-            <div class="rwf-name">2. Da Vinci DTR</div>
-            <div>${wfBadge(wf.dtr)}</div>
-            <div class="rwf-sub">SMART Questionnaire &amp; CQL rules</div>
+          <div class="fsm-item">
+            <div class="fsm-k">Plan &amp; CPT Scope</div>
+            <div class="fsm-v">${shortScopeLabel(epa)}</div>
           </div>
-          <div class="rwf-cell">
-            <div class="rwf-name">3. PAS Submit</div>
-            <div>${wfBadge(wf.pas_submit)}</div>
-            <div class="rwf-sub">FHIR Claim/$submit medical PA</div>
+          <div class="fsm-item">
+            <div class="fsm-k">Delegated UM</div>
+            <div class="fsm-v">${umTagsHtml(epa)}</div>
           </div>
-          <div class="rwf-cell">
-            <div class="rwf-name">4. PAS Push / Upd</div>
-            <div>${wfBadge(wf.pas_updates_push)}</div>
-            <div class="rwf-sub">$inquire, updates &amp; push alerts</div>
-          </div>
-          <div class="rwf-cell">
-            <div class="rwf-name">5. Portal / X12 278</div>
-            <div>${wfBadge(wf.portal_x12_fallback)}</div>
-            <div class="rwf-sub">Operational fallback channel</div>
-          </div>
-          <div class="rwf-cell">
-            <div class="rwf-name">6. Pharmacy Rx</div>
-            <div>${wfBadge(wf.pharmacy_rx_epa)}</div>
-            <div class="rwf-sub">Excluded from CMS-0057-F</div>
+          <div class="fsm-item">
+            <div class="fsm-k">Live Plan-Net Probe</div>
+            <div class="fsm-v">${esc(p.access_posture)} · ${p.plannet_resources_declared}/8 Res (${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "Gated"})</div>
           </div>
         </div>
 
-        <div class="result-scope-grid">
-          <div class="scope-box">
-            <div class="scope-box-title">CMS-0057-F Mandated vs. Exempt Plans (LOBs)</div>
-            <div class="scope-box-val">
-              <div><strong>Mandated:</strong> ${esc((epa.mandated_lobs || []).join(", ") || "—")}</div>
-              <div><strong>Exempt / Separate:</strong> ${esc((epa.exempt_lobs || []).join(", ") || "—")}</div>
-            </div>
+        <details class="exec-accordion" style="margin-top:12px">
+          <summary>
+            <span class="accordion-title">Quick scope, delegated UM &amp; verification notes</span>
+            <span class="accordion-hint">Expand inline</span>
+          </summary>
+          <div class="accordion-body">
+            <div style="margin-bottom:6px"><strong>Mandated LOBs:</strong> ${esc((epa.mandated_lobs || []).join(", ") || "—")}</div>
+            <div style="margin-bottom:6px"><strong>Exempt / Separate:</strong> ${esc((epa.exempt_lobs || []).join(", ") || "—")}</div>
+            <div style="margin-bottom:6px"><strong>Delegated UM:</strong> ${esc(epa.delegated_um_carveouts || "Undisclosed")}</div>
+            <p class="dossier-notes" style="margin-bottom:0">${esc(epa.evidence_notes || "")}</p>
           </div>
-          <div class="scope-box">
-            <div class="scope-box-title">Plan / LOB &amp; CPT Procedure Disclosure on FHIR API</div>
-            <div class="scope-box-val">
-              <div><strong>Plan Scope Disclosed:</strong> ${esc(epa.lob_scope_disclosure || "Undisclosed Publicly")}</div>
-              <div><strong>Specialty / CPT List:</strong> ${esc(epa.specialty_procedure_disclosure || "Undisclosed Publicly")}</div>
-            </div>
-          </div>
-          <div class="scope-box">
-            <div class="scope-box-title">Delegated UM Carve-Outs &amp; Routing Watchouts</div>
-            <div class="scope-box-val">${esc(epa.delegated_um_carveouts || "Undisclosed in public FHIR docs")}</div>
-          </div>
-          <div class="scope-box">
-            <div class="scope-box-title">Live Public FHIR Infrastructure Signal (Plan-Net Probe)</div>
-            <div class="scope-box-val">
-              <strong>${esc(p.access_posture)} — ${esc(p.access_posture_label)}</strong> ·
-              /metadata HTTP ${p.metadata_http_status ?? "Portal-Gated"} (${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"}) ·
-              ${p.plannet_resources_declared}/8 Plan-Net resources · Bulk: ${esc(p.bulk_publish_evidence)}
-            </div>
-          </div>
-        </div>
-
-        <p class="dossier-notes">${esc(epa.evidence_notes || "")}</p>
-
-        <div class="dossier-actions">
-          ${epa.evidence_url ? `<a class="btn btn-primary btn-sm" href="${esc(epa.evidence_url)}" target="_blank" rel="noopener">Primary ePA Evidence &nearr;</a>` : ""}
-          <a class="btn btn-outline btn-sm" href="${esc(p.developer_portal_url)}" target="_blank" rel="noopener">Developer Portal &nearr;</a>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-result-plannet">Inspect Live Plan-Net Telemetry</button>
-          <a class="btn btn-ghost btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct the Record &rarr;</a>
-        </div>
+        </details>
       </div>
     `;
 
     const trackBtn = $("#btn-result-track");
-    if (trackBtn) trackBtn.addEventListener("click", () => togglePayerMix(p.payer_id));
-    const pnBtn = $("#btn-result-plannet");
-    if (pnBtn) {
-      pnBtn.addEventListener("click", () => {
-        state.selectedPayerId = p.payer_id;
-        renderScorecard();
-        switchView("plannet");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    if (trackBtn) {
+      trackBtn.addEventListener("click", () => {
+        const wasTracked = state.payerMix.includes(p.payer_id);
+        togglePayerMix(p.payer_id);
+        if (!wasTracked) {
+          const wd = $("#watchlist-drawer");
+          if (wd) wd.open = true;
+        }
       });
+    }
+    const drawerBtn = $("#btn-open-result-drawer");
+    if (drawerBtn) {
+      drawerBtn.addEventListener("click", () => openPayerDrawer(p));
     }
   }
 
@@ -825,6 +904,9 @@
     const trackedPayers = state.payerMix
       .map((id) => state.data.payers.find((p) => p.payer_id === id))
       .filter(Boolean);
+
+    const sumTitle = $("#watchlist-summary-title");
+    if (sumTitle) sumTitle.textContent = `My Practice Payer Mix Watchlist (${trackedPayers.length})`;
 
     if (!trackedPayers.length) {
       body.innerHTML = `
@@ -847,16 +929,13 @@
 
     body.innerHTML = `
       <div class="table-wrap">
-        <table class="data-table epa-matrix-table">
+        <table class="data-table exec-table">
           <thead>
             <tr>
               <th>Tracked Health Plan</th>
-              <th>CRD</th>
-              <th>DTR</th>
-              <th>PAS Submit</th>
-              <th>PAS Push/Upd</th>
-              <th>Plan / CPT Scope</th>
-              <th>Delegated UM Risk</th>
+              <th>CMS-0057-F Workflows</th>
+              <th>FHIR Scope</th>
+              <th>Delegated UM</th>
               <th>Plan-Net</th>
               <th class="num">Remove</th>
             </tr>
@@ -869,12 +948,9 @@
                 return `
                 <tr class="clickable" data-mix-inspect="${esc(p.payer_id)}">
                   <td class="payer-name-cell">${esc(p.display_name)}</td>
-                  <td>${wfBadge(wf.crd)}</td>
-                  <td>${wfBadge(wf.dtr)}</td>
-                  <td>${wfBadge(wf.pas_submit)}</td>
-                  <td>${wfBadge(wf.pas_updates_push)}</td>
-                  <td>${esc(epa.lob_scope_disclosure || "Undisclosed")}</td>
-                  <td>${esc(epa.delegated_um_carveouts || "Undisclosed")}</td>
+                  <td>${wfMiniStrip(wf)}</td>
+                  <td>${shortScopeLabel(epa)}</td>
+                  <td>${umTagsHtml(epa)}</td>
                   <td>${postureBadge(p.access_posture)}</td>
                   <td class="num"><button type="button" class="btn btn-ghost btn-sm" data-mix-remove="${esc(p.payer_id)}">Remove</button></td>
                 </tr>`;
@@ -888,7 +964,8 @@
     body.querySelectorAll("[data-mix-inspect]").forEach((tr) => {
       tr.addEventListener("click", (e) => {
         if (e.target.closest("[data-mix-remove]")) return;
-        selectFinderPayer(tr.dataset.mixInspect, true);
+        const payer = state.data.payers.find((x) => x.payer_id === tr.dataset.mixInspect);
+        if (payer) openPayerDrawer(payer);
       });
     });
     body.querySelectorAll("[data-mix-remove]").forEach((btn) => {
@@ -926,7 +1003,8 @@
       if (state.epaTierFilter !== "ALL" && epa.disclosure_tier !== state.epaTierFilter) return false;
       if (q) {
         const aliases = (epa.aliases || []).join(" ");
-        const hay = `${p.display_name} ${p.parent_org} ${aliases} ${epa.delegated_um_carveouts || ""} ${epa.evidence_notes || ""} ${epa.disclosure_tier_label || ""}`.toLowerCase();
+        const states = (epa.states || []).join(" ");
+        const hay = `${p.display_name} ${p.parent_org} ${aliases} ${states} ${epa.delegated_um_carveouts || ""} ${epa.evidence_notes || ""} ${epa.disclosure_tier_label || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -949,16 +1027,14 @@
         <tr class="clickable" data-epa-payer="${esc(p.payer_id)}">
           <td>
             <div class="payer-name-cell">${esc(p.display_name)}</div>
-            <div class="payer-seg-sub">${esc(epa.disclosure_tier_label || "Undisclosed")}</div>
+            <div class="payer-seg-sub">${esc(epa.footprint_label || p.segment)}</div>
           </td>
-          <td>${wfBadge(wf.crd)}</td>
-          <td>${wfBadge(wf.dtr)}</td>
-          <td>${wfBadge(wf.pas_submit)}</td>
-          <td>${wfBadge(wf.pas_updates_push)}</td>
+          <td>${wfMiniStrip(wf)}</td>
           <td>${wfBadge(wf.pharmacy_rx_epa)}</td>
-          <td>${esc(epa.lob_scope_disclosure || "Undisclosed")}</td>
-          <td>${esc(epa.specialty_procedure_disclosure || "Undisclosed")}</td>
-          <td>${esc(epa.delegated_um_carveouts || "Undisclosed")}</td>
+          <td>${shortScopeLabel(epa)}</td>
+          <td>${umTagsHtml(epa)}</td>
+          <td>${postureBadge(p.access_posture)}</td>
+          <td class="num"><button type="button" class="btn btn-ghost btn-sm">Inspect &rsaquo;</button></td>
         </tr>`;
       })
       .join("");
@@ -966,7 +1042,7 @@
     tbody.querySelectorAll("tr.clickable").forEach((tr) => {
       tr.addEventListener("click", () => {
         const payer = state.data.payers.find((x) => x.payer_id === tr.dataset.epaPayer);
-        if (payer) openEpaPayerModal(payer);
+        if (payer) openPayerDrawer(payer);
       });
     });
   }
@@ -1712,12 +1788,19 @@
       });
     }
 
+    $("#drawer-close").addEventListener("click", closePayerDrawer);
+    $("#payer-drawer-backdrop").addEventListener("click", (e) => {
+      if (e.target === $("#payer-drawer-backdrop")) closePayerDrawer();
+    });
     $("#modal-close").addEventListener("click", closeModal);
     $("#modal-backdrop").addEventListener("click", (e) => {
       if (e.target === $("#modal-backdrop")) closeModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !$("#modal-backdrop").hidden) closeModal();
+      if (e.key === "Escape") {
+        if (!$("#modal-backdrop").hidden) closeModal();
+        else if (!$("#payer-drawer-backdrop").hidden) closePayerDrawer();
+      }
     });
     window.addEventListener("hashchange", () => {
       const h = window.location.hash.replace("#", "");

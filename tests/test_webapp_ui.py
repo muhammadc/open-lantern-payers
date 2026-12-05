@@ -57,10 +57,15 @@ def run_ui_verification() -> None:
             page.goto(base_url, wait_until="networkidle")
             page.wait_for_selector("#top-payers-tbody tr.clickable")
 
-            # Assert 3 focused provider compliance countdown cards & Federal Register / CMS links
-            cd_count = page.locator("#compliance-countdown-strip .countdown-card").count()
-            assert cd_count == 3, f"Expected 3 focused compliance countdown cards, got {cd_count}"
+            # Assert 3 focused provider compliance ribbon cells & Federal Register / CMS links
+            cd_count = page.locator("#compliance-countdown-strip .ribbon-cell").count()
+            assert cd_count == 3, f"Expected 3 focused compliance ribbon cells, got {cd_count}"
             assert page.locator("#compliance-countdown-strip a[href*='federalregister.gov']").count() >= 2
+
+            # Assert regulatory scope accordion expands cleanly
+            page.locator("#reg-scope-drawer summary").click()
+            assert page.locator("#reg-scope-drawer").evaluate("el => el.open") is True
+            page.locator("#reg-scope-drawer summary").click()
 
             # Assert geolocation button is removed
             assert page.locator("#btn-geolocate").count() == 0, "Use My Location button should be removed"
@@ -80,6 +85,15 @@ def run_ui_verification() -> None:
 
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_light.png"), full_page=False)
 
+            # Test Slide-Over Executive Payer Drawer opens on Top Payers row click
+            page.locator("#top-payers-tbody tr.clickable").first.click()
+            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
+            assert page.locator("#drawer-title").inner_text().strip() != ""
+            assert page.locator("#payer-drawer details.drawer-section").count() == 4
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01c_payer_drawer.png"), full_page=False)
+            page.click("#drawer-close")
+            page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
+
             # Assert 51 equal-square US map tiles with clean 2-letter labels only (no numbers inside tiles)
             tile_check = page.evaluate(
                 """() => {
@@ -94,26 +108,27 @@ def run_ui_verification() -> None:
             )
             assert tile_check == {"count": 51, "allSquare": True, "cleanLabels": True}, f"Bad US tile map: {tile_check}"
 
-            # Test Find My Payer Typeahead (brand alias search: 'Ambetter' -> Centene)
+            # Test Find My Payer Typeahead (new regional payer: 'Premera')
             page.locator("#find-payer-input").scroll_into_view_if_needed()
-            page.fill("#find-payer-input", "Ambetter")
+            page.fill("#find-payer-input", "Premera")
             page.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer]")
-            assert "Centene" in page.locator("#find-payer-dropdown").inner_text()
+            assert "Premera Blue Cross" in page.locator("#find-payer-dropdown").inner_text()
             page.press("#find-payer-input", "Enter")
             page.wait_for_timeout(120)
-            assert "Centene" in page.locator("#find-payer-result").inner_text()
+            assert "Premera Blue Cross" in page.locator("#find-payer-result").inner_text()
 
-            # Test Geometric US Tile Map Click (click FL square -> selects Florida & shows FL payers)
-            page.click("#us-tile-map [data-tile-state='FL']")
+            # Test Geometric US Tile Map Click (click WA square -> selects Washington & shows Premera + Regence)
+            page.click("#us-tile-map [data-tile-state='WA']")
             page.wait_for_timeout(180)
-            assert page.locator("#find-state-select").input_value() == "FL"
-            assert "Florida (FL)" in page.locator("#us-tile-callout").inner_text()
-            assert "Florida Blue" in page.locator("#state-payers-bar").inner_text()
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_us_tile_map_fl.png"), full_page=False)
+            assert page.locator("#find-state-select").input_value() == "WA"
+            assert "Washington (WA)" in page.locator("#us-tile-callout").inner_text()
+            assert "Premera Blue Cross" in page.locator("#state-payers-bar").inner_text()
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_us_tile_map_wa.png"), full_page=False)
 
-            # Test My Payer Mix Watchlist tracking
+            # Test My Payer Mix Watchlist tracking (auto-opens collapsible drawer)
             page.click("#btn-result-track")
             page.wait_for_timeout(120)
+            assert page.locator("#watchlist-drawer").evaluate("el => el.open") is True
             assert page.locator("#my-payer-mix-body tbody tr").count() >= 1
 
             # Switch through all remaining views + verify zero overflow
@@ -130,9 +145,13 @@ def run_ui_verification() -> None:
                 assert not ov, f"Desktop horizontal overflow on {tab_id}"
                 page.screenshot(path=str(SCREENSHOT_DIR / shot_name), full_page=False)
 
-            # Verify Plan-Net 24 payers & Correct the Record link in Plan-Net dossier
+            # Verify Full ePA Matrix has 40 payers
+            page.click("#tab-epa")
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 40
+
+            # Verify Plan-Net 40 payers & Correct the Record link in Plan-Net dossier
             page.click("#tab-plannet")
-            assert page.locator("#scorecard-tbody tr.clickable").count() == 24
+            assert page.locator("#scorecard-tbody tr.clickable").count() == 40
             href = page.locator("#payer-dossier a:has-text('Correct the Record')").get_attribute("href")
             assert href and "github.com/muhammadc/open-lantern-payers/issues/new" in href
 
@@ -159,12 +178,12 @@ def run_ui_verification() -> None:
             page.evaluate("document.activeElement && document.activeElement.blur()")
             page.wait_for_timeout(250)
             bg_dark = page.evaluate("getComputedStyle(document.body).backgroundColor")
-            assert bg_dark != bg_light and bg_dark == "rgb(15, 19, 24)", f"Dark mode bg failed: {bg_dark}"
+            assert bg_dark != bg_light and bg_dark == "rgb(11, 17, 26)", f"Dark mode bg failed: {bg_dark}"
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_dark.png"), full_page=False)
             page.click("#btn-theme-toggle")
             page.wait_for_timeout(150)
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
-            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(247, 245, 240)"
+            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(248, 249, 250)"
             ctx.close()
 
             # --- 2. Mobile 390x844 Zero-Overflow Verification ---
