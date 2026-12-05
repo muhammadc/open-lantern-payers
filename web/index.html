@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Lantern for Payers — CMS-0057-F ePA Readiness</title>
   <meta name="description" content="Provider and health system monitor tracking US health plan readiness for CMS-0057-F electronic prior authorization (CRD, DTR, PAS) and live public FHIR Plan-Net APIs." />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=8" />
   <script>
     (function () {
       var saved = null;
@@ -87,6 +89,16 @@
             <button type="button" class="btn btn-outline btn-sm" id="btn-view-all-epa">All 40 Payers &rarr;</button>
           </div>
         </div>
+
+        <div class="harvey-legend-bar" id="harvey-legend-bar" aria-label="Harvey ball readiness key"></div>
+
+        <details class="exec-accordion compact-accordion" id="epa-explainer-drawer" style="margin-top:0;margin-bottom:14px">
+          <summary>
+            <span class="accordion-title">What are the ePA workflows measured? (CRD · DTR · PAS · Push)</span>
+            <span class="accordion-hint">Explainer</span>
+          </summary>
+          <div class="accordion-body" id="epa-explainer-body"></div>
+        </details>
 
         <div class="table-wrap">
           <table class="data-table exec-table" id="top-payers-table">
@@ -484,6 +496,6 @@ ORDER BY access_posture DESC, plannet_resources_declared DESC;</code></pre>
     </div>
   </div>
 
-  <script src="app.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>

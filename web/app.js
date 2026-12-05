@@ -180,13 +180,11 @@
     const diffMs = targetMs - nowMs;
     if (Number.isNaN(targetMs)) return `<span>—</span>`;
     if (diffMs > 0) {
-      const totalMins = Math.floor(diffMs / 60000);
-      const days = Math.floor(totalMins / (60 * 24));
-      const hrs = Math.floor((totalMins % (60 * 24)) / 60);
-      return `${days}d ${String(hrs).padStart(2, "0")}h<span class="ribbon-clock-sub">remaining</span>`;
+      const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      return `${fmtInt(days)} ${days === 1 ? "day" : "days"}<span class="ribbon-clock-sub">remaining</span>`;
     }
     const elapsedDays = Math.floor(Math.abs(diffMs) / (1000 * 60 * 60 * 24));
-    return `In Effect<span class="ribbon-clock-sub">· ${fmtInt(elapsedDays)}d</span>`;
+    return `In Effect<span class="ribbon-clock-sub">· ${fmtInt(elapsedDays)} days</span>`;
   }
 
   let countdownTimerId = null;
@@ -255,7 +253,7 @@
     }
 
     if (countdownTimerId) clearInterval(countdownTimerId);
-    countdownTimerId = setInterval(updateCountdownClocks, 60000);
+    countdownTimerId = setInterval(updateCountdownClocks, 3600000);
   }
 
   function wfBadge(status) {
@@ -272,24 +270,38 @@
     return `<span class="wf-badge ${cls}" title="${esc(title)}">${esc(label)}</span>`;
   }
 
+  function harveyBallSvg(status) {
+    if (status === "documented_ig") {
+      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="var(--a3-ink)" stroke="var(--a3-ink)" stroke-width="1.4"/></svg>`;
+    }
+    if (status === "preview_hub" || status === "coming_soon") {
+      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--a2-ink)" stroke-width="1.4"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="var(--a2-ink)"/></svg>`;
+    }
+    if (status === "partial_deferred") {
+      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--a1-ink)" stroke-width="1.4"/><path d="M8 8 L8 1.5 A6.5 6.5 0 0 1 14.5 8 Z" fill="var(--a1-ink)"/></svg>`;
+    }
+    return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--border-strong)" stroke-width="1.4"/></svg>`;
+  }
+
   function wfMiniStrip(wf) {
     const w = wf || {};
-    const clsFor = (s) =>
-      s === "documented_ig"
-        ? "wf-doc"
-        : s === "preview_hub" || s === "coming_soon"
-        ? "wf-preview"
-        : s === "partial_deferred"
-        ? "wf-partial"
-        : "wf-none";
+    const statusMeta = (s) => {
+      if (s === "documented_ig") return ["is-doc", "Public FHIR IG Docs Published"];
+      if (s === "preview_hub" || s === "coming_soon") return ["is-preview", "Preview / Coming Soon"];
+      if (s === "partial_deferred") return ["is-partial", "Partial / Deferred"];
+      return ["is-none", "Undisclosed Publicly"];
+    };
     const items = [
       ["CRD", w.crd],
       ["DTR", w.dtr],
       ["PAS", w.pas_submit],
       ["Push", w.pas_updates_push],
     ];
-    return `<div class="wf-mini-strip">${items
-      .map(([lbl, st]) => `<span class="wf-mini ${clsFor(st)}" title="${lbl}: ${esc(st || "undisclosed")}">${lbl}</span>`)
+    return `<div class="harvey-strip">${items
+      .map(([lbl, st]) => {
+        const [cls, desc] = statusMeta(st);
+        return `<span class="harvey-cell ${cls}" title="${lbl}: ${esc(desc)}">${harveyBallSvg(st)}<span class="harvey-lbl">${lbl}</span></span>`;
+      })
       .join("")}</div>`;
   }
 
@@ -602,6 +614,50 @@
         `<strong>${sum.fhir_docs_published}/${sum.total_payers}</strong> public FHIR ePA docs · ` +
         `<strong>${sum.machine_readable_cpt_disclosed}/${sum.total_payers}</strong> public FHIR CPT lists · ` +
         `<strong>${h.open_data_payers}/${h.total_payers_audited}</strong> open Plan-Net FHIR APIs. Click any row for the full dossier.`;
+    }
+
+    const legendEl = $("#harvey-legend-bar");
+    if (legendEl) {
+      legendEl.innerHTML =
+        `<span class="harvey-legend-item">${harveyBallSvg("documented_ig")} Public FHIR Docs</span>` +
+        `<span class="harvey-legend-item">${harveyBallSvg("coming_soon")} Preview / Coming Soon</span>` +
+        `<span class="harvey-legend-item">${harveyBallSvg("partial_deferred")} Partial / Deferred</span>` +
+        `<span class="harvey-legend-item">${harveyBallSvg("undisclosed")} Undisclosed Publicly</span>`;
+    }
+
+    const explainerEl = $("#epa-explainer-body");
+    if (explainerEl) {
+      explainerEl.innerHTML = `
+        <div class="explainer-flow">
+          <div class="explainer-step">
+            <div class="explainer-step-num">Step 1 · CRD</div>
+            <h4>Coverage Requirements Discovery</h4>
+            <p>Real-time CDS Hooks check at order entry: asks the payer whether prior authorization is required for this patient, plan, and CPT/HCPCS code.</p>
+          </div>
+          <div class="explainer-step">
+            <div class="explainer-step-num">Step 2 · DTR</div>
+            <h4>Documentation Templates &amp; Rules</h4>
+            <p>Pulls payer-specific FHIR Questionnaires &amp; CQL rules so clinical evidence can be auto-populated from the chart before submitting.</p>
+          </div>
+          <div class="explainer-step">
+            <div class="explainer-step-num">Step 3 · PAS Submit</div>
+            <h4>Prior Authorization Support</h4>
+            <p>Submits the structured medical prior authorization request via FHIR <code>Claim/$submit</code> (mapped to X12 278) for near-real-time or pended determination.</p>
+          </div>
+          <div class="explainer-step">
+            <div class="explainer-step-num">Step 4 · PAS Push / Upd</div>
+            <h4>Status, Inquiries &amp; Updates</h4>
+            <p>Handles pended decisions via FHIR Subscriptions (push notifications), <code>$inquire</code> status polling, and authorization updates or cancellations.</p>
+          </div>
+        </div>
+        <div class="explainer-non0057">
+          <div class="explainer-note-box">
+            <strong>5. Portal / X12 278 Fallback (Outside FHIR):</strong> Legacy provider portals (Availity, NaviNet) and delegated UM vendor portals (EviCore, Carelon, Evolent) remain required where FHIR endpoints or carve-out specialties are not live.
+          </div>
+          <div class="explainer-note-box">
+            <strong>6. Pharmacy / Rx ePA (Excluded from CMS-0057-F):</strong> Retail &amp; Part D prescription drugs route via <strong>NCPDP SCRIPT</strong> / PBM rails — not CMS-0057-F medical FHIR APIs. Commercial ERISA plans are also exempt from CMS-0057-F.
+          </div>
+        </div>`;
     }
 
     const sel = $("#find-state-select");

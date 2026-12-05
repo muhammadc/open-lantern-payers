@@ -61,10 +61,25 @@ def run_ui_verification() -> None:
             assert page.locator(".nav-tab").count() == 3, "Expected simplified 3-tab navigation"
             assert page.locator("#btn-geolocate").count() == 0, "Use My Location button should be removed"
 
-            # Assert 3 focused provider compliance ribbon cells & Federal Register links
+            # Assert 3 focused provider compliance ribbon cells (days only, no hours/minutes) & Federal Register links
             cd_count = page.locator("#compliance-countdown-strip .ribbon-cell").count()
             assert cd_count == 3, f"Expected 3 compliance ribbon cells, got {cd_count}"
             assert page.locator("#compliance-countdown-strip a[href*='federalregister.gov']").count() >= 2
+            clocks_text = page.locator("#compliance-countdown-strip .ribbon-clock").all_inner_texts()
+            assert all("day" in t and "h " not in t and "m " not in t for t in clocks_text), f"Expected days-only clocks: {clocks_text}"
+
+            # Assert favicon.ico returns HTTP 200
+            ico_status = page.evaluate("fetch('favicon.ico').then(r => r.status)")
+            assert ico_status == 200, f"favicon.ico failed: HTTP {ico_status}"
+
+            # Assert Harvey Balls & legend rendered + ePA workflow explainer expands cleanly
+            assert page.locator("#top-payers-tbody svg.harvey-svg").count() >= 40
+            assert page.locator("#harvey-legend-bar svg.harvey-svg").count() == 4
+            page.locator("#epa-explainer-drawer summary").click()
+            assert page.locator("#epa-explainer-drawer").evaluate("el => el.open") is True
+            assert page.locator("#epa-explainer-body .explainer-step").count() == 4
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01d_explainer_open.png"), full_page=False)
+            page.locator("#epa-explainer-drawer summary").click()
 
             # Assert regulatory scope accordion expands cleanly
             page.locator("#reg-scope-drawer summary").click()
