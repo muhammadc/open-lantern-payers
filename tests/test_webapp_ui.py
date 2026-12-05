@@ -47,39 +47,66 @@ def run_ui_verification() -> None:
         with sync_playwright() as p:
             browser = p.chromium.launch()
 
-            # --- 1. Desktop 1440x900 Verification ---
-            ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+            # --- 1. Desktop 1440x900 Verification (with Geolocation mock for Miami, FL) ---
+            ctx = browser.new_context(
+                viewport={"width": 1440, "height": 900},
+                geolocation={"latitude": 25.7617, "longitude": -80.1918},
+                permissions=["geolocation"],
+            )
             page = ctx.new_page()
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
             page.on("requestfailed", lambda r: failed_requests.append(f"{r.url}: {r.failure}"))
 
             page.goto(base_url, wait_until="networkidle")
-            page.wait_for_selector("#scorecard-tbody tr.clickable")
+            page.wait_for_selector("#top-payers-tbody tr.clickable")
 
-            # Assert KPIs and 24 payers loaded
-            payer_rows = page.locator("#scorecard-tbody tr.clickable").count()
-            assert payer_rows >= 20, f"Expected >=20 payer rows, got {payer_rows}"
-
-            # Check zero horizontal overflow on desktop
-            overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
-            assert not overflow, "Desktop horizontal overflow detected on scorecard view"
-
-            # Verify Correct the Record pre-filled GitHub Issue link in Dossier
-            href = page.locator("#payer-dossier a:has-text('Correct the Record')").get_attribute("href")
-            assert href and "github.com/muhammadc/open-lantern-payers/issues/new" in href, f"Bad triage link: {href}"
-
-            # Verify 4 regulatory countdown cards & Federal Register / CMS links
+            # Assert 4 compliance countdown cards & Federal Register links
             cd_count = page.locator("#compliance-countdown-strip .countdown-card").count()
             assert cd_count == 4, f"Expected 4 compliance countdown cards, got {cd_count}"
             assert page.locator("#compliance-countdown-strip a[href*='federalregister.gov']").count() >= 2
 
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_scorecard_light.png"), full_page=False)
+            # Assert Top Payers ePA Readiness loaded
+            top_rows = page.locator("#top-payers-tbody tr.clickable").count()
+            assert top_rows >= 10, f"Expected >=10 top payer rows, got {top_rows}"
 
-            # Switch through all remaining views + verify zero overflow on each
+            # Assert all 6 nav tabs fit on one line without clipping at 1440px
+            nav_fit = page.evaluate(
+                "document.querySelector('.nav-tabs').scrollWidth <= document.querySelector('.nav-tabs').clientWidth"
+            )
+            assert nav_fit, "6 nav tabs overflowed horizontally at 1440px"
+
+            # Assert zero desktop horizontal overflow
+            assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_light.png"), full_page=False)
+
+            # Test Find My Payer Typeahead (brand alias search: 'Ambetter' -> Centene)
+            page.locator("#find-payer-input").scroll_into_view_if_needed()
+            page.fill("#find-payer-input", "Ambetter")
+            page.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer]")
+            assert "Centene" in page.locator("#find-payer-dropdown").inner_text()
+            page.press("#find-payer-input", "Enter")
+            page.wait_for_timeout(120)
+            assert "Centene" in page.locator("#find-payer-result").inner_text()
+
+            # Test Client-Side Geolocation ('Use My Location' -> Florida FL)
+            page.click("#btn-geolocate")
+            page.wait_for_timeout(200)
+            assert page.locator("#find-state-select").input_value() == "FL"
+            assert "Florida (FL)" in page.locator("#geo-status-bar").inner_text()
+            assert "Florida Blue" in page.locator("#state-payers-bar").inner_text()
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_find_payer_fl.png"), full_page=False)
+
+            # Test My Payer Mix Watchlist tracking
+            page.click("#btn-result-track")
+            page.wait_for_timeout(120)
+            assert page.locator("#my-payer-mix-body tbody tr").count() >= 1
+
+            # Switch through all remaining views + verify zero overflow
             for tab_id, shot_name in [
-                ("#tab-matrix", "desktop_02_matrix_light.png"),
-                ("#tab-epa", "desktop_03_epa_light.png"),
+                ("#tab-epa", "desktop_02_epa_matrix_light.png"),
+                ("#tab-plannet", "desktop_03_plannet_light.png"),
                 ("#tab-counties", "desktop_04_counties_light.png"),
                 ("#tab-explorer", "desktop_05_explorer_light.png"),
                 ("#tab-opendata", "desktop_06_opendata_light.png"),
@@ -90,14 +117,11 @@ def run_ui_verification() -> None:
                 assert not ov, f"Desktop horizontal overflow on {tab_id}"
                 page.screenshot(path=str(SCREENSHOT_DIR / shot_name), full_page=False)
 
-            # Test ePA 6-workflow detail modal
-            page.click("#tab-epa")
-            page.wait_for_selector("#epa-matrix-tbody tr.clickable")
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 24
-            page.locator("#epa-matrix-tbody tr.clickable").first.click()
-            page.wait_for_selector("#modal-backdrop:not([hidden])")
-            assert "ePA Workflow & Scope Depth" in page.locator("#modal-title").inner_text()
-            page.click("#modal-close")
+            # Verify Plan-Net 24 payers & Correct the Record link in Plan-Net dossier
+            page.click("#tab-plannet")
+            assert page.locator("#scorecard-tbody tr.clickable").count() == 24
+            href = page.locator("#payer-dossier a:has-text('Correct the Record')").get_attribute("href")
+            assert href and "github.com/muhammadc/open-lantern-payers/issues/new" in href
 
             # Test NPI Provenance Modal from Explorer
             page.click("#tab-explorer")
@@ -108,14 +132,14 @@ def run_ui_verification() -> None:
             page.click("#modal-close")
 
             # Verify Correct the Record is in footer (not header) and opens modal
-            assert page.locator("#btn-correct-header").count() == 0, "Correct the Record should not be in header"
+            assert page.locator("#btn-correct-header").count() == 0
             page.locator("#footer-correct-link").click()
             page.wait_for_selector("#modal-backdrop:not([hidden])")
             assert "Correct the Record" in page.locator("#modal-title").inner_text()
             page.click("#modal-close")
 
-            # Test Dark Theme Toggle on Scorecard (Light -> Dark -> Light with computed style checks)
-            page.click("#tab-scorecard")
+            # Test Dark Theme Toggle on Landing (Light -> Dark -> Light with computed style checks)
+            page.click("#tab-readiness")
             bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             page.click("#btn-theme-toggle")
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
@@ -123,7 +147,7 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(250)
             bg_dark = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert bg_dark != bg_light and bg_dark == "rgb(15, 19, 24)", f"Dark mode bg failed: {bg_dark}"
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_scorecard_dark.png"), full_page=False)
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_dark.png"), full_page=False)
             page.click("#btn-theme-toggle")
             page.wait_for_timeout(150)
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
@@ -137,16 +161,14 @@ def run_ui_verification() -> None:
             mpage.on("pageerror", lambda e: page_errors.append(str(e)))
 
             mpage.goto(base_url, wait_until="networkidle")
-            mpage.wait_for_selector("#scorecard-tbody tr.clickable")
-            for tab_id in ("#tab-scorecard", "#tab-matrix", "#tab-epa", "#tab-counties", "#tab-explorer", "#tab-opendata"):
+            mpage.wait_for_selector("#top-payers-tbody tr.clickable")
+            for tab_id in ("#tab-readiness", "#tab-epa", "#tab-plannet", "#tab-counties", "#tab-explorer", "#tab-opendata"):
                 mpage.click(tab_id)
                 mpage.wait_for_timeout(150)
                 sw, iw = mpage.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
                 assert sw <= iw, f"Mobile 390x844 overflow on {tab_id}: scrollWidth={sw} > innerWidth={iw}"
-            mpage.click("#tab-scorecard")
-            mpage.screenshot(path=str(SCREENSHOT_DIR / "mobile_390x844_scorecard.png"), full_page=False)
-            mpage.click("#tab-counties")
-            mpage.screenshot(path=str(SCREENSHOT_DIR / "mobile_390x844_counties.png"), full_page=False)
+            mpage.click("#tab-readiness")
+            mpage.screenshot(path=str(SCREENSHOT_DIR / "mobile_390x844_readiness.png"), full_page=False)
 
             # Verify ?correct=1 deep link opens Correct the Record modal
             mpage.goto(f"{base_url}/?correct=1", wait_until="networkidle")
@@ -160,7 +182,7 @@ def run_ui_verification() -> None:
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
     assert not failed_requests, f"Failed requests: {failed_requests}"
-    print("[ui-verify] PASS — Desktop 1440x900 & Mobile 390x844 verified across all 5 views with zero errors and zero overflow.")
+    print("[ui-verify] PASS — Provider ePA Landing, Find My Payer (typeahead + geolocation + watchlist), Desktop 1440x900 & Mobile 390x844 verified across all 6 views with zero errors and zero overflow.")
 
 
 if __name__ == "__main__":

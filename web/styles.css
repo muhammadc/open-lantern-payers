@@ -1011,10 +1011,331 @@ code, pre, .mono {
   margin-bottom: 6px;
 }
 
+/* Provider Landing, Find My Payer Typeahead & Watchlist */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.section-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.section-head-row h2,
+.section-head-row h3 {
+  font-family: var(--font-serif);
+  margin: 0 0 4px 0;
+}
+
+.section-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.landing-block {
+  scroll-margin-top: 118px;
+}
+
+.finder-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.finder-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px auto;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.typeahead-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.finder-input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  padding: 11px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.finder-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.typeahead-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  z-index: 45;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.typeahead-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.typeahead-item:last-child {
+  border-bottom: none;
+}
+
+.typeahead-item:hover,
+.typeahead-item.active {
+  background: var(--accent-soft);
+}
+
+.typeahead-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.typeahead-sub {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.typeahead-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.quick-state-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.quick-state-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+
+.geo-status-bar {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.geo-status-bar:empty {
+  display: none;
+}
+
+.state-payers-bar {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.state-payers-bar:empty {
+  display: none;
+}
+
+.state-payers-head {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.state-payer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.state-payer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.state-payer-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.state-payer-chip.selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+.state-payer-chip .chip-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  opacity: 0.8;
+}
+
+/* Selected Payer Result Dossier Card */
+.finder-result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.result-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-head h3 {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  margin: 0 0 4px 0;
+}
+
+.result-aliases {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.result-head-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.result-workflow-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.rwf-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.rwf-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.rwf-sub {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-top: 5px;
+  line-height: 1.3;
+}
+
+.result-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.scope-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 0.84rem;
+}
+
+.scope-box-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.scope-box-val {
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.track-btn.tracked {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.mix-empty {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 6px;
+}
+
 /* Responsive Breakpoints (Zero Overflow at 390x844) */
 @media (max-width: 1120px) {
   .compliance-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .result-workflow-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1023,7 +1344,11 @@ code, pre, .mono {
   .county-compare-grid,
   .two-col-section,
   .methodology-grid,
-  .workflow-grid {
+  .workflow-grid,
+  .result-scope-grid {
+    grid-template-columns: 1fr;
+  }
+  .finder-controls {
     grid-template-columns: 1fr;
   }
   .dossier-pane {
@@ -1034,6 +1359,9 @@ code, pre, .mono {
 @media (max-width: 600px) {
   .compliance-strip {
     grid-template-columns: 1fr;
+  }
+  .result-workflow-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .container {
     padding: 0 14px;

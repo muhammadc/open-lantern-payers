@@ -3,13 +3,39 @@
 (function () {
   "use strict";
 
+  const US_STATES = [
+    ["AL", "Alabama", 32.8, -86.8], ["AK", "Alaska", 64.0, -152.0], ["AZ", "Arizona", 34.3, -111.7],
+    ["AR", "Arkansas", 34.9, -92.4], ["CA", "California", 36.8, -119.4], ["CO", "Colorado", 39.0, -105.5],
+    ["CT", "Connecticut", 41.6, -72.7], ["DE", "Delaware", 39.0, -75.5], ["DC", "District of Columbia", 38.9, -77.0],
+    ["FL", "Florida", 27.8, -81.7], ["GA", "Georgia", 32.7, -83.4], ["HI", "Hawaii", 20.8, -156.3],
+    ["ID", "Idaho", 44.4, -114.6], ["IL", "Illinois", 40.0, -89.2], ["IN", "Indiana", 39.9, -86.3],
+    ["IA", "Iowa", 42.0, -93.5], ["KS", "Kansas", 38.5, -98.3], ["KY", "Kentucky", 37.5, -85.3],
+    ["LA", "Louisiana", 31.1, -92.0], ["ME", "Maine", 45.3, -69.2], ["MD", "Maryland", 39.0, -76.7],
+    ["MA", "Massachusetts", 42.3, -71.8], ["MI", "Michigan", 44.3, -85.4], ["MN", "Minnesota", 46.3, -94.3],
+    ["MS", "Mississippi", 32.7, -89.7], ["MO", "Missouri", 38.4, -92.5], ["MT", "Montana", 47.0, -109.6],
+    ["NE", "Nebraska", 41.5, -99.8], ["NV", "Nevada", 39.3, -116.6], ["NH", "New Hampshire", 43.7, -71.6],
+    ["NJ", "New Jersey", 40.1, -74.7], ["NM", "New Mexico", 34.4, -106.1], ["NY", "New York", 42.9, -75.5],
+    ["NC", "North Carolina", 35.5, -79.4], ["ND", "North Dakota", 47.4, -100.5], ["OH", "Ohio", 40.4, -82.8],
+    ["OK", "Oklahoma", 35.6, -97.5], ["OR", "Oregon", 43.9, -120.6], ["PA", "Pennsylvania", 40.9, -77.8],
+    ["RI", "Rhode Island", 41.7, -71.5], ["SC", "South Carolina", 33.9, -80.9], ["SD", "South Dakota", 44.4, -100.2],
+    ["TN", "Tennessee", 35.9, -86.4], ["TX", "Texas", 31.5, -99.3], ["UT", "Utah", 39.3, -111.7],
+    ["VT", "Vermont", 44.0, -72.7], ["VA", "Virginia", 37.5, -78.8], ["WA", "Washington", 47.4, -120.5],
+    ["WV", "West Virginia", 38.6, -80.6], ["WI", "Wisconsin", 44.6, -89.7], ["WY", "Wyoming", 43.0, -107.5],
+  ];
+  const QUICK_STATES = ["FL", "CA", "TX", "PA", "OH", "NC", "MI", "IL", "NY", "MN"];
+
   const state = {
     data: null,
-    activeView: "scorecard",
+    activeView: "readiness",
     postureFilter: "ALL",
     segmentFilter: "ALL",
     payerSearch: "",
     selectedPayerId: null,
+    selectedFinderPayerId: "uhc-optum",
+    selectedState: "ALL",
+    typeaheadQuery: "",
+    typeaheadIndex: -1,
+    payerMix: [],
     expCounty: "ALL",
     expTier: "ALL",
     expIssue: "ALL",
@@ -117,8 +143,10 @@
   }
 
   function switchView(viewName, pushHash = true) {
-    const valid = ["scorecard", "matrix", "epa", "counties", "explorer", "opendata"];
-    const target = valid.includes(viewName) ? viewName : "scorecard";
+    const aliasMap = { scorecard: "plannet", matrix: "plannet", "find-my-payer": "readiness" };
+    const normalized = aliasMap[viewName] || viewName;
+    const valid = ["readiness", "epa", "plannet", "counties", "explorer", "opendata"];
+    const target = valid.includes(normalized) ? normalized : "readiness";
     state.activeView = target;
 
     $$(".nav-tab").forEach((btn) => {
@@ -258,49 +286,626 @@
     );
   }
 
+  function loadPayerMix() {
+    const raw = safeGetStorage("olp-payer-mix");
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        state.payerMix = parsed.filter((id) => typeof id === "string");
+      }
+    } catch (_) {}
+  }
+
+  function savePayerMix() {
+    safeSetStorage("olp-payer-mix", JSON.stringify(state.payerMix));
+  }
+
+  function togglePayerMix(payerId) {
+    if (!payerId) return;
+    const idx = state.payerMix.indexOf(payerId);
+    if (idx >= 0) {
+      state.payerMix.splice(idx, 1);
+    } else {
+      state.payerMix.push(payerId);
+    }
+    savePayerMix();
+    renderTopPayers();
+    renderFinderResult();
+    renderPayerMix();
+  }
+
+  function payerStates(p) {
+    return (p.epa_depth && Array.isArray(p.epa_depth.states) ? p.epa_depth.states : ["NATIONAL"]);
+  }
+
+  function payerMatchesState(p, stateCode) {
+    if (!stateCode || stateCode === "ALL") return true;
+    const st = payerStates(p);
+    return st.includes("NATIONAL") || st.includes(stateCode);
+  }
+
+  function isRegionalMatch(p, stateCode) {
+    if (!stateCode || stateCode === "ALL") return false;
+    const st = payerStates(p);
+    return !st.includes("NATIONAL") && st.includes(stateCode);
+  }
+
+  function stateNameFor(code) {
+    const m = US_STATES.find((s) => s[0] === code);
+    return m ? m[1] : code;
+  }
+
+  function findNearestUsState(lat, lon) {
+    let best = US_STATES[0];
+    let bestDist = Infinity;
+    for (const st of US_STATES) {
+      const dLat = lat - st[2];
+      const dLon = (lon - st[3]) * Math.cos((lat * Math.PI) / 180);
+      const d2 = dLat * dLat + dLon * dLon;
+      if (d2 < bestDist) {
+        bestDist = d2;
+        best = st;
+      }
+    }
+    return { code: best[0], name: best[1] };
+  }
+
+  function searchPayersTypeahead(query) {
+    const q = (query || "").trim().toLowerCase();
+    const all = state.data ? state.data.payers : [];
+    const matchedState = US_STATES.find(
+      (s) => s[0].toLowerCase() === q || s[1].toLowerCase() === q
+    );
+
+    const scored = [];
+    for (const p of all) {
+      const epa = p.epa_depth || {};
+      const aliases = epa.aliases || [];
+      const states = payerStates(p);
+      let score = 0;
+
+      if (!q) {
+        if (state.selectedState !== "ALL") {
+          if (!payerMatchesState(p, state.selectedState)) continue;
+          score = isRegionalMatch(p, state.selectedState) ? 100 : 60;
+        } else {
+          score = epa.is_top_payer ? 80 - (epa.top_rank || 20) : 20;
+        }
+      } else {
+        const dn = p.display_name.toLowerCase();
+        const po = (p.parent_org || "").toLowerCase();
+        const pid = p.payer_id.toLowerCase();
+        const aliasHit = aliases.find((a) => a.toLowerCase().includes(q));
+        const aliasStarts = aliases.find((a) => a.toLowerCase().startsWith(q));
+        const um = (epa.delegated_um_carveouts || "").toLowerCase();
+        const fp = (epa.footprint_label || "").toLowerCase();
+
+        if (dn.startsWith(q) || pid.startsWith(q) || aliasStarts) score += 120;
+        else if (dn.includes(q) || po.includes(q) || aliasHit) score += 90;
+        if (matchedState && (states.includes(matchedState[0]) || states.includes("NATIONAL"))) {
+          score += states.includes(matchedState[0]) ? 110 : 50;
+        }
+        if (um.includes(q) || fp.includes(q)) score += 60;
+      }
+
+      if (score > 0) {
+        scored.push({ payer: p, score });
+      }
+    }
+
+    scored.sort(
+      (a, b) =>
+        b.score - a.score ||
+        ((a.payer.epa_depth || {}).top_rank || 99) - ((b.payer.epa_depth || {}).top_rank || 99)
+    );
+    return scored.slice(0, 8).map((x) => x.payer);
+  }
+
+  function renderReadinessLanding() {
+    if (!state.data || !state.data.epa_audit) return;
+    const sum = state.data.epa_audit.summary;
+    const h = state.data.headline;
+
+    const kpiEl = $("#readiness-kpi-strip");
+    if (kpiEl) {
+      kpiEl.innerHTML = [
+        {
+          label: "FHIR ePA Docs Published",
+          val: `${sum.fhir_docs_published} / ${sum.total_payers}`,
+          sub: "Public CRD/DTR/PAS IG docs (CareSource, BCBS NC)",
+        },
+        {
+          label: "Preview / Coming Soon",
+          val: `${sum.preview_coming_soon} / ${sum.total_payers}`,
+          sub: "Listed Coming Soon (Optum/UHC, Aetna)",
+        },
+        {
+          label: "Machine-Readable CPT Scope",
+          val: `${sum.machine_readable_cpt_disclosed} / ${sum.total_payers}`,
+          sub: "Zero payers publish public FHIR CPT/LOB lists",
+        },
+        {
+          label: "Delegated UM Carve-Outs",
+          val: `${sum.delegated_um_documented} / ${sum.total_payers}`,
+          sub: "EviCore, Carelon, Evolent, Dental or IPA splits",
+        },
+        {
+          label: "Live Open Plan-Net FHIR",
+          val: `${h.open_data_payers} / ${h.total_payers_audited}`,
+          sub: `${h.posture_counts.A3} A3 open + ${h.posture_counts.A2} A2 w/ quirk`,
+        },
+      ]
+        .map(
+          (c) => `
+        <div class="kpi-card">
+          <div class="kpi-label">${esc(c.label)}</div>
+          <div class="kpi-value">${esc(c.val)}</div>
+          <div class="kpi-sub">${esc(c.sub)}</div>
+        </div>`
+        )
+        .join("");
+    }
+
+    // Populate State Select & Quick State Pills
+    const sel = $("#find-state-select");
+    if (sel && sel.options.length <= 1) {
+      sel.innerHTML =
+        `<option value="ALL">All US States (National)</option>` +
+        US_STATES.map((s) => `<option value="${s[0]}">${s[1]} (${s[0]})</option>`).join("");
+    }
+    const quickWrap = $("#quick-state-pills");
+    if (quickWrap) {
+      quickWrap.innerHTML =
+        `<span class="quick-state-label">Quick market:</span>` +
+        `<button type="button" class="chip ${state.selectedState === "ALL" ? "active" : ""}" data-qstate="ALL">All US</button>` +
+        QUICK_STATES.map(
+          (st) =>
+            `<button type="button" class="chip ${state.selectedState === st ? "active" : ""}" data-qstate="${st}">${st}</button>`
+        ).join("");
+      quickWrap.querySelectorAll("[data-qstate]").forEach((btn) => {
+        btn.addEventListener("click", () => setSelectedState(btn.dataset.qstate));
+      });
+    }
+
+    renderTopPayers();
+    renderStateDiscovery();
+    renderFinderResult();
+    renderPayerMix();
+  }
+
+  function setSelectedState(stCode, geoNote = "") {
+    state.selectedState = stCode || "ALL";
+    const sel = $("#find-state-select");
+    if (sel) sel.value = state.selectedState;
+    $$("#quick-state-pills [data-qstate]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.qstate === state.selectedState);
+    });
+    const geoBar = $("#geo-status-bar");
+    if (geoBar) {
+      geoBar.textContent = geoNote;
+    }
+    // If current selected payer doesn't operate in chosen state, switch to top local plan
+    const cur = state.data.payers.find((p) => p.payer_id === state.selectedFinderPayerId);
+    if (state.selectedState !== "ALL" && (!cur || !payerMatchesState(cur, state.selectedState))) {
+      const local = state.data.payers.find((p) => isRegionalMatch(p, state.selectedState)) ||
+        state.data.payers.find((p) => payerMatchesState(p, state.selectedState));
+      if (local) state.selectedFinderPayerId = local.payer_id;
+    }
+    renderTopPayers();
+    renderStateDiscovery();
+    renderFinderResult();
+  }
+
+  function renderTopPayers() {
+    const tbody = $("#top-payers-tbody");
+    if (!tbody || !state.data) return;
+
+    const st = state.selectedState;
+    let list;
+    if (st !== "ALL") {
+      list = state.data.payers
+        .filter((p) => payerMatchesState(p, st))
+        .sort(
+          (a, b) =>
+            (isRegionalMatch(b, st) ? 1 : 0) - (isRegionalMatch(a, st) ? 1 : 0) ||
+            ((a.epa_depth || {}).top_rank || 99) - ((b.epa_depth || {}).top_rank || 99)
+        )
+        .slice(0, 12);
+      const sub = $("#top-payers-sub");
+      if (sub) {
+        sub.textContent = `Showing regional & national plans operating in ${stateNameFor(st)} (${st}) — regional plans listed first. Click any row to inspect full 6-workflow ePA readiness below.`;
+      }
+    } else {
+      list = state.data.payers
+        .filter((p) => (p.epa_depth || {}).is_top_payer)
+        .sort((a, b) => ((a.epa_depth || {}).top_rank || 99) - ((b.epa_depth || {}).top_rank || 99));
+      const sub = $("#top-payers-sub");
+      if (sub) {
+        sub.textContent =
+          'No blanket "Yes/No" claims: each major health plan is audited across the 4 CMS-0057-F FHIR workflows, plan/CPT scope transparency, delegated UM carve-outs (EviCore, Carelon, Evolent), and live Plan-Net FHIR infrastructure. Click any row to inspect full provider readiness below.';
+      }
+    }
+
+    tbody.innerHTML = list
+      .map((p) => {
+        const epa = p.epa_depth || {};
+        const wf = epa.workflows || {};
+        const tracked = state.payerMix.includes(p.payer_id);
+        const selCls = p.payer_id === state.selectedFinderPayerId ? "selected" : "";
+        const aliasPreview = (epa.aliases || []).slice(0, 3).join(", ");
+        const localTag = isRegionalMatch(p, st) ? ` · <span class="badge badge-a3">${esc(st)} Local</span>` : "";
+        return `
+        <tr class="clickable ${selCls}" data-top-payer="${esc(p.payer_id)}">
+          <td>
+            <div class="payer-name-cell">${esc(p.display_name)}${localTag}</div>
+            <div class="payer-seg-sub">${esc(aliasPreview || epa.footprint_label || p.parent_org)}</div>
+          </td>
+          <td>${wfBadge(wf.crd)}</td>
+          <td>${wfBadge(wf.dtr)}</td>
+          <td>${wfBadge(wf.pas_submit)}</td>
+          <td>${wfBadge(wf.pas_updates_push)}</td>
+          <td>${esc(epa.lob_scope_disclosure || "Undisclosed")}</td>
+          <td>${esc(epa.delegated_um_carveouts || "Undisclosed")}</td>
+          <td>${postureBadge(p.access_posture)}</td>
+          <td class="num">
+            <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" data-track-payer="${esc(p.payer_id)}">
+              ${tracked ? "✓ Tracked" : "+ Track"}
+            </button>
+          </td>
+        </tr>`;
+      })
+      .join("");
+
+    tbody.querySelectorAll("tr.clickable").forEach((tr) => {
+      tr.addEventListener("click", (e) => {
+        if (e.target.closest("[data-track-payer]")) return;
+        selectFinderPayer(tr.dataset.topPayer, true);
+      });
+    });
+
+    tbody.querySelectorAll("[data-track-payer]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        togglePayerMix(btn.dataset.trackPayer);
+      });
+    });
+  }
+
+  function renderStateDiscovery() {
+    const bar = $("#state-payers-bar");
+    if (!bar || !state.data) return;
+    const st = state.selectedState;
+    if (st === "ALL") {
+      bar.innerHTML = "";
+      return;
+    }
+
+    const matching = state.data.payers
+      .filter((p) => payerMatchesState(p, st))
+      .sort(
+        (a, b) =>
+          (isRegionalMatch(b, st) ? 1 : 0) - (isRegionalMatch(a, st) ? 1 : 0) ||
+          ((a.epa_depth || {}).top_rank || 99) - ((b.epa_depth || {}).top_rank || 99)
+      );
+
+    const qhpRow = ((state.data.federal_context || {}).qhp_mr_puf_by_state || []).find((r) => r.state === st);
+    const qhpNote = qhpRow
+      ? ` · CMS PY2027 Exchange MR-PUF lists <strong>${fmtInt(qhpRow.unique_issuers)}</strong> ACA QHP issuers in ${esc(st)}.`
+      : "";
+
+    bar.innerHTML = `
+      <div class="state-payers-head">
+        <strong>${matching.length} monitored health plans</strong> active in <strong>${esc(stateNameFor(st))} (${esc(st)})</strong>${qhpNote} Click any plan to inspect its ePA readiness:
+      </div>
+      <div class="state-payer-chips">
+        ${matching
+          .map((p) => {
+            const local = isRegionalMatch(p, st);
+            const active = p.payer_id === state.selectedFinderPayerId ? "selected" : "";
+            return `<button type="button" class="state-payer-chip ${active}" data-state-payer="${esc(p.payer_id)}">
+              ${esc(p.display_name)} <span class="chip-tag">${local ? st : "NAT"}</span>
+            </button>`;
+          })
+          .join("")}
+      </div>
+    `;
+
+    bar.querySelectorAll("[data-state-payer]").forEach((btn) => {
+      btn.addEventListener("click", () => selectFinderPayer(btn.dataset.statePayer, false));
+    });
+  }
+
+  function renderFinderTypeahead(show = true) {
+    const dd = $("#find-payer-dropdown");
+    const inp = $("#find-payer-input");
+    if (!dd || !inp) return;
+    if (!show) {
+      dd.hidden = true;
+      inp.setAttribute("aria-expanded", "false");
+      state.typeaheadIndex = -1;
+      return;
+    }
+
+    const matches = searchPayersTypeahead(state.typeaheadQuery);
+    if (!matches.length) {
+      dd.innerHTML = `<div class="typeahead-item"><div class="typeahead-sub">No monitored health plan matched "${esc(state.typeaheadQuery)}". Try Anthem, Ambetter, UHC, EviCore, or a 2-letter state code.</div></div>`;
+      dd.hidden = false;
+      inp.setAttribute("aria-expanded", "true");
+      return;
+    }
+
+    dd.innerHTML = matches
+      .map((p, i) => {
+        const epa = p.epa_depth || {};
+        const aliases = (epa.aliases || []).slice(0, 4).join(", ");
+        const act = i === state.typeaheadIndex ? "active" : "";
+        return `
+        <div class="typeahead-item ${act}" role="option" data-ta-payer="${esc(p.payer_id)}" data-ta-idx="${i}">
+          <div>
+            <div class="typeahead-name">${esc(p.display_name)}</div>
+            <div class="typeahead-sub">${esc(epa.footprint_label || p.segment)}${aliases ? " · " + esc(aliases) : ""}</div>
+          </div>
+          <div class="typeahead-right">
+            ${wfBadge((epa.workflows || {}).pas_submit)}
+            ${postureBadge(p.access_posture)}
+          </div>
+        </div>`;
+      })
+      .join("");
+    dd.hidden = false;
+    inp.setAttribute("aria-expanded", "true");
+
+    dd.querySelectorAll("[data-ta-payer]").forEach((el) => {
+      el.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        selectFinderPayer(el.dataset.taPayer, false);
+        inp.value = state.data.payers.find((x) => x.payer_id === el.dataset.taPayer)?.display_name || "";
+        state.typeaheadQuery = inp.value;
+        renderFinderTypeahead(false);
+      });
+    });
+  }
+
+  function selectFinderPayer(payerId, scrollToResult = false) {
+    if (!payerId) return;
+    state.selectedFinderPayerId = payerId;
+    renderTopPayers();
+    renderStateDiscovery();
+    renderFinderResult();
+    if (scrollToResult) {
+      const target = $("#find-payer-result");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function renderFinderResult() {
+    const shell = $("#find-payer-result");
+    if (!shell || !state.data) return;
+    const p = state.data.payers.find((x) => x.payer_id === state.selectedFinderPayerId) || state.data.payers[0];
+    if (!p) return;
+
+    const epa = p.epa_depth || {};
+    const wf = epa.workflows || {};
+    const tracked = state.payerMix.includes(p.payer_id);
+    const issueUrl = buildCorrectRecordUrl(p);
+    const aliases = (epa.aliases || []).join(", ");
+
+    shell.innerHTML = `
+      <div class="finder-result-card">
+        <div class="result-head">
+          <div>
+            <h3>${esc(p.display_name)}</h3>
+            <div class="payer-seg-sub">${esc(p.parent_org)} · ${esc(epa.footprint_label || p.segment)}</div>
+            ${aliases ? `<div class="result-aliases"><strong>Also searched as:</strong> ${esc(aliases)}</div>` : ""}
+          </div>
+          <div class="result-head-badges">
+            <span class="badge ${epa.disclosure_tier === "fhir_documented" ? "badge-a3" : epa.disclosure_tier === "preview_documented" ? "badge-a2" : "badge-a0"}">${esc(epa.disclosure_tier_label || "Undisclosed Publicly")}</span>
+            ${postureBadge(p.access_posture)}
+            <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" id="btn-result-track">
+              ${tracked ? "✓ In My Payer Mix" : "+ Add to My Payer Mix"}
+            </button>
+          </div>
+        </div>
+
+        <div class="result-workflow-strip">
+          <div class="rwf-cell">
+            <div class="rwf-name">1. Da Vinci CRD</div>
+            <div>${wfBadge(wf.crd)}</div>
+            <div class="rwf-sub">Real-time CDS Hooks PA check (CMS-0057-F)</div>
+          </div>
+          <div class="rwf-cell">
+            <div class="rwf-name">2. Da Vinci DTR</div>
+            <div>${wfBadge(wf.dtr)}</div>
+            <div class="rwf-sub">SMART Questionnaire &amp; CQL rules</div>
+          </div>
+          <div class="rwf-cell">
+            <div class="rwf-name">3. PAS Submit</div>
+            <div>${wfBadge(wf.pas_submit)}</div>
+            <div class="rwf-sub">FHIR Claim/$submit medical PA</div>
+          </div>
+          <div class="rwf-cell">
+            <div class="rwf-name">4. PAS Push / Upd</div>
+            <div>${wfBadge(wf.pas_updates_push)}</div>
+            <div class="rwf-sub">$inquire, updates &amp; push alerts</div>
+          </div>
+          <div class="rwf-cell">
+            <div class="rwf-name">5. Portal / X12 278</div>
+            <div>${wfBadge(wf.portal_x12_fallback)}</div>
+            <div class="rwf-sub">Operational fallback channel</div>
+          </div>
+          <div class="rwf-cell">
+            <div class="rwf-name">6. Pharmacy Rx</div>
+            <div>${wfBadge(wf.pharmacy_rx_epa)}</div>
+            <div class="rwf-sub">Excluded from CMS-0057-F</div>
+          </div>
+        </div>
+
+        <div class="result-scope-grid">
+          <div class="scope-box">
+            <div class="scope-box-title">CMS-0057-F Mandated vs. Exempt Plans (LOBs)</div>
+            <div class="scope-box-val">
+              <div><strong>Mandated:</strong> ${esc((epa.mandated_lobs || []).join(", ") || "—")}</div>
+              <div><strong>Exempt / Separate:</strong> ${esc((epa.exempt_lobs || []).join(", ") || "—")}</div>
+            </div>
+          </div>
+          <div class="scope-box">
+            <div class="scope-box-title">Plan / LOB &amp; CPT Procedure Disclosure on FHIR API</div>
+            <div class="scope-box-val">
+              <div><strong>Plan Scope Disclosed:</strong> ${esc(epa.lob_scope_disclosure || "Undisclosed Publicly")}</div>
+              <div><strong>Specialty / CPT List:</strong> ${esc(epa.specialty_procedure_disclosure || "Undisclosed Publicly")}</div>
+            </div>
+          </div>
+          <div class="scope-box">
+            <div class="scope-box-title">Delegated UM Carve-Outs &amp; Routing Watchouts</div>
+            <div class="scope-box-val">${esc(epa.delegated_um_carveouts || "Undisclosed in public FHIR docs")}</div>
+          </div>
+          <div class="scope-box">
+            <div class="scope-box-title">Live Public FHIR Infrastructure Signal (Plan-Net Probe)</div>
+            <div class="scope-box-val">
+              <strong>${esc(p.access_posture)} — ${esc(p.access_posture_label)}</strong> ·
+              /metadata HTTP ${p.metadata_http_status ?? "Portal-Gated"} (${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"}) ·
+              ${p.plannet_resources_declared}/8 Plan-Net resources · Bulk: ${esc(p.bulk_publish_evidence)}
+            </div>
+          </div>
+        </div>
+
+        <p class="dossier-notes">${esc(epa.evidence_notes || "")}</p>
+
+        <div class="dossier-actions">
+          ${epa.evidence_url ? `<a class="btn btn-primary btn-sm" href="${esc(epa.evidence_url)}" target="_blank" rel="noopener">Primary ePA Evidence &nearr;</a>` : ""}
+          <a class="btn btn-outline btn-sm" href="${esc(p.developer_portal_url)}" target="_blank" rel="noopener">Developer Portal &nearr;</a>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-result-plannet">Inspect Live Plan-Net Telemetry</button>
+          <a class="btn btn-ghost btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct the Record &rarr;</a>
+        </div>
+      </div>
+    `;
+
+    const trackBtn = $("#btn-result-track");
+    if (trackBtn) trackBtn.addEventListener("click", () => togglePayerMix(p.payer_id));
+    const pnBtn = $("#btn-result-plannet");
+    if (pnBtn) {
+      pnBtn.addEventListener("click", () => {
+        state.selectedPayerId = p.payer_id;
+        renderScorecard();
+        switchView("plannet");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  }
+
+  function renderPayerMix() {
+    const body = $("#my-payer-mix-body");
+    if (!body || !state.data) return;
+
+    const trackedPayers = state.payerMix
+      .map((id) => state.data.payers.find((p) => p.payer_id === id))
+      .filter(Boolean);
+
+    if (!trackedPayers.length) {
+      body.innerHTML = `
+        <div class="mix-empty">
+          No payers pinned yet. Click <strong>+ Track</strong> on any payer above, or load a starter mix:
+          <button type="button" class="btn btn-outline btn-sm" id="btn-load-sample-mix" style="margin-left:8px">Load Top 5 National Mix</button>
+        </div>`;
+      const sampleBtn = $("#btn-load-sample-mix");
+      if (sampleBtn) {
+        sampleBtn.addEventListener("click", () => {
+          state.payerMix = ["uhc-optum", "elevance-anthem", "aetna", "cigna", "humana"];
+          savePayerMix();
+          renderTopPayers();
+          renderFinderResult();
+          renderPayerMix();
+        });
+      }
+      return;
+    }
+
+    body.innerHTML = `
+      <div class="table-wrap">
+        <table class="data-table epa-matrix-table">
+          <thead>
+            <tr>
+              <th>Tracked Health Plan</th>
+              <th>CRD</th>
+              <th>DTR</th>
+              <th>PAS Submit</th>
+              <th>PAS Push/Upd</th>
+              <th>Plan / CPT Scope</th>
+              <th>Delegated UM Risk</th>
+              <th>Plan-Net</th>
+              <th class="num">Remove</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${trackedPayers
+              .map((p) => {
+                const epa = p.epa_depth || {};
+                const wf = epa.workflows || {};
+                return `
+                <tr class="clickable" data-mix-inspect="${esc(p.payer_id)}">
+                  <td class="payer-name-cell">${esc(p.display_name)}</td>
+                  <td>${wfBadge(wf.crd)}</td>
+                  <td>${wfBadge(wf.dtr)}</td>
+                  <td>${wfBadge(wf.pas_submit)}</td>
+                  <td>${wfBadge(wf.pas_updates_push)}</td>
+                  <td>${esc(epa.lob_scope_disclosure || "Undisclosed")}</td>
+                  <td>${esc(epa.delegated_um_carveouts || "Undisclosed")}</td>
+                  <td>${postureBadge(p.access_posture)}</td>
+                  <td class="num"><button type="button" class="btn btn-ghost btn-sm" data-mix-remove="${esc(p.payer_id)}">Remove</button></td>
+                </tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    body.querySelectorAll("[data-mix-inspect]").forEach((tr) => {
+      tr.addEventListener("click", (e) => {
+        if (e.target.closest("[data-mix-remove]")) return;
+        selectFinderPayer(tr.dataset.mixInspect, true);
+      });
+    });
+    body.querySelectorAll("[data-mix-remove]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        togglePayerMix(btn.dataset.mixRemove);
+      });
+    });
+  }
+
+  function runBrowserGeolocation() {
+    const geoBar = $("#geo-status-bar");
+    if (!navigator.geolocation) {
+      if (geoBar) geoBar.textContent = "Browser geolocation is unavailable — choose your state from the dropdown or quick-market pills above.";
+      return;
+    }
+    if (geoBar) geoBar.textContent = "Detecting your US state locally in your browser (no coordinates leave your device)…";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const nearest = findNearestUsState(pos.coords.latitude, pos.coords.longitude);
+        setSelectedState(
+          nearest.code,
+          `Detected ${nearest.name} (${nearest.code}) locally via browser geolocation — prioritizing regional plans & national payers active in ${nearest.code}.`
+        );
+      },
+      () => {
+        if (geoBar) {
+          geoBar.textContent =
+            "Location permission was declined or unavailable — pick your state from the dropdown or quick-market pills above.";
+        }
+      },
+      { timeout: 8000, maximumAge: 600000 }
+    );
+  }
+
   function renderEpaView() {
     const audit = state.data.epa_audit;
     if (!audit) return;
-    const sum = audit.summary;
 
-    $("#epa-methodology-note").textContent = audit.methodology_statement;
-
-    $("#epa-kpi-strip").innerHTML = [
-      {
-        label: "FHIR ePA Docs Published",
-        val: `${sum.fhir_docs_published} / ${sum.total_payers}`,
-        sub: "Public CRD/DTR/PAS IG docs (CareSource, BCBS NC)",
-      },
-      {
-        label: "Preview / Coming Soon",
-        val: `${sum.preview_coming_soon} / ${sum.total_payers}`,
-        sub: "Publicly listed as Coming Soon (Optum/UHC, Aetna)",
-      },
-      {
-        label: "Machine-Readable CPT Scope",
-        val: `${sum.machine_readable_cpt_disclosed} / ${sum.total_payers}`,
-        sub: "Payers publishing public FHIR-linked CPT/LOB lists",
-      },
-      {
-        label: "Delegated UM Carve-Outs",
-        val: `${sum.delegated_um_documented} / ${sum.total_payers}`,
-        sub: "Verified EviCore, Carelon, Evolent, Dental or IPA splits",
-      },
-      {
-        label: "No Public FHIR ePA Docs",
-        val: `${sum.undisclosed_publicly} / ${sum.total_payers}`,
-        sub: "Undisclosed publicly or portal-gated as of Dec 2026",
-      },
-    ]
-      .map(
-        (c) => `
-      <div class="kpi-card">
-        <div class="kpi-label">${esc(c.label)}</div>
-        <div class="kpi-value">${esc(c.val)}</div>
-        <div class="kpi-sub">${esc(c.sub)}</div>
-      </div>`
-      )
-      .join("");
+    const noteEl = $("#epa-methodology-note");
+    if (noteEl) noteEl.textContent = audit.methodology_statement;
 
     $("#epa-workflows-grid").innerHTML = (audit.workflows_catalog || [])
       .map(
@@ -321,7 +926,8 @@
       const epa = p.epa_depth || {};
       if (state.epaTierFilter !== "ALL" && epa.disclosure_tier !== state.epaTierFilter) return false;
       if (q) {
-        const hay = `${p.display_name} ${p.parent_org} ${epa.delegated_um_carveouts || ""} ${epa.evidence_notes || ""} ${epa.disclosure_tier_label || ""}`.toLowerCase();
+        const aliases = (epa.aliases || []).join(" ");
+        const hay = `${p.display_name} ${p.parent_org} ${aliases} ${epa.delegated_um_carveouts || ""} ${epa.evidence_notes || ""} ${epa.disclosure_tier_label || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1004,6 +1610,93 @@
       });
     }
 
+    const jumpBtn = $("#btn-jump-find-payer");
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchView("readiness");
+        const sec = $("#find-my-payer");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          const inp = $("#find-payer-input");
+          if (inp) {
+            inp.focus();
+            renderFinderTypeahead(true);
+          }
+        }, 250);
+      });
+    }
+
+    const viewAllEpaBtn = $("#btn-view-all-epa");
+    if (viewAllEpaBtn) {
+      viewAllEpaBtn.addEventListener("click", () => {
+        switchView("epa");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const findInput = $("#find-payer-input");
+    if (findInput) {
+      findInput.addEventListener("focus", () => renderFinderTypeahead(true));
+      findInput.addEventListener("input", (e) => {
+        state.typeaheadQuery = e.target.value;
+        state.typeaheadIndex = 0;
+        renderFinderTypeahead(true);
+      });
+      findInput.addEventListener("keydown", (e) => {
+        const dd = $("#find-payer-dropdown");
+        if (!dd || dd.hidden) return;
+        const items = Array.from(dd.querySelectorAll("[data-ta-payer]"));
+        if (!items.length) return;
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          state.typeaheadIndex = (state.typeaheadIndex + 1) % items.length;
+          renderFinderTypeahead(true);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          state.typeaheadIndex = (state.typeaheadIndex - 1 + items.length) % items.length;
+          renderFinderTypeahead(true);
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          const chosen = items[Math.max(0, state.typeaheadIndex)] || items[0];
+          if (chosen) {
+            const pid = chosen.dataset.taPayer;
+            selectFinderPayer(pid, false);
+            const payerObj = state.data.payers.find((x) => x.payer_id === pid);
+            findInput.value = payerObj ? payerObj.display_name : "";
+            state.typeaheadQuery = findInput.value;
+            renderFinderTypeahead(false);
+          }
+        } else if (e.key === "Escape") {
+          renderFinderTypeahead(false);
+        }
+      });
+      findInput.addEventListener("blur", () => {
+        setTimeout(() => renderFinderTypeahead(false), 160);
+      });
+    }
+
+    const stateSel = $("#find-state-select");
+    if (stateSel) {
+      stateSel.addEventListener("change", (e) => setSelectedState(e.target.value));
+    }
+
+    const geoBtn = $("#btn-geolocate");
+    if (geoBtn) {
+      geoBtn.addEventListener("click", runBrowserGeolocation);
+    }
+
+    const clearMixBtn = $("#btn-clear-mix");
+    if (clearMixBtn) {
+      clearMixBtn.addEventListener("click", () => {
+        state.payerMix = [];
+        savePayerMix();
+        renderTopPayers();
+        renderFinderResult();
+        renderPayerMix();
+      });
+    }
+
     const footerCorrect = $("#footer-correct-link");
     if (footerCorrect) {
       footerCorrect.addEventListener("click", (e) => {
@@ -1035,6 +1728,7 @@
 
   async function boot() {
     initTheme();
+    loadPayerMix();
     bindEvents();
     try {
       const resp = await fetch("data/dataset.json", { cache: "no-store" });
@@ -1055,6 +1749,7 @@
 
       renderComplianceCountdowns();
       renderHeadline();
+      renderReadinessLanding();
       renderScorecard();
       renderMatrix();
       renderEpaView();
