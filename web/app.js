@@ -1827,8 +1827,9 @@
         const wasTracked = state.payerMix.includes(btn.dataset.trackPayer);
         togglePayerMix(btn.dataset.trackPayer);
         if (!wasTracked) {
+          const readinessView = $("#view-readiness");
           const wd = $("#watchlist-drawer");
-          if (wd) wd.open = true;
+          if (wd && readinessView && !readinessView.hidden) wd.open = true;
         }
       });
     });
@@ -2080,6 +2081,24 @@
     const exportBtn = $("#btn-export-mix");
     if (exportBtn) exportBtn.hidden = trackedPayers.length === 0;
 
+    const chipWatchlist = $("#chip-epa-watchlist");
+    if (chipWatchlist) chipWatchlist.textContent = `Watchlist (${trackedPayers.length})`;
+
+    const payersBar = $("#payers-watchlist-bar");
+    if (payersBar) {
+      payersBar.hidden = trackedPayers.length === 0 && state.epaTierFilter !== "watchlist";
+      const cntSpan = $("#payers-watchlist-count");
+      if (cntSpan) cntSpan.textContent = String(trackedPayers.length);
+      const filterBtn = $("#btn-payers-filter-watchlist");
+      if (filterBtn) {
+        filterBtn.textContent = state.epaTierFilter === "watchlist" ? "Show All 100" : `View Watchlist (${trackedPayers.length})`;
+      }
+      const pExportBtn = $("#btn-payers-export-mix");
+      if (pExportBtn) pExportBtn.hidden = trackedPayers.length === 0;
+      const pClearBtn = $("#btn-payers-clear-mix");
+      if (pClearBtn) pClearBtn.hidden = trackedPayers.length === 0;
+    }
+
     if (!trackedPayers.length) {
       body.innerHTML = `
         <div class="mix-empty">
@@ -2178,7 +2197,9 @@
     const filtered = state.data.payers.filter((p) => {
       const epa = p.epa_depth || {};
       const hub = getHubSignal(p.payer_id);
-      if (state.epaTierFilter === "hub_announced") {
+      if (state.epaTierFilter === "watchlist") {
+        if (!state.payerMix.includes(p.payer_id)) return false;
+      } else if (state.epaTierFilter === "hub_announced") {
         if (!hub || epa.disclosure_tier === "fhir_documented" || epa.disclosure_tier === "preview_documented") return false;
       } else if (state.epaTierFilter !== "ALL" && epa.disclosure_tier !== state.epaTierFilter) {
         return false;
@@ -2242,6 +2263,21 @@
     const tbody = $("#epa-matrix-tbody");
     if (!tbody) return;
     if (!filtered.length) {
+      if (state.epaTierFilter === "watchlist" && !state.payerMix.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="padding:20px"><div class="mix-empty"><span>Your Practice Watchlist is empty. Click <strong>+ Track</strong> on any payer row to pin it here, or load a starter mix.</span><button type="button" class="btn btn-outline btn-sm" id="btn-epa-load-sample-mix">Load Top 5 National</button></div></td></tr>`;
+        const sampleBtn = $("#btn-epa-load-sample-mix");
+        if (sampleBtn) {
+          sampleBtn.addEventListener("click", () => {
+            state.payerMix = ["uhc-optum", "elevance-anthem", "aetna", "cigna", "humana"];
+            savePayerMix();
+            renderTopPayers();
+            renderStateResults();
+            renderEpaView();
+            renderPayerMix();
+          });
+        }
+        return;
+      }
       tbody.innerHTML = `<tr><td colspan="7" class="muted-caption" style="padding:24px">No health plans match the current filters.</td></tr>`;
       return;
     }
@@ -3060,13 +3096,14 @@
       });
     });
 
-    // All 40 Payers filters & sorting
+    // All Payers filters & sorting
     $$("#epa-tier-filters .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         $$("#epa-tier-filters .seg-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.epaTierFilter = btn.dataset.epaTier;
         renderEpaView();
+        renderPayerMix();
       });
     });
 
@@ -3199,6 +3236,32 @@
     const clearMixBtn = $("#btn-clear-mix");
     if (clearMixBtn) {
       clearMixBtn.addEventListener("click", () => {
+        state.payerMix = [];
+        savePayerMix();
+        renderTopPayers();
+        renderStateResults();
+        renderEpaView();
+        renderPayerMix();
+      });
+    }
+
+    const payersFilterMixBtn = $("#btn-payers-filter-watchlist");
+    if (payersFilterMixBtn) {
+      payersFilterMixBtn.addEventListener("click", () => {
+        const next = state.epaTierFilter === "watchlist" ? "ALL" : "watchlist";
+        state.epaTierFilter = next;
+        $$("#epa-tier-filters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.epaTier === next));
+        renderEpaView();
+        renderPayerMix();
+      });
+    }
+
+    const payersExportMixBtn = $("#btn-payers-export-mix");
+    if (payersExportMixBtn) payersExportMixBtn.addEventListener("click", exportPayerMixCsv);
+
+    const payersClearMixBtn = $("#btn-payers-clear-mix");
+    if (payersClearMixBtn) {
+      payersClearMixBtn.addEventListener("click", () => {
         state.payerMix = [];
         savePayerMix();
         renderTopPayers();

@@ -258,6 +258,14 @@ def run_ui_verification() -> None:
             page.click("#chip-epa-hub")
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == 24, "Expected 24 Hub / EHR / Early Adopter payers"
             page.click("#chip-epa-all")
+            # Verify Watchlist bar & chip on All Payers view (1 item already pinned from WA state table)
+            assert page.locator("#payers-watchlist-bar").is_visible(), "Expected Watchlist bar visible on All Payers"
+            assert "Watchlist (1)" in page.locator("#chip-epa-watchlist").inner_text()
+            page.click("#chip-epa-watchlist")
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 1, "Expected 1 Watchlist row"
+            page.click("#btn-payers-clear-mix")
+            assert page.locator("#btn-epa-load-sample-mix").is_visible(), "Expected starter mix button when Watchlist empty"
+            page.click("#chip-epa-all")
             page.click("#epa-matrix-table [data-sort-col='name']")
             first_sorted = page.locator("#epa-matrix-tbody tr.clickable .payer-name-cell").first.inner_text()
             assert first_sorted.startswith("A"), f"Expected alphabetical sort, got {first_sorted}"

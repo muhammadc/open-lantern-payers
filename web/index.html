@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
   <script>
     (function () {
       var saved = null;
@@ -385,6 +385,7 @@
                 <button type="button" class="seg-btn" data-epa-tier="hub_announced" id="chip-epa-hub">Hub / EHR Signal</button>
                 <button type="button" class="seg-btn" data-epa-tier="delegated_only">Delegated UM</button>
                 <button type="button" class="seg-btn" data-epa-tier="undisclosed">Undisclosed</button>
+                <button type="button" class="seg-btn" data-epa-tier="watchlist" id="chip-epa-watchlist">Watchlist (0)</button>
               </div>
               <div class="filter-controls">
                 <select id="posture-select" class="input-select" aria-label="Filter by Plan-Net posture">
@@ -396,6 +397,18 @@
                   <option value="A0">A0 · Gated / Unavail</option>
                 </select>
                 <input type="search" id="epa-search" class="input-search" placeholder="Filter payer, brand, state, or UM…" aria-label="Filter payers" />
+              </div>
+            </div>
+
+            <div class="payers-watchlist-bar" id="payers-watchlist-bar" hidden>
+              <div class="payers-watchlist-info">
+                <strong>My Practice Watchlist (<span id="payers-watchlist-count">0</span>)</strong>
+                <span class="muted-caption">Pinned payers persist in your browser across tabs.</span>
+              </div>
+              <div class="watchlist-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-payers-filter-watchlist">View Watchlist Only</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-payers-export-mix">Export Watchlist CSV</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-payers-clear-mix">Clear</button>
               </div>
             </div>
 
@@ -689,6 +702,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=24" defer></script>
+  <script src="app.js?v=25" defer></script>
 </body>
 </html>
