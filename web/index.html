@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
   <script>
     (function () {
       var saved = null;
@@ -667,6 +667,7 @@
         <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a>
         <a href="https://github.com/muhammadc/open-lantern-payers" target="_blank" rel="noopener">GitHub</a>
         <a href="#research" id="footer-methodology-link">Methodology &amp; Data</a>
+        <button type="button" class="btn btn-outline btn-sm" id="footer-about-btn">About</button>
         <a href="?correct=1" id="footer-correct-link" class="btn btn-outline btn-sm">Correct the Record</a>
       </div>
     </div>
@@ -688,11 +689,14 @@
     </aside>
   </div>
 
-  <!-- MODAL: NPI Provenance / Correct the Record -->
+  <!-- MODAL: About / Correct the Record -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
-        <h3 id="modal-title">Details</h3>
+        <div>
+          <div class="section-eyebrow" id="modal-eyebrow" hidden></div>
+          <h3 id="modal-title">Details</h3>
+        </div>
         <button type="button" class="btn btn-ghost btn-sm modal-close" id="modal-close" aria-label="Close modal">Close &times;</button>
       </div>
       <div class="modal-body" id="modal-body"></div>
@@ -702,6 +706,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=26" defer></script>
+  <script src="app.js?v=27" defer></script>
 </body>
 </html>

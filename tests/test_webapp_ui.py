@@ -344,6 +344,18 @@ def run_ui_verification() -> None:
             page.locator("#research-exports-drawer summary").click()
             assert "epa_readiness_100_payers.csv" in page.locator("#exports-tbody").inner_text()
 
+            # Verify About modal in footer opens with Author, Source Code, License, Built With, References & Prompt
+            page.locator("#footer-about-btn").click()
+            page.wait_for_selector("#modal-backdrop:not([hidden])")
+            assert "Open Lantern for Payers" in page.locator("#modal-title").inner_text()
+            about_txt = page.locator("#modal-body").inner_text()
+            for expected in ("AUTHOR", "SOURCE CODE", "LICENSE", "BUILT WITH", "REFERENCES", "Google Antigravity"):
+                assert expected in about_txt, f"Missing {expected} in About modal"
+            page.locator("#about-prompt-details summary").click()
+            assert page.locator("#about-rebuild-prompt").is_visible()
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03b_about_modal.png"), full_page=False)
+            page.click("#modal-close")
+
             # Verify Correct the Record is in footer and opens modal
             page.locator("#footer-correct-link").click()
             page.wait_for_selector("#modal-backdrop:not([hidden])")

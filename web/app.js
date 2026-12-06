@@ -2690,7 +2690,12 @@
   }
 
   /* Modals */
-  function openModal(title, htmlContent) {
+  function openModal(title, htmlContent, eyebrow = "") {
+    const eb = $("#modal-eyebrow");
+    if (eb) {
+      eb.textContent = eyebrow || "";
+      eb.hidden = !eyebrow;
+    }
     $("#modal-title").textContent = title;
     $("#modal-body").innerHTML = htmlContent;
     $("#modal-backdrop").hidden = false;
@@ -2698,6 +2703,110 @@
 
   function closeModal() {
     $("#modal-backdrop").hidden = true;
+  }
+
+  function openAboutModal() {
+    const slug = (state.data && state.data.repo_slug) || "muhammadc/open-lantern-payers";
+    const rebuildPrompt = `Build "Open Lantern for Payers" — an open-source, zero-PHI tracker for US health plan CMS-0057-F electronic prior authorization (CRD, DTR, PAS) readiness and live FHIR Plan-Net telemetry, inspired by ONC Lantern.
+
+1. Data & Live Probing Pipeline (Python):
+   - Audit 100 major US health plans (~88% of regulated MA + Medicaid MCO lives) across public developer portals, live FHIR R4 Plan-Net /metadata & search endpoints, SMART-on-FHIR discovery, and delegated UM carve-outs (Carelon, EviCore, Evolent, Cohere).
+   - Scrape Availity's live CMS-0057-F Payer List and track 9 additional clearinghouses & multi-payer hubs (BCBSA Hub, Optum Real, Cohere, Waystar, Experian Health, CoverMyMeds Medical, TriZetto/SSI/Inovalon, Rhyme/1upHealth/Opala/MCG, and Bilateral EHR Networks) without inflating FHIR scores with legacy EDI 278 lists.
+   - Build a 477-parent-org CMS-0057-F registry with 1,672+ plan aliases, 56 Medicaid FFS agencies, 37 CMS SMA endpoints, and PY2027 QHP MR URLs, scored via a deterministic 100-point rubric and archived with SHA-256 .meta.json sidecars + DuckDB/Parquet exports.
+
+2. Static Web Explorer (HTML/CSS/JS + GitHub Pages):
+   - Use Newsreader + Plus Jakarta Sans + JetBrains Mono, #FAFAFA light default + #0B0F19 dark toggle, and a nautical lantern mark.
+   - View 1 (ePA Readiness): Hero + live telemetry beacon SVG, 4 clickable KPI cards, 3-milestone regulatory timeline, interactive 51-tile US Market Lookup map (NJ default, zero hover bounce), 3-mode Telemetry Snapshot (ePA | Intermediary Hubs | Plan-Net), Top Payers table, and Signal Feed.
+   - View 2 (All Payers): Searchable/sortable 100-payer ledger with Watchlist filter chip, inline Watchlist bar + CSV export, plus Full 477-org Universe toggle with 100-point Report Card slide-over drawer.
+   - View 3 (Research & Data): News & Surveys, Intermediary Hubs & Delegated UM Landscape, 100-point Rubric & SHA-256 Provenance, and CC BY 4.0 Open Exports + DuckDB SQL.`;
+
+    openModal(
+      "Open Lantern for Payers",
+      `
+        <div class="about-stack">
+          <div class="about-card">
+            <div class="about-card-label">Author</div>
+            <div class="about-card-value">
+              Made by Muhammad C &middot; <a href="https://x.com/muhammadc" target="_blank" rel="noopener">x.com/muhammadc &nearr;</a>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-label">Source Code</div>
+            <div class="about-card-value">
+              <a href="https://github.com/${esc(slug)}" target="_blank" rel="noopener">github.com/${esc(slug)} &nearr;</a>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-label">License</div>
+            <div class="about-card-value">
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 &middot; Creative Commons Attribution 4.0 &nearr;</a>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-label">Built With</div>
+            <div class="about-card-value">Google Antigravity</div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-label">References</div>
+            <div class="about-card-value">
+              <button type="button" class="about-link-btn" id="about-references-btn">Learn More &amp; Authoritative Sources &rarr;</button>
+            </div>
+          </div>
+
+          <details class="about-details" id="about-prompt-details">
+            <summary>&lt;/&gt; Prompt &amp; Edits Used to Make This</summary>
+            <div class="about-details-body">
+              <div class="about-prompt-head">
+                <span>Example prompt to rebuild this tool</span>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-copy-rebuild-prompt">Copy Prompt</button>
+              </div>
+              <pre class="about-prompt-pre" id="about-rebuild-prompt">${esc(rebuildPrompt)}</pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="about-footer-cta">
+          <button type="button" class="btn btn-outline btn-sm" id="about-explore-btn">Explore Local Payers &rarr;</button>
+        </div>
+      `,
+      "About"
+    );
+
+    const refBtn = $("#about-references-btn");
+    if (refBtn) {
+      refBtn.addEventListener("click", () => {
+        closeModal();
+        switchView("research");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const expBtn = $("#about-explore-btn");
+    if (expBtn) {
+      expBtn.addEventListener("click", () => {
+        closeModal();
+        switchView("readiness");
+        const target = $("#find-my-payer");
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    const copyBtn = $("#btn-copy-rebuild-prompt");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(rebuildPrompt).catch(() => {});
+        }
+        copyBtn.textContent = "Copied";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Prompt";
+        }, 1600);
+      });
+    }
   }
 
   function openCorrectRecordModal(payer = null) {
@@ -3283,6 +3392,11 @@
           copySqlBtn.textContent = "Copy SQL";
         }, 1600);
       });
+    }
+
+    const footerAbout = $("#footer-about-btn");
+    if (footerAbout) {
+      footerAbout.addEventListener("click", () => openAboutModal());
     }
 
     const footerCorrect = $("#footer-correct-link");
