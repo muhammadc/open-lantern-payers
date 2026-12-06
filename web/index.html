@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
   <script>
     (function () {
       var saved = null;
@@ -75,9 +75,9 @@
               <p class="hero-attribution">
                 Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ASTP/ONC Lantern &nearr;</a> — open FHIR telemetry extended to US health plans
               </p>
-              <h1 id="hero-heading">Only 2 of 40 major US health plans publish FHIR prior auth specs</h1>
+              <h1 id="hero-heading">Only 2 of 40 health plans publish FHIR ePA specs — 9 more announced via hubs</h1>
               <p class="hero-lead" id="hero-lead">
-                Independent, primary-source CMS-0057-F readiness tracking across <strong id="hero-payer-count">40</strong> US health plans — measuring electronic prior authorization workflow depth, delegated UM carve-outs, and live public FHIR Plan-Net directories.
+                Independent, primary-source CMS-0057-F readiness tracking across <strong id="hero-payer-count">40</strong> US health plans — separating verified public portal specifications from clearinghouse hub listings and bilateral EHR rollouts.
               </p>
               <div class="hero-actions">
                 <a href="#find-my-payer" class="btn btn-primary" id="btn-jump-find-payer">Find your payer</a>
@@ -120,14 +120,14 @@
           <div class="section-header-row">
             <div class="section-header">
               <p class="section-eyebrow">Telemetry Snapshot</p>
-              <h2 id="viz-heading">Most national payers remain undisclosed on FHIR ePA while Plan-Net access stays split</h2>
+              <h2 id="viz-heading">Public portal specs lag behind, while 9 plans are announced via intermediary or EHR hubs</h2>
               <p class="section-lead" id="viz-sub">
-                Toggle between CMS-0057-F prior authorization workflow disclosures and live unauthenticated FHIR Plan-Net directory probes across all monitored health plans.
+                Toggle between CMS-0057-F prior authorization readiness tiers and live unauthenticated FHIR Plan-Net directory probes across all 40 monitored health plans.
               </p>
             </div>
             <div class="segmented-control" role="tablist" aria-label="Snapshot chart view" id="overview-chart-tabs">
               <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-chart-mode="epa" id="seg-chart-epa">
-                ePA Workflows
+                ePA Readiness
               </button>
               <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="plannet" id="seg-chart-plannet">
                 Plan-Net Access
@@ -138,13 +138,21 @@
           <div class="surface-card chart-card">
             <div class="chart-card-head">
               <div>
-                <h3 class="chart-title" id="overview-chart-title">CMS-0057-F workflow disclosure across 40 health plans</h3>
+                <h3 class="chart-title" id="overview-chart-title">CMS-0057-F readiness tiers and workflow disclosure across 40 health plans</h3>
                 <p class="chart-subtitle" id="overview-chart-subtitle">Hover any bar segment to inspect counts and matching health plans.</p>
               </div>
               <div class="chart-legend" id="overview-chart-legend"></div>
             </div>
             <div class="svg-chart-wrap" id="overview-svg-chart"></div>
           </div>
+
+          <details class="disclosure-panel" id="blind-spots-drawer">
+            <summary>
+              <span class="disclosure-title">Why do only 2 of 40 public portals show FHIR ePA specs? (What public probes miss &amp; WEDI survey)</span>
+              <span class="disclosure-hint">Readiness context</span>
+            </summary>
+            <div class="disclosure-body" id="blind-spots-body"></div>
+          </details>
         </div>
       </section>
 
@@ -154,12 +162,12 @@
           <div class="section-header-row">
             <div class="section-header">
               <p class="section-eyebrow">National Benchmarks</p>
-              <h2 id="top-payers-heading">Major national payers rely on portals and delegated UM vendors today</h2>
+              <h2 id="top-payers-heading">Major national payers rely on portals, hubs, and delegated UM vendors today</h2>
               <p class="section-lead" id="readiness-summary-line">Loading telemetry…</p>
             </div>
             <div class="segmented-control" role="group" aria-label="Filter top health plans" id="top-payers-filter">
               <button type="button" class="seg-btn active" data-top-filter="all">All Top 12</button>
-              <button type="button" class="seg-btn" data-top-filter="active_epa">Docs / Preview</button>
+              <button type="button" class="seg-btn" data-top-filter="active_epa">Docs / Preview / Hub</button>
               <button type="button" class="seg-btn" data-top-filter="open_plannet">Open Plan-Net</button>
             </div>
           </div>
@@ -266,6 +274,23 @@
           </details>
         </div>
       </section>
+
+      <!-- SUPPLEMENTAL RESEARCH: NEWS & PAYER ANNOUNCEMENTS PREVIEW -->
+      <section class="page-section section-bordered" id="market-signals-preview" aria-labelledby="signals-preview-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <p class="section-eyebrow">Supplemental Research</p>
+              <h2 id="signals-preview-heading">Intermediary hubs and private rollouts are moving faster than public portals</h2>
+              <p class="section-lead">
+                Curated news, WEDI readiness surveys, clearinghouse payer lists, and company announcements supplementing our live endpoint probes.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-view-all-research">All research &amp; news &rarr;</button>
+          </div>
+          <div class="signals-grid" id="landing-signals-grid"></div>
+        </div>
+      </section>
     </div>
 
     <!-- VIEW 2: ALL 40 PAYERS (SORTABLE & FILTERABLE LEDGER + PROGRESSIVE DISCLOSURE) -->
@@ -283,6 +308,7 @@
               <button type="button" class="seg-btn active" data-epa-tier="ALL" id="chip-epa-all">All 40</button>
               <button type="button" class="seg-btn" data-epa-tier="fhir_documented">FHIR ePA Docs</button>
               <button type="button" class="seg-btn" data-epa-tier="preview_documented">Preview</button>
+              <button type="button" class="seg-btn" data-epa-tier="hub_announced" id="chip-epa-hub">Hub / EHR Signal</button>
               <button type="button" class="seg-btn" data-epa-tier="delegated_only">Delegated UM</button>
               <button type="button" class="seg-btn" data-epa-tier="undisclosed">Undisclosed</button>
             </div>
@@ -367,6 +393,22 @@
           </div>
 
           <div class="disclosure-stack">
+            <!-- DRAWER 0: NEWS, BLOGS & COMPANY ANNOUNCEMENTS -->
+            <details class="disclosure-panel" id="research-news-drawer" open>
+              <summary>
+                <span class="disclosure-title">News, Industry Surveys &amp; Company Announcements (Supplemental Research)</span>
+                <span class="disclosure-hint" id="news-count-hint">8 Primary Sources</span>
+              </summary>
+              <div class="disclosure-body">
+                <div class="research-context-box" id="research-blindspots-box"></div>
+                <div class="toolbar spaced-top-md">
+                  <div class="segmented-control" id="news-category-filters" role="group" aria-label="Filter announcements by category"></div>
+                  <span class="result-count" id="news-result-count"></span>
+                </div>
+                <div class="signals-list" id="research-signals-list"></div>
+              </div>
+            </details>
+
             <!-- DRAWER 1: 2-COUNTY GROUND-TRUTH AUDIT -->
             <details class="disclosure-panel" id="research-counties-drawer" open>
               <summary>
@@ -580,6 +622,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=14" defer></script>
+  <script src="app.js?v=16" defer></script>
 </body>
 </html>

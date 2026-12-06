@@ -1,0 +1,213 @@
+{
+  "updated_at": "2026-12-05",
+  "blindSpotsHeadline": "Why do only 2 of 40 public payer portals show FHIR ePA specs weeks before Jan 1?",
+  "blindSpotsLead": "Direct telemetry of public developer portals reveals genuine industry lag — confirmed by WEDI's November 2026 survey — alongside four structural visibility gaps where payer ePA work happens out of public view.",
+  "blindSpots": [
+    {
+      "id": "intermediary-hubs",
+      "kicker": "Visibility Gap 01",
+      "title": "Outsourced to clearinghouse & intermediary hubs",
+      "summary": "Many regional and national plans route CMS-0057-F APIs through third-party hubs rather than their own developer portals. Availity's Nov 1, 2026 CMS-0057-F Payer List includes 24 health plans — such as Horizon BCBS NJ, HCSC, BCBS MA/MI/MN, Cambia (Regence), Premera, and Oscar — with rolling H1 2027 go-lives."
+    },
+    {
+      "id": "private-ehr-rollouts",
+      "kicker": "Visibility Gap 02",
+      "title": "Private EHR-to-payer integrations bypass open portals",
+      "summary": "Live FHIR CRD/DTR/PAS production traffic is launching inside bilateral EHR networks without public developer specs. Humana and athenahealth (via Availity) expanded nationwide FHIR ePA across 180,000 clinicians in Nov 2026 (~35,000 transactions in Sept 2026), yet Humana's public portal still lists no ePA spec."
+    },
+    {
+      "id": "no-public-registry",
+      "kicker": "Visibility Gap 03",
+      "title": "Authenticated B2B endpoints with no CMS public registry",
+      "summary": "Unlike public Plan-Net provider directories, CMS-0057-F Prior Auth APIs sit behind OAuth2 / SMART Backend Services trading-partner agreements, CMS lists Da Vinci CRD/DTR/PAS as 'recommended' IGs rather than one mandatory schema, and no ONC-Lantern-style federal endpoint registry exists."
+    },
+    {
+      "id": "real-industry-lag",
+      "kicker": "Confirmed Readiness Gap",
+      "title": "Genuine engineering lag & legacy UM complexity",
+      "summary": "It is not only a visibility gap: WEDI's Nov 2026 survey found just 10% of payers are completely ready for Jan 1, 2027, 17% have not started, and 62% are over budget. Connecting core claims platforms, clinical rules, and delegated UM vendors (EviCore, Carelon, Evolent) remains the primary bottleneck."
+    }
+  ],
+  "announcedPriorAuthSignals": {
+    "horizon-bcbsnj": {
+      "channel": "intermediary_hub",
+      "shortLabel": "Availity Hub · H1 '27",
+      "partner": "Availity",
+      "articleId": "availity-0057-list-nov-2026",
+      "note": "Listed on Availity's CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth & Provider Access APIs with rolling H1 2027 go-lives; no public FHIR ePA spec on Horizon's own portal."
+    },
+    "hcsc": {
+      "channel": "intermediary_hub",
+      "shortLabel": "Availity Hub · H1 '27",
+      "partner": "Availity",
+      "articleId": "availity-0057-list-nov-2026",
+      "note": "Listed on Availity's CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth, Provider Access & Payer-to-Payer APIs with rolling H1 2027 go-lives; no public FHIR ePA spec on HCSC's own portal."
+    },
+    "bcbs-ma": {
+      "channel": "intermediary_hub",
+      "shortLabel": "Availity Hub · H1 '27",
+      "partner": "Availity",
+      "articleId": "availity-0057-list-nov-2026",
+      "note": "Listed on Availity's CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth API with rolling H1 2027 go-lives; no public FHIR ePA spec on BCBS MA's own portal."
+    },
+    "bcbs-mi": {
+      "channel": "intermediary_hub",
+      "shortLabel": "Availity Hub · H1 '27",
+      "partner": "Availity",
+      "articleId": "availity-0057-list-nov-2026",
+      "note": "Listed on Availity's CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth, Provider Access & Payer-to-Payer APIs with rolling H1 2027 go-lives; no public FHIR ePA spec on BCBS MI's own portal."
+    },
+    "bcbs-mn": {
+      "channel": "intermediary_hub",
+      "shortLabel": "Availity Hub · H1 '27",
+      "partner": "Availity",
+      "articleId": "availity-0057-list-nov-2026",
+      "note": "Listed on Availity's CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth API with rolling H1 2027 go-lives; no public FHIR ePA spec on BCBS MN's own portal."
+    },
+    "regence": {
+      "channel": "intermediary_hub",
+      "shortLabel": "Availity Hub · H1 '27",
+      "partner": "Availity",
+      "articleId": "availity-0057-list-nov-2026",
+      "note": "Cambia / Regence listed on Availity's CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth, Provider Access & Payer-to-Payer APIs with rolling H1 2027 go-lives; no public FHIR ePA spec on Regence's own portal."
+    },
+    "premera-bc": {
+      "channel": "intermediary_hub",
+      "shortLabel": "Availity Hub · H1 '27",
+      "partner": "Availity",
+      "articleId": "availity-0057-list-nov-2026",
+      "note": "Listed on Availity's CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth & Provider Access APIs with rolling H1 2027 go-lives; no public FHIR ePA spec on Premera's own portal."
+    },
+    "oscar-health": {
+      "channel": "intermediary_hub",
+      "shortLabel": "Availity Hub · H1 '27",
+      "partner": "Availity",
+      "articleId": "availity-0057-list-nov-2026",
+      "note": "Listed on Availity's CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth API with rolling H1 2027 go-lives; no public FHIR ePA spec on Oscar's own portal."
+    },
+    "humana": {
+      "channel": "ehr_rollout",
+      "shortLabel": "EHR Rollout · Availity",
+      "partner": "athenahealth / Availity",
+      "articleId": "humana-athena-nov-2026",
+      "note": "Nov 3, 2026 press release: nationwide FHIR CRD/DTR/PAS rollout across 180,000 athenahealth clinicians via Availity (~35,000 Sept 2026 transactions); public developer portal specs remain undisclosed."
+    }
+  },
+  "categories": [
+    { "id": "ALL", "label": "All Signals" },
+    { "id": "intermediary", "label": "Intermediary Hubs" },
+    { "id": "payer", "label": "Payer Announcements" },
+    { "id": "survey", "label": "Surveys & Analysis" },
+    { "id": "policy", "label": "Policy & Rulemaking" }
+  ],
+  "articles": [
+    {
+      "id": "wedi-nov-2026",
+      "date": "2026-11-18",
+      "dateLabel": "Nov 18, 2026",
+      "category": "survey",
+      "categoryLabel": "Survey & News",
+      "source": "Healthcare Dive · WEDI Survey",
+      "title": "Only 1 in 10 payers say they are completely ready for the Jan 1 electronic prior authorization deadline",
+      "summary": "WEDI's Fall 2026 survey (174 respondents, 48% payers) found just 10% of health plans have completed CMS-0057-F ePA API implementation, 17% have not started, and 62% report higher-than-expected costs — citing integration across disparate legacy and UM systems as the top blocker.",
+      "url": "https://www.healthcaredive.com/news/few-payers-are-ready-for-looming-electronic-prior-authorization-deadline/874879/",
+      "payerIds": []
+    },
+    {
+      "id": "cms-cy2028-proposed",
+      "date": "2026-11-20",
+      "dateLabel": "Nov 20, 2026",
+      "category": "policy",
+      "categoryLabel": "CMS Proposed Rule",
+      "source": "CMS · CY 2028 MA Proposed Rule (CMS-4214-P2)",
+      "title": "CMS proposes requiring MA plans to contractually mandate in-network provider FHIR PA API use in 2028",
+      "summary": "Open for comment through Jan 19, 2027, CMS's CY 2028 Medicare Advantage proposed rule would require MA contracts to obligate in-network providers to submit non-drug prior authorizations via the plan's FHIR API with annual testing starting Jan 1, 2028.",
+      "url": "https://www.cms.gov/priorities/electronic-prior-authorization/overview",
+      "payerIds": []
+    },
+    {
+      "id": "humana-athena-nov-2026",
+      "date": "2026-11-03",
+      "dateLabel": "Nov 3, 2026",
+      "category": "payer",
+      "categoryLabel": "Payer Announcement",
+      "source": "Humana & athenahealth Press Release",
+      "title": "Humana and athenahealth expand nationwide FHIR CRD/DTR/PAS prior authorization across 180,000 clinicians",
+      "summary": "Built on HL7 Da Vinci CRD, DTR, and PAS via Availity, the live production rollout processed nearly 35,000 Humana ePA transactions across 6,000+ clinicians in September 2026, with over 70% completed without requests for additional information.",
+      "url": "https://www.athenahealth.com/about/press-releases/humana-athenahealth-expand-electronic-prior-authorization",
+      "payerIds": ["humana"]
+    },
+    {
+      "id": "availity-0057-list-nov-2026",
+      "date": "2026-11-01",
+      "dateLabel": "Nov 1, 2026",
+      "category": "intermediary",
+      "categoryLabel": "Intermediary Hub",
+      "source": "Availity · CMS-0057-F Payer List",
+      "title": "Availity lists 24 health plans advancing CMS-0057-F APIs, signaling rolling H1 2027 go-lives",
+      "summary": "Availity's official tracker lists Horizon BCBS NJ, HCSC, BCBS MA/MI/MN, Cambia (Regence), Premera, and Oscar for Prior Auth APIs (and Centene, Florida Blue, Humana for Payer-to-Payer), noting 'expected rolling go-lives throughout H1 2027' rather than uniform Jan 1 readiness.",
+      "url": "https://www.availity.com/cms-0057-f-payer-list/",
+      "payerIds": [
+        "horizon-bcbsnj",
+        "hcsc",
+        "bcbs-ma",
+        "bcbs-mi",
+        "bcbs-mn",
+        "regence",
+        "premera-bc",
+        "oscar-health",
+        "centene",
+        "florida-blue",
+        "humana"
+      ]
+    },
+    {
+      "id": "uhc-pa-cut-may-2026",
+      "date": "2026-05-05",
+      "dateLabel": "May 5, 2026",
+      "category": "payer",
+      "categoryLabel": "Payer Announcement",
+      "source": "UnitedHealthcare Newsroom",
+      "title": "UnitedHealthcare announces 30% cut to remaining medical prior authorizations (~1,700 codes) by end of 2026",
+      "summary": "Following its March 31, 2026 CMS-0057-F metrics filing, UHC announced exemptions for ~1,700 codes effective Oct 1, 2026 alongside its Gold Card program, while its Optum Real FHIR Prior Authorization API remains listed as 'coming soon'.",
+      "url": "https://www.uhc.com/news-articles/newsroom/prior-authorization-reform",
+      "payerIds": ["uhc-optum"]
+    },
+    {
+      "id": "aetna-progress-apr-2026",
+      "date": "2026-04-24",
+      "dateLabel": "Apr 24, 2026",
+      "category": "payer",
+      "categoryLabel": "Payer Announcement",
+      "source": "Aetna (CVS Health) Newsroom",
+      "title": "Aetna reports 88% standardized prior authorization volume and 83% real-time processing",
+      "summary": "Aetna announced 95%+ of eligible prior authorizations approved within 24 hours and 83% processed in real time via existing digital channels, exceeding AHIP's 80% 2027 target while its public FHIR PA API remains in 'Coming Soon' preview.",
+      "url": "https://www.aetna.com/insights/news/aetna-announces-progress-on-industry-leading-efforts-to-simplify-prior-authorization.html",
+      "payerIds": ["aetna"]
+    },
+    {
+      "id": "ahip-bcbsa-pledge-jan-2026",
+      "date": "2026-01-06",
+      "dateLabel": "Jan 6, 2026",
+      "category": "policy",
+      "categoryLabel": "Industry Pledge",
+      "source": "Blue Cross Blue Shield Association & AHIP",
+      "title": "60+ insurers detail 2026–2027 prior authorization pledge: 80% real-time FHIR approvals targeted for 2027",
+      "summary": "Following their June 2025 HHS commitment, AHIP and BCBSA plans rolled out Jan 2026 volume cuts and 90-day continuity-of-care rules, pledging a standardized FHIR framework and 80% real-time electronic approvals across commercial and government markets by Jan 1, 2027.",
+      "url": "https://www.bcbs.com/news-and-insights/article/simplifying-prior-authorization",
+      "payerIds": ["uhc-optum", "elevance-anthem", "aetna", "cigna", "humana", "hcsc", "horizon-bcbsnj"]
+    },
+    {
+      "id": "cms-igs-recommended-nov-2026",
+      "date": "2026-11-19",
+      "dateLabel": "Nov 19, 2026",
+      "category": "survey",
+      "categoryLabel": "Standards Analysis",
+      "source": "CMS Standards & IGs Index",
+      "title": "Required API vs. 'recommended' Da Vinci IGs: why FHIR PA implementations vary across versions 2.0.1–2.2.1",
+      "summary": "CMS-0057-F mandates a FHIR Prior Authorization API but lists HL7 Da Vinci CRD, DTR, and PAS as recommended guides — spanning STU 2.0.1, 2.1.0, and 2.2.1 (adopted at 45 CFR §170.215) — requiring bilateral version alignment before providers can transact.",
+      "url": "https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/implementation-guides-standards/standards-igs-index-resources",
+      "payerIds": ["caresource", "bcbs-nc"]
+    }
+  ]
+}

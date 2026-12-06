@@ -65,9 +65,11 @@ def run_ui_verification() -> None:
             bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert bg_light == "rgb(250, 250, 250)", f"Expected #FAFAFA light canvas, got {bg_light}"
 
-            # Assert 4-metric Hero KPI strip
+            # Assert 4-metric Hero KPI strip including distinct Hub / EHR Announced (9/40)
             kpi_count = page.locator("#hero-kpi-strip .kpi-card").count()
             assert kpi_count == 4, f"Expected 4 hero KPI cards, got {kpi_count}"
+            hub_kpi = page.locator("#hero-kpi-strip [data-kpi-id='hub-announced'] .kpi-value").inner_text()
+            assert hub_kpi == "9/40", f"Expected 9/40 Hub / EHR Announced KPI, got {hub_kpi}"
 
             # Assert 3 compliance timeline cells read clearly as 'X days until <Event>'
             cd_count = page.locator("#compliance-countdown-strip .ribbon-cell").count()
@@ -150,7 +152,31 @@ def run_ui_verification() -> None:
             )
             assert split_check == {"sideBySide": True, "equalWidth": True}, f"Expected 50/50 split: {split_check}"
 
-            # Test clicking a state square (WA) loads FULL table of all WA payers on the right half
+            # Assert NJ is loaded by default on first load with Horizon BCBS NJ visible
+            page.locator("#find-my-payer").scroll_into_view_if_needed()
+            assert page.locator("#us-tile-map [data-tile-state='NJ'].selected").count() == 1, "Expected NJ selected by default"
+            assert page.locator("#find-state-select").input_value() == "NJ", "Expected state dropdown set to NJ"
+            nj_text = page.locator("#state-results-wrap").inner_text()
+            assert "Horizon Blue Cross Blue Shield of New Jersey" in nj_text and "9 Payers in New Jersey (NJ)" in nj_text
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01d_default_nj.png"), full_page=False)
+
+            # Clicking Horizon BCBS NJ opens drawer with Section 5 Supplemental News & Intermediary Signals (Availity)
+            page.locator("#state-results-tbody tr.clickable[data-payer-row='horizon-bcbsnj']").click()
+            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
+            assert "Horizon Blue Cross Blue Shield of New Jersey" in page.locator("#drawer-title").inner_text()
+            assert page.locator("#payer-drawer details.drawer-section").count() == 5
+            assert "Availity" in page.locator("#drawer-body").inner_text()
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01e_horizon_drawer.png"), full_page=False)
+            page.click("#drawer-close")
+            page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
+
+            # Assert Supplemental Research preview section renders 3 featured cards
+            page.locator("#market-signals-preview").scroll_into_view_if_needed()
+            page.wait_for_timeout(120)
+            assert page.locator("#landing-signals-grid .signal-card").count() == 3
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01f_signals_preview.png"), full_page=False)
+
+            # Test clicking another state square (WA) loads FULL table of all WA payers on the right half
             page.locator("#find-my-payer").scroll_into_view_if_needed()
             page.click("#us-tile-map [data-tile-state='WA']")
             page.wait_for_selector("#state-results-tbody tr.clickable")
@@ -159,16 +185,6 @@ def run_ui_verification() -> None:
             assert page.locator("#state-results-tbody svg.harvey-svg").count() == wa_rows
             wa_text = page.locator("#state-results-wrap").inner_text()
             assert "Premera Blue Cross" in wa_text and "Regence" in wa_text and "UnitedHealthcare" in wa_text
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01d_state_table_wa.png"), full_page=False)
-
-            # Test clicking a state table row opens the Slide-Over Executive Payer Drawer
-            page.locator("#state-results-tbody tr.clickable").first.click()
-            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
-            assert page.locator("#drawer-title").inner_text().strip() != ""
-            assert page.locator("#payer-drawer details.drawer-section").count() == 4
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01e_payer_drawer.png"), full_page=False)
-            page.click("#drawer-close")
-            page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
 
             # Test typeahead search opens drawer on Enter
             page.fill("#find-payer-input", "Premera")
@@ -185,19 +201,26 @@ def run_ui_verification() -> None:
             assert page.locator("#my-payer-mix-body tbody tr").count() >= 1
             assert page.locator("#btn-export-mix").is_visible()
 
-            # Test View 2: All 40 Payers + column sorting
+            # Test View 2: All 40 Payers + Hub / EHR Signal filter + column sorting
             page.click("#tab-payers")
             page.wait_for_timeout(150)
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == 40
+            page.click("#chip-epa-hub")
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 9, "Expected 9 Hub / EHR Signal payers"
+            page.click("#chip-epa-all")
             page.click("#epa-matrix-table [data-sort-col='name']")
             first_sorted = page.locator("#epa-matrix-tbody tr.clickable .payer-name-cell").first.inner_text()
             assert first_sorted.startswith("A"), f"Expected alphabetical sort, got {first_sorted}"
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02_all_payers.png"), full_page=False)
 
-            # Test View 3: Research & Data (2-County Audit + NPI Explorer inside drawers)
+            # Test View 3: Research & Data (News & Announcements + 2-County Audit + NPI Explorer)
             page.click("#tab-research")
             page.wait_for_timeout(150)
+            assert page.locator("#research-signals-list .signal-card").count() == 8
+            page.click("#news-category-filters [data-news-cat='payer']")
+            assert page.locator("#research-signals-list .signal-card").count() == 3
+            page.click("#news-category-filters [data-news-cat='ALL']")
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03_research.png"), full_page=False)
 

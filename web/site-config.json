@@ -16,8 +16,8 @@
     "kickerPrefix": "Inspired by",
     "kickerLinkLabel": "ASTP/ONC Lantern",
     "kickerSuffix": "— open FHIR telemetry extended to US health plans",
-    "headlineTemplate": "Only {fhirDocs} of {totalPayers} major US health plans publish FHIR prior auth specs",
-    "lead": "Independent, primary-source CMS-0057-F readiness tracking across {totalPayers} US health plans — measuring electronic prior authorization workflow depth, delegated UM carve-outs, and live public FHIR Plan-Net directories.",
+    "headlineTemplate": "Only {fhirDocs} of {totalPayers} health plans publish FHIR ePA specs — {hubCount} more announced via hubs",
+    "lead": "Independent, primary-source CMS-0057-F readiness tracking across {totalPayers} US health plans — separating verified public portal specifications from clearinghouse hub listings and bilateral EHR rollouts.",
     "primaryCta": "Find your payer",
     "secondaryCta": "Explore all {totalPayers} payers"
   },
@@ -25,7 +25,12 @@
     {
       "id": "fhir-docs",
       "label": "Public FHIR ePA Specs",
-      "context": "Health plans publishing CRD, DTR, or PAS API docs ahead of CMS-0057-F."
+      "context": "Plans publishing verifiable CRD, DTR, or PAS docs on their own developer portal."
+    },
+    {
+      "id": "hub-announced",
+      "label": "Hub / EHR Announced",
+      "context": "Plans on Availity's Prior Auth hub list or in live EHR rollouts (no public spec)."
     },
     {
       "id": "cpt-lists",
@@ -36,11 +41,6 @@
       "id": "open-plannet",
       "label": "Open Plan-Net FHIR APIs",
       "context": "Health plans serving live unauthenticated provider directory bundles."
-    },
-    {
-      "id": "delegated-um",
-      "label": "Delegated UM Carve-Outs",
-      "context": "Payers routing specialty prior auth through EviCore, Carelon, or Evolent."
     }
   ],
   "sections": {
@@ -51,19 +51,20 @@
       "drawerHint": "CFR & links"
     },
     "overviewViz": {
-      "headline": "Most national payers remain undisclosed on FHIR ePA while Plan-Net access stays split",
-      "sub": "Toggle between CMS-0057-F prior authorization workflow disclosures and live unauthenticated FHIR Plan-Net directory probes across all monitored health plans."
+      "headline": "Public portal specs lag behind, while 9 plans are announced via intermediary or EHR hubs",
+      "sub": "Toggle between CMS-0057-F prior authorization readiness tiers and live unauthenticated FHIR Plan-Net directory probes across all 40 monitored health plans."
     },
     "topPayers": {
-      "headline": "Major national payers rely on portals and delegated UM vendors today",
-      "subTemplate": "{fhirDocs} of {totalPayers} plans publish FHIR ePA specs, {cptCount} publish FHIR CPT lists, and {openApi} run open Plan-Net directories. Select any row for the full dossier.",
+      "headline": "Major national payers rely on portals, hubs, and delegated UM vendors today",
+      "subTemplate": "{fhirDocs} of {totalPayers} plans publish public FHIR ePA specs, {hubCount} are announced via Availity or EHR hubs, {cptCount} publish FHIR CPT lists, and {openApi} run open Plan-Net APIs. Select any row for the full dossier.",
       "explainerTitle": "How the 4 mandated CMS-0057-F workflows fit together (CRD · DTR · PAS · Push)",
       "explainerHint": "Workflow guide"
     },
     "findPayer": {
       "headline": "Check which health plans operate in your state and where delegated UM applies",
       "sub": "Search by health plan, subsidiary brand, or UM vendor — or select any state on the map to inspect every monitored regional and national payer active there.",
-      "quickStates": ["CA", "TX", "FL", "NY", "WA", "MA", "PA", "IL"]
+      "defaultState": "NJ",
+      "quickStates": ["NJ", "CA", "TX", "FL", "NY", "WA", "MA", "PA"]
     },
     "allPayers": {
       "headlineTemplate": "All {totalPayers} US health plans — ePA readiness and live FHIR directory telemetry",

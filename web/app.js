@@ -6,15 +6,17 @@
   const state = {
     config: null,
     data: null,
+    researchFeed: null,
     activeView: "readiness",
     overviewChartMode: "epa",
     topPayerFilter: "all",
+    newsCategory: "ALL",
     postureFilter: "ALL",
     epaTierFilter: "ALL",
     epaSearch: "",
     epaSortCol: "epa",
     epaSortDir: "desc",
-    selectedState: "ALL",
+    selectedState: "NJ",
     typeaheadQuery: "",
     typeaheadIndex: -1,
     payerMix: [],
@@ -296,15 +298,30 @@
     countdownTimerId = setInterval(updateCountdownClocks, 3600000);
   }
 
+  function getHubSignal(payerId) {
+    const map = (state.researchFeed && state.researchFeed.announcedPriorAuthSignals) || {};
+    return map[payerId] || null;
+  }
+
+  function getHubAnnouncedPayers() {
+    const payers = (state.data && state.data.payers) || [];
+    return payers.filter((p) => {
+      const tier = (p.epa_depth || {}).disclosure_tier;
+      return tier !== "fhir_documented" && tier !== "preview_documented" && Boolean(getHubSignal(p.payer_id));
+    });
+  }
+
   /* Hero & 4-Metric Primary KPI Strip */
   function renderHeroAndKpis() {
     if (!state.data || !state.data.epa_audit) return;
     const sum = state.data.epa_audit.summary;
     const h = state.data.headline;
     const cfg = state.config || {};
+    const hubCount = getHubAnnouncedPayers().length;
 
     const vars = {
       fhirDocs: sum.fhir_docs_published,
+      hubCount,
       totalPayers: h.total_payers_audited,
       cptCount: sum.machine_readable_cpt_disclosed,
       openApi: h.open_data_payers,
@@ -332,6 +349,9 @@
     const chipAll = $("#chip-epa-all");
     if (chipAll) chipAll.textContent = `All ${h.total_payers_audited}`;
 
+    const chipHub = $("#chip-epa-hub");
+    if (chipHub) chipHub.textContent = `Hub / EHR Signal (${hubCount})`;
+
     const snapLabel = $("#header-snapshot-label");
     if (snapLabel && state.data.generated_at_utc) {
       snapLabel.textContent = `Snapshot ${state.data.generated_at_utc.slice(0, 10)}`;
@@ -349,14 +369,21 @@
           val: sum.fhir_docs_published,
           denom: `/${sum.total_payers}`,
           label: (kpiMeta["fhir-docs"] || {}).label || "Public FHIR ePA Specs",
-          context: (kpiMeta["fhir-docs"] || {}).context || "Health plans publishing CRD, DTR, or PAS API docs.",
+          context: (kpiMeta["fhir-docs"] || {}).context || "Plans publishing verifiable CRD, DTR, or PAS docs on their own portal.",
+        },
+        {
+          id: "hub-announced",
+          val: hubCount,
+          denom: `/${sum.total_payers}`,
+          label: (kpiMeta["hub-announced"] || {}).label || "Hub / EHR Announced",
+          context: (kpiMeta["hub-announced"] || {}).context || "Plans on Availity's Prior Auth hub list or in live EHR rollouts (no public spec).",
         },
         {
           id: "cpt-lists",
           val: sum.machine_readable_cpt_disclosed,
           denom: `/${sum.total_payers}`,
           label: (kpiMeta["cpt-lists"] || {}).label || "Machine-Readable CPT Lists",
-          context: (kpiMeta["cpt-lists"] || {}).context || "Payers publishing structured FHIR prior-auth procedure scopes.",
+          context: (kpiMeta["cpt-lists"] || {}).context || "Payers publishing structured FHIR prior-auth procedure scopes publicly.",
         },
         {
           id: "open-plannet",
@@ -364,13 +391,6 @@
           denom: `/${h.total_payers_audited}`,
           label: (kpiMeta["open-plannet"] || {}).label || "Open Plan-Net FHIR APIs",
           context: (kpiMeta["open-plannet"] || {}).context || "Health plans serving live unauthenticated provider directory bundles.",
-        },
-        {
-          id: "delegated-um",
-          val: sum.delegated_um_documented,
-          denom: `/${sum.total_payers}`,
-          label: (kpiMeta["delegated-um"] || {}).label || "Delegated UM Carve-Outs",
-          context: (kpiMeta["delegated-um"] || {}).context || "Payers routing specialty prior auth through EviCore, Carelon, or Evolent.",
         },
       ];
 
@@ -387,7 +407,7 @@
     }
   }
 
-  /* Interactive SVG Telemetry Overview Chart (Segmented: ePA Workflows | Plan-Net Access) */
+  /* Interactive SVG Telemetry Overview Chart (Segmented: ePA Readiness | Plan-Net Access) */
   function renderOverviewChart() {
     const wrap = $("#overview-svg-chart");
     const titleEl = $("#overview-chart-title");
@@ -399,15 +419,21 @@
     const total = payers.length || 40;
 
     if (state.overviewChartMode === "epa") {
-      if (titleEl) titleEl.textContent = `CMS-0057-F workflow disclosure across ${total} US health plans`;
-      if (subEl) subEl.textContent = "Hover any segment to see exact counts, share, and matching payers.";
+      if (titleEl) titleEl.textContent = `CMS-0057-F readiness tiers & workflow disclosure across ${total} US health plans`;
+      if (subEl) subEl.textContent = "Separates verified public portal specs from announced Availity/EHR hubs. Hover any bar segment for matching plans.";
       if (legendEl) {
         legendEl.innerHTML = `
-          <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-primary)"></span> Docs Published</span>
-          <span class="chart-legend-item"><span class="chart-swatch" style="background:#93c5fd"></span> Preview / Coming Soon</span>
-          <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-muted)"></span> Undisclosed Publicly</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:#1d4ed8"></span> Public Docs</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:#60a5fa"></span> Portal Preview</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:#93c5fd"></span> Hub / EHR Announced</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-muted)"></span> No Public Signal</span>
         `;
       }
+
+      const docsPayers = payers.filter((p) => (p.epa_depth || {}).disclosure_tier === "fhir_documented");
+      const prevPayers = payers.filter((p) => (p.epa_depth || {}).disclosure_tier === "preview_documented");
+      const hubPayers = getHubAnnouncedPayers();
+      const darkCount = Math.max(0, total - docsPayers.length - prevPayers.length - hubPayers.length);
 
       const workflows = [
         { key: "crd", label: "CRD (Coverage Discovery)" },
@@ -417,12 +443,14 @@
       ];
 
       const plotX = 210;
-      const plotW = 460;
+      const plotW = 450;
       const rightLabelX = plotX + plotW + 16;
-      const rowH = 44;
+      const rowH = 42;
       const topPad = 24;
+      const dividerY = topPad + rowH + 10;
+      const wfStartY = dividerY + 14;
       const svgW = 860;
-      const svgH = topPad + workflows.length * rowH + 26;
+      const svgH = wfStartY + workflows.length * rowH + 26;
       const ticks = [0, 10, 20, 30, 40];
 
       const gridLines = ticks
@@ -435,9 +463,34 @@
         })
         .join("");
 
+      const oBarY = topPad + 6;
+      const oBarH = 24;
+      const owDoc = (docsPayers.length / total) * plotW;
+      const owPrev = (prevPayers.length / total) * plotW;
+      const owHub = (hubPayers.length / total) * plotW;
+      const owDark = Math.max(0, plotW - owDoc - owPrev - owHub);
+
+      const overallRowSvg = `
+        <text x="${plotX - 14}" y="${oBarY + 16}" text-anchor="end" fill="var(--ink)" font-size="12.5" font-weight="700">Overall Readiness (${total})</text>
+        <rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${oBarY}" width="${owDoc}" height="${oBarH}" rx="3" fill="#1d4ed8"
+          data-tip-title="Public FHIR ePA Docs (${docsPayers.length}/${total})"
+          data-tip-body="Published specs on payer's own portal: ${esc(docsPayers.map((p) => p.display_name).join(", "))}" />
+        <rect class="chart-bar-hit" tabindex="0" x="${plotX + owDoc}" y="${oBarY}" width="${owPrev}" height="${oBarH}" rx="2" fill="#60a5fa"
+          data-tip-title="Public Portal Preview (${prevPayers.length}/${total})"
+          data-tip-body="Listed as Preview / Coming Soon on payer portal: ${esc(prevPayers.map((p) => p.display_name).join(", "))}" />
+        <rect class="chart-bar-hit" tabindex="0" x="${plotX + owDoc + owPrev}" y="${oBarY}" width="${owHub}" height="${oBarH}" rx="2" fill="#93c5fd"
+          data-tip-title="Intermediary Hub / EHR Announced (${hubPayers.length}/${total})"
+          data-tip-body="Availity Prior Auth Payer List (rolling H1 '27) or live bilateral EHR rollout (no public portal spec): ${esc(hubPayers.map((p) => p.display_name).join(", "))}" />
+        <rect class="chart-bar-hit" tabindex="0" x="${plotX + owDoc + owPrev + owHub}" y="${oBarY}" width="${owDark}" height="${oBarH}" rx="3" fill="var(--chart-muted)" opacity="0.65"
+          data-tip-title="No Public FHIR ePA Signal (${darkCount}/${total})"
+          data-tip-body="${darkCount} of ${total} plans (${((100 * darkCount) / total).toFixed(1)}%) have neither public portal specs nor a named Prior Auth hub/EHR announcement." />
+        <text x="${rightLabelX}" y="${oBarY + 16}" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--font-mono)">${docsPayers.length} docs · ${prevPayers.length} prev · ${hubPayers.length} hub</text>
+        <line x1="24" y1="${dividerY}" x2="${svgW - 16}" y2="${dividerY}" stroke="var(--chart-grid)" stroke-dasharray="3 3" stroke-width="1" />
+      `;
+
       const rowsSvg = workflows
         .map((wf, idx) => {
-          const y = topPad + idx * rowH;
+          const y = wfStartY + idx * rowH;
           const docs = payers.filter((p) => ((p.epa_depth || {}).workflows || {})[wf.key] === "documented_ig");
           const prev = payers.filter((p) => {
             const s = ((p.epa_depth || {}).workflows || {})[wf.key];
@@ -452,36 +505,37 @@
           const docNames = docs.length ? docs.map((p) => p.display_name).join(", ") : "None yet";
           const prevNames = prev.length ? prev.map((p) => p.display_name).join(", ") : "None";
           const barY = y + 8;
-          const barH = 22;
+          const barH = 20;
           const docWord = docs.length === 1 ? "doc" : "docs";
 
           return `
-            <text x="${plotX - 14}" y="${barY + 15}" text-anchor="end" fill="var(--ink)" font-size="12.5" font-weight="500">${esc(wf.label)}</text>
+            <text x="${plotX - 14}" y="${barY + 14}" text-anchor="end" fill="var(--ink-secondary)" font-size="12" font-weight="500">${esc(wf.label)}</text>
             ${
               wDoc > 0
-                ? `<rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${barY}" width="${wDoc}" height="${barH}" rx="3" fill="var(--chart-primary)"
-                    data-tip-title="${esc(wf.label)} — Docs Published"
+                ? `<rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${barY}" width="${wDoc}" height="${barH}" rx="3" fill="#1d4ed8"
+                    data-tip-title="${esc(wf.label)} — Public Portal Docs"
                     data-tip-body="${docs.length} of ${total} payers (${((100 * docs.length) / total).toFixed(1)}%): ${esc(docNames)}" />`
                 : ""
             }
             ${
               wPrev > 0
-                ? `<rect class="chart-bar-hit" tabindex="0" x="${plotX + wDoc}" y="${barY}" width="${wPrev}" height="${barH}" rx="2" fill="#93c5fd"
-                    data-tip-title="${esc(wf.label)} — Preview / Coming Soon"
+                ? `<rect class="chart-bar-hit" tabindex="0" x="${plotX + wDoc}" y="${barY}" width="${wPrev}" height="${barH}" rx="2" fill="#60a5fa"
+                    data-tip-title="${esc(wf.label)} — Portal Preview / Coming Soon"
                     data-tip-body="${prev.length} of ${total} payers (${((100 * prev.length) / total).toFixed(1)}%): ${esc(prevNames)}" />`
                 : ""
             }
             <rect class="chart-bar-hit" tabindex="0" x="${plotX + wDoc + wPrev}" y="${barY}" width="${wUnd}" height="${barH}" rx="3" fill="var(--chart-muted)" opacity="0.65"
-              data-tip-title="${esc(wf.label)} — Undisclosed Publicly"
-              data-tip-body="${undisc} of ${total} payers (${((100 * undisc) / total).toFixed(1)}%) have not published public FHIR specs for this workflow." />
-            <text x="${rightLabelX}" y="${barY + 15}" fill="var(--ink-secondary)" font-size="12" font-family="var(--font-mono)">${docs.length} ${docWord} · ${prev.length} preview</text>
+              data-tip-title="${esc(wf.label)} — Undisclosed on Public Portal"
+              data-tip-body="${undisc} of ${total} payers (${((100 * undisc) / total).toFixed(1)}%) have not published public portal specs for this workflow." />
+            <text x="${rightLabelX}" y="${barY + 14}" fill="var(--ink-secondary)" font-size="11.5" font-family="var(--font-mono)">${docs.length} ${docWord} · ${prev.length} preview</text>
           `;
         })
         .join("");
 
       wrap.innerHTML = `
-        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" role="img" aria-label="CMS-0057-F workflow disclosure bar chart across 40 payers">
+        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" role="img" aria-label="CMS-0057-F readiness tiers and workflow disclosure bar chart across 40 payers">
           ${gridLines}
+          ${overallRowSvg}
           ${rowsSvg}
         </svg>`;
       bindSvgTooltips(wrap);
@@ -653,10 +707,14 @@
       .join("")}</div>`;
   }
 
-  function shortScopeLabel(epa) {
+  function shortScopeLabel(epa, payerId = null) {
     const tier = (epa || {}).disclosure_tier;
     if (tier === "fhir_documented") return `<span class="wf-badge wf-doc">Docs · No CPT List</span>`;
     if (tier === "preview_documented") return `<span class="wf-badge wf-preview">Preview Only</span>`;
+    const hub = payerId ? getHubSignal(payerId) : null;
+    if (hub) {
+      return `<span class="wf-badge wf-rx" title="${esc(hub.note)}">${esc(hub.shortLabel)}</span>`;
+    }
     return `<span class="wf-badge wf-none">Undisclosed</span>`;
   }
 
@@ -680,6 +738,39 @@
       })
       .join("");
 
+    const hubSignal = getHubSignal(p.payer_id);
+    const hubBadgeHtml = hubSignal
+      ? `<span class="wf-badge wf-rx" title="${esc(hubSignal.note)}">${esc(hubSignal.shortLabel)}</span>`
+      : "";
+
+    const relatedSignals = ((state.researchFeed && state.researchFeed.articles) || []).filter(
+      (a) => Array.isArray(a.payerIds) && a.payerIds.includes(p.payer_id)
+    );
+    const signalsSectionHtml = relatedSignals.length
+      ? `
+      <details class="drawer-section" open>
+        <summary><span>5. Supplemental News, Intermediary Hubs &amp; Announcements</span><span class="disclosure-hint">${relatedSignals.length} ${relatedSignals.length === 1 ? "Source" : "Sources"}</span></summary>
+        <div class="drawer-section-body">
+          <div class="drawer-signal-list">
+            ${relatedSignals
+              .map(
+                (a) => `
+              <div class="drawer-signal-item">
+                <div class="drawer-signal-head">
+                  <span>${esc(a.source)}</span>
+                  <span class="mono">${esc(a.dateLabel)}</span>
+                </div>
+                <h5>${esc(a.title)}</h5>
+                <p>${esc(a.summary)}</p>
+                <a class="signal-link" href="${esc(a.url)}" target="_blank" rel="noopener">Read primary source &nearr;</a>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>
+      </details>`
+      : "";
+
     $("#drawer-body").innerHTML = `
       <div class="drawer-badges">
         <span class="badge ${
@@ -689,6 +780,7 @@
             ? "badge-a2"
             : "badge-a0"
         }">${esc(epa.disclosure_tier_label || "Undisclosed Publicly")}</span>
+        ${hubBadgeHtml}
         ${postureBadge(p.access_posture)}
         <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" id="drawer-track-btn">
           ${tracked ? "✓ In My Payer Mix" : "+ Track in My Mix"}
@@ -753,6 +845,7 @@
           </div>
         </div>
       </details>
+      ${signalsSectionHtml}
     `;
 
     $("#drawer-footer").innerHTML = `
@@ -832,6 +925,7 @@
       "payer_id",
       "display_name",
       "disclosure_tier",
+      "hub_ehr_signal",
       "crd",
       "dtr",
       "pas_submit",
@@ -846,10 +940,12 @@
       ...tracked.map((p) => {
         const epa = p.epa_depth || {};
         const wf = epa.workflows || {};
+        const hub = getHubSignal(p.payer_id);
         return [
           p.payer_id,
           p.display_name,
           epa.disclosure_tier_label || "",
+          hub ? hub.shortLabel : "",
           wf.crd || "",
           wf.dtr || "",
           wf.pas_submit || "",
@@ -1015,9 +1111,10 @@
     if (summaryLine) {
       const template =
         (cfg.sections && cfg.sections.topPayers && cfg.sections.topPayers.subTemplate) ||
-        "{fhirDocs} of {totalPayers} plans publish FHIR ePA specs, {cptCount} publish FHIR CPT lists, and {openApi} run open Plan-Net directories. Select any row for the full dossier.";
+        "{fhirDocs} of {totalPayers} plans publish public FHIR ePA specs, {hubCount} are announced via Availity or EHR hubs, {cptCount} publish FHIR CPT lists, and {openApi} run open Plan-Net APIs. Select any row for the full dossier.";
       summaryLine.textContent = tpl(template, {
         fhirDocs: sum.fhir_docs_published,
+        hubCount: getHubAnnouncedPayers().length,
         totalPayers: sum.total_payers,
         cptCount: sum.machine_readable_cpt_disclosed,
         openApi: h.open_data_payers,
@@ -1059,12 +1156,15 @@
     }
 
     const sel = $("#find-state-select");
-    if (sel && sel.options.length <= 1) {
-      sel.innerHTML =
-        `<option value="ALL">All US States</option>` +
-        getUsStatesAlpha()
-          .map((s) => `<option value="${s[0]}">${s[1]} (${s[0]})</option>`)
-          .join("");
+    if (sel) {
+      if (sel.options.length <= 1) {
+        sel.innerHTML =
+          `<option value="ALL">All US States</option>` +
+          getUsStatesAlpha()
+            .map((s) => `<option value="${s[0]}">${s[1]} (${s[0]})</option>`)
+            .join("");
+      }
+      sel.value = state.selectedState;
     }
 
     renderOverviewChart();
@@ -1125,7 +1225,7 @@
           <div class="payer-seg-sub">${esc(epa.footprint_label || p.parent_org)}</div>
         </td>
         <td>${wfMiniStrip(wf)}</td>
-        <td>${shortScopeLabel(epa)}</td>
+        <td>${shortScopeLabel(epa, p.payer_id)}</td>
         <td>${umTagsHtml(epa)}</td>
         <td>${postureBadge(p.access_posture)}</td>
         ${latCell}
@@ -1148,7 +1248,7 @@
     if (state.topPayerFilter === "active_epa") {
       list = list.filter((p) => {
         const tier = (p.epa_depth || {}).disclosure_tier;
-        return tier === "fhir_documented" || tier === "preview_documented";
+        return tier === "fhir_documented" || tier === "preview_documented" || Boolean(getHubSignal(p.payer_id));
       });
     } else if (state.topPayerFilter === "open_plannet") {
       list = list.filter((p) => p.access_posture === "A3" || p.access_posture === "A2");
@@ -1166,7 +1266,7 @@
     if (st === "ALL") {
       const quickStates =
         (state.config && state.config.sections && state.config.sections.findPayer && state.config.sections.findPayer.quickStates) ||
-        ["CA", "TX", "FL", "NY", "WA", "MA", "PA", "IL"];
+        ["NJ", "CA", "TX", "FL", "NY", "WA", "MA", "PA"];
       wrap.innerHTML = `
         <div class="state-empty-box">
           <div class="state-results-title">Select a state on the map</div>
@@ -1222,11 +1322,16 @@
                   ? `<span class="badge badge-a3">${esc(st)}</span>`
                   : `<span class="badge badge-a0">Nat</span>`;
                 const umShort = (epa.delegated_um_short || []).filter((x) => x !== "Undisclosed").join(", ");
+                const hub = getHubSignal(p.payer_id);
+                const hubSub = hub
+                  ? `<div style="margin-top:4px"><span class="wf-badge wf-rx" title="${esc(hub.note)}">${esc(hub.shortLabel)}</span></div>`
+                  : "";
                 return `
                 <tr class="clickable" data-payer-row="${esc(p.payer_id)}">
                   <td>
                     <div class="payer-name-cell">${esc(p.display_name)} ${tag}</div>
                     ${umShort ? `<div class="payer-seg-sub">UM: ${esc(umShort)}</div>` : ""}
+                    ${hubSub}
                   </td>
                   <td>${wfMiniStrip(wf)}</td>
                   <td>${postureBadge(p.access_posture)}</td>
@@ -1277,7 +1382,7 @@
             <div class="typeahead-sub">${esc(epa.footprint_label || p.segment)}${aliases ? " · " + esc(aliases) : ""}</div>
           </div>
           <div class="typeahead-right">
-            ${shortScopeLabel(epa)}
+            ${shortScopeLabel(epa, p.payer_id)}
             ${postureBadge(p.access_posture)}
           </div>
         </div>`;
@@ -1356,7 +1461,7 @@
                 <tr class="clickable" data-mix-inspect="${esc(p.payer_id)}">
                   <td class="payer-name-cell">${esc(p.display_name)}</td>
                   <td>${wfMiniStrip(wf)}</td>
-                  <td>${shortScopeLabel(epa)}</td>
+                  <td>${shortScopeLabel(epa, p.payer_id)}</td>
                   <td>${umTagsHtml(epa)}</td>
                   <td>${postureBadge(p.access_posture)}</td>
                   <td class="num"><button type="button" class="btn btn-ghost btn-sm" data-mix-remove="${esc(p.payer_id)}">Remove</button></td>
@@ -1411,19 +1516,32 @@
     const q = state.epaSearch.toLowerCase();
     const filtered = state.data.payers.filter((p) => {
       const epa = p.epa_depth || {};
-      if (state.epaTierFilter !== "ALL" && epa.disclosure_tier !== state.epaTierFilter) return false;
+      const hub = getHubSignal(p.payer_id);
+      if (state.epaTierFilter === "hub_announced") {
+        if (!hub || epa.disclosure_tier === "fhir_documented" || epa.disclosure_tier === "preview_documented") return false;
+      } else if (state.epaTierFilter !== "ALL" && epa.disclosure_tier !== state.epaTierFilter) {
+        return false;
+      }
       if (state.postureFilter !== "ALL" && p.access_posture !== state.postureFilter) return false;
       if (q) {
         const aliases = (epa.aliases || []).join(" ");
         const states = (epa.states || []).join(" ");
-        const hay = `${p.display_name} ${p.parent_org} ${aliases} ${states} ${epa.delegated_um_carveouts || ""} ${epa.evidence_notes || ""} ${epa.disclosure_tier_label || ""}`.toLowerCase();
+        const hubTxt = hub ? `${hub.shortLabel} ${hub.partner} ${hub.note}` : "";
+        const hay = `${p.display_name} ${p.parent_org} ${aliases} ${states} ${hubTxt} ${epa.delegated_um_carveouts || ""} ${epa.evidence_notes || ""} ${epa.disclosure_tier_label || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
     const postureRank = { A3: 3, A2: 2, A1: 1, A0: 0 };
-    const tierOrder = { fhir_documented: 3, preview_documented: 2, delegated_only: 1, undisclosed: 0 };
+    const tierScore = (p) => {
+      const tier = (p.epa_depth || {}).disclosure_tier;
+      if (tier === "fhir_documented") return 400 + epaReadinessScore((p.epa_depth || {}).workflows);
+      if (tier === "preview_documented") return 300 + epaReadinessScore((p.epa_depth || {}).workflows);
+      if (getHubSignal(p.payer_id)) return 200;
+      if (tier === "delegated_only") return 100;
+      return 0;
+    };
     const dir = state.epaSortDir === "asc" ? 1 : -1;
 
     filtered.sort((a, b) => {
@@ -1439,9 +1557,8 @@
         const lb = b.metadata_latency_ms != null ? b.metadata_latency_ms : 999999;
         return dir * (la - lb) || a.display_name.localeCompare(b.display_name);
       }
-      // Default: ePA readiness
-      const ta = (tierOrder[(a.epa_depth || {}).disclosure_tier] ?? 0) * 100 + epaReadinessScore((a.epa_depth || {}).workflows);
-      const tb = (tierOrder[(b.epa_depth || {}).disclosure_tier] ?? 0) * 100 + epaReadinessScore((b.epa_depth || {}).workflows);
+      const ta = tierScore(a);
+      const tb = tierScore(b);
       return ta !== tb ? dir * (ta - tb) : a.display_name.localeCompare(b.display_name);
     });
 
@@ -1950,6 +2067,139 @@
     }
   }
 
+  /* Supplemental Research: Blind Spots & News / Announcements Feed */
+  function signalBadgeClass(category) {
+    if (category === "intermediary") return "wf-rx";
+    if (category === "payer") return "badge-a3";
+    if (category === "policy") return "badge-a2";
+    return "badge-a0";
+  }
+
+  function renderSignalCard(article, compact = false) {
+    const payers = state.data ? state.data.payers : [];
+    const linkedPayers = (article.payerIds || [])
+      .map((id) => payers.find((p) => p.payer_id === id))
+      .filter(Boolean);
+    const maxChips = compact ? 3 : 8;
+    const chipsHtml = linkedPayers
+      .slice(0, maxChips)
+      .map(
+        (p) =>
+          `<button type="button" class="signal-payer-chip" data-signal-payer="${esc(p.payer_id)}">${esc(
+            p.display_name.replace(/\s*\([^)]*\)/g, "")
+          )}</button>`
+      )
+      .join("");
+    const extraCount = linkedPayers.length > maxChips ? `<span class="muted-caption">+${linkedPayers.length - maxChips} more</span>` : "";
+
+    return `
+      <article class="signal-card" data-signal-id="${esc(article.id)}">
+        <div class="signal-meta">
+          <span class="badge ${signalBadgeClass(article.category)}">${esc(article.categoryLabel)}</span>
+          <span class="signal-date">${esc(article.dateLabel)}</span>
+        </div>
+        <div class="signal-source">${esc(article.source)}</div>
+        <h3 class="signal-title">
+          <a href="${esc(article.url)}" target="_blank" rel="noopener">${esc(article.title)} &nearr;</a>
+        </h3>
+        <p class="signal-summary">${esc(article.summary)}</p>
+        <div class="signal-footer">
+          <div class="signal-payer-chips">${chipsHtml}${extraCount}</div>
+          <a class="signal-link" href="${esc(article.url)}" target="_blank" rel="noopener">Source &nearr;</a>
+        </div>
+      </article>`;
+  }
+
+  function bindSignalPayerChips(container) {
+    if (!container) return;
+    container.querySelectorAll("[data-signal-payer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const payer = state.data && state.data.payers.find((p) => p.payer_id === btn.dataset.signalPayer);
+        if (payer) openPayerDrawer(payer);
+      });
+    });
+  }
+
+  function renderResearchFeed() {
+    const rf = state.researchFeed;
+    if (!rf) return;
+
+    const blindSpotsHtml = `
+      <p class="disclosure-lead">${esc(rf.blindSpotsLead)}</p>
+      <div class="blindspots-grid">
+        ${(rf.blindSpots || [])
+          .map(
+            (b) => `
+          <div class="blindspot-card">
+            <div class="blindspot-kicker">${esc(b.kicker)}</div>
+            <h4>${esc(b.title)}</h4>
+            <p>${esc(b.summary)}</p>
+          </div>`
+          )
+          .join("")}
+      </div>`;
+
+    const bsLanding = $("#blind-spots-body");
+    if (bsLanding) bsLanding.innerHTML = blindSpotsHtml;
+
+    const bsResearch = $("#research-blindspots-box");
+    if (bsResearch) bsResearch.innerHTML = blindSpotsHtml;
+
+    const articles = rf.articles || [];
+    const newsHint = $("#news-count-hint");
+    if (newsHint) newsHint.textContent = `${articles.length} Primary Sources`;
+
+    // Landing preview: top 3 most illuminating signals (WEDI survey, Availity 24-payer hub, Humana+athenahealth)
+    const landingGrid = $("#landing-signals-grid");
+    if (landingGrid) {
+      const featuredIds = ["wedi-nov-2026", "availity-0057-list-nov-2026", "humana-athena-nov-2026"];
+      const featured = featuredIds
+        .map((id) => articles.find((a) => a.id === id))
+        .filter(Boolean);
+      const list = featured.length ? featured : articles.slice(0, 3);
+      landingGrid.innerHTML = list.map((a) => renderSignalCard(a, true)).join("");
+      bindSignalPayerChips(landingGrid);
+    }
+
+    // Category filter buttons in Research & Data
+    const catWrap = $("#news-category-filters");
+    if (catWrap && !catWrap.children.length) {
+      catWrap.innerHTML = (rf.categories || [])
+        .map(
+          (c) =>
+            `<button type="button" class="seg-btn ${c.id === state.newsCategory ? "active" : ""}" data-news-cat="${esc(c.id)}">${esc(c.label)}</button>`
+        )
+        .join("");
+      catWrap.querySelectorAll("[data-news-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          catWrap.querySelectorAll("[data-news-cat]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.newsCategory = btn.dataset.newsCat;
+          renderResearchSignalsList();
+        });
+      });
+    }
+
+    renderResearchSignalsList();
+  }
+
+  function renderResearchSignalsList() {
+    const rf = state.researchFeed;
+    const listEl = $("#research-signals-list");
+    if (!rf || !listEl) return;
+
+    const all = [...(rf.articles || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const filtered = state.newsCategory === "ALL" ? all : all.filter((a) => a.category === state.newsCategory);
+
+    const cntEl = $("#news-result-count");
+    if (cntEl) {
+      cntEl.textContent = `Showing ${filtered.length} of ${all.length} primary-source items`;
+    }
+
+    listEl.innerHTML = filtered.map((a) => renderSignalCard(a, false)).join("");
+    bindSignalPayerChips(listEl);
+  }
+
   /* Event Bindings */
   function bindEvents() {
     $$(".nav-tab").forEach((btn) => {
@@ -2041,7 +2291,7 @@
     const expSearch = $("#exp-search");
     if (expSearch) expSearch.addEventListener("input", (e) => { state.expSearch = e.target.value.trim(); renderExplorer(); });
 
-    // Hero CTA buttons
+    // Hero & Landing CTA buttons
     const jumpBtn = $("#btn-jump-find-payer");
     if (jumpBtn) {
       jumpBtn.addEventListener("click", (e) => {
@@ -2063,6 +2313,16 @@
     if (viewAllEpaBtn) {
       viewAllEpaBtn.addEventListener("click", () => {
         switchView("payers");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const viewAllResearchBtn = $("#btn-view-all-research");
+    if (viewAllResearchBtn) {
+      viewAllResearchBtn.addEventListener("click", () => {
+        switchView("research");
+        const drawer = $("#research-news-drawer");
+        if (drawer) drawer.open = true;
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
@@ -2189,15 +2449,24 @@
     loadPayerMix();
     bindEvents();
     try {
-      const [cfgResp, dataResp] = await Promise.all([
+      const [cfgResp, dataResp, feedResp] = await Promise.all([
         fetch("site-config.json", { cache: "no-store" }),
         fetch("data/dataset.json", { cache: "no-store" }),
+        fetch("research-feed.json", { cache: "no-store" }),
       ]);
       if (!cfgResp.ok) throw new Error(`Config HTTP ${cfgResp.status}`);
       if (!dataResp.ok) throw new Error(`Dataset HTTP ${dataResp.status}`);
 
       state.config = await cfgResp.json();
       state.data = await dataResp.json();
+      state.researchFeed = feedResp.ok ? await feedResp.json() : null;
+
+      const defaultSt =
+        state.config &&
+        state.config.sections &&
+        state.config.sections.findPayer &&
+        state.config.sections.findPayer.defaultState;
+      if (defaultSt) state.selectedState = defaultSt;
 
       const expCounty = $("#exp-county-filter");
       if (expCounty) {
@@ -2211,6 +2480,7 @@
       renderHeroAndKpis();
       renderComplianceCountdowns();
       renderReadinessLanding();
+      renderResearchFeed();
       renderMatrix();
       renderEpaView();
       renderCounties();
