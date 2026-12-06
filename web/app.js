@@ -1089,7 +1089,7 @@
       <div class="scorecard-hero-row">
         <div>
           <div class="kv-k">Open Lantern Readiness Score</div>
-          <div class="payer-seg-sub">Deterministic 10-criterion primary-source rubric (FHIR API + SMART + CMS-0057-F)</div>
+          <div class="payer-seg-sub">Deterministic 4-criterion rubric (60 pts CMS-0057-F ePA · 40 pts FHIR API &amp; SMART)</div>
         </div>
         <div class="scorecard-hero-num">${Number(score) || 0}<span class="scorecard-hero-denom">/100</span></div>
       </div>
@@ -1845,8 +1845,8 @@
       : localStateCode
       ? ` <span class="badge badge-a0">Nat</span>`
       : "";
-    const latCell = includeLatency
-      ? `<td class="num mono">${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"}</td>`
+    const scoreCell = includeLatency
+      ? `<td class="num">${scoreCellHtml(p.open_lantern_score)}</td>`
       : "";
     const enrTag =
       p.regulated_enrollment > 0 ? ` · ${fmtCompactLives(p.regulated_enrollment)} reg. lives` : "";
@@ -1860,7 +1860,7 @@
         <td>${shortScopeLabel(epa, p.payer_id)}</td>
         <td>${umTagsHtml(epa)}</td>
         <td>${postureBadge(p.access_posture)}</td>
-        ${latCell}
+        ${scoreCell}
         <td class="num">
           <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" data-track-payer="${esc(p.payer_id)}">
             ${tracked ? "✓ Tracked" : "+ Track"}
@@ -2237,6 +2237,11 @@
       if (state.epaSortCol === "posture") {
         const diff = (postureRank[a.access_posture] ?? 0) - (postureRank[b.access_posture] ?? 0);
         return diff !== 0 ? dir * diff : a.display_name.localeCompare(b.display_name);
+      }
+      if (state.epaSortCol === "score") {
+        const sa = Number(a.open_lantern_score) || 0;
+        const sb = Number(b.open_lantern_score) || 0;
+        return sa !== sb ? dir * (sa - sb) : a.display_name.localeCompare(b.display_name);
       }
       if (state.epaSortCol === "latency") {
         const la = a.metadata_latency_ms != null ? a.metadata_latency_ms : 999999;

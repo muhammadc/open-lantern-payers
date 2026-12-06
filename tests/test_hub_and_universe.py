@@ -103,13 +103,13 @@ def test_web_dataset_and_research_feed_integrity() -> None:
 
     # Verify deterministic 100-point scorecard rubric & per-org checks
     rubric = ds.get("scorecard_rubric") or []
-    assert len(rubric) == 10, f"Expected 10 scorecard criteria, got {len(rubric)}"
+    assert len(rubric) == 4, f"Expected 4 scorecard criteria, got {len(rubric)}"
     assert sum(c["max_pts"] for c in rubric) == 100, "Scorecard rubric points must sum to 100"
     valid_statuses = {"verified_fhir", "hub_signal", "metadata_qhp", "portal_gated", "registry_only"}
     for org in ds["payer_universe"]:
         assert 0 <= org["score"] <= 100, f"Invalid score on {org['id']}: {org['score']}"
         assert org["status"] in valid_statuses, f"Invalid status on {org['id']}: {org['status']}"
-        assert isinstance(org["checks"], str) and len(org["checks"]) == 10 and set(org["checks"]).issubset({"P", "H", "U"}), (
+        assert isinstance(org["checks"], str) and len(org["checks"]) == 4 and set(org["checks"]).issubset({"P", "H", "U"}), (
             f"Invalid checks string on {org['id']}: {org['checks']}"
         )
 

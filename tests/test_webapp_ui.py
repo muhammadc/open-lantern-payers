@@ -255,6 +255,7 @@ def run_ui_verification() -> None:
             page.click("#tab-payers")
             page.wait_for_timeout(150)
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == 100
+            assert page.locator("#epa-matrix-tbody .score-num").count() == 100, "Expected 0-100 Score column on All Payers"
             page.click("#chip-epa-hub")
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == 24, "Expected 24 Hub / EHR / Early Adopter payers"
             page.click("#chip-epa-all")
@@ -340,7 +341,7 @@ def run_ui_verification() -> None:
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03_research.png"), full_page=False)
 
             page.locator("#research-methodology-drawer summary").click()
-            assert page.locator("#scorecard-rubric-tbody tr").count() == 11, "Expected 10 criteria + total row"
+            assert page.locator("#scorecard-rubric-tbody tr").count() == 5, "Expected 4 criteria + total row"
             page.locator("#research-exports-drawer summary").click()
             assert "epa_readiness_100_payers.csv" in page.locator("#exports-tbody").inner_text()
 

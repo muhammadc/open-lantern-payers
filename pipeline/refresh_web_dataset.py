@@ -34,16 +34,10 @@ WEB_EXPORTS_DIR = WEB_DATA_DIR / "exports"
 UNIVERSE_PARQUET_WEB_PATH = WEB_EXPORTS_DIR / "cms_0057_payer_universe.parquet"
 
 SCORECARD_RUBRIC = [
-    {"id": "meta_ok", "cat": "FHIR API", "label": "Public FHIR /metadata HTTP 200", "max_pts": 10},
-    {"id": "fhir_r4", "cat": "FHIR API", "label": "FHIR R4 (4.0.x) Declared", "max_pts": 5},
-    {"id": "open_search", "cat": "FHIR API", "label": "Live Unauthenticated Search / MR Index", "max_pts": 10},
-    {"id": "res_depth", "cat": "FHIR API", "label": "Plan-Net Resource Depth (up to 8)", "max_pts": 10},
-    {"id": "fast_lat", "cat": "FHIR API", "label": "Endpoint Latency (<1s full, <2.5s partial)", "max_pts": 5},
-    {"id": "smart_cfg", "cat": "Dev & Auth", "label": "SMART-on-FHIR Discovery (/.well-known)", "max_pts": 10},
-    {"id": "portal_url", "cat": "Dev & Auth", "label": "Public Developer / Agency Portal URL", "max_pts": 5},
-    {"id": "sw_disclosed", "cat": "Dev & Auth", "label": "FHIR Server Platform Disclosed", "max_pts": 5},
-    {"id": "epa_portal", "cat": "CMS-0057-F", "label": "Public Portal FHIR ePA Specs (CRD/DTR/PAS)", "max_pts": 20},
-    {"id": "epa_external", "cat": "CMS-0057-F", "label": "External ePA Execution (EHR / Hub / Early Adopter)", "max_pts": 20},
+    {"id": "epa_portal", "cat": "CMS-0057-F", "label": "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", "max_pts": 35},
+    {"id": "epa_external", "cat": "CMS-0057-F", "label": "Live Hub / EHR / Early Adopter Execution", "max_pts": 25},
+    {"id": "fhir_live", "cat": "FHIR API", "label": "Live Public FHIR API (/metadata & Open Search)", "max_pts": 25},
+    {"id": "dev_smart", "cat": "Dev & Auth", "label": "SMART-on-FHIR & Developer Portal Discovery", "max_pts": 15},
 ]
 
 
@@ -52,7 +46,7 @@ def _score_org(
     deep: dict[str, Any] | None,
     probe: dict[str, Any] | None,
 ) -> dict[str, Any]:
-    """Compute transparent, deterministic 0-100 Open Lantern Readiness Score & 10-criterion 3-state checklist."""
+    """Compute transparent, deterministic 0-100 Open Lantern Readiness Score & 4-criterion 3-state checklist."""
     checks: list[str] = []  # 'P' (pass), 'H' (partial/half), 'U' (undisclosed/fail)
     score = 0
 
@@ -87,108 +81,60 @@ def _score_org(
     smart_valid = bool(probe and probe.get("smart_valid"))
     qhp_valid = bool(probe and probe.get("qhp_valid_json"))
     posture = deep.get("access_posture") if deep else None
-
-    # 1. meta_ok (10)
-    if valid_cap:
-        checks.append("P")
-        score += 10
-    elif http_status == 200:
-        checks.append("H")
-        score += 5
-    else:
-        checks.append("U")
-
-    # 2. fhir_r4 (5)
-    if fhir_ver and str(fhir_ver).startswith("4."):
-        checks.append("P")
-        score += 5
-    else:
-        checks.append("U")
-
-    # 3. open_search (10)
-    if posture in ("A3", "A2"):
-        checks.append("P")
-        score += 10
-    elif (probe and probe.get("valid_capability_statement")) or qhp_valid:
-        checks.append("H")
-        score += 5
-    else:
-        checks.append("U")
-
-    # 4. res_depth (10)
-    if plannet_res >= 6:
-        checks.append("P")
-        score += 10
-    elif plannet_res >= 1:
-        checks.append("H")
-        score += 5
-    else:
-        checks.append("U")
-
-    # 5. fast_lat (5)
-    if latency_ms is not None and (valid_cap or posture in ("A3", "A2") or qhp_valid):
-        if latency_ms < 1000:
-            checks.append("P")
-            score += 5
-        elif latency_ms < 2500:
-            checks.append("H")
-            score += 2
-        else:
-            checks.append("U")
-    else:
-        checks.append("U")
-
-    # 6. smart_cfg (10)
-    if smart_valid:
-        checks.append("P")
-        score += 10
-    else:
-        checks.append("U")
-
-    # 7. portal_url (5)
     portal_url = (
         (deep.get("developer_portal_url") if deep else None)
         or o.get("sma_registration_url")
         or o.get("agency_url")
         or ((o.get("qhp_mr_urls") or [None])[0])
     )
-    if portal_url:
-        checks.append("P")
-        score += 5
-    else:
-        checks.append("U")
 
-    # 8. sw_disclosed (5)
-    if sw_name:
-        checks.append("P")
-        score += 5
-    else:
-        checks.append("U")
-
-    # 9. epa_portal (20)
+    # 1. epa_portal (35 pts): Public Portal FHIR ePA Specs (CRD / DTR / PAS)
     epa_tier = (deep.get("epa_depth") or {}).get("disclosure_tier") if deep else None
     if epa_tier == "fhir_documented":
         checks.append("P")
-        score += 20
+        score += 35
     elif epa_tier == "preview_documented":
         checks.append("H")
-        score += 10
+        score += 18
     else:
         checks.append("U")
 
-    # 10. epa_external (20)
+    # 2. epa_external (25 pts): Live Hub / EHR / Early Adopter Execution
     if o.get("live_ehr_signal"):
         checks.append("P")
-        score += 20
+        score += 25
     elif o.get("availity_prior_auth"):
         checks.append("H")
-        score += 15
+        score += 18
     elif o.get("cms_early_adopter"):
         checks.append("H")
-        score += 10
+        score += 12
     elif o.get("availity_payer_to_payer"):
         checks.append("H")
-        score += 4
+        score += 5
+    else:
+        checks.append("U")
+
+    # 3. fhir_live (25 pts): Live Public FHIR API (/metadata & Open Search)
+    if valid_cap and (posture in ("A3", "A2") or (probe and probe.get("valid_capability_statement"))):
+        checks.append("P")
+        score += 25
+    elif valid_cap or qhp_valid or http_status == 200:
+        checks.append("H")
+        score += 15
+    else:
+        checks.append("U")
+
+    # 4. dev_smart (15 pts): SMART-on-FHIR & Developer Portal Discovery
+    if smart_valid and portal_url:
+        checks.append("P")
+        score += 15
+    elif smart_valid:
+        checks.append("H")
+        score += 10
+    elif portal_url:
+        checks.append("H")
+        score += 5
     else:
         checks.append("U")
 
