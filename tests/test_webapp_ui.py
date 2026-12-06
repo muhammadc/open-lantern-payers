@@ -142,9 +142,13 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(120)
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_viz_snapshot.png"), full_page=False)
 
-            # Assert favicon.ico returns HTTP 200
+            # Assert favicon.ico and og-image.png return HTTP 200 + social meta tags exist
             ico_status = page.evaluate("fetch('favicon.ico').then(r => r.status)")
             assert ico_status == 200, f"favicon.ico failed: HTTP {ico_status}"
+            og_status = page.evaluate("fetch('og-image.png').then(r => r.status)")
+            assert og_status == 200, f"og-image.png failed: HTTP {og_status}"
+            assert page.locator("meta[property='og:image']").count() == 1
+            assert page.locator("meta[name='twitter:card'][content='summary_large_image']").count() == 1
 
             # Assert 1 Harvey Ball per payer row + 5-level Harvey legend + ePA workflow explainer
             top_rows = page.locator("#top-payers-tbody tr.clickable").count()
