@@ -64,12 +64,14 @@ def run_ui_verification() -> None:
             assert page.locator("a[href*='lantern.healthit.gov']").count() >= 2, "Expected ONC Lantern attribution links"
             assert page.locator("#btn-geolocate").count() == 0, "Use My Location button should be removed"
 
-            # Assert 3 focused provider compliance ribbon cells (days only, no hours/minutes) & Federal Register links
+            # Assert 3 focused provider compliance ribbon cells read clearly as 'X days until <Event>'
             cd_count = page.locator("#compliance-countdown-strip .ribbon-cell").count()
             assert cd_count == 3, f"Expected 3 compliance ribbon cells, got {cd_count}"
             assert page.locator("#compliance-countdown-strip a[href*='federalregister.gov']").count() >= 2
             clocks_text = page.locator("#compliance-countdown-strip .ribbon-clock").all_inner_texts()
-            assert all("day" in t and "h " not in t and "m " not in t for t in clocks_text), f"Expected days-only clocks: {clocks_text}"
+            assert all("days until" in t and "h " not in t and "m " not in t for t in clocks_text), f"Expected 'days until' clocks: {clocks_text}"
+            ribbon_full = page.locator("#compliance-countdown-strip").inner_text()
+            assert "Payer Medical ePA APIs Go Live" in ribbon_full and "Mandatory Provider ePA Reporting" in ribbon_full
 
             # Assert favicon.ico returns HTTP 200
             ico_status = page.evaluate("fetch('favicon.ico').then(r => r.status)")

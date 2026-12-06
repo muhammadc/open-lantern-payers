@@ -174,24 +174,24 @@
     }
   }
 
-  function formatCountdownHtml(targetIso) {
+  function formatDaysPrefix(targetIso) {
     const targetMs = Date.parse(targetIso);
     const nowMs = Date.now();
     const diffMs = targetMs - nowMs;
     if (Number.isNaN(targetMs)) return `<span>—</span>`;
     if (diffMs > 0) {
       const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-      return `${fmtInt(days)} ${days === 1 ? "day" : "days"}<span class="ribbon-clock-sub">remaining</span>`;
+      return `<span class="ribbon-days">${fmtInt(days)} ${days === 1 ? "day" : "days"} until</span>`;
     }
     const elapsedDays = Math.floor(Math.abs(diffMs) / (1000 * 60 * 60 * 24));
-    return `In Effect<span class="ribbon-clock-sub">· ${fmtInt(elapsedDays)} days</span>`;
+    return `<span class="ribbon-days">In effect (${fmtInt(elapsedDays)} days) ·</span>`;
   }
 
   let countdownTimerId = null;
 
   function updateCountdownClocks() {
     $$("[data-countdown-target]").forEach((el) => {
-      el.innerHTML = formatCountdownHtml(el.dataset.countdownTarget);
+      el.innerHTML = formatDaysPrefix(el.dataset.countdownTarget);
     });
   }
 
@@ -214,19 +214,19 @@
         const linkHtml = primaryLink
           ? `<a class="ribbon-link" href="${esc(primaryLink.url)}" target="_blank" rel="noopener">Rule &nearr;</a>`
           : "";
+        const eventTitle = m.clear_event_title || m.title;
+        const subText = m.plain_subtitle || m.title;
         return `
         <article class="ribbon-cell ${cls}">
           <div class="ribbon-meta">
-            <span>${esc(m.rule_code)}</span>
-            <span>${esc(m.deadline_label)}</span>
-          </div>
-          <div class="ribbon-clock-row">
-            <div class="ribbon-clock" data-countdown-target="${esc(m.target_utc)}">${formatCountdownHtml(m.target_utc)}</div>
+            <span>${esc(m.deadline_label)} · ${esc(m.rule_code)}</span>
             ${linkHtml}
           </div>
-          <div class="ribbon-title-row">
-            <span class="ribbon-title">${esc(m.title)}</span>
+          <div class="ribbon-headline">
+            <span class="ribbon-clock" data-countdown-target="${esc(m.target_utc)}">${formatDaysPrefix(m.target_utc)}</span>
+            <span class="ribbon-event">${esc(eventTitle)}</span>
           </div>
+          <div class="ribbon-sub">${esc(subText)}</div>
         </article>`;
       })
       .join("");
