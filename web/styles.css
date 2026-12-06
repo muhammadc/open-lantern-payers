@@ -1424,9 +1424,12 @@ summary:focus-visible {
 
 .us-tile-callout {
   font-size: 0.82rem;
+  line-height: 1.45;
   color: var(--ink-secondary);
   margin-bottom: 14px;
-  min-height: 1.4em;
+  min-height: 3em;
+  height: 3em;
+  overflow: hidden;
   font-variant-numeric: tabular-nums;
 }
 

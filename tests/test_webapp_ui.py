@@ -194,6 +194,14 @@ def run_ui_verification() -> None:
 
             # Assert NJ is loaded by default on first load with Horizon BCBS NJ visible
             page.locator("#find-my-payer").scroll_into_view_if_needed()
+            page.wait_for_timeout(120)
+            # Assert zero vertical map bounce when hovering short (OH) vs long (DC) state names
+            top_before = page.evaluate("document.querySelector('#us-tile-map').offsetTop")
+            page.hover("#us-tile-map [data-tile-state='OH']")
+            top_oh = page.evaluate("document.querySelector('#us-tile-map').offsetTop")
+            page.hover("#us-tile-map [data-tile-state='DC']")
+            top_dc = page.evaluate("document.querySelector('#us-tile-map').offsetTop")
+            assert top_before == top_oh == top_dc, f"Map bounced on hover: {top_before}, {top_oh}, {top_dc}"
             assert page.locator("#us-tile-map [data-tile-state='NJ'].selected").count() == 1, "Expected NJ selected by default"
             assert page.locator("#find-state-select").input_value() == "NJ", "Expected state dropdown set to NJ"
             nj_text = page.locator("#state-results-wrap").inner_text()
