@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Lantern for Payers — CMS-0057-F ePA Readiness &amp; FHIR Directory Telemetry</title>
   <meta name="description" content="Independent primary-source monitor tracking US health plan readiness for CMS-0057-F electronic prior authorization (CRD, DTR, PAS) and live public FHIR Plan-Net directories." />
-  <link rel="icon" href="favicon.ico?v=4" sizes="any" />
-  <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico?v=5" sizes="any" />
+  <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
   <script>
     (function () {
       var saved = null;
@@ -31,11 +31,18 @@
         <span class="brand-mark brand-lantern" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="32" height="32" rx="7" fill="currentColor" />
-            <path d="M16 6.5L11.5 10H20.5L16 6.5Z" fill="#FFFFFF" />
-            <rect x="12.5" y="10.8" width="7" height="5.2" rx="1" fill="#93C5FD" stroke="#FFFFFF" stroke-width="1.2" />
-            <circle cx="16" cy="13.4" r="1.4" fill="#FFFFFF" />
-            <path d="M13 17H19L20.8 25.5H11.2L13 17Z" fill="#FFFFFF" />
-            <line x1="9" y1="25.5" x2="23" y2="25.5" stroke="#93C5FD" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="16" cy="5.2" r="1.7" stroke="#93C5FD" stroke-width="1.4" />
+            <path d="M11 10.2C11 7.6 13.2 6.6 16 6.6C18.8 6.6 21 7.6 21 10.2" stroke="#E2E8F0" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M12.2 10.5C12.8 8.7 14.2 8 16 8C17.8 8 19.2 8.7 19.8 10.5H12.2Z" fill="#F8FAFC" />
+            <rect x="10.2" y="10.3" width="11.6" height="1.8" rx="0.9" fill="#F8FAFC" />
+            <path d="M11.6 12.1H20.4C21.2 15 21.2 18.4 20.4 21.3H11.6C10.8 18.4 10.8 15 11.6 12.1Z" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.15" />
+            <path d="M16 13.7C17.4 15.4 18 16.7 18 17.9C18 19.1 17.1 20 16 20C14.9 20 14 19.1 14 17.9C14 16.7 14.6 15.4 16 13.7Z" fill="#FBBF24" />
+            <path d="M16 15.6C16.7 16.5 17 17.2 17 17.9C17 18.5 16.6 19 16 19C15.4 19 15 18.5 15 17.9C15 17.2 15.3 16.5 16 15.6Z" fill="#FEF3C7" />
+            <line x1="10.4" y1="12.1" x2="10.4" y2="21.3" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round" />
+            <line x1="21.6" y1="12.1" x2="21.6" y2="21.3" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round" />
+            <rect x="10" y="21.3" width="12" height="2" rx="0.9" fill="#F8FAFC" />
+            <path d="M11.2 23.3H20.8L22 25.8H10L11.2 23.3Z" fill="#93C5FD" />
+            <rect x="9" y="25.6" width="14" height="1.7" rx="0.85" fill="#F8FAFC" />
           </svg>
         </span>
         <span class="brand-title">Open Lantern <span class="brand-sub">for Payers</span></span>
@@ -62,10 +69,11 @@
         </button>
       </div>
     </div>
+    <div class="header-scroll-track" aria-hidden="true"><div class="header-scroll-fill" id="epa-scroll-progress"></div></div>
   </header>
 
   <main id="main-content" class="main-shell">
-    <!-- VIEW 1: ePA READINESS (EDITORIAL HERO, 4 HERO KPIs, TIMELINE, VISUAL SNAPSHOT, TOP PAYERS, FIND MY PAYER) -->
+    <!-- VIEW 1: ePA READINESS (HERO, 4 CLICKABLE KPIs, TIMELINE, MARKET LOOKUP MAP, TELEMETRY, TOP PAYERS, SIGNALS) -->
     <div class="view-panel active" id="view-readiness" role="tabpanel" aria-labelledby="tab-readiness">
       <!-- HERO SECTION -->
       <section class="page-section hero-section" aria-labelledby="hero-heading">
@@ -73,11 +81,11 @@
           <div class="hero-grid">
             <div class="hero-copy">
               <p class="hero-attribution">
-                Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ASTP/ONC Lantern &nearr;</a> — open FHIR telemetry extended to US health plans
+                Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a> — open FHIR telemetry extended to US health plans
               </p>
-              <h1 id="hero-heading">Only 2 of 100 health plans publish FHIR ePA specs — 25 more advancing via hubs &amp; EHRs</h1>
+              <h1 id="hero-heading">Only 2 of 100 health plans publish FHIR ePA specs — 23 more tracked via hubs &amp; EHRs</h1>
               <p class="hero-lead" id="hero-lead">
-                Independent, primary-source CMS-0057-F readiness tracking across <strong id="hero-payer-count">100</strong> US health plans (87.8% of regulated lives) — separating verified public portal specifications from clearinghouse hub listings and bilateral EHR rollouts.
+                Primary-source CMS-0057-F readiness audits across <strong id="hero-payer-count">100</strong> major US health plans (87.8% of regulated lives), backed by 477 regulated parent organizations so providers and health systems can verify local payer status.
               </p>
               <div class="hero-actions">
                 <a href="#find-my-payer" class="btn btn-primary" id="btn-jump-find-payer">Find your payer</a>
@@ -92,7 +100,7 @@
       </section>
 
       <!-- REGULATORY TIMELINE SECTION -->
-      <section class="page-section section-bordered" aria-labelledby="timeline-heading">
+      <section class="page-section section-bordered scroll-stage-section" id="timeline-section" aria-labelledby="timeline-heading">
         <div class="container">
           <div class="section-header">
             <p class="section-eyebrow">Regulatory Timeline</p>
@@ -114,99 +122,20 @@
         </div>
       </section>
 
-      <!-- VISUAL SNAPSHOT SECTION (INTERACTIVE SVG CHART WITH SEGMENTED TOGGLE) -->
-      <section class="page-section section-bordered" aria-labelledby="viz-heading">
-        <div class="container">
-          <div class="section-header-row">
-            <div class="section-header">
-              <p class="section-eyebrow">Telemetry Snapshot</p>
-              <h2 id="viz-heading">Public portal specs lag behind while clearinghouse hubs and EHR rollouts advance</h2>
-              <p class="section-lead" id="viz-sub">
-                Toggle between CMS-0057-F prior authorization readiness tiers, live-scraped Availity &amp; partner-gated intermediary hubs, and live FHIR Plan-Net directory probes.
-              </p>
-            </div>
-            <div class="segmented-control" role="tablist" aria-label="Snapshot chart view" id="overview-chart-tabs">
-              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-chart-mode="epa" id="seg-chart-epa">
-                ePA Readiness
-              </button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="hubs" id="seg-chart-hubs">
-                Intermediary Hubs
-              </button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="plannet" id="seg-chart-plannet">
-                Plan-Net Access
-              </button>
-            </div>
-          </div>
-
-          <div class="surface-card chart-card">
-            <div class="chart-card-head">
-              <div>
-                <h3 class="chart-title" id="overview-chart-title">CMS-0057-F readiness tiers and workflow disclosure across 100 health plans</h3>
-                <p class="chart-subtitle" id="overview-chart-subtitle">Hover any bar segment to inspect counts and matching health plans.</p>
-              </div>
-              <div class="chart-legend" id="overview-chart-legend"></div>
-            </div>
-            <div id="overview-hub-meta" hidden></div>
-            <div class="svg-chart-wrap" id="overview-svg-chart"></div>
-            <div id="overview-hub-partners" hidden></div>
-          </div>
-
-          <details class="disclosure-panel" id="blind-spots-drawer">
-            <summary>
-              <span class="disclosure-title">Why do only 2 of 100 public portals show FHIR ePA specs? (What public probes miss &amp; WEDI survey)</span>
-              <span class="disclosure-hint">Readiness context</span>
-            </summary>
-            <div class="disclosure-body" id="blind-spots-body"></div>
-          </details>
+      <!-- PARALLAX BRIDGE 1: TIMELINE -> LOCAL MARKET LOOKUP -->
+      <div class="scroll-bridge" data-parallax-bridge aria-hidden="true">
+        <div class="scroll-bridge-track">
+          <svg class="scroll-bridge-svg" viewBox="0 0 1200 72" preserveAspectRatio="none">
+            <path class="bridge-arc-bg" d="M0 52 Q 300 12, 600 36 T 1200 20" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+            <path class="bridge-arc-fg" d="M0 24 Q 360 62, 600 36 T 1200 48" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <circle class="bridge-node" cx="600" cy="36" r="4.5" fill="currentColor" />
+          </svg>
+          <span class="scroll-bridge-pill">01 · Check Your Local Payer Market</span>
         </div>
-      </section>
+      </div>
 
-      <!-- TOP HEALTH PLANS SECTION -->
-      <section class="page-section section-bordered" id="top-payers-section" aria-labelledby="top-payers-heading">
-        <div class="container">
-          <div class="section-header-row">
-            <div class="section-header">
-              <p class="section-eyebrow">National Benchmarks</p>
-              <h2 id="top-payers-heading">Major national payers rely on portals, hubs, and delegated UM vendors today</h2>
-              <p class="section-lead" id="readiness-summary-line">Loading telemetry…</p>
-            </div>
-            <div class="segmented-control" role="group" aria-label="Filter top health plans" id="top-payers-filter">
-              <button type="button" class="seg-btn active" data-top-filter="all">All Top 12</button>
-              <button type="button" class="seg-btn" data-top-filter="active_epa">Docs / Preview / Hub</button>
-              <button type="button" class="seg-btn" data-top-filter="open_plannet">Open Plan-Net</button>
-            </div>
-          </div>
-
-          <div class="harvey-legend-bar" id="harvey-legend-bar" aria-label="Harvey ball readiness key"></div>
-
-          <div class="table-wrap">
-            <table class="data-table" id="top-payers-table">
-              <thead>
-                <tr>
-                  <th>Health Plan</th>
-                  <th>ePA Readiness</th>
-                  <th>FHIR Scope</th>
-                  <th>Delegated UM</th>
-                  <th>Plan-Net</th>
-                  <th class="num">Watchlist</th>
-                </tr>
-              </thead>
-              <tbody id="top-payers-tbody"></tbody>
-            </table>
-          </div>
-
-          <details class="disclosure-panel" id="epa-explainer-drawer">
-            <summary>
-              <span class="disclosure-title">How the 4 mandated CMS-0057-F workflows fit together (CRD · DTR · PAS · Push)</span>
-              <span class="disclosure-hint">Workflow guide</span>
-            </summary>
-            <div class="disclosure-body" id="epa-explainer-body"></div>
-          </details>
-        </div>
-      </section>
-
-      <!-- FIND MY PAYER SECTION (50/50 US MAP + STATE PAYER LIST + WATCHLIST) -->
-      <section class="page-section section-bordered" id="find-my-payer" aria-labelledby="find-payer-heading">
+      <!-- FIND MY PAYER SECTION (DIRECTLY UNDER REGULATORY TIMELINE) -->
+      <section class="page-section section-bordered scroll-stage-section" id="find-my-payer" aria-labelledby="find-payer-heading">
         <div class="container">
           <div class="section-header">
             <p class="section-eyebrow">Market Lookup</p>
@@ -280,8 +209,135 @@
         </div>
       </section>
 
+      <!-- PARALLAX BRIDGE 2: MARKET LOOKUP -> TELEMETRY SNAPSHOT -->
+      <div class="scroll-bridge" data-parallax-bridge aria-hidden="true">
+        <div class="scroll-bridge-track">
+          <svg class="scroll-bridge-svg" viewBox="0 0 1200 72" preserveAspectRatio="none">
+            <path class="bridge-arc-bg" d="M0 20 Q 300 60, 600 36 T 1200 52" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+            <path class="bridge-arc-fg" d="M0 48 Q 360 10, 600 36 T 1200 24" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <circle class="bridge-node" cx="600" cy="36" r="4.5" fill="currentColor" />
+          </svg>
+          <span class="scroll-bridge-pill">02 · National FHIR &amp; Hub Telemetry</span>
+        </div>
+      </div>
+
+      <!-- VISUAL SNAPSHOT SECTION (INTERACTIVE SVG CHART WITH SEGMENTED TOGGLE) -->
+      <section class="page-section section-bordered scroll-stage-section" id="viz-section" aria-labelledby="viz-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <p class="section-eyebrow">Telemetry Snapshot</p>
+              <h2 id="viz-heading">Public portal specs lag behind while clearinghouse hubs and EHR rollouts advance</h2>
+              <p class="section-lead" id="viz-sub">
+                Toggle between CMS-0057-F prior authorization readiness tiers, live-scraped Availity &amp; partner-gated intermediary hubs, and live FHIR Plan-Net directory probes.
+              </p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Snapshot chart view" id="overview-chart-tabs">
+              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-chart-mode="epa" id="seg-chart-epa">
+                ePA Readiness
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="hubs" id="seg-chart-hubs">
+                Intermediary Hubs
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="plannet" id="seg-chart-plannet">
+                Plan-Net Access
+              </button>
+            </div>
+          </div>
+
+          <div class="surface-card chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 class="chart-title" id="overview-chart-title">CMS-0057-F readiness tiers and workflow disclosure across 100 health plans</h3>
+                <p class="chart-subtitle" id="overview-chart-subtitle">Hover any bar segment to inspect counts and matching health plans.</p>
+              </div>
+              <div class="chart-legend" id="overview-chart-legend"></div>
+            </div>
+            <div id="overview-hub-meta" hidden></div>
+            <div class="svg-chart-wrap" id="overview-svg-chart"></div>
+            <div id="overview-hub-partners" hidden></div>
+          </div>
+
+          <details class="disclosure-panel" id="blind-spots-drawer">
+            <summary>
+              <span class="disclosure-title">Why do only 2 of 100 public portals show FHIR ePA specs? (What public probes miss &amp; WEDI survey)</span>
+              <span class="disclosure-hint">Readiness context</span>
+            </summary>
+            <div class="disclosure-body" id="blind-spots-body"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- PARALLAX BRIDGE 3: TELEMETRY -> NATIONAL BENCHMARKS -->
+      <div class="scroll-bridge" data-parallax-bridge aria-hidden="true">
+        <div class="scroll-bridge-track">
+          <svg class="scroll-bridge-svg" viewBox="0 0 1200 72" preserveAspectRatio="none">
+            <path class="bridge-arc-bg" d="M0 52 Q 300 12, 600 36 T 1200 20" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+            <path class="bridge-arc-fg" d="M0 24 Q 360 62, 600 36 T 1200 48" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <circle class="bridge-node" cx="600" cy="36" r="4.5" fill="currentColor" />
+          </svg>
+          <span class="scroll-bridge-pill">03 · Top National Health Plans</span>
+        </div>
+      </div>
+
+      <!-- TOP HEALTH PLANS SECTION -->
+      <section class="page-section section-bordered scroll-stage-section" id="top-payers-section" aria-labelledby="top-payers-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <p class="section-eyebrow">National Benchmarks</p>
+              <h2 id="top-payers-heading">Major national payers rely on portals, hubs, and delegated UM vendors today</h2>
+              <p class="section-lead" id="readiness-summary-line">Loading telemetry…</p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Filter top health plans" id="top-payers-filter">
+              <button type="button" class="seg-btn active" data-top-filter="all">All Top 12</button>
+              <button type="button" class="seg-btn" data-top-filter="active_epa">Docs / Preview / Hub</button>
+              <button type="button" class="seg-btn" data-top-filter="open_plannet">Open Plan-Net</button>
+            </div>
+          </div>
+
+          <div class="harvey-legend-bar" id="harvey-legend-bar" aria-label="Harvey ball readiness key"></div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="top-payers-table">
+              <thead>
+                <tr>
+                  <th>Health Plan</th>
+                  <th>ePA Readiness</th>
+                  <th>FHIR Scope</th>
+                  <th>Delegated UM</th>
+                  <th>Plan-Net</th>
+                  <th class="num">Watchlist</th>
+                </tr>
+              </thead>
+              <tbody id="top-payers-tbody"></tbody>
+            </table>
+          </div>
+
+          <details class="disclosure-panel" id="epa-explainer-drawer">
+            <summary>
+              <span class="disclosure-title">How the 4 mandated CMS-0057-F workflows fit together (CRD · DTR · PAS · Push)</span>
+              <span class="disclosure-hint">Workflow guide</span>
+            </summary>
+            <div class="disclosure-body" id="epa-explainer-body"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- PARALLAX BRIDGE 4: BENCHMARKS -> MARKET SIGNALS -->
+      <div class="scroll-bridge" data-parallax-bridge aria-hidden="true">
+        <div class="scroll-bridge-track">
+          <svg class="scroll-bridge-svg" viewBox="0 0 1200 72" preserveAspectRatio="none">
+            <path class="bridge-arc-bg" d="M0 20 Q 300 60, 600 36 T 1200 52" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+            <path class="bridge-arc-fg" d="M0 48 Q 360 10, 600 36 T 1200 24" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <circle class="bridge-node" cx="600" cy="36" r="4.5" fill="currentColor" />
+          </svg>
+          <span class="scroll-bridge-pill">04 · Industry Signals &amp; Announcements</span>
+        </div>
+      </div>
+
       <!-- SUPPLEMENTAL RESEARCH: NEWS & PAYER ANNOUNCEMENTS PREVIEW -->
-      <section class="page-section section-bordered" id="market-signals-preview" aria-labelledby="signals-preview-heading">
+      <section class="page-section section-bordered scroll-stage-section" id="market-signals-preview" aria-labelledby="signals-preview-heading">
         <div class="container">
           <div class="section-header-row">
             <div class="section-header">
@@ -332,6 +388,7 @@
               <div class="filter-controls">
                 <select id="posture-select" class="input-select" aria-label="Filter by Plan-Net posture">
                   <option value="ALL">All Plan-Net Postures</option>
+                  <option value="OPEN">A3 + A2 · Open Plan-Net</option>
                   <option value="A3">A3 · Open Anonymous</option>
                   <option value="A2">A2 · Open w/ Quirk</option>
                   <option value="A1">A1 · Metadata Only</option>
@@ -471,7 +528,7 @@
             <p class="section-eyebrow">Empirical Research &amp; Open Data</p>
             <h1 class="view-h1" id="research-heading">Rural directories show 80.5% discrepancy rates — well above CMS's 45–52% benchmark</h1>
             <p class="section-lead">
-              Supporting primary-source evidence behind Open Lantern for Payers — strictly EHR-vendor-neutral, zero PHI. Source code: <strong>Apache 2.0</strong> · Open data: <strong>CC BY 4.0</strong>.
+              Empirical primary-source evidence and technical appendix behind Open Lantern for Payers — zero PHI, licensed under <strong>CC BY 4.0</strong>.
             </p>
           </div>
 
@@ -664,10 +721,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div id="footer-meta">
-        <strong>Open Lantern for Payers</strong> · Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern</a> · Apache 2.0 / CC BY 4.0
+        <strong>Open Lantern for Payers</strong> · Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern</a> · CC BY 4.0
       </div>
       <div class="footer-links">
-        <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ASTP/ONC Lantern &nearr;</a>
+        <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a>
         <a href="https://github.com/muhammadc/open-lantern-payers" target="_blank" rel="noopener">GitHub</a>
         <a href="#research" id="footer-methodology-link">Methodology &amp; Data</a>
         <a href="?correct=1" id="footer-correct-link" class="btn btn-outline btn-sm">Correct the Record</a>
@@ -705,6 +762,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=19" defer></script>
+  <script src="app.js?v=20" defer></script>
 </body>
 </html>

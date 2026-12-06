@@ -65,11 +65,29 @@ def run_ui_verification() -> None:
             bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert bg_light == "rgb(250, 250, 250)", f"Expected #FAFAFA light canvas, got {bg_light}"
 
-            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (25/100)
-            kpi_count = page.locator("#hero-kpi-strip .kpi-card").count()
-            assert kpi_count == 4, f"Expected 4 hero KPI cards, got {kpi_count}"
+            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (23/100)
+            kpi_count = page.locator("#hero-kpi-strip .kpi-card-btn").count()
+            assert kpi_count == 4, f"Expected 4 clickable hero KPI cards, got {kpi_count}"
             hub_kpi = page.locator("#hero-kpi-strip [data-kpi-id='hub-announced'] .kpi-value").inner_text()
             assert hub_kpi == "23/100", f"Expected 23/100 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
+
+            # Assert Market Lookup map sits directly under Regulatory Timeline (and above Telemetry Snapshot)
+            section_order = page.evaluate(
+                """() => {
+                    const t = document.querySelector('#timeline-section').getBoundingClientRect().top;
+                    const m = document.querySelector('#find-my-payer').getBoundingClientRect().top;
+                    const v = document.querySelector('#viz-section').getBoundingClientRect().top;
+                    return { t, m, v, ok: t < m && m < v };
+                }"""
+            )
+            assert section_order["ok"], f"Expected Timeline -> Market Lookup -> Telemetry order: {section_order}"
+            assert page.locator("[data-parallax-bridge]").count() == 4, "Expected 4 parallax scroll bridges"
+
+            # Assert ONC branding (no ASTP) and CC BY 4.0 (no Apache 2.0)
+            body_text = page.locator("body").inner_text()
+            assert "ASTP" not in body_text, "Unexpected ASTP reference still visible"
+            assert "Apache 2.0" not in body_text, "Unexpected Apache 2.0 reference still visible"
+            assert "CC BY 4.0" in body_text, "Expected CC BY 4.0 license visible"
 
             # Assert 3 compliance timeline cells read clearly as 'X days until <Event>'
             cd_count = page.locator("#compliance-countdown-strip .ribbon-cell").count()
@@ -87,6 +105,21 @@ def run_ui_verification() -> None:
             # Assert zero horizontal overflow & capture light-mode hero at top of page
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_hero_light.png"), full_page=False)
+
+            # Assert clickable KPI stat cards drill straight into filtered All Payers view
+            page.click("#hero-kpi-strip [data-kpi-id='fhir-docs']")
+            page.wait_for_timeout(120)
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 2, "Expected 2 filtered FHIR ePA Docs payers"
+            page.click("#tab-readiness")
+            page.wait_for_timeout(100)
+            page.click("#hero-kpi-strip [data-kpi-id='open-plannet']")
+            page.wait_for_timeout(120)
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 16, "Expected 16 filtered Open Plan-Net payers"
+            # Reset filters and return to readiness view
+            page.select_option("#posture-select", "ALL")
+            page.click("#chip-epa-all")
+            page.click("#tab-readiness")
+            page.wait_for_timeout(120)
 
             # Assert interactive SVG Overview Chart & 3 segmented tabs (ePA | Intermediary Hubs | Plan-Net) + hover tooltip
             assert page.locator("#overview-svg-chart svg").count() == 1

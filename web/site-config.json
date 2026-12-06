@@ -2,10 +2,10 @@
   "brand": {
     "name": "Open Lantern",
     "suffix": "for Payers",
-    "tagline": "Inspired by ASTP/ONC Lantern — open FHIR telemetry extended to US health plans",
+    "tagline": "Inspired by ONC Lantern — open FHIR telemetry extended to US health plans",
     "oncLanternUrl": "https://lantern.healthit.gov/",
     "githubUrl": "https://github.com/muhammadc/open-lantern-payers",
-    "licenseLabel": "Apache 2.0 / CC BY 4.0"
+    "licenseLabel": "CC BY 4.0"
   },
   "navigation": [
     { "id": "readiness", "label": "ePA Readiness" },
@@ -14,10 +14,10 @@
   ],
   "hero": {
     "kickerPrefix": "Inspired by",
-    "kickerLinkLabel": "ASTP/ONC Lantern",
+    "kickerLinkLabel": "ONC Lantern",
     "kickerSuffix": "— open FHIR telemetry extended to US health plans",
     "headlineTemplate": "Only {fhirDocs} of {totalPayers} health plans publish FHIR ePA specs — {hubCount} more tracked via hubs & EHRs",
-    "lead": "Deep technical audits across {totalPayers} major US health plans ({deepSharePct}% of regulated MA & Medicaid MCO lives), backed by a federal registry of {universeTotal} CMS-0057-F parent organizations and live clearinghouse hub telemetry.",
+    "lead": "Primary-source CMS-0057-F readiness audits across {totalPayers} major US health plans ({deepSharePct}% of regulated MA & Medicaid MCO lives), backed by {universeTotal} regulated parent organizations so providers and health systems can verify local payer status.",
     "primaryCta": "Find your payer",
     "secondaryCta": "Explore {totalPayers} audited & {universeTotal} US payers"
   },
@@ -75,7 +75,7 @@
     },
     "research": {
       "headline": "Rural directories show 80.5% discrepancy rates — well above CMS's 45–52% benchmark",
-      "sub": "Empirical ground-truth evidence behind Open Lantern for Payers. Strictly EHR-vendor-neutral, zero PHI. Source code: Apache 2.0 · Open data: CC BY 4.0.",
+      "sub": "Empirical primary-source evidence and technical appendix behind Open Lantern for Payers. Zero PHI. Licensed under CC BY 4.0.",
       "countyDrawerTitle": "2-County Florida Ground-Truth Directory Audit (Miami-Dade Urban vs. Hendry Rural HPSA)",
       "explorerDrawerTitle": "NPI-Level Cross-Payer Discordance & Provenance Explorer",
       "qhpDrawerTitle": "CMS PY2027 ACA Exchange Machine-Readable URL PUF Coverage",

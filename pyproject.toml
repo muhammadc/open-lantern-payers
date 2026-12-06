@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "open-lantern-payers"
 version = "0.1.0"
-description = "Open Lantern for Payers: EHR-vendor-neutral, primary-source telemetry monitor and 2-county ground-truth audit for public US Health Plan FHIR Plan-Net Provider Directory APIs."
+description = "Open Lantern for Payers: primary-source CMS-0057-F electronic prior authorization (ePA) readiness monitor, regulatory timeline tracker, and local US health plan lookup."
 readme = "README.md"
 requires-python = ">=3.12"
-license = {text = "Apache-2.0 (code) / CC-BY-4.0 (data)"}
+license = {text = "CC-BY-4.0"}
 dependencies = [
     "duckdb>=1.1.0",
     "pyarrow>=17.0.0",

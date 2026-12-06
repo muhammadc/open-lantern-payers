@@ -2482,6 +2482,169 @@ summary:focus-visible {
   color: var(--ink-tertiary);
 }
 
+/* Clickable Hero KPI Stat Cards */
+.kpi-card-btn {
+  appearance: none;
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.kpi-card-btn:hover,
+.kpi-card-btn:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  outline: none;
+}
+
+.kpi-card-btn:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.kpi-action-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.kpi-card-btn:hover .kpi-action-cue,
+.kpi-card-btn:focus-visible .kpi-action-cue {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+/* Sticky Header Scroll Progress Bar */
+.header-scroll-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.header-scroll-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #60a5fa);
+  transition: width 60ms linear;
+}
+
+/* Interactive Parallax Scroll Bridges & Center-Focus Section Transitions */
+.scroll-bridge {
+  position: relative;
+  width: 100%;
+  height: 68px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, transparent, var(--surface-subtle) 50%, transparent);
+  --p: 0;
+}
+
+.scroll-bridge-track {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-bridge-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.bridge-arc-bg {
+  transform: translate3d(calc(var(--p) * -28px), calc(var(--p) * 8px), 0);
+  transition: transform 80ms linear;
+}
+
+.bridge-arc-fg {
+  transform: translate3d(calc(var(--p) * 32px), calc(var(--p) * -6px), 0);
+  transition: transform 80ms linear;
+}
+
+.bridge-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translate3d(calc(var(--p) * 44px), 0, 0) scale(calc(1 + (1 - abs(var(--p))) * 0.25));
+  transition: transform 80ms linear;
+}
+
+.scroll-bridge-pill {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transform: translate3d(0, calc(var(--p) * -10px), 0);
+  transition: transform 80ms linear, border-color 220ms ease, color 220ms ease;
+}
+
+.scroll-bridge.is-centered .scroll-bridge-pill {
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+
+.scroll-stage-section {
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 480ms ease;
+  will-change: transform, opacity;
+}
+
+.scroll-stage-section.stage-pending {
+  opacity: 0.84;
+  transform: translate3d(0, 18px, 0);
+}
+
+.scroll-stage-section.stage-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bridge-arc-bg,
+  .bridge-arc-fg,
+  .bridge-node,
+  .scroll-bridge-pill,
+  .scroll-stage-section,
+  .scroll-stage-section.stage-pending,
+  .scroll-stage-section.stage-active {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
 /* Responsive Breakpoints (Zero Horizontal Overflow down to 390px) */
 @media (max-width: 1024px) {
   .kpi-strip,

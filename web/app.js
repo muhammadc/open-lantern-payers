@@ -429,6 +429,7 @@
           denom: `/${sum.total_payers}`,
           label: (kpiMeta["cpt-lists"] || {}).label || "Machine-Readable CPT Lists",
           context: (kpiMeta["cpt-lists"] || {}).context || "Payers publishing structured FHIR prior-auth procedure scopes publicly.",
+          cue: "Inspect FHIR scope →",
         },
         {
           id: "open-plannet",
@@ -436,19 +437,62 @@
           denom: `/${h.total_payers_audited}`,
           label: (kpiMeta["open-plannet"] || {}).label || "Open Plan-Net FHIR APIs",
           context: (kpiMeta["open-plannet"] || {}).context || "Health plans serving live unauthenticated provider directory bundles.",
+          cue: `View ${h.open_data_payers} open APIs →`,
         },
       ];
+      cards[0].cue = `View ${sum.fhir_docs_published} plans →`;
+      cards[1].cue = `View ${hubCount} plans →`;
 
       kpiStrip.innerHTML = cards
         .map(
           (c) => `
-        <article class="kpi-card" data-kpi-id="${esc(c.id)}">
-          <div class="kpi-label">${esc(c.label)}</div>
-          <div class="kpi-value">${fmtInt(c.val)}<span class="kpi-denom">${esc(c.denom)}</span></div>
-          <p class="kpi-context">${esc(c.context)}</p>
-        </article>`
+        <button type="button" class="kpi-card kpi-card-btn" data-kpi-id="${esc(c.id)}">
+          <div>
+            <div class="kpi-label">${esc(c.label)}</div>
+            <div class="kpi-value">${fmtInt(c.val)}<span class="kpi-denom">${esc(c.denom)}</span></div>
+            <p class="kpi-context">${esc(c.context)}</p>
+          </div>
+          <span class="kpi-action-cue">${esc(c.cue)}</span>
+        </button>`
         )
         .join("");
+
+      const openFilteredPayers = (tier, posture) => {
+        state.payersScope = "audited";
+        $$(".scope-btn").forEach((b) => {
+          const isAud = b.dataset.payersScope === "audited";
+          b.classList.toggle("active", isAud);
+          b.setAttribute("aria-selected", String(isAud));
+        });
+        const audPanel = $("#payers-audited-panel");
+        const uniPanel = $("#payers-universe-panel");
+        if (audPanel) audPanel.hidden = false;
+        if (uniPanel) uniPanel.hidden = true;
+
+        state.epaTierFilter = tier;
+        state.postureFilter = posture;
+        state.epaSearch = "";
+        const searchEl = $("#epa-search");
+        if (searchEl) searchEl.value = "";
+        $$("#epa-tier-filters .seg-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.epaTier === tier);
+        });
+        const postureSel = $("#posture-select");
+        if (postureSel) postureSel.value = posture;
+        switchView("payers");
+        renderEpaView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      kpiStrip.querySelectorAll(".kpi-card-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.kpiId;
+          if (id === "fhir-docs") openFilteredPayers("fhir_documented", "ALL");
+          else if (id === "hub-announced") openFilteredPayers("hub_announced", "ALL");
+          else if (id === "open-plannet") openFilteredPayers("ALL", "OPEN");
+          else openFilteredPayers("ALL", "ALL");
+        });
+      });
     }
   }
 
@@ -2040,7 +2084,11 @@
       } else if (state.epaTierFilter !== "ALL" && epa.disclosure_tier !== state.epaTierFilter) {
         return false;
       }
-      if (state.postureFilter !== "ALL" && p.access_posture !== state.postureFilter) return false;
+      if (state.postureFilter === "OPEN") {
+        if (p.access_posture !== "A3" && p.access_posture !== "A2") return false;
+      } else if (state.postureFilter !== "ALL" && p.access_posture !== state.postureFilter) {
+        return false;
+      }
       if (q) {
         const aliases = (epa.aliases || []).join(" ");
         const states = (epa.states || []).join(" ");
@@ -2784,10 +2832,10 @@
           <ul class="clean-list">${livenessList}</ul>
         </div>
         <div class="methodology-col">
-          <h4>Scope &amp; Neutrality</h4>
+          <h4>Scope &amp; Provenance</h4>
           <ul class="clean-list">
-            <li>Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ASTP/ONC Lantern &nearr;</a>, bringing open, neutral FHIR endpoint telemetry from EHRs to US health plans.</li>
-            <li>Strictly zero EHR vendor comparisons and zero PHI.</li>
+            <li>Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a>, bringing open, primary-source FHIR telemetry to US health plans.</li>
+            <li>Zero PHI; every endpoint probe and registry snapshot carries a SHA-256 provenance manifest.</li>
             <li>${esc(state.data.federal_context.care_compare_note)}</li>
           </ul>
         </div>
@@ -2826,7 +2874,7 @@
       : "—";
     const footerMeta = $("#footer-meta");
     if (footerMeta) {
-      footerMeta.innerHTML = `<strong>Open Lantern for Payers</strong> · Snapshot ${esc(dt)} · ${h.total_payers_audited} US Health Plans · ${h.total_provenance_artifacts} SHA-256 Artifacts · Apache 2.0 / CC BY 4.0`;
+      footerMeta.innerHTML = `<strong>Open Lantern for Payers</strong> · Snapshot ${esc(dt)} · ${h.total_payers_audited} US Health Plans · ${h.total_provenance_artifacts} SHA-256 Artifacts · CC BY 4.0`;
     }
   }
 
@@ -3312,11 +3360,74 @@
     });
   }
 
+  /* Interactive Scroll Progress & Parallax Bridges */
+  function initParallaxScroll() {
+    const progressEl = $("#epa-scroll-progress");
+    const bridges = Array.from(document.querySelectorAll("[data-parallax-bridge]"));
+    const stages = Array.from(document.querySelectorAll(".scroll-stage-section"));
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduced && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("stage-active");
+              entry.target.classList.remove("stage-pending");
+            }
+          });
+        },
+        { threshold: 0.06, rootMargin: "0px 0px -40px 0px" }
+      );
+      stages.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          sec.classList.add("stage-pending");
+        } else {
+          sec.classList.add("stage-active");
+        }
+        io.observe(sec);
+      });
+    }
+
+    let ticking = false;
+    const updateParallax = () => {
+      ticking = false;
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
+      if (progressEl) progressEl.style.width = `${pct.toFixed(1)}%`;
+
+      if (reduced) return;
+      const vh = window.innerHeight || 900;
+      const center = vh * 0.5;
+      bridges.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < -100 || rect.top > vh + 100) return;
+        const mid = rect.top + rect.height * 0.5;
+        const norm = Math.max(-1, Math.min(1, (mid - center) / (vh * 0.65)));
+        el.style.setProperty("--p", norm.toFixed(3));
+        el.classList.toggle("is-centered", Math.abs(norm) < 0.35);
+      });
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateParallax);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateParallax();
+  }
+
   /* Boot */
   async function boot() {
     initTheme();
     loadPayerMix();
     bindEvents();
+    initParallaxScroll();
     try {
       const [cfgResp, dataResp, feedResp] = await Promise.all([
         fetch("site-config.json", { cache: "no-store" }),
