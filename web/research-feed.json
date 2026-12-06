@@ -1,13 +1,13 @@
 {
   "updated_at": "2026-12-05",
-  "blindSpotsHeadline": "Why do only 2 of 40 public payer portals show FHIR ePA specs weeks before Jan 1?",
+  "blindSpotsHeadline": "Why do only 2 of 100 public payer portals show FHIR ePA specs weeks before Jan 1?",
   "blindSpotsLead": "Public developer portal probes show real industry lag, backed up by WEDI's Oct 2026 survey (10% ready, 52% still using portals) and CAQH's 2025 Index. They also highlight four structural gaps where payer ePA work happens outside public portals.",
   "blindSpots": [
     {
       "id": "intermediary-hubs",
       "kicker": "Visibility Gap 01",
       "title": "Outsourced to clearinghouse & UM hubs",
-      "summary": "Most health plans route CMS-0057-F orchestration through Availity, Optum Real, or partner-gated UM vendors like Cohere Health (15M+ auths, no public base URL per APIs.io). Availity's live Nov 1, 2026 roster names 24 plans (21 for Prior Auth), yet explicitly signals 'expected rolling go-lives throughout H1 2027'."
+      "summary": "Most health plans route CMS-0057-F orchestration through Availity, the BCBSA Interoperability Hub, Optum Real, or partner-gated UM hubs like Cohere Health. Availity is the only major clearinghouse publishing an open CMS-0057-F FHIR roster (24 plans, 21 for Prior Auth, rolling H1 2027); Waystar, Experian Health, TriZetto, SSI, and Inovalon still publish legacy EDI 278 lists without public FHIR PAS matrices."
     },
     {
       "id": "private-ehr-rollouts",
@@ -42,6 +42,13 @@
       "partner": "Epic / CMS Early Adopter",
       "articleId": "epic-ugm-crd-aug-2026",
       "note": "Confirmed live on Epic real-time FHIR CRD checks (Aug 17, 2026; CRD discovery only) and CMS ePA Early Adopter; public developer portal still lists Prior Authorization API as 'Coming Soon' behind gated 2–4 business day onboarding."
+    },
+    "network-health": {
+      "channel": "live_ehr_crd",
+      "shortLabel": "Epic CRD Live (Aug 2026)",
+      "partner": "Epic",
+      "articleId": "epic-ugm-crd-aug-2026",
+      "note": "Confirmed live on Epic real-time FHIR CRD coverage checks (Aug 17, 2026 with Froedtert ThedaCare and partner health systems; CRD discovery only). No standalone public Da Vinci CRD/DTR/PAS developer spec published."
     },
     "humana": {
       "channel": "ehr_rollout",
@@ -244,7 +251,7 @@
       "title": "UnitedHealthcare, Aetna, and Network Health go live on Epic real-time FHIR CRD checks (+16 plans testing)",
       "summary": "Confirmed across Ochsner Health, Froedtert ThedaCare, Denver Health, and Summit Health, the launch covers 23.3% of U.S. health premiums via UHC and Aetna. ASGE notes it activates CRD coverage discovery first, with full automated DTR/PAS claim submission coming later.",
       "url": "https://www.fiercehealthcare.com/health-tech/ochsner-summit-health-among-health-systems-launch-real-time-prior-authorization-checks",
-      "payerIds": ["uhc-optum", "aetna"]
+      "payerIds": ["uhc-optum", "aetna", "network-health"]
     },
     {
       "id": "cms-early-adopters-2026",

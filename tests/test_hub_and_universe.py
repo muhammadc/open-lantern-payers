@@ -38,7 +38,17 @@ def test_availity_hub_snapshot_contract() -> None:
 
     partners = snap.get("partner_gated_intermediaries") or []
     partner_ids = {x["hub_id"] for x in partners}
-    assert {"optum-real", "cohere-health", "ehr-networks"}.issubset(partner_ids)
+    assert {
+        "bcbsa-hub",
+        "optum-real",
+        "cohere-health",
+        "ehr-networks",
+        "waystar",
+        "experian-health",
+        "covermymeds-medical",
+        "trizetto-ssi-inovalon",
+        "rhyme-fhir-gateways",
+    }.issubset(partner_ids)
 
 
 def test_cms_0057_payer_universe_contract() -> None:

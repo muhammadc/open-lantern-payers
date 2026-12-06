@@ -2574,11 +2574,10 @@
             .map(
               (pt) => `
             <div class="hub-partner-card">
-              <div class="hub-partner-head">
-                <strong>${esc(pt.name)}</strong>
-                <span class="badge badge-a2">${esc(pt.access_model || "Partner-Gated")}</span>
-              </div>
+              <div class="blindspot-kicker">${esc(pt.visibility_posture || "Partner-Gated")}</div>
+              <h4>${esc(pt.hub_name || pt.name || "")}</h4>
               <p>${esc(pt.summary || pt.notes || "")}</p>
+              ${pt.portal_url ? `<a class="signal-link" href="${esc(pt.portal_url)}" target="_blank" rel="noopener">Source &nearr;</a>` : ""}
             </div>`
             )
             .join("")}

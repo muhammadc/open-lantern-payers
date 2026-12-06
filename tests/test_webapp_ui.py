@@ -65,11 +65,11 @@ def run_ui_verification() -> None:
             bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert bg_light == "rgb(250, 250, 250)", f"Expected #FAFAFA light canvas, got {bg_light}"
 
-            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (23/100)
+            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (24/100)
             kpi_count = page.locator("#hero-kpi-strip .kpi-card-btn").count()
             assert kpi_count == 4, f"Expected 4 clickable hero KPI cards, got {kpi_count}"
             hub_kpi = page.locator("#hero-kpi-strip [data-kpi-id='hub-announced'] .kpi-value").inner_text()
-            assert hub_kpi == "23/100", f"Expected 23/100 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
+            assert hub_kpi == "24/100", f"Expected 24/100 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
 
             # Assert Market Lookup map sits directly under Regulatory Timeline (and above Telemetry Snapshot)
             section_order = page.evaluate(
@@ -126,13 +126,13 @@ def run_ui_verification() -> None:
             page.locator("#overview-svg-chart .chart-bar-hit").first.hover()
             page.wait_for_selector("#chart-tooltip:not([hidden])")
 
-            # Switch to Intermediary Hubs tab and verify live Availity gateway metadata + 3 partner-gated cards
+            # Switch to Intermediary Hubs tab and verify live Availity gateway metadata + 9 clearinghouse/hub cards
             page.locator("#viz-heading").scroll_into_view_if_needed()
             page.click("#seg-chart-hubs")
             page.wait_for_timeout(140)
             hub_meta_txt = page.locator("#overview-hub-meta").inner_text()
             assert "https://api.availity.com" in hub_meta_txt and "To be determined" in hub_meta_txt
-            assert page.locator("#overview-hub-partners .hub-partner-card").count() == 3
+            assert page.locator("#overview-hub-partners .hub-partner-card").count() == 9
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_hubs_tab.png"), full_page=False)
 
             page.click("#seg-chart-plannet")
@@ -256,7 +256,7 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(150)
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == 100
             page.click("#chip-epa-hub")
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 23, "Expected 23 Hub / EHR / Early Adopter payers"
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 24, "Expected 24 Hub / EHR / Early Adopter payers"
             page.click("#chip-epa-all")
             page.click("#epa-matrix-table [data-sort-col='name']")
             first_sorted = page.locator("#epa-matrix-tbody tr.clickable .payer-name-cell").first.inner_text()
@@ -321,10 +321,14 @@ def run_ui_verification() -> None:
             page.click("#news-category-filters [data-news-cat='payer']")
             assert page.locator("#research-signals-list .signal-card").count() == 5
             page.click("#news-category-filters [data-news-cat='ALL']")
+            assert page.locator("#research-hubs-landscape .hub-partner-card").count() == 9, "Expected 9 clearinghouse & hub cards in Research"
             assert page.locator("#research-um-grid .um-vendor-card").count() >= 4, "Expected clickable Delegated UM vendor cards"
             research_txt = page.locator("#view-research").inner_text()
+            assert "Waystar" in research_txt and "BCBSA Interoperability Hub" in research_txt and "Experian Health" in research_txt
             assert "Miami-Dade" not in research_txt and "Hendry" not in research_txt, "Florida county audit should be removed"
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            page.locator("#research-hubs-um-drawer").scroll_into_view_if_needed()
+            page.wait_for_timeout(120)
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03_research.png"), full_page=False)
 
             page.locator("#research-methodology-drawer summary").click()

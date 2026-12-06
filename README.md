@@ -16,7 +16,7 @@ Open Lantern for Payers brings ONC Lantern's public telemetry model to US health
 
 1. **Local Market & Plan-Level Lookup (`477` Regulated Parent Orgs · `1,672+` Plan / Brand Aliases):** Search by insurance card brand name (e.g., *WellCare*, *Ambetter*, *Peoples Health*), filter by US state or program, and inspect local payer ePA status, delegated UM carve-outs (EviCore, Carelon, Evolent), and a deterministic **100-point Open Lantern Readiness Scorecard**.
 2. **Deep Primary-Source Audits (`100` Major US Health Plans, `87.8%` of Regulated Lives):** Weekly automated probing of public developer portals, live FHIR R4 Plan-Net `/metadata` & search endpoints, `/.well-known/smart-configuration` discovery, and **CMS-0057-F ePA workflow disclosure** across CRD, DTR, PAS Submit, and PAS Push.
-3. **Live Intermediary Hub & Federal Registry Telemetry:** Automated scraping of **Availity's CMS-0057-F Payer List** (`24` listed payers, `21` Prior Auth API), CMS's official **State Medicaid Agency (SMA) Endpoint Directory** (`37` SMA FHIR URLs probed live), **PY2027 FFM QHP** machine-readable URLs, and **CMS MA / Medicaid.gov** enrollment registries.
+3. **Live Intermediary Hub & Clearinghouse Telemetry:** Automated scraping of **Availity's CMS-0057-F Payer List** (`24` listed payers, `21` Prior Auth API, the only major clearinghouse publishing an open FHIR PA roster), alongside structured tracking of **9 additional clearinghouses & multi-payer hubs** (**BCBSA Interoperability Hub**, **Optum Real / Change Healthcare**, **Cohere Health**, **Waystar**, **Experian Health**, **CoverMyMeds Medical PA**, **Cognizant TriZetto / SSI / Inovalon**, **Rhyme / 1upHealth / Opala / MCG**, and **Bilateral EHR Networks**), plus CMS's official **State Medicaid Agency (SMA) Endpoint Directory** (`37` SMA FHIR URLs probed live), **PY2027 FFM QHP** machine-readable URLs, and **CMS MA / Medicaid.gov** enrollment registries.
 
 > **Transparency & Provenance:** Zero PHI. Every live probe and federal registry download is archived with a cryptographic **SHA-256 `.meta.json` sidecar**. Every health-plan dossier includes a one-click **"Correct the Record"** GitHub Issue link so payer engineering teams can submit updated public FHIR endpoints or documentation directly.
 
@@ -31,7 +31,8 @@ Open Lantern for Payers brings ONC Lantern's public telemetry model to US health
 | **Deep-Audited US Health Plans** | **100** (`98.5M` regulated lives · `87.8%` of US MA + Medicaid MCO enrollment) |
 | **Full CMS-0057-F Regulated Universe** | **477** parent organizations · **1,672** plan/brand aliases · **56** State Medicaid FFS agencies |
 | **Public Developer Portal FHIR ePA Specs (CRD/DTR/PAS)** | **2 / 100** (`CareSource`, `Humana`) |
-| **Hub / EHR / CMS Early Adopter Signals (No Open Portal Spec)** | **23 / 100** (Availity PA Hub, live EHR CRD/PAS rollouts, CMS Early Adopters) |
+| **Hub / EHR / CMS Early Adopter Signals (No Open Portal Spec)** | **24 / 100** (Availity PA Hub, live EHR CRD/PAS rollouts incl. Network Health, CMS Early Adopters) |
+| **Tracked Clearinghouses & Multi-Payer Hubs** | **10** (`1` open FHIR PA roster on Availity + `9` partner-gated hubs & legacy EDI 278 clearinghouses) |
 | **Machine-Readable FHIR CPT / Prior-Auth Procedure Lists** | **0 / 100** |
 | **Open Unauthenticated FHIR Plan-Net APIs (`A3` + `A2`)** | **16 / 100** (`13` A3 Open Anonymous · `3` A2 Open w/ Quirk · `7` A1 Metadata Only · `77` A0 Gated/Unavail) |
 | **Live Universe Probes (Deep SMART + 37 SMAs + QHP MR)** | **172** organizations probed independently (`11/37` SMA valid FHIR CapabilityStatements) |
