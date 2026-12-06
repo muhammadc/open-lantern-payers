@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T03:52:09Z",
+  "generated_at_utc": "2026-12-06T10:16:57Z",
   "hubs": [
     {
       "hub_id": "availity",
@@ -15,7 +15,7 @@
       "payer_list_url": "https://www.availity.com/cms-0057-f-payer-list/",
       "as_of_label": "November 1st, 2026",
       "go_live_banner": "Expected rolling go-lives throughout H1 2027. A confirmed January 1, 2027 live payer list will be provided as that date approaches.",
-      "scraped_at_utc": "2026-12-06T03:52:09Z",
+      "scraped_at_utc": "2026-12-06T10:16:57Z",
       "payer_list_sha256": "e7f8fe616e430872f1b3f14c0c0904541a1f41d1adf43e5dc631bacf5b96359c",
       "env_urls_sha256": "29f56303129391a6e98e996ebd200c46f28fd01b3d67d3e3e61fe0d460b95b84",
       "environments": [
@@ -40,19 +40,19 @@
         "prior_auth_count": 21,
         "provider_access_count": 15,
         "payer_to_payer_count": 13,
-        "matched_deep_audited_payers": 11
+        "matched_deep_audited_payers": 20
       },
       "payers": [
         {
           "raw_payer_name": "BCBS Idaho",
-          "matched_payer_id": null,
+          "matched_payer_id": "bcbs-idaho",
           "payer_to_payer": false,
           "provider_access": true,
           "prior_auth": true
         },
         {
           "raw_payer_name": "BCBS Kansas",
-          "matched_payer_id": null,
+          "matched_payer_id": "bcbs-kansas",
           "payer_to_payer": true,
           "provider_access": true,
           "prior_auth": true
@@ -80,7 +80,7 @@
         },
         {
           "raw_payer_name": "BCBS Nebraska",
-          "matched_payer_id": null,
+          "matched_payer_id": "bcbs-nebraska",
           "payer_to_payer": true,
           "provider_access": true,
           "prior_auth": true
@@ -94,21 +94,21 @@
         },
         {
           "raw_payer_name": "BCBS North Dakota",
-          "matched_payer_id": null,
+          "matched_payer_id": "bcbs-north-dakota",
           "payer_to_payer": true,
           "provider_access": true,
           "prior_auth": true
         },
         {
           "raw_payer_name": "BCBS Vermont",
-          "matched_payer_id": null,
+          "matched_payer_id": "bcbs-vermont",
           "payer_to_payer": false,
           "provider_access": true,
           "prior_auth": true
         },
         {
           "raw_payer_name": "BCBS Wyoming",
-          "matched_payer_id": null,
+          "matched_payer_id": "bcbs-wyoming",
           "payer_to_payer": false,
           "provider_access": false,
           "prior_auth": true
@@ -136,7 +136,7 @@
         },
         {
           "raw_payer_name": "Community First Health Plans",
-          "matched_payer_id": null,
+          "matched_payer_id": "community-first-health-plans",
           "payer_to_payer": true,
           "provider_access": true,
           "prior_auth": true
@@ -185,7 +185,7 @@
         },
         {
           "raw_payer_name": "Medica Health Plans",
-          "matched_payer_id": null,
+          "matched_payer_id": "medica-health-plans",
           "payer_to_payer": true,
           "provider_access": true,
           "prior_auth": true
@@ -206,7 +206,7 @@
         },
         {
           "raw_payer_name": "Trillium Health Resources",
-          "matched_payer_id": null,
+          "matched_payer_id": "trillium-health-resources",
           "payer_to_payer": false,
           "provider_access": false,
           "prior_auth": true

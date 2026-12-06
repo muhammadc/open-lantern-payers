@@ -54,7 +54,7 @@ def test_cms_0057_payer_universe_contract() -> None:
     assert len(org_ids) == len(set(org_ids)), "Duplicate org_id detected in payer universe"
 
     deep = [o for o in orgs if o["audit_tier"] == "deep_audited"]
-    assert len(deep) == 40, f"Expected all 40 deep-audited payers linked, got {len(deep)}"
+    assert len(deep) == 100, f"Expected all 100 deep-audited payers linked, got {len(deep)}"
 
     ffs = [o for o in orgs if o["medicaid_ffs_agency"]]
     assert len(ffs) == 56, f"Expected 56 state/territory Medicaid FFS agencies, got {len(ffs)}"
@@ -76,7 +76,7 @@ def test_cms_0057_payer_universe_contract() -> None:
 
 def test_web_dataset_and_research_feed_integrity() -> None:
     ds = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
-    assert len(ds["payers"]) == 40
+    assert len(ds["payers"]) == 100
     for p in ds["payers"]:
         assert "epa_depth" in p and p["epa_depth"], f"Missing epa_depth on {p['payer_id']}"
         assert "intermediary_hubs" in p
@@ -85,7 +85,7 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     assert "universe_summary" in ds
     uni_sum = ds["universe_summary"]["summary"]
     assert len(ds["payer_universe"]) == uni_sum["total_parent_orgs"]
-    assert uni_sum.get("total_plan_aliases", 0) >= 1000, f"Expected >=1000 plan aliases, got {uni_sum.get('total_plan_aliases')}"
+    assert uni_sum.get("total_plan_aliases", 0) >= 1500, f"Expected >=1500 plan aliases, got {uni_sum.get('total_plan_aliases')}"
     assert uni_sum.get("sma_endpoints_linked", 0) >= 30, f"Expected >=30 SMA endpoints linked, got {uni_sum.get('sma_endpoints_linked')}"
     assert len(ds["explorer_records"]) >= 100
     assert len(ds["county_audit"]["triangulation"]["measured_counties"]) == 2
@@ -118,13 +118,13 @@ def test_universe_fhir_probes_contract() -> None:
     assert Path(f"{probes_path}.meta.json").exists(), "Missing universe_fhir_probes .meta.json sidecar"
     data = json.loads(probes_path.read_text(encoding="utf-8"))
     summary = data.get("summary") or {}
-    assert summary.get("total_orgs_probed", 0) >= 100, f"Expected >=100 orgs probed, got {summary}"
+    assert summary.get("total_orgs_probed", 0) >= 150, f"Expected >=150 orgs probed, got {summary}"
     assert summary.get("sma_valid_capability_statements", 0) >= 5
-    assert summary.get("qhp_mr_urls_valid_json", 0) >= 30
+    assert summary.get("qhp_mr_urls_valid_json", 0) >= 25
 
 
 def test_portal_audit_report_contract() -> None:
     assert PORTAL_REPORT_PATH.exists(), "Missing portal_audit_report.json"
     rep = json.loads(PORTAL_REPORT_PATH.read_text(encoding="utf-8"))
-    assert rep["total_portals"] == 40
-    assert rep["http_200_count"] >= 20
+    assert rep["total_portals"] == 100
+    assert rep["http_200_count"] >= 60

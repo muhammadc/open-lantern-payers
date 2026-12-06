@@ -35,19 +35,29 @@ AVAILITY_OVERVIEW_PAGE = (
 
 # Deterministic alias map from Availity CMS-0057-F Payer List names -> Open Lantern payer_id
 AVAILITY_NAME_TO_PAYER_ID: dict[str, str] = {
+    "bcbs idaho": "bcbs-idaho",
+    "blue cross of idaho": "bcbs-idaho",
+    "bcbs kansas": "bcbs-kansas",
     "bcbs massachusetts": "bcbs-ma",
     "bcbs michigan": "bcbs-mi",
     "bcbs minnesota": "bcbs-mn",
+    "bcbs nebraska": "bcbs-nebraska",
     "bcbs new jersey / horizon": "horizon-bcbsnj",
+    "bcbs north dakota": "bcbs-north-dakota",
+    "bcbs vermont": "bcbs-vermont",
+    "bcbs wyoming": "bcbs-wyoming",
     "horizon": "horizon-bcbsnj",
     "cambia": "regence",
     "centene": "centene",
+    "community first": "community-first-health-plans",
     "florida blue": "florida-blue",
     "hcsc / hmoredirect": "hcsc",
     "hcsc": "hcsc",
     "humana": "humana",
+    "medica": "medica-health-plans",
     "oscar": "oscar-health",
     "premera": "premera-bc",
+    "trillium": "trillium-health-resources",
 }
 
 

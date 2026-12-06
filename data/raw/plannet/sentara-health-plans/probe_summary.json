@@ -1,0 +1,61 @@
+{
+  "payer_id": "sentara-health-plans",
+  "display_name": "Sentara Health Plans",
+  "parent_org": "Sentara Health Plans",
+  "segment": "Provider-Sponsored / IDN",
+  "lines_of_business": [
+    "Medicaid MCO",
+    "Medicare Advantage"
+  ],
+  "developer_portal_url": "https://www.sentara.com/en/health-plans/vendor/machine-readable-data",
+  "plannet_base_url": "https://shpp.interop.sentara.com/shpp/api/plannet",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-06T10:15:20Z",
+  "metadata_http_status": 404,
+  "metadata_latency_ms": 328,
+  "metadata_sha256": "3494d22a0b9ae1678a72df5841b7a6ec60e75499b91341f9763a556d6b8cb1f9",
+  "metadata_error": null,
+  "valid_capability_statement": false,
+  "fhir_version": null,
+  "software_name": null,
+  "software_version": null,
+  "total_resources_declared": 0,
+  "plannet_resources_declared": 4,
+  "resource_matrix": {
+    "Practitioner": false,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": false,
+    "Location": true,
+    "HealthcareService": false,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": false,
+    "address-postalcode": false,
+    "specialty": false,
+    "network": false,
+    "_lastUpdated": false
+  },
+  "ig_versions": [],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 276,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": null,
+  "smoke_sha256": "ab23a8e70a3f124ed9345128a22eb8ab74968663f0205daeaec66f98ff6982d1",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "working",
+  "access_posture": "A2",
+  "access_posture_label": "Open Data (Metadata HTTP 404)",
+  "posture_reason": "Live unauthenticated FHIR Bundles (HTTP 200), but /metadata returned HTTP 404.",
+  "access_notes": "Public FHIR R4 Plan-Net endpoint discovered on official interoperability page (https://shpp.interop.sentara.com/shpp/api/plannet)."
+}

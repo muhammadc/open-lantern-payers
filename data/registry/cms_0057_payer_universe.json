@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T05:56:37Z",
+  "generated_at_utc": "2026-12-06T10:16:59Z",
   "sources": {
     "cms_ma_enrollment": {
       "url": "https://www.cms.gov/files/zip/monthly-enrollment-contract-november-2026.zip",
@@ -34,11 +34,11 @@
     }
   },
   "summary": {
-    "total_parent_orgs": 476,
-    "total_plan_aliases": 1542,
+    "total_parent_orgs": 477,
+    "total_plan_aliases": 1672,
     "sma_endpoints_linked": 37,
-    "deep_audited_count": 40,
-    "registry_tracked_count": 436,
+    "deep_audited_count": 100,
+    "registry_tracked_count": 377,
     "medicaid_ffs_agencies_count": 56,
     "ma_parent_orgs": 214,
     "medicaid_mco_parent_orgs": 250,
@@ -47,8 +47,8 @@
     "availity_prior_auth_orgs": 21,
     "cms_early_adopter_orgs": 10,
     "total_regulated_enrollment": 112220732,
-    "deep_audited_enrollment": 77118247,
-    "deep_audited_enrollment_share_pct": 68.7
+    "deep_audited_enrollment": 98483592,
+    "deep_audited_enrollment_share_pct": 87.8
   },
   "organizations": [
     {
@@ -118,13 +118,13 @@
         "UnitedHealthcare of Florida",
         "ARIZONA PHYSICIANS IPA, INC.",
         "Preferred Care Network, Inc.",
-        "Preferred Care Partners, Inc.",
+        "PREFERRED CARE PARTNERS, INC.",
         "OXFORD HEALTH PLANS (NJ), INC.",
         "UnitedHealthcare Dual Complete",
         "UnitedHealthcare Community Plan",
         "UnitedHealthcare Dual Complete LP",
         "UNITEDHEALTHCARE OF FLORIDA, INC.",
-        "UnitedHealthcare Insurance Company",
+        "UNITEDHEALTHCARE INSURANCE COMPANY",
         "UNITEDHEALTHCARE OF NEW YORK, INC.",
         "ROCKY MOUNTAIN HEALTH CARE SERVICES",
         "UNITEDHEALTHCARE OF WISCONSIN, INC.",
@@ -207,7 +207,7 @@
         "Ambetter",
         "Care 1st",
         "Magellan",
-        "WellCare",
+        "Wellcare",
         "YouthCare",
         "Health Net",
         "Peach State",
@@ -317,10 +317,10 @@
         "Simply Healthcare",
         "HMO COLORADO, INC.",
         "Wellpoint Maryland",
-        "HealthKeepers, Inc.",
+        "HEALTHKEEPERS, INC.",
         "MMM HEALTHCARE, LLC",
         "Anthem HealthKeepers",
-        "Freedom Health, Inc.",
+        "FREEDOM HEALTH, INC.",
         "WELLPOINT IOWA, INC.",
         "Summit Community Care",
         "WELLPOINT TEXAS, INC.",
@@ -406,7 +406,7 @@
         "Humana Healthy Horizons",
         "CARITEN HEALTH PLAN INC.",
         "HUMANA HEALTH PLAN, INC.",
-        "HUMANA INSURANCE COMPANY",
+        "Humana Insurance Company",
         "Humana Medical Plan, Inc.",
         "Medicare Platino - HUMANA",
         "ARCADIAN HEALTH PLAN, INC.",
@@ -591,7 +591,7 @@
         "Molina Complete Care of Arizona",
         "MOLINA HEALTHCARE OF CALIFORNIA",
         "MOLINA HEALTHCARE OF NEVADA INC",
-        "Molina Healthcare of Ohio, Inc.",
+        "MOLINA HEALTHCARE OF OHIO, INC.",
         "MOLINA HEALTHCARE OF UTAH, INC.",
         "Molina Healthcare of Washington",
         "Senior Whole Health of New York",
@@ -706,8 +706,8 @@
     {
       "org_id": "la-care-health-plan",
       "parent_org": "L.A. Care Health Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "la-care-health-plan",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -717,10 +717,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "L.A. Care",
+        "LA Care Covered",
         "L.A. Care Health Plan/ Los Angeles",
         "LOCAL INITIATIVE HEALTH AUTHORITY FOR LA COUNTY"
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 2390109,
       "ma_enrollment": 30609,
       "medicaid_mco_enrollment": 2359500,
@@ -937,7 +939,7 @@
         "CARESOURCE OHIO, INC.",
         "CARESOURCE GEORGIA CO.",
         "ELDERSERVE HEALTH, INC.",
-        "COMMONWEALTH CARE ALLIANCE, INC.",
+        "Commonwealth Care Alliance, Inc.",
         "COMMUNITY CARE HEALTH PLAN, INC.",
         "CareSource MyCare Ohio (HMO D-SNP)",
         "Commonwealth Care Alliance Massachusetts"
@@ -971,8 +973,8 @@
     {
       "org_id": "healthfirst-ny",
       "parent_org": "Healthfirst (NY)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "healthfirst-ny",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -984,6 +986,8 @@
       "state_count": 2,
       "plan_aliases": [
         "Healthfirst",
+        "Healthfirst NY",
+        "Healthfirst Leaf",
         "Prominence Health Plan",
         "PROMINENCE HEALTHFIRST",
         "Senior Health Partners",
@@ -994,7 +998,7 @@
         "HEALTHFIRST INSURANCE COMPANY, INC.",
         "PROMINENCE HEALTHFIRST OF FLORIDA INC"
       ],
-      "total_plan_aliases": 10,
+      "total_plan_aliases": 12,
       "regulated_enrollment": 1605159,
       "ma_enrollment": 429652,
       "medicaid_mco_enrollment": 1175507,
@@ -1021,8 +1025,8 @@
     {
       "org_id": "iehp",
       "parent_org": "Inland Empire Health Plan (IEHP)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "iehp",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -1032,12 +1036,13 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "IEHP",
         "IEHP DualChoice",
         "Inland Empire Health Plan",
         "Inland Empire Health Plan/Riverside",
         "Inland Empire Health Plan/San Bernardino"
       ],
-      "total_plan_aliases": 4,
+      "total_plan_aliases": 5,
       "regulated_enrollment": 1531062,
       "ma_enrollment": 38360,
       "medicaid_mco_enrollment": 1492702,
@@ -1274,8 +1279,8 @@
     {
       "org_id": "partnership-healthplan-ca",
       "parent_org": "Partnership HealthPlan of California",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "partnership-healthplan-ca",
       "programs": [
         "Medicaid MCO"
       ],
@@ -1284,13 +1289,15 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "PHC",
+        "Partnership HealthPlan",
         "Partnership HealthPlan of CA",
         "Partnership HealthPlan of CA/Northeast",
         "Partnership HealthPlan of CA/Northwest",
         "Partnership HealthPlan of CA/Southeast",
         "Partnership HealthPlan of CA/Southwest"
       ],
-      "total_plan_aliases": 5,
+      "total_plan_aliases": 7,
       "regulated_enrollment": 900076,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 900076,
@@ -1317,8 +1324,8 @@
     {
       "org_id": "caloptima-health",
       "parent_org": "CalOptima Health",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "caloptima-health",
       "programs": [
         "Medicaid MCO"
       ],
@@ -1327,10 +1334,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "OneCare",
+        "CalOptima",
         "CalOptima/Orange",
         "CalOptima PACE/Orange"
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 892860,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 892860,
@@ -1467,8 +1476,8 @@
     {
       "org_id": "community-behavioral-health",
       "parent_org": "Community Behavioral Health",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "community-behavioral-health",
       "programs": [
         "Medicaid MCO"
       ],
@@ -1477,9 +1486,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "Philadelphia County HealthChoices"
+        "CBH PA",
+        "CBH Philadelphia",
+        "Philadelphia County HealthChoices",
+        "Community Behavioral Health (CBH Philly)"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 645875,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 645875,
@@ -1543,8 +1555,8 @@
     {
       "org_id": "sentara-health-plans",
       "parent_org": "Sentara Health Plans",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "sentara-health-plans",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -1554,13 +1566,16 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "Sentara",
         "Sentara PACE",
+        "Optima Health",
         "Sentara Medicare",
+        "Virginia Premier",
         "Sentara PACE/ Norfolk",
         "Sentara PACE Churchland",
         "SENTARA LIFE CARE CORPORATION, INC"
       ],
-      "total_plan_aliases": 5,
+      "total_plan_aliases": 8,
       "regulated_enrollment": 634951,
       "ma_enrollment": 10632,
       "medicaid_mco_enrollment": 624319,
@@ -1599,7 +1614,7 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "Priority Health",
+        "PRIORITY HEALTH",
         "Corewell Health Plan",
         "Priority Health Choice",
         "Priority Health Medicare",
@@ -1787,7 +1802,7 @@
         "Geisinger Gold",
         "LIFE Geisinger",
         "HealthTeam Advantage",
-        "Geisinger Health Plan",
+        "GEISINGER HEALTH PLAN",
         "LIFE Geisinger H-2064",
         "GEISINGER QUALITY OPTIONS, INC.",
         "GEISINGER COMMUNITY HEALTH SERVICES",
@@ -1858,8 +1873,8 @@
     {
       "org_id": "wellsense-health-plan",
       "parent_org": "WellSense Health Plan (BMCHP)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "wellsense-health-plan",
       "programs": [
         "FFM QHP",
         "Medicaid MCO",
@@ -1871,6 +1886,8 @@
       ],
       "state_count": 2,
       "plan_aliases": [
+        "WellSense",
+        "BMC HealthNet",
         "WellSense Health Plan",
         "WellSense Care Alliance",
         "WellSense Essential MCO",
@@ -1878,12 +1895,13 @@
         "WellSense Community Alliance",
         "WellSense Signature Alliance",
         "WellSense Southcoast Alliance",
+        "Boston Medical Center HealthNet",
         "WellSense Boston Children's ACO",
         "BOSTON MEDICAL CENTER HEALTH PLAN, INC.",
         "East Boston Neighborhood Health WellSense Alliance",
         "WellSense Beth Israel Lahey Health (BILH) Performance Network ACO"
       ],
-      "total_plan_aliases": 11,
+      "total_plan_aliases": 14,
       "regulated_enrollment": 538711,
       "ma_enrollment": 5099,
       "medicaid_mco_enrollment": 533612,
@@ -1961,8 +1979,8 @@
     {
       "org_id": "mcs-puerto-rico",
       "parent_org": "Medical Card System (MCS Puerto Rico)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "mcs-puerto-rico",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -1972,11 +1990,14 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "MCS",
         "MCS Classicare",
         "MCS ADVANTAGE, INC.",
+        "Medical Card System",
+        "MCS Healthcare (Puerto Rico)",
         "Medicare Platino - MCS Advantage"
       ],
-      "total_plan_aliases": 3,
+      "total_plan_aliases": 6,
       "regulated_enrollment": 497557,
       "ma_enrollment": 361020,
       "medicaid_mco_enrollment": 136537,
@@ -2003,22 +2024,28 @@
     {
       "org_id": "scan-group",
       "parent_org": "SCAN Group (SCAN Health Plan)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "scan-group",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
       ],
       "states": [
-        "CA"
+        "AZ",
+        "CA",
+        "NM",
+        "NV",
+        "TX"
       ],
-      "state_count": 1,
+      "state_count": 5,
       "plan_aliases": [
+        "SCAN",
         "myPlace PACE",
         "VillageHealth",
-        "SCAN Health Plan",
+        "SCAN HEALTH PLAN",
         "SCAN HEALTH PLAN (NM)",
         "SCAN HEALTH PLAN (WA)",
+        "SCAN Desert Health Plan",
         "MYPLACE SOUTH LA PACE INC.",
         "SCAN Health Plan/San Diego",
         "myPlace Greater LA PACE Inc.",
@@ -2028,7 +2055,7 @@
         "SCAN HEALTH PLAN NEVADA, INC.",
         "SCAN Health Plan/San Bernardino"
       ],
-      "total_plan_aliases": 13,
+      "total_plan_aliases": 15,
       "regulated_enrollment": 487411,
       "ma_enrollment": 468172,
       "medicaid_mco_enrollment": 19239,
@@ -2055,8 +2082,8 @@
     {
       "org_id": "metroplus-health",
       "parent_org": "MetroPlus Health Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "metroplus-health",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -2067,12 +2094,14 @@
       "state_count": 1,
       "plan_aliases": [
         "MetroPlus",
+        "MetroPlusHealth",
         "MetroPlusHealth Plan",
         "MetroPlusHealth Plan MAP",
         "METROPLUS HEALTH PLAN, INC.",
+        "NYC Health + Hospitals Plan",
         "MetroPlusHealth Plan Special Needs"
       ],
-      "total_plan_aliases": 5,
+      "total_plan_aliases": 7,
       "regulated_enrollment": 441511,
       "ma_enrollment": 14504,
       "medicaid_mco_enrollment": 427007,
@@ -2099,8 +2128,8 @@
     {
       "org_id": "triple-s-pr",
       "parent_org": "Triple-S Management (BCBS Puerto Rico)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "triple-s-pr",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2109,10 +2138,14 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "Triple-S",
+        "BCBS Puerto Rico",
+        "Triple-S Advantage",
+        "Triple-S Salud (BCBS Puerto Rico)",
         "Government Health Plan Triple S Salud",
         "Medicare Platino - Triple S Advantage"
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 6,
       "regulated_enrollment": 437941,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 437941,
@@ -2139,8 +2172,8 @@
     {
       "org_id": "healthshare-of-oregon",
       "parent_org": "HealthShare of Oregon",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "healthshare-of-oregon",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2148,8 +2181,12 @@
         "OR"
       ],
       "state_count": 1,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
+      "plan_aliases": [
+        "Oregon CCO",
+        "Health Share",
+        "Health Share of Oregon"
+      ],
+      "total_plan_aliases": 3,
       "regulated_enrollment": 433927,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 433927,
@@ -2176,8 +2213,8 @@
     {
       "org_id": "presbyterian-nm",
       "parent_org": "Presbyterian Healthcare Services",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "presbyterian-nm",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -2187,10 +2224,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "PRESBYTERIAN HEALTH PLAN",
+        "Presbyterian",
+        "PHS New Mexico",
+        "Presbyterian Health Plan",
         "Presbyterian Health Plan, Inc."
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 428402,
       "ma_enrollment": 52025,
       "medicaid_mco_enrollment": 376377,
@@ -2217,8 +2256,8 @@
     {
       "org_id": "countycare-il",
       "parent_org": "CountyCare (Cook County Health)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "countycare-il",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2227,9 +2266,11 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "CountyCare",
+        "Cook County Health",
         "CountyCare Health Plan"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 424747,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 424747,
@@ -2256,8 +2297,8 @@
     {
       "org_id": "texas-childrens-hp",
       "parent_org": "Texas Children's Health Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "texas-childrens-hp",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2266,9 +2307,11 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "TCHP",
+        "Texas Children's STAR",
         "Texas Children's Health Plan, Inc."
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 417218,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 417218,
@@ -2295,8 +2338,8 @@
     {
       "org_id": "community-health-group-ca",
       "parent_org": "Community Health Group",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "community-health-group-ca",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -2306,9 +2349,10 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "Community Health Group/San Diego"
+        "CHG",
+        "Community Health Group San Diego"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 2,
       "regulated_enrollment": 416080,
       "ma_enrollment": 11008,
       "medicaid_mco_enrollment": 405072,
@@ -2335,8 +2379,8 @@
     {
       "org_id": "hpsj",
       "parent_org": "Health Plan of San Joaquin",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "hpsj",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2345,10 +2389,13 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "HPSJ",
+        "Mountain Valley Health Plan",
+        "Health Plan of San Joaquin (HPSJ)",
         "Health Plan of San Joaquin/Stanislaus",
         "Health Plan of San Joaquin/San Joaquin"
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 5,
       "regulated_enrollment": 412074,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 412074,
@@ -2416,8 +2463,8 @@
     {
       "org_id": "kern-health-systems",
       "parent_org": "Kern Health Systems",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "kern-health-systems",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -2427,10 +2474,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "KHS",
         "Kern Family Health Care",
+        "Kern Health Systems (Kern Family)",
         "Kern Family Health Care Medicare (D-SNP)"
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 403577,
       "ma_enrollment": 1500,
       "medicaid_mco_enrollment": 402077,
@@ -2457,8 +2506,8 @@
     {
       "org_id": "alameda-alliance",
       "parent_org": "Alameda Alliance for Health",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "alameda-alliance",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -2468,9 +2517,11 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "AAH",
+        "Alameda Alliance",
         "Alameda Alliance for Health/Alameda"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 400406,
       "ma_enrollment": 344,
       "medicaid_mco_enrollment": 400062,
@@ -2497,8 +2548,8 @@
     {
       "org_id": "johns-hopkins-hp",
       "parent_org": "Johns Hopkins Health Plans",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "johns-hopkins-hp",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2507,9 +2558,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "Priority Partners"
+        "JHHP",
+        "Priority Partners",
+        "Johns Hopkins Advantage MD",
+        "Johns Hopkins Health Plans (Priority Partners)"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 384354,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 384354,
@@ -2536,27 +2590,32 @@
     {
       "org_id": "pacificsource",
       "parent_org": "PacificSource Health Plans",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "pacificsource",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
       ],
       "states": [
-        "OR"
+        "ID",
+        "MT",
+        "OR",
+        "WA"
       ],
-      "state_count": 1,
+      "state_count": 4,
       "plan_aliases": [
+        "PacificSource",
         "PacificSource PACE",
         "PacificSource Medicare",
         "PACIFICSOURCE PACE, LLC",
+        "PacificSource Community Solutions",
         "PACIFICSOURCE COMMUNITY HEALTH PLANS",
         "PacificSource Community Solutions - Lane (CCO)",
         "PacificSource Community Solutions - Central Oregon",
         "PacificSource Community Solutions - Columbia Gorge",
         "PacificSource Community Solutions - Marion Polk (CCO)"
       ],
-      "total_plan_aliases": 8,
+      "total_plan_aliases": 10,
       "regulated_enrollment": 384040,
       "ma_enrollment": 54832,
       "medicaid_mco_enrollment": 329208,
@@ -2583,8 +2642,8 @@
     {
       "org_id": "ucare-mn",
       "parent_org": "UCare Minnesota",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "ucare-mn",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2593,9 +2652,10 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "UCare"
+        "UCare",
+        "UCare Medicare"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 2,
       "regulated_enrollment": 382233,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 382233,
@@ -2659,8 +2719,8 @@
     {
       "org_id": "ccah",
       "parent_org": "Central California Alliance for Health",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "ccah",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2669,12 +2729,14 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "CCAH",
+        "The Alliance",
         "Central California Alliance for Health Merced",
         "Central California Alliance for Health/ Mariposa",
         "Central California Alliance for Health/San Benito",
         "Central California Alliance for Health/Santa Cruz and Monterey"
       ],
-      "total_plan_aliases": 4,
+      "total_plan_aliases": 6,
       "regulated_enrollment": 369223,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 369223,
@@ -2746,8 +2808,8 @@
     {
       "org_id": "mdwise",
       "parent_org": "MDwise (McLaren)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "mdwise",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2756,9 +2818,11 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "MDwise"
+        "MDwise",
+        "MDwise HIP",
+        "MDwise Hoosier Healthwise"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 344534,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 344534,
@@ -2830,8 +2894,8 @@
     {
       "org_id": "health-partners-plan",
       "parent_org": "Health Partners Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "health-partners-plan",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2839,8 +2903,13 @@
         "PA"
       ],
       "state_count": 1,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
+      "plan_aliases": [
+        "HPP",
+        "KidzPartners",
+        "Health Partners Plans",
+        "Jefferson Health Plans (Health Partners)"
+      ],
+      "total_plan_aliases": 4,
       "regulated_enrollment": 310182,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 310182,
@@ -2867,28 +2936,31 @@
     {
       "org_id": "medica-health-plans",
       "parent_org": "Medica Health Plans",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "medica-health-plans",
       "programs": [
         "FFM QHP",
         "Medicaid MCO",
         "Medicare Advantage"
       ],
       "states": [
+        "IA",
         "MN",
         "MO",
         "ND",
         "NE",
         "WI"
       ],
-      "state_count": 5,
+      "state_count": 6,
       "plan_aliases": [
         "Medica",
+        "WellFirst",
         "Dean Advantage",
-        "Dean Health Plan, Inc.",
+        "Dean Health Plan",
+        "DEAN HEALTH PLAN, INC.",
         "MEDICA INSURANCE COMPANY"
       ],
-      "total_plan_aliases": 4,
+      "total_plan_aliases": 6,
       "regulated_enrollment": 305585,
       "ma_enrollment": 269846,
       "medicaid_mco_enrollment": 35739,
@@ -2921,22 +2993,30 @@
     {
       "org_id": "alignment-healthcare",
       "parent_org": "Alignment Healthcare",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "alignment-healthcare",
       "programs": [
         "Medicare Advantage"
       ],
-      "states": [],
-      "state_count": 0,
+      "states": [
+        "AZ",
+        "CA",
+        "FL",
+        "NC",
+        "NV",
+        "TX"
+      ],
+      "state_count": 6,
       "plan_aliases": [
-        "Alignment Health Plan",
+        "Alignment Health",
+        "ALIGNMENT HEALTH PLAN",
         "ALIGNMENT HEALTH ADVANTAGE PLAN INC",
         "ALIGNMENT HEALTH PLAN OF NEVADA, INC.",
         "ALIGNMENT HEALTH PLAN OF ARIZONA, INC.",
         "ALIGNMENT HEALTH PLAN OF NORTH CAROLINA, INC.",
         "ALIGNMENT HEALTH INSURANCE COMPANY OF ARIZONA INC"
       ],
-      "total_plan_aliases": 6,
+      "total_plan_aliases": 7,
       "regulated_enrollment": 303725,
       "ma_enrollment": 303725,
       "medicaid_mco_enrollment": 0,
@@ -2963,8 +3043,8 @@
     {
       "org_id": "scfhp",
       "parent_org": "Santa Clara Family Health Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "scfhp",
       "programs": [
         "Medicaid MCO"
       ],
@@ -2972,8 +3052,12 @@
         "CA"
       ],
       "state_count": 1,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
+      "plan_aliases": [
+        "SCFHP",
+        "Santa Clara Family",
+        "Santa Clara Family Health Plan (SCFHP)"
+      ],
+      "total_plan_aliases": 3,
       "regulated_enrollment": 292148,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 292148,
@@ -3000,8 +3084,8 @@
     {
       "org_id": "mclaren-health-plan",
       "parent_org": "McLaren Health Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "mclaren-health-plan",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -3011,10 +3095,11 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "McLaren",
         "McLaren Medicare",
         "MCLAREN HEALTH PLAN, INC."
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 289849,
       "ma_enrollment": 2400,
       "medicaid_mco_enrollment": 287449,
@@ -3322,8 +3407,8 @@
     {
       "org_id": "banner-university-family-care",
       "parent_org": "Banner University Family Care",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "banner-university-family-care",
       "programs": [
         "Medicaid MCO"
       ],
@@ -3331,8 +3416,12 @@
         "AZ"
       ],
       "state_count": 1,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
+      "plan_aliases": [
+        "Banner UFC",
+        "Banner Medicare Advantage",
+        "Banner \u2013 University Family Care"
+      ],
+      "total_plan_aliases": 3,
       "regulated_enrollment": 270030,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 270030,
@@ -3381,7 +3470,7 @@
         "Capital Health Plan",
         "Florida Blue (BCBS FL)",
         "TRIPLE S ADVANTAGE, INC.",
-        "FLORIDA BLUE MEDICARE, INC.",
+        "Florida Blue Medicare, Inc.",
         "BLUE CROSS AND BLUE SHIELD OF FLORIDA, INC."
       ],
       "total_plan_aliases": 12,
@@ -3413,8 +3502,8 @@
     {
       "org_id": "maryland-care",
       "parent_org": "Maryland Care",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "maryland-care",
       "programs": [
         "Medicaid MCO"
       ],
@@ -3423,9 +3512,10 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "MPC",
         "Maryland Physicians Care"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 2,
       "regulated_enrollment": 266727,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 266727,
@@ -3452,8 +3542,8 @@
     {
       "org_id": "community-health-choice-tx",
       "parent_org": "Community Health Choice (TX)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "community-health-choice-tx",
       "programs": [
         "FFM QHP",
         "Medicaid MCO",
@@ -3464,10 +3554,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "CHC Texas",
         "Community Health Choice",
+        "Community Health Choice Marketplace",
         "Community Health Choice Texas, Inc."
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 265317,
       "ma_enrollment": 1224,
       "medicaid_mco_enrollment": 264093,
@@ -3496,8 +3588,8 @@
     {
       "org_id": "contra-costa-health-plan",
       "parent_org": "Contra Costa Health Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "contra-costa-health-plan",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -3507,11 +3599,13 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "CCHP",
+        "Contra Costa Health",
         "Contra Costa Health Plan/Contra Costa",
         "Contra Costa Health Care Plus (HMO D-SNP)",
         "CONTRA COSTA COUNTY MEDICAL SERVICE DBA CONTRA COSTA HEALTH PLAN"
       ],
-      "total_plan_aliases": 3,
+      "total_plan_aliases": 5,
       "regulated_enrollment": 259082,
       "ma_enrollment": 717,
       "medicaid_mco_enrollment": 258365,
@@ -3538,8 +3632,8 @@
     {
       "org_id": "hmsa-bcbs-hawaii",
       "parent_org": "Hawaii Medical Service Association (HMSA)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "hmsa-bcbs-hawaii",
       "programs": [
         "FFM QHP",
         "Medicaid MCO",
@@ -3550,12 +3644,15 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "HMSA",
+        "BCBS Hawaii",
+        "HMSA (BCBS of Hawaii)",
         "HMSA Akamai Advantage",
         "HMSA Akamai Advantage Dual Care",
         "HAWAII MEDICAL SERVICE ASSOCIATION",
         "Hawaii Medical Service Association (HMSA) QUEST Integration"
       ],
-      "total_plan_aliases": 4,
+      "total_plan_aliases": 7,
       "regulated_enrollment": 258554,
       "ma_enrollment": 43684,
       "medicaid_mco_enrollment": 214870,
@@ -3672,8 +3769,8 @@
     {
       "org_id": "gold-coast-health-plan",
       "parent_org": "Gold Coast Health Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "gold-coast-health-plan",
       "programs": [
         "Medicaid MCO"
       ],
@@ -3682,9 +3779,11 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "GCHP",
+        "Gold Coast",
         "Gold Coast Health Plan Ventura"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 247849,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 247849,
@@ -3711,21 +3810,25 @@
     {
       "org_id": "mvp-health-care",
       "parent_org": "MVP Health Care",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "mvp-health-care",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
       ],
       "states": [
-        "NY"
+        "NY",
+        "VT"
       ],
-      "state_count": 1,
+      "state_count": 2,
       "plan_aliases": [
+        "MVP",
+        "MVP Medicaid",
+        "MVP Medicare",
         "MVP Health Plan",
         "MVP HEALTH PLAN, INC."
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 5,
       "regulated_enrollment": 232508,
       "ma_enrollment": 59597,
       "medicaid_mco_enrollment": 172911,
@@ -3800,8 +3903,8 @@
     {
       "org_id": "trillium-health-resources",
       "parent_org": "Trillium Health Resources",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "trillium-health-resources",
       "programs": [
         "Medicaid MCO"
       ],
@@ -3809,8 +3912,11 @@
         "NC"
       ],
       "state_count": 1,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
+      "plan_aliases": [
+        "Trillium NC",
+        "Trillium Tailored Plan"
+      ],
+      "total_plan_aliases": 2,
       "regulated_enrollment": 206602,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 206602,
@@ -4119,8 +4225,8 @@
     {
       "org_id": "network-health",
       "parent_org": "Network Health",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "network-health",
       "programs": [
         "FFM QHP",
         "Medicaid MCO",
@@ -4132,10 +4238,11 @@
       "state_count": 1,
       "plan_aliases": [
         "Network Health Plan",
+        "Network Health Wisconsin",
         "NETWORK HEALTH INSURANCE CORPORATION",
         "Network Health Medicare Advantage Plans"
       ],
-      "total_plan_aliases": 3,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 180805,
       "ma_enrollment": 133962,
       "medicaid_mco_enrollment": 46843,
@@ -4164,8 +4271,8 @@
     {
       "org_id": "nhpri",
       "parent_org": "Neighborhood Health Plan of Rhode Island",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "nhpri",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -4174,8 +4281,11 @@
         "RI"
       ],
       "state_count": 1,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
+      "plan_aliases": [
+        "NHPRI",
+        "Neighborhood INTEGRITY"
+      ],
+      "total_plan_aliases": 2,
       "regulated_enrollment": 180475,
       "ma_enrollment": 10992,
       "medicaid_mco_enrollment": 169483,
@@ -4202,8 +4312,8 @@
     {
       "org_id": "sfhp",
       "parent_org": "San Francisco Health Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "sfhp",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -4213,9 +4323,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "SFHP",
+        "Healthy Workers",
+        "San Francisco Health Plan (SFHP)",
         "SAN FRANCISCO HEALTH AUTHORITY DBA SAN FRANCISCO HEALTH PLAN"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 178207,
       "ma_enrollment": 1537,
       "medicaid_mco_enrollment": 176670,
@@ -4318,8 +4431,8 @@
     {
       "org_id": "medstar-family-choice",
       "parent_org": "MedStar Family Choice",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "medstar-family-choice",
       "programs": [
         "Medicaid MCO"
       ],
@@ -4329,9 +4442,10 @@
       ],
       "state_count": 2,
       "plan_aliases": [
-        "MedStar Family Choice -DC"
+        "MedStar Health Plan",
+        "MedStar Family Choice DC"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 2,
       "regulated_enrollment": 172390,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 172390,
@@ -4409,8 +4523,8 @@
     {
       "org_id": "hap-henry-ford",
       "parent_org": "Henry Ford Health / HAP",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "hap-henry-ford",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -4420,16 +4534,19 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "HAP",
         "HAP Empowered",
-        "HAP CARESOURCE",
+        "HAP CareSource",
+        "Henry Ford Health",
         "PACE Southeast MI",
-        "PACE Southeast Michigan",
+        "PACE SOUTHEAST MICHIGAN",
         "HEALTH ALLIANCE PLAN OF MICHIGAN",
         "HAP CareSource MI Coordinated Health",
+        "Health Alliance Plan (HAP / Henry Ford)",
         "Health Alliance Plan by Henry Ford Health",
         "ALLIANCE HEALTH AND LIFE INSURANCE COMPANY"
       ],
-      "total_plan_aliases": 8,
+      "total_plan_aliases": 11,
       "regulated_enrollment": 171023,
       "ma_enrollment": 136244,
       "medicaid_mco_enrollment": 34779,
@@ -4532,18 +4649,26 @@
     {
       "org_id": "clover-health",
       "parent_org": "Clover Health",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "clover-health",
       "programs": [
         "Medicare Advantage"
       ],
-      "states": [],
-      "state_count": 0,
+      "states": [
+        "GA",
+        "NJ",
+        "PA",
+        "SC",
+        "TX"
+      ],
+      "state_count": 5,
       "plan_aliases": [
+        "Clover",
+        "Clover Health MA",
         "CLOVER INSURANCE COMPANY",
         "CLOVER HMO OF NEW JERSEY INC."
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 160016,
       "ma_enrollment": 160016,
       "medicaid_mco_enrollment": 0,
@@ -4650,8 +4775,8 @@
     {
       "org_id": "hpsm",
       "parent_org": "Health Plan of San Mateo",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "hpsm",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -4661,9 +4786,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "SAN MATEO HEALTH COMMISSION"
+        "HPSM",
+        "CareAdvantage",
+        "SAN MATEO HEALTH COMMISSION",
+        "Health Plan of San Mateo (HPSM)"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 153692,
       "ma_enrollment": 8469,
       "medicaid_mco_enrollment": 145223,
@@ -4818,7 +4946,7 @@
       "state_count": 1,
       "plan_aliases": [
         "Security Health Plan of Wisconsin",
-        "Security Health Plan of Wisconsin, Inc."
+        "SECURITY HEALTH PLAN OF WISCONSIN, INC."
       ],
       "total_plan_aliases": 2,
       "regulated_enrollment": 143234,
@@ -4921,8 +5049,8 @@
     {
       "org_id": "community-first-health-plans",
       "parent_org": "Community First Health Plans",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "community-first-health-plans",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -4933,9 +5061,11 @@
       "state_count": 1,
       "plan_aliases": [
         "Community First",
+        "University Health",
+        "Community First San Antonio",
         "Community First Health Plans, Inc."
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 122525,
       "ma_enrollment": 951,
       "medicaid_mco_enrollment": 121574,
@@ -5239,8 +5369,8 @@
     {
       "org_id": "independent-health-ny",
       "parent_org": "Independent Health (NY)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "independent-health-ny",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -5250,13 +5380,15 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "MediSource",
         "Independent Health",
+        "Independent Health WNY",
         "Independent Health Association",
         "INDEPENDENT HEALTH ASSOCIATION, INC.",
         "Independent Health/Hudson Valley & WNY",
         "INDEPENDENT HEALTH BENEFITS CORPORATION"
       ],
-      "total_plan_aliases": 5,
+      "total_plan_aliases": 7,
       "regulated_enrollment": 108270,
       "ma_enrollment": 45210,
       "medicaid_mco_enrollment": 63060,
@@ -5303,7 +5435,7 @@
         "Saint Joseph PACE",
         "Saint Francis LIFE",
         "LIFE AT LOURDES, INC.",
-        "Mercy Life of Alabama",
+        "Mercy LIFE of Alabama",
         "Saint Alphonsus Health Plan",
         "LIFE St. Joseph of the Pines",
         "SENIOR CARE CONNECTION, INC.",
@@ -5320,7 +5452,7 @@
         "MOUNT CARMEL HEALTH INSURANCE COMPANY",
         "TRINITY HEALTH LIFE PENNSYLVANIA, INC.",
         "MOUNT CARMEL HEALTH PLAN OF IDAHO, INC.",
-        "TRINITY HEALTH PACE OF MONTGOMERY COUNTY",
+        "Trinity Health PACE of Montgomery County",
         "MOUNT CARMEL HEALTH PLAN OF NEW YORK, INC."
       ],
       "total_plan_aliases": 27,
@@ -5952,13 +6084,13 @@
         "Asuris",
         "Cambia",
         "Regence",
-        "Regence BlueShield",
+        "REGENCE BLUESHIELD",
         "Regence BCBS Oregon",
         "Regence BlueShield of Idaho",
         "REGENCE BLUESHIELD OF IDAHO, INC.",
-        "Regence BlueCross BlueShield of Utah",
+        "REGENCE BLUECROSS BLUESHIELD OF UTAH",
         "Regence BlueCross BlueShield (Cambia)",
-        "REGENCE BLUECROSS BLUESHIELD OF OREGON"
+        "Regence BlueCross BlueShield of Oregon"
       ],
       "total_plan_aliases": 10,
       "regulated_enrollment": 71593,
@@ -6181,24 +6313,29 @@
     {
       "org_id": "quartz-health",
       "parent_org": "Quartz Health Solutions",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "quartz-health",
       "programs": [
         "FFM QHP",
         "Medicaid MCO",
         "Medicare Advantage"
       ],
       "states": [
+        "IA",
+        "IL",
+        "MN",
         "WI"
       ],
-      "state_count": 1,
+      "state_count": 4,
       "plan_aliases": [
         "Quartz",
+        "UW Health Plan",
+        "Quartz Benefits",
         "QUARTZ HEALTH PLAN CORPORATION",
         "Quartz Medicare Advantage (HMO)",
         "QUARTZ HEALTH PLAN MN CORPORATION"
       ],
-      "total_plan_aliases": 4,
+      "total_plan_aliases": 6,
       "regulated_enrollment": 63968,
       "ma_enrollment": 21408,
       "medicaid_mco_enrollment": 42560,
@@ -6897,8 +7034,8 @@
     {
       "org_id": "bcbs-idaho",
       "parent_org": "Blue Cross of Idaho",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "bcbs-idaho",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -6908,10 +7045,11 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "BCI",
         "BCBS Idaho",
         "BLUE CROSS OF IDAHO HEALTH SERVICE, INC."
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 48515,
       "ma_enrollment": 36201,
       "medicaid_mco_enrollment": 12314,
@@ -7551,8 +7689,8 @@
     {
       "org_id": "chpw",
       "parent_org": "Community Health Plan of Washington",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "chpw",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -7562,9 +7700,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "CHPW",
+        "Apple Health CHPW",
+        "Community Health Plan of Washington (CHPW)",
         "Community Health Plan of WA Medicare Advantage"
       ],
-      "total_plan_aliases": 1,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 36579,
       "ma_enrollment": 8875,
       "medicaid_mco_enrollment": 27704,
@@ -7950,7 +8091,7 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "DOCTORS HEALTHCARE PLANS, INC."
+        "Doctors HealthCare Plans, Inc."
       ],
       "total_plan_aliases": 1,
       "regulated_enrollment": 30423,
@@ -8092,8 +8233,8 @@
     {
       "org_id": "bcbs-nebraska",
       "parent_org": "Blue Cross and Blue Shield of Nebraska",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "bcbs-nebraska",
       "programs": [
         "FFM QHP",
         "Medicare Advantage"
@@ -8104,9 +8245,10 @@
       "state_count": 1,
       "plan_aliases": [
         "BCBS Nebraska",
+        "Nebraska Blue",
         "SAPPHIRE EDGE, INC."
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 28393,
       "ma_enrollment": 28393,
       "medicaid_mco_enrollment": 0,
@@ -8186,7 +8328,7 @@
       "state_count": 1,
       "plan_aliases": [
         "Solis Health Plans",
-        "SOLIS HEALTH PLANS, INC."
+        "Solis Health Plans, Inc."
       ],
       "total_plan_aliases": 2,
       "regulated_enrollment": 27479,
@@ -8407,8 +8549,8 @@
     {
       "org_id": "bcbs-north-dakota",
       "parent_org": "Blue Cross Blue Shield of North Dakota",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "bcbs-north-dakota",
       "programs": [
         "Medicaid MCO"
       ],
@@ -8417,10 +8559,12 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "BCBSND",
+        "Noridian Mutual",
         "BCBS North Dakota",
         "ND Medicaid Expansion"
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 24356,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 24356,
@@ -9437,23 +9581,27 @@
     {
       "org_id": "sanford-health-plan",
       "parent_org": "Sanford Health Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "sanford-health-plan",
       "programs": [
         "FFM QHP",
         "Medicare Advantage"
       ],
       "states": [
+        "IA",
+        "MN",
         "ND",
         "SD"
       ],
-      "state_count": 2,
+      "state_count": 4,
       "plan_aliases": [
+        "Sanford",
+        "Align powered by Sanford",
         "Great Plains Medicare Advantage",
         "SANFORD HEALTH PLAN OF MINNESOTA",
         "Align powered by Sanford Health Plan"
       ],
-      "total_plan_aliases": 3,
+      "total_plan_aliases": 5,
       "regulated_enrollment": 12817,
       "ma_enrollment": 12817,
       "medicaid_mco_enrollment": 0,
@@ -9893,8 +10041,8 @@
     {
       "org_id": "bcbs-kansas",
       "parent_org": "Blue Cross and Blue Shield of Kansas",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "bcbs-kansas",
       "programs": [
         "FFM QHP",
         "Medicare Advantage"
@@ -9904,10 +10052,11 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "BCBSKS",
         "BCBS Kansas",
         "BLUECROSS BLUESHIELD KANSAS SOLUTIONS, INC."
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 10212,
       "ma_enrollment": 10212,
       "medicaid_mco_enrollment": 0,
@@ -13553,18 +13702,22 @@
     {
       "org_id": "cencal-health",
       "parent_org": "CenCal Health",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "cencal-health",
       "programs": [
         "Medicare Advantage"
       ],
-      "states": [],
-      "state_count": 0,
+      "states": [
+        "CA"
+      ],
+      "state_count": 1,
       "plan_aliases": [
+        "CenCal",
         "CenCal CareConnect",
+        "Santa Barbara Health Authority",
         "SANTA BARBARA SAN LUIS OBISPO REGIONAL HEALTH AUTHORITY DBA CENCAL HEALTH"
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 4,
       "regulated_enrollment": 906,
       "ma_enrollment": 906,
       "medicaid_mco_enrollment": 0,
@@ -13754,7 +13907,7 @@
         "BOLDAGE PACE INDIANA, LLC",
         "BOLDAGE PACE KENTUCKY, LLC",
         "ACUTECARE PACE FRANKLIN, LLC",
-        "BEACON OF LIFE NORTH NJ, LLC",
+        "Beacon of Life North NJ, LLC",
         "Acutecare PACE Montgomery, LLC",
         "BEACON OF LIFE CENTRAL NJ, LLC"
       ],
@@ -15717,6 +15870,83 @@
       "universe_rank": 377
     },
     {
+      "org_id": "bcbs-vermont",
+      "parent_org": "Blue Cross and Blue Shield of Vermont",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "bcbs-vermont",
+      "programs": [],
+      "states": [
+        "VT"
+      ],
+      "state_count": 1,
+      "plan_aliases": [
+        "BCBSVT",
+        "BCBS Vermont",
+        "Blue Cross VT"
+      ],
+      "total_plan_aliases": 3,
+      "regulated_enrollment": 0,
+      "ma_enrollment": 0,
+      "medicaid_mco_enrollment": 0,
+      "ma_contract_count": 0,
+      "medicaid_mco_plan_count": 0,
+      "qhp_issuer_count": 0,
+      "qhp_mr_urls": [],
+      "medicaid_ffs_agency": false,
+      "agency_url": null,
+      "sma_provider_dir_url": null,
+      "sma_capability_url": null,
+      "sma_patient_access_url": null,
+      "sma_registration_url": null,
+      "availity_prior_auth": true,
+      "availity_provider_access": true,
+      "availity_payer_to_payer": false,
+      "availity_raw_name": "BCBS Vermont",
+      "cms_early_adopter": false,
+      "live_ehr_signal": null,
+      "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
+      "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
+      "universe_rank": 378
+    },
+    {
+      "org_id": "bcbs-wyoming",
+      "parent_org": "Blue Cross Blue Shield of Wyoming",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "bcbs-wyoming",
+      "programs": [],
+      "states": [
+        "WY"
+      ],
+      "state_count": 1,
+      "plan_aliases": [
+        "BCBSWY",
+        "BCBS Wyoming"
+      ],
+      "total_plan_aliases": 2,
+      "regulated_enrollment": 0,
+      "ma_enrollment": 0,
+      "medicaid_mco_enrollment": 0,
+      "ma_contract_count": 0,
+      "medicaid_mco_plan_count": 0,
+      "qhp_issuer_count": 0,
+      "qhp_mr_urls": [],
+      "medicaid_ffs_agency": false,
+      "agency_url": null,
+      "sma_provider_dir_url": null,
+      "sma_capability_url": null,
+      "sma_patient_access_url": null,
+      "sma_registration_url": null,
+      "availity_prior_auth": true,
+      "availity_provider_access": false,
+      "availity_payer_to_payer": false,
+      "availity_raw_name": "BCBS Wyoming",
+      "cms_early_adopter": false,
+      "live_ehr_signal": null,
+      "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
+      "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
+      "universe_rank": 379
+    },
+    {
       "org_id": "oscar-health",
       "parent_org": "Oscar Health Inc.",
       "audit_tier": "deep_audited",
@@ -15772,7 +16002,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 378
+      "universe_rank": 380
     },
     {
       "org_id": "premera-blue-cross",
@@ -15812,7 +16042,89 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 379
+      "universe_rank": 381
+    },
+    {
+      "org_id": "arkansas-bcbs",
+      "parent_org": "Arkansas Blue Cross and Blue Shield",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "arkansas-bcbs",
+      "programs": [
+        "FFM QHP"
+      ],
+      "states": [
+        "AR"
+      ],
+      "state_count": 1,
+      "plan_aliases": [
+        "ABCBS",
+        "Health Advantage",
+        "Arkansas Blue Cross"
+      ],
+      "total_plan_aliases": 3,
+      "regulated_enrollment": 0,
+      "ma_enrollment": 0,
+      "medicaid_mco_enrollment": 0,
+      "ma_contract_count": 0,
+      "medicaid_mco_plan_count": 0,
+      "qhp_issuer_count": 2,
+      "qhp_mr_urls": [
+        "https://secure.arkansasbluecross.com/doclib/QHP/index.json",
+        "https://secure.arkansasoctave.com/doclib/QHP/Octave/index.json"
+      ],
+      "medicaid_ffs_agency": false,
+      "agency_url": null,
+      "sma_provider_dir_url": null,
+      "sma_capability_url": null,
+      "sma_patient_access_url": null,
+      "sma_registration_url": null,
+      "availity_prior_auth": false,
+      "availity_provider_access": false,
+      "availity_payer_to_payer": false,
+      "availity_raw_name": null,
+      "cms_early_adopter": false,
+      "live_ehr_signal": null,
+      "external_signal_label": null,
+      "compliance_calendar": "2027 Rating Period (MCO / QHP)",
+      "universe_rank": 382
+    },
+    {
+      "org_id": "driscoll-health-plan",
+      "parent_org": "Driscoll Health Plan",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "driscoll-health-plan",
+      "programs": [],
+      "states": [
+        "TX"
+      ],
+      "state_count": 1,
+      "plan_aliases": [
+        "Driscoll STAR",
+        "Driscoll Children's"
+      ],
+      "total_plan_aliases": 2,
+      "regulated_enrollment": 0,
+      "ma_enrollment": 0,
+      "medicaid_mco_enrollment": 0,
+      "ma_contract_count": 0,
+      "medicaid_mco_plan_count": 0,
+      "qhp_issuer_count": 0,
+      "qhp_mr_urls": [],
+      "medicaid_ffs_agency": false,
+      "agency_url": null,
+      "sma_provider_dir_url": null,
+      "sma_capability_url": null,
+      "sma_patient_access_url": null,
+      "sma_registration_url": null,
+      "availity_prior_auth": false,
+      "availity_provider_access": false,
+      "availity_payer_to_payer": false,
+      "availity_raw_name": null,
+      "cms_early_adopter": false,
+      "live_ehr_signal": null,
+      "external_signal_label": null,
+      "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
+      "universe_rank": 383
     },
     {
       "org_id": "st-lukes-health-plan",
@@ -15852,77 +16164,53 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 380
+      "universe_rank": 384
     },
     {
-      "org_id": "bcbs-vermont",
-      "parent_org": "Blue Cross and Blue Shield of Vermont",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
-      "programs": [],
-      "states": [],
-      "state_count": 0,
-      "plan_aliases": [
-        "BCBS Vermont"
+      "org_id": "wellmark-bcbs",
+      "parent_org": "Wellmark Inc. (BCBS IA/SD)",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "wellmark-bcbs",
+      "programs": [
+        "FFM QHP"
       ],
-      "total_plan_aliases": 1,
+      "states": [
+        "IA",
+        "SD"
+      ],
+      "state_count": 2,
+      "plan_aliases": [
+        "Wellmark",
+        "BCBS Iowa",
+        "BCBS South Dakota",
+        "Wellmark Blue Cross and Blue Shield"
+      ],
+      "total_plan_aliases": 4,
       "regulated_enrollment": 0,
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
       "medicaid_mco_plan_count": 0,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
+      "qhp_issuer_count": 2,
+      "qhp_mr_urls": [
+        "https://public-cdn.wellmark.com/json/WHPI/index.json",
+        "https://public-cdn.wellmark.com/json/WSD/index.json"
+      ],
       "medicaid_ffs_agency": false,
       "agency_url": null,
       "sma_provider_dir_url": null,
       "sma_capability_url": null,
       "sma_patient_access_url": null,
       "sma_registration_url": null,
-      "availity_prior_auth": true,
-      "availity_provider_access": true,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": "BCBS Vermont",
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
-      "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 381
-    },
-    {
-      "org_id": "bcbs-wyoming",
-      "parent_org": "Blue Cross Blue Shield of Wyoming",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
-      "programs": [],
-      "states": [],
-      "state_count": 0,
-      "plan_aliases": [
-        "BCBS Wyoming"
-      ],
-      "total_plan_aliases": 1,
-      "regulated_enrollment": 0,
-      "ma_enrollment": 0,
-      "medicaid_mco_enrollment": 0,
-      "ma_contract_count": 0,
-      "medicaid_mco_plan_count": 0,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": true,
+      "availity_prior_auth": false,
       "availity_provider_access": false,
       "availity_payer_to_payer": false,
-      "availity_raw_name": "BCBS Wyoming",
+      "availity_raw_name": null,
       "cms_early_adopter": false,
       "live_ehr_signal": null,
-      "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
-      "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 382
+      "external_signal_label": null,
+      "compliance_calendar": "2027 Rating Period (MCO / QHP)",
+      "universe_rank": 385
     },
     {
       "org_id": "cobalt-health",
@@ -15955,7 +16243,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 383
+      "universe_rank": 386
     },
     {
       "org_id": "emergient",
@@ -15988,7 +16276,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 384
+      "universe_rank": 387
     },
     {
       "org_id": "florida-health-care-plans",
@@ -16027,7 +16315,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 385
+      "universe_rank": 388
     },
     {
       "org_id": "health-management-administrators",
@@ -16060,7 +16348,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 386
+      "universe_rank": 389
     },
     {
       "org_id": "22healthplan-ffm-qhp-issuer",
@@ -16099,7 +16387,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 387
+      "universe_rank": 390
     },
     {
       "org_id": "ahsecure-ffm-qhp-issuer",
@@ -16139,7 +16427,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 388
+      "universe_rank": 391
     },
     {
       "org_id": "alliantplans-ffm-qhp-issuer",
@@ -16178,7 +16466,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 389
+      "universe_rank": 392
     },
     {
       "org_id": "antidotehealth-ffm-qhp-issuer",
@@ -16221,47 +16509,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 390
-    },
-    {
-      "org_id": "arkansas-bcbs",
-      "parent_org": "Arkansas Blue Cross and Blue Shield",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
-      "programs": [
-        "FFM QHP"
-      ],
-      "states": [
-        "AR"
-      ],
-      "state_count": 1,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
-      "regulated_enrollment": 0,
-      "ma_enrollment": 0,
-      "medicaid_mco_enrollment": 0,
-      "ma_contract_count": 0,
-      "medicaid_mco_plan_count": 0,
-      "qhp_issuer_count": 2,
-      "qhp_mr_urls": [
-        "https://secure.arkansasbluecross.com/doclib/QHP/index.json",
-        "https://secure.arkansasoctave.com/doclib/QHP/Octave/index.json"
-      ],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": false,
-      "availity_provider_access": false,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": null,
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": null,
-      "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 391
+      "universe_rank": 393
     },
     {
       "org_id": "aspirushealthplan-ffm-qhp-issuer",
@@ -16300,7 +16548,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 392
+      "universe_rank": 394
     },
     {
       "org_id": "blue-kc",
@@ -16340,7 +16588,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 393
+      "universe_rank": 395
     },
     {
       "org_id": "capital-health-plan-fl",
@@ -16379,7 +16627,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 394
+      "universe_rank": 396
     },
     {
       "org_id": "caremark-ffm-qhp-issuer",
@@ -16422,7 +16670,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 395
+      "universe_rank": 397
     },
     {
       "org_id": "ccok-ffm-qhp-issuer",
@@ -16461,7 +16709,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 396
+      "universe_rank": 398
     },
     {
       "org_id": "christushealth-ffm-qhp-issuer",
@@ -16501,7 +16749,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 397
+      "universe_rank": 399
     },
     {
       "org_id": "communityfirsthealthplans-ffm-qhp-issuer",
@@ -16540,7 +16788,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 398
+      "universe_rank": 400
     },
     {
       "org_id": "dencap-ffm-qhp-issuer",
@@ -16579,7 +16827,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 399
+      "universe_rank": 401
     },
     {
       "org_id": "firstchoicenext-ffm-qhp-issuer",
@@ -16618,7 +16866,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 400
+      "universe_rank": 402
     },
     {
       "org_id": "formularynavigator-ffm-qhp-issuer",
@@ -16657,7 +16905,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 401
+      "universe_rank": 403
     },
     {
       "org_id": "harborhealth-ffm-qhp-issuer",
@@ -16696,7 +16944,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 402
+      "universe_rank": 404
     },
     {
       "org_id": "harvardpilgrim-ffm-qhp-issuer",
@@ -16735,7 +16983,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 403
+      "universe_rank": 405
     },
     {
       "org_id": "healthadvantage-hmo-ffm-qhp-issuer",
@@ -16774,7 +17022,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 404
+      "universe_rank": 406
     },
     {
       "org_id": "instilhealth-ffm-qhp-issuer",
@@ -16813,7 +17061,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 405
+      "universe_rank": 407
     },
     {
       "org_id": "insuringsmiles-ffm-qhp-issuer",
@@ -16853,7 +17101,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 406
+      "universe_rank": 408
     },
     {
       "org_id": "lablue-ffm-qhp-issuer",
@@ -16893,7 +17141,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 407
+      "universe_rank": 409
     },
     {
       "org_id": "mclaren-ffm-qhp-issuer",
@@ -16932,7 +17180,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 408
+      "universe_rank": 410
     },
     {
       "org_id": "mercycarehealthplans-ffm-qhp-issuer",
@@ -16971,7 +17219,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 409
+      "universe_rank": 411
     },
     {
       "org_id": "moda-health",
@@ -17010,7 +17258,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 410
+      "universe_rank": 412
     },
     {
       "org_id": "mountain-health-coop",
@@ -17049,7 +17297,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 411
+      "universe_rank": 413
     },
     {
       "org_id": "myplancentral-ffm-qhp-issuer",
@@ -17088,7 +17336,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 412
+      "universe_rank": 414
     },
     {
       "org_id": "peakhealth-ffm-qhp-issuer",
@@ -17127,7 +17375,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 413
+      "universe_rank": 415
     },
     {
       "org_id": "pfpdata-ffm-qhp-issuer",
@@ -17172,7 +17420,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 414
+      "universe_rank": 416
     },
     {
       "org_id": "providers4you-ffm-qhp-issuer",
@@ -17223,7 +17471,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 415
+      "universe_rank": 417
     },
     {
       "org_id": "sendero-health-plans",
@@ -17262,7 +17510,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 416
+      "universe_rank": 418
     },
     {
       "org_id": "sitecorecontenthub-ffm-qhp-issuer",
@@ -17301,7 +17549,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 417
+      "universe_rank": 419
     },
     {
       "org_id": "southcarolinablues-ffm-qhp-issuer",
@@ -17340,7 +17588,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 418
+      "universe_rank": 420
     },
     {
       "org_id": "utah-ffm-qhp-issuer",
@@ -17379,48 +17627,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 419
-    },
-    {
-      "org_id": "wellmark-bcbs",
-      "parent_org": "Wellmark Inc. (BCBS IA/SD)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
-      "programs": [
-        "FFM QHP"
-      ],
-      "states": [
-        "IA",
-        "SD"
-      ],
-      "state_count": 2,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
-      "regulated_enrollment": 0,
-      "ma_enrollment": 0,
-      "medicaid_mco_enrollment": 0,
-      "ma_contract_count": 0,
-      "medicaid_mco_plan_count": 0,
-      "qhp_issuer_count": 2,
-      "qhp_mr_urls": [
-        "https://public-cdn.wellmark.com/json/WHPI/index.json",
-        "https://public-cdn.wellmark.com/json/WSD/index.json"
-      ],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": false,
-      "availity_provider_access": false,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": null,
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": null,
-      "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 420
+      "universe_rank": 421
     },
     {
       "org_id": "medicaid-ffs-al",
@@ -17459,7 +17666,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 421
+      "universe_rank": 422
     },
     {
       "org_id": "medicaid-ffs-ak",
@@ -17498,7 +17705,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 422
+      "universe_rank": 423
     },
     {
       "org_id": "medicaid-ffs-as",
@@ -17537,7 +17744,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 423
+      "universe_rank": 424
     },
     {
       "org_id": "medicaid-ffs-az",
@@ -17576,7 +17783,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 424
+      "universe_rank": 425
     },
     {
       "org_id": "medicaid-ffs-ar",
@@ -17615,7 +17822,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 425
+      "universe_rank": 426
     },
     {
       "org_id": "medicaid-ffs-ca",
@@ -17654,7 +17861,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 426
+      "universe_rank": 427
     },
     {
       "org_id": "medicaid-ffs-co",
@@ -17693,7 +17900,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 427
+      "universe_rank": 428
     },
     {
       "org_id": "medicaid-ffs-ct",
@@ -17732,7 +17939,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 428
+      "universe_rank": 429
     },
     {
       "org_id": "medicaid-ffs-de",
@@ -17771,7 +17978,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 429
+      "universe_rank": 430
     },
     {
       "org_id": "medicaid-ffs-dc",
@@ -17810,7 +18017,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 430
+      "universe_rank": 431
     },
     {
       "org_id": "medicaid-ffs-fl",
@@ -17849,7 +18056,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 431
+      "universe_rank": 432
     },
     {
       "org_id": "medicaid-ffs-ga",
@@ -17888,7 +18095,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 432
+      "universe_rank": 433
     },
     {
       "org_id": "medicaid-ffs-gu",
@@ -17927,7 +18134,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 433
+      "universe_rank": 434
     },
     {
       "org_id": "medicaid-ffs-hi",
@@ -17966,7 +18173,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 434
+      "universe_rank": 435
     },
     {
       "org_id": "medicaid-ffs-id",
@@ -18005,7 +18212,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 435
+      "universe_rank": 436
     },
     {
       "org_id": "medicaid-ffs-il",
@@ -18044,7 +18251,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 436
+      "universe_rank": 437
     },
     {
       "org_id": "medicaid-ffs-in",
@@ -18083,7 +18290,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 437
+      "universe_rank": 438
     },
     {
       "org_id": "medicaid-ffs-ia",
@@ -18122,7 +18329,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 438
+      "universe_rank": 439
     },
     {
       "org_id": "medicaid-ffs-ks",
@@ -18161,7 +18368,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 439
+      "universe_rank": 440
     },
     {
       "org_id": "medicaid-ffs-ky",
@@ -18200,7 +18407,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 440
+      "universe_rank": 441
     },
     {
       "org_id": "medicaid-ffs-la",
@@ -18239,7 +18446,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 441
+      "universe_rank": 442
     },
     {
       "org_id": "medicaid-ffs-me",
@@ -18278,7 +18485,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 442
+      "universe_rank": 443
     },
     {
       "org_id": "medicaid-ffs-md",
@@ -18317,7 +18524,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 443
+      "universe_rank": 444
     },
     {
       "org_id": "medicaid-ffs-ma",
@@ -18356,7 +18563,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 444
+      "universe_rank": 445
     },
     {
       "org_id": "medicaid-ffs-mi",
@@ -18395,7 +18602,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 445
+      "universe_rank": 446
     },
     {
       "org_id": "medicaid-ffs-mn",
@@ -18434,7 +18641,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 446
+      "universe_rank": 447
     },
     {
       "org_id": "medicaid-ffs-ms",
@@ -18473,7 +18680,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 447
+      "universe_rank": 448
     },
     {
       "org_id": "medicaid-ffs-mo",
@@ -18512,7 +18719,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 448
+      "universe_rank": 449
     },
     {
       "org_id": "medicaid-ffs-mt",
@@ -18551,7 +18758,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 449
+      "universe_rank": 450
     },
     {
       "org_id": "medicaid-ffs-ne",
@@ -18590,7 +18797,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 450
+      "universe_rank": 451
     },
     {
       "org_id": "medicaid-ffs-nv",
@@ -18629,7 +18836,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 451
+      "universe_rank": 452
     },
     {
       "org_id": "medicaid-ffs-nh",
@@ -18668,7 +18875,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 452
+      "universe_rank": 453
     },
     {
       "org_id": "medicaid-ffs-nj",
@@ -18707,7 +18914,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 453
+      "universe_rank": 454
     },
     {
       "org_id": "medicaid-ffs-nm",
@@ -18746,7 +18953,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 454
+      "universe_rank": 455
     },
     {
       "org_id": "medicaid-ffs-ny",
@@ -18785,7 +18992,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 455
+      "universe_rank": 456
     },
     {
       "org_id": "medicaid-ffs-nc",
@@ -18824,7 +19031,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 456
+      "universe_rank": 457
     },
     {
       "org_id": "medicaid-ffs-nd",
@@ -18863,7 +19070,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 457
+      "universe_rank": 458
     },
     {
       "org_id": "medicaid-ffs-mp",
@@ -18902,7 +19109,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 458
+      "universe_rank": 459
     },
     {
       "org_id": "medicaid-ffs-oh",
@@ -18941,7 +19148,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 459
+      "universe_rank": 460
     },
     {
       "org_id": "medicaid-ffs-ok",
@@ -18980,7 +19187,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 460
+      "universe_rank": 461
     },
     {
       "org_id": "medicaid-ffs-or",
@@ -19019,7 +19226,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 461
+      "universe_rank": 462
     },
     {
       "org_id": "medicaid-ffs-pa",
@@ -19058,7 +19265,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 462
+      "universe_rank": 463
     },
     {
       "org_id": "medicaid-ffs-pr",
@@ -19097,7 +19304,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 463
+      "universe_rank": 464
     },
     {
       "org_id": "medicaid-ffs-ri",
@@ -19136,7 +19343,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 464
+      "universe_rank": 465
     },
     {
       "org_id": "medicaid-ffs-sc",
@@ -19175,7 +19382,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 465
+      "universe_rank": 466
     },
     {
       "org_id": "medicaid-ffs-sd",
@@ -19214,7 +19421,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 466
+      "universe_rank": 467
     },
     {
       "org_id": "medicaid-ffs-tn",
@@ -19253,7 +19460,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 467
+      "universe_rank": 468
     },
     {
       "org_id": "medicaid-ffs-tx",
@@ -19292,7 +19499,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 468
+      "universe_rank": 469
     },
     {
       "org_id": "medicaid-ffs-vi",
@@ -19331,7 +19538,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 469
+      "universe_rank": 470
     },
     {
       "org_id": "medicaid-ffs-ut",
@@ -19370,7 +19577,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 470
+      "universe_rank": 471
     },
     {
       "org_id": "medicaid-ffs-vt",
@@ -19409,7 +19616,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 471
+      "universe_rank": 472
     },
     {
       "org_id": "medicaid-ffs-va",
@@ -19448,7 +19655,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 472
+      "universe_rank": 473
     },
     {
       "org_id": "medicaid-ffs-wa",
@@ -19487,7 +19694,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 473
+      "universe_rank": 474
     },
     {
       "org_id": "medicaid-ffs-wv",
@@ -19526,7 +19733,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 474
+      "universe_rank": 475
     },
     {
       "org_id": "medicaid-ffs-wi",
@@ -19565,7 +19772,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 475
+      "universe_rank": 476
     },
     {
       "org_id": "medicaid-ffs-wy",
@@ -19604,7 +19811,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 476
+      "universe_rank": 477
     }
   ]
 }

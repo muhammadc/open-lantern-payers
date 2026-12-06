@@ -507,7 +507,8 @@
       const wfStartY = dividerY + 14;
       const svgW = 860;
       const svgH = wfStartY + workflows.length * rowH + 26;
-      const ticks = [0, 10, 20, 30, 40];
+      const step = Math.max(10, Math.round(total / 4));
+      const ticks = [0, step, step * 2, step * 3, total];
 
       const gridLines = ticks
         .map((t) => {
@@ -614,7 +615,7 @@
       if (legendEl) {
         legendEl.innerHTML = `
           <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-primary)"></span> Availity Listed (${avTotal})</span>
-          <span class="chart-legend-item"><span class="chart-swatch" style="background:#60a5fa"></span> Matched Top 40</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:#60a5fa"></span> Matched Top ${total}</span>
         `;
       }
 
@@ -657,7 +658,7 @@
         { label: "Provider Access API", items: prvList, color: "var(--chart-primary)" },
         { label: "Payer-to-Payer API", items: p2pList, color: "var(--chart-primary)" },
         { label: "All Three APIs Combined", items: all3List, color: "#1d4ed8" },
-        { label: "Matched to Top 40 Audited", items: matchedList, color: "#60a5fa" },
+        { label: `Matched to Top ${total} Audited`, items: matchedList, color: "#60a5fa" },
       ];
 
       const plotX = 215;

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <script>
     (function () {
       var saved = null;
@@ -47,7 +47,7 @@
             ePA Readiness
           </button>
           <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="payers" id="tab-payers">
-            All 40 Payers
+            All 100 Payers
           </button>
           <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="research" id="tab-research">
             Research &amp; Data
@@ -75,13 +75,13 @@
               <p class="hero-attribution">
                 Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ASTP/ONC Lantern &nearr;</a> — open FHIR telemetry extended to US health plans
               </p>
-              <h1 id="hero-heading">Only 2 of 40 health plans publish FHIR ePA specs — 9 more announced via hubs</h1>
+              <h1 id="hero-heading">Only 2 of 100 health plans publish FHIR ePA specs — 25 more advancing via hubs &amp; EHRs</h1>
               <p class="hero-lead" id="hero-lead">
-                Independent, primary-source CMS-0057-F readiness tracking across <strong id="hero-payer-count">40</strong> US health plans — separating verified public portal specifications from clearinghouse hub listings and bilateral EHR rollouts.
+                Independent, primary-source CMS-0057-F readiness tracking across <strong id="hero-payer-count">100</strong> US health plans (87.8% of regulated lives) — separating verified public portal specifications from clearinghouse hub listings and bilateral EHR rollouts.
               </p>
               <div class="hero-actions">
                 <a href="#find-my-payer" class="btn btn-primary" id="btn-jump-find-payer">Find your payer</a>
-                <button type="button" class="btn btn-outline" id="btn-view-all-epa">Explore all 40 payers &rarr;</button>
+                <button type="button" class="btn btn-outline" id="btn-view-all-epa">Explore all 100 payers &rarr;</button>
               </div>
             </div>
           </div>
@@ -141,7 +141,7 @@
           <div class="surface-card chart-card">
             <div class="chart-card-head">
               <div>
-                <h3 class="chart-title" id="overview-chart-title">CMS-0057-F readiness tiers and workflow disclosure across 40 health plans</h3>
+                <h3 class="chart-title" id="overview-chart-title">CMS-0057-F readiness tiers and workflow disclosure across 100 health plans</h3>
                 <p class="chart-subtitle" id="overview-chart-subtitle">Hover any bar segment to inspect counts and matching health plans.</p>
               </div>
               <div class="chart-legend" id="overview-chart-legend"></div>
@@ -153,7 +153,7 @@
 
           <details class="disclosure-panel" id="blind-spots-drawer">
             <summary>
-              <span class="disclosure-title">Why do only 2 of 40 public portals show FHIR ePA specs? (What public probes miss &amp; WEDI survey)</span>
+              <span class="disclosure-title">Why do only 2 of 100 public portals show FHIR ePA specs? (What public probes miss &amp; WEDI survey)</span>
               <span class="disclosure-hint">Readiness context</span>
             </summary>
             <div class="disclosure-body" id="blind-spots-body"></div>
@@ -227,7 +227,7 @@
                     id="find-payer-input"
                     class="finder-input"
                     autocomplete="off"
-                    placeholder="Search 476 orgs &amp; 1,542+ plan names (e.g. WellCare, Horizon, WY Medicaid)…"
+                    placeholder="Search 477 orgs &amp; 1,672+ plan names (e.g. WellCare, Horizon, WY Medicaid)…"
                     aria-autocomplete="list"
                     aria-controls="find-payer-dropdown"
                     aria-expanded="false"
@@ -305,15 +305,15 @@
           <div class="section-header-row">
             <div class="section-header">
               <p class="section-eyebrow">Full Payer Ledger</p>
-              <h1 class="view-h1" id="epa-view-heading">US health plans — 40 deep-audited payers &amp; 476 CMS-0057-F parent organizations</h1>
+              <h1 class="view-h1" id="epa-view-heading">US health plans — 100 deep-audited payers &amp; 477 CMS-0057-F parent organizations</h1>
               <p class="section-lead" id="epa-methodology-note"></p>
             </div>
             <div class="segmented-control" id="payers-scope-tabs" role="tablist" aria-label="Payer ledger scope">
               <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-payers-scope="audited" id="btn-scope-audited">
-                Deep Audited (40)
+                Deep Audited (100)
               </button>
               <button type="button" class="seg-btn" role="tab" aria-selected="false" data-payers-scope="universe" id="btn-scope-universe">
-                Full CMS-0057-F Universe (476)
+                Full CMS-0057-F Universe (477)
               </button>
             </div>
           </div>
@@ -322,7 +322,7 @@
           <div id="payers-audited-panel">
             <div class="toolbar">
               <div class="segmented-control" id="epa-tier-filters" role="group" aria-label="Filter by ePA disclosure tier">
-                <button type="button" class="seg-btn active" data-epa-tier="ALL" id="chip-epa-all">All 40</button>
+                <button type="button" class="seg-btn active" data-epa-tier="ALL" id="chip-epa-all">All 100</button>
                 <button type="button" class="seg-btn" data-epa-tier="fhir_documented">FHIR ePA Docs</button>
                 <button type="button" class="seg-btn" data-epa-tier="preview_documented">Preview</button>
                 <button type="button" class="seg-btn" data-epa-tier="hub_announced" id="chip-epa-hub">Hub / EHR Signal</button>
@@ -342,7 +342,7 @@
             </div>
 
             <div class="table-meta-bar">
-              <span class="result-count" id="epa-result-count">Showing 40 of 40 health plans</span>
+              <span class="result-count" id="epa-result-count">Showing 100 of 100 health plans</span>
               <span class="muted-caption">Click any column header to sort · Click any row to open the full dossier</span>
             </div>
 
@@ -369,8 +369,8 @@
             <div class="universe-summary-bar" id="universe-summary-bar"></div>
             <div class="toolbar">
               <div class="segmented-control" id="universe-tier-filters" role="group" aria-label="Filter universe by coverage tier">
-                <button type="button" class="seg-btn active" data-uni-tier="ALL">All 476</button>
-                <button type="button" class="seg-btn" data-uni-tier="deep_audited">Deep Audited (40)</button>
+                <button type="button" class="seg-btn active" data-uni-tier="ALL">All 477</button>
+                <button type="button" class="seg-btn" data-uni-tier="deep_audited">Deep Audited (100)</button>
                 <button type="button" class="seg-btn" data-uni-tier="availity_pa">Availity PA Hub (21)</button>
                 <button type="button" class="seg-btn" data-uni-tier="early_adopter">CMS Early Adopters</button>
                 <button type="button" class="seg-btn" data-uni-tier="registry_tracked">Registry Tracked</button>
@@ -401,12 +401,12 @@
                   <option value="name_asc">Name, A to Z</option>
                   <option value="name_desc">Name, Z to A</option>
                 </select>
-                <input type="search" id="universe-search" class="input-search" placeholder="Search 476 orgs &amp; 1,542+ plan names (e.g. WellCare, Peoples Health)…" aria-label="Search CMS-0057-F payer universe and plan names" />
+                <input type="search" id="universe-search" class="input-search" placeholder="Search 477 orgs &amp; 1,672+ plan names (e.g. WellCare, Peoples Health)…" aria-label="Search CMS-0057-F payer universe and plan names" />
               </div>
             </div>
 
             <div class="table-meta-bar">
-              <span class="result-count" id="universe-result-count">Showing 1–50 of 476 organizations</span>
+              <span class="result-count" id="universe-result-count">Showing 1–50 of 477 organizations</span>
               <span class="muted-caption">Click any row to open its full 100-point Report Card &amp; download JSON/CSV</span>
             </div>
 
@@ -446,7 +446,7 @@
 
             <details class="disclosure-panel">
               <summary>
-                <span class="disclosure-title">Plan-Net 8-resource &amp; search-parameter conformance matrix (All 40 payers)</span>
+                <span class="disclosure-title">Plan-Net 8-resource &amp; search-parameter conformance matrix (All 100 payers)</span>
                 <span class="disclosure-hint">FHIR R4 Matrix</span>
               </summary>
               <div class="disclosure-body">
@@ -705,6 +705,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=18" defer></script>
+  <script src="app.js?v=19" defer></script>
 </body>
 </html>

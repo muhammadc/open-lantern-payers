@@ -65,11 +65,11 @@ def run_ui_verification() -> None:
             bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert bg_light == "rgb(250, 250, 250)", f"Expected #FAFAFA light canvas, got {bg_light}"
 
-            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (14/40)
+            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (25/100)
             kpi_count = page.locator("#hero-kpi-strip .kpi-card").count()
             assert kpi_count == 4, f"Expected 4 hero KPI cards, got {kpi_count}"
             hub_kpi = page.locator("#hero-kpi-strip [data-kpi-id='hub-announced'] .kpi-value").inner_text()
-            assert hub_kpi == "14/40", f"Expected 14/40 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
+            assert hub_kpi == "23/100", f"Expected 23/100 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
 
             # Assert 3 compliance timeline cells read clearly as 'X days until <Event>'
             cd_count = page.locator("#compliance-countdown-strip .ribbon-cell").count()
@@ -164,7 +164,7 @@ def run_ui_verification() -> None:
             assert page.locator("#us-tile-map [data-tile-state='NJ'].selected").count() == 1, "Expected NJ selected by default"
             assert page.locator("#find-state-select").input_value() == "NJ", "Expected state dropdown set to NJ"
             nj_text = page.locator("#state-results-wrap").inner_text()
-            assert "Horizon Blue Cross Blue Shield of New Jersey" in nj_text and "9 Payers in New Jersey (NJ)" in nj_text
+            assert "Horizon Blue Cross Blue Shield of New Jersey" in nj_text and "10 Payers in New Jersey (NJ)" in nj_text
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01d_default_nj.png"), full_page=False)
 
             # Clicking Horizon BCBS NJ opens drawer with Live Intermediary Hub card (Availity) & regulated enrollment
@@ -210,12 +210,12 @@ def run_ui_verification() -> None:
             assert page.locator("#my-payer-mix-body tbody tr").count() >= 1
             assert page.locator("#btn-export-mix").is_visible()
 
-            # Test View 2: Deep Audited (40) + Hub / EHR Signal filter + column sorting
+            # Test View 2: Deep Audited (100) + Hub / EHR Signal filter + column sorting
             page.click("#tab-payers")
             page.wait_for_timeout(150)
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 40
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 100
             page.click("#chip-epa-hub")
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 14, "Expected 14 Hub / EHR / Early Adopter payers"
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 23, "Expected 23 Hub / EHR / Early Adopter payers"
             page.click("#chip-epa-all")
             page.click("#epa-matrix-table [data-sort-col='name']")
             first_sorted = page.locator("#epa-matrix-tbody tr.clickable .payer-name-cell").first.inner_text()
@@ -223,11 +223,11 @@ def run_ui_verification() -> None:
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02_all_payers.png"), full_page=False)
 
-            # Test View 2B: Full CMS-0057-F Universe (476 orgs + 1,542+ plan aliases), 100-pt scorecard & Report Card drawer
+            # Test View 2B: Full CMS-0057-F Universe (477 orgs + 1,672+ plan aliases), 100-pt scorecard & Report Card drawer
             page.click("#btn-scope-universe")
             page.wait_for_timeout(180)
             assert page.locator("#universe-tbody tr.clickable").count() == 50, "Expected 50 rows on page 1"
-            assert "476" in page.locator("#universe-result-count").inner_text()
+            assert "477" in page.locator("#universe-result-count").inner_text()
             assert page.locator("#btn-export-universe-csv").is_visible(), "Expected Export Filtered CSV button"
             first_score_txt = page.locator("#universe-tbody tr.clickable .score-num").first.inner_text()
             assert int(first_score_txt.split("/")[0]) >= 75, f"Expected highest-scored org first (>=75), got {first_score_txt}"
