@@ -1,0 +1,1724 @@
+{
+  "generated_at_utc": "2026-12-06T10:16:08Z",
+  "summary": {
+    "total_orgs_probed": 172,
+    "deep_smart_probed": 100,
+    "sma_agencies_probed": 37,
+    "sma_valid_capability_statements": 11,
+    "sma_metadata_http_200": 12,
+    "smart_config_valid_total": 6,
+    "qhp_mr_urls_probed": 35,
+    "qhp_mr_urls_valid_json": 32
+  },
+  "probes_by_org": {
+    "unitedhealth-group": {
+      "org_id": "unitedhealth-group",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 200,
+      "smart_valid": false,
+      "smart_url": "https://flex.optum.com/fhirpublic/R4/.well-known/smart-configuration"
+    },
+    "centene": {
+      "org_id": "centene",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 403,
+      "smart_valid": false,
+      "smart_url": "https://iopc-pd.api.centene.com/iopc/pd/fhir/providerdirectory/.well-known/smart-configuration"
+    },
+    "elevance-health": {
+      "org_id": "elevance-health",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 500,
+      "smart_valid": false,
+      "smart_url": "https://totalview.healthos.elevancehealth.com/resources/unregistered/api/v1/fhir/cms_mandate/mcd/.well-known/smart-configuration"
+    },
+    "humana": {
+      "org_id": "humana",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 200,
+      "smart_valid": true,
+      "smart_url": "https://fhir.humana.com/api/.well-known/smart-configuration"
+    },
+    "cvs-health-aetna": {
+      "org_id": "cvs-health-aetna",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://apif1.aetna.com/fhir/v1/providerdirectorydata/.well-known/smart-configuration"
+    },
+    "molina-healthcare": {
+      "org_id": "molina-healthcare",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://api.interop.molinahealthcare.com/providerdirectory/.well-known/smart-configuration"
+    },
+    "kaiser-permanente": {
+      "org_id": "kaiser-permanente",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 200,
+      "smart_valid": false,
+      "smart_url": "https://kpx-service-bus.kp.org/service/hp/mhpo/healthplanproviderv1rc/.well-known/smart-configuration"
+    },
+    "la-care-health-plan": {
+      "org_id": "la-care-health-plan",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "hcsc": {
+      "org_id": "hcsc",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "independence-health-group": {
+      "org_id": "independence-health-group",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://eapics.ibx.com/provider/v1/fhir/.well-known/smart-configuration"
+    },
+    "caresource": {
+      "org_id": "caresource",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 200,
+      "smart_valid": true,
+      "smart_url": "https://orchestrateserver.caresource.careevolution.com/api/fhir/provider-directory/.well-known/smart-configuration"
+    },
+    "healthfirst-ny": {
+      "org_id": "healthfirst-ny",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "iehp": {
+      "org_id": "iehp",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-michigan": {
+      "org_id": "bcbs-michigan",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 403,
+      "smart_valid": false,
+      "smart_url": "https://api.interopstation.com/bcbsm/fhir/.well-known/smart-configuration"
+    },
+    "upmc-health-plan": {
+      "org_id": "upmc-health-plan",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 200,
+      "smart_valid": true,
+      "smart_url": "https://apis.upmchp.com/FHIR/R4/.well-known/smart-configuration"
+    },
+    "horizon-bcbs-of-new-jersey": {
+      "org_id": "horizon-bcbs-of-new-jersey",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "partnership-healthplan-ca": {
+      "org_id": "partnership-healthplan-ca",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "caloptima-health": {
+      "org_id": "caloptima-health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-north-carolina": {
+      "org_id": "bcbs-north-carolina",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://apiservices-ext.bcbsnc.com/fhir/prod/R4/providerdirectory/.well-known/smart-configuration"
+    },
+    "highmark-health": {
+      "org_id": "highmark-health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "community-behavioral-health": {
+      "org_id": "community-behavioral-health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "sentara-health-plans": {
+      "org_id": "sentara-health-plans",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://shpp.interop.sentara.com/shpp/api/plannet/.well-known/smart-configuration"
+    },
+    "corewell-priority-health": {
+      "org_id": "corewell-priority-health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "devoted-health": {
+      "org_id": "devoted-health",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://fhir.devoted.com/fhir/.well-known/smart-configuration"
+    },
+    "geisinger-risant-health": {
+      "org_id": "geisinger-risant-health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "wellsense-health-plan": {
+      "org_id": "wellsense-health-plan",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "lifetime-healthcare-excellus": {
+      "org_id": "lifetime-healthcare-excellus",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 200,
+      "smart_valid": true,
+      "smart_url": "https://fhir.excellusbcbs.com/fhir/api/.well-known/smart-configuration"
+    },
+    "mcs-puerto-rico": {
+      "org_id": "mcs-puerto-rico",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "scan-group": {
+      "org_id": "scan-group",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "metroplus-health": {
+      "org_id": "metroplus-health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "triple-s-pr": {
+      "org_id": "triple-s-pr",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "healthshare-of-oregon": {
+      "org_id": "healthshare-of-oregon",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "presbyterian-nm": {
+      "org_id": "presbyterian-nm",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "countycare-il": {
+      "org_id": "countycare-il",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "texas-childrens-hp": {
+      "org_id": "texas-childrens-hp",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "community-health-group-ca": {
+      "org_id": "community-health-group-ca",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "hpsj": {
+      "org_id": "hpsj",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "kern-health-systems": {
+      "org_id": "kern-health-systems",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "alameda-alliance": {
+      "org_id": "alameda-alliance",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "johns-hopkins-hp": {
+      "org_id": "johns-hopkins-hp",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "pacificsource": {
+      "org_id": "pacificsource",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "ucare-mn": {
+      "org_id": "ucare-mn",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "ccah": {
+      "org_id": "ccah",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-minnesota": {
+      "org_id": "bcbs-minnesota",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://api.bluecrossmn.com/fhir/provider/.well-known/smart-configuration"
+    },
+    "mdwise": {
+      "org_id": "mdwise",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "blue-shield-of-california": {
+      "org_id": "blue-shield-of-california",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 500,
+      "smart_valid": false,
+      "smart_url": "https://api.blueshieldca.com/fhir/provider-directory/.well-known/smart-configuration"
+    },
+    "health-partners-plan": {
+      "org_id": "health-partners-plan",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "medica-health-plans": {
+      "org_id": "medica-health-plans",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "alignment-healthcare": {
+      "org_id": "alignment-healthcare",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "scfhp": {
+      "org_id": "scfhp",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "mclaren-health-plan": {
+      "org_id": "mclaren-health-plan",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "point32health": {
+      "org_id": "point32health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "banner-university-family-care": {
+      "org_id": "banner-university-family-care",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "guidewell-florida-blue": {
+      "org_id": "guidewell-florida-blue",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://apigw.bcbsfl.com/interop/interop-developer-portal/emr/api/v1/fhir/.well-known/smart-configuration"
+    },
+    "maryland-care": {
+      "org_id": "maryland-care",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "community-health-choice-tx": {
+      "org_id": "community-health-choice-tx",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "contra-costa-health-plan": {
+      "org_id": "contra-costa-health-plan",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "hmsa-bcbs-hawaii": {
+      "org_id": "hmsa-bcbs-hawaii",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-arizona": {
+      "org_id": "bcbs-arizona",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "gold-coast-health-plan": {
+      "org_id": "gold-coast-health-plan",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "mvp-health-care": {
+      "org_id": "mvp-health-care",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-tennessee": {
+      "org_id": "bcbs-tennessee",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "trillium-health-resources": {
+      "org_id": "trillium-health-resources",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-south-carolina": {
+      "org_id": "bcbs-south-carolina",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 401,
+      "smart_valid": false,
+      "smart_url": "https://api.bcbssc.com/interoperability/provider-directory/.well-known/smart-configuration"
+    },
+    "intermountain-selecthealth": {
+      "org_id": "intermountain-selecthealth",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "network-health": {
+      "org_id": "network-health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "nhpri": {
+      "org_id": "nhpri",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "sfhp": {
+      "org_id": "sfhp",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "medstar-family-choice": {
+      "org_id": "medstar-family-choice",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "carefirst": {
+      "org_id": "carefirst",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "hap-henry-ford": {
+      "org_id": "hap-henry-ford",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "clover-health": {
+      "org_id": "clover-health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "hpsm": {
+      "org_id": "hpsm",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "community-first-health-plans": {
+      "org_id": "community-first-health-plans",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-alabama": {
+      "org_id": "bcbs-alabama",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://api-bcbsal-prd.safhir.io/v1/api/provider-directory/.well-known/smart-configuration"
+    },
+    "independent-health-ny": {
+      "org_id": "independent-health-ny",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-massachusetts": {
+      "org_id": "bcbs-massachusetts",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "cambia-health-solutions": {
+      "org_id": "cambia-health-solutions",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "quartz-health": {
+      "org_id": "quartz-health",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://quartzfhir.healthsparq.com/api/provider-fhir-service/v1/fhir/.well-known/smart-configuration"
+    },
+    "healthpartners": {
+      "org_id": "healthpartners",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 200,
+      "smart_valid": true,
+      "smart_url": "https://api-developerportal.healthpartners.com/interop/external/provider-directory/fhir/.well-known/smart-configuration"
+    },
+    "capital-blue-cross": {
+      "org_id": "capital-blue-cross",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 503,
+      "smart_valid": false,
+      "smart_url": "https://patientaccess-api.capbluecross.com/r4/.well-known/smart-configuration"
+    },
+    "bcbs-idaho": {
+      "org_id": "bcbs-idaho",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "emblemhealth": {
+      "org_id": "emblemhealth",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "chpw": {
+      "org_id": "chpw",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-louisiana": {
+      "org_id": "bcbs-louisiana",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 403,
+      "smart_valid": false,
+      "smart_url": "https://gateway.api.lablue.com/ProviderDirectory/.well-known/smart-configuration"
+    },
+    "bcbs-nebraska": {
+      "org_id": "bcbs-nebraska",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-north-dakota": {
+      "org_id": "bcbs-north-dakota",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "sanford-health-plan": {
+      "org_id": "sanford-health-plan",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-kansas": {
+      "org_id": "bcbs-kansas",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "christus-health-plan": {
+      "org_id": "christus-health-plan",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://doctors.christushealthplan.org/fhir/provider-directory/.well-known/smart-configuration"
+    },
+    "the-cigna-group": {
+      "org_id": "the-cigna-group",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://fhir.cigna.com/ProviderDirectory/v1/.well-known/smart-configuration"
+    },
+    "cencal-health": {
+      "org_id": "cencal-health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-vermont": {
+      "org_id": "bcbs-vermont",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "bcbs-wyoming": {
+      "org_id": "bcbs-wyoming",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "oscar-health": {
+      "org_id": "oscar-health",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "premera-blue-cross": {
+      "org_id": "premera-blue-cross",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 501,
+      "smart_valid": false,
+      "smart_url": "https://opala.tech/provdir/premera/v1/fhir-r4/.well-known/smart-configuration"
+    },
+    "arkansas-bcbs": {
+      "org_id": "arkansas-bcbs",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "driscoll-health-plan": {
+      "org_id": "driscoll-health-plan",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "st-lukes-health-plan": {
+      "org_id": "st-lukes-health-plan",
+      "probe_kind": "deep_smart",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://developer.stlukeshealthplan.org/api/FHIR/.well-known/smart-configuration"
+    },
+    "wellmark-bcbs": {
+      "org_id": "wellmark-bcbs",
+      "probe_kind": "deep_smart",
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": null
+    },
+    "medicaid-ffs-al": {
+      "org_id": "medicaid-ffs-al",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:52Z",
+      "endpoint_url": "https://alohr.esante.us/public/providers",
+      "metadata_url": "https://api.esante.us/provider/fhir/Practitioner/metadata",
+      "metadata_http_status": 500,
+      "metadata_latency_ms": 3000,
+      "metadata_sha256": "d009c407a5b11737a384131c71f6c32901ac9830e3d731c74346ec7a616d9d7f",
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": 401,
+      "smart_valid": false,
+      "smart_url": "https://fhir.alabamaonehealthrecord.com/csp/healthshare/hsods/fhir/r4/ExplanationOfbenefits/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-ak": {
+      "org_id": "medicaid-ffs-ak",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.alaskafhir.com/r4/public/Practitioner",
+      "metadata_url": "https://api.alaskafhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 43,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.alaskafhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-ar": {
+      "org_id": "medicaid-ffs-ar",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://fite.ar-prd.gw02.abacusinsights.ai/provider-directory",
+      "metadata_url": "https://fite.ar-prd.gw02.abacusinsights.ai/provider-directory/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 429,
+      "metadata_sha256": "4e9da2d5c1aba575e95e493d99dba60d7aa93672055dc5759f47f49af8b43c4e",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": null,
+      "plannet_resources_declared": 8,
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://fite.ar-prd.gw02.abacusinsights.ai/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-co": {
+      "org_id": "medicaid-ffs-co",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.coloradofhir.com",
+      "metadata_url": "https://api.coloradofhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 62,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.coloradofhir.com/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-ct": {
+      "org_id": "medicaid-ffs-ct",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://ct-dss-medicaid.convergent-pd.com/fhir/{resource}",
+      "metadata_url": "https://ct-dss-medicaid.convergent-pd.com/fhir/metadata",
+      "metadata_http_status": 401,
+      "metadata_latency_ms": 205,
+      "metadata_sha256": "f5ca18fbac30a6080c8d590062d1e5b3d0c7f507df2b141503e896b02949f920",
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api-cdss-prd.safhir.io/v1/api/carin-bb/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-de": {
+      "org_id": "medicaid-ffs-de",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.delawarefhir.com/r4/public/Practitioner",
+      "metadata_url": "https://api.delawarefhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 68,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.delawarefhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-fl": {
+      "org_id": "medicaid-ffs-fl",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:16:07Z",
+      "endpoint_url": "https://hub.floridafx.gov/provFormAPI/",
+      "metadata_url": "https://hub.floridafx.gov/base/providerformulary/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 10148,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://hub.floridafx.gov/patientAccessAPI/.well-known/smart-configuration",
+      "error": "ReadTimeout: "
+    },
+    "medicaid-ffs-ga": {
+      "org_id": "medicaid-ffs-ga",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.georgiafhir.com/r4/public/Practitioner",
+      "metadata_url": "https://api.georgiafhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 95,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.georgiafhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-id": {
+      "org_id": "medicaid-ffs-id",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://api-idmedicaid.safhir.io/v1/api/provider-directory",
+      "metadata_url": "https://api-idmedicaid.safhir.io/v1/api/provider-directory/metadata",
+      "metadata_http_status": 404,
+      "metadata_latency_ms": 402,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://api-idmedicaid.safhir.io/v1/api/carin-bb/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-ia": {
+      "org_id": "medicaid-ffs-ia",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://fite.ia-prd.gw03.abacusinsights.ai/provider-directory/Organization?_format=json",
+      "metadata_url": "https://fite.ia-prd.gw03.abacusinsights.ai/provider-directory/Organization?_format=json/metadata",
+      "metadata_http_status": 400,
+      "metadata_latency_ms": 384,
+      "metadata_sha256": "138bb0f2da9d5c69bf2cde7bce9aee2c25f1c3a371494df67ebdf2a2c0307fbf",
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://fite.ia-prd.gw03.abacusinsights.ai/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-ks": {
+      "org_id": "medicaid-ffs-ks",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.kansasfhir.com/r4/Public/Practitioner",
+      "metadata_url": "https://api.kansasfhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 108,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.kansasfhir.com/r4/ExplanationOfBenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-ky": {
+      "org_id": "medicaid-ffs-ky",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.kentuckyfhir.com/r4/public/Practitioner",
+      "metadata_url": "https://api.kentuckyfhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 118,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.kentuckyfhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-la": {
+      "org_id": "medicaid-ffs-la",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.louisianafhir.com/r4/public/Practitioner",
+      "metadata_url": "https://api.louisianafhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 119,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.louisianafhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-me": {
+      "org_id": "medicaid-ffs-me",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:57Z",
+      "endpoint_url": "https://maineproviderdirectory.verityanalytics.org/fhir/Practitioner",
+      "metadata_url": "https://maineproviderdirectory.verityanalytics.org/fhir/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 9737,
+      "metadata_sha256": "7805f019794c964827aee3a870133b7eefbbe7c2e66cca95a5a0ad34bf82ee18",
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.mainefhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-md": {
+      "org_id": "medicaid-ffs-md",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://md-medicaid.convergent-pd.com/fhir/{resource}",
+      "metadata_url": "https://md-medicaid.convergent-pd.com/fhir/metadata",
+      "metadata_http_status": 401,
+      "metadata_latency_ms": 278,
+      "metadata_sha256": "f5ca18fbac30a6080c8d590062d1e5b3d0c7f507df2b141503e896b02949f920",
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": 503,
+      "smart_valid": false,
+      "smart_url": "https://api-crsp-prd.safhir.io/v1/api/carin-bb/openapi.json/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-ma": {
+      "org_id": "medicaid-ffs-ma",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.masshealthfhir.com/r4/public/Practitioner",
+      "metadata_url": "https://api.masshealthfhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 138,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.masshealthfhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-mi": {
+      "org_id": "medicaid-ffs-mi",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:58Z",
+      "endpoint_url": "https://api.interopstation.com/mdhhs/fhir/",
+      "metadata_url": "https://api.interopstation.com/mdhhs/fhir/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 10208,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": 403,
+      "smart_valid": false,
+      "smart_url": "https://api.interopstation.com/mdhhs/fhir/.well-known/smart-configuration",
+      "error": "ReadTimeout: "
+    },
+    "medicaid-ffs-mo": {
+      "org_id": "medicaid-ffs-mo",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://iox.mohealthnet.conduent.com/providerDirectory/api/R4/[parameters]",
+      "metadata_url": "https://iox.mohealthnet.conduent.com/providerDirectory/api/R4/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 375,
+      "metadata_sha256": "1e509abc21e96103990ceadcae74ba505decfd8d4246e09e977a057c34055b26",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": "HAPI FHIR Server",
+      "plannet_resources_declared": 8,
+      "smart_http_status": 401,
+      "smart_valid": false,
+      "smart_url": "https://iox.mohealthnet.conduent.com/patientAccess/api/R4/ExplanationOfBenefit?patient=[patientSysID]/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-ne": {
+      "org_id": "medicaid-ffs-ne",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://dhhs-api.ne.gov/dhhs/trading-partner/api/cmsi/provider/1.0.0/",
+      "metadata_url": "https://dhhs-api.ne.gov/dhhs/trading-partner/api/cmsi/provider/1.0.0/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 1069,
+      "metadata_sha256": "d0c9f6f241a83e5da76a2a5cd646977855e3689db5691b82dc944dad53ac3371",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": "HAPI FHIR Server",
+      "plannet_resources_declared": 7,
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://dhhs-api.ne.gov/dhhs/trading-partner/api/cmsi/patient-access-api/1.0.0/Patient/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-nv": {
+      "org_id": "medicaid-ffs-nv",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.nevadafhir.com/r4/public/Practitioner",
+      "metadata_url": "https://api.nevadafhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 195,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.nevadafhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-nh": {
+      "org_id": "medicaid-ffs-nh",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://iox.nhmmis.nh.gov/providerDirectory/api/R4/Practitioner",
+      "metadata_url": "https://iox.nhmmis.nh.gov/providerDirectory/api/R4/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 355,
+      "metadata_sha256": "ee66e99146563234bce866d972cc690d63706471cb061550b2d99f82017d4cfe",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": "HAPI FHIR Server",
+      "plannet_resources_declared": 8,
+      "smart_http_status": 401,
+      "smart_valid": false,
+      "smart_url": "https://iox.nhmmis.nh.gov/patientAccess/api/R4/ExplanationOfBenefit/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-nj": {
+      "org_id": "medicaid-ffs-nj",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:51Z",
+      "endpoint_url": "https://api.interopstation.com/njios/fhir/",
+      "metadata_url": "https://api.interopstation.com/njios/fhir/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 3987,
+      "metadata_sha256": "a2b85a0335fd0487185ec4c791d848ca2c2bd3d324bb5cacecb76acd6a2bd02c",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": "HAPI FHIR Server",
+      "plannet_resources_declared": 0,
+      "smart_http_status": 403,
+      "smart_valid": false,
+      "smart_url": "https://api.interopstation.com/njios/fhir/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-ny": {
+      "org_id": "medicaid-ffs-ny",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.newyorkfhir.com",
+      "metadata_url": "https://api.newyorkfhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 36,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.newyorkfhir.com/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-nd": {
+      "org_id": "medicaid-ffs-nd",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://us120.fhir.m3.edifecsfedcloud.com/nd_pd",
+      "metadata_url": "https://us120.fhir.m3.edifecsfedcloud.com/nd_meta/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 451,
+      "metadata_sha256": "e7ba71ea4b9f8d727b4370ca68ef9d4e84a2e5b96dd0cae3cb860ef9633a403f",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": "HAPI FHIR Server",
+      "plannet_resources_declared": 4,
+      "smart_http_status": 401,
+      "smart_valid": false,
+      "smart_url": "https://us120.fhir.m3.edifecsfedcloud.com/nd_pa/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-ok": {
+      "org_id": "medicaid-ffs-ok",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.oklahomafhir.com",
+      "metadata_url": "https://api.oklahomafhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 30,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.oklahomafhir.com/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-or": {
+      "org_id": "medicaid-ffs-or",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.oregonfhir.com",
+      "metadata_url": "https://api.oregonfhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 39,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.oregonfhir.com/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-pa": {
+      "org_id": "medicaid-ffs-pa",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://fite.pa-prd.gw03.abacusinsights.ai/provider-directory/Organization?_format=json",
+      "metadata_url": "https://fite.pa-prd.gw03.abacusinsights.ai/carin-bb/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 286,
+      "metadata_sha256": "b4122a954bbf169e0a1376b3128775694c54b99256d2386d90c60750774c7439",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": null,
+      "plannet_resources_declared": 2,
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://fite.pa-prd.gw03.abacusinsights.ai/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-ri": {
+      "org_id": "medicaid-ffs-ri",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:47Z",
+      "endpoint_url": "https://api.rhodeislandfhir.com/r4/public/Practitioner",
+      "metadata_url": "https://api.rhodeislandfhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 31,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.rhodeislandfhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-sc": {
+      "org_id": "medicaid-ffs-sc",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://pd.fhir.scdhhs.online/fhir/providerdirectory/Practitioner?name=&_pretty=true",
+      "metadata_url": "https://pd.fhir.scdhhs.online/fhir/providerdirectory/Practitioner?name=&_pretty=true/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 54,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://claims.fhir.scdhhs.online/fhir/patientaccess/ExplanationOfBenefit?_pretty=true/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-sd": {
+      "org_id": "medicaid-ffs-sd",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://iox.sddss.apps.conduent.com/providerDirectory/api/R4/[parameters]",
+      "metadata_url": "https://iox.sddss.apps.conduent.com/providerDirectory/api/R4/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 269,
+      "metadata_sha256": "6fc87bf92610521430a636ce5c6ea7370bce58e4c32367366e76fe3980b3ad96",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": "HAPI FHIR Server",
+      "plannet_resources_declared": 8,
+      "smart_http_status": 401,
+      "smart_valid": false,
+      "smart_url": "https://iox.sddss.apps.conduent.com/patientAccess/api/R4/ExplanationOfBenefit?patient=[patientSysID]/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-tx": {
+      "org_id": "medicaid-ffs-tx",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:50Z",
+      "endpoint_url": "https://cmsinterop.tmhp.com/tmhp/fhir/pd/R4/",
+      "metadata_url": "https://cmsinterop.tmhp.com/tmhp/fhir/pd/R4/metadata",
+      "metadata_http_status": 503,
+      "metadata_latency_ms": 1260,
+      "metadata_sha256": "f8d456abd6ec87245aee4c1e61deeb1413e34890d0c835867e8626afaf0f48c1",
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": 503,
+      "smart_valid": false,
+      "smart_url": "https://cmsinterop.tmhp.com/tmhp/fhir/R4/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-ut": {
+      "org_id": "medicaid-ffs-ut",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://fp.medicaid.utah.gov/ProviderDirectoryServices/metadata",
+      "metadata_url": "https://fp.medicaid.utah.gov/ProviderDirectoryServices/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 447,
+      "metadata_sha256": "0ed61c55983f24ef4dc11c0c4b674a131395d89731228c418d4a0b4d568c8854",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": "PatientAPI - FHIR R4",
+      "plannet_resources_declared": 4,
+      "smart_http_status": 403,
+      "smart_valid": false,
+      "smart_url": "https://fp.medicaid.utah.gov/ProviderClient/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-vt": {
+      "org_id": "medicaid-ffs-vt",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://api.vermontfhir.com/r4/public/Practitioner",
+      "metadata_url": "https://api.vermontfhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 63,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.vermontFHIR.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-wa": {
+      "org_id": "medicaid-ffs-wa",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://wa.fhir.mhbapp.com/pd/api/v1/Practitioner",
+      "metadata_url": "https://wa.fhir.mhbapp.com/pd/api/v1/metadata?_format=json&_pretty=true",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 249,
+      "metadata_sha256": "a51a9c65fba2ae95978e18cb074475ece2446675583b346c7e018740aa098ec7",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": "HAPI FHIR Server",
+      "plannet_resources_declared": 8,
+      "smart_http_status": 404,
+      "smart_valid": false,
+      "smart_url": "https://wa.fhir.mhbapp.com/c4bb/ExplanationOfBenefit/.well-known/smart-configuration",
+      "error": null
+    },
+    "medicaid-ffs-wv": {
+      "org_id": "medicaid-ffs-wv",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://api.westvirginiafhir.com/r4/public/Practitioner",
+      "metadata_url": "https://api.westvirginiafhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 84,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.westvirginiafhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-wi": {
+      "org_id": "medicaid-ffs-wi",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://api.wisconsinfhir.com/r4/Public/Practitioner",
+      "metadata_url": "https://api.wisconsinfhir.com/r4/metadata",
+      "metadata_http_status": null,
+      "metadata_latency_ms": 92,
+      "metadata_sha256": null,
+      "valid_capability_statement": false,
+      "fhir_version": null,
+      "software_name": null,
+      "plannet_resources_declared": 0,
+      "smart_http_status": null,
+      "smart_valid": false,
+      "smart_url": "https://api.wisconsinfhir.com/r4/Explanationofbenefits/.well-known/smart-configuration",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    "medicaid-ffs-wy": {
+      "org_id": "medicaid-ffs-wy",
+      "probe_kind": "cms_sma_medicaid",
+      "probed_at_utc": "2026-12-06T10:15:48Z",
+      "endpoint_url": "https://wy.fhir.mhbapp.com/pd/api/v1/",
+      "metadata_url": "https://wy.fhir.mhbapp.com/pd/api/v1/metadata",
+      "metadata_http_status": 200,
+      "metadata_latency_ms": 208,
+      "metadata_sha256": "553c965d912c314cf3d7f334321b0411b4eabfea143a0f4bba3683ff19514097",
+      "valid_capability_statement": true,
+      "fhir_version": "4.0.1",
+      "software_name": "HAPI FHIR Server",
+      "plannet_resources_declared": 8,
+      "smart_http_status": 200,
+      "smart_valid": true,
+      "smart_url": "https://wy.fhir.mhbapp.com/pa/api/v1/.well-known/smart-configuration",
+      "error": null
+    },
+    "medical-mutual-of-ohio": {
+      "org_id": "medical-mutual-of-ohio",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://providersearch.medmutual.com/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 285,
+      "qhp_valid_json": true
+    },
+    "health-first-fl": {
+      "org_id": "health-first-fl",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://apps.hf.org/applications/dn/cms_json/index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 306,
+      "qhp_valid_json": true
+    },
+    "florida-health-care-plans": {
+      "org_id": "florida-health-care-plans",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.fhcp.com/xml/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 259,
+      "qhp_valid_json": true
+    },
+    "22healthplan-ffm-qhp-issuer": {
+      "org_id": "22healthplan-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://22healthplan.com/machine-readable-files/cms-data-index.json",
+      "qhp_http_status": 429,
+      "qhp_latency_ms": 365,
+      "qhp_valid_json": false
+    },
+    "ahsecure-ffm-qhp-issuer": {
+      "org_id": "ahsecure-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.ahsecure.net/CMS/index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 324,
+      "qhp_valid_json": true
+    },
+    "alliantplans-ffm-qhp-issuer": {
+      "org_id": "alliantplans-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://alliantplans.com/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 234,
+      "qhp_valid_json": true
+    },
+    "antidotehealth-ffm-qhp-issuer": {
+      "org_id": "antidotehealth-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://api.antidotehealth.ai/antidote-index-az-2027.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 182,
+      "qhp_valid_json": true
+    },
+    "aspirushealthplan-ffm-qhp-issuer": {
+      "org_id": "aspirushealthplan-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.aspirushealthplan.com/group-individual/files/json/index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 680,
+      "qhp_valid_json": true
+    },
+    "blue-kc": {
+      "org_id": "blue-kc",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.bluekc.com/cms-data/index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 198,
+      "qhp_valid_json": true
+    },
+    "capital-health-plan-fl": {
+      "org_id": "capital-health-plan-fl",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://capitalhealth.com/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 206,
+      "qhp_valid_json": true
+    },
+    "caremark-ffm-qhp-issuer": {
+      "org_id": "caremark-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://info.caremark.com/content/dam/enterprise/hearthaus/json/Imperial%20Index%202027%20AZ.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 1084,
+      "qhp_valid_json": true
+    },
+    "ccok-ffm-qhp-issuer": {
+      "org_id": "ccok-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://secure.ccok.com/json/index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 369,
+      "qhp_valid_json": true
+    },
+    "christushealth-ffm-qhp-issuer": {
+      "org_id": "christushealth-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://chppayment.christushealth.org/workfiles/json/index.json",
+      "qhp_http_status": 406,
+      "qhp_latency_ms": 306,
+      "qhp_valid_json": false
+    },
+    "communityfirsthealthplans-ffm-qhp-issuer": {
+      "org_id": "communityfirsthealthplans-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://exchange.communityfirsthealthplans.com/cms-data-index.json",
+      "qhp_http_status": 403,
+      "qhp_latency_ms": 259,
+      "qhp_valid_json": false
+    },
+    "dencap-ffm-qhp-issuer": {
+      "org_id": "dencap-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://dencap.com/json/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 251,
+      "qhp_valid_json": true
+    },
+    "firstchoicenext-ffm-qhp-issuer": {
+      "org_id": "firstchoicenext-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.firstchoicenext.com/content/dam/first-choice/next/json/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 345,
+      "qhp_valid_json": true
+    },
+    "formularynavigator-ffm-qhp-issuer": {
+      "org_id": "formularynavigator-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://fm.formularynavigator.com/jsonFiles/publish/11/47/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 397,
+      "qhp_valid_json": true
+    },
+    "harborhealth-ffm-qhp-issuer": {
+      "org_id": "harborhealth-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://assets.harborhealth.com/qhp/mrf/index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 358,
+      "qhp_valid_json": true
+    },
+    "harvardpilgrim-ffm-qhp-issuer": {
+      "org_id": "harvardpilgrim-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.harvardpilgrim.org/cmsjson/rest/index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 365,
+      "qhp_valid_json": true
+    },
+    "healthadvantage-hmo-ffm-qhp-issuer": {
+      "org_id": "healthadvantage-hmo-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://secure.healthadvantage-hmo.com/doclib/QHP/HA/index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 528,
+      "qhp_valid_json": true
+    },
+    "instilhealth-ffm-qhp-issuer": {
+      "org_id": "instilhealth-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.instilhealth.com/web/data/sc/instil-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 387,
+      "qhp_valid_json": true
+    },
+    "insuringsmiles-ffm-qhp-issuer": {
+      "org_id": "insuringsmiles-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://portal.insuringsmiles.com/machinereadablefiles/cms/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 398,
+      "qhp_valid_json": true
+    },
+    "lablue-ffm-qhp-issuer": {
+      "org_id": "lablue-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.lablue.com/acadirectory/19636/19636Index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 413,
+      "qhp_valid_json": true
+    },
+    "mclaren-ffm-qhp-issuer": {
+      "org_id": "mclaren-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.mclaren.org/Uploads/Public/Documents/HealthPlan/documents/CMSUploads/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 358,
+      "qhp_valid_json": true
+    },
+    "mercycarehealthplans-ffm-qhp-issuer": {
+      "org_id": "mercycarehealthplans-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.mercycarehealthplans.com/wp-content/uploads/JSON/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 567,
+      "qhp_valid_json": true
+    },
+    "moda-health": {
+      "org_id": "moda-health",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.modahealth.com/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 343,
+      "qhp_valid_json": true
+    },
+    "mountain-health-coop": {
+      "org_id": "mountain-health-coop",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://ebu.intermountainhealthcare.org/shprovider/index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 462,
+      "qhp_valid_json": true
+    },
+    "myplancentral-ffm-qhp-issuer": {
+      "org_id": "myplancentral-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://files.myplancentral.com/ACA/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 337,
+      "qhp_valid_json": true
+    },
+    "peakhealth-ffm-qhp-issuer": {
+      "org_id": "peakhealth-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://peakhealth.org/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 772,
+      "qhp_valid_json": true
+    },
+    "pfpdata-ffm-qhp-issuer": {
+      "org_id": "pfpdata-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.pfpdata.com/cms-data/11269-wy/11269-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 280,
+      "qhp_valid_json": true
+    },
+    "providers4you-ffm-qhp-issuer": {
+      "org_id": "providers4you-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://cmsdata.providers4you.com/cms-data-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 416,
+      "qhp_valid_json": true
+    },
+    "sendero-health-plans": {
+      "org_id": "sendero-health-plans",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://senderohealth.com/files/json/index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 223,
+      "qhp_valid_json": true
+    },
+    "sitecorecontenthub-ffm-qhp-issuer": {
+      "org_id": "sitecorecontenthub-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/indexfile.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 289,
+      "qhp_valid_json": true
+    },
+    "southcarolinablues-ffm-qhp-issuer": {
+      "org_id": "southcarolinablues-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://www.southcarolinablues.com/web/data/sc/bluecross-index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 467,
+      "qhp_valid_json": true
+    },
+    "utah-ffm-qhp-issuer": {
+      "org_id": "utah-ffm-qhp-issuer",
+      "probe_kind": "qhp_mr_url",
+      "probed_at_utc": "2026-12-06T10:16:08Z",
+      "qhp_url": "https://doc.uhealthplan.utah.edu/individual/json/42261_UT_index.json",
+      "qhp_http_status": 200,
+      "qhp_latency_ms": 326,
+      "qhp_valid_json": true
+    }
+  }
+}

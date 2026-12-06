@@ -11,7 +11,9 @@ Unlike the legacy inline script in weekly_probe.yml, this module:
 
 from __future__ import annotations
 
+import csv
 import json
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -28,7 +30,8 @@ from pipeline.common import (
 HUBS_SNAPSHOT_PATH = DATA_DIR / "raw" / "hubs" / "intermediary_hubs_snapshot.json"
 UNIVERSE_JSON_PATH = DATA_DIR / "registry" / "cms_0057_payer_universe.json"
 UNIVERSE_PROBES_PATH = DATA_DIR / "raw" / "universe_probes" / "universe_fhir_probes.json"
-UNIVERSE_PARQUET_WEB_PATH = WEB_DATA_DIR / "exports" / "cms_0057_payer_universe.parquet"
+WEB_EXPORTS_DIR = WEB_DATA_DIR / "exports"
+UNIVERSE_PARQUET_WEB_PATH = WEB_EXPORTS_DIR / "cms_0057_payer_universe.parquet"
 
 SCORECARD_RUBRIC = [
     {"id": "meta_ok", "cat": "FHIR API", "label": "Public FHIR /metadata HTTP 200", "max_pts": 10},
@@ -368,24 +371,125 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             p["cms_early_adopter"] = bool(ea)
             p["live_ehr_signal"] = ea.get("ehr_live") if ea else None
 
-    # 4. Ensure cms_0057_payer_universe.parquet is listed in open_exports
+    # 4. Build ePA-focused CC BY 4.0 open_exports (dropping legacy Florida directory exports)
+    WEB_EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    epa_csv_path = WEB_EXPORTS_DIR / "epa_readiness_100_payers.csv"
+    csv_cols = [
+        "payer_id",
+        "display_name",
+        "parent_org",
+        "segment",
+        "regulated_enrollment",
+        "open_lantern_score",
+        "operational_status",
+        "disclosure_tier",
+        "crd",
+        "dtr",
+        "pas_submit",
+        "pas_updates_push",
+        "availity_prior_auth",
+        "cms_early_adopter",
+        "live_ehr_signal",
+        "delegated_um_carveouts",
+        "access_posture",
+        "metadata_latency_ms",
+        "developer_portal_url",
+        "plannet_base_url",
+    ]
+    with epa_csv_path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=csv_cols)
+        writer.writeheader()
+        for p in dataset.get("payers", []):
+            epa = p.get("epa_depth") or {}
+            wf = epa.get("workflows") or {}
+            av_pa = any(h.get("prior_auth") for h in (p.get("intermediary_hubs") or []))
+            writer.writerow(
+                {
+                    "payer_id": p.get("payer_id"),
+                    "display_name": p.get("display_name"),
+                    "parent_org": p.get("parent_org"),
+                    "segment": p.get("segment"),
+                    "regulated_enrollment": p.get("regulated_enrollment", 0),
+                    "open_lantern_score": p.get("open_lantern_score", 0),
+                    "operational_status": p.get("operational_status", ""),
+                    "disclosure_tier": epa.get("disclosure_tier", ""),
+                    "crd": wf.get("crd", ""),
+                    "dtr": wf.get("dtr", ""),
+                    "pas_submit": wf.get("pas_submit", ""),
+                    "pas_updates_push": wf.get("pas_updates_push", ""),
+                    "availity_prior_auth": av_pa,
+                    "cms_early_adopter": bool(p.get("cms_early_adopter")),
+                    "live_ehr_signal": p.get("live_ehr_signal") or "",
+                    "delegated_um_carveouts": epa.get("delegated_um_carveouts") or "",
+                    "access_posture": p.get("access_posture", ""),
+                    "metadata_latency_ms": p.get("metadata_latency_ms") if p.get("metadata_latency_ms") is not None else "",
+                    "developer_portal_url": p.get("developer_portal_url") or "",
+                    "plannet_base_url": p.get("plannet_base_url") or "",
+                }
+            )
+
+    exports: list[dict[str, Any]] = [
+        {
+            "filename": "epa_readiness_100_payers.csv",
+            "path": "data/exports/epa_readiness_100_payers.csv",
+            "format": "CSV (UTF-8)",
+            "rows": len(dataset.get("payers", [])),
+            "size_kb": round(epa_csv_path.stat().st_size / 1024.0, 1),
+        }
+    ]
     if UNIVERSE_PARQUET_WEB_PATH.exists():
-        exports = dataset.setdefault("open_exports", [])
-        exports = [e for e in exports if e.get("filename") != "cms_0057_payer_universe.parquet"]
-        row_count = len(dataset.get("payer_universe", []))
         exports.append(
             {
                 "filename": "cms_0057_payer_universe.parquet",
                 "path": "data/exports/cms_0057_payer_universe.parquet",
                 "format": "Parquet (ZSTD)",
-                "rows": row_count,
+                "rows": len(dataset.get("payer_universe", [])),
                 "size_kb": round(UNIVERSE_PARQUET_WEB_PATH.stat().st_size / 1024.0, 1),
             }
         )
-        dataset["open_exports"] = exports
+    if HUBS_SNAPSHOT_PATH.exists():
+        hubs_web_path = WEB_EXPORTS_DIR / "intermediary_hubs_snapshot.json"
+        shutil.copy2(HUBS_SNAPSHOT_PATH, hubs_web_path)
+        hub_rows = sum(len(h.get("payers") or []) for h in (dataset.get("hubs_summary") or {}).get("hubs", []))
+        exports.append(
+            {
+                "filename": "intermediary_hubs_snapshot.json",
+                "path": "data/exports/intermediary_hubs_snapshot.json",
+                "format": "JSON",
+                "rows": hub_rows,
+                "size_kb": round(hubs_web_path.stat().st_size / 1024.0, 1),
+            }
+        )
+    if UNIVERSE_PROBES_PATH.exists():
+        probes_web_path = WEB_EXPORTS_DIR / "universe_fhir_probes.json"
+        shutil.copy2(UNIVERSE_PROBES_PATH, probes_web_path)
+        exports.append(
+            {
+                "filename": "universe_fhir_probes.json",
+                "path": "data/exports/universe_fhir_probes.json",
+                "format": "JSON",
+                "rows": int(uni_probes_summary.get("total_orgs_probed") or 0),
+                "size_kb": round(probes_web_path.stat().st_size / 1024.0, 1),
+            }
+        )
+    dataset["open_exports"] = exports
 
-    # 5. Append hub, universe & probe provenance entries if their .meta.json sidecars exist
-    prov = dataset.setdefault("provenance_manifest", [])
+    # Drop legacy Florida 2-county / NPI discordance / standalone QHP payloads from web dataset
+    for legacy_key in ("county_audit", "counties_config", "explorer_records", "federal_context", "qhp_state_coverage"):
+        dataset.pop(legacy_key, None)
+    if "headline" in dataset:
+        dataset["headline"].pop("total_county_listings", None)
+        dataset["headline"].pop("total_county_unique_npis", None)
+
+    # 5. Keep provenance manifest focused on live ePA / Plan-Net / Hub / Registry artifacts
+    prov = [
+        item
+        for item in (dataset.get("provenance_manifest") or [])
+        if not any(
+            skip in str(item.get("artifact_path") or "").lower()
+            for skip in ("county_testbed", "hendry", "miami", "nppes", "pecos", "leie", "hpsa", "ruca")
+        )
+    ]
     existing_paths = {item.get("artifact_path") for item in prov}
     for meta_candidate in [
         Path(f"{HUBS_SNAPSHOT_PATH}.meta.json"),
@@ -407,6 +511,9 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                     }
                 )
                 existing_paths.add(m.get("artifact_path"))
+    dataset["provenance_manifest"] = prov
+    if "headline" in dataset:
+        dataset["headline"]["total_provenance_artifacts"] = len(prov)
 
     return dataset
 

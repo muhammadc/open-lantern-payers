@@ -1,0 +1,320 @@
+{
+  "generated_at_utc": "2026-12-06T10:16:57Z",
+  "hubs": [
+    {
+      "hub_id": "availity",
+      "hub_name": "Availity FHIR Gateway (CMS-0057-F Connectivity Hub)",
+      "hub_type": "Clearinghouse / Multi-Payer FHIR Gateway",
+      "routing_model": "Single shared gateway routed via Availity Payer ID (requires Developer Portal approval, OAuth 2.0, IP whitelisting, and Availity Essentials registration)",
+      "production_gateway_url": "https://api.availity.com",
+      "qa_gateway_url": "https://qua.api.availity.com",
+      "production_ip_status": "To be determined",
+      "companion_guide_version": "12.03.2026.1",
+      "companion_guide_url": "https://essentials.availity.com/availity/help-open/oxy_ex-1/onb-implementation-docs/implementation_docs/prior_authorization_connectivity_hub/overview/c_overview.html",
+      "env_urls_page": "https://essentials.availity.com/availity/help-open/oxy_ex-1/onb-implementation-docs/implementation_docs/prior_authorization_connectivity_hub/References%20and%20Resources/c_environment_urls.html",
+      "payer_list_url": "https://www.availity.com/cms-0057-f-payer-list/",
+      "as_of_label": "November 1st, 2026",
+      "go_live_banner": "Expected rolling go-lives throughout H1 2027. A confirmed January 1, 2027 live payer list will be provided as that date approaches.",
+      "scraped_at_utc": "2026-12-06T10:16:57Z",
+      "payer_list_sha256": "e7f8fe616e430872f1b3f14c0c0904541a1f41d1adf43e5dc631bacf5b96359c",
+      "env_urls_sha256": "29f56303129391a6e98e996ebd200c46f28fd01b3d67d3e3e61fe0d460b95b84",
+      "environments": [
+        {
+          "environment": "Non-Production environment",
+          "url": "https://qua.api.availity.com",
+          "ip_address": "Primary: 20.122.33.64 Secondary: 52.165.199.16"
+        },
+        {
+          "environment": "Non-Production (DataPower Whitelisting)",
+          "url": "N/A",
+          "ip_address": "199.116.184.0/21 208.79.132.0/22 154.57.48.0/21"
+        },
+        {
+          "environment": "Production environment",
+          "url": "https://api.availity.com",
+          "ip_address": "To be determined"
+        }
+      ],
+      "summary": {
+        "total_listed_payers": 24,
+        "prior_auth_count": 21,
+        "provider_access_count": 15,
+        "payer_to_payer_count": 13,
+        "matched_deep_audited_payers": 20
+      },
+      "payers": [
+        {
+          "raw_payer_name": "BCBS Idaho",
+          "matched_payer_id": "bcbs-idaho",
+          "payer_to_payer": false,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Kansas",
+          "matched_payer_id": "bcbs-kansas",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Massachusetts",
+          "matched_payer_id": "bcbs-ma",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Michigan",
+          "matched_payer_id": "bcbs-mi",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Minnesota",
+          "matched_payer_id": "bcbs-mn",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Nebraska",
+          "matched_payer_id": "bcbs-nebraska",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS New Jersey / Horizon",
+          "matched_payer_id": "horizon-bcbsnj",
+          "payer_to_payer": false,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS North Dakota",
+          "matched_payer_id": "bcbs-north-dakota",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Vermont",
+          "matched_payer_id": "bcbs-vermont",
+          "payer_to_payer": false,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Wyoming",
+          "matched_payer_id": "bcbs-wyoming",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Cambia",
+          "matched_payer_id": "regence",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Centene",
+          "matched_payer_id": "centene",
+          "payer_to_payer": true,
+          "provider_access": false,
+          "prior_auth": false
+        },
+        {
+          "raw_payer_name": "Cobalt",
+          "matched_payer_id": null,
+          "payer_to_payer": false,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Community First Health Plans",
+          "matched_payer_id": "community-first-health-plans",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Emergient",
+          "matched_payer_id": null,
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Florida Blue",
+          "matched_payer_id": "florida-blue",
+          "payer_to_payer": true,
+          "provider_access": false,
+          "prior_auth": false
+        },
+        {
+          "raw_payer_name": "Florida Health Care Plans",
+          "matched_payer_id": null,
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "HCSC / HMOReDirect",
+          "matched_payer_id": "hcsc",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Health Management Administrators",
+          "matched_payer_id": null,
+          "payer_to_payer": false,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Humana",
+          "matched_payer_id": "humana",
+          "payer_to_payer": true,
+          "provider_access": false,
+          "prior_auth": false
+        },
+        {
+          "raw_payer_name": "Medica Health Plans",
+          "matched_payer_id": "medica-health-plans",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Oscar",
+          "matched_payer_id": "oscar-health",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Premera",
+          "matched_payer_id": "premera-bc",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Trillium Health Resources",
+          "matched_payer_id": "trillium-health-resources",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        }
+      ]
+    }
+  ],
+  "partner_gated_intermediaries": [
+    {
+      "hub_id": "optum-real",
+      "hub_name": "Optum Real + InterQual Digital Criteria Hub",
+      "hub_type": "Payer-Affiliated FHIR & Criteria Hub",
+      "visibility_posture": "OAuth 2.0 Preview / Partner-Gated",
+      "portal_url": "https://developer.optum.com/optumreal-medical/reference/overview-prior-authorization",
+      "summary": "Powers UnitedHealth Group FHIR R4 infrastructure and sells InterQual digital criteria + Optum Real CRD/DTR/PAS APIs to external MA and commercial health plans; public portal still marks Optum Real PA API as '(coming soon)'.",
+      "confirmed_payers": [
+        "UnitedHealthcare (Live Epic CRD)",
+        "External MA/Commercial licensees (undisclosed roster)"
+      ]
+    },
+    {
+      "hub_id": "cohere-health",
+      "hub_name": "Cohere Health (Cohere Connect + Policy Studio)",
+      "hub_type": "Clinical UM Orchestrator",
+      "visibility_posture": "Partner-Gated (No Public Base URL)",
+      "portal_url": "https://www.coherehealth.com/utilization-management/api-based",
+      "summary": "Supports Da Vinci CRD, DTR, and PAS across medical services and medical-benefit drugs (15M+ authorizations, 600k+ providers). Independent APIs.io audit confirms PAS endpoints are provisioned per health plan with no self-serve public developer URL.",
+      "confirmed_payers": [
+        "Partner-provisioned health plans (no public CMS-0057-F roster published)"
+      ]
+    },
+    {
+      "hub_id": "ehr-networks",
+      "hub_name": "Bilateral EHR Networks (Epic, athenahealth & 5 CMS Early-Adopter EHRs)",
+      "hub_type": "EHR-to-Payer Direct & Hub-Routed",
+      "visibility_posture": "Bilateral EHR Coupling (No Open Portal Specs)",
+      "portal_url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/early-adopters-all-pledgees/additional-use-case/additional-use-case-electronic-prior-authorization",
+      "summary": "Epic confirmed 3 health plans live on real-time FHIR CRD checks (UnitedHealthcare, CVS Health/Aetna, Network Health) across 4 health systems in Aug 2026 (+16 unnamed plans in testing). athenahealth + Availity launched nationwide FHIR CRD/DTR/PAS with Humana across 180k clinicians in Nov 2026.",
+      "confirmed_payers": [
+        "UnitedHealthcare (Epic CRD)",
+        "CVS Health / Aetna (Epic CRD)",
+        "Network Health (Epic CRD)",
+        "Humana (athenahealth / Availity)"
+      ]
+    }
+  ],
+  "cms_early_adopter_cohort": {
+    "source_url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/early-adopters-all-pledgees/additional-use-case/additional-use-case-electronic-prior-authorization",
+    "payers": [
+      {
+        "payer_id": "uhc-optum",
+        "name": "UnitedHealthcare",
+        "ehr_live": "Epic CRD Live (Aug 2026)"
+      },
+      {
+        "payer_id": "aetna",
+        "name": "CVS Health / Aetna",
+        "ehr_live": "Epic CRD Live (Aug 2026)"
+      },
+      {
+        "payer_id": "humana",
+        "name": "Humana",
+        "ehr_live": "athenahealth / Availity Live (Nov 2026)"
+      },
+      {
+        "payer_id": "elevance-anthem",
+        "name": "Elevance Health (Anthem)",
+        "ehr_live": null
+      },
+      {
+        "payer_id": "cigna",
+        "name": "Cigna Healthcare",
+        "ehr_live": null
+      },
+      {
+        "payer_id": "highmark",
+        "name": "Highmark Health",
+        "ehr_live": null
+      },
+      {
+        "payer_id": "blue-shield-ca",
+        "name": "Blue Shield of California",
+        "ehr_live": null
+      },
+      {
+        "payer_id": "horizon-bcbsnj",
+        "name": "Horizon BCBS of New Jersey",
+        "ehr_live": null
+      },
+      {
+        "payer_id": "regence",
+        "name": "Cambia Health Solutions (Regence)",
+        "ehr_live": null
+      },
+      {
+        "payer_id": null,
+        "name": "SummaCare",
+        "ehr_live": null
+      }
+    ],
+    "ehr_vendors": [
+      "Epic",
+      "athenahealth",
+      "eClinicalWorks",
+      "MEDITECH",
+      "Modernizing Medicine",
+      "Oracle Health",
+      "TruBridge"
+    ]
+  }
+}

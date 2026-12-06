@@ -105,12 +105,6 @@ PYTHONPATH=. python3 tests/test_webapp_ui.py
 
 ---
 
-## Technical Appendix: 2-County Florida Directory Ground-Truth Audit
-
-In addition to national ePA readiness and Plan-Net endpoint telemetry, the **Research & Data** tab archives a deeper technical reconciliation of **7 open Florida Plan-Net APIs** across **Miami-Dade County** (`FIPS 12086`, Urban Metro: `3,071` listings, `2,118` unique NPIs, `65.7%` composite discrepancy) and **Hendry County** (`FIPS 12051`, Rural HRSA HPSA: `915` listings, `543` unique NPIs, `80.5%` composite discrepancy), reconciled against raw CMS NPPES V2, CMS PECOS PPEF, CMS Order & Referring, and HHS-OIG LEIE exclusion registries (`pipeline/capture_federal_oracles.py`, `pipeline/capture_county_testbed.py`, `pipeline/build_warehouse.py`).
-
----
-
 ## License
 
 This project (source code, configuration, telemetry snapshots, and open Parquet/JSON/CSV datasets) is licensed under **Creative Commons Attribution 4.0 International ([CC BY 4.0](LICENSE))**.

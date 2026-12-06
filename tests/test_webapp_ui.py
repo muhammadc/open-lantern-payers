@@ -313,22 +313,24 @@ def run_ui_verification() -> None:
             page.click("#btn-uni-prev")
             page.click("#btn-scope-audited")
 
-            # Test View 3: Research & Data (News & Announcements + 2-County Audit + NPI Explorer)
+            # Test View 3: ePA Research & Data (News & Signals + Intermediary Hubs & Delegated UM + 100-Pt Rubric + Open ePA Exports)
             page.click("#tab-research")
             page.wait_for_timeout(150)
+            assert page.locator("#view-research details.disclosure-panel").count() == 4, "Expected 4 focused ePA Research drawers"
             assert page.locator("#research-signals-list .signal-card").count() == 11
             page.click("#news-category-filters [data-news-cat='payer']")
             assert page.locator("#research-signals-list .signal-card").count() == 5
             page.click("#news-category-filters [data-news-cat='ALL']")
+            assert page.locator("#research-um-grid .um-vendor-card").count() >= 4, "Expected clickable Delegated UM vendor cards"
+            research_txt = page.locator("#view-research").inner_text()
+            assert "Miami-Dade" not in research_txt and "Hendry" not in research_txt, "Florida county audit should be removed"
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03_research.png"), full_page=False)
 
-            page.locator("#research-explorer-drawer summary").click()
-            page.wait_for_selector("#explorer-tbody tr.clickable")
-            page.locator("#explorer-tbody tr.clickable").first.click()
-            page.wait_for_selector("#modal-backdrop:not([hidden])")
-            assert "NPI " in page.locator("#modal-title").inner_text()
-            page.click("#modal-close")
+            page.locator("#research-methodology-drawer summary").click()
+            assert page.locator("#scorecard-rubric-tbody tr").count() == 11, "Expected 10 criteria + total row"
+            page.locator("#research-exports-drawer summary").click()
+            assert "epa_readiness_100_payers.csv" in page.locator("#exports-tbody").inner_text()
 
             # Verify Correct the Record is in footer and opens modal
             page.locator("#footer-correct-link").click()

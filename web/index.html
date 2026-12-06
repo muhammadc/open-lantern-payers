@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
   <script>
     (function () {
       var saved = null;
@@ -521,24 +521,24 @@
       </section>
     </div>
 
-    <!-- VIEW 3: RESEARCH, 2-COUNTY AUDIT, NPI EXPLORER & OPEN DATA -->
+    <!-- VIEW 3: ePA RESEARCH, HUBS & UM LANDSCAPE, METHODOLOGY & OPEN DATA -->
     <div class="view-panel" id="view-research" role="tabpanel" aria-labelledby="tab-research" hidden>
       <section class="page-section">
         <div class="container">
           <div class="section-header">
-            <p class="section-eyebrow">Empirical Research &amp; Open Data</p>
-            <h1 class="view-h1" id="research-heading">Rural directories show 80.5% discrepancy rates, well above CMS's 45–52% benchmark</h1>
-            <p class="section-lead">
-              Primary-source evidence and technical appendix behind Open Lantern for Payers. Zero PHI. Licensed under <strong>CC BY 4.0</strong>.
+            <p class="section-eyebrow">CMS-0057-F Research &amp; Open Data</p>
+            <h1 class="view-h1" id="research-heading">What live probes miss: intermediary hubs, EHR rollouts, and delegated UM</h1>
+            <p class="section-lead" id="research-lead">
+              Primary-source market intelligence, intermediary hub architecture, 100-point scoring methodology, and CC BY 4.0 ePA datasets behind Open Lantern for Payers. Zero PHI.
             </p>
           </div>
 
           <div class="disclosure-stack">
-            <!-- DRAWER 0: NEWS, BLOGS & COMPANY ANNOUNCEMENTS -->
+            <!-- DRAWER 1: NEWS, INDUSTRY SURVEYS & COMPANY ANNOUNCEMENTS -->
             <details class="disclosure-panel" id="research-news-drawer" open>
               <summary>
-                <span class="disclosure-title">News, Industry Surveys &amp; Company Announcements (Supplemental Research)</span>
-                <span class="disclosure-hint" id="news-count-hint">8 Primary Sources</span>
+                <span class="disclosure-title">News, Industry Surveys &amp; Company Announcements</span>
+                <span class="disclosure-hint" id="news-count-hint">11 Primary Sources</span>
               </summary>
               <div class="disclosure-body">
                 <div class="research-context-box" id="research-blindspots-box"></div>
@@ -550,116 +550,68 @@
               </div>
             </details>
 
-            <!-- DRAWER 1: 2-COUNTY GROUND-TRUTH AUDIT -->
-            <details class="disclosure-panel" id="research-counties-drawer" open>
+            <!-- DRAWER 2: INTERMEDIARY HUBS & DELEGATED UM LANDSCAPE -->
+            <details class="disclosure-panel" id="research-hubs-um-drawer" open>
               <summary>
-                <span class="disclosure-title">2-County Florida Ground-Truth Directory Audit (Miami-Dade Urban vs. Hendry Rural HPSA)</span>
-                <span class="disclosure-hint">2,661 NPIs · 7 Open APIs</span>
+                <span class="disclosure-title">Intermediary Hubs &amp; Delegated UM Vendor Landscape</span>
+                <span class="disclosure-hint" id="hubs-um-hint">Availity · Partner Hubs · UM Carve-Outs</span>
               </summary>
               <div class="disclosure-body">
-                <p class="disclosure-lead" id="county-rationale"></p>
-                <div class="county-compare-grid" id="county-compare-grid"></div>
-
-                <div class="two-col-section spaced-top-md">
-                  <div class="inner-card">
-                    <h3>Discrepancy profile vs. CMS 45–52% benchmark</h3>
-                    <p class="chart-subtitle">Hover bars for exact numerator and denominator counts.</p>
-                    <div id="county-svg-chart" class="svg-chart-wrap"></div>
-                    <p class="benchmark-note" id="triangulation-note"></p>
-                  </div>
-                  <div class="inner-card">
-                    <h3>Federal registry reconciliation context</h3>
-                    <div id="federal-reconciliation-box"></div>
-                  </div>
+                <p class="disclosure-lead">
+                  Most US health plans are not exposing standalone open FHIR ePA endpoints directly on public portals. Instead, medical prior authorizations route through shared clearinghouse gateways (such as Availity) or delegated utilization management (UM) vendors that control high-cost specialties like radiology, cardiology, oncology, and MSK.
+                </p>
+                <div id="research-hubs-landscape"></div>
+                <div class="spaced-top-md">
+                  <h3 class="sub-section-title">Delegated UM Carve-Out Vendors Across 100 Deep-Audited Health Plans</h3>
+                  <p class="muted-caption">Click any vendor card to filter the All Payers ledger to plans documenting that carve-out.</p>
+                  <div class="um-vendor-grid spaced-top-sm" id="research-um-grid"></div>
                 </div>
+              </div>
+            </details>
+
+            <!-- DRAWER 3: 100-POINT SCORECARD RUBRIC, METHODOLOGY & SHA-256 PROVENANCE -->
+            <details class="disclosure-panel" id="research-methodology-drawer">
+              <summary>
+                <span class="disclosure-title">100-Point Readiness Rubric, Methodology &amp; SHA-256 Provenance</span>
+                <span class="disclosure-hint" id="prov-count-hint">SHA-256 Verified</span>
+              </summary>
+              <div class="disclosure-body">
+                <div class="table-wrap">
+                  <table class="data-table" id="scorecard-rubric-table">
+                    <thead>
+                      <tr>
+                        <th>Category</th>
+                        <th>Scoring Criterion</th>
+                        <th class="num">Max Points</th>
+                      </tr>
+                    </thead>
+                    <tbody id="scorecard-rubric-tbody"></tbody>
+                  </table>
+                </div>
+
+                <div class="methodology-grid spaced-top-md" id="methodology-grid"></div>
 
                 <div class="table-wrap spaced-top-md">
-                  <table class="data-table" id="payer-county-table">
+                  <table class="data-table" id="provenance-table">
                     <thead>
                       <tr>
-                        <th>County</th>
-                        <th>Health Plan</th>
-                        <th class="num">Listings</th>
-                        <th class="num">NPIs</th>
-                        <th class="num">L3 PECOS</th>
-                        <th class="num">L1 Only</th>
-                        <th class="num">Deact.</th>
-                        <th class="num">OIG</th>
-                        <th class="num">Addr Mismatch</th>
+                        <th>Artifact</th>
+                        <th>Fetched (UTC)</th>
+                        <th class="num">HTTP</th>
+                        <th>SHA-256</th>
+                        <th>Notes</th>
                       </tr>
                     </thead>
-                    <tbody id="payer-county-tbody"></tbody>
+                    <tbody id="provenance-tbody"></tbody>
                   </table>
                 </div>
               </div>
             </details>
 
-            <!-- DRAWER 2: NPI-LEVEL DISCORDANCE EXPLORER -->
-            <details class="disclosure-panel" id="research-explorer-drawer">
+            <!-- DRAWER 4: OPEN ePA DATASETS (CC BY 4.0) & DUCKDB SQL -->
+            <details class="disclosure-panel" id="research-exports-drawer">
               <summary>
-                <span class="disclosure-title">NPI-Level Cross-Payer Discordance &amp; Provenance Explorer</span>
-                <span class="disclosure-hint">Search 2,661 NPIs</span>
-              </summary>
-              <div class="disclosure-body">
-                <div class="toolbar">
-                  <div class="filter-controls wide-controls">
-                    <select id="exp-county-filter" class="input-select" aria-label="Filter by county">
-                      <option value="ALL">Both Counties</option>
-                    </select>
-                    <select id="exp-tier-filter" class="input-select" aria-label="Filter by liveness tier">
-                      <option value="ALL">All Liveness Tiers</option>
-                      <option value="L0">L0 · Deactivated / OIG</option>
-                      <option value="L1">L1 · NPPES-Only</option>
-                      <option value="L2">L2 · Order &amp; Referring</option>
-                      <option value="L3">L3 · PECOS Verified</option>
-                    </select>
-                    <select id="exp-issue-filter" class="input-select" aria-label="Filter by discrepancy">
-                      <option value="ALL">All Public NPIs</option>
-                      <option value="ADDR">Address Conflict</option>
-                      <option value="PHONE">Phone Conflict</option>
-                      <option value="SPEC">Specialty Conflict</option>
-                      <option value="L0_ALERT">Deactivated / OIG LEIE</option>
-                    </select>
-                    <input type="search" id="exp-search" class="input-search" placeholder="Search NPI, name, taxonomy…" aria-label="Search NPIs" />
-                  </div>
-                  <div class="result-count" id="exp-result-count"></div>
-                </div>
-
-                <div class="table-wrap">
-                  <table class="data-table" id="explorer-table">
-                    <thead>
-                      <tr>
-                        <th>NPI</th>
-                        <th>Provider / Taxonomy</th>
-                        <th>County</th>
-                        <th>Liveness</th>
-                        <th class="num">Payers</th>
-                        <th>Signals</th>
-                        <th class="num">Inspect</th>
-                      </tr>
-                    </thead>
-                    <tbody id="explorer-tbody"></tbody>
-                  </table>
-                </div>
-              </div>
-            </details>
-
-            <!-- DRAWER 3: PY2027 ACA QHP MR-PUF COVERAGE -->
-            <details class="disclosure-panel">
-              <summary>
-                <span class="disclosure-title">CMS PY2027 ACA Exchange Machine-Readable URL PUF Coverage</span>
-                <span class="disclosure-hint">FFE States</span>
-              </summary>
-              <div class="disclosure-body">
-                <p class="disclosure-lead" id="qhp-subtitle"></p>
-                <div id="qhp-chart-container" class="svg-chart-wrap"></div>
-              </div>
-            </details>
-
-            <!-- DRAWER 4: OPEN DATA DOWNLOADS & DUCKDB SQL -->
-            <details class="disclosure-panel">
-              <summary>
-                <span class="disclosure-title">Open Data Downloads (Parquet / CSV) &amp; DuckDB SQL Recipes</span>
+                <span class="disclosure-title">Open ePA Datasets (CC BY 4.0) &amp; DuckDB SQL Recipes</span>
                 <span class="disclosure-hint">CC BY 4.0</span>
               </summary>
               <div class="disclosure-body">
@@ -684,32 +636,6 @@
                     </div>
                     <pre class="code-block"><code id="duckdb-sql-code"></code></pre>
                   </div>
-                </div>
-              </div>
-            </details>
-
-            <!-- DRAWER 5: METHODOLOGY & SHA-256 PROVENANCE -->
-            <details class="disclosure-panel">
-              <summary>
-                <span class="disclosure-title">Classification Rubrics, Methodology &amp; SHA-256 Provenance Manifest</span>
-                <span class="disclosure-hint" id="prov-count-hint">120 Artifacts</span>
-              </summary>
-              <div class="disclosure-body">
-                <div class="methodology-grid" id="methodology-grid"></div>
-
-                <div class="table-wrap spaced-top-md">
-                  <table class="data-table" id="provenance-table">
-                    <thead>
-                      <tr>
-                        <th>Artifact</th>
-                        <th>Fetched (UTC)</th>
-                        <th class="num">HTTP</th>
-                        <th>SHA-256</th>
-                        <th>Notes</th>
-                      </tr>
-                    </thead>
-                    <tbody id="provenance-tbody"></tbody>
-                  </table>
                 </div>
               </div>
             </details>
@@ -763,6 +689,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=22" defer></script>
+  <script src="app.js?v=23" defer></script>
 </body>
 </html>

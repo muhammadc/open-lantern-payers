@@ -2532,282 +2532,124 @@
       )
       .join("");
 
-    // PY2027 QHP MR-PUF interactive SVG bar chart
-    const qhp = state.data.federal_context.qhp_mr_puf_by_state || [];
-    const topQhp = [...qhp].sort((a, b) => b.unique_issuers - a.unique_issuers).slice(0, 14);
-    $("#qhp-subtitle").textContent = `CMS PY2027 Exchange Machine-Readable URL PUF tracks ${fmtInt(
-      state.data.federal_context.qhp_mr_puf_py2027_rows
-    )} issuer records across ${state.data.federal_context.qhp_mr_puf_states_count} FFE states (showing top 14 states by unique QHP issuers).`;
-
-    if (topQhp.length) {
-      const maxVal = Math.max(...topQhp.map((d) => d.unique_issuers), 1);
-      const barH = 22;
-      const gap = 10;
-      const plotX = 48;
-      const plotW = 430;
-      const svgH = topQhp.length * (barH + gap) + 28;
-      const ticks = [0, Math.round(maxVal / 2), maxVal];
-      const grid = ticks
-        .map((t) => {
-          const x = plotX + (t / maxVal) * plotW;
-          return `<line x1="${x}" y1="6" x2="${x}" y2="${svgH - 20}" stroke="var(--chart-grid)" stroke-width="1" />
-                  <text x="${x}" y="${svgH - 4}" text-anchor="middle" fill="var(--ink-tertiary)" font-size="10.5" font-family="var(--font-mono)">${t}</text>`;
-        })
-        .join("");
-      const bars = topQhp
-        .map((d, idx) => {
-          const y = 10 + idx * (barH + gap);
-          const w = Math.max(8, Math.round((d.unique_issuers / maxVal) * plotW));
-          const pct = d.issuer_records ? ((100 * d.with_mr_url) / d.issuer_records).toFixed(0) : "0";
-          return `
-            <text x="${plotX - 10}" y="${y + 15}" text-anchor="end" fill="var(--ink)" font-size="12" font-family="var(--font-mono)" font-weight="600">${esc(d.state)}</text>
-            <rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${y}" width="${w}" height="${barH}" rx="3" fill="var(--chart-primary)"
-              data-tip-title="${esc(stateNameFor(d.state))} (${esc(d.state)})"
-              data-tip-body="${d.unique_issuers} unique QHP issuers · ${d.with_mr_url}/${d.issuer_records} records with MR URL (${pct}%)" />
-            <text x="${plotX + w + 10}" y="${y + 15}" fill="var(--ink-secondary)" font-size="11.5" font-family="var(--font-mono)">${d.unique_issuers} issuers (${d.with_mr_url}/${d.issuer_records} MR URLs)</text>
-          `;
-        })
-        .join("");
-      const qhpContainer = $("#qhp-chart-container");
-      qhpContainer.innerHTML = `<svg viewBox="0 0 700 ${svgH}" width="100%" role="img" aria-label="PY2027 QHP MR-PUF issuer counts by state">${grid}${bars}</svg>`;
-      bindSvgTooltips(qhpContainer);
-    }
   }
 
-  /* View 3: Research & 2-County Audit */
-  function renderCounties() {
-    const cfg = state.data.counties_config;
-    const tri = state.data.county_audit.triangulation;
-    const fed = state.data.federal_context;
+  /* View 3 Drawer 2: Intermediary Hubs & Delegated UM Vendor Landscape */
+  function renderResearchHubsAndUm() {
+    const hubsEl = $("#research-hubs-landscape");
+    const umGrid = $("#research-um-grid");
+    const hintEl = $("#hubs-um-hint");
+    if (!hubsEl || !umGrid || !state.data) return;
 
-    $("#county-rationale").textContent = cfg.selection_rationale;
+    const hubsSum = state.data.hubs_summary || {};
+    const av = (hubsSum.hubs || []).find((h) => h.hub_id === "availity") || null;
+    const partners = hubsSum.partner_gated_intermediaries || [];
 
-    $("#county-compare-grid").innerHTML = tri.measured_counties
-      .map((c) => {
-        const meta = cfg.counties.find((x) => x.county_id === c.county_id) || {};
-        return `
-        <div class="inner-card">
-          <div class="county-card-head">
-            <div>
-              <h3>${esc(c.county_name)}, FL</h3>
-              <div class="payer-seg-sub">FIPS ${esc(c.fips)} · ${esc(c.classification)} · ZIPs: ${esc((meta.zips || []).join(", "))}</div>
-            </div>
-            <span class="badge ${c.county_id.includes("hendry") ? "badge-a2" : "badge-a3"}">${c.county_id.includes("hendry") ? "Rural HPSA" : "Urban Metro"}</span>
+    if (av) {
+      const avPayers = av.payers || [];
+      const paCnt = avPayers.filter((p) => p.prior_auth).length;
+      const prvCnt = avPayers.filter((p) => p.provider_access).length;
+      const p2pCnt = avPayers.filter((p) => p.payer_to_payer).length;
+      hubsEl.innerHTML = `
+        <div class="hub-meta-strip">
+          <div class="hub-meta-cell">
+            <div class="hub-meta-label">Availity Production Gateway</div>
+            <div class="hub-meta-val">${esc(av.production_gateway_url || "https://api.availity.com")}</div>
           </div>
-          <div class="county-stat-grid">
-            <div class="kv-item">
-              <div class="kv-k">Unique NPIs / Listings</div>
-              <div class="kv-v">${fmtInt(c.unique_npis)} / ${fmtInt(c.total_listings)}</div>
-            </div>
-            <div class="kv-item">
-              <div class="kv-k">Multi-Payer Overlap (&ge;2)</div>
-              <div class="kv-v">${fmtInt(c.multi_payer_npis)} NPIs</div>
-            </div>
-            <div class="kv-item">
-              <div class="kv-k">Deactivated / OIG LEIE</div>
-              <div class="kv-v">${fmtInt(c.deactivated_npis_in_network)} deact · ${fmtInt(c.oig_excluded_npis_in_network)} OIG</div>
-            </div>
-            <div class="kv-item">
-              <div class="kv-k">L1 NPPES-Only Share</div>
-              <div class="kv-v">${c.unique_npis ? ((100 * c.liveness_breakdown.L1) / c.unique_npis).toFixed(1) : "0.0"}% (${fmtInt(c.liveness_breakdown.L1)})</div>
-            </div>
-            <div class="kv-item">
-              <div class="kv-k">Cross-Payer Addr Conflict</div>
-              <div class="kv-v">${c.address_discordance_pct_of_multipayer}% (${fmtInt(c.address_discordant_npis)})</div>
-            </div>
-            <div class="kv-item">
-              <div class="kv-k">Cross-Payer Phone Conflict</div>
-              <div class="kv-v">${c.phone_discordance_pct_of_multipayer}% (${fmtInt(c.phone_discordant_npis)})</div>
-            </div>
-            <div class="kv-item">
-              <div class="kv-k">NPPES Location Mismatch</div>
-              <div class="kv-v">${c.nppes_location_mismatch_pct}% (${fmtInt(c.nppes_location_mismatch_npis)})</div>
-            </div>
-            <div class="kv-item">
-              <div class="kv-k">Any Discrepancy Flag</div>
-              <div class="kv-v">${c.any_discrepancy_pct}% (${fmtInt(c.any_discrepancy_npis)})</div>
-            </div>
+          <div class="hub-meta-cell">
+            <div class="hub-meta-label">Production IP Whitelist</div>
+            <div class="hub-meta-val">${esc(av.production_ip_status || "To be determined")}</div>
           </div>
+          <div class="hub-meta-cell">
+            <div class="hub-meta-label">Availity Listed Payers</div>
+            <div class="hub-meta-val">${avPayers.length} total (${paCnt} PA · ${prvCnt} Prov · ${p2pCnt} P2P)</div>
+          </div>
+          <div class="hub-meta-cell">
+            <div class="hub-meta-label">Companion Guide</div>
+            <div class="hub-meta-val">v${esc(av.companion_guide_version || "—")} · ${esc(av.as_of_label || "Live")}</div>
+          </div>
+        </div>
+        <div class="hub-partners-grid spaced-top-sm">
+          ${partners
+            .map(
+              (pt) => `
+            <div class="hub-partner-card">
+              <div class="hub-partner-head">
+                <strong>${esc(pt.name)}</strong>
+                <span class="badge badge-a2">${esc(pt.access_model || "Partner-Gated")}</span>
+              </div>
+              <p>${esc(pt.summary || pt.notes || "")}</p>
+            </div>`
+            )
+            .join("")}
         </div>
       `;
-      })
-      .join("");
-
-    // Interactive SVG Comparison Chart with Muted Gridlines & CMS 45-52% Reference Band
-    const metrics = [
-      { label: "Any Discrepancy", key: "any_discrepancy_pct", nKey: "any_discrepancy_npis", dKey: "unique_npis" },
-      { label: "NPPES Addr Mismatch", key: "nppes_location_mismatch_pct", nKey: "nppes_location_mismatch_npis", dKey: "unique_npis" },
-      { label: "Cross-Payer Addr", key: "address_discordance_pct_of_multipayer", nKey: "address_discordant_npis", dKey: "multi_payer_npis" },
-      { label: "Cross-Payer Phone", key: "phone_discordance_pct_of_multipayer", nKey: "phone_discordant_npis", dKey: "multi_payer_npis" },
-    ];
-    const cUrban = tri.measured_counties[0];
-    const cRural = tri.measured_counties[1];
-    const plotX = 160;
-    const plotW = 350;
-    const bandX1 = plotX + (45.1 / 100) * plotW;
-    const bandW = ((52.2 - 45.1) / 100) * plotW;
-    const rowH = 54;
-    const topPad = 32;
-    const svgH = topPad + metrics.length * rowH + 26;
-    const ticks = [0, 25, 50, 75, 100];
-
-    const gridSvg = ticks
-      .map((t) => {
-        const x = plotX + (t / 100) * plotW;
-        return `
-          <line x1="${x}" y1="${topPad - 8}" x2="${x}" y2="${svgH - 22}" stroke="var(--chart-grid)" stroke-width="1" />
-          <text x="${x}" y="${svgH - 6}" text-anchor="middle" fill="var(--ink-tertiary)" font-size="10.5" font-family="var(--font-mono)">${t}%</text>
-        `;
-      })
-      .join("");
-
-    const rowsSvg = metrics
-      .map((m, i) => {
-        const y = topPad + i * rowH;
-        const vU = cUrban ? Number(cUrban[m.key] || 0) : 0;
-        const vR = cRural ? Number(cRural[m.key] || 0) : 0;
-        const wU = Math.max(3, (vU / 100) * plotW);
-        const wR = Math.max(3, (vR / 100) * plotW);
-        const nU = cUrban ? fmtInt(cUrban[m.nKey]) : "0";
-        const dU = cUrban ? fmtInt(cUrban[m.dKey]) : "0";
-        const nR = cRural ? fmtInt(cRural[m.nKey]) : "0";
-        const dR = cRural ? fmtInt(cRural[m.dKey]) : "0";
-        return `
-          <text x="${plotX - 12}" y="${y + 20}" text-anchor="end" fill="var(--ink)" font-size="12" font-weight="500">${esc(m.label)}</text>
-          <rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${y + 2}" width="${wU}" height="14" rx="2.5" fill="var(--chart-primary)"
-            data-tip-title="Miami-Dade (Urban) — ${esc(m.label)}"
-            data-tip-body="${vU.toFixed(1)}% (${nU} of ${dU} audited NPIs)" />
-          <text x="${plotX + wU + 8}" y="${y + 13}" fill="var(--ink)" font-size="11" font-family="var(--font-mono)">${vU.toFixed(1)}% Urban</text>
-          <rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${y + 20}" width="${wR}" height="14" rx="2.5" fill="var(--chart-secondary)"
-            data-tip-title="Hendry County (Rural HPSA) — ${esc(m.label)}"
-            data-tip-body="${vR.toFixed(1)}% (${nR} of ${dR} audited NPIs)" />
-          <text x="${plotX + wR + 8}" y="${y + 31}" fill="var(--ink-secondary)" font-size="11" font-family="var(--font-mono)">${vR.toFixed(1)}% Rural</text>
-        `;
-      })
-      .join("");
-
-    const countyChart = $("#county-svg-chart");
-    countyChart.innerHTML = `
-      <svg viewBox="0 0 620 ${svgH}" width="100%" role="img" aria-label="Urban vs Rural directory discrepancy comparison with CMS 45-52% benchmark band">
-        ${gridSvg}
-        <rect x="${bandX1}" y="${topPad - 8}" width="${bandW}" height="${svgH - topPad - 14}" fill="var(--chart-band)" opacity="0.85" />
-        <text x="${bandX1 + bandW / 2}" y="15" text-anchor="middle" fill="var(--warn-ink)" font-size="10.5" font-family="var(--font-mono)" font-weight="600">CMS 45–52% Band</text>
-        ${rowsSvg}
-      </svg>
-    `;
-    bindSvgTooltips(countyChart);
-    $("#triangulation-note").textContent = tri.summary_comparison.interpretation;
-
-    // Federal Reconciliation Box
-    const nn = fed.nppes_national;
-    const mdc = fed.cms_missing_digital_contact_official;
-    const pec = fed.pecos_national;
-    const oig = fed.oig_leie;
-    $("#federal-reconciliation-box").innerHTML = `
-      <div class="county-stat-grid" style="margin-top:14px">
-        <div class="kv-item">
-          <div class="kv-k">National NPPES Total / Active</div>
-          <div class="kv-v">${fmtInt(nn.total_npis)} / ${fmtInt(nn.active_npis)}</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-k">CMS Missing Digital (Q3 2026)</div>
-          <div class="kv-v">${fmtInt(mdc.total_rows)} official rows</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-k">PECOS PPEF Active NPIs</div>
-          <div class="kv-v">${fmtInt(pec.ppef_unique_npis)} US (${fmtInt(pec.ppef_state_unique_npis)} FL)</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-k">CMS Order &amp; Referring</div>
-          <div class="kv-v">${fmtInt(pec.order_referring_unique_npis)} US NPIs</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-k">HHS-OIG LEIE Active Excl.</div>
-          <div class="kv-v">${fmtInt(oig.active_excluded_unique_npis)} unique NPIs</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-k">Florida Liveness (L3/L2/L1/L0)</div>
-          <div class="kv-v">${fmtInt(fed.fl_liveness_distribution.L3)} / ${fmtInt(fed.fl_liveness_distribution.L2)} / ${fmtInt(fed.fl_liveness_distribution.L1)} / ${fmtInt(fed.fl_liveness_distribution.L0)}</div>
-        </div>
-      </div>
-      <p class="benchmark-note">${esc(fed.care_compare_note)}</p>
-    `;
-
-    $("#payer-county-tbody").innerHTML = state.data.county_audit.payer_county_breakdown
-      .map(
-        (r) => `
-      <tr>
-        <td>${esc(r.county_id === "hendry-fl" ? "Hendry (Rural HPSA)" : "Miami-Dade (Urban)")}</td>
-        <td class="payer-name-cell">${esc(r.payer_name)}</td>
-        <td class="num mono">${fmtInt(r.total_listings)}</td>
-        <td class="num mono">${fmtInt(r.unique_npis)}</td>
-        <td class="num mono">${fmtInt(r.l3_verified_npis)}</td>
-        <td class="num mono">${fmtInt(r.l1_only_npis)}</td>
-        <td class="num mono">${r.deactivated_npis ? `<span class="badge badge-alert">${r.deactivated_npis}</span>` : "0"}</td>
-        <td class="num mono">${r.oig_excluded_npis ? `<span class="badge badge-alert">${r.oig_excluded_npis}</span>` : "0"}</td>
-        <td class="num mono">${fmtInt(r.nppes_mismatch_npis)}</td>
-      </tr>
-    `
-      )
-      .join("");
-  }
-
-  /* NPI Explorer */
-  function renderExplorer() {
-    const filtered = state.data.explorer_records.filter((r) => {
-      if (state.expCounty !== "ALL" && r.county_id !== state.expCounty) return false;
-      if (state.expTier !== "ALL" && r.liveness_tier !== state.expTier) return false;
-      if (state.expIssue === "ADDR" && !r.has_address_discordance) return false;
-      if (state.expIssue === "PHONE" && !r.has_phone_discordance) return false;
-      if (state.expIssue === "SPEC" && !r.has_specialty_discordance) return false;
-      if (state.expIssue === "L0_ALERT" && !(r.is_deactivated_in_network || r.is_oig_excluded_in_network)) return false;
-      if (state.expSearch) {
-        const q = state.expSearch.toLowerCase();
-        const hay = `${r.npi} ${r.provider_name} ${r.nppes_taxonomy} ${r.payers_listing.join(" ")}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    $("#exp-result-count").textContent = `Showing ${Math.min(filtered.length, 100)} of ${filtered.length} matching public NPIs`;
-    const slice = filtered.slice(0, 100);
-
-    if (!slice.length) {
-      $("#explorer-tbody").innerHTML = `<tr><td colspan="7" class="muted-caption" style="padding:20px">No NPI records match the selected filters.</td></tr>`;
-      return;
     }
 
-    $("#explorer-tbody").innerHTML = slice
-      .map((r) => {
-        const sigs = [];
-        if (r.is_oig_excluded_in_network) sigs.push(`<span class="badge badge-alert">OIG LEIE</span>`);
-        if (r.is_deactivated_in_network) sigs.push(`<span class="badge badge-alert">Deactivated</span>`);
-        if (r.has_address_discordance) sigs.push(`<span class="badge badge-a2">Addr Conflict (${r.distinct_streets})</span>`);
-        if (r.has_phone_discordance) sigs.push(`<span class="badge badge-a2">Phone Conflict (${r.distinct_phones})</span>`);
-        if (r.has_specialty_discordance) sigs.push(`<span class="badge badge-a0">Spec Conflict</span>`);
-        if (!sigs.length) sigs.push(`<span class="badge badge-ok">Aligned</span>`);
-
-        return `
-          <tr class="clickable" data-record-key="${esc(r.record_key)}">
-            <td class="mono">${esc(r.npi)}</td>
-            <td>
-              <div class="payer-name-cell">${esc(r.provider_name || "Unnamed NPI")}</div>
-              <div class="payer-seg-sub">${esc(r.nppes_taxonomy || "Taxonomy not in FL NPPES slice")}</div>
-            </td>
-            <td>${esc(r.county_name)}</td>
-            <td>${livenessBadge(r.liveness_tier)}</td>
-            <td class="num mono">${r.payer_count}</td>
-            <td><div class="pill-grid" style="margin:0">${sigs.join("")}</div></td>
-            <td class="num"><button type="button" class="btn btn-outline btn-sm">Provenance</button></td>
-          </tr>
-        `;
+    const vendorDefs = [
+      { key: "evicore", name: "EviCore (Evernorth)", scope: "Imaging, Cardiology, Radiation Oncology, MSK & Medical Oncology" },
+      { key: "carelon", name: "Carelon Medical Benefits Management", scope: "Radiology, Cardiology, Sleep, Oncology & Post-Acute Care" },
+      { key: "evolent", name: "Evolent / National Imaging Associates (NIA)", scope: "Advanced Imaging, Cardiac, MSK & Oncology Specialty UM" },
+      { key: "turningpoint", name: "TurningPoint Healthcare Solutions", scope: "Musculoskeletal, Orthopedic, Spine & Cardiac Surgery" },
+      { key: "cohere", name: "Cohere Health", scope: "Musculoskeletal, Cardiology & Digital Prior Auth Orchestration" },
+      { key: "optum", name: "Optum Specialty UM / Behavioral", scope: "Behavioral Health, Physical Therapy, Chiropractic & Specialty Care" },
+    ];
+    const payers = state.data.payers || [];
+    const cards = vendorDefs
+      .map((vd) => {
+        const matches = payers.filter((p) => {
+          const txt = String(((p.epa_depth || {}).delegated_um_carveouts) || "").toLowerCase();
+          if (vd.key === "evolent") return txt.includes("evolent") || txt.includes("nia");
+          return txt.includes(vd.key);
+        });
+        return { ...vd, count: matches.length, sample: matches.slice(0, 4).map((m) => m.display_name) };
       })
+      .filter((v) => v.count > 0)
+      .sort((a, b) => b.count - a.count);
+
+    if (hintEl) {
+      hintEl.textContent = `${av ? (av.payers || []).length : 0} Availity Payers · ${partners.length} Partner Hubs · ${cards.length} UM Vendors`;
+    }
+
+    umGrid.innerHTML = cards
+      .map(
+        (v) => `
+      <button type="button" class="um-vendor-card" data-um-query="${esc(v.name.split(" ")[0])}">
+        <div class="um-vendor-head">
+          <strong>${esc(v.name)}</strong>
+          <span class="badge badge-a2">${v.count} ${v.count === 1 ? "plan" : "plans"}</span>
+        </div>
+        <p class="um-vendor-scope">${esc(v.scope)}</p>
+        <div class="um-vendor-sample">${esc(v.sample.join(", "))}${v.count > 4 ? ` +${v.count - 4} more` : ""}</div>
+        <span class="kpi-action-cue">Filter in All Payers →</span>
+      </button>`
+      )
       .join("");
 
-    $$("#explorer-tbody tr.clickable").forEach((tr) => {
-      tr.addEventListener("click", () => {
-        const rec = state.data.explorer_records.find((x) => x.record_key === tr.dataset.recordKey);
-        if (rec) openNpiModal(rec);
+    umGrid.querySelectorAll("[data-um-query]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.umQuery;
+        state.payersScope = "audited";
+        $$(".scope-btn").forEach((b) => {
+          const isAud = b.dataset.payersScope === "audited";
+          b.classList.toggle("active", isAud);
+          b.setAttribute("aria-selected", String(isAud));
+        });
+        const audPanel = $("#payers-audited-panel");
+        const uniPanel = $("#payers-universe-panel");
+        if (audPanel) audPanel.hidden = false;
+        if (uniPanel) uniPanel.hidden = true;
+        state.epaTierFilter = "ALL";
+        state.postureFilter = "ALL";
+        state.epaSearch = q;
+        const searchEl = $("#epa-search");
+        if (searchEl) searchEl.value = q;
+        $$("#epa-tier-filters .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.epaTier === "ALL"));
+        const postureSel = $("#posture-select");
+        if (postureSel) postureSel.value = "ALL";
+        switchView("payers");
+        renderEpaView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
   }
@@ -2839,74 +2681,43 @@
     );
   }
 
-  function openNpiModal(r) {
-    const payerRows = (r.payer_details || [])
-      .map(
-        (pd) => `
-      <tr>
-        <td class="payer-name-cell">${esc(pd.payer_id)}</td>
-        <td class="mono">${esc(pd.street || "—")} ${esc(pd.zip5 || "")}</td>
-        <td class="mono">${esc(pd.phone || "—")}</td>
-        <td>${esc(pd.specialty || "—")}</td>
-        <td class="mono">${esc((pd.artifact_sha256 || "").slice(0, 12))}…</td>
-      </tr>
-    `
-      )
-      .join("");
-
-    openModal(
-      `NPI ${r.npi} — ${r.provider_name || "Public Record"}`,
-      `
-        <div class="dossier-kv">
-          <div class="kv-item">
-            <div class="kv-k">Practice Liveness</div>
-            <div class="kv-v">${esc(r.liveness_tier)} ${r.is_oig_excluded_in_network ? "(OIG LEIE " + esc(r.oig_excl_type) + ")" : ""} ${r.is_deactivated_in_network ? "(NPPES Deactivated)" : ""}</div>
-          </div>
-          <div class="kv-item">
-            <div class="kv-k">NPPES Primary Practice Location</div>
-            <div class="kv-v">${esc(r.nppes_street || "Not in FL slice")} ${esc(r.nppes_city)} ${esc(r.nppes_state)} ${esc(r.nppes_zip5)}</div>
-          </div>
-          <div class="kv-item">
-            <div class="kv-k">NPPES Phone &amp; Last Update</div>
-            <div class="kv-v">${esc(r.nppes_phone || "—")} · Updated ${esc(r.nppes_last_update || "—")}</div>
-          </div>
-          <div class="kv-item">
-            <div class="kv-k">Testbed County</div>
-            <div class="kv-v">${esc(r.county_name)}, FL (${r.payer_count} payers listing)</div>
-          </div>
-        </div>
-
-        <h4>Side-by-Side Payer Plan-Net Listings (USPS Pub 28 &amp; E.164 Normalized)</h4>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Payer</th>
-                <th>Normalized Street &amp; ZIP</th>
-                <th>E.164 Phone</th>
-                <th>Specialty</th>
-                <th>Bundle SHA-256</th>
-              </tr>
-            </thead>
-            <tbody>${payerRows}</tbody>
-          </table>
-        </div>
-
-        <div class="dossier-actions" style="margin-top:16px">
-          <a class="btn btn-primary btn-sm" href="https://npiregistry.cms.hhs.gov/provider-view/${esc(r.npi)}" target="_blank" rel="noopener">Verify on CMS NPPES Registry &rarr;</a>
-          <a class="btn btn-outline btn-sm" href="https://exclusions.oig.hhs.gov/" target="_blank" rel="noopener">Check HHS-OIG LEIE</a>
-        </div>
-      `
-    );
-  }
-
-  /* Open Data, DuckDB SQL & Methodology */
+  /* Open Data, 100-Point Scorecard Rubric, DuckDB SQL & Methodology */
   function renderOpenData() {
     const cfg = state.config || {};
     const h = state.data.headline;
 
+    const resHead = $("#research-heading");
+    if (resHead && cfg.sections && cfg.sections.research && cfg.sections.research.headline) {
+      resHead.textContent = cfg.sections.research.headline;
+    }
+    const resLead = $("#research-lead");
+    if (resLead && cfg.sections && cfg.sections.research && cfg.sections.research.sub) {
+      resLead.textContent = cfg.sections.research.sub;
+    }
+
     const provHint = $("#prov-count-hint");
-    if (provHint) provHint.textContent = `${fmtInt(h.total_provenance_artifacts)} Artifacts`;
+    if (provHint) provHint.textContent = `${fmtInt(h.total_provenance_artifacts)} SHA-256 Artifacts`;
+
+    const rubricBody = $("#scorecard-rubric-tbody");
+    if (rubricBody && state.data.scorecard_rubric) {
+      const totalPts = state.data.scorecard_rubric.reduce((acc, c) => acc + (c.max_pts || 0), 0);
+      rubricBody.innerHTML =
+        state.data.scorecard_rubric
+          .map(
+            (c) => `
+          <tr>
+            <td><span class="badge badge-a0">${esc(c.cat)}</span></td>
+            <td class="payer-name-cell">${esc(c.label)}</td>
+            <td class="num mono">${c.max_pts} pts</td>
+          </tr>`
+          )
+          .join("") +
+        `<tr>
+          <td></td>
+          <td><strong>Total Deterministic Open Lantern Score</strong></td>
+          <td class="num mono"><strong>${totalPts} pts</strong></td>
+        </tr>`;
+    }
 
     const sqlCode = $("#duckdb-sql-code");
     if (sqlCode && cfg.methodology && cfg.methodology.duckdbSql) {
@@ -2918,30 +2729,31 @@
       const postureList = (cfg.methodology.postureRubric || [])
         .map((r) => `<li><strong>${esc(r.code)} (${esc(r.label)}):</strong> ${esc(r.desc)}</li>`)
         .join("");
-      const livenessList = (cfg.methodology.livenessRubric || [])
-        .map((r) => `<li><strong>${esc(r.code)} (${esc(r.label)}):</strong> ${esc(r.desc)}</li>`)
-        .join("");
       methGrid.innerHTML = `
         <div class="methodology-col">
           <h4>Plan-Net Access Posture (A0–A3)</h4>
           <ul class="clean-list">${postureList}</ul>
         </div>
         <div class="methodology-col">
-          <h4>Practice Liveness Rubric (L0–L3)</h4>
-          <ul class="clean-list">${livenessList}</ul>
+          <h4>CMS-0057-F Workflow &amp; Hub Verification</h4>
+          <ul class="clean-list">
+            <li><strong>Public Portal Specs:</strong> Verifiable CRD, DTR, or PAS endpoint docs published directly on the payer's developer portal.</li>
+            <li><strong>Hub / EHR / Early Adopter:</strong> Live-scraped Availity CMS-0057-F PA Hub listing, confirmed EHR CRD/PAS rollout, or CMS Early Adopter roster.</li>
+            <li><strong>Delegated UM Carve-Outs:</strong> Documented specialty prior-auth delegation (EviCore, Carelon, Evolent/NIA, TurningPoint).</li>
+          </ul>
         </div>
         <div class="methodology-col">
           <h4>Scope &amp; Provenance</h4>
           <ul class="clean-list">
             <li>Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a>, bringing open, primary-source FHIR telemetry to US health plans.</li>
-            <li>Zero PHI; every endpoint probe and registry snapshot carries a SHA-256 provenance manifest.</li>
-            <li>${esc(state.data.federal_context.care_compare_note)}</li>
+            <li>Zero PHI; every weekly endpoint probe, hub scrape, and CMS registry snapshot carries a SHA-256 provenance manifest.</li>
+            <li>Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).</li>
           </ul>
         </div>
       `;
     }
 
-    $("#exports-tbody").innerHTML = state.data.open_exports
+    $("#exports-tbody").innerHTML = (state.data.open_exports || [])
       .map(
         (e) => `
       <tr>
@@ -2954,14 +2766,14 @@
       )
       .join("");
 
-    $("#provenance-tbody").innerHTML = state.data.provenance_manifest
+    $("#provenance-tbody").innerHTML = (state.data.provenance_manifest || [])
       .map(
         (p) => `
       <tr>
         <td class="mono">${esc(p.artifact_path)}</td>
         <td class="mono">${esc(p.fetched_at_utc)}</td>
         <td class="num mono">${p.http_status ?? "—"}</td>
-        <td class="mono" title="${esc(p.sha256)}">${esc(p.sha256.slice(0, 16))}…</td>
+        <td class="mono" title="${esc(p.sha256)}">${esc((p.sha256 || "").slice(0, 16))}…</td>
         <td>${esc(p.notes || "")}</td>
       </tr>
     `
@@ -3288,15 +3100,6 @@
       });
     });
 
-    // Explorer filters
-    const expCounty = $("#exp-county-filter");
-    if (expCounty) expCounty.addEventListener("change", (e) => { state.expCounty = e.target.value; renderExplorer(); });
-    const expTier = $("#exp-tier-filter");
-    if (expTier) expTier.addEventListener("change", (e) => { state.expTier = e.target.value; renderExplorer(); });
-    const expIssue = $("#exp-issue-filter");
-    if (expIssue) expIssue.addEventListener("change", (e) => { state.expIssue = e.target.value; renderExplorer(); });
-    const expSearch = $("#exp-search");
-    if (expSearch) expSearch.addEventListener("input", (e) => { state.expSearch = e.target.value.trim(); renderExplorer(); });
 
     // Hero & Landing CTA buttons
     const jumpBtn = $("#btn-jump-find-payer");
@@ -3547,15 +3350,6 @@
         state.config.sections.findPayer.defaultState;
       if (defaultSt) state.selectedState = defaultSt;
 
-      const expCounty = $("#exp-county-filter");
-      if (expCounty) {
-        expCounty.innerHTML =
-          `<option value="ALL">Both Florida Counties</option>` +
-          state.data.counties_config.counties
-            .map((c) => `<option value="${esc(c.county_id)}">${esc(c.county_name)}, FL</option>`)
-            .join("");
-      }
-
       // Populate Full Universe State/Territory filter & live Status counts
       const uniStateSel = $("#universe-state-select");
       if (uniStateSel) {
@@ -3598,11 +3392,10 @@
       renderComplianceCountdowns();
       renderReadinessLanding();
       renderResearchFeed();
+      renderResearchHubsAndUm();
       renderMatrix();
       renderEpaView();
       renderUniverseView();
-      renderCounties();
-      renderExplorer();
       renderOpenData();
 
       const initialHash = window.location.hash.replace("#", "");

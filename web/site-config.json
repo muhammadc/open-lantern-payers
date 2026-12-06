@@ -74,13 +74,11 @@
       "matrixDrawerHint": "FHIR R4"
     },
     "research": {
-      "headline": "Rural directories show 80.5% discrepancy rates, well above CMS's 45–52% benchmark",
-      "sub": "Primary-source evidence and technical appendix behind Open Lantern for Payers. Zero PHI. Licensed under CC BY 4.0.",
-      "countyDrawerTitle": "2-County Florida Ground-Truth Directory Audit (Miami-Dade Urban vs. Hendry Rural HPSA)",
-      "explorerDrawerTitle": "NPI-Level Cross-Payer Discordance & Provenance Explorer",
-      "qhpDrawerTitle": "CMS PY2027 ACA Exchange Machine-Readable URL PUF Coverage",
-      "exportsDrawerTitle": "Open Data Downloads (Parquet / CSV) & DuckDB SQL Recipes",
-      "methodologyDrawerTitle": "Classification Rubrics, Methodology & SHA-256 Provenance Manifest"
+      "headline": "What live probes miss: intermediary hubs, EHR rollouts, and delegated UM",
+      "sub": "Primary-source market intelligence, intermediary hub architecture, 100-point scoring methodology, and CC BY 4.0 ePA datasets behind Open Lantern for Payers. Zero PHI.",
+      "hubsUmDrawerTitle": "Intermediary Hubs & Delegated UM Vendor Landscape",
+      "exportsDrawerTitle": "Open ePA Datasets (CC BY 4.0) & DuckDB SQL Recipes",
+      "methodologyDrawerTitle": "100-Point Readiness Rubric, Methodology & SHA-256 Provenance"
     }
   },
   "epaExplainer": {
@@ -128,13 +126,7 @@
       { "code": "A1", "label": "Metadata Only", "desc": "Public /metadata HTTP 200, while unauthenticated resource search returns 401/404/5xx." },
       { "code": "A0", "label": "Gated / Unavail", "desc": "Requires portal registration, OAuth2/API key, or returns HTTP 500/503." }
     ],
-    "livenessRubric": [
-      { "code": "L3", "label": "PECOS Verified", "desc": "Active in NPPES V2 plus enrolled in CMS PECOS PPEF or Reassignment." },
-      { "code": "L2", "label": "Order & Referring", "desc": "Active in NPPES V2 plus CMS Medicare Order & Referring registry." },
-      { "code": "L1", "label": "NPPES-Only", "desc": "Active in NPPES V2 without corroborating Medicare enrollment records." },
-      { "code": "L0", "label": "Deactivated / OIG", "desc": "Deactivated in NPPES or active HHS-OIG LEIE exclusion." }
-    ],
-    "duckdbSql": "-- Rank payers by Access Posture & Plan-Net coverage\nSELECT display_name, access_posture, plannet_resources_declared,\n       metadata_latency_ms\nFROM read_parquet('data/exports/payer_plannet_scorecard.parquet')\nORDER BY access_posture DESC, plannet_resources_declared DESC;\n\n-- Compare urban Miami-Dade vs. rural Hendry cross-payer conflict rates\nSELECT county_name,\n       COUNT(*) AS multi_payer_npis,\n       ROUND(100.0 * AVG(has_address_discordance::INT), 2) AS addr_conflict_pct,\n       ROUND(100.0 * AVG(has_phone_discordance::INT), 2) AS phone_conflict_pct\nFROM read_parquet('data/exports/county_cross_payer_discordance.parquet')\nWHERE payer_count >= 2\nGROUP BY county_name;"
+    "duckdbSql": "-- Top regulated payers lacking public FHIR ePA portal specs\nSELECT display_name, regulated_enrollment, open_lantern_score,\n       availity_prior_auth, live_ehr_signal, delegated_um_carveouts\nFROM read_csv('data/exports/epa_readiness_100_payers.csv')\nWHERE disclosure_tier != 'fhir_documented'\nORDER BY regulated_enrollment DESC\nLIMIT 20;\n\n-- Full 477-org CMS-0057-F universe: Availity PA Hub & Early Adopter coverage\nSELECT audit_tier,\n       COUNT(*) AS orgs,\n       SUM(regulated_enrollment) AS regulated_lives,\n       SUM(CASE WHEN availity_prior_auth THEN 1 ELSE 0 END) AS availity_pa_orgs\nFROM read_parquet('data/exports/cms_0057_payer_universe.parquet')\nGROUP BY audit_tier;"
   },
   "usStates": [
     ["AK", "Alaska", 1, 1], ["ME", "Maine", 12, 1],

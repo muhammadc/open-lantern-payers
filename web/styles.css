@@ -2872,6 +2872,75 @@ body[data-theme="dark"] .surface-card {
   box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
 }
 
+/* Research Drawer 2: Delegated UM Vendor Grid */
+.sub-section-title {
+  margin: 0 0 4px 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.um-vendor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.um-vendor-card {
+  appearance: none;
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.um-vendor-card:hover,
+.um-vendor-card:focus-visible {
+  background: var(--surface);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  outline: none;
+}
+
+.um-vendor-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.um-vendor-scope {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.um-vendor-sample {
+  font-size: 0.74rem;
+  color: var(--ink-tertiary);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .um-vendor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .scroll-stage-section {
   transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 480ms ease;
   will-change: transform, opacity;

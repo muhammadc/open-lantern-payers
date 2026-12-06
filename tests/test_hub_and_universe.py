@@ -87,8 +87,9 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     assert len(ds["payer_universe"]) == uni_sum["total_parent_orgs"]
     assert uni_sum.get("total_plan_aliases", 0) >= 1500, f"Expected >=1500 plan aliases, got {uni_sum.get('total_plan_aliases')}"
     assert uni_sum.get("sma_endpoints_linked", 0) >= 30, f"Expected >=30 SMA endpoints linked, got {uni_sum.get('sma_endpoints_linked')}"
-    assert len(ds["explorer_records"]) >= 100
-    assert len(ds["county_audit"]["triangulation"]["measured_counties"]) == 2
+    export_names = {e["filename"] for e in ds.get("open_exports", [])}
+    assert {"epa_readiness_100_payers.csv", "cms_0057_payer_universe.parquet", "intermediary_hubs_snapshot.json"}.issubset(export_names)
+    assert "county_audit" not in ds and "explorer_records" not in ds, "Legacy Florida payloads should be excluded from web dataset"
 
     # Verify deterministic 100-point scorecard rubric & per-org checks
     rubric = ds.get("scorecard_rubric") or []
