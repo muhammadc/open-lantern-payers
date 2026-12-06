@@ -194,12 +194,12 @@ def run_ui_verification() -> None:
             page.evaluate("document.activeElement && document.activeElement.blur()")
             page.wait_for_timeout(200)
             bg_dark = page.evaluate("getComputedStyle(document.body).backgroundColor")
-            assert bg_dark != bg_light and bg_dark == "rgb(11, 17, 26)", f"Dark mode bg failed: {bg_dark}"
+            assert bg_dark != bg_light and bg_dark == "rgb(10, 19, 32)", f"Dark mode bg failed: {bg_dark}"
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_dark.png"), full_page=False)
             page.click("#btn-theme-toggle")
             page.wait_for_timeout(120)
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
-            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(248, 249, 250)"
+            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(245, 242, 236)"
             ctx.close()
 
             # --- 2. Mobile 390x844 Zero-Overflow Verification ---
