@@ -1886,7 +1886,7 @@
       list = list.filter((p) => p.access_posture === "A3" || p.access_posture === "A2");
     }
 
-    tbody.innerHTML = list.map((p) => renderPayerRow(p, null, false)).join("");
+    tbody.innerHTML = list.map((p) => renderPayerRow(p, null, true)).join("");
     bindPayerTableEvents(tbody);
   }
 
@@ -1938,8 +1938,8 @@
           <thead>
             <tr>
               <th>Health Plan</th>
-              <th>ePA</th>
-              <th>Plan-Net</th>
+              <th>Portal ePA</th>
+              <th class="num">Score</th>
               <th class="num">Watchlist</th>
             </tr>
           </thead>
@@ -1966,7 +1966,7 @@
                     ${hubSub}
                   </td>
                   <td>${wfMiniStrip(wf)}</td>
-                  <td>${postureBadge(p.access_posture)}</td>
+                  <td class="num">${scoreCellHtml(p.open_lantern_score)}</td>
                   <td class="num">
                     <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" data-track-payer="${esc(p.payer_id)}">
                       ${tracked ? "✓" : "+"}

@@ -151,6 +151,7 @@ def run_ui_verification() -> None:
             assert top_rows >= 10, f"Expected >=10 top payer rows, got {top_rows}"
             assert page.locator("#top-payers-tbody svg.harvey-svg").count() == top_rows, "Expected exactly 1 Harvey Ball per payer row"
             assert page.locator("#harvey-legend-bar svg.harvey-svg").count() == 5
+            assert page.locator("#top-payers-tbody .score-num").count() == top_rows, "Expected Score column on Top Payers"
             page.locator("#top-payers-section").scroll_into_view_if_needed()
             page.wait_for_timeout(100)
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01c_top_payers.png"), full_page=False)
@@ -206,6 +207,7 @@ def run_ui_verification() -> None:
             assert page.locator("#find-state-select").input_value() == "NJ", "Expected state dropdown set to NJ"
             nj_text = page.locator("#state-results-wrap").inner_text()
             assert "Horizon Blue Cross Blue Shield of New Jersey" in nj_text and "10 Payers in New Jersey (NJ)" in nj_text
+            assert page.locator("#state-results-tbody .score-num").count() == 10, "Expected Score column on Market Lookup state table"
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01d_default_nj.png"), full_page=False)
 
             # Clicking Horizon BCBS NJ opens drawer with Live Intermediary Hub card (Availity) & regulated enrollment
