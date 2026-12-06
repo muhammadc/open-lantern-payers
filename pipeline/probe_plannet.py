@@ -486,9 +486,9 @@ async def probe_single_payer(client: httpx.AsyncClient, payer: PayerConfig) -> d
     return record
 
 
-async def run_all_probes() -> list[dict[str, Any]]:
+async def run_all_probes(concurrency: int = 20) -> list[dict[str, Any]]:
     payers = load_payers()
-    sem = asyncio.Semaphore(8)
+    sem = asyncio.Semaphore(concurrency)
     timeout = httpx.Timeout(connect=8.0, read=15.0, write=8.0, pool=8.0)
 
     async with httpx.AsyncClient(

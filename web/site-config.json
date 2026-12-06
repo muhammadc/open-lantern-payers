@@ -9,17 +9,17 @@
   },
   "navigation": [
     { "id": "readiness", "label": "ePA Readiness" },
-    { "id": "payers", "label": "All 40 Payers" },
+    { "id": "payers", "label": "All Payers" },
     { "id": "research", "label": "Research & Data" }
   ],
   "hero": {
     "kickerPrefix": "Inspired by",
     "kickerLinkLabel": "ASTP/ONC Lantern",
     "kickerSuffix": "— open FHIR telemetry extended to US health plans",
-    "headlineTemplate": "Only {fhirDocs} of {totalPayers} health plans publish FHIR ePA specs — {hubCount} more announced via hubs",
-    "lead": "Independent, primary-source CMS-0057-F readiness tracking across {totalPayers} US health plans — separating verified public portal specifications from clearinghouse hub listings and bilateral EHR rollouts.",
+    "headlineTemplate": "Only {fhirDocs} of {totalPayers} health plans publish FHIR ePA specs — {hubCount} more tracked via hubs & EHRs",
+    "lead": "Deep technical audits across {totalPayers} major US health plans ({deepSharePct}% of regulated MA & Medicaid MCO lives), backed by a federal registry of {universeTotal} CMS-0057-F parent organizations and live clearinghouse hub telemetry.",
     "primaryCta": "Find your payer",
-    "secondaryCta": "Explore all {totalPayers} payers"
+    "secondaryCta": "Explore {totalPayers} audited & {universeTotal} US payers"
   },
   "heroKpis": [
     {
@@ -29,8 +29,8 @@
     },
     {
       "id": "hub-announced",
-      "label": "Hub / EHR Announced",
-      "context": "Plans on Availity's Prior Auth hub list or in live EHR rollouts (no public spec)."
+      "label": "Hub / EHR / Early Adopter",
+      "context": "Plans on Availity's PA hub, live EHR CRD/PAS rollouts, or CMS Early Adopter roster (no open portal spec)."
     },
     {
       "id": "cpt-lists",
@@ -46,17 +46,17 @@
   "sections": {
     "timeline": {
       "headline": "Three federal milestones govern the shift to FHIR prior authorization",
-      "sub": "CMS-0057-F requires Medicare Advantage, Medicaid, CHIP, and FFM QHP plans to launch medical ePA APIs first; mandatory clinician reporting follows in 2028.",
+      "sub": "CMS-0057-F requires MA and Medicaid/CHIP FFS APIs on Jan 1, 2027, with Medicaid MCOs aligned to 2027 rating periods; mandatory clinician reporting follows in 2028.",
       "drawerTitle": "Regulatory deadlines, CFR citations & exemptions",
       "drawerHint": "CFR & links"
     },
     "overviewViz": {
-      "headline": "Public portal specs lag behind, while 9 plans are announced via intermediary or EHR hubs",
-      "sub": "Toggle between CMS-0057-F prior authorization readiness tiers and live unauthenticated FHIR Plan-Net directory probes across all 40 monitored health plans."
+      "headline": "Public portal specs lag behind while clearinghouse hubs and EHR rollouts advance",
+      "sub": "Toggle between CMS-0057-F ePA readiness tiers, live-scraped Availity & partner-gated intermediary hubs, and live FHIR Plan-Net directory probes."
     },
     "topPayers": {
       "headline": "Major national payers rely on portals, hubs, and delegated UM vendors today",
-      "subTemplate": "{fhirDocs} of {totalPayers} plans publish public FHIR ePA specs, {hubCount} are announced via Availity or EHR hubs, {cptCount} publish FHIR CPT lists, and {openApi} run open Plan-Net APIs. Select any row for the full dossier.",
+      "subTemplate": "{fhirDocs} of {totalPayers} plans publish public FHIR ePA specs, {hubCount} have external hub, EHR, or CMS Early Adopter signals, {cptCount} publish FHIR CPT lists, and {openApi} run open Plan-Net APIs. Select any row for the full dossier.",
       "explainerTitle": "How the 4 mandated CMS-0057-F workflows fit together (CRD · DTR · PAS · Push)",
       "explainerHint": "Workflow guide"
     },
@@ -67,7 +67,7 @@
       "quickStates": ["NJ", "CA", "TX", "FL", "NY", "WA", "MA", "PA"]
     },
     "allPayers": {
-      "headlineTemplate": "All {totalPayers} US health plans — ePA readiness and live FHIR directory telemetry",
+      "headlineTemplate": "US health plans — {totalPayers} deep-audited payers & {universeTotal} CMS-0057-F parent organizations",
       "workflowDrawerTitle": "Reference: The 6 distinct ePA workflows & CMS-0057-F scope",
       "workflowDrawerHint": "Framework",
       "matrixDrawerTitle": "Plan-Net 8-resource & search-parameter conformance matrix",

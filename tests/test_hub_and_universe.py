@@ -1,0 +1,104 @@
+"""Unit & contract tests for intermediary hubs, CMS-0057-F payer universe, and web dataset integrity."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import duckdb
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+HUBS_PATH = REPO_ROOT / "data" / "raw" / "hubs" / "intermediary_hubs_snapshot.json"
+UNIVERSE_JSON_PATH = REPO_ROOT / "data" / "registry" / "cms_0057_payer_universe.json"
+UNIVERSE_PQ_PATH = REPO_ROOT / "web" / "data" / "exports" / "cms_0057_payer_universe.parquet"
+DATASET_PATH = REPO_ROOT / "web" / "data" / "dataset.json"
+RESEARCH_FEED_PATH = REPO_ROOT / "web" / "research-feed.json"
+PORTAL_REPORT_PATH = REPO_ROOT / "data" / "audits" / "portal_audit_report.json"
+
+
+def test_availity_hub_snapshot_contract() -> None:
+    assert HUBS_PATH.exists(), "Missing intermediary_hubs_snapshot.json"
+    assert Path(f"{HUBS_PATH}.meta.json").exists(), "Missing SHA-256 .meta.json sidecar"
+
+    snap = json.loads(HUBS_PATH.read_text(encoding="utf-8"))
+    hubs = snap.get("hubs") or []
+    av = next((h for h in hubs if h.get("hub_id") == "availity"), None)
+    assert av is not None, "Availity hub entry missing"
+    assert av["production_gateway_url"] == "https://api.availity.com"
+    assert av["qa_gateway_url"] == "https://qua.api.availity.com"
+    assert av["companion_guide_version"], "Missing companion guide version"
+
+    payers = av["payers"]
+    assert len(payers) >= 20, f"Expected >= 20 Availity payers, got {len(payers)}"
+    assert av["summary"]["prior_auth_count"] >= 18
+
+    matched_ids = {p["matched_payer_id"] for p in payers if p.get("matched_payer_id")}
+    for expected in ("horizon-bcbsnj", "hcsc", "bcbs-mi", "regence", "oscar-health", "premera-bc"):
+        assert expected in matched_ids, f"Expected Availity match for {expected}"
+
+    partners = snap.get("partner_gated_intermediaries") or []
+    partner_ids = {x["hub_id"] for x in partners}
+    assert {"optum-real", "cohere-health", "ehr-networks"}.issubset(partner_ids)
+
+
+def test_cms_0057_payer_universe_contract() -> None:
+    assert UNIVERSE_JSON_PATH.exists(), "Missing cms_0057_payer_universe.json"
+    assert Path(f"{UNIVERSE_JSON_PATH}.meta.json").exists(), "Missing universe .meta.json sidecar"
+    assert UNIVERSE_PQ_PATH.exists(), "Missing web/data/exports/cms_0057_payer_universe.parquet"
+
+    uni = json.loads(UNIVERSE_JSON_PATH.read_text(encoding="utf-8"))
+    orgs = uni["organizations"]
+    assert 300 <= len(orgs) <= 600, f"Unexpected universe size: {len(orgs)}"
+
+    org_ids = [o["org_id"] for o in orgs]
+    assert len(org_ids) == len(set(org_ids)), "Duplicate org_id detected in payer universe"
+
+    deep = [o for o in orgs if o["audit_tier"] == "deep_audited"]
+    assert len(deep) == 40, f"Expected all 40 deep-audited payers linked, got {len(deep)}"
+
+    ffs = [o for o in orgs if o["medicaid_ffs_agency"]]
+    assert len(ffs) == 56, f"Expected 56 state/territory Medicaid FFS agencies, got {len(ffs)}"
+
+    # Verify Centene and Molina are cleanly separated and ranked at the top
+    by_id = {o["org_id"]: o for o in orgs}
+    assert by_id["unitedhealth-group"]["regulated_enrollment"] > 10_000_000
+    assert by_id["centene"]["regulated_enrollment"] > 10_000_000
+    assert by_id["molina-healthcare"]["regulated_enrollment"] > 3_500_000
+    assert by_id["hcsc"]["availity_prior_auth"] is True
+    assert by_id["horizon-bcbs-of-new-jersey"]["availity_prior_auth"] is True
+
+    # Verify Parquet file is readable via DuckDB and matches JSON row count
+    con = duckdb.connect(":memory:")
+    pq_count = con.execute(f"SELECT COUNT(*) FROM read_parquet('{UNIVERSE_PQ_PATH.as_posix()}')").fetchone()[0]
+    con.close()
+    assert pq_count == len(orgs)
+
+
+def test_web_dataset_and_research_feed_integrity() -> None:
+    ds = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
+    assert len(ds["payers"]) == 40
+    for p in ds["payers"]:
+        assert "epa_depth" in p and p["epa_depth"], f"Missing epa_depth on {p['payer_id']}"
+        assert "intermediary_hubs" in p
+
+    assert "hubs_summary" in ds and len(ds["hubs_summary"]["hubs"]) >= 1
+    assert "universe_summary" in ds
+    assert len(ds["payer_universe"]) == ds["universe_summary"]["summary"]["total_parent_orgs"]
+    assert len(ds["explorer_records"]) >= 100
+    assert len(ds["county_audit"]["triangulation"]["measured_counties"]) == 2
+
+    # Verify every payerId referenced in research-feed.json exists in dataset.json
+    rf = json.loads(RESEARCH_FEED_PATH.read_text(encoding="utf-8"))
+    valid_ids = {p["payer_id"] for p in ds["payers"]}
+    for pid in rf.get("announcedPriorAuthSignals", {}):
+        assert pid in valid_ids, f"Unknown payer_id in announcedPriorAuthSignals: {pid}"
+    for art in rf.get("articles", []):
+        for pid in art.get("payerIds", []):
+            assert pid in valid_ids, f"Unknown payer_id '{pid}' in article {art['id']}"
+
+
+def test_portal_audit_report_contract() -> None:
+    assert PORTAL_REPORT_PATH.exists(), "Missing portal_audit_report.json"
+    rep = json.loads(PORTAL_REPORT_PATH.read_text(encoding="utf-8"))
+    assert rep["total_portals"] == 40
+    assert rep["http_200_count"] >= 20

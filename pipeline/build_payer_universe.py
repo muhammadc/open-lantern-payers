@@ -1,0 +1,900 @@
+"""Build the canonical ~365-entity CMS-0057-F regulated US parent payer universe.
+
+Combines four authoritative federal/public registries at $0 LLM cost:
+  1. CMS Monthly Enrollment by Contract (Medicare Advantage / Part D parent orgs)
+  2. Medicaid.gov Managed Care Enrollment by Program & Plan (Table 4 MCO parent orgs)
+  3. CMS PY2027 QHP Machine-Readable URL PUF (FFM QHP issuers + MR JSON URLs)
+  4. Canonical 56 State & Territory Medicaid / CHIP FFS Agencies
+
+Links each parent organization against:
+  - Open Lantern Deep-Audited Core (config/payers.json, 40 health plans)
+  - Live-scraped Availity CMS-0057-F Payer List (data/raw/hubs/intermediary_hubs_snapshot.json)
+  - Verifiable CMS Health Technology Ecosystem ePA Early Adopters & Epic Live CRD signals
+
+Outputs:
+  - data/registry/cms_0057_payer_universe.json (+ .meta.json)
+  - data/registry/cms_0057_payer_universe.parquet (ZSTD)
+  - web/data/exports/cms_0057_payer_universe.parquet (for CC BY 4.0 download)
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import re
+import zipfile
+from pathlib import Path
+from typing import Any
+
+import duckdb
+import httpx
+import openpyxl
+
+from pipeline.common import (
+    CONFIG_DIR,
+    DATA_DIR,
+    USER_AGENT,
+    WEB_DATA_DIR,
+    load_payers,
+    stream_download_with_meta,
+    utc_now_iso,
+    write_artifact_with_meta,
+)
+
+RAW_REGISTRY_DIR = DATA_DIR / "raw" / "registry"
+REGISTRY_DIR = DATA_DIR / "registry"
+HUBS_SNAPSHOT_PATH = DATA_DIR / "raw" / "hubs" / "intermediary_hubs_snapshot.json"
+
+CMS_MA_INDEX_URL = (
+    "https://www.cms.gov/data-research/statistics-trends-and-reports/"
+    "medicare-advantagepart-d-contract-and-enrollment-data/monthly-enrollment-contract"
+)
+CMS_MA_FALLBACK_ZIP = "https://www.cms.gov/files/zip/monthly-enrollment-contract-november-2026.zip"
+
+MEDICAID_METASTORE_URL = "https://data.medicaid.gov/api/1/metastore/schemas/dataset/items"
+MEDICAID_MCO_DATASET_ID = "0bef7b8a-c663-5b14-9a46-0b5c2b86b0fe"
+MEDICAID_MCO_FALLBACK_CSV = (
+    "https://download.medicaid.gov/data/managed-care-enrollment-by-program-and-plan2024-table4.csv"
+)
+
+CMS_QHP_MR_PUF_URL = "https://data.healthcare.gov/datafile/py2027/machine_readable_PUF.xlsx"
+
+STATE_NAME_TO_ABBR: dict[str, str] = {
+    "alabama": "AL", "alaska": "AK", "arizona": "AZ", "arkansas": "AR",
+    "california": "CA", "colorado": "CO", "connecticut": "CT", "delaware": "DE",
+    "district of columbia": "DC", "florida": "FL", "georgia": "GA", "hawaii": "HI",
+    "idaho": "ID", "illinois": "IL", "indiana": "IN", "iowa": "IA",
+    "kansas": "KS", "kentucky": "KY", "louisiana": "LA", "maine": "ME",
+    "maryland": "MD", "massachusetts": "MA", "michigan": "MI", "minnesota": "MN",
+    "mississippi": "MS", "missouri": "MO", "montana": "MT", "nebraska": "NE",
+    "nevada": "NV", "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM",
+    "new york": "NY", "north carolina": "NC", "north dakota": "ND", "ohio": "OH",
+    "oklahoma": "OK", "oregon": "OR", "pennsylvania": "PA", "rhode island": "RI",
+    "south carolina": "SC", "south dakota": "SD", "tennessee": "TN", "texas": "TX",
+    "utah": "UT", "vermont": "VT", "virginia": "VA", "washington": "WA",
+    "west virginia": "WV", "wisconsin": "WI", "wyoming": "WY",
+    "puerto rico": "PR", "guam": "GU", "american samoa": "AS",
+    "u.s. virgin islands": "VI", "virgin islands": "VI",
+    "northern mariana islands": "MP",
+}
+
+# Verified external execution signals (strictly separated from public portal specs)
+CMS_EARLY_ADOPTER_SLUGS: set[str] = {
+    "unitedhealth-group",
+    "cvs-health-aetna",
+    "humana",
+    "elevance-health",
+    "the-cigna-group",
+    "highmark-health",
+    "blue-shield-of-california",
+    "horizon-bcbs-of-new-jersey",
+    "cambia-health-solutions",
+    "summacare",
+}
+
+LIVE_EHR_SIGNALS: dict[str, str] = {
+    "unitedhealth-group": "Epic CRD Live (Aug 2026)",
+    "cvs-health-aetna": "Epic CRD Live (Aug 2026)",
+    "network-health": "Epic CRD Live (Aug 2026)",
+    "humana": "athenahealth / Availity Live (Nov 2026)",
+}
+
+# Canonical parent organization roll-up rules: (regex_pattern, canonical_slug, canonical_name, matched_payer_id)
+CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
+    (r"\bunitedhealth|\bunited\s*health\s*care|\buhc\b|\boptum\b|\boxford\s+health|\bpreferred\s+care\s+partners|\bmedica\s+healthcare\s+plans.*florida", "unitedhealth-group", "UnitedHealth Group (UnitedHealthcare)", "uhc-optum"),
+    (r"\bhumana\b", "humana", "Humana Inc.", "humana"),
+    (r"\bcvs\s+health|\baetna\b|\bmeritain|\bsilver\s*script", "cvs-health-aetna", "CVS Health (Aetna)", "aetna"),
+    (r"\belevance\b|\banthem\b|\bamerigroup|\bwellpoint|\bsimply\s+healthcare|\bblue\s*cross\s+of\s+california|\bempire\s+healthchoice|\bhealthy\s+blue.*(?:louisiana|missouri|nebraska|north\s+carolina|south\s+carolina)", "elevance-health", "Elevance Health (Anthem / Wellpoint)", "elevance-anthem"),
+    (r"\bcentene\b|\bwellcare\b|\bambetter\b|\bhealth\s+net\b|\bsunshine\s+state\s+health|\bpeach\s+state|\bsuperior\s+healthplan|\bbuckeye\s+community|\bfidelis\s+care|\bcalviva\b", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
+    (r"\bkaiser\s+foundation|\bkaiser\s+permanente", "kaiser-permanente", "Kaiser Foundation Health Plan (Kaiser Permanente)", "kaiser-permanente"),
+    (r"\bmolina\b", "molina-healthcare", "Molina Healthcare Inc.", "molina"),
+    (r"\bhealth\s*care\s+service\s+corp|\bhcsc\b|\bbcbs\s+(?:il|tx|ok|nm|mt)\b|\bblue\s+cross.*(?:illinois|texas|oklahoma|new\s+mexico|montana)", "hcsc", "Health Care Service Corporation (HCSC — BCBS IL/TX/OK/NM/MT)", "hcsc"),
+    (r"\bcigna\b|\bhealthspring", "the-cigna-group", "The Cigna Group (Cigna Healthcare)", "cigna"),
+    (r"\bguidewell\b|\bflorida\s+blue|\bblue\s+cross.*florida", "guidewell-florida-blue", "GuideWell Mutual Holding Corp. (Florida Blue)", "florida-blue"),
+    (r"\bhighmark\b", "highmark-health", "Highmark Health (BCBS PA/DE/WV/NY)", "highmark"),
+    (r"\bindependence\s+health\s+group|\bindependence\s+blue\s+cross|\bamerihealth\s+caritas|\bkeystone\s+health\s+plan\s+east", "independence-health-group", "Independence Health Group (IBX / AmeriHealth)", "ibx"),
+    (r"\bblue\s+cross.*michigan|\bbcbs\s+michigan|\bbcbsm\b", "bcbs-michigan", "Blue Cross Blue Shield of Michigan", "bcbs-mi"),
+    (r"\bhorizon\s+healthcare|\bhorizon\s+blue|\bbraven\s+health|\bbcbs\s+new\s+jersey", "horizon-bcbs-of-new-jersey", "Horizon BCBS of New Jersey (Braven Health)", "horizon-bcbsnj"),
+    (r"\bcalifornia\s+physicians|\bblue\s+shield\s+of\s+california", "blue-shield-of-california", "California Physicians' Service (Blue Shield of CA)", "blue-shield-ca"),
+    (r"\bcarefirst\b", "carefirst", "CareFirst Inc. (BCBS MD/DC/VA)", "carefirst"),
+    (r"\bcaresource\b", "caresource", "CareSource Management Group", "caresource"),
+    (r"\bupmc\b|\buniversity\s+of\s+pittsburgh\s+medical", "upmc-health-plan", "UPMC Health Plan", "upmc-health-plan"),
+    (r"\bblue\s+cross.*north\s+carolina|\bbcbs\s*nc\b|\bblue\s+cross\s+nc", "bcbs-north-carolina", "Blue Cross and Blue Shield of North Carolina", "bcbs-nc"),
+    (r"\bblue\s+cross.*minnesota|\bstella\s+health|\bbcbs\s+minnesota|\baware\s+integrated", "bcbs-minnesota", "Blue Cross and Blue Shield of Minnesota (Stella Health)", "bcbs-mn"),
+    (r"\bblue\s+cross.*massachusetts|\bbcbs\s+massachusetts", "bcbs-massachusetts", "Blue Cross Blue Shield of Massachusetts", "bcbs-ma"),
+    (r"\bblue\s+cross.*alabama|\bbcbs\s+alabama", "bcbs-alabama", "Blue Cross and Blue Shield of Alabama", "bcbs-al"),
+    (r"\bblue\s*cross.*tennessee|\bbcbs\s+tennessee|\bbluecare\s+tennessee", "bcbs-tennessee", "BlueCross BlueShield of Tennessee", "bcbs-tn"),
+    (r"\bblue\s*cross.*south\s+carolina|\bbcbs\s+south\s+carolina|\bbluechoice\s+healthplan", "bcbs-south-carolina", "BlueCross BlueShield of South Carolina", "bcbs-sc"),
+    (r"\bblue\s+cross.*louisiana|\blouisiana\s+blue|\bhmo\s+louisiana", "bcbs-louisiana", "Blue Cross and Blue Shield of Louisiana (Louisiana Blue)", "bcbs-la"),
+    (r"\bblue\s+cross.*arizona|\baz\s+blue|\bbcbs\s+arizona", "bcbs-arizona", "Blue Cross Blue Shield of Arizona (AZ Blue)", "bcbs-az"),
+    (r"\bcapital\s+blue\s*cross", "capital-blue-cross", "Capital Blue Cross", "capital-bc"),
+    (r"\bcambia\b|\bregence\b|\basuris\b|\bbridgespan\b", "cambia-health-solutions", "Cambia Health Solutions (Regence BCBS)", "regence"),
+    (r"\bpremera\b|\blifewise\b", "premera-blue-cross", "Premera Blue Cross", "premera-bc"),
+    (r"\bdevoted\s+health", "devoted-health", "Devoted Health Inc.", "devoted-health"),
+    (r"\bchristus\s+health", "christus-health-plan", "CHRISTUS Health Plan", "christus-health-plan"),
+    (r"\bst\.?\s*luke'?s\s+health\s+(?:plan|system)", "st-lukes-health-plan", "St. Luke's Health Plan", "st-lukes-health-plan"),
+    (r"\boscar\b", "oscar-health", "Oscar Health Inc.", "oscar-health"),
+    (r"\bexcellus\b|\blifetime\s+healthcare", "lifetime-healthcare-excellus", "The Lifetime Healthcare Companies (Excellus BCBS)", "excellus-bcbs"),
+    (r"\bhealthpartners\b", "healthpartners", "HealthPartners Inc.", "healthpartners"),
+    (r"\bintermountain\b|\bselect\s*health\b", "intermountain-selecthealth", "Intermountain Health (Select Health)", "selecthealth"),
+    (r"\bcorewell\b|\bpriority\s+health|\bspectrum\s+health", "corewell-priority-health", "Corewell Health (Priority Health)", "priority-health"),
+    (r"\bgeisinger\b|\brisant\s+health", "geisinger-risant-health", "Geisinger / Risant Health", "geisinger"),
+    (r"\bemblemhealth\b|\bhealth\s+insurance\s+plan\s+of\s+greater\s+new\s+york|\bconnecticare\b", "emblemhealth", "EmblemHealth (HIP / GHI / ConnectiCare)", "emblemhealth"),
+    (r"\bpoint32health\b|\bharvard\s+pilgrim|\btufts\s+(?:health|associated)", "point32health", "Point32Health (Harvard Pilgrim / Tufts)", "point32health"),
+    # Notable non-deep-audited national/regional/Availity/Epic payers
+    (r"\bl\.?a\.?\s*care\b|\blocal\s+initiative\s+health\s+authority", "la-care-health-plan", "L.A. Care Health Plan", None),
+    (r"\bnetwork\s+health\b", "network-health", "Network Health", None),
+    (r"\bsummacare\b", "summacare", "SummaCare Inc.", None),
+    (r"\bblue\s+cross\s+of\s+idaho|\bbcbs\s+idaho", "bcbs-idaho", "Blue Cross of Idaho", None),
+    (r"\bblue\s+cross.*kansas\s+city|\bblue\s+kc\b", "blue-kc", "Blue Cross and Blue Shield of Kansas City", None),
+    (r"\bblue\s+cross.*kansas\b(?!\s+city)|\bbcbs\s+kansas\b(?!\s+city)", "bcbs-kansas", "Blue Cross and Blue Shield of Kansas", None),
+    (r"\bblue\s+cross.*nebraska|\bbcbs\s+nebraska", "bcbs-nebraska", "Blue Cross and Blue Shield of Nebraska", None),
+    (r"\bblue\s+cross.*north\s+dakota|\bnoridian\s+mutual|\bbcbs\s+north\s+dakota", "bcbs-north-dakota", "Blue Cross Blue Shield of North Dakota", None),
+    (r"\bblue\s+cross.*vermont|\bbcbs\s+vermont", "bcbs-vermont", "Blue Cross and Blue Shield of Vermont", None),
+    (r"\bblue\s+cross.*wyoming|\bbcbs\s+wyoming", "bcbs-wyoming", "Blue Cross Blue Shield of Wyoming", None),
+    (r"\bblue\s+cross.*rhode\s+island|\bbcbs\s+rhode\s+island", "bcbs-rhode-island", "Blue Cross & Blue Shield of Rhode Island", None),
+    (r"\bwellmark\b", "wellmark-bcbs", "Wellmark Inc. (BCBS IA/SD)", None),
+    (r"\bhawaii\s+medical\s+service|\bhmsa\b", "hmsa-bcbs-hawaii", "Hawaii Medical Service Association (HMSA)", None),
+    (r"\bmedica\s+(?:holding|health|insurance)|\bmedica\b(?!\s+healthcare\s+plans)", "medica-health-plans", "Medica Health Plans", None),
+    (r"\bcommunity\s+first\s+health\s+plans", "community-first-health-plans", "Community First Health Plans", None),
+    (r"\bflorida\s+health\s+care\s+plan", "florida-health-care-plans", "Florida Health Care Plans", None),
+    (r"\btrillium\s+health\s+resources", "trillium-health-resources", "Trillium Health Resources", None),
+    (r"\bhealthfirst\b", "healthfirst-ny", "Healthfirst (NY)", None),
+    (r"\bmetroplus", "metroplus-health", "MetroPlus Health Plan", None),
+    (r"\bscan\s+group|\bscan\s+health", "scan-group", "SCAN Group (SCAN Health Plan)", None),
+    (r"\balignment\s+health", "alignment-healthcare", "Alignment Healthcare", None),
+    (r"\bclover\s+health", "clover-health", "Clover Health", None),
+    (r"\bzing\s+health", "zing-health", "Zing Health", None),
+    (r"\bshared\s+health\s+mississippi|\bmississippi\s+true", "bcbs-mississippi", "Blue Cross & Blue Shield of Mississippi", None),
+    (r"\barkansas\s+blue\s+cross|\busa\s+ble\s+mutual", "arkansas-bcbs", "Arkansas Blue Cross and Blue Shield", None),
+    (r"\bmutual\s+of\s+omaha", "mutual-of-omaha", "Mutual of Omaha", None),
+    (r"\bmedical\s+mutual\s+of\s+ohio", "medical-mutual-of-ohio", "Medical Mutual of Ohio", None),
+    (r"\bsentara\b|\boptima\s+health", "sentara-health-plans", "Sentara Health Plans", None),
+    (r"\bsutter\s+health", "sutter-health-plan", "Sutter Health Plan", None),
+    (r"\bsharp\s+health", "sharp-health-plan", "Sharp Health Plan", None),
+    (r"\bscripps\b", "scripps-health-plan", "Scripps Health Plan", None),
+    (r"\bcaloptima\b", "caloptima-health", "CalOptima Health", None),
+    (r"\binland\s+empire\s+health\s+plan|\biehp\b", "iehp", "Inland Empire Health Plan (IEHP)", None),
+    (r"\bsan\s+francisco\s+health\s+plan", "sfhp", "San Francisco Health Plan", None),
+    (r"\bcentral\s+california\s+alliance", "ccah", "Central California Alliance for Health", None),
+    (r"\bhealth\s+plan\s+of\s+san\s+mateo", "hpsm", "Health Plan of San Mateo", None),
+    (r"\balameda\s+alliance", "alameda-alliance", "Alameda Alliance for Health", None),
+    (r"\bpartnership\s+healthplan", "partnership-healthplan-ca", "Partnership HealthPlan of California", None),
+    (r"\bsanta\s+clara\s+family\s+health", "scfhp", "Santa Clara Family Health Plan", None),
+    (r"\bcommunity\s+health\s+group", "community-health-group-ca", "Community Health Group", None),
+    (r"\bhealth\s+plan\s+of\s+san\s+joaquin", "hpsj", "Health Plan of San Joaquin", None),
+    (r"\bkern\s+health\s+systems|\bkern\s+family\s+health", "kern-health-systems", "Kern Health Systems", None),
+    (r"\bgold\s+coast\s+health\s+plan", "gold-coast-health-plan", "Gold Coast Health Plan", None),
+    (r"\bcontra\s+costa\s+health\s+plan", "contra-costa-health-plan", "Contra Costa Health Plan", None),
+    (r"\bcencal\s+health", "cencal-health", "CenCal Health", None),
+    (r"\bmmm\s+holdings|\bmmm\s+healthcare", "mmm-holdings-pr", "MMM Holdings (Puerto Rico)", None),
+    (r"\btriple[-\s]*s\b", "triple-s-pr", "Triple-S Management (BCBS Puerto Rico)", None),
+    (r"\bmcs\s+(?:life|advantage|healthcare)|medical\s+card\s+system", "mcs-puerto-rico", "Medical Card System (MCS Puerto Rico)", None),
+    (r"\bplan\s+de\s+salud\s+menonita", "menonita-pr", "Plan de Salud Menonita", None),
+    (r"\bpresbyterian\s+healthcare\s+services", "presbyterian-nm", "Presbyterian Healthcare Services", None),
+    (r"\bbanner\s+health", "banner-health", "Banner Health Plans", None),
+    (r"\bquartz\s+health", "quartz-health", "Quartz Health Solutions", None),
+    (r"\bdean\s+health|\bssm\s+health|\bwellfirst", "ssm-dean-health", "SSM Health / Dean Health Plan", None),
+    (r"\bsecurity\s+health\s+plan|\bmarshfield\s+clinic", "security-health-plan", "Security Health Plan (Marshfield Clinic)", None),
+    (r"\bmercycare\b", "mercycare-health", "MercyCare Health Plans", None),
+    (r"\bsanford\s+health\s+plan", "sanford-health-plan", "Sanford Health Plan", None),
+    (r"\bavera\s+health\s+plans", "avera-health-plans", "Avera Health Plans", None),
+    (r"\bfallon\s+(?:community\s+)?health", "fallon-health", "Fallon Health", None),
+    (r"\bmass\s+general\s+brigham\s+health|\ballways\s+health", "mgb-health-plan", "Mass General Brigham Health Plan", None),
+    (r"\bwellsense\b|\bboston\s+medical\s+center\s+health", "wellsense-health-plan", "WellSense Health Plan (BMCHP)", None),
+    (r"\bneighborhood\s+health\s+plan\s+of\s+rhode\s+island", "nhpri", "Neighborhood Health Plan of Rhode Island", None),
+    (r"\bcommonwealth\s+care\s+alliance", "commonwealth-care-alliance", "Commonwealth Care Alliance", None),
+    (r"\bhealthfirst\s+health\s+plans|\bhealth\s+first\s+health\s+plans", "health-first-fl", "Health First Health Plans (FL)", None),
+    (r"\bcapital\s+health\s+plan", "capital-health-plan-fl", "Capital Health Plan (FL)", None),
+    (r"\bavmed\b", "avmed", "AvMed Health Plans", None),
+    (r"\bcommunity\s+health\s+plan\s+of\s+washington|\bcommunity\s+health\s+network\s+of\s+washington", "chpw", "Community Health Plan of Washington", None),
+    (r"\bcoordinated\s+care\b", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
+    (r"\bpacificsource\b", "pacificsource", "PacificSource Health Plans", None),
+    (r"\bcareoregon\b", "careoregon", "CareOregon", None),
+    (r"\bmoda\s+(?:health|partners)", "moda-health", "Moda Health", None),
+    (r"\bprovidence\s+health\s+plan", "providence-health-plan", "Providence Health Plan", None),
+    (r"\bscott\s+and\s+white|\bbaylor\s+scott", "baylor-scott-white-hp", "Baylor Scott & White Health Plan", None),
+    (r"\bcommunity\s+health\s+choice", "community-health-choice-tx", "Community Health Choice (TX)", None),
+    (r"\bparkland\s+community\s+health", "parkland-community-hp", "Parkland Community Health Plan", None),
+    (r"\bdriscoll\s+health\s+plan", "driscoll-health-plan", "Driscoll Health Plan", None),
+    (r"\btexas\s+children'?s\s+health\s+plan", "texas-childrens-hp", "Texas Children's Health Plan", None),
+    (r"\bcook\s+children'?s\s+health\s+plan", "cook-childrens-hp", "Cook Children's Health Plan", None),
+    (r"\bel\s+paso\s+first\s+health", "el-paso-first-hp", "El Paso First Health Plans", None),
+    (r"\bmemorial\s+hermann\s+health\s+plan", "memorial-hermann-hp", "Memorial Hermann Health Plan", None),
+    (r"\bsendero\s+health\s+plans", "sendero-health-plans", "Sendero Health Plans", None),
+    (r"\bfriday\s+health", "friday-health-plans", "Friday Health Plans", None),
+    (r"\bdenver\s+health\s+medical\s+plan", "denver-health-mp", "Denver Health Medical Plan", None),
+    (r"\brockymountain|\brocky\s+mountain\s+health", "unitedhealth-group", "UnitedHealth Group (UnitedHealthcare)", "uhc-optum"),
+    (r"\bmclaren\s+health\s+plan", "mclaren-health-plan", "McLaren Health Plan", None),
+    (r"\bhap\b|\bhealth\s+alliance\s+plan\s+of\s+michigan|\bhenry\s+ford\s+health", "hap-henry-ford", "Henry Ford Health / HAP", None),
+    (r"\bmeridian\s+health\s+plan", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
+    (r"\bparamount\s+(?:advantage|care|health)", "paramount-health-care", "Paramount Health Care", None),
+    (r"\bmedical\s+mutual", "medical-mutual-of-ohio", "Medical Mutual of Ohio", None),
+    (r"\bucare\b", "ucare-mn", "UCare Minnesota", None),
+    (r"\bcountycare\b|\bcook\s+county\s+health", "countycare-il", "CountyCare (Cook County Health)", None),
+    (r"\bhealth\s+alliance\s+medical\s+plans|\bcarle\s+health", "carle-health-alliance", "Carle Health / Health Alliance", None),
+    (r"\biu\s+health\s+plans|\bindiana\s+university\s+health", "iu-health-plans", "Indiana University Health Plans", None),
+    (r"\bmdwise\b", "mdwise", "MDwise (McLaren)", None),
+    (r"\bpassport\s+health\s+plan", "molina-healthcare", "Molina Healthcare Inc.", "molina"),
+    (r"\bmvp\s+health", "mvp-health-care", "MVP Health Care", None),
+    (r"\bindependent\s+health\b", "independent-health-ny", "Independent Health (NY)", None),
+    (r"\bcapital\s+district\s+physicians|\bcdphp\b", "cdphp", "CDPHP (Capital District Physicians' Health Plan)", None),
+    (r"\bvns\s+health|\bvisiting\s+nurse\s+service", "vns-health", "VNS Health", None),
+    (r"\belderplan\b|\bmjhs\b", "elderplan-mjhs", "Elderplan / MJHS", None),
+    (r"\bvillagecare\b", "villagecaremax", "VillageCareMAX", None),
+    (r"\bmagellan\b", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
+    (r"\bcarelon\b", "elevance-health", "Elevance Health (Anthem / Wellpoint)", "elevance-anthem"),
+    (r"\bamerihealth\b", "independence-health-group", "Independence Health Group (IBX / AmeriHealth)", "ibx"),
+    (r"\bjohns\s+hopkins\s+health\s+plans|\bpriority\s+partners", "johns-hopkins-hp", "Johns Hopkins Health Plans", None),
+    (r"\bmedstar\s+family\s+choice", "medstar-family-choice", "MedStar Family Choice", None),
+    (r"\bvirginia\s+premier", "sentara-health-plans", "Sentara Health Plans", None),
+    (r"\bmartin'?s\s+point\s+health", "martins-point-hc", "Martin's Point Health Care", None),
+    (r"\btufts\s+health", "point32health", "Point32Health (Harvard Pilgrim / Tufts)", "point32health"),
+    (r"\bnhp\b|\bneighborhood\s+health\s+plan\s+of\s+ri", "nhpri", "Neighborhood Health Plan of Rhode Island", None),
+    (r"\baloha\s*care\b", "alohacare", "AlohaCare", None),
+    (r"\bohana\s+health", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
+    (r"\bhealth\s+plan\s+of\s+nevada", "unitedhealth-group", "UnitedHealth Group (UnitedHealthcare)", "uhc-optum"),
+    (r"\bprominence\s+health", "prominence-health", "Prominence Health Plan", None),
+    (r"\bmountain\s+health\s+co-?op", "mountain-health-coop", "Mountain Health CO-OP", None),
+    (r"\bcommon\s+ground\s+healthcare", "common-ground-hc", "Common Ground Healthcare Cooperative", None),
+    (r"\bgroup\s+health\s+cooperative\s+of\s+south\s+central\s+wisconsin", "ghc-scw", "Group Health Cooperative of South Central Wisconsin", None),
+    (r"\bchorus\s+community\s+health", "chorus-community-hp", "Chorus Community Health Plans", None),
+    (r"\bmhs\s+health\s+wisconsin", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
+    (r"\bmy\s+choice\s+wisconsin", "molina-healthcare", "Molina Healthcare Inc.", "molina"),
+    (r"\bcommunity\s+care\s+inc", "community-care-wi", "Community Care Inc. (WI)", None),
+    (r"\binclusa\b|\blakeland\s+care", "inclusa-wi", "Inclusa / My Choice Family Care", None),
+    (r"\bcare\s+wisconsin", "molina-healthcare", "Molina Healthcare Inc.", "molina"),
+    (r"\bcobalt\b", "cobalt-health", "Cobalt", None),
+    (r"\bemergient\b", "emergient", "Emergient", None),
+    (r"\bhealth\s+management\s+administrators", "health-management-administrators", "Health Management Administrators", None),
+]
+
+COMPILED_PARENT_RULES = [
+    (re.compile(pat, re.I), slug, name, pid) for pat, slug, name, pid in CANONICAL_PARENT_RULES
+]
+
+
+def _slugify(name: str) -> str:
+    s = name.lower().strip()
+    s = re.sub(r"\b(inc\.?|llc\.?|corp\.?|corporation|company|co\.?|ltd\.?|l\.?p\.?|holdings?|group|services?|mutual|association|of\s+america)\b", "", s)
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s[:64] or "unknown-org"
+
+
+def normalize_parent_org(raw_name: str, fallback_name: str = "") -> tuple[str, str, str | None]:
+    """Map a raw CMS/Medicaid/QHP org string to (canonical_slug, canonical_name, matched_payer_id)."""
+    candidate = (raw_name or "").strip()
+    if not candidate or candidate.lower() in ("not applicable", "n/a", "none", "unknown", "other", "state", "-"):
+        candidate = (fallback_name or "").strip()
+    if not candidate:
+        return ("", "", None)
+
+    for rx, slug, cname, pid in COMPILED_PARENT_RULES:
+        if rx.search(candidate):
+            return (slug, cname, pid)
+
+    # Also test fallback_name if different
+    if fallback_name and fallback_name.strip() != candidate:
+        for rx, slug, cname, pid in COMPILED_PARENT_RULES:
+            if rx.search(fallback_name.strip()):
+                return (slug, cname, pid)
+
+    # Generic clean display name
+    clean_disp = re.sub(r"\s+", " ", candidate).strip()
+    clean_disp = re.sub(r",\s*(Inc\.?|LLC|L\.L\.C\.|Corp\.?)$", "", clean_disp, flags=re.I).strip()
+    slug = _slugify(clean_disp)
+    return (slug, clean_disp, None)
+
+
+def _parse_int(val: Any) -> int:
+    if val is None:
+        return 0
+    s = re.sub(r"[^\d]", "", str(val).strip())
+    return int(s) if s else 0
+
+
+def discover_cms_ma_zip_url() -> str:
+    """Discover the latest CMS Monthly Enrollment by Contract ZIP URL."""
+    try:
+        with httpx.Client(follow_redirects=True, timeout=20.0, headers={"User-Agent": USER_AGENT}) as client:
+            resp = client.get(CMS_MA_INDEX_URL)
+            if resp.status_code == 200:
+                m = re.search(
+                    r'href="([^"]*monthly-enrollment-contract-[a-z]+-\d{4}\.zip)"',
+                    resp.text,
+                    re.I,
+                )
+                if m:
+                    href = m.group(1)
+                    if href.startswith("/"):
+                        return f"https://www.cms.gov{href}"
+                    if href.startswith("http"):
+                        return href
+    except Exception:
+        pass
+    return CMS_MA_FALLBACK_ZIP
+
+
+def discover_medicaid_mco_csv_url() -> str:
+    """Discover the latest Medicaid.gov Table 4 Managed Care Enrollment CSV URL."""
+    try:
+        with httpx.Client(follow_redirects=True, timeout=25.0, headers={"User-Agent": USER_AGENT}) as client:
+            resp = client.get(MEDICAID_METASTORE_URL)
+            if resp.status_code == 200:
+                items = resp.json()
+                for item in items:
+                    if item.get("identifier") == MEDICAID_MCO_DATASET_ID:
+                        for dist in item.get("distribution") or []:
+                            dl = dist.get("downloadURL") or dist.get("accessURL")
+                            if dl and ".csv" in dl.lower():
+                                return dl
+    except Exception:
+        pass
+    return MEDICAID_MCO_FALLBACK_CSV
+
+
+def _ensure_org(
+    orgs: dict[str, dict[str, Any]],
+    slug: str,
+    name: str,
+    matched_payer_id: str | None = None,
+) -> dict[str, Any]:
+    if slug not in orgs:
+        orgs[slug] = {
+            "org_id": slug,
+            "parent_org": name,
+            "matched_payer_id": matched_payer_id,
+            "audit_tier": "deep_audited" if matched_payer_id else "registry_tracked",
+            "programs": set(),
+            "states": set(),
+            "ma_enrollment": 0,
+            "ma_contracts": set(),
+            "medicaid_mco_enrollment": 0,
+            "medicaid_mco_plans": 0,
+            "qhp_issuer_ids": set(),
+            "qhp_mr_urls": set(),
+            "medicaid_ffs_agency": False,
+            "availity_hub": None,
+            "cms_early_adopter": slug in CMS_EARLY_ADOPTER_SLUGS,
+            "live_ehr_signal": LIVE_EHR_SIGNALS.get(slug),
+        }
+    else:
+        if matched_payer_id and not orgs[slug]["matched_payer_id"]:
+            orgs[slug]["matched_payer_id"] = matched_payer_id
+            orgs[slug]["audit_tier"] = "deep_audited"
+    return orgs[slug]
+
+
+def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
+    RAW_REGISTRY_DIR.mkdir(parents=True, exist_ok=True)
+    REGISTRY_DIR.mkdir(parents=True, exist_ok=True)
+
+    # 1. Download & SHA-256 cache the 3 federal datasets
+    ma_url = discover_cms_ma_zip_url()
+    ma_zip_path = RAW_REGISTRY_DIR / "cms_ma_enrollment_by_contract.zip"
+    ma_meta = stream_download_with_meta(
+        ma_url,
+        ma_zip_path,
+        force=force_download,
+        notes="CMS Monthly Enrollment by Contract (MA / Part D)",
+    )
+
+    mco_url = discover_medicaid_mco_csv_url()
+    mco_csv_path = RAW_REGISTRY_DIR / "medicaid_mco_enrollment_table4.csv"
+    mco_meta = stream_download_with_meta(
+        mco_url,
+        mco_csv_path,
+        force=force_download,
+        notes="Medicaid.gov Managed Care Enrollment by Program and Plan (Table 4)",
+    )
+
+    qhp_xlsx_path = RAW_REGISTRY_DIR / "cms_py2027_qhp_mr_puf.xlsx"
+    qhp_meta = stream_download_with_meta(
+        CMS_QHP_MR_PUF_URL,
+        qhp_xlsx_path,
+        force=force_download,
+        notes="CMS PY2027 FFM QHP Machine-Readable URL PUF",
+    )
+
+    orgs: dict[str, dict[str, Any]] = {}
+
+    # Seed all 40 deep-audited payers first so every single audited plan is guaranteed in the universe
+    deep_payers = load_payers()
+    epa_cfg = json.loads((CONFIG_DIR / "epa_disclosures.json").read_text(encoding="utf-8")).get("payers", {})
+    deep_by_id = {p.payer_id: p for p in deep_payers}
+    for p in deep_payers:
+        slug, cname, pid = normalize_parent_org(p.parent_org, p.display_name)
+        entry = _ensure_org(orgs, slug, cname, p.payer_id)
+        epa_rec = epa_cfg.get(p.payer_id, {})
+        for st in epa_rec.get("states") or []:
+            if st != "NATIONAL" and len(st) == 2:
+                entry["states"].add(st)
+
+    # 2. Parse CMS Monthly MA Enrollment by Contract
+    ma_rows_parsed = 0
+    ma_total_enrollment = 0
+    with zipfile.ZipFile(ma_zip_path, "r") as zf:
+        csv_names = [n for n in zf.namelist() if n.lower().endswith(".csv") and not n.startswith("__MACOSX")]
+        if not csv_names:
+            raise RuntimeError(f"No CSV found in {ma_zip_path}")
+        with zf.open(csv_names[0]) as raw_f:
+            text_stream = io.TextIOWrapper(raw_f, encoding="latin-1", errors="replace")
+            reader = csv.DictReader(text_stream)
+            for row in reader:
+                org_type = (row.get("Organization Type") or "").strip()
+                plan_type = (row.get("Plan Type") or "").strip()
+                contract_no = (row.get("Contract Number") or "").strip()
+                # Skip pure standalone PDP (Part D prescription drugs are excluded from CMS-0057-F)
+                if "pdp" in org_type.lower() or plan_type.lower() == "medicare prescription drug plan" or contract_no.startswith("S"):
+                    continue
+                enrollment = _parse_int(row.get("Enrollment"))
+                parent_raw = (row.get("Parent Organization") or "").strip()
+                org_raw = (row.get("Organization Name") or row.get("Organization Marketing Name") or "").strip()
+                slug, cname, pid = normalize_parent_org(parent_raw, org_raw)
+                if not slug:
+                    continue
+                entry = _ensure_org(orgs, slug, cname, pid)
+                entry["programs"].add("Medicare Advantage")
+                entry["ma_enrollment"] += enrollment
+                if contract_no:
+                    entry["ma_contracts"].add(contract_no)
+                ma_rows_parsed += 1
+                ma_total_enrollment += enrollment
+
+    # 3. Parse Medicaid.gov Managed Care Enrollment (Table 4) — latest year only
+    mco_rows_all: list[dict[str, str]] = []
+    max_year = 0
+    with mco_csv_path.open("r", encoding="utf-8-sig", errors="replace") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            yr = _parse_int(row.get("Year"))
+            if yr > max_year:
+                max_year = yr
+            mco_rows_all.append(row)
+
+    mco_rows_parsed = 0
+    mco_total_enrollment = 0
+    for row in mco_rows_all:
+        if max_year and _parse_int(row.get("Year")) != max_year:
+            continue
+        state_raw = (row.get("State") or "").strip().lower()
+        st_abbr = STATE_NAME_TO_ABBR.get(state_raw, "")
+        parent_raw = (row.get("Parent Organization") or "").strip()
+        plan_raw = (row.get("Plan Name") or "").strip()
+        program_raw = (row.get("Program Name") or "").strip()
+        total_enr = _parse_int(row.get("Total Enrollment"))
+        # Skip non-MCO dental, NEMT transportation, pharmacy/PBM carveouts, and PCCM programs
+        prog_l = program_raw.lower()
+        plan_l = plan_raw.lower()
+        parent_l = parent_raw.lower()
+        if any(skip in prog_l for skip in ("dental", "transport", "pccm", "non-emergency", "pharmacy", "pbm")) or any(
+            skip in plan_l for skip in ("dentaquest", "mcna dental", "liberty dental", "delta dental", "mtm ", "modivcare", "logisticare", "optumrx", "magellan rx", "express scripts", "caremark")
+        ) or any(
+            skip in parent_l for skip in ("optumrx", "dentaquest", "delta dental", "modivcare", "oklahoma health care authority")
+        ):
+            continue
+        if not parent_raw and not plan_raw:
+            continue
+        if total_enr < 1000 and not parent_raw:
+            continue
+        # "Blue Cross Blue Shield Association" is a national federation, not an operating health plan; resolve via Plan Name
+        effective_parent = "" if "blue cross blue shield association" in parent_l else parent_raw
+        slug, cname, pid = normalize_parent_org(effective_parent, plan_raw)
+        if not slug:
+            continue
+        # Exclude pure state-administered PCCM rows when they duplicate FFS agency
+        if re.search(r"^(?:state\s+of|medicaid\s+ffs|fee[- ]for[- ]service|department\s+of\s+health|health\s+care\s+authority)", cname, re.I):
+            continue
+        entry = _ensure_org(orgs, slug, cname, pid)
+        entry["programs"].add("Medicaid MCO")
+        entry["medicaid_mco_enrollment"] += total_enr
+        entry["medicaid_mco_plans"] += 1
+        if st_abbr:
+            entry["states"].add(st_abbr)
+        mco_rows_parsed += 1
+        mco_total_enrollment += total_enr
+
+    # 4. Parse CMS PY2027 FFM QHP Machine-Readable URL PUF
+    qhp_rows_parsed = 0
+    wb = openpyxl.load_workbook(qhp_xlsx_path, read_only=True, data_only=True)
+    ws = wb.active
+    rows_iter = ws.iter_rows(values_only=True)
+    headers = [str(c).strip() if c is not None else "" for c in next(rows_iter)]
+    h_idx = {h.lower(): i for i, h in enumerate(headers)}
+    state_i = h_idx.get("state", 0)
+    issuer_i = h_idx.get("issuer id", 1)
+    url_i = h_idx.get("url submitted", 2)
+
+    # Stand-alone dental plan (SADP) domains excluded from CMS-0057-F medical PA mandate
+    sadp_rx = re.compile(
+        r"dental|bestlife|dentegra|dominionnational|guardianlife|guardiananytime|metlife|renaissance|"
+        r"solstice|truassure|unitedconcordia|ameritas|altus|dentaquest|emihealth|alpha-?dental|ncd\.com|beam",
+        re.I,
+    )
+
+    # Map known QHP URL domains to parent orgs cleanly
+    qhp_domain_hints: list[tuple[str, str]] = [
+        (r"uhc|unitedhealth|optum", "UnitedHealth Group"),
+        (r"aetna|cvs", "CVS Health"),
+        (r"anthem|elevance|wellpoint|amerigroup", "Elevance Health"),
+        (r"ambetter|centene|wellcare|sunshine|peachstate|superiorhealth|buckeye|silversummit|coordinatedcare|mhsindiana|healthnet", "Centene Corporation"),
+        (r"molina", "Molina Healthcare"),
+        (r"cigna", "The Cigna Group"),
+        (r"humana", "Humana Inc."),
+        (r"hcsc|bcbsil|bcbstx|bcbsok|bcbsnm|bcbsmt", "Health Care Service Corporation"),
+        (r"floridablue|bcbsfl|guidewell", "GuideWell Mutual Holding Corporation"),
+        (r"bcbsnc", "Blue Cross and Blue Shield of North Carolina"),
+        (r"bcbsmi|bcbsm", "Blue Cross Blue Shield of Michigan"),
+        (r"bcbssc|bluechoicesc", "BlueCross BlueShield of South Carolina"),
+        (r"bcbsal", "Blue Cross and Blue Shield of Alabama"),
+        (r"bcbst\.com|bcbstn", "BlueCross BlueShield of Tennessee"),
+        (r"bcbsla|louisianablue", "Blue Cross and Blue Shield of Louisiana"),
+        (r"azblue|bcbsaz", "Blue Cross Blue Shield of Arizona"),
+        (r"bcbsks\.com", "Blue Cross and Blue Shield of Kansas"),
+        (r"bluekc", "Blue Cross and Blue Shield of Kansas City"),
+        (r"nebraskablue|bcbsne", "Blue Cross and Blue Shield of Nebraska"),
+        (r"bcbsnd", "Blue Cross Blue Shield of North Dakota"),
+        (r"bcbswy", "Blue Cross Blue Shield of Wyoming"),
+        (r"wellmark", "Wellmark Inc."),
+        (r"arkansasbluecross|arkansasoctave", "Arkansas Blue Cross and Blue Shield"),
+        (r"bcbsms", "Blue Cross & Blue Shield of Mississippi"),
+        (r"highmark", "Highmark Health"),
+        (r"ibx\.com|amerihealth", "Independence Health Group"),
+        (r"carefirst", "CareFirst Inc."),
+        (r"horizonblue", "Horizon BCBS of New Jersey"),
+        (r"caresource", "CareSource Management Group"),
+        (r"oscar|hioscar", "Oscar Health Inc."),
+        (r"kaiser", "Kaiser Permanente"),
+        (r"selecthealth", "Intermountain Health"),
+        (r"priorityhealth", "Corewell Health"),
+        (r"medica\.com", "Medica Health Plans"),
+        (r"sanfordhealthplan", "Sanford Health Plan"),
+        (r"averahealthplans", "Avera Health Plans"),
+        (r"quartzbenefits", "Quartz Health Solutions"),
+        (r"deancare|ssmhealth", "SSM Health / Dean Health Plan"),
+        (r"securityhealth", "Security Health Plan"),
+        (r"networkhealth", "Network Health"),
+        (r"commongroundhealthcare", "Common Ground Healthcare Cooperative"),
+        (r"ghcscw", "Group Health Cooperative of South Central Wisconsin"),
+        (r"chorushealthplans", "Chorus Community Health Plans"),
+        (r"christushealthplan", "CHRISTUS Health Plan"),
+        (r"bswhealth|swhp", "Baylor Scott & White Health Plan"),
+        (r"communityhealthchoice", "Community Health Choice"),
+        (r"senderohealth", "Sendero Health Plans"),
+        (r"avmed", "AvMed Health Plans"),
+        (r"healthfirst\.org|hf\.org", "Health First Health Plans"),
+        (r"fhcp\.com", "Florida Health Care Plans"),
+        (r"capitalhealth", "Capital Health Plan"),
+        (r"medmutual", "Medical Mutual of Ohio"),
+        (r"summacare", "SummaCare Inc."),
+        (r"sentara|optimahealth", "Sentara Health Plans"),
+        (r"mountainhealth", "Mountain Health CO-OP"),
+        (r"modahealth", "Moda Health"),
+        (r"pacificsource", "PacificSource Health Plans"),
+        (r"regence|bridgespan|cambia", "Cambia Health Solutions"),
+        (r"premera|lifewise", "Premera Blue Cross"),
+        (r"mclarenhealthplan", "McLaren Health Plan"),
+        (r"hap\.org", "Henry Ford Health / HAP"),
+        (r"healthalliance\.org", "Carle Health / Health Alliance"),
+        (r"myiuhealth|iuhealthplans", "Indiana University Health Plans"),
+        (r"bannerhealth", "Banner Health Plans"),
+        (r"phs\.org|presbyterian", "Presbyterian Healthcare Services"),
+        (r"upmchealthplan", "UPMC Health Plan"),
+        (r"geisinger", "Geisinger / Risant Health"),
+        (r"capbluecross", "Capital Blue Cross"),
+    ]
+    qhp_compiled = [(re.compile(pat, re.I), hint) for pat, hint in qhp_domain_hints]
+
+    for row in rows_iter:
+        st = str(row[state_i] or "").strip().upper()
+        issuer_id = str(row[issuer_i] or "").strip()
+        mr_url = str(row[url_i] or "").strip()
+        if not issuer_id or not mr_url or not mr_url.lower().startswith("http"):
+            continue
+        if sadp_rx.search(mr_url):
+            continue
+        matched_hint = None
+        for rx, hint in qhp_compiled:
+            if rx.search(mr_url):
+                matched_hint = hint
+                break
+        if matched_hint:
+            slug, cname, pid = normalize_parent_org(matched_hint)
+            entry = _ensure_org(orgs, slug, cname, pid)
+            entry["programs"].add("FFM QHP")
+            if len(st) == 2:
+                entry["states"].add(st)
+            entry["qhp_issuer_ids"].add(issuer_id)
+            entry["qhp_mr_urls"].add(mr_url)
+            qhp_rows_parsed += 1
+        else:
+            # Extract clean domain label as a single cross-state QHP issuer org
+            m_dom = re.search(r"https?://(?:www\.)?([^/]+)", mr_url, re.I)
+            if m_dom:
+                host = m_dom.group(1).lower()
+                if any(g in host for g in ("amazonaws.com", "azureedge", "cloudfront", "windows.net", "storage.googleapis", "softheon", "w3hp", "plan-data", "cms.gov", "healthcare.gov", "github.io")):
+                    continue
+                base_dom = host.split(".")[-2] if host.count(".") >= 1 else host
+                if len(base_dom) >= 4:
+                    slug, cname, pid = normalize_parent_org(f"{base_dom.upper()} (FFM QHP Issuer)")
+                    entry = _ensure_org(orgs, slug, cname, pid)
+                    entry["programs"].add("FFM QHP")
+                    if len(st) == 2:
+                        entry["states"].add(st)
+                    entry["qhp_issuer_ids"].add(issuer_id)
+                    entry["qhp_mr_urls"].add(mr_url)
+                    qhp_rows_parsed += 1
+    wb.close()
+
+    # 5. Add all 56 State & Territory Medicaid / CHIP FFS Agencies
+    ffs_agencies = json.loads((CONFIG_DIR / "medicaid_ffs_agencies.json").read_text(encoding="utf-8"))
+    for ag in ffs_agencies:
+        slug = f"medicaid-ffs-{ag['state'].lower()}"
+        entry = _ensure_org(orgs, slug, f"{ag['name']} ({ag['state']} Medicaid FFS)", None)
+        entry["programs"].add("Medicaid FFS")
+        entry["states"].add(ag["state"])
+        entry["medicaid_ffs_agency"] = True
+        if ag.get("url"):
+            entry["agency_url"] = ag["url"]
+
+    # 6. Link Live-Scraped Availity CMS-0057-F Payer List (ALL 24 payers!)
+    availity_linked = 0
+    if HUBS_SNAPSHOT_PATH.exists():
+        hubs_snap = json.loads(HUBS_SNAPSHOT_PATH.read_text(encoding="utf-8"))
+        availity_hub = next((h for h in hubs_snap.get("hubs", []) if h.get("hub_id") == "availity"), None)
+        if availity_hub:
+            for ap in availity_hub.get("payers", []):
+                raw_name = ap["raw_payer_name"]
+                mpid = ap.get("matched_payer_id")
+                if mpid:
+                    # Find org by matched_payer_id
+                    target = next((o for o in orgs.values() if o["matched_payer_id"] == mpid), None)
+                else:
+                    slug, cname, pid = normalize_parent_org(raw_name)
+                    target = _ensure_org(orgs, slug, cname, pid)
+                if target is not None:
+                    target["availity_hub"] = {
+                        "hub_id": "availity",
+                        "hub_name": "Availity FHIR Gateway",
+                        "raw_payer_name": raw_name,
+                        "prior_auth": bool(ap.get("prior_auth")),
+                        "provider_access": bool(ap.get("provider_access")),
+                        "payer_to_payer": bool(ap.get("payer_to_payer")),
+                        "production_gateway_url": availity_hub.get("production_gateway_url"),
+                        "go_live_banner": availity_hub.get("go_live_banner"),
+                    }
+                    availity_linked += 1
+
+    # 7. Filter noise (tiny 0-enrollment non-FFS/non-QHP/non-audited artifacts) & assemble final ranked list
+    final_records: list[dict[str, Any]] = []
+    for o in orgs.values():
+        total_enr = o["ma_enrollment"] + o["medicaid_mco_enrollment"]
+        is_deep = o["audit_tier"] == "deep_audited"
+        is_ffs = o["medicaid_ffs_agency"]
+        has_availity = o["availity_hub"] is not None
+        has_qhp = "FFM QHP" in o["programs"]
+        # Keep if deep-audited, FFS agency, Availity-listed, QHP issuer, or >= 500 regulated MA/Medicaid lives
+        if not (is_deep or is_ffs or has_availity or has_qhp or total_enr >= 500):
+            continue
+
+        progs = sorted(o["programs"])
+        # Determine CMS-0057-F API compliance calendar
+        if "Medicare Advantage" in o["programs"] or "Medicaid FFS" in o["programs"]:
+            cal = "Jan 1, 2027 (MA / FFS)"
+        elif "Medicaid MCO" in o["programs"] or "FFM QHP" in o["programs"]:
+            cal = "2027 Rating Period (MCO / QHP)"
+        else:
+            cal = "Jan 1, 2027 (Mandated Plans)"
+
+        # Compute clean external execution signal summary (distinct from public portal audit)
+        av = o["availity_hub"]
+        if o["live_ehr_signal"]:
+            ext_signal = o["live_ehr_signal"]
+        elif av and av.get("prior_auth"):
+            ext_signal = "Availity PA Hub (H1 '27 Rolling)"
+        elif o["cms_early_adopter"]:
+            ext_signal = "CMS ePA Early Adopter"
+        elif av and av.get("payer_to_payer"):
+            ext_signal = "Availity P2P Only (No PA Listed)"
+        else:
+            ext_signal = None
+
+        rec = {
+            "org_id": o["org_id"],
+            "parent_org": o["parent_org"],
+            "audit_tier": o["audit_tier"],
+            "matched_payer_id": o["matched_payer_id"],
+            "programs": progs,
+            "states": sorted(o["states"]),
+            "state_count": len(o["states"]),
+            "regulated_enrollment": total_enr,
+            "ma_enrollment": o["ma_enrollment"],
+            "medicaid_mco_enrollment": o["medicaid_mco_enrollment"],
+            "ma_contract_count": len(o["ma_contracts"]),
+            "medicaid_mco_plan_count": o["medicaid_mco_plans"],
+            "qhp_issuer_count": len(o["qhp_issuer_ids"]),
+            "qhp_mr_urls": sorted(o["qhp_mr_urls"])[:5],
+            "medicaid_ffs_agency": is_ffs,
+            "availity_prior_auth": bool(av and av.get("prior_auth")),
+            "availity_provider_access": bool(av and av.get("provider_access")),
+            "availity_payer_to_payer": bool(av and av.get("payer_to_payer")),
+            "availity_raw_name": av.get("raw_payer_name") if av else None,
+            "cms_early_adopter": o["cms_early_adopter"],
+            "live_ehr_signal": o["live_ehr_signal"],
+            "external_signal_label": ext_signal,
+            "compliance_calendar": cal,
+        }
+        final_records.append(rec)
+
+    # Sort: Deep Audited & highest regulated enrollment first, FFS agencies alphabetically at end of equal enrollment
+    final_records.sort(
+        key=lambda r: (
+            -r["regulated_enrollment"],
+            0 if r["audit_tier"] == "deep_audited" else 1,
+            0 if r["availity_prior_auth"] else 1,
+            1 if r["medicaid_ffs_agency"] else 0,
+            r["parent_org"].lower(),
+        )
+    )
+    for idx, r in enumerate(final_records, 1):
+        r["universe_rank"] = idx
+
+    # Summary stats
+    total_orgs = len(final_records)
+    deep_count = sum(1 for r in final_records if r["audit_tier"] == "deep_audited")
+    ffs_count = sum(1 for r in final_records if r["medicaid_ffs_agency"])
+    ma_orgs = sum(1 for r in final_records if "Medicare Advantage" in r["programs"])
+    mco_orgs = sum(1 for r in final_records if "Medicaid MCO" in r["programs"])
+    qhp_orgs = sum(1 for r in final_records if "FFM QHP" in r["programs"])
+    availity_pa_orgs = sum(1 for r in final_records if r["availity_prior_auth"])
+    total_reg_lives = sum(r["regulated_enrollment"] for r in final_records)
+    deep_reg_lives = sum(r["regulated_enrollment"] for r in final_records if r["audit_tier"] == "deep_audited")
+    deep_share_pct = round(100.0 * deep_reg_lives / total_reg_lives, 1) if total_reg_lives else 0.0
+
+    universe_doc = {
+        "generated_at_utc": utc_now_iso(),
+        "sources": {
+            "cms_ma_enrollment": {
+                "url": ma_meta.source_url,
+                "sha256": ma_meta.sha256,
+                "fetched_at_utc": ma_meta.fetched_at_utc,
+                "contracts_parsed": ma_rows_parsed,
+                "total_ma_enrollment": ma_total_enrollment,
+            },
+            "medicaid_mco_enrollment": {
+                "url": mco_meta.source_url,
+                "sha256": mco_meta.sha256,
+                "fetched_at_utc": mco_meta.fetched_at_utc,
+                "latest_year": max_year,
+                "plan_rows_parsed": mco_rows_parsed,
+                "total_mco_enrollment": mco_total_enrollment,
+            },
+            "cms_py2027_qhp_mr_puf": {
+                "url": qhp_meta.source_url,
+                "sha256": qhp_meta.sha256,
+                "fetched_at_utc": qhp_meta.fetched_at_utc,
+                "issuer_urls_parsed": qhp_rows_parsed,
+            },
+            "medicaid_ffs_agencies": {
+                "source": "config/medicaid_ffs_agencies.json",
+                "agency_count": len(ffs_agencies),
+            },
+        },
+        "summary": {
+            "total_parent_orgs": total_orgs,
+            "deep_audited_count": deep_count,
+            "registry_tracked_count": total_orgs - deep_count,
+            "medicaid_ffs_agencies_count": ffs_count,
+            "ma_parent_orgs": ma_orgs,
+            "medicaid_mco_parent_orgs": mco_orgs,
+            "qhp_parent_orgs": qhp_orgs,
+            "availity_listed_matched": availity_linked,
+            "availity_prior_auth_orgs": availity_pa_orgs,
+            "cms_early_adopter_orgs": sum(1 for r in final_records if r["cms_early_adopter"]),
+            "total_regulated_enrollment": total_reg_lives,
+            "deep_audited_enrollment": deep_reg_lives,
+            "deep_audited_enrollment_share_pct": deep_share_pct,
+        },
+        "organizations": final_records,
+    }
+
+    json_path = REGISTRY_DIR / "cms_0057_payer_universe.json"
+    write_artifact_with_meta(
+        json_path,
+        (json.dumps(universe_doc, indent=2) + "\n").encode("utf-8"),
+        source_url="https://www.cms.gov + https://data.medicaid.gov + https://data.healthcare.gov",
+        http_status=200,
+        content_type="application/json",
+        notes=f"Canonical CMS-0057-F regulated US parent payer universe ({total_orgs} organizations)",
+    )
+
+    # Export CC BY 4.0 Parquet via DuckDB
+    pq_path = REGISTRY_DIR / "cms_0057_payer_universe.parquet"
+    flat_rows = [
+        {
+            "universe_rank": r["universe_rank"],
+            "org_id": r["org_id"],
+            "parent_org": r["parent_org"],
+            "audit_tier": r["audit_tier"],
+            "matched_payer_id": r["matched_payer_id"],
+            "programs_json": json.dumps(r["programs"]),
+            "states_json": json.dumps(r["states"]),
+            "state_count": r["state_count"],
+            "regulated_enrollment": r["regulated_enrollment"],
+            "ma_enrollment": r["ma_enrollment"],
+            "medicaid_mco_enrollment": r["medicaid_mco_enrollment"],
+            "ma_contract_count": r["ma_contract_count"],
+            "medicaid_mco_plan_count": r["medicaid_mco_plan_count"],
+            "qhp_issuer_count": r["qhp_issuer_count"],
+            "medicaid_ffs_agency": r["medicaid_ffs_agency"],
+            "availity_prior_auth": r["availity_prior_auth"],
+            "availity_provider_access": r["availity_provider_access"],
+            "availity_payer_to_payer": r["availity_payer_to_payer"],
+            "cms_early_adopter": r["cms_early_adopter"],
+            "live_ehr_signal": r["live_ehr_signal"],
+            "external_signal_label": r["external_signal_label"],
+            "compliance_calendar": r["compliance_calendar"],
+        }
+        for r in final_records
+    ]
+    tmp_ndjson = REGISTRY_DIR / "_universe_rows.ndjson"
+    tmp_ndjson.write_text("\n".join(json.dumps(x) for x in flat_rows) + "\n", encoding="utf-8")
+    con = duckdb.connect(":memory:")
+    con.execute(
+        f"COPY (SELECT * FROM read_json_auto('{tmp_ndjson.as_posix()}')) "
+        f"TO '{pq_path.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)"
+    )
+    con.close()
+    tmp_ndjson.unlink(missing_ok=True)
+
+    # Copy Parquet into web/data/exports/ for GitHub Pages download
+    web_exports_dir = WEB_DATA_DIR / "exports"
+    web_exports_dir.mkdir(parents=True, exist_ok=True)
+    (web_exports_dir / "cms_0057_payer_universe.parquet").write_bytes(pq_path.read_bytes())
+
+    return universe_doc
+
+
+def main() -> None:
+    doc = build_payer_universe()
+    s = doc["summary"]
+    print(
+        f"[universe] Built {s['total_parent_orgs']} CMS-0057-F parent organizations "
+        f"({s['deep_audited_count']} deep audited = {s['deep_audited_enrollment_share_pct']}% of "
+        f"{s['total_regulated_enrollment']:,} regulated MA+Medicaid lives; "
+        f"{s['medicaid_ffs_agencies_count']} FFS agencies; "
+        f"{s['availity_listed_matched']}/24 Availity matched, {s['availity_prior_auth_orgs']} Availity PA)"
+    )
+    print("\nTop 20 Regulated Parent Organizations:")
+    for r in doc["organizations"][:20]:
+        tier = "DEEP" if r["audit_tier"] == "deep_audited" else "REG "
+        sig = r["external_signal_label"] or "-"
+        print(
+            f"  #{r['universe_rank']:2d} [{tier}] {r['parent_org'][:42]:42s} | "
+            f"{r['regulated_enrollment']:>10,} lives | {', '.join(r['programs']):32s} | {sig}"
+        )
+
+
+if __name__ == "__main__":
+    main()

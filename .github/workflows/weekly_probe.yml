@@ -23,65 +23,27 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install duckdb pyarrow httpx usaddress phonenumbers pydantic openpyxl pytest
+          pip install duckdb pyarrow httpx beautifulsoup4 usaddress phonenumbers pydantic openpyxl pytest
 
-      - name: Run live 24-payer Plan-Net conformance probe
+      - name: Scrape live intermediary hub rosters (Availity CMS-0057-F)
+        run: |
+          PYTHONPATH=. python -m pipeline.ingest_intermediary_hubs
+
+      - name: Run live 40-payer Plan-Net conformance probe
         run: |
           PYTHONPATH=. python -m pipeline.probe_plannet
 
-      - name: Update web dataset & timeseries history
+      - name: Safely refresh web dataset (preserving epa_depth, hubs & payer universe)
         run: |
-          python - << 'EOF'
-          import json
-          from pathlib import Path
-
-          probes = json.loads(Path("data/raw/plannet/all_payer_probes.json").read_text())
-          ds_path = Path("web/data/dataset.json")
-          if ds_path.exists():
-              ds = json.loads(ds_path.read_text())
-              ds["generated_at_utc"] = probes[0]["probed_at_utc"]
-              posture_counts = {"A3": 0, "A2": 0, "A1": 0, "A0": 0}
-              lats = []
-              for p in probes:
-                  posture_counts[p["access_posture"]] = posture_counts.get(p["access_posture"], 0) + 1
-                  if p.get("metadata_latency_ms") is not None:
-                      lats.append(p["metadata_latency_ms"])
-              lats.sort()
-              ds["payers"] = sorted(
-                  probes,
-                  key=lambda x: (-{"A3": 3, "A2": 2, "A1": 1, "A0": 0}.get(x["access_posture"], 0), -x["plannet_resources_declared"], x["display_name"]),
-              )
-              ds["headline"]["posture_counts"] = posture_counts
-              ds["headline"]["open_data_payers"] = posture_counts["A3"] + posture_counts["A2"]
-              ds["headline"]["median_metadata_latency_ms"] = lats[len(lats) // 2] if lats else None
-              ds["headline"]["bulk_publish_ready_payers"] = sum(1 for p in probes if p["bulk_publish_supported"])
-
-              ts_lines = [json.loads(l) for l in Path("data/history/probe_timeseries.jsonl").read_text().splitlines() if l.strip()]
-              by_dp = {}
-              for r in ts_lines:
-                  k = (r["probe_date"], r["access_posture"])
-                  by_dp.setdefault(k, []).append(r.get("metadata_latency_ms"))
-              ds["timeseries"] = [
-                  {
-                      "probe_date": d,
-                      "access_posture": ap,
-                      "count": len(vals),
-                      "median_latency_ms": sorted([v for v in vals if v is not None])[len([v for v in vals if v is not None]) // 2]
-                      if any(v is not None for v in vals)
-                      else None,
-                  }
-                  for (d, ap), vals in sorted(by_dp.items())
-              ]
-              ds_path.write_text(json.dumps(ds, separators=(",", ":")) + "\n")
-          EOF
+          PYTHONPATH=. python -m pipeline.refresh_web_dataset
 
       - name: Commit updated telemetry snapshot
         run: |
           git config user.name "open-lantern-bot"
           git config user.email "open-lantern-bot@users.noreply.github.com"
-          git add data/raw/plannet data/history/probe_timeseries.jsonl web/data/dataset.json
+          git add data/raw/plannet data/raw/hubs data/history/probe_timeseries.jsonl web/data/dataset.json web/data/dataset.json.meta.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(telemetry): weekly Plan-Net conformance snapshot $(date -u +%Y-%m-%d)"
+            git commit -m "chore(telemetry): weekly Plan-Net & hub conformance snapshot $(date -u +%Y-%m-%d)"
             git push
           else
             echo "No telemetry changes to commit."

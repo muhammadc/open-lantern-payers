@@ -11,11 +11,18 @@
     overviewChartMode: "epa",
     topPayerFilter: "all",
     newsCategory: "ALL",
+    payersScope: "audited",
     postureFilter: "ALL",
     epaTierFilter: "ALL",
     epaSearch: "",
     epaSortCol: "epa",
     epaSortDir: "desc",
+    uniTier: "ALL",
+    uniProgram: "ALL",
+    uniSearch: "",
+    uniSortCol: "enrollment",
+    uniSortDir: "desc",
+    uniPage: 1,
     selectedState: "NJ",
     typeaheadQuery: "",
     typeaheadIndex: -1,
@@ -298,9 +305,32 @@
     countdownTimerId = setInterval(updateCountdownClocks, 3600000);
   }
 
+  function fmtCompactLives(n) {
+    if (!n || n <= 0) return "—";
+    if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
+    if (n >= 1000) return `${Math.round(n / 1000)}k`;
+    return fmtInt(n);
+  }
+
+  function getLiveAvailityHub(payerId) {
+    const p = ((state.data && state.data.payers) || []).find((x) => x.payer_id === payerId);
+    if (!p || !Array.isArray(p.intermediary_hubs)) return null;
+    return p.intermediary_hubs.find((h) => h.hub_id === "availity") || null;
+  }
+
   function getHubSignal(payerId) {
     const map = (state.researchFeed && state.researchFeed.announcedPriorAuthSignals) || {};
-    return map[payerId] || null;
+    if (map[payerId]) return map[payerId];
+    const liveAv = getLiveAvailityHub(payerId);
+    if (liveAv && liveAv.prior_auth) {
+      return {
+        channel: "intermediary_hub",
+        shortLabel: "Availity PA Hub · H1 '27",
+        partner: "Availity",
+        note: `Live scraped from Availity CMS-0057-F Payer List (${liveAv.as_of_label || "live"}): ${liveAv.go_live_banner || ""}`,
+      };
+    }
+    return null;
   }
 
   function getHubAnnouncedPayers() {
@@ -318,11 +348,16 @@
     const h = state.data.headline;
     const cfg = state.config || {};
     const hubCount = getHubAnnouncedPayers().length;
+    const uniSum = (state.data.universe_summary && state.data.universe_summary.summary) || {};
+    const universeTotal = uniSum.total_parent_orgs || (state.data.payer_universe || []).length || 476;
+    const deepSharePct = uniSum.deep_audited_enrollment_share_pct != null ? uniSum.deep_audited_enrollment_share_pct : 68.7;
 
     const vars = {
       fhirDocs: sum.fhir_docs_published,
       hubCount,
       totalPayers: h.total_payers_audited,
+      universeTotal: fmtInt(universeTotal),
+      deepSharePct,
       cptCount: sum.machine_readable_cpt_disclosed,
       openApi: h.open_data_payers,
     };
@@ -332,14 +367,22 @@
       heroH1.textContent = tpl(cfg.hero.headlineTemplate, vars);
     }
 
-    const heroCnt = $("#hero-payer-count");
-    if (heroCnt) heroCnt.textContent = String(h.total_payers_audited);
+    const heroLead = $("#hero-lead");
+    if (heroLead && cfg.hero && cfg.hero.lead) {
+      heroLead.textContent = tpl(cfg.hero.lead, vars);
+    }
 
     const allBtn = $("#btn-view-all-epa");
-    if (allBtn) allBtn.innerHTML = `Explore all ${h.total_payers_audited} payers &rarr;`;
+    if (allBtn) allBtn.innerHTML = `Explore ${h.total_payers_audited} audited &amp; ${fmtInt(universeTotal)} US payers &rarr;`;
 
     const tabPayers = $("#tab-payers");
-    if (tabPayers) tabPayers.textContent = `All ${h.total_payers_audited} Payers`;
+    if (tabPayers) tabPayers.textContent = "All Payers";
+
+    const scopeAudBtn = $("#btn-scope-audited");
+    if (scopeAudBtn) scopeAudBtn.textContent = `Deep Audited (${h.total_payers_audited})`;
+
+    const scopeUniBtn = $("#btn-scope-universe");
+    if (scopeUniBtn) scopeUniBtn.textContent = `Full CMS-0057-F Universe (${fmtInt(universeTotal)})`;
 
     const epaHead = $("#epa-view-heading");
     if (epaHead && cfg.sections && cfg.sections.allPayers) {
@@ -375,8 +418,8 @@
           id: "hub-announced",
           val: hubCount,
           denom: `/${sum.total_payers}`,
-          label: (kpiMeta["hub-announced"] || {}).label || "Hub / EHR Announced",
-          context: (kpiMeta["hub-announced"] || {}).context || "Plans on Availity's Prior Auth hub list or in live EHR rollouts (no public spec).",
+          label: (kpiMeta["hub-announced"] || {}).label || "Hub / EHR / Early Adopter",
+          context: (kpiMeta["hub-announced"] || {}).context || "Plans on Availity's PA hub, live EHR rollouts, or CMS Early Adopter roster (no open portal spec).",
         },
         {
           id: "cpt-lists",
@@ -407,25 +450,36 @@
     }
   }
 
-  /* Interactive SVG Telemetry Overview Chart (Segmented: ePA Readiness | Plan-Net Access) */
+  /* Interactive SVG Telemetry Overview Chart (Segmented: ePA Readiness | Intermediary Hubs | Plan-Net Access) */
   function renderOverviewChart() {
     const wrap = $("#overview-svg-chart");
     const titleEl = $("#overview-chart-title");
     const subEl = $("#overview-chart-subtitle");
     const legendEl = $("#overview-chart-legend");
+    const hubMetaEl = $("#overview-hub-meta");
+    const hubPartnersEl = $("#overview-hub-partners");
     if (!wrap || !state.data) return;
 
     const payers = state.data.payers || [];
     const total = payers.length || 40;
 
+    if (hubMetaEl) {
+      hubMetaEl.hidden = state.overviewChartMode !== "hubs";
+      hubMetaEl.innerHTML = "";
+    }
+    if (hubPartnersEl) {
+      hubPartnersEl.hidden = state.overviewChartMode !== "hubs";
+      hubPartnersEl.innerHTML = "";
+    }
+
     if (state.overviewChartMode === "epa") {
       if (titleEl) titleEl.textContent = `CMS-0057-F readiness tiers & workflow disclosure across ${total} US health plans`;
-      if (subEl) subEl.textContent = "Separates verified public portal specs from announced Availity/EHR hubs. Hover any bar segment for matching plans.";
+      if (subEl) subEl.textContent = "Separates verified public portal specs from Availity/EHR/Early-Adopter external signals. Hover any bar segment for matching plans.";
       if (legendEl) {
         legendEl.innerHTML = `
           <span class="chart-legend-item"><span class="chart-swatch" style="background:#1d4ed8"></span> Public Docs</span>
           <span class="chart-legend-item"><span class="chart-swatch" style="background:#60a5fa"></span> Portal Preview</span>
-          <span class="chart-legend-item"><span class="chart-swatch" style="background:#93c5fd"></span> Hub / EHR Announced</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:#93c5fd"></span> Hub / EHR / Early Adopter</span>
           <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-muted)"></span> No Public Signal</span>
         `;
       }
@@ -477,14 +531,14 @@
           data-tip-body="Published specs on payer's own portal: ${esc(docsPayers.map((p) => p.display_name).join(", "))}" />
         <rect class="chart-bar-hit" tabindex="0" x="${plotX + owDoc}" y="${oBarY}" width="${owPrev}" height="${oBarH}" rx="2" fill="#60a5fa"
           data-tip-title="Public Portal Preview (${prevPayers.length}/${total})"
-          data-tip-body="Listed as Preview / Coming Soon on payer portal: ${esc(prevPayers.map((p) => p.display_name).join(", "))}" />
+          data-tip-body="Listed as Preview / Coming Soon on payer portal (both also Epic CRD Live): ${esc(prevPayers.map((p) => p.display_name).join(", "))}" />
         <rect class="chart-bar-hit" tabindex="0" x="${plotX + owDoc + owPrev}" y="${oBarY}" width="${owHub}" height="${oBarH}" rx="2" fill="#93c5fd"
-          data-tip-title="Intermediary Hub / EHR Announced (${hubPayers.length}/${total})"
-          data-tip-body="Availity Prior Auth Payer List (rolling H1 '27) or live bilateral EHR rollout (no public portal spec): ${esc(hubPayers.map((p) => p.display_name).join(", "))}" />
+          data-tip-title="Hub / EHR / Early Adopter (${hubPayers.length}/${total})"
+          data-tip-body="Availity Prior Auth Payer List, live EHR rollout, CMS Early Adopter, or Q4 bulletin (no open portal spec): ${esc(hubPayers.map((p) => p.display_name).join(", "))}" />
         <rect class="chart-bar-hit" tabindex="0" x="${plotX + owDoc + owPrev + owHub}" y="${oBarY}" width="${owDark}" height="${oBarH}" rx="3" fill="var(--chart-muted)" opacity="0.65"
           data-tip-title="No Public FHIR ePA Signal (${darkCount}/${total})"
-          data-tip-body="${darkCount} of ${total} plans (${((100 * darkCount) / total).toFixed(1)}%) have neither public portal specs nor a named Prior Auth hub/EHR announcement." />
-        <text x="${rightLabelX}" y="${oBarY + 16}" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--font-mono)">${docsPayers.length} docs · ${prevPayers.length} prev · ${hubPayers.length} hub</text>
+          data-tip-body="${darkCount} of ${total} plans (${((100 * darkCount) / total).toFixed(1)}%) have neither public portal specs nor a named Prior Auth hub/EHR/Early-Adopter signal." />
+        <text x="${rightLabelX}" y="${oBarY + 16}" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--font-mono)">${docsPayers.length} docs · ${prevPayers.length} prev · ${hubPayers.length} ext</text>
         <line x1="24" y1="${dividerY}" x2="${svgW - 16}" y2="${dividerY}" stroke="var(--chart-grid)" stroke-dasharray="3 3" stroke-width="1" />
       `;
 
@@ -542,7 +596,133 @@
       return;
     }
 
-    /* Mode B: Live Plan-Net Access Posture Breakdown */
+    /* Mode B: Live Intermediary Hubs (Availity Gateway + Partner-Gated Ecosystem) */
+    if (state.overviewChartMode === "hubs") {
+      const hs = state.data.hubs_summary || {};
+      const av = (hs.hubs || []).find((h) => h.hub_id === "availity");
+      const avPayers = (av && av.payers) || [];
+      const avTotal = avPayers.length || 24;
+
+      if (titleEl) titleEl.textContent = `Availity CMS-0057-F FHIR Gateway (${avTotal} listed health plans) & partner-gated intermediaries`;
+      if (subEl) {
+        subEl.textContent = av
+          ? `Live scraped ${String(av.scraped_at_utc || "").slice(0, 10)} · Companion Guide v${av.companion_guide_version || "—"} · Hover any bar for the exact Availity payer roster.`
+          : "Intermediary clearinghouse hub coverage across CMS-0057-F APIs.";
+      }
+      if (legendEl) {
+        legendEl.innerHTML = `
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-primary)"></span> Availity Listed (${avTotal})</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:#60a5fa"></span> Matched Top 40</span>
+        `;
+      }
+
+      if (hubMetaEl && av) {
+        hubMetaEl.hidden = false;
+        hubMetaEl.innerHTML = `
+          <div class="hub-meta-strip">
+            <div class="hub-meta-cell">
+              <div class="hub-meta-label">Production Gateway</div>
+              <div class="hub-meta-val">${esc(av.production_gateway_url || "https://api.availity.com")}</div>
+            </div>
+            <div class="hub-meta-cell">
+              <div class="hub-meta-label">Production IP Status</div>
+              <div class="hub-meta-val">${esc(av.production_ip_status || "To be determined")}</div>
+            </div>
+            <div class="hub-meta-cell">
+              <div class="hub-meta-label">Non-Prod (QA) Gateway</div>
+              <div class="hub-meta-val">${esc(av.qa_gateway_url || "https://qua.api.availity.com")}</div>
+            </div>
+            <div class="hub-meta-cell">
+              <div class="hub-meta-label">Companion Guide / Roster</div>
+              <div class="hub-meta-val">v${esc(av.companion_guide_version || "—")} · ${esc(av.as_of_label || "Live")}</div>
+            </div>
+          </div>
+          <p class="hub-banner-note">
+            <strong>Availity Live Routing Note:</strong> ${esc(av.go_live_banner || "")} Single shared FHIR gateway routed via <code>Availity Payer ID</code> (requires OAuth 2.0, IP whitelisting, and Availity Essentials org approval).
+            <a href="${esc(av.payer_list_url)}" target="_blank" rel="noopener">Payer List &nearr;</a> ·
+            <a href="${esc(av.env_urls_page)}" target="_blank" rel="noopener">Environment URLs &nearr;</a>
+          </p>`;
+      }
+
+      const paList = avPayers.filter((p) => p.prior_auth);
+      const prvList = avPayers.filter((p) => p.provider_access);
+      const p2pList = avPayers.filter((p) => p.payer_to_payer);
+      const all3List = avPayers.filter((p) => p.prior_auth && p.provider_access && p.payer_to_payer);
+      const matchedList = avPayers.filter((p) => Boolean(p.matched_payer_id));
+
+      const hubRows = [
+        { label: "Prior Authorization API", items: paList, color: "var(--chart-primary)" },
+        { label: "Provider Access API", items: prvList, color: "var(--chart-primary)" },
+        { label: "Payer-to-Payer API", items: p2pList, color: "var(--chart-primary)" },
+        { label: "All Three APIs Combined", items: all3List, color: "#1d4ed8" },
+        { label: "Matched to Top 40 Audited", items: matchedList, color: "#60a5fa" },
+      ];
+
+      const plotX = 215;
+      const plotW = 460;
+      const rightLabelX = plotX + plotW + 14;
+      const rowH = 40;
+      const topPad = 20;
+      const svgW = 840;
+      const svgH = topPad + hubRows.length * rowH + 26;
+      const ticks = [0, 6, 12, 18, 24];
+
+      const gridLines = ticks
+        .map((t) => {
+          const x = plotX + (t / avTotal) * plotW;
+          return `
+            <line x1="${x}" y1="${topPad - 6}" x2="${x}" y2="${svgH - 22}" stroke="var(--chart-grid)" stroke-width="1" />
+            <text x="${x}" y="${svgH - 6}" text-anchor="middle" fill="var(--ink-tertiary)" font-size="11" font-family="var(--font-mono)">${t}</text>
+          `;
+        })
+        .join("");
+
+      const rowsSvg = hubRows
+        .map((row, idx) => {
+          const y = topPad + idx * rowH;
+          const cnt = row.items.length;
+          const pct = ((100 * cnt) / avTotal).toFixed(0);
+          const w = Math.max(4, (cnt / avTotal) * plotW);
+          const names = row.items.map((x) => x.raw_payer_name).join(", ");
+          const barY = y + 7;
+          return `
+            <text x="${plotX - 14}" y="${barY + 15}" text-anchor="end" fill="var(--ink)" font-size="12" font-weight="500">${esc(row.label)}</text>
+            <rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${barY}" width="${w}" height="21" rx="3" fill="${row.color}"
+              data-tip-title="${esc(row.label)} (${cnt} of ${avTotal} Availity plans)"
+              data-tip-body="${esc(names)}" />
+            <text x="${rightLabelX}" y="${barY + 15}" fill="var(--ink-secondary)" font-size="11.5" font-family="var(--font-mono)">${cnt}/${avTotal} plans (${pct}%)</text>
+          `;
+        })
+        .join("");
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" role="img" aria-label="Availity CMS-0057-F hub payer coverage across Prior Auth, Provider Access, and Payer-to-Payer APIs">
+          ${gridLines}
+          ${rowsSvg}
+        </svg>`;
+      bindSvgTooltips(wrap);
+
+      if (hubPartnersEl && Array.isArray(hs.partner_gated_intermediaries) && hs.partner_gated_intermediaries.length) {
+        hubPartnersEl.hidden = false;
+        hubPartnersEl.innerHTML = `
+          <div class="hub-partners-grid">
+            ${hs.partner_gated_intermediaries
+              .map(
+                (pg) => `
+              <div class="hub-partner-card">
+                <div class="blindspot-kicker">${esc(pg.visibility_posture)}</div>
+                <h4>${esc(pg.hub_name)}</h4>
+                <p>${esc(pg.summary)}</p>
+                <a class="signal-link" href="${esc(pg.portal_url)}" target="_blank" rel="noopener">Source &nearr;</a>
+              </div>`
+              )
+              .join("")}
+          </div>`;
+      }
+      return;
+    }
+
+    /* Mode C: Live Plan-Net Access Posture Breakdown */
     const medLat = state.data.headline.median_metadata_latency_ms;
     if (titleEl) titleEl.textContent = `Live FHIR Plan-Net directory access posture across ${total} health plans`;
     if (subEl) subEl.textContent = `Direct unauthenticated HTTP probes · Median /metadata latency: ${medLat != null ? medLat + " ms" : "—"}.`;
@@ -743,14 +923,42 @@
       ? `<span class="wf-badge wf-rx" title="${esc(hubSignal.note)}">${esc(hubSignal.shortLabel)}</span>`
       : "";
 
+    const liveHubs = Array.isArray(p.intermediary_hubs) ? p.intermediary_hubs : [];
+    const liveHubsHtml = liveHubs
+      .map((lh) => {
+        const apis = [
+          lh.prior_auth ? "Prior Auth ✓" : "Prior Auth —",
+          lh.provider_access ? "Provider Access ✓" : "Provider Access —",
+          lh.payer_to_payer ? "Payer-to-Payer ✓" : "Payer-to-Payer —",
+        ].join(" · ");
+        return `
+          <div class="live-hub-card">
+            <h5>Live Intermediary Hub: ${esc(lh.hub_name || "Availity FHIR Gateway")}</h5>
+            <div class="dossier-kv" style="margin-top:8px">
+              <div class="kv-item"><div class="kv-k">Listed As (${esc(lh.as_of_label || "Live")})</div><div class="kv-v">${esc(lh.raw_payer_name)}</div></div>
+              <div class="kv-item"><div class="kv-k">Gateway URLs</div><div class="kv-v mono">${esc(lh.production_gateway_url || "—")} · QA: ${esc(lh.qa_gateway_url || "—")}</div></div>
+              <div class="kv-item"><div class="kv-k">APIs Listed on Hub</div><div class="kv-v">${esc(apis)}</div></div>
+              <div class="kv-item"><div class="kv-k">Guide &amp; Prod IP</div><div class="kv-v mono">v${esc(lh.companion_guide_version || "—")} · IP: ${esc(lh.production_ip_status || "TBD")}</div></div>
+            </div>
+            <p>${esc(lh.go_live_banner || "")} Routed via shared gateway using Availity Payer ID. Scraped <span class="mono">${esc(String(lh.scraped_at_utc || "").slice(0, 10))}</span> (SHA-256 <span class="mono">${esc(String(lh.payer_list_sha256 || "").slice(0, 12))}…</span>).</p>
+            <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap">
+              ${lh.payer_list_url ? `<a class="signal-link" href="${esc(lh.payer_list_url)}" target="_blank" rel="noopener">Availity Payer List &nearr;</a>` : ""}
+              ${lh.env_urls_page ? `<a class="signal-link" href="${esc(lh.env_urls_page)}" target="_blank" rel="noopener">Companion Guide URLs &nearr;</a>` : ""}
+            </div>
+          </div>`;
+      })
+      .join("");
+
     const relatedSignals = ((state.researchFeed && state.researchFeed.articles) || []).filter(
       (a) => Array.isArray(a.payerIds) && a.payerIds.includes(p.payer_id)
     );
-    const signalsSectionHtml = relatedSignals.length
+    const totalSourcesCount = liveHubs.length + relatedSignals.length;
+    const signalsSectionHtml = totalSourcesCount
       ? `
       <details class="drawer-section" open>
-        <summary><span>5. Supplemental News, Intermediary Hubs &amp; Announcements</span><span class="disclosure-hint">${relatedSignals.length} ${relatedSignals.length === 1 ? "Source" : "Sources"}</span></summary>
+        <summary><span>5. Live Intermediary Hubs &amp; Supplemental Announcements</span><span class="disclosure-hint">${totalSourcesCount} ${totalSourcesCount === 1 ? "Source" : "Sources"}</span></summary>
         <div class="drawer-section-body">
+          ${liveHubsHtml}
           <div class="drawer-signal-list">
             ${relatedSignals
               .map(
@@ -770,6 +978,11 @@
         </div>
       </details>`
       : "";
+
+    const regLivesText =
+      p.regulated_enrollment > 0
+        ? `${fmtInt(p.regulated_enrollment)} lives (MA: ${fmtInt(p.ma_enrollment)} · Medicaid MCO: ${fmtInt(p.medicaid_mco_enrollment)})`
+        : "Not reported in federal MA/MCO files";
 
     $("#drawer-body").innerHTML = `
       <div class="drawer-badges">
@@ -806,11 +1019,13 @@
       </details>
 
       <details class="drawer-section" open>
-        <summary><span>2. Plan / LOB &amp; CPT Procedure Scope</span><span class="disclosure-hint">Scope Audit</span></summary>
+        <summary><span>2. Plan / LOB, Regulated Scale &amp; CPT Procedure Scope</span><span class="disclosure-hint">Scope Audit</span></summary>
         <div class="drawer-section-body">
           <div class="dossier-kv" style="margin-bottom:10px">
             <div class="kv-item"><div class="kv-k">Plan Scope on FHIR</div><div class="kv-v">${esc(epa.lob_scope_disclosure || "Undisclosed")}</div></div>
             <div class="kv-item"><div class="kv-k">Specialty / CPT List</div><div class="kv-v">${esc(epa.specialty_procedure_disclosure || "Undisclosed")}</div></div>
+            <div class="kv-item"><div class="kv-k">CMS Regulated Enrollment</div><div class="kv-v mono">${esc(regLivesText)}</div></div>
+            <div class="kv-item"><div class="kv-k">CMS-0057-F Calendar</div><div class="kv-v">${esc(p.compliance_calendar || "Jan 1, 2027 (Mandated Plans)")}</div></div>
           </div>
           <div style="margin-bottom:6px"><strong>CMS-0057-F Mandated LOBs:</strong> ${esc((epa.mandated_lobs || []).join(", ") || "—")}</div>
           <div><strong>Exempt / Separate LOBs:</strong> ${esc((epa.exempt_lobs || []).join(", ") || "—")}</div>
@@ -1218,11 +1433,13 @@
     const latCell = includeLatency
       ? `<td class="num mono">${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"}</td>`
       : "";
+    const enrTag =
+      p.regulated_enrollment > 0 ? ` · ${fmtCompactLives(p.regulated_enrollment)} reg. lives` : "";
     return `
       <tr class="clickable" data-payer-row="${esc(p.payer_id)}">
         <td>
           <div class="payer-name-cell">${esc(p.display_name)}${localTag}</div>
-          <div class="payer-seg-sub">${esc(epa.footprint_label || p.parent_org)}</div>
+          <div class="payer-seg-sub">${esc(epa.footprint_label || p.parent_org)}${esc(enrTag)}</div>
         </td>
         <td>${wfMiniStrip(wf)}</td>
         <td>${shortScopeLabel(epa, p.payer_id)}</td>
@@ -1582,6 +1799,196 @@
     }
     tbody.innerHTML = filtered.map((p) => renderPayerRow(p, null, true)).join("");
     bindPayerTableEvents(tbody);
+  }
+
+  /* View 2B: Full CMS-0057-F Regulated US Payer Universe (~476 Parent Orgs) */
+  function openRegistryOrgModal(org) {
+    if (!org) return;
+    const slug = (state.data && state.data.repo_slug) || "muhammadc/open-lantern-payers";
+    const params = new URLSearchParams({
+      template: "correct-the-record.yml",
+      labels: "correct-the-record,triage",
+      title: `[Deep Audit / Endpoint]: ${org.name}`,
+      payer_or_npi: org.id,
+      details: `CMS-0057-F Universe Org: ${org.name} (Rank #${org.r})\nPrograms: ${(org.progs || []).join(", ")}\nRegulated MA + Medicaid MCO lives: ${fmtInt(org.enr)}\n\nPlease share the payer's public Plan-Net or CMS-0057-F developer portal URL:`,
+    });
+    const issueUrl = `https://github.com/${slug}/issues/new?${params.toString()}`;
+    const avApis = [];
+    if (org.av_pa) avApis.push("Prior Auth");
+    if (org.av_prv) avApis.push("Provider Access");
+    if (org.av_p2p) avApis.push("Payer-to-Payer");
+
+    openModal(
+      `${org.name} — Federal Registry Record`,
+      `
+        <div class="dossier-kv" style="margin-bottom:14px">
+          <div class="kv-item"><div class="kv-k">Universe Rank &amp; Tier</div><div class="kv-v mono">#${org.r} · Registry Tracked (Federal)</div></div>
+          <div class="kv-item"><div class="kv-k">Total Regulated Lives</div><div class="kv-v mono">${org.enr > 0 ? fmtInt(org.enr) : "State FFS / Exchange"}</div></div>
+          <div class="kv-item"><div class="kv-k">Medicare Advantage</div><div class="kv-v mono">${org.ma > 0 ? fmtInt(org.ma) : "—"}</div></div>
+          <div class="kv-item"><div class="kv-k">Medicaid MCO</div><div class="kv-v mono">${org.mco > 0 ? fmtInt(org.mco) : "—"}</div></div>
+          <div class="kv-item"><div class="kv-k">Regulated Programs</div><div class="kv-v">${esc((org.progs || []).join(", ") || "—")}</div></div>
+          <div class="kv-item"><div class="kv-k">CMS-0057-F Calendar</div><div class="kv-v">${esc(org.cal || "—")}</div></div>
+        </div>
+        <div style="margin-bottom:10px"><strong>States / Markets:</strong> ${esc((org.states || []).join(", ") || "Federal / Multi-State")}</div>
+        <div style="margin-bottom:10px"><strong>Intermediary Hub / Early Adopter:</strong> ${
+          avApis.length
+            ? `Availity CMS-0057-F Roster (${esc(avApis.join(", "))})`
+            : org.sig
+            ? esc(org.sig)
+            : "None publicly listed on Availity or CMS Early Adopter roster"
+        }</div>
+        <p class="dossier-notes">This parent organization is tracked deterministically from CMS Monthly MA Contract Enrollment, Medicaid.gov Table 4 MCO Enrollment, CMS PY2027 QHP MR-PUF, and State Medicaid FFS agency registries. It is not yet in the 40-plan deep manual FHIR endpoint audit cohort.</p>
+        <div class="dossier-actions" style="margin-top:16px">
+          <a class="btn btn-primary btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Submit FHIR Endpoint / Nominate for Deep Audit &rarr;</a>
+        </div>
+      `
+    );
+  }
+
+  function renderUniverseView() {
+    const orgs = (state.data && state.data.payer_universe) || [];
+    const uniMeta = (state.data && state.data.universe_summary && state.data.universe_summary.summary) || {};
+    const sumBar = $("#universe-summary-bar");
+    if (sumBar && orgs.length) {
+      sumBar.innerHTML = `
+        <div class="universe-summary-stats">
+          <span><strong>${fmtInt(uniMeta.total_parent_orgs || orgs.length)}</strong> CMS-0057-F Parent Orgs</span>
+          <span><strong>${fmtCompactLives(uniMeta.total_regulated_enrollment || 0)}</strong> Regulated MA + Medicaid Lives</span>
+          <span><strong>${uniMeta.deep_audited_count || 40}</strong> Deep Audited (${uniMeta.deep_audited_enrollment_share_pct || 68.7}% of lives)</span>
+          <span><strong>${uniMeta.medicaid_ffs_agencies_count || 56}</strong> State/Territory FFS Agencies</span>
+          <span><strong>${uniMeta.availity_prior_auth_orgs || 21}</strong> Availity PA Hub</span>
+        </div>
+        <a class="btn btn-outline btn-sm" href="data/exports/cms_0057_payer_universe.parquet" download>Download Parquet &darr;</a>
+      `;
+    }
+
+    const q = state.uniSearch.toLowerCase();
+    const filtered = orgs.filter((o) => {
+      if (state.uniTier === "deep_audited" && o.tier !== "deep_audited") return false;
+      if (state.uniTier === "registry_tracked" && o.tier !== "registry_tracked") return false;
+      if (state.uniTier === "availity_pa" && !o.av_pa) return false;
+      if (state.uniTier === "early_adopter" && !o.ea) return false;
+      if (state.uniProgram !== "ALL" && !(o.progs || []).includes(state.uniProgram)) return false;
+      if (q) {
+        const hay = `${o.name} ${o.id} ${(o.progs || []).join(" ")} ${(o.states || []).join(" ")} ${o.sig || ""} ${o.cal || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const dir = state.uniSortDir === "asc" ? 1 : -1;
+    filtered.sort((a, b) => {
+      if (state.uniSortCol === "name") {
+        return dir * String(a.name).localeCompare(String(b.name));
+      }
+      const diff = (a.enr || 0) - (b.enr || 0);
+      return diff !== 0 ? dir * diff : a.r - b.r;
+    });
+
+    const pageSize = 50;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    if (state.uniPage > totalPages) state.uniPage = totalPages;
+    if (state.uniPage < 1) state.uniPage = 1;
+    const startIdx = (state.uniPage - 1) * pageSize;
+    const pageRows = filtered.slice(startIdx, startIdx + pageSize);
+
+    const cntEl = $("#universe-result-count");
+    if (cntEl) {
+      const endNum = Math.min(startIdx + pageRows.length, filtered.length);
+      cntEl.textContent = filtered.length
+        ? `Showing ${fmtInt(startIdx + 1)}–${fmtInt(endNum)} of ${fmtInt(filtered.length)} CMS-0057-F organizations (${fmtInt(orgs.length)} total)`
+        : `0 of ${fmtInt(orgs.length)} organizations matched`;
+    }
+
+    $$("#universe-table .sort-btn").forEach((btn) => {
+      const active = btn.dataset.uniSort === state.uniSortCol;
+      btn.classList.toggle("is-sorted", active);
+      const ind = btn.querySelector(".sort-ind");
+      if (ind) ind.textContent = active ? (state.uniSortDir === "asc" ? "↑" : "↓") : "";
+    });
+
+    const tbody = $("#universe-tbody");
+    if (!tbody) return;
+    if (!pageRows.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="muted-caption" style="padding:24px">No regulated organizations match the current filters.</td></tr>`;
+    } else {
+      tbody.innerHTML = pageRows
+        .map((o) => {
+          const isDeep = o.tier === "deep_audited";
+          const progHtml = (o.progs || [])
+            .map((pr) => `<span class="um-tag">${esc(pr)}</span>`)
+            .join("");
+          const stateStr = (o.states || []).length
+            ? o.states.length > 6
+              ? `${o.states.slice(0, 6).join(", ")} +${o.states.length - 6}`
+              : o.states.join(", ")
+            : o.ffs
+            ? "State Agency"
+            : "Multi-State";
+          const tierBadge = isDeep
+            ? `<span class="badge badge-a3">Deep Audited</span>`
+            : `<span class="badge badge-a0">Registry</span>`;
+          const sigBadge = o.sig
+            ? ` <span class="wf-badge wf-rx">${esc(o.sig)}</span>`
+            : "";
+          return `
+            <tr class="clickable" data-uni-org="${esc(o.id)}" data-uni-pid="${esc(o.pid || "")}">
+              <td class="num mono">${o.r}</td>
+              <td>
+                <div class="payer-name-cell">${esc(o.name)}</div>
+                <div class="payer-seg-sub">${esc(stateStr)}</div>
+              </td>
+              <td><div class="prog-tags">${progHtml}</div></td>
+              <td class="num mono">${o.enr > 0 ? fmtInt(o.enr) : "—"}</td>
+              <td>${tierBadge}${sigBadge}</td>
+              <td class="payer-seg-sub">${esc(o.cal || "—")}</td>
+            </tr>`;
+        })
+        .join("");
+
+      tbody.querySelectorAll("tr.clickable[data-uni-org]").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const pid = tr.dataset.uniPid;
+          if (pid) {
+            const payer = state.data.payers.find((x) => x.payer_id === pid);
+            if (payer) {
+              openPayerDrawer(payer);
+              return;
+            }
+          }
+          const org = orgs.find((x) => x.id === tr.dataset.uniOrg);
+          if (org) openRegistryOrgModal(org);
+        });
+      });
+    }
+
+    const pagEl = $("#universe-pagination");
+    if (pagEl) {
+      pagEl.innerHTML = `
+        <span class="result-count">Page ${state.uniPage} of ${totalPages}</span>
+        <div class="pagination-controls">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-uni-prev" ${state.uniPage <= 1 ? "disabled" : ""}>&larr; Previous</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-uni-next" ${state.uniPage >= totalPages ? "disabled" : ""}>Next &rarr;</button>
+        </div>`;
+      const prevBtn = $("#btn-uni-prev");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          if (state.uniPage > 1) {
+            state.uniPage -= 1;
+            renderUniverseView();
+          }
+        });
+      }
+      const nextBtn = $("#btn-uni-next");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          if (state.uniPage < totalPages) {
+            state.uniPage += 1;
+            renderUniverseView();
+          }
+        });
+      }
+    }
   }
 
   /* Conformance Matrix & PY2027 QHP Chart */
@@ -2242,6 +2649,67 @@
       });
     });
 
+    // Payers Scope Switcher (Deep Audited 40 vs Full CMS-0057-F Universe 476)
+    $$("#payers-scope-tabs .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$("#payers-scope-tabs .seg-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        state.payersScope = btn.dataset.payersScope;
+        const audPanel = $("#payers-audited-panel");
+        const uniPanel = $("#payers-universe-panel");
+        if (audPanel) audPanel.hidden = state.payersScope !== "audited";
+        if (uniPanel) uniPanel.hidden = state.payersScope !== "universe";
+        if (state.payersScope === "universe") renderUniverseView();
+      });
+    });
+
+    // Full CMS-0057-F Universe filters & sorting
+    $$("#universe-tier-filters .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$("#universe-tier-filters .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.uniTier = btn.dataset.uniTier;
+        state.uniPage = 1;
+        renderUniverseView();
+      });
+    });
+
+    const uniProgSel = $("#universe-program-select");
+    if (uniProgSel) {
+      uniProgSel.addEventListener("change", (e) => {
+        state.uniProgram = e.target.value;
+        state.uniPage = 1;
+        renderUniverseView();
+      });
+    }
+
+    const uniSearch = $("#universe-search");
+    if (uniSearch) {
+      uniSearch.addEventListener("input", (e) => {
+        state.uniSearch = e.target.value.trim();
+        state.uniPage = 1;
+        renderUniverseView();
+      });
+    }
+
+    $$("#universe-table .sort-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const col = btn.dataset.uniSort;
+        if (state.uniSortCol === col) {
+          state.uniSortDir = state.uniSortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.uniSortCol = col;
+          state.uniSortDir = col === "name" ? "asc" : "desc";
+        }
+        state.uniPage = 1;
+        renderUniverseView();
+      });
+    });
+
     // All 40 Payers filters & sorting
     $$("#epa-tier-filters .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2483,6 +2951,7 @@
       renderResearchFeed();
       renderMatrix();
       renderEpaView();
+      renderUniverseView();
       renderCounties();
       renderExplorer();
       renderOpenData();

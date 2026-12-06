@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
   <script>
     (function () {
       var saved = null;
@@ -120,14 +120,17 @@
           <div class="section-header-row">
             <div class="section-header">
               <p class="section-eyebrow">Telemetry Snapshot</p>
-              <h2 id="viz-heading">Public portal specs lag behind, while 9 plans are announced via intermediary or EHR hubs</h2>
+              <h2 id="viz-heading">Public portal specs lag behind while clearinghouse hubs and EHR rollouts advance</h2>
               <p class="section-lead" id="viz-sub">
-                Toggle between CMS-0057-F prior authorization readiness tiers and live unauthenticated FHIR Plan-Net directory probes across all 40 monitored health plans.
+                Toggle between CMS-0057-F prior authorization readiness tiers, live-scraped Availity &amp; partner-gated intermediary hubs, and live FHIR Plan-Net directory probes.
               </p>
             </div>
             <div class="segmented-control" role="tablist" aria-label="Snapshot chart view" id="overview-chart-tabs">
               <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-chart-mode="epa" id="seg-chart-epa">
                 ePA Readiness
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="hubs" id="seg-chart-hubs">
+                Intermediary Hubs
               </button>
               <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="plannet" id="seg-chart-plannet">
                 Plan-Net Access
@@ -143,7 +146,9 @@
               </div>
               <div class="chart-legend" id="overview-chart-legend"></div>
             </div>
+            <div id="overview-hub-meta" hidden></div>
             <div class="svg-chart-wrap" id="overview-svg-chart"></div>
+            <div id="overview-hub-partners" hidden></div>
           </div>
 
           <details class="disclosure-panel" id="blind-spots-drawer">
@@ -293,57 +298,117 @@
       </section>
     </div>
 
-    <!-- VIEW 2: ALL 40 PAYERS (SORTABLE & FILTERABLE LEDGER + PROGRESSIVE DISCLOSURE) -->
+    <!-- VIEW 2: ALL PAYERS (DEEP AUDITED 40 + FULL CMS-0057-F UNIVERSE 476) -->
     <div class="view-panel" id="view-payers" role="tabpanel" aria-labelledby="tab-payers" hidden>
       <section class="page-section">
         <div class="container">
-          <div class="section-header">
-            <p class="section-eyebrow">Full Payer Ledger</p>
-            <h1 class="view-h1" id="epa-view-heading">All 40 US health plans — ePA readiness and live FHIR directory telemetry</h1>
-            <p class="section-lead" id="epa-methodology-note"></p>
-          </div>
-
-          <div class="toolbar">
-            <div class="segmented-control" id="epa-tier-filters" role="group" aria-label="Filter by ePA disclosure tier">
-              <button type="button" class="seg-btn active" data-epa-tier="ALL" id="chip-epa-all">All 40</button>
-              <button type="button" class="seg-btn" data-epa-tier="fhir_documented">FHIR ePA Docs</button>
-              <button type="button" class="seg-btn" data-epa-tier="preview_documented">Preview</button>
-              <button type="button" class="seg-btn" data-epa-tier="hub_announced" id="chip-epa-hub">Hub / EHR Signal</button>
-              <button type="button" class="seg-btn" data-epa-tier="delegated_only">Delegated UM</button>
-              <button type="button" class="seg-btn" data-epa-tier="undisclosed">Undisclosed</button>
+          <div class="section-header-row">
+            <div class="section-header">
+              <p class="section-eyebrow">Full Payer Ledger</p>
+              <h1 class="view-h1" id="epa-view-heading">US health plans — 40 deep-audited payers &amp; 476 CMS-0057-F parent organizations</h1>
+              <p class="section-lead" id="epa-methodology-note"></p>
             </div>
-            <div class="filter-controls">
-              <select id="posture-select" class="input-select" aria-label="Filter by Plan-Net posture">
-                <option value="ALL">All Plan-Net Postures</option>
-                <option value="A3">A3 · Open Anonymous</option>
-                <option value="A2">A2 · Open w/ Quirk</option>
-                <option value="A1">A1 · Metadata Only</option>
-                <option value="A0">A0 · Gated / Unavail</option>
-              </select>
-              <input type="search" id="epa-search" class="input-search" placeholder="Filter payer, brand, state, or UM…" aria-label="Filter payers" />
+            <div class="segmented-control" id="payers-scope-tabs" role="tablist" aria-label="Payer ledger scope">
+              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-payers-scope="audited" id="btn-scope-audited">
+                Deep Audited (40)
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-payers-scope="universe" id="btn-scope-universe">
+                Full CMS-0057-F Universe (476)
+              </button>
             </div>
           </div>
 
-          <div class="table-meta-bar">
-            <span class="result-count" id="epa-result-count">Showing 40 of 40 health plans</span>
-            <span class="muted-caption">Click any column header to sort · Click any row to open the full dossier</span>
+          <!-- SCOPE A: DEEP AUDITED 40 PAYERS -->
+          <div id="payers-audited-panel">
+            <div class="toolbar">
+              <div class="segmented-control" id="epa-tier-filters" role="group" aria-label="Filter by ePA disclosure tier">
+                <button type="button" class="seg-btn active" data-epa-tier="ALL" id="chip-epa-all">All 40</button>
+                <button type="button" class="seg-btn" data-epa-tier="fhir_documented">FHIR ePA Docs</button>
+                <button type="button" class="seg-btn" data-epa-tier="preview_documented">Preview</button>
+                <button type="button" class="seg-btn" data-epa-tier="hub_announced" id="chip-epa-hub">Hub / EHR Signal</button>
+                <button type="button" class="seg-btn" data-epa-tier="delegated_only">Delegated UM</button>
+                <button type="button" class="seg-btn" data-epa-tier="undisclosed">Undisclosed</button>
+              </div>
+              <div class="filter-controls">
+                <select id="posture-select" class="input-select" aria-label="Filter by Plan-Net posture">
+                  <option value="ALL">All Plan-Net Postures</option>
+                  <option value="A3">A3 · Open Anonymous</option>
+                  <option value="A2">A2 · Open w/ Quirk</option>
+                  <option value="A1">A1 · Metadata Only</option>
+                  <option value="A0">A0 · Gated / Unavail</option>
+                </select>
+                <input type="search" id="epa-search" class="input-search" placeholder="Filter payer, brand, state, or UM…" aria-label="Filter payers" />
+              </div>
+            </div>
+
+            <div class="table-meta-bar">
+              <span class="result-count" id="epa-result-count">Showing 40 of 40 health plans</span>
+              <span class="muted-caption">Click any column header to sort · Click any row to open the full dossier</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table sortable-table" id="epa-matrix-table">
+                <thead>
+                  <tr>
+                    <th><button type="button" class="sort-btn" data-sort-col="name">Health Plan <span class="sort-ind"></span></button></th>
+                    <th><button type="button" class="sort-btn" data-sort-col="epa">ePA Readiness <span class="sort-ind"></span></button></th>
+                    <th>FHIR Scope</th>
+                    <th>Delegated UM</th>
+                    <th><button type="button" class="sort-btn" data-sort-col="posture">Plan-Net <span class="sort-ind"></span></button></th>
+                    <th class="num"><button type="button" class="sort-btn sort-num" data-sort-col="latency">Latency <span class="sort-ind"></span></button></th>
+                    <th class="num">Watchlist</th>
+                  </tr>
+                </thead>
+                <tbody id="epa-matrix-tbody"></tbody>
+              </table>
+            </div>
           </div>
 
-          <div class="table-wrap">
-            <table class="data-table sortable-table" id="epa-matrix-table">
-              <thead>
-                <tr>
-                  <th><button type="button" class="sort-btn" data-sort-col="name">Health Plan <span class="sort-ind"></span></button></th>
-                  <th><button type="button" class="sort-btn" data-sort-col="epa">ePA Readiness <span class="sort-ind"></span></button></th>
-                  <th>FHIR Scope</th>
-                  <th>Delegated UM</th>
-                  <th><button type="button" class="sort-btn" data-sort-col="posture">Plan-Net <span class="sort-ind"></span></button></th>
-                  <th class="num"><button type="button" class="sort-btn sort-num" data-sort-col="latency">Latency <span class="sort-ind"></span></button></th>
-                  <th class="num">Watchlist</th>
-                </tr>
-              </thead>
-              <tbody id="epa-matrix-tbody"></tbody>
-            </table>
+          <!-- SCOPE B: FULL CMS-0057-F REGULATED US PAYER UNIVERSE (~476 PARENT ORGS) -->
+          <div id="payers-universe-panel" hidden>
+            <div class="universe-summary-bar" id="universe-summary-bar"></div>
+            <div class="toolbar">
+              <div class="segmented-control" id="universe-tier-filters" role="group" aria-label="Filter universe by coverage tier">
+                <button type="button" class="seg-btn active" data-uni-tier="ALL">All Orgs</button>
+                <button type="button" class="seg-btn" data-uni-tier="deep_audited">Deep Audited (40)</button>
+                <button type="button" class="seg-btn" data-uni-tier="availity_pa">Availity PA Hub (21)</button>
+                <button type="button" class="seg-btn" data-uni-tier="early_adopter">CMS Early Adopters</button>
+                <button type="button" class="seg-btn" data-uni-tier="registry_tracked">Registry Tracked</button>
+              </div>
+              <div class="filter-controls">
+                <select id="universe-program-select" class="input-select" aria-label="Filter by CMS-0057-F program">
+                  <option value="ALL">All Regulated Programs</option>
+                  <option value="Medicare Advantage">Medicare Advantage</option>
+                  <option value="Medicaid MCO">Medicaid MCO</option>
+                  <option value="Medicaid FFS">Medicaid FFS (56 Agencies)</option>
+                  <option value="FFM QHP">FFM QHP (Exchange)</option>
+                </select>
+                <input type="search" id="universe-search" class="input-search" placeholder="Search org, state (e.g. CA), or signal…" aria-label="Search CMS-0057-F payer universe" />
+              </div>
+            </div>
+
+            <div class="table-meta-bar">
+              <span class="result-count" id="universe-result-count">Showing 1–50 of 476 organizations</span>
+              <span class="muted-caption">Click any Deep Audited row for its full dossier · Click any Registry Tracked row for federal enrollment &amp; audit nomination</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table sortable-table" id="universe-table">
+                <thead>
+                  <tr>
+                    <th class="num">#</th>
+                    <th><button type="button" class="sort-btn" data-uni-sort="name">Parent Organization <span class="sort-ind"></span></button></th>
+                    <th>Regulated Programs</th>
+                    <th class="num"><button type="button" class="sort-btn sort-num" data-uni-sort="enrollment">Regulated Lives <span class="sort-ind"></span></button></th>
+                    <th>Audit Tier / External Signal</th>
+                    <th>Compliance Calendar</th>
+                  </tr>
+                </thead>
+                <tbody id="universe-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar" id="universe-pagination"></div>
           </div>
 
           <div class="disclosure-stack">
@@ -622,6 +687,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=16" defer></script>
+  <script src="app.js?v=17" defer></script>
 </body>
 </html>

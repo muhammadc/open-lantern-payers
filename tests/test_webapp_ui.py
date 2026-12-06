@@ -65,11 +65,11 @@ def run_ui_verification() -> None:
             bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert bg_light == "rgb(250, 250, 250)", f"Expected #FAFAFA light canvas, got {bg_light}"
 
-            # Assert 4-metric Hero KPI strip including distinct Hub / EHR Announced (9/40)
+            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (14/40)
             kpi_count = page.locator("#hero-kpi-strip .kpi-card").count()
             assert kpi_count == 4, f"Expected 4 hero KPI cards, got {kpi_count}"
             hub_kpi = page.locator("#hero-kpi-strip [data-kpi-id='hub-announced'] .kpi-value").inner_text()
-            assert hub_kpi == "9/40", f"Expected 9/40 Hub / EHR Announced KPI, got {hub_kpi}"
+            assert hub_kpi == "14/40", f"Expected 14/40 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
 
             # Assert 3 compliance timeline cells read clearly as 'X days until <Event>'
             cd_count = page.locator("#compliance-countdown-strip .ribbon-cell").count()
@@ -88,23 +88,30 @@ def run_ui_verification() -> None:
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_hero_light.png"), full_page=False)
 
-            # Assert interactive SVG Overview Chart & segmented toggle + hover tooltip
+            # Assert interactive SVG Overview Chart & 3 segmented tabs (ePA | Intermediary Hubs | Plan-Net) + hover tooltip
             assert page.locator("#overview-svg-chart svg").count() == 1
             page.locator("#overview-svg-chart .chart-bar-hit").first.hover()
             page.wait_for_selector("#chart-tooltip:not([hidden])")
+
+            # Switch to Intermediary Hubs tab and verify live Availity gateway metadata + 3 partner-gated cards
+            page.locator("#viz-heading").scroll_into_view_if_needed()
+            page.click("#seg-chart-hubs")
+            page.wait_for_timeout(140)
+            hub_meta_txt = page.locator("#overview-hub-meta").inner_text()
+            assert "https://api.availity.com" in hub_meta_txt and "To be determined" in hub_meta_txt
+            assert page.locator("#overview-hub-partners .hub-partner-card").count() == 3
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_hubs_tab.png"), full_page=False)
+
             page.click("#seg-chart-plannet")
             page.wait_for_timeout(100)
             assert "Plan-Net" in page.locator("#overview-chart-title").inner_text()
             page.click("#seg-chart-epa")
+            page.wait_for_timeout(120)
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_viz_snapshot.png"), full_page=False)
 
             # Assert favicon.ico returns HTTP 200
             ico_status = page.evaluate("fetch('favicon.ico').then(r => r.status)")
             assert ico_status == 200, f"favicon.ico failed: HTTP {ico_status}"
-
-            # Capture visual snapshot + top payers section
-            page.locator("#viz-heading").scroll_into_view_if_needed()
-            page.wait_for_timeout(120)
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_viz_snapshot.png"), full_page=False)
 
             # Assert 1 Harvey Ball per payer row + 5-level Harvey legend + ePA workflow explainer
             top_rows = page.locator("#top-payers-tbody tr.clickable").count()
@@ -160,12 +167,14 @@ def run_ui_verification() -> None:
             assert "Horizon Blue Cross Blue Shield of New Jersey" in nj_text and "9 Payers in New Jersey (NJ)" in nj_text
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01d_default_nj.png"), full_page=False)
 
-            # Clicking Horizon BCBS NJ opens drawer with Section 5 Supplemental News & Intermediary Signals (Availity)
+            # Clicking Horizon BCBS NJ opens drawer with Live Intermediary Hub card (Availity) & regulated enrollment
             page.locator("#state-results-tbody tr.clickable[data-payer-row='horizon-bcbsnj']").click()
             page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
             assert "Horizon Blue Cross Blue Shield of New Jersey" in page.locator("#drawer-title").inner_text()
             assert page.locator("#payer-drawer details.drawer-section").count() == 5
-            assert "Availity" in page.locator("#drawer-body").inner_text()
+            assert page.locator("#payer-drawer .live-hub-card").count() == 1
+            drawer_txt = page.locator("#drawer-body").inner_text()
+            assert "https://api.availity.com" in drawer_txt and "908,221" in drawer_txt
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01e_horizon_drawer.png"), full_page=False)
             page.click("#drawer-close")
             page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
@@ -201,12 +210,12 @@ def run_ui_verification() -> None:
             assert page.locator("#my-payer-mix-body tbody tr").count() >= 1
             assert page.locator("#btn-export-mix").is_visible()
 
-            # Test View 2: All 40 Payers + Hub / EHR Signal filter + column sorting
+            # Test View 2: Deep Audited (40) + Hub / EHR Signal filter + column sorting
             page.click("#tab-payers")
             page.wait_for_timeout(150)
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == 40
             page.click("#chip-epa-hub")
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 9, "Expected 9 Hub / EHR Signal payers"
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 14, "Expected 14 Hub / EHR / Early Adopter payers"
             page.click("#chip-epa-all")
             page.click("#epa-matrix-table [data-sort-col='name']")
             first_sorted = page.locator("#epa-matrix-tbody tr.clickable .payer-name-cell").first.inner_text()
@@ -214,12 +223,36 @@ def run_ui_verification() -> None:
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02_all_payers.png"), full_page=False)
 
+            # Test View 2B: Full CMS-0057-F Universe (~476 orgs) toggle, filters, pagination & Registry modal
+            page.click("#btn-scope-universe")
+            page.wait_for_timeout(150)
+            assert page.locator("#universe-tbody tr.clickable").count() == 50, "Expected 50 rows on page 1"
+            assert "476" in page.locator("#universe-result-count").inner_text()
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02b_universe.png"), full_page=False)
+
+            # Filter universe by Availity PA Hub (21)
+            page.click("#universe-tier-filters [data-uni-tier='availity_pa']")
+            assert page.locator("#universe-tbody tr.clickable").count() == 21, "Expected 21 Availity PA Hub orgs"
+            page.click("#universe-tier-filters [data-uni-tier='ALL']")
+
+            # Test pagination Next button
+            page.click("#btn-uni-next")
+            assert "Page 2 of" in page.locator("#universe-pagination").inner_text()
+            page.click("#btn-uni-prev")
+
+            # Click a Registry Tracked row (L.A. Care Health Plan) to verify Registry Record Modal
+            page.locator("#universe-tbody tr.clickable[data-uni-org='la-care-health-plan']").click()
+            page.wait_for_selector("#modal-backdrop:not([hidden])")
+            assert "L.A. Care Health Plan" in page.locator("#modal-title").inner_text()
+            page.click("#modal-close")
+            page.click("#btn-scope-audited")
+
             # Test View 3: Research & Data (News & Announcements + 2-County Audit + NPI Explorer)
             page.click("#tab-research")
             page.wait_for_timeout(150)
-            assert page.locator("#research-signals-list .signal-card").count() == 8
+            assert page.locator("#research-signals-list .signal-card").count() == 11
             page.click("#news-category-filters [data-news-cat='payer']")
-            assert page.locator("#research-signals-list .signal-card").count() == 3
+            assert page.locator("#research-signals-list .signal-card").count() == 5
             page.click("#news-category-filters [data-news-cat='ALL']")
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03_research.png"), full_page=False)
@@ -261,11 +294,26 @@ def run_ui_verification() -> None:
 
             mpage.goto(base_url, wait_until="networkidle")
             mpage.wait_for_selector("#top-payers-tbody tr.clickable")
+            # Check Intermediary Hubs tab on mobile
+            mpage.click("#seg-chart-hubs")
+            mpage.wait_for_timeout(120)
+            sw, iw = mpage.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
+            assert sw <= iw, f"Mobile 390x844 overflow on Intermediary Hubs tab: {sw} > {iw}"
+            mpage.click("#seg-chart-epa")
+
             for tab_id in ("#tab-readiness", "#tab-payers", "#tab-research"):
                 mpage.click(tab_id)
                 mpage.wait_for_timeout(150)
                 sw, iw = mpage.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
                 assert sw <= iw, f"Mobile 390x844 overflow on {tab_id}: scrollWidth={sw} > innerWidth={iw}"
+
+            # Check Full Universe tab on mobile
+            mpage.click("#tab-payers")
+            mpage.click("#btn-scope-universe")
+            mpage.wait_for_timeout(150)
+            sw, iw = mpage.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
+            assert sw <= iw, f"Mobile 390x844 overflow on Full Universe tab: {sw} > {iw}"
+
             mpage.click("#tab-readiness")
             mpage.wait_for_timeout(220)
             mpage.screenshot(path=str(SCREENSHOT_DIR / "mobile_390x844_readiness.png"), full_page=False)
@@ -281,7 +329,7 @@ def run_ui_verification() -> None:
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
     assert not failed_requests, f"Failed requests: {failed_requests}"
-    print("[ui-verify] PASS — Editorial minimalist redesign, 4-KPI strip, interactive SVG charts, sortable 40-payer ledger, Desktop 1440x900 & Mobile 390x844 verified with zero errors and zero overflow.")
+    print("[ui-verify] PASS — Intermediary Hubs tab, Full 476-org CMS-0057-F Universe, Horizon live hub card, NJ default map, Desktop 1440x900 & Mobile 390x844 verified with zero errors and zero overflow.")
 
 
 if __name__ == "__main__":

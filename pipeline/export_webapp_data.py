@@ -394,6 +394,10 @@ def export_all() -> dict[str, Any]:
         "provenance_manifest": prov_sample,
     }
 
+    from pipeline.refresh_web_dataset import enrich_dataset_with_hubs_and_universe
+
+    enrich_dataset_with_hubs_and_universe(dataset)
+
     out_json = WEB_DATA_DIR / "dataset.json"
     write_artifact_with_meta(
         out_json,

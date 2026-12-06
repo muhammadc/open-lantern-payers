@@ -11,13 +11,19 @@ data/raw/federal/*.csv
 data/raw/federal/*.xlsx
 data/raw/federal/*.parquet
 data/raw/federal/nppes_extracted/
+data/raw/registry/*.zip
+data/raw/registry/*.csv
+data/raw/registry/*.xlsx
 data/raw/counties/
 data/db/*.duckdb
 data/db/*.duckdb.wal
 data/tmp/
 
-# Keep provenance sidecars, probes, history, audits, and compact open exports!
+# Keep provenance sidecars, probes, hubs, registry, history, audits, and compact open exports!
 !data/raw/federal/*.meta.json
+!data/raw/registry/*.meta.json
+!data/raw/hubs/
+!data/registry/
 !data/raw/plannet/
 !data/audits/
 !data/exports/
