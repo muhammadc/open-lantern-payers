@@ -1249,6 +1249,32 @@
         </button>
       </div>
 
+      ${(() => {
+        const sc = Number(p.open_lantern_score ?? (matchedUni ? matchedUni.score : 0)) || 0;
+        const ch = String(p.scorecard_checks || (matchedUni ? matchedUni.checks : "") || "");
+        const rubric = (state.data && state.data.scorecard_rubric) || [];
+        const tierCls = sc >= 60 ? "tier-high" : sc >= 30 ? "tier-mid" : sc > 0 ? "tier-low" : "tier-zero";
+        const pills = rubric
+          .map((item, idx) => {
+            const code = ch[idx] || "U";
+            const cls = code === "P" ? "wf-doc" : code === "H" ? "wf-preview" : "wf-none";
+            const stTxt = code === "P" ? "Verified" : code === "H" ? "Partial" : "Undisclosed";
+            return `<span class="wf-badge ${cls}" title="${esc(item.label)} (${item.max_pts} pts): ${stTxt}">${esc(item.cat)}: ${stTxt}</span>`;
+          })
+          .join("");
+        return `
+        <div class="drawer-score-card" id="drawer-score-card">
+          <div class="drawer-score-top">
+            <div>
+              <div class="kv-k">Open Lantern Readiness Score</div>
+              <div class="score-bar-track drawer-score-track"><span class="score-bar-fill ${tierCls}" style="width:${sc}%"></span></div>
+            </div>
+            <div class="scorecard-hero-num">${sc}<span class="scorecard-hero-denom">/100</span></div>
+          </div>
+          ${pills ? `<div class="drawer-score-pills">${pills}</div>` : ""}
+        </div>`;
+      })()}
+
       <details class="drawer-section" open>
         <summary><span>1. 6-Workflow ePA Readiness Breakdown</span><span class="disclosure-hint">CMS-0057-F</span></summary>
         <div class="drawer-section-body">

@@ -215,9 +215,10 @@ def run_ui_verification() -> None:
             page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
             assert "Horizon Blue Cross Blue Shield of New Jersey" in page.locator("#drawer-title").inner_text()
             assert page.locator("#payer-drawer details.drawer-section").count() == 5
+            assert page.locator("#drawer-score-card").is_visible(), "Expected score bar card in payer drawer"
             assert page.locator("#payer-drawer .live-hub-card").count() == 1
             drawer_txt = page.locator("#drawer-body").inner_text()
-            assert "https://api.availity.com" in drawer_txt and "908,221" in drawer_txt
+            assert "https://api.availity.com" in drawer_txt and "908,221" in drawer_txt and "/100" in drawer_txt
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01e_horizon_drawer.png"), full_page=False)
             page.click("#drawer-close")
             page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
