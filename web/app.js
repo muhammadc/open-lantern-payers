@@ -1245,7 +1245,7 @@
         ${hubBadgeHtml}
         ${postureBadge(p.access_posture)}
         <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" id="drawer-track-btn">
-          ${tracked ? "✓ In My Payer Mix" : "+ Track in My Mix"}
+          ${tracked ? "✓ In Watchlist" : "+ Add to Watchlist"}
         </button>
       </div>
 
@@ -1863,7 +1863,7 @@
         ${latCell}
         <td class="num">
           <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" data-track-payer="${esc(p.payer_id)}">
-            ${tracked ? "✓ Mix" : "+ Track"}
+            ${tracked ? "✓ Tracked" : "+ Track"}
           </button>
         </td>
       </tr>`;
@@ -1940,7 +1940,7 @@
               <th>Health Plan</th>
               <th>ePA</th>
               <th>Plan-Net</th>
-              <th class="num">Mix</th>
+              <th class="num">Watchlist</th>
             </tr>
           </thead>
           <tbody id="state-results-tbody">
@@ -2076,7 +2076,7 @@
       .filter(Boolean);
 
     const sumTitle = $("#watchlist-summary-title");
-    if (sumTitle) sumTitle.textContent = `My Practice Payer Mix (${trackedPayers.length})`;
+    if (sumTitle) sumTitle.textContent = `My Practice Watchlist (${trackedPayers.length})`;
 
     const exportBtn = $("#btn-export-mix");
     if (exportBtn) exportBtn.hidden = trackedPayers.length === 0;
