@@ -402,6 +402,95 @@
       snapLabel.textContent = `Snapshot ${state.data.generated_at_utc.slice(0, 10)}`;
     }
 
+    const beaconEl = $("#hero-beacon-visual");
+    if (beaconEl) {
+      const tot = Math.max(1, h.total_payers_audited || 100);
+      const docCount = sum.fhir_docs_published || 0;
+      const prevCount = sum.preview_coming_soon || 0;
+      const activeSignalCount = docCount + prevCount + hubCount;
+      const undisclosedCount = Math.max(0, tot - activeSignalCount);
+      const aliasTotal = uniSum.total_plan_aliases || 1672;
+      const R = 56;
+      const C = 2 * Math.PI * R;
+      const segDoc = (docCount / tot) * C;
+      const segPrev = (prevCount / tot) * C;
+      const segHub = (hubCount / tot) * C;
+      const offDoc = 0;
+      const offPrev = -segDoc;
+      const offHub = -(segDoc + segPrev);
+
+      beaconEl.innerHTML = `
+        <div class="hero-beacon-card">
+          <div class="beacon-head">
+            <span class="beacon-eyebrow">LIVE TELEMETRY BEACON</span>
+            <span class="beacon-badge">${esc(String(deepSharePct))}% US Regulated Lives</span>
+          </div>
+          <div class="beacon-stage">
+            <svg class="beacon-svg" viewBox="0 0 180 180" width="168" height="168" role="img" aria-label="Readiness arc: ${docCount} portal FHIR ePA specs, ${prevCount} portal previews, ${hubCount} hub or EHR signals, and ${undisclosedCount} undisclosed of ${tot} plans">
+              <defs>
+                <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28" />
+                  <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="90" cy="90" r="82" fill="url(#lanternGlow)" />
+              <circle cx="90" cy="90" r="${R}" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="11" />
+              <circle cx="90" cy="90" r="${R}" fill="none" stroke="#10B981" stroke-width="11" stroke-linecap="butt"
+                stroke-dasharray="${segDoc.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${offDoc.toFixed(1)}"
+                transform="rotate(-90 90 90)" />
+              <circle cx="90" cy="90" r="${R}" fill="none" stroke="#F59E0B" stroke-width="11" stroke-linecap="butt"
+                stroke-dasharray="${segPrev.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${offPrev.toFixed(1)}"
+                transform="rotate(-90 90 90)" />
+              <circle cx="90" cy="90" r="${R}" fill="none" stroke="#60A5FA" stroke-width="11" stroke-linecap="butt"
+                stroke-dasharray="${segHub.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${offHub.toFixed(1)}"
+                transform="rotate(-90 90 90)" />
+              <circle cx="90" cy="90" r="41" fill="rgba(15,23,42,0.72)" stroke="rgba(148,163,184,0.18)" stroke-width="1" />
+              <!-- Centered Nautical Lantern Glyph -->
+              <g transform="translate(74, 68)">
+                <circle cx="16" cy="4" r="2.2" fill="none" stroke="#93C5FD" stroke-width="1.5" />
+                <path d="M10 10.5C10 7.2 12.6 6 16 6C19.4 6 22 7.2 22 10.5" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M11.5 11H20.5L21.5 13H10.5L11.5 11Z" fill="#F8FAFC" />
+                <path d="M11 13H21C22 17 22 21.5 21 25.5H11C10 21.5 10 17 11 13Z" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.2" />
+                <path d="M16 15.2C17.8 17.5 18.6 19.2 18.6 20.8C18.6 22.4 17.4 23.6 16 23.6C14.6 23.6 13.4 22.4 13.4 20.8C13.4 19.2 14.2 17.5 16 15.2Z" fill="#FBBF24" />
+                <path d="M16 17.8C16.9 19 17.3 19.9 17.3 20.8C17.3 21.6 16.7 22.3 16 22.3C15.3 22.3 14.7 21.6 14.7 20.8C14.7 19.9 15.1 19 16 17.8Z" fill="#FEF3C7" />
+                <line x1="9.6" y1="13" x2="9.6" y2="25.5" stroke="#E2E8F0" stroke-width="1.3" stroke-linecap="round" />
+                <line x1="22.4" y1="13" x2="22.4" y2="25.5" stroke="#E2E8F0" stroke-width="1.3" stroke-linecap="round" />
+                <rect x="9.5" y="25.5" width="13" height="2.4" rx="1" fill="#F8FAFC" />
+                <path d="M10.8 27.9H21.2L22.6 31H9.4L10.8 27.9Z" fill="#93C5FD" />
+              </g>
+              <text x="90" y="118" text-anchor="middle" fill="#F8FAFC" font-family="var(--font-mono)" font-size="11.5" font-weight="600">${activeSignalCount}/${tot} active</text>
+            </svg>
+            <div class="beacon-legend">
+              <div class="beacon-stat-row">
+                <span class="beacon-dot" style="background:#10B981"></span>
+                <span class="beacon-stat-name">Public Portal FHIR Specs</span>
+                <span class="beacon-stat-val">${docCount}</span>
+              </div>
+              <div class="beacon-stat-row">
+                <span class="beacon-dot" style="background:#F59E0B"></span>
+                <span class="beacon-stat-name">Portal Preview / 2027</span>
+                <span class="beacon-stat-val">${prevCount}</span>
+              </div>
+              <div class="beacon-stat-row">
+                <span class="beacon-dot" style="background:#60A5FA"></span>
+                <span class="beacon-stat-name">Hub / EHR / Early Adopter</span>
+                <span class="beacon-stat-val">${hubCount}</span>
+              </div>
+              <div class="beacon-stat-row">
+                <span class="beacon-dot" style="background:rgba(148,163,184,0.45)"></span>
+                <span class="beacon-stat-name">Undisclosed Publicly</span>
+                <span class="beacon-stat-val">${undisclosedCount}</span>
+              </div>
+            </div>
+          </div>
+          <div class="beacon-foot">
+            <div><strong>${fmtInt(universeTotal)}</strong> CMS-0057-F parent orgs</div>
+            <div><strong>${fmtInt(aliasTotal)}</strong> plan aliases indexed</div>
+          </div>
+        </div>`;
+    }
+
     const kpiStrip = $("#hero-kpi-strip");
     if (kpiStrip) {
       const kpiMeta = (cfg.heroKpis || []).reduce((acc, item) => {
@@ -412,21 +501,29 @@
         {
           id: "fhir-docs",
           val: sum.fhir_docs_published,
+          max: sum.total_payers || 100,
           denom: `/${sum.total_payers}`,
+          tone: "ok",
           label: (kpiMeta["fhir-docs"] || {}).label || "Public FHIR ePA Specs",
           context: (kpiMeta["fhir-docs"] || {}).context || "Plans publishing verifiable CRD, DTR, or PAS docs on their own portal.",
+          cue: `View ${sum.fhir_docs_published} plans →`,
         },
         {
           id: "hub-announced",
           val: hubCount,
+          max: sum.total_payers || 100,
           denom: `/${sum.total_payers}`,
+          tone: "accent",
           label: (kpiMeta["hub-announced"] || {}).label || "Hub / EHR / Early Adopter",
           context: (kpiMeta["hub-announced"] || {}).context || "Plans on Availity's PA hub, live EHR rollouts, or CMS Early Adopter roster (no open portal spec).",
+          cue: `View ${hubCount} plans →`,
         },
         {
           id: "cpt-lists",
           val: sum.machine_readable_cpt_disclosed,
+          max: sum.total_payers || 100,
           denom: `/${sum.total_payers}`,
+          tone: "warn",
           label: (kpiMeta["cpt-lists"] || {}).label || "Machine-Readable CPT Lists",
           context: (kpiMeta["cpt-lists"] || {}).context || "Payers publishing structured FHIR prior-auth procedure scopes publicly.",
           cue: "Inspect FHIR scope →",
@@ -434,27 +531,29 @@
         {
           id: "open-plannet",
           val: h.open_data_payers,
+          max: h.total_payers_audited || 100,
           denom: `/${h.total_payers_audited}`,
+          tone: "navy",
           label: (kpiMeta["open-plannet"] || {}).label || "Open Plan-Net FHIR APIs",
           context: (kpiMeta["open-plannet"] || {}).context || "Health plans serving live unauthenticated provider directory bundles.",
           cue: `View ${h.open_data_payers} open APIs →`,
         },
       ];
-      cards[0].cue = `View ${sum.fhir_docs_published} plans →`;
-      cards[1].cue = `View ${hubCount} plans →`;
 
       kpiStrip.innerHTML = cards
-        .map(
-          (c) => `
-        <button type="button" class="kpi-card kpi-card-btn" data-kpi-id="${esc(c.id)}">
+        .map((c) => {
+          const pct = Math.min(100, Math.max(0, Math.round((c.val / Math.max(1, c.max)) * 100)));
+          return `
+        <button type="button" class="kpi-card kpi-card-btn kpi-tone-${esc(c.tone)}" data-kpi-id="${esc(c.id)}">
           <div>
             <div class="kpi-label">${esc(c.label)}</div>
             <div class="kpi-value">${fmtInt(c.val)}<span class="kpi-denom">${esc(c.denom)}</span></div>
+            <div class="kpi-meter-track" aria-hidden="true"><span class="kpi-meter-fill" style="width:${pct}%"></span></div>
             <p class="kpi-context">${esc(c.context)}</p>
           </div>
           <span class="kpi-action-cue">${esc(c.cue)}</span>
-        </button>`
-        )
+        </button>`;
+        })
         .join("");
 
       const openFilteredPayers = (tier, posture) => {
