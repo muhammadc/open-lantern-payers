@@ -15,7 +15,7 @@ WEB_DIR = REPO_ROOT / "web"
 SCREENSHOT_DIR = Path(
     os.environ.get(
         "SCREENSHOT_DIR",
-        "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/64aebe26-3284-4ccd-b11f-2f8b5e613fe5",
+        "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c57ba829-d90c-44ac-82d0-f7f2eeea71e4/screenshots",
     )
 )
 
@@ -57,14 +57,19 @@ def run_ui_verification() -> None:
             page.goto(base_url, wait_until="networkidle")
             page.wait_for_selector("#top-payers-tbody tr.clickable")
 
-            # Assert simplified 3-tab single-row header, Lantern SVG icon, hero graphic & ONC Lantern links
+            # Assert 3-tab sticky header, Lantern SVG mark, ONC Lantern links, light default #FAFAFA
             assert page.locator(".nav-tab").count() == 3, "Expected simplified 3-tab navigation"
             assert page.locator(".brand-lantern svg").count() == 1, "Expected Open Lantern SVG mark"
-            assert page.locator(".hero-beacon-svg").count() == 1, "Expected hero Lantern beacon backdrop"
             assert page.locator("a[href*='lantern.healthit.gov']").count() >= 2, "Expected ONC Lantern attribution links"
-            assert page.locator("#btn-geolocate").count() == 0, "Use My Location button should be removed"
+            assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
+            bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
+            assert bg_light == "rgb(250, 250, 250)", f"Expected #FAFAFA light canvas, got {bg_light}"
 
-            # Assert 3 focused provider compliance ribbon cells read clearly as 'X days until <Event>'
+            # Assert 4-metric Hero KPI strip
+            kpi_count = page.locator("#hero-kpi-strip .kpi-card").count()
+            assert kpi_count == 4, f"Expected 4 hero KPI cards, got {kpi_count}"
+
+            # Assert 3 compliance timeline cells read clearly as 'X days until <Event>'
             cd_count = page.locator("#compliance-countdown-strip .ribbon-cell").count()
             assert cd_count == 3, f"Expected 3 compliance ribbon cells, got {cd_count}"
             assert page.locator("#compliance-countdown-strip a[href*='federalregister.gov']").count() >= 2
@@ -77,30 +82,46 @@ def run_ui_verification() -> None:
             )
             assert same_size, "Expected .ribbon-days and .ribbon-event to share identical font-size"
 
+            # Assert zero horizontal overflow & capture light-mode hero at top of page
+            assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_hero_light.png"), full_page=False)
+
+            # Assert interactive SVG Overview Chart & segmented toggle + hover tooltip
+            assert page.locator("#overview-svg-chart svg").count() == 1
+            page.locator("#overview-svg-chart .chart-bar-hit").first.hover()
+            page.wait_for_selector("#chart-tooltip:not([hidden])")
+            page.click("#seg-chart-plannet")
+            page.wait_for_timeout(100)
+            assert "Plan-Net" in page.locator("#overview-chart-title").inner_text()
+            page.click("#seg-chart-epa")
+
             # Assert favicon.ico returns HTTP 200
             ico_status = page.evaluate("fetch('favicon.ico').then(r => r.status)")
             assert ico_status == 200, f"favicon.ico failed: HTTP {ico_status}"
+
+            # Capture visual snapshot + top payers section
+            page.locator("#viz-heading").scroll_into_view_if_needed()
+            page.wait_for_timeout(120)
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_viz_snapshot.png"), full_page=False)
 
             # Assert 1 Harvey Ball per payer row + 5-level Harvey legend + ePA workflow explainer
             top_rows = page.locator("#top-payers-tbody tr.clickable").count()
             assert top_rows >= 10, f"Expected >=10 top payer rows, got {top_rows}"
             assert page.locator("#top-payers-tbody svg.harvey-svg").count() == top_rows, "Expected exactly 1 Harvey Ball per payer row"
             assert page.locator("#harvey-legend-bar svg.harvey-svg").count() == 5
+            page.locator("#top-payers-section").scroll_into_view_if_needed()
+            page.wait_for_timeout(100)
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01c_top_payers.png"), full_page=False)
+
             page.locator("#epa-explainer-drawer summary").click()
             assert page.locator("#epa-explainer-drawer").evaluate("el => el.open") is True
             assert page.locator("#epa-explainer-body .explainer-step").count() == 4
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01d_explainer_open.png"), full_page=False)
             page.locator("#epa-explainer-drawer summary").click()
 
             # Assert regulatory scope accordion expands cleanly
             page.locator("#reg-scope-drawer summary").click()
             assert page.locator("#reg-scope-drawer").evaluate("el => el.open") is True
             page.locator("#reg-scope-drawer summary").click()
-
-            # Assert zero horizontal overflow
-            assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
-
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_light.png"), full_page=False)
 
             # Assert 51 equal-square US map tiles with clean 2-letter labels only
             tile_check = page.evaluate(
@@ -138,14 +159,14 @@ def run_ui_verification() -> None:
             assert page.locator("#state-results-tbody svg.harvey-svg").count() == wa_rows
             wa_text = page.locator("#state-results-wrap").inner_text()
             assert "Premera Blue Cross" in wa_text and "Regence" in wa_text and "UnitedHealthcare" in wa_text
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_state_table_wa.png"), full_page=False)
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01d_state_table_wa.png"), full_page=False)
 
             # Test clicking a state table row opens the Slide-Over Executive Payer Drawer
             page.locator("#state-results-tbody tr.clickable").first.click()
             page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
             assert page.locator("#drawer-title").inner_text().strip() != ""
             assert page.locator("#payer-drawer details.drawer-section").count() == 4
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01c_payer_drawer.png"), full_page=False)
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01e_payer_drawer.png"), full_page=False)
             page.click("#drawer-close")
             page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
 
@@ -157,16 +178,20 @@ def run_ui_verification() -> None:
             assert "Premera Blue Cross" in page.locator("#drawer-title").inner_text()
             page.click("#drawer-close")
 
-            # Test tracking a payer from the state table auto-opens My Practice Payer Mix drawer
+            # Test tracking a payer from the state table auto-opens My Practice Payer Mix drawer + reveals CSV export
             page.locator("#state-results-tbody [data-track-payer]").first.click()
             page.wait_for_timeout(120)
             assert page.locator("#watchlist-drawer").evaluate("el => el.open") is True
             assert page.locator("#my-payer-mix-body tbody tr").count() >= 1
+            assert page.locator("#btn-export-mix").is_visible()
 
-            # Test View 2: All 40 Payers
+            # Test View 2: All 40 Payers + column sorting
             page.click("#tab-payers")
             page.wait_for_timeout(150)
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == 40
+            page.click("#epa-matrix-table [data-sort-col='name']")
+            first_sorted = page.locator("#epa-matrix-tbody tr.clickable .payer-name-cell").first.inner_text()
+            assert first_sorted.startswith("A"), f"Expected alphabetical sort, got {first_sorted}"
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02_all_payers.png"), full_page=False)
 
@@ -183,8 +208,7 @@ def run_ui_verification() -> None:
             assert "NPI " in page.locator("#modal-title").inner_text()
             page.click("#modal-close")
 
-            # Verify Correct the Record is in footer (not header) and opens modal
-            assert page.locator("#btn-correct-header").count() == 0
+            # Verify Correct the Record is in footer and opens modal
             page.locator("#footer-correct-link").click()
             page.wait_for_selector("#modal-backdrop:not([hidden])")
             assert "Correct the Record" in page.locator("#modal-title").inner_text()
@@ -192,18 +216,18 @@ def run_ui_verification() -> None:
 
             # Test Dark Theme Toggle on Landing
             page.click("#tab-readiness")
-            bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
+            page.evaluate("window.scrollTo(0, 0)")
             page.click("#btn-theme-toggle")
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
             page.evaluate("document.activeElement && document.activeElement.blur()")
             page.wait_for_timeout(200)
             bg_dark = page.evaluate("getComputedStyle(document.body).backgroundColor")
-            assert bg_dark != bg_light and bg_dark == "rgb(10, 19, 32)", f"Dark mode bg failed: {bg_dark}"
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01_readiness_dark.png"), full_page=False)
+            assert bg_dark != bg_light and bg_dark == "rgb(11, 15, 25)", f"Dark mode bg failed: {bg_dark}"
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_04_hero_dark.png"), full_page=False)
             page.click("#btn-theme-toggle")
             page.wait_for_timeout(120)
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
-            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(245, 242, 236)"
+            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(250, 250, 250)"
             ctx.close()
 
             # --- 2. Mobile 390x844 Zero-Overflow Verification ---
@@ -220,6 +244,7 @@ def run_ui_verification() -> None:
                 sw, iw = mpage.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
                 assert sw <= iw, f"Mobile 390x844 overflow on {tab_id}: scrollWidth={sw} > innerWidth={iw}"
             mpage.click("#tab-readiness")
+            mpage.wait_for_timeout(220)
             mpage.screenshot(path=str(SCREENSHOT_DIR / "mobile_390x844_readiness.png"), full_page=False)
 
             mpage.goto(f"{base_url}/?correct=1", wait_until="networkidle")
@@ -233,7 +258,7 @@ def run_ui_verification() -> None:
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
     assert not failed_requests, f"Failed requests: {failed_requests}"
-    print("[ui-verify] PASS — Simplified 3-tab header, full state payer table on map click, slide-over drawer, Desktop 1440x900 & Mobile 390x844 verified with zero errors and zero overflow.")
+    print("[ui-verify] PASS — Editorial minimalist redesign, 4-KPI strip, interactive SVG charts, sortable 40-payer ledger, Desktop 1440x900 & Mobile 390x844 verified with zero errors and zero overflow.")
 
 
 if __name__ == "__main__":

@@ -1,36 +1,19 @@
-/* Open Lantern for Payers — Interactive Static Explorer (Zero Runtime Dependencies) */
+/* Open Lantern for Payers — Editorial Interactive Explorer (Zero Runtime Dependencies) */
 
 (function () {
   "use strict";
 
-  // Canonical 12x8 equal-square US tile grid coordinates: [code, name, col, row]
-  const US_STATES = [
-    ["AK", "Alaska", 1, 1], ["ME", "Maine", 12, 1],
-    ["VT", "Vermont", 11, 2], ["NH", "New Hampshire", 12, 2],
-    ["WA", "Washington", 2, 3], ["ID", "Idaho", 3, 3], ["MT", "Montana", 4, 3], ["ND", "North Dakota", 5, 3],
-    ["MN", "Minnesota", 6, 3], ["WI", "Wisconsin", 7, 3], ["MI", "Michigan", 9, 3], ["NY", "New York", 10, 3],
-    ["MA", "Massachusetts", 11, 3], ["RI", "Rhode Island", 12, 3],
-    ["OR", "Oregon", 2, 4], ["NV", "Nevada", 3, 4], ["WY", "Wyoming", 4, 4], ["SD", "South Dakota", 5, 4],
-    ["IA", "Iowa", 6, 4], ["IL", "Illinois", 7, 4], ["IN", "Indiana", 8, 4], ["OH", "Ohio", 9, 4],
-    ["PA", "Pennsylvania", 10, 4], ["NJ", "New Jersey", 11, 4], ["CT", "Connecticut", 12, 4],
-    ["CA", "California", 2, 5], ["UT", "Utah", 3, 5], ["CO", "Colorado", 4, 5], ["NE", "Nebraska", 5, 5],
-    ["MO", "Missouri", 6, 5], ["KY", "Kentucky", 7, 5], ["WV", "West Virginia", 8, 5], ["VA", "Virginia", 9, 5],
-    ["MD", "Maryland", 10, 5], ["DE", "Delaware", 11, 5],
-    ["AZ", "Arizona", 3, 6], ["NM", "New Mexico", 4, 6], ["KS", "Kansas", 5, 6], ["AR", "Arkansas", 6, 6],
-    ["TN", "Tennessee", 7, 6], ["NC", "North Carolina", 8, 6], ["SC", "South Carolina", 9, 6], ["DC", "District of Columbia", 10, 6],
-    ["OK", "Oklahoma", 5, 7], ["LA", "Louisiana", 6, 7], ["MS", "Mississippi", 7, 7], ["AL", "Alabama", 8, 7], ["GA", "Georgia", 9, 7],
-    ["HI", "Hawaii", 1, 8], ["TX", "Texas", 5, 8], ["FL", "Florida", 10, 8],
-  ];
-  const US_STATES_ALPHA = [...US_STATES].sort((a, b) => a[1].localeCompare(b[1]));
-
   const state = {
+    config: null,
     data: null,
     activeView: "readiness",
+    overviewChartMode: "epa",
+    topPayerFilter: "all",
     postureFilter: "ALL",
-    segmentFilter: "ALL",
-    payerSearch: "",
-    selectedPayerId: null,
-    selectedFinderPayerId: "uhc-optum",
+    epaTierFilter: "ALL",
+    epaSearch: "",
+    epaSortCol: "epa",
+    epaSortDir: "desc",
     selectedState: "ALL",
     typeaheadQuery: "",
     typeaheadIndex: -1,
@@ -39,8 +22,6 @@
     expTier: "ALL",
     expIssue: "ALL",
     expSearch: "",
-    epaTierFilter: "ALL",
-    epaSearch: "",
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -57,6 +38,20 @@
 
   function fmtInt(n) {
     return n == null ? "—" : Number(n).toLocaleString("en-US");
+  }
+
+  function tpl(str, vars) {
+    return String(str || "").replace(/\{(\w+)\}/g, (_, k) =>
+      vars[k] != null ? String(vars[k]) : ""
+    );
+  }
+
+  function getUsStates() {
+    return (state.config && state.config.usStates) || [];
+  }
+
+  function getUsStatesAlpha() {
+    return [...getUsStates()].sort((a, b) => a[1].localeCompare(b[1]));
   }
 
   function postureBadge(code) {
@@ -101,21 +96,13 @@
   function safeSetStorage(key, val) {
     try {
       window.localStorage.setItem(key, val);
-    } catch (_) {
-      /* Storage disabled (private mode / sandboxed iframe) — keep in-memory theme */
-    }
+    } catch (_) {}
   }
 
+  /* Theme — Light Mode by Default (#FAFAFA) */
   function initTheme() {
     const saved = safeGetStorage("olp-theme");
-    let initial = document.documentElement.getAttribute("data-theme");
-    if (saved === "dark" || saved === "light") {
-      initial = saved;
-    } else if (initial !== "dark" && initial !== "light") {
-      const prefersDark =
-        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      initial = prefersDark ? "dark" : "light";
-    }
+    const initial = saved === "dark" ? "dark" : "light";
     applyTheme(initial);
     const btn = $("#btn-theme-toggle");
     if (btn) {
@@ -141,6 +128,58 @@
     }
   }
 
+  /* Interactive Floating Chart Tooltip */
+  function showTooltip(evt, title, body) {
+    const tip = $("#chart-tooltip");
+    if (!tip) return;
+    tip.innerHTML = `<div class="chart-tooltip-title">${esc(title)}</div><div class="chart-tooltip-sub">${esc(body)}</div>`;
+    tip.hidden = false;
+    moveTooltip(evt);
+  }
+
+  function moveTooltip(evt) {
+    const tip = $("#chart-tooltip");
+    if (!tip || tip.hidden) return;
+    const pad = 14;
+    const rect = tip.getBoundingClientRect();
+    let x = evt.clientX + pad;
+    let y = evt.clientY - rect.height - 10;
+    if (x + rect.width > window.innerWidth - 12) {
+      x = Math.max(12, evt.clientX - rect.width - pad);
+    }
+    if (y < 12) {
+      y = evt.clientY + 16;
+    }
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+  }
+
+  function hideTooltip() {
+    const tip = $("#chart-tooltip");
+    if (tip) tip.hidden = true;
+  }
+
+  function bindSvgTooltips(container) {
+    if (!container) return;
+    container.querySelectorAll("[data-tip-title]").forEach((el) => {
+      el.addEventListener("mouseenter", (e) => {
+        showTooltip(e, el.dataset.tipTitle || "", el.dataset.tipBody || "");
+      });
+      el.addEventListener("mousemove", moveTooltip);
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("focus", (e) => {
+        const r = el.getBoundingClientRect();
+        showTooltip(
+          { clientX: r.left + r.width / 2, clientY: r.top },
+          el.dataset.tipTitle || "",
+          el.dataset.tipBody || ""
+        );
+      });
+      el.addEventListener("blur", hideTooltip);
+    });
+  }
+
+  /* View Switching */
   function switchView(viewName, pushHash = true) {
     const aliasMap = {
       epa: "payers",
@@ -174,6 +213,7 @@
     }
   }
 
+  /* Regulatory Countdown Clocks */
   function formatDaysPrefix(targetIso) {
     const targetMs = Date.parse(targetIso);
     const nowMs = Date.now();
@@ -244,7 +284,7 @@
               <div class="reg-scope-item">
                 <h4>${esc(m.rule_code)} · ${esc(m.deadline_label)}</h4>
                 <p>${esc(m.scope_summary)}</p>
-                <div class="payer-seg-sub" style="margin-bottom:6px">${esc(m.cfr_citation)}</div>
+                <div class="payer-seg-sub" style="margin-bottom:8px">${esc(m.cfr_citation)}</div>
                 <div class="reg-scope-links">${linksHtml}</div>
               </div>`;
             })
@@ -256,6 +296,270 @@
     countdownTimerId = setInterval(updateCountdownClocks, 3600000);
   }
 
+  /* Hero & 4-Metric Primary KPI Strip */
+  function renderHeroAndKpis() {
+    if (!state.data || !state.data.epa_audit) return;
+    const sum = state.data.epa_audit.summary;
+    const h = state.data.headline;
+    const cfg = state.config || {};
+
+    const vars = {
+      fhirDocs: sum.fhir_docs_published,
+      totalPayers: h.total_payers_audited,
+      cptCount: sum.machine_readable_cpt_disclosed,
+      openApi: h.open_data_payers,
+    };
+
+    const heroH1 = $("#hero-heading");
+    if (heroH1 && cfg.hero && cfg.hero.headlineTemplate) {
+      heroH1.textContent = tpl(cfg.hero.headlineTemplate, vars);
+    }
+
+    const heroCnt = $("#hero-payer-count");
+    if (heroCnt) heroCnt.textContent = String(h.total_payers_audited);
+
+    const allBtn = $("#btn-view-all-epa");
+    if (allBtn) allBtn.innerHTML = `Explore all ${h.total_payers_audited} payers &rarr;`;
+
+    const tabPayers = $("#tab-payers");
+    if (tabPayers) tabPayers.textContent = `All ${h.total_payers_audited} Payers`;
+
+    const epaHead = $("#epa-view-heading");
+    if (epaHead && cfg.sections && cfg.sections.allPayers) {
+      epaHead.textContent = tpl(cfg.sections.allPayers.headlineTemplate, vars);
+    }
+
+    const chipAll = $("#chip-epa-all");
+    if (chipAll) chipAll.textContent = `All ${h.total_payers_audited}`;
+
+    const snapLabel = $("#header-snapshot-label");
+    if (snapLabel && state.data.generated_at_utc) {
+      snapLabel.textContent = `Snapshot ${state.data.generated_at_utc.slice(0, 10)}`;
+    }
+
+    const kpiStrip = $("#hero-kpi-strip");
+    if (kpiStrip) {
+      const kpiMeta = (cfg.heroKpis || []).reduce((acc, item) => {
+        acc[item.id] = item;
+        return acc;
+      }, {});
+      const cards = [
+        {
+          id: "fhir-docs",
+          val: sum.fhir_docs_published,
+          denom: `/${sum.total_payers}`,
+          label: (kpiMeta["fhir-docs"] || {}).label || "Public FHIR ePA Specs",
+          context: (kpiMeta["fhir-docs"] || {}).context || "Health plans publishing CRD, DTR, or PAS API docs.",
+        },
+        {
+          id: "cpt-lists",
+          val: sum.machine_readable_cpt_disclosed,
+          denom: `/${sum.total_payers}`,
+          label: (kpiMeta["cpt-lists"] || {}).label || "Machine-Readable CPT Lists",
+          context: (kpiMeta["cpt-lists"] || {}).context || "Payers publishing structured FHIR prior-auth procedure scopes.",
+        },
+        {
+          id: "open-plannet",
+          val: h.open_data_payers,
+          denom: `/${h.total_payers_audited}`,
+          label: (kpiMeta["open-plannet"] || {}).label || "Open Plan-Net FHIR APIs",
+          context: (kpiMeta["open-plannet"] || {}).context || "Health plans serving live unauthenticated provider directory bundles.",
+        },
+        {
+          id: "delegated-um",
+          val: sum.delegated_um_documented,
+          denom: `/${sum.total_payers}`,
+          label: (kpiMeta["delegated-um"] || {}).label || "Delegated UM Carve-Outs",
+          context: (kpiMeta["delegated-um"] || {}).context || "Payers routing specialty prior auth through EviCore, Carelon, or Evolent.",
+        },
+      ];
+
+      kpiStrip.innerHTML = cards
+        .map(
+          (c) => `
+        <article class="kpi-card" data-kpi-id="${esc(c.id)}">
+          <div class="kpi-label">${esc(c.label)}</div>
+          <div class="kpi-value">${fmtInt(c.val)}<span class="kpi-denom">${esc(c.denom)}</span></div>
+          <p class="kpi-context">${esc(c.context)}</p>
+        </article>`
+        )
+        .join("");
+    }
+  }
+
+  /* Interactive SVG Telemetry Overview Chart (Segmented: ePA Workflows | Plan-Net Access) */
+  function renderOverviewChart() {
+    const wrap = $("#overview-svg-chart");
+    const titleEl = $("#overview-chart-title");
+    const subEl = $("#overview-chart-subtitle");
+    const legendEl = $("#overview-chart-legend");
+    if (!wrap || !state.data) return;
+
+    const payers = state.data.payers || [];
+    const total = payers.length || 40;
+
+    if (state.overviewChartMode === "epa") {
+      if (titleEl) titleEl.textContent = `CMS-0057-F workflow disclosure across ${total} US health plans`;
+      if (subEl) subEl.textContent = "Hover any segment to see exact counts, share, and matching payers.";
+      if (legendEl) {
+        legendEl.innerHTML = `
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-primary)"></span> Docs Published</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:#93c5fd"></span> Preview / Coming Soon</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-muted)"></span> Undisclosed Publicly</span>
+        `;
+      }
+
+      const workflows = [
+        { key: "crd", label: "CRD (Coverage Discovery)" },
+        { key: "dtr", label: "DTR (Templates & Rules)" },
+        { key: "pas_submit", label: "PAS Submit (Claim/$submit)" },
+        { key: "pas_updates_push", label: "PAS Push & Updates" },
+      ];
+
+      const plotX = 210;
+      const plotW = 460;
+      const rightLabelX = plotX + plotW + 16;
+      const rowH = 44;
+      const topPad = 24;
+      const svgW = 860;
+      const svgH = topPad + workflows.length * rowH + 26;
+      const ticks = [0, 10, 20, 30, 40];
+
+      const gridLines = ticks
+        .map((t) => {
+          const x = plotX + (t / total) * plotW;
+          return `
+            <line x1="${x}" y1="${topPad - 6}" x2="${x}" y2="${svgH - 22}" stroke="var(--chart-grid)" stroke-width="1" />
+            <text x="${x}" y="${svgH - 6}" text-anchor="middle" fill="var(--ink-tertiary)" font-size="11" font-family="var(--font-mono)">${t}</text>
+          `;
+        })
+        .join("");
+
+      const rowsSvg = workflows
+        .map((wf, idx) => {
+          const y = topPad + idx * rowH;
+          const docs = payers.filter((p) => ((p.epa_depth || {}).workflows || {})[wf.key] === "documented_ig");
+          const prev = payers.filter((p) => {
+            const s = ((p.epa_depth || {}).workflows || {})[wf.key];
+            return s === "preview_hub" || s === "coming_soon" || s === "partial_deferred";
+          });
+          const undisc = total - docs.length - prev.length;
+
+          const wDoc = (docs.length / total) * plotW;
+          const wPrev = (prev.length / total) * plotW;
+          const wUnd = Math.max(0, plotW - wDoc - wPrev);
+
+          const docNames = docs.length ? docs.map((p) => p.display_name).join(", ") : "None yet";
+          const prevNames = prev.length ? prev.map((p) => p.display_name).join(", ") : "None";
+          const barY = y + 8;
+          const barH = 22;
+          const docWord = docs.length === 1 ? "doc" : "docs";
+
+          return `
+            <text x="${plotX - 14}" y="${barY + 15}" text-anchor="end" fill="var(--ink)" font-size="12.5" font-weight="500">${esc(wf.label)}</text>
+            ${
+              wDoc > 0
+                ? `<rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${barY}" width="${wDoc}" height="${barH}" rx="3" fill="var(--chart-primary)"
+                    data-tip-title="${esc(wf.label)} — Docs Published"
+                    data-tip-body="${docs.length} of ${total} payers (${((100 * docs.length) / total).toFixed(1)}%): ${esc(docNames)}" />`
+                : ""
+            }
+            ${
+              wPrev > 0
+                ? `<rect class="chart-bar-hit" tabindex="0" x="${plotX + wDoc}" y="${barY}" width="${wPrev}" height="${barH}" rx="2" fill="#93c5fd"
+                    data-tip-title="${esc(wf.label)} — Preview / Coming Soon"
+                    data-tip-body="${prev.length} of ${total} payers (${((100 * prev.length) / total).toFixed(1)}%): ${esc(prevNames)}" />`
+                : ""
+            }
+            <rect class="chart-bar-hit" tabindex="0" x="${plotX + wDoc + wPrev}" y="${barY}" width="${wUnd}" height="${barH}" rx="3" fill="var(--chart-muted)" opacity="0.65"
+              data-tip-title="${esc(wf.label)} — Undisclosed Publicly"
+              data-tip-body="${undisc} of ${total} payers (${((100 * undisc) / total).toFixed(1)}%) have not published public FHIR specs for this workflow." />
+            <text x="${rightLabelX}" y="${barY + 15}" fill="var(--ink-secondary)" font-size="12" font-family="var(--font-mono)">${docs.length} ${docWord} · ${prev.length} preview</text>
+          `;
+        })
+        .join("");
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" role="img" aria-label="CMS-0057-F workflow disclosure bar chart across 40 payers">
+          ${gridLines}
+          ${rowsSvg}
+        </svg>`;
+      bindSvgTooltips(wrap);
+      return;
+    }
+
+    /* Mode B: Live Plan-Net Access Posture Breakdown */
+    const medLat = state.data.headline.median_metadata_latency_ms;
+    if (titleEl) titleEl.textContent = `Live FHIR Plan-Net directory access posture across ${total} health plans`;
+    if (subEl) subEl.textContent = `Direct unauthenticated HTTP probes · Median /metadata latency: ${medLat != null ? medLat + " ms" : "—"}.`;
+    if (legendEl) {
+      legendEl.innerHTML = `
+        <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-primary)"></span> Open Data (A3 / A2)</span>
+        <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-secondary)"></span> Metadata Only (A1)</span>
+        <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-muted)"></span> Gated / Unavailable (A0)</span>
+      `;
+    }
+
+    const postureDefs = [
+      { code: "A3", label: "A3 · Open Anonymous", color: "var(--chart-primary)", desc: "Valid FHIR R4 /metadata + live unauthenticated bundles" },
+      { code: "A2", label: "A2 · Open Data w/ Quirk", color: "#60a5fa", desc: "Live unauthenticated bundles, while /metadata returns 400/404" },
+      { code: "A1", label: "A1 · Metadata Only", color: "var(--chart-secondary)", desc: "Public /metadata HTTP 200, resource search gated or failing" },
+      { code: "A0", label: "A0 · Gated / Unavailable", color: "var(--chart-muted)", desc: "Portal registration, OAuth2/API key required, or 5xx error" },
+    ];
+
+    const plotX = 210;
+    const plotW = 470;
+    const rightLabelX = plotX + plotW + 14;
+    const rowH = 44;
+    const topPad = 24;
+    const svgW = 820;
+    const svgH = topPad + postureDefs.length * rowH + 26;
+    const ticks = [0, 5, 10, 15, 20];
+
+    const gridLines = ticks
+      .map((t) => {
+        const x = plotX + (t / 20) * plotW;
+        return `
+          <line x1="${x}" y1="${topPad - 6}" x2="${x}" y2="${svgH - 22}" stroke="var(--chart-grid)" stroke-width="1" />
+          <text x="${x}" y="${svgH - 6}" text-anchor="middle" fill="var(--ink-tertiary)" font-size="11" font-family="var(--font-mono)">${t}</text>
+        `;
+      })
+      .join("");
+
+    const rowsSvg = postureDefs
+      .map((pd, idx) => {
+        const y = topPad + idx * rowH;
+        const matched = payers.filter((p) => p.access_posture === pd.code);
+        const count = matched.length;
+        const pct = ((100 * count) / total).toFixed(1);
+        const w = Math.max(4, (count / 20) * plotW);
+        const sampleNames = matched
+          .slice(0, 4)
+          .map((p) => p.display_name)
+          .join(", ");
+        const more = matched.length > 4 ? ` +${matched.length - 4} more` : "";
+        const barY = y + 8;
+        const barH = 22;
+
+        return `
+          <text x="${plotX - 14}" y="${barY + 15}" text-anchor="end" fill="var(--ink)" font-size="12.5" font-weight="500">${esc(pd.label)}</text>
+          <rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${barY}" width="${w}" height="${barH}" rx="3" fill="${pd.color}"
+            data-tip-title="${esc(pd.label)} (${count} of ${total} · ${pct}%)"
+            data-tip-body="${esc(pd.desc)}. Examples: ${esc(sampleNames)}${esc(more)}" />
+          <text x="${rightLabelX}" y="${barY + 15}" fill="var(--ink-secondary)" font-size="12" font-family="var(--font-mono)">${count} plans (${pct}%)</text>
+        `;
+      })
+      .join("");
+
+    wrap.innerHTML = `
+      <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" role="img" aria-label="Live FHIR Plan-Net access posture breakdown across 40 health plans">
+        ${gridLines}
+        ${rowsSvg}
+      </svg>`;
+    bindSvgTooltips(wrap);
+  }
+
+  /* Badges, Harvey Balls & Shared Cell Renderers */
   function wfBadge(status) {
     const map = {
       documented_ig: ["Docs Pub.", "wf-doc", "Explicitly documented in public developer portal (registration required for tokens)"],
@@ -271,20 +575,27 @@
   }
 
   function harveyBallSvg(level) {
-    // 5-state McKinsey Harvey Ball: 0 (0%), 1 (25%), 2 (50%), 3 (75%), 4 (100%)
     if (level >= 4) {
-      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="var(--a3-ink)" stroke="var(--a3-ink)" stroke-width="1.4"/></svg>`;
+      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="var(--ok-ink)" stroke="var(--ok-ink)" stroke-width="1.4"/></svg>`;
     }
     if (level === 3) {
-      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--a3-ink)" stroke-width="1.4"/><path d="M8 8 L8 1.5 A6.5 6.5 0 1 1 1.5 8 Z" fill="var(--a3-ink)"/></svg>`;
+      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--ok-ink)" stroke-width="1.4"/><path d="M8 8 L8 1.5 A6.5 6.5 0 1 1 1.5 8 Z" fill="var(--ok-ink)"/></svg>`;
     }
     if (level === 2) {
-      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--a3-ink)" stroke-width="1.4"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="var(--a3-ink)"/></svg>`;
+      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--ok-ink)" stroke-width="1.4"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="var(--ok-ink)"/></svg>`;
     }
     if (level === 1) {
-      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--a2-ink)" stroke-width="1.4"/><path d="M8 8 L8 1.5 A6.5 6.5 0 0 1 14.5 8 Z" fill="var(--a2-ink)"/></svg>`;
+      return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--warn-ink)" stroke-width="1.4"/><path d="M8 8 L8 1.5 A6.5 6.5 0 0 1 14.5 8 Z" fill="var(--warn-ink)"/></svg>`;
     }
     return `<svg class="harvey-svg" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--border-strong)" stroke-width="1.4"/></svg>`;
+  }
+
+  function epaReadinessScore(wf) {
+    const w = wf || {};
+    const vals = [w.crd, w.dtr, w.pas_submit, w.pas_updates_push];
+    const docsCount = vals.filter((s) => s === "documented_ig").length;
+    const previewCount = vals.filter((s) => s === "preview_hub" || s === "coming_soon" || s === "partial_deferred").length;
+    return docsCount * 10 + previewCount;
   }
 
   function wfMiniStrip(wf) {
@@ -333,9 +644,10 @@
   }
 
   function umTagsHtml(epa) {
-    const shortList = (epa && Array.isArray(epa.delegated_um_short) && epa.delegated_um_short.length)
-      ? epa.delegated_um_short
-      : ["Undisclosed"];
+    const shortList =
+      epa && Array.isArray(epa.delegated_um_short) && epa.delegated_um_short.length
+        ? epa.delegated_um_short
+        : ["Undisclosed"];
     return `<div class="um-tags">${shortList
       .map((t) => `<span class="um-tag ${t === "Undisclosed" ? "muted" : ""}">${esc(t)}</span>`)
       .join("")}</div>`;
@@ -348,6 +660,7 @@
     return `<span class="wf-badge wf-none">Undisclosed</span>`;
   }
 
+  /* Slide-Over Payer Readiness Drawer */
   function openPayerDrawer(p) {
     if (!p) return;
     const epa = p.epa_depth || {};
@@ -369,7 +682,13 @@
 
     $("#drawer-body").innerHTML = `
       <div class="drawer-badges">
-        <span class="badge ${epa.disclosure_tier === "fhir_documented" ? "badge-a3" : epa.disclosure_tier === "preview_documented" ? "badge-a2" : "badge-a0"}">${esc(epa.disclosure_tier_label || "Undisclosed Publicly")}</span>
+        <span class="badge ${
+          epa.disclosure_tier === "fhir_documented"
+            ? "badge-a3"
+            : epa.disclosure_tier === "preview_documented"
+            ? "badge-a2"
+            : "badge-a0"
+        }">${esc(epa.disclosure_tier_label || "Undisclosed Publicly")}</span>
         ${postureBadge(p.access_posture)}
         <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" id="drawer-track-btn">
           ${tracked ? "✓ In My Payer Mix" : "+ Track in My Mix"}
@@ -377,7 +696,7 @@
       </div>
 
       <details class="drawer-section" open>
-        <summary><span>1. 6-Workflow ePA Readiness Breakdown</span><span class="accordion-hint">CMS-0057-F</span></summary>
+        <summary><span>1. 6-Workflow ePA Readiness Breakdown</span><span class="disclosure-hint">CMS-0057-F</span></summary>
         <div class="drawer-section-body">
           <div class="table-wrap">
             <table class="data-table">
@@ -395,7 +714,7 @@
       </details>
 
       <details class="drawer-section" open>
-        <summary><span>2. Plan / LOB &amp; CPT Procedure Scope</span><span class="accordion-hint">Scope Audit</span></summary>
+        <summary><span>2. Plan / LOB &amp; CPT Procedure Scope</span><span class="disclosure-hint">Scope Audit</span></summary>
         <div class="drawer-section-body">
           <div class="dossier-kv" style="margin-bottom:10px">
             <div class="kv-item"><div class="kv-k">Plan Scope on FHIR</div><div class="kv-v">${esc(epa.lob_scope_disclosure || "Undisclosed")}</div></div>
@@ -407,16 +726,16 @@
       </details>
 
       <details class="drawer-section" open>
-        <summary><span>3. Delegated UM Carve-Outs &amp; Verification Notes</span><span class="accordion-hint">Routing Risk</span></summary>
+        <summary><span>3. Delegated UM Carve-Outs &amp; Verification Notes</span><span class="disclosure-hint">Routing Risk</span></summary>
         <div class="drawer-section-body">
-          <div style="margin-bottom:8px">${umTagsHtml(epa)}</div>
+          <div style="margin-bottom:10px">${umTagsHtml(epa)}</div>
           <p class="dossier-notes" style="margin-top:0">${esc(epa.delegated_um_carveouts || "Undisclosed in public FHIR docs.")}</p>
           <p class="dossier-notes" style="margin-bottom:0">${esc(epa.evidence_notes || "")}</p>
         </div>
       </details>
 
       <details class="drawer-section">
-        <summary><span>4. Live Public FHIR Plan-Net Telemetry</span><span class="accordion-hint">${esc(p.access_posture)} · ${p.plannet_resources_declared}/8 Res</span></summary>
+        <summary><span>4. Live Public FHIR Plan-Net Telemetry</span><span class="disclosure-hint">${esc(p.access_posture)} · ${p.plannet_resources_declared}/8 Res</span></summary>
         <div class="drawer-section-body">
           <div class="dossier-kv">
             <div class="kv-item"><div class="kv-k">/metadata HTTP</div><div class="kv-v">${p.metadata_http_status ?? "Portal-Gated"} (${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"})</div></div>
@@ -425,8 +744,11 @@
             <div class="kv-item"><div class="kv-k">CMS-4208-F2 Bulk</div><div class="kv-v">${esc(p.bulk_publish_evidence)}</div></div>
           </div>
           <div class="pill-grid">${resPills}</div>
-          <div class="dossier-url" style="margin-bottom:0">
-            <div><strong>Base URL:</strong> ${esc(p.plannet_base_url || "None published (portal gated)")}</div>
+          <div class="dossier-url">
+            <div class="url-copy-row">
+              <span><strong>Base URL:</strong> ${esc(p.plannet_base_url || "None published (portal gated)")}</span>
+              ${p.plannet_base_url ? `<button type="button" class="btn btn-outline btn-sm" id="btn-copy-url">Copy</button>` : ""}
+            </div>
             <div><strong>SHA-256:</strong> ${esc(p.metadata_sha256 ? p.metadata_sha256.slice(0, 24) + "…" : "—")}</div>
           </div>
         </div>
@@ -449,6 +771,19 @@
       });
     }
 
+    const copyBtn = $("#btn-copy-url");
+    if (copyBtn && p.plannet_base_url) {
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(p.plannet_base_url).catch(() => {});
+        }
+        copyBtn.textContent = "Copied";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy";
+        }, 1600);
+      });
+    }
+
     $("#payer-drawer-backdrop").hidden = false;
   }
 
@@ -457,10 +792,7 @@
     if (bd) bd.hidden = true;
   }
 
-  function openEpaPayerModal(p) {
-    openPayerDrawer(p);
-  }
-
+  /* Practice Payer Mix Watchlist */
   function loadPayerMix() {
     const raw = safeGetStorage("olp-payer-mix");
     if (!raw) return;
@@ -491,8 +823,59 @@
     renderPayerMix();
   }
 
+  function exportPayerMixCsv() {
+    if (!state.data || !state.payerMix.length) return;
+    const tracked = state.payerMix
+      .map((id) => state.data.payers.find((p) => p.payer_id === id))
+      .filter(Boolean);
+    const headers = [
+      "payer_id",
+      "display_name",
+      "disclosure_tier",
+      "crd",
+      "dtr",
+      "pas_submit",
+      "pas_updates_push",
+      "delegated_um",
+      "plannet_posture",
+      "plannet_base_url",
+    ];
+    const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const rows = [
+      headers.join(","),
+      ...tracked.map((p) => {
+        const epa = p.epa_depth || {};
+        const wf = epa.workflows || {};
+        return [
+          p.payer_id,
+          p.display_name,
+          epa.disclosure_tier_label || "",
+          wf.crd || "",
+          wf.dtr || "",
+          wf.pas_submit || "",
+          wf.pas_updates_push || "",
+          (epa.delegated_um_short || []).join("; "),
+          p.access_posture,
+          p.plannet_base_url || "",
+        ]
+          .map(csvEsc)
+          .join(",");
+      }),
+    ].join("\n");
+    const blob = new Blob([rows], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "open-lantern-practice-payer-mix.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  /* US State Helpers & Tile Map */
   function payerStates(p) {
-    return (p.epa_depth && Array.isArray(p.epa_depth.states) ? p.epa_depth.states : ["NATIONAL"]);
+    return p.epa_depth && Array.isArray(p.epa_depth.states) ? p.epa_depth.states : ["NATIONAL"];
   }
 
   function payerMatchesState(p, stateCode) {
@@ -508,7 +891,7 @@
   }
 
   function stateNameFor(code) {
-    const m = US_STATES.find((s) => s[0] === code);
+    const m = getUsStates().find((s) => s[0] === code);
     return m ? m[1] : code;
   }
 
@@ -528,12 +911,15 @@
     if (!el || !state.data) return;
     const target = hoverCode || (state.selectedState !== "ALL" ? state.selectedState : null);
     if (!target) {
-      el.innerHTML = `Click any state square below to view monitored health plans active in that market.`;
+      el.innerHTML = `Select any state square below to view monitored health plans active in that market.`;
       return;
     }
     const counts = statePayerCounts(target);
-    const regionalText = counts.regional > 0 ? `${counts.regional} regional + ${counts.national} national` : `${counts.national} national plans`;
-    const verb = hoverCode && hoverCode !== state.selectedState ? "Click to filter:" : "Selected market:";
+    const regionalText =
+      counts.regional > 0
+        ? `${counts.regional} regional + ${counts.national} national`
+        : `${counts.national} national plans`;
+    const verb = hoverCode && hoverCode !== state.selectedState ? "Select to filter:" : "Selected market:";
     el.innerHTML = `${verb} <strong>${esc(stateNameFor(target))} (${esc(target)})</strong> — <strong>${counts.total}</strong> monitored payers (${regionalText}).`;
   }
 
@@ -541,18 +927,20 @@
     const mapEl = $("#us-tile-map");
     if (!mapEl || !state.data) return;
 
-    mapEl.innerHTML = US_STATES.map(([code, name, col, row]) => {
-      const counts = statePayerCounts(code);
-      const cls = [
-        "us-tile",
-        counts.regional > 0 ? "has-regional" : "national-only",
-        state.selectedState === code ? "selected" : "",
-      ]
-        .filter(Boolean)
-        .join(" ");
-      const tip = `${name} (${code}) — ${counts.total} monitored payers (${counts.regional} regional, ${counts.national} national). Click to inspect.`;
-      return `<button type="button" class="${cls}" data-tile-state="${code}" style="grid-column:${col};grid-row:${row}" title="${esc(tip)}" aria-label="${esc(tip)}" aria-pressed="${state.selectedState === code}">${code}</button>`;
-    }).join("");
+    mapEl.innerHTML = getUsStates()
+      .map(([code, name, col, row]) => {
+        const counts = statePayerCounts(code);
+        const cls = [
+          "us-tile",
+          counts.regional > 0 ? "has-regional" : "national-only",
+          state.selectedState === code ? "selected" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        const tip = `${name} (${code}) — ${counts.total} monitored payers (${counts.regional} regional, ${counts.national} national).`;
+        return `<button type="button" class="${cls}" data-tile-state="${code}" style="grid-column:${col};grid-row:${row}" title="${esc(tip)}" aria-label="${esc(tip)}" aria-pressed="${state.selectedState === code}">${code}</button>`;
+      })
+      .join("");
 
     mapEl.querySelectorAll("[data-tile-state]").forEach((btn) => {
       const st = btn.dataset.tileState;
@@ -568,12 +956,11 @@
     updateTileCallout(null);
   }
 
+  /* Typeahead Search */
   function searchPayersTypeahead(query) {
     const q = (query || "").trim().toLowerCase();
     const all = state.data ? state.data.payers : [];
-    const matchedState = US_STATES.find(
-      (s) => s[0].toLowerCase() === q || s[1].toLowerCase() === q
-    );
+    const matchedState = getUsStates().find((s) => s[0].toLowerCase() === q || s[1].toLowerCase() === q);
 
     const scored = [];
     for (const p of all) {
@@ -606,9 +993,7 @@
         if (um.includes(q) || fp.includes(q)) score += 60;
       }
 
-      if (score > 0) {
-        scored.push({ payer: p, score });
-      }
+      if (score > 0) scored.push({ payer: p, score });
     }
 
     scored.sort(
@@ -619,28 +1004,24 @@
     return scored.slice(0, 8).map((x) => x.payer);
   }
 
+  /* Readiness Landing View */
   function renderReadinessLanding() {
     if (!state.data || !state.data.epa_audit) return;
     const sum = state.data.epa_audit.summary;
     const h = state.data.headline;
-
-    const heroCnt = $("#hero-payer-count");
-    if (heroCnt) heroCnt.textContent = String(h.total_payers_audited);
-    const allBtn = $("#btn-view-all-epa");
-    if (allBtn) allBtn.innerHTML = `All ${h.total_payers_audited} Payers &rarr;`;
-    const tabPayers = $("#tab-payers");
-    if (tabPayers) tabPayers.textContent = `All ${h.total_payers_audited} Payers`;
-    const epaHead = $("#epa-view-heading");
-    if (epaHead) epaHead.textContent = `All ${h.total_payers_audited} Health Plans — ePA & FHIR Directory Ledger`;
-    const chipAll = $("#chip-epa-all");
-    if (chipAll) chipAll.textContent = `All ${h.total_payers_audited}`;
+    const cfg = state.config || {};
 
     const summaryLine = $("#readiness-summary-line");
     if (summaryLine) {
-      summaryLine.innerHTML =
-        `<strong>${sum.fhir_docs_published}/${sum.total_payers}</strong> public FHIR ePA docs · ` +
-        `<strong>${sum.machine_readable_cpt_disclosed}/${sum.total_payers}</strong> public FHIR CPT lists · ` +
-        `<strong>${h.open_data_payers}/${h.total_payers_audited}</strong> open Plan-Net FHIR APIs. Click any row for the full dossier.`;
+      const template =
+        (cfg.sections && cfg.sections.topPayers && cfg.sections.topPayers.subTemplate) ||
+        "{fhirDocs} of {totalPayers} plans publish FHIR ePA specs, {cptCount} publish FHIR CPT lists, and {openApi} run open Plan-Net directories. Select any row for the full dossier.";
+      summaryLine.textContent = tpl(template, {
+        fhirDocs: sum.fhir_docs_published,
+        totalPayers: sum.total_payers,
+        cptCount: sum.machine_readable_cpt_disclosed,
+        openApi: h.open_data_payers,
+      });
     }
 
     const legendEl = $("#harvey-legend-bar");
@@ -654,47 +1035,39 @@
     }
 
     const explainerEl = $("#epa-explainer-body");
-    if (explainerEl) {
-      explainerEl.innerHTML = `
-        <div class="explainer-flow">
+    if (explainerEl && cfg.epaExplainer) {
+      const stepsHtml = (cfg.epaExplainer.steps || [])
+        .map(
+          (st) => `
           <div class="explainer-step">
-            <div class="explainer-step-num">Step 1 · CRD</div>
-            <h4>Coverage Requirements Discovery</h4>
-            <p>Real-time CDS Hooks check at order entry: asks the payer whether prior authorization is required for this patient, plan, and CPT/HCPCS code.</p>
-          </div>
-          <div class="explainer-step">
-            <div class="explainer-step-num">Step 2 · DTR</div>
-            <h4>Documentation Templates &amp; Rules</h4>
-            <p>Pulls payer-specific FHIR Questionnaires &amp; CQL rules so clinical evidence can be auto-populated from the chart before submitting.</p>
-          </div>
-          <div class="explainer-step">
-            <div class="explainer-step-num">Step 3 · PAS Submit</div>
-            <h4>Prior Authorization Support</h4>
-            <p>Submits the structured medical prior authorization request via FHIR <code>Claim/$submit</code> (mapped to X12 278) for near-real-time or pended determination.</p>
-          </div>
-          <div class="explainer-step">
-            <div class="explainer-step-num">Step 4 · PAS Push / Upd</div>
-            <h4>Status, Inquiries &amp; Updates</h4>
-            <p>Handles pended decisions via FHIR Subscriptions (push notifications), <code>$inquire</code> status polling, and authorization updates or cancellations.</p>
-          </div>
-        </div>
-        <div class="explainer-non0057">
+            <div class="explainer-step-num">${esc(st.step)} · ${esc(st.code)}</div>
+            <h4>${esc(st.title)}</h4>
+            <p>${esc(st.summary)}</p>
+          </div>`
+        )
+        .join("");
+      const notesHtml = (cfg.epaExplainer.notes || [])
+        .map(
+          (n) => `
           <div class="explainer-note-box">
-            <strong>5. Portal / X12 278 Fallback (Outside FHIR):</strong> Legacy provider portals (Availity, NaviNet) and delegated UM vendor portals (EviCore, Carelon, Evolent) remain required where FHIR endpoints or carve-out specialties are not live.
-          </div>
-          <div class="explainer-note-box">
-            <strong>6. Pharmacy / Rx ePA (Excluded from CMS-0057-F):</strong> Retail &amp; Part D prescription drugs route via <strong>NCPDP SCRIPT</strong> / PBM rails — not CMS-0057-F medical FHIR APIs. Commercial ERISA plans are also exempt from CMS-0057-F.
-          </div>
-        </div>`;
+            <strong>${esc(n.title)}</strong>
+            ${esc(n.body)}
+          </div>`
+        )
+        .join("");
+      explainerEl.innerHTML = `<div class="explainer-flow">${stepsHtml}</div><div class="explainer-non0057">${notesHtml}</div>`;
     }
 
     const sel = $("#find-state-select");
     if (sel && sel.options.length <= 1) {
       sel.innerHTML =
         `<option value="ALL">All US States</option>` +
-        US_STATES_ALPHA.map((s) => `<option value="${s[0]}">${s[1]} (${s[0]})</option>`).join("");
+        getUsStatesAlpha()
+          .map((s) => `<option value="${s[0]}">${s[1]} (${s[0]})</option>`)
+          .join("");
     }
 
+    renderOverviewChart();
     renderUsTileMap();
     renderTopPayers();
     renderStateResults();
@@ -768,9 +1141,18 @@
     const tbody = $("#top-payers-tbody");
     if (!tbody || !state.data) return;
 
-    const list = state.data.payers
+    let list = state.data.payers
       .filter((p) => (p.epa_depth || {}).is_top_payer)
       .sort((a, b) => ((a.epa_depth || {}).top_rank || 99) - ((b.epa_depth || {}).top_rank || 99));
+
+    if (state.topPayerFilter === "active_epa") {
+      list = list.filter((p) => {
+        const tier = (p.epa_depth || {}).disclosure_tier;
+        return tier === "fhir_documented" || tier === "preview_documented";
+      });
+    } else if (state.topPayerFilter === "open_plannet") {
+      list = list.filter((p) => p.access_posture === "A3" || p.access_posture === "A2");
+    }
 
     tbody.innerHTML = list.map((p) => renderPayerRow(p, null, false)).join("");
     bindPayerTableEvents(tbody);
@@ -782,11 +1164,13 @@
     const st = state.selectedState;
 
     if (st === "ALL") {
-      const quickStates = ["CA", "TX", "FL", "NY", "WA", "MA", "PA", "IL"];
+      const quickStates =
+        (state.config && state.config.sections && state.config.sections.findPayer && state.config.sections.findPayer.quickStates) ||
+        ["CA", "TX", "FL", "NY", "WA", "MA", "PA", "IL"];
       wrap.innerHTML = `
         <div class="state-empty-box">
-          <div class="state-results-title">Select a State on the Map</div>
-          <div>Click any state square on the left to load the full list of regional and national health plans active in that state.</div>
+          <div class="state-results-title">Select a state on the map</div>
+          <p>Click any state square on the left to inspect every monitored regional and national health plan active in that market.</p>
           <div class="quick-state-pills">
             ${quickStates.map((code) => `<button type="button" class="btn btn-outline btn-sm" data-quick-state="${code}">${code}</button>`).join("")}
           </div>
@@ -818,7 +1202,7 @@
         </div>
       </div>
       <div class="state-list-scroll">
-        <table class="data-table exec-table" id="state-results-table">
+        <table class="data-table" id="state-results-table">
           <thead>
             <tr>
               <th>Health Plan</th>
@@ -927,11 +1311,14 @@
     const sumTitle = $("#watchlist-summary-title");
     if (sumTitle) sumTitle.textContent = `My Practice Payer Mix (${trackedPayers.length})`;
 
+    const exportBtn = $("#btn-export-mix");
+    if (exportBtn) exportBtn.hidden = trackedPayers.length === 0;
+
     if (!trackedPayers.length) {
       body.innerHTML = `
         <div class="mix-empty">
-          No payers pinned yet. Click <strong>+ Track</strong> on any payer, or load a starter mix:
-          <button type="button" class="btn btn-outline btn-sm" id="btn-load-sample-mix" style="margin-left:8px">Load Top 5 National</button>
+          <span>No payers pinned yet. Click <strong>+ Track</strong> on any payer, or load a starter mix.</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-load-sample-mix">Load Top 5 National</button>
         </div>`;
       const sampleBtn = $("#btn-load-sample-mix");
       if (sampleBtn) {
@@ -949,7 +1336,7 @@
 
     body.innerHTML = `
       <div class="table-wrap">
-        <table class="data-table exec-table">
+        <table class="data-table">
           <thead>
             <tr>
               <th>Tracked Health Plan</th>
@@ -996,6 +1383,7 @@
     });
   }
 
+  /* View 2: All 40 Payers (Sortable + Filterable Ledger) */
   function renderEpaView() {
     const audit = state.data.epa_audit;
     if (!audit) return;
@@ -1034,224 +1422,52 @@
       return true;
     });
 
-    const tierOrder = { fhir_documented: 0, preview_documented: 1, delegated_only: 2, undisclosed: 3 };
-    filtered.sort(
-      (a, b) =>
-        (tierOrder[(a.epa_depth || {}).disclosure_tier] ?? 9) -
-          (tierOrder[(b.epa_depth || {}).disclosure_tier] ?? 9) ||
-        a.display_name.localeCompare(b.display_name)
-    );
+    const postureRank = { A3: 3, A2: 2, A1: 1, A0: 0 };
+    const tierOrder = { fhir_documented: 3, preview_documented: 2, delegated_only: 1, undisclosed: 0 };
+    const dir = state.epaSortDir === "asc" ? 1 : -1;
+
+    filtered.sort((a, b) => {
+      if (state.epaSortCol === "name") {
+        return dir * a.display_name.localeCompare(b.display_name);
+      }
+      if (state.epaSortCol === "posture") {
+        const diff = (postureRank[a.access_posture] ?? 0) - (postureRank[b.access_posture] ?? 0);
+        return diff !== 0 ? dir * diff : a.display_name.localeCompare(b.display_name);
+      }
+      if (state.epaSortCol === "latency") {
+        const la = a.metadata_latency_ms != null ? a.metadata_latency_ms : 999999;
+        const lb = b.metadata_latency_ms != null ? b.metadata_latency_ms : 999999;
+        return dir * (la - lb) || a.display_name.localeCompare(b.display_name);
+      }
+      // Default: ePA readiness
+      const ta = (tierOrder[(a.epa_depth || {}).disclosure_tier] ?? 0) * 100 + epaReadinessScore((a.epa_depth || {}).workflows);
+      const tb = (tierOrder[(b.epa_depth || {}).disclosure_tier] ?? 0) * 100 + epaReadinessScore((b.epa_depth || {}).workflows);
+      return ta !== tb ? dir * (ta - tb) : a.display_name.localeCompare(b.display_name);
+    });
+
+    const cntEl = $("#epa-result-count");
+    if (cntEl) {
+      cntEl.textContent = `Showing ${filtered.length} of ${state.data.payers.length} health plans`;
+    }
+
+    $$("#epa-matrix-table .sort-btn").forEach((btn) => {
+      const active = btn.dataset.sortCol === state.epaSortCol;
+      btn.classList.toggle("is-sorted", active);
+      const ind = btn.querySelector(".sort-ind");
+      if (ind) ind.textContent = active ? (state.epaSortDir === "asc" ? "↑" : "↓") : "";
+    });
 
     const tbody = $("#epa-matrix-tbody");
     if (!tbody) return;
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="muted-caption" style="padding:24px">No health plans match the current filters.</td></tr>`;
+      return;
+    }
     tbody.innerHTML = filtered.map((p) => renderPayerRow(p, null, true)).join("");
     bindPayerTableEvents(tbody);
   }
 
-  function openModal(title, htmlContent) {
-    $("#modal-title").textContent = title;
-    $("#modal-body").innerHTML = htmlContent;
-    $("#modal-backdrop").hidden = false;
-  }
-
-  function closeModal() {
-    $("#modal-backdrop").hidden = true;
-  }
-
-  function openCorrectRecordModal(payer = null) {
-    const issueUrl = buildCorrectRecordUrl(payer);
-    const subject = payer ? esc(payer.display_name) : "any health plan or NPI record";
-    openModal(
-      "Correct the Record — Telemetry Triage",
-      `
-        <p>Open Lantern for Payers publishes strictly verifiable primary-source HTTP/FHIR telemetry. If a health plan has launched a new public Plan-Net endpoint, published a CMS-4208-F2 BulkPublish manifest, or resolved an access gate, submit the verification URL below.</p>
-        <div class="dossier-url">Target: <strong>${subject}</strong></div>
-        <p class="dossier-notes">Clicking the button below opens a pre-filled GitHub Issue form labeled <code>correct-the-record</code> + <code>triage</code> on <code>${esc(state.data.repo_slug)}</code>.</p>
-        <div class="dossier-actions">
-          <a class="btn btn-primary" href="${esc(issueUrl)}" target="_blank" rel="noopener">Open Pre-Filled GitHub Issue &rarr;</a>
-        </div>
-      `
-    );
-  }
-
-  function renderHeadline() {
-    const d = state.data;
-    const h = d.headline;
-    const dt = d.generated_at_utc ? d.generated_at_utc.replace("T", " ").replace("Z", " UTC") : "—";
-    const footerMeta = $("#footer-meta");
-    if (footerMeta) {
-      footerMeta.innerHTML = `<strong>Open Lantern for Payers</strong> · Snapshot ${esc(dt)} · ${h.total_payers_audited} US Health Plans · ${h.total_provenance_artifacts} SHA-256 Artifacts · Apache 2.0 / CC BY 4.0`;
-    }
-  }
-
-  function getFilteredPayers() {
-    return state.data.payers.filter((p) => {
-      if (state.postureFilter !== "ALL" && p.access_posture !== state.postureFilter) return false;
-      if (state.segmentFilter !== "ALL" && p.segment !== state.segmentFilter) return false;
-      if (state.payerSearch) {
-        const q = state.payerSearch.toLowerCase();
-        const hay = `${p.display_name} ${p.parent_org} ${p.payer_id} ${p.segment} ${p.access_notes}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }
-
-  function renderScorecard() {
-    const tbody = $("#scorecard-tbody");
-    if (!tbody) return;
-    const rows = getFilteredPayers();
-
-    if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="7" class="dossier-empty">No health plans match the current filters.</td></tr>`;
-      return;
-    }
-
-    if (!state.selectedPayerId || !rows.some((r) => r.payer_id === state.selectedPayerId)) {
-      state.selectedPayerId = rows[0].payer_id;
-    }
-
-    tbody.innerHTML = rows
-      .map((p) => {
-        const sel = p.payer_id === state.selectedPayerId ? "selected" : "";
-        const mStatus = p.metadata_http_status != null ? `HTTP ${p.metadata_http_status}` : "Portal";
-        const sStatus = p.smoke_http_status != null ? `HTTP ${p.smoke_http_status}` : "—";
-        const lat = p.metadata_latency_ms != null ? `${p.metadata_latency_ms} ms` : "—";
-        const bulk = p.bulk_publish_supported
-          ? `<span class="badge badge-ok">Declared</span>`
-          : `<span class="badge badge-a0">None</span>`;
-        return `
-          <tr class="clickable ${sel}" data-payer-id="${esc(p.payer_id)}">
-            <td>
-              <div class="payer-name-cell">${esc(p.display_name)}</div>
-              <div class="payer-seg-sub">${esc(p.segment)}</div>
-            </td>
-            <td>${postureBadge(p.access_posture)}</td>
-            <td class="num mono">${esc(mStatus)}</td>
-            <td class="num mono">${esc(lat)}</td>
-            <td class="num mono">${p.plannet_resources_declared}/8</td>
-            <td class="mono">${esc(sStatus)}</td>
-            <td>${bulk}</td>
-          </tr>
-        `;
-      })
-      .join("");
-
-    $$("#scorecard-tbody tr.clickable").forEach((tr) => {
-      tr.addEventListener("click", () => {
-        state.selectedPayerId = tr.dataset.payerId;
-        renderScorecard();
-      });
-    });
-
-    const selected = state.data.payers.find((p) => p.payer_id === state.selectedPayerId);
-    renderDossier(selected);
-  }
-
-  function renderDossier(p) {
-    const el = $("#payer-dossier");
-    if (!p) {
-      el.innerHTML = `<div class="dossier-empty">Select a health plan to inspect telemetry.</div>`;
-      return;
-    }
-
-    const resPills = state.data.plannet_resources
-      .map((r) => {
-        const ok = p.resource_matrix && p.resource_matrix[r];
-        return `<span class="res-pill ${ok ? "present" : "missing"}">${ok ? "✓" : "–"} ${esc(r)}</span>`;
-      })
-      .join("");
-
-    const spPills = state.data.key_search_params
-      .map((sp) => {
-        const ok = p.search_param_matrix && p.search_param_matrix[sp];
-        return `<span class="res-pill ${ok ? "present" : "missing"}">${ok ? "✓" : "–"} ${esc(sp)}</span>`;
-      })
-      .join("");
-
-    const igText = p.ig_versions && p.ig_versions.length ? p.ig_versions.join(", ") : "Undeclared in /metadata";
-    const issueUrl = buildCorrectRecordUrl(p);
-
-    el.innerHTML = `
-      <div class="dossier-head">
-        <div>
-          <h2>${esc(p.display_name)}</h2>
-          <div class="payer-seg-sub">${esc(p.parent_org)} · ${esc(p.lines_of_business.join(", "))}</div>
-        </div>
-        ${postureBadge(p.access_posture)}
-      </div>
-
-      <div class="dossier-kv">
-        <div class="kv-item">
-          <div class="kv-k">Access Posture</div>
-          <div class="kv-v">${esc(p.access_posture_label)}</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-k">FHIR &amp; Plan-Net IG</div>
-          <div class="kv-v">${esc(p.fhir_version || "—")} · ${esc(igText)}</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-k">/metadata Telemetry</div>
-          <div class="kv-v">${p.metadata_http_status ?? "Portal-Gated"} (${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"})</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-k">Search &amp; Pagination</div>
-          <div class="kv-v">HTTP ${p.smoke_http_status ?? "—"} · ${esc(p.pagination_status)}</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-k">Server Software</div>
-          <div class="kv-v">${esc(p.software_name || "Undisclosed")}</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-k">CMS-4208-F2 Bulk</div>
-          <div class="kv-v">${esc(p.bulk_publish_evidence)}</div>
-        </div>
-      </div>
-
-      <div class="kv-k">Plan-Net Resources (${p.plannet_resources_declared}/8)</div>
-      <div class="pill-grid">${resPills}</div>
-
-      <div class="kv-k">Key CMS Search Parameters</div>
-      <div class="pill-grid">${spPills}</div>
-
-      <div class="kv-k">Base URL / Provenance SHA-256</div>
-      <div class="dossier-url">
-        <div><strong>Base:</strong> ${esc(p.plannet_base_url || "None published (portal gated)")}</div>
-        <div><strong>Metadata SHA-256:</strong> ${esc(p.metadata_sha256 ? p.metadata_sha256.slice(0, 24) + "…" : "—")}</div>
-      </div>
-
-      ${(() => {
-        const epa = p.epa_depth || {};
-        const wf = epa.workflows || {};
-        return `
-        <div class="dossier-epa-box">
-          <div class="dossier-epa-title">CMS-0057-F ePA Workflow &amp; Scope Depth (Non-Blanket)</div>
-          <div class="pill-grid" style="margin:4px 0 8px 0">
-            <span><strong>CRD:</strong> ${wfBadge(wf.crd)}</span>
-            <span><strong>DTR:</strong> ${wfBadge(wf.dtr)}</span>
-            <span><strong>PAS:</strong> ${wfBadge(wf.pas_submit)}</span>
-            <span><strong>Push/Upd:</strong> ${wfBadge(wf.pas_updates_push)}</span>
-          </div>
-          <div><strong>Plan/LOB Scope:</strong> ${esc(epa.lob_scope_disclosure || "Undisclosed Publicly")}</div>
-          <div><strong>CPT/Specialty Scope:</strong> ${esc(epa.specialty_procedure_disclosure || "Undisclosed Publicly")}</div>
-          <div><strong>Delegated UM:</strong> ${esc(epa.delegated_um_carveouts || "Undisclosed")}</div>
-        </div>`;
-      })()}
-
-      <p class="dossier-notes">${esc(p.posture_reason)} ${esc(p.access_notes)}</p>
-
-      <div class="dossier-actions">
-        <a class="btn btn-primary btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct the Record &rarr;</a>
-        <button type="button" class="btn btn-outline btn-sm" id="dossier-epa-detail-btn">Full ePA Depth</button>
-        <a class="btn btn-outline btn-sm" href="${esc(p.developer_portal_url)}" target="_blank" rel="noopener">Developer Portal</a>
-        ${p.plannet_base_url ? `<a class="btn btn-outline btn-sm" href="${esc(p.plannet_base_url.replace(/\/$/, "") + "/metadata")}" target="_blank" rel="noopener">Raw /metadata</a>` : ""}
-      </div>
-    `;
-
-    const epaBtn = $("#dossier-epa-detail-btn");
-    if (epaBtn) epaBtn.addEventListener("click", () => openEpaPayerModal(p));
-  }
-
+  /* Conformance Matrix & PY2027 QHP Chart */
   function renderMatrix() {
     const resCols = state.data.plannet_resources;
     const spCols = state.data.key_search_params;
@@ -1260,7 +1476,18 @@
       <tr>
         <th>Health Plan</th>
         <th>Posture</th>
-        ${resCols.map((r) => `<th title="${esc(r)}">${esc(r.replace("OrganizationAffiliation", "OrgAffil").replace("HealthcareService", "HealthSvc").replace("PractitionerRole", "PracRole").replace("InsurancePlan", "InsPlan"))}</th>`).join("")}
+        ${resCols
+          .map(
+            (r) =>
+              `<th title="${esc(r)}">${esc(
+                r
+                  .replace("OrganizationAffiliation", "OrgAffil")
+                  .replace("HealthcareService", "HealthSvc")
+                  .replace("PractitionerRole", "PracRole")
+                  .replace("InsurancePlan", "InsPlan")
+              )}</th>`
+          )
+          .join("")}
         ${spCols.map((s) => `<th title="Search param: ${esc(s)}"><code>${esc(s.replace("address-postalcode", "postal"))}</code></th>`).join("")}
       </tr>
     `;
@@ -1278,32 +1505,49 @@
       )
       .join("");
 
-    // Render PY2027 QHP MR-PUF SVG bar chart
+    // PY2027 QHP MR-PUF interactive SVG bar chart
     const qhp = state.data.federal_context.qhp_mr_puf_by_state || [];
     const topQhp = [...qhp].sort((a, b) => b.unique_issuers - a.unique_issuers).slice(0, 14);
-    $("#qhp-subtitle").textContent =
-      `CMS PY2027 Exchange Machine-Readable URL PUF tracks ${fmtInt(state.data.federal_context.qhp_mr_puf_py2027_rows)} issuer records across ${state.data.federal_context.qhp_mr_puf_states_count} FFE states (showing top 14 states by unique QHP issuers).`;
+    $("#qhp-subtitle").textContent = `CMS PY2027 Exchange Machine-Readable URL PUF tracks ${fmtInt(
+      state.data.federal_context.qhp_mr_puf_py2027_rows
+    )} issuer records across ${state.data.federal_context.qhp_mr_puf_states_count} FFE states (showing top 14 states by unique QHP issuers).`;
 
     if (topQhp.length) {
       const maxVal = Math.max(...topQhp.map((d) => d.unique_issuers), 1);
       const barH = 22;
-      const gap = 8;
-      const svgH = topQhp.length * (barH + gap) + 24;
+      const gap = 10;
+      const plotX = 48;
+      const plotW = 430;
+      const svgH = topQhp.length * (barH + gap) + 28;
+      const ticks = [0, Math.round(maxVal / 2), maxVal];
+      const grid = ticks
+        .map((t) => {
+          const x = plotX + (t / maxVal) * plotW;
+          return `<line x1="${x}" y1="6" x2="${x}" y2="${svgH - 20}" stroke="var(--chart-grid)" stroke-width="1" />
+                  <text x="${x}" y="${svgH - 4}" text-anchor="middle" fill="var(--ink-tertiary)" font-size="10.5" font-family="var(--font-mono)">${t}</text>`;
+        })
+        .join("");
       const bars = topQhp
         .map((d, idx) => {
-          const y = 12 + idx * (barH + gap);
-          const w = Math.max(8, Math.round((d.unique_issuers / maxVal) * 440));
+          const y = 10 + idx * (barH + gap);
+          const w = Math.max(8, Math.round((d.unique_issuers / maxVal) * plotW));
+          const pct = d.issuer_records ? ((100 * d.with_mr_url) / d.issuer_records).toFixed(0) : "0";
           return `
-            <text x="34" y="${y + 15}" text-anchor="end" fill="currentColor" font-size="12" font-family="ui-monospace, monospace" font-weight="600">${esc(d.state)}</text>
-            <rect x="44" y="${y}" width="${w}" height="${barH}" rx="3" fill="var(--accent)" opacity="0.88"></rect>
-            <text x="${50 + w}" y="${y + 15}" fill="var(--ink-muted)" font-size="12" font-family="ui-monospace, monospace">${d.unique_issuers} issuers (${d.with_mr_url}/${d.issuer_records} MR URLs)</text>
+            <text x="${plotX - 10}" y="${y + 15}" text-anchor="end" fill="var(--ink)" font-size="12" font-family="var(--font-mono)" font-weight="600">${esc(d.state)}</text>
+            <rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${y}" width="${w}" height="${barH}" rx="3" fill="var(--chart-primary)"
+              data-tip-title="${esc(stateNameFor(d.state))} (${esc(d.state)})"
+              data-tip-body="${d.unique_issuers} unique QHP issuers · ${d.with_mr_url}/${d.issuer_records} records with MR URL (${pct}%)" />
+            <text x="${plotX + w + 10}" y="${y + 15}" fill="var(--ink-secondary)" font-size="11.5" font-family="var(--font-mono)">${d.unique_issuers} issuers (${d.with_mr_url}/${d.issuer_records} MR URLs)</text>
           `;
         })
         .join("");
-      $("#qhp-chart-container").innerHTML = `<svg viewBox="0 0 680 ${svgH}" width="100%" height="${svgH}" role="img" aria-label="PY2027 QHP MR-PUF issuer counts by state">${bars}</svg>`;
+      const qhpContainer = $("#qhp-chart-container");
+      qhpContainer.innerHTML = `<svg viewBox="0 0 700 ${svgH}" width="100%" role="img" aria-label="PY2027 QHP MR-PUF issuer counts by state">${grid}${bars}</svg>`;
+      bindSvgTooltips(qhpContainer);
     }
   }
 
+  /* View 3: Research & 2-County Audit */
   function renderCounties() {
     const cfg = state.data.counties_config;
     const tri = state.data.county_audit.triangulation;
@@ -1315,7 +1559,7 @@
       .map((c) => {
         const meta = cfg.counties.find((x) => x.county_id === c.county_id) || {};
         return `
-        <div class="panel-box">
+        <div class="inner-card">
           <div class="county-card-head">
             <div>
               <h3>${esc(c.county_name)}, FL</h3>
@@ -1362,47 +1606,69 @@
       })
       .join("");
 
-    // SVG Comparison Chart with CMS 45-52% Reference Band
+    // Interactive SVG Comparison Chart with Muted Gridlines & CMS 45-52% Reference Band
     const metrics = [
-      { label: "Any Discrepancy", key: "any_discrepancy_pct" },
-      { label: "NPPES Addr Mismatch", key: "nppes_location_mismatch_pct" },
-      { label: "Cross-Payer Addr", key: "address_discordance_pct_of_multipayer" },
-      { label: "Cross-Payer Phone", key: "phone_discordance_pct_of_multipayer" },
+      { label: "Any Discrepancy", key: "any_discrepancy_pct", nKey: "any_discrepancy_npis", dKey: "unique_npis" },
+      { label: "NPPES Addr Mismatch", key: "nppes_location_mismatch_pct", nKey: "nppes_location_mismatch_npis", dKey: "unique_npis" },
+      { label: "Cross-Payer Addr", key: "address_discordance_pct_of_multipayer", nKey: "address_discordant_npis", dKey: "multi_payer_npis" },
+      { label: "Cross-Payer Phone", key: "phone_discordance_pct_of_multipayer", nKey: "phone_discordant_npis", dKey: "multi_payer_npis" },
     ];
     const cUrban = tri.measured_counties[0];
     const cRural = tri.measured_counties[1];
-    const plotX = 165;
-    const plotW = 360;
+    const plotX = 160;
+    const plotW = 350;
     const bandX1 = plotX + (45.1 / 100) * plotW;
     const bandW = ((52.2 - 45.1) / 100) * plotW;
-    const rowH = 50;
-    const svgH = metrics.length * rowH + 46;
+    const rowH = 54;
+    const topPad = 32;
+    const svgH = topPad + metrics.length * rowH + 26;
+    const ticks = [0, 25, 50, 75, 100];
 
-    const rowsSvg = metrics
-      .map((m, i) => {
-        const y = 32 + i * rowH;
-        const vU = cUrban ? Number(cUrban[m.key] || 0) : 0;
-        const vR = cRural ? Number(cRural[m.key] || 0) : 0;
-        const wU = Math.max(2, (vU / 100) * plotW);
-        const wR = Math.max(2, (vR / 100) * plotW);
+    const gridSvg = ticks
+      .map((t) => {
+        const x = plotX + (t / 100) * plotW;
         return `
-          <text x="${plotX - 10}" y="${y + 18}" text-anchor="end" fill="currentColor" font-size="12" font-weight="600">${esc(m.label)}</text>
-          <rect x="${plotX}" y="${y}" width="${wU}" height="14" rx="2" fill="var(--accent)"></rect>
-          <text x="${plotX + wU + 6}" y="${y + 11}" fill="currentColor" font-size="11" font-family="ui-monospace, monospace">${vU.toFixed(1)}% Urban</text>
-          <rect x="${plotX}" y="${y + 18}" width="${wR}" height="14" rx="2" fill="#c97a2b"></rect>
-          <text x="${plotX + wR + 6}" y="${y + 29}" fill="var(--ink-muted)" font-size="11" font-family="ui-monospace, monospace">${vR.toFixed(1)}% Rural</text>
+          <line x1="${x}" y1="${topPad - 8}" x2="${x}" y2="${svgH - 22}" stroke="var(--chart-grid)" stroke-width="1" />
+          <text x="${x}" y="${svgH - 6}" text-anchor="middle" fill="var(--ink-tertiary)" font-size="10.5" font-family="var(--font-mono)">${t}%</text>
         `;
       })
       .join("");
 
-    $("#county-svg-chart").innerHTML = `
-      <svg viewBox="0 0 600 ${svgH}" width="100%" height="${svgH}" role="img" aria-label="Urban vs Rural directory discrepancy comparison with CMS 45-52% benchmark band">
-        <rect x="${bandX1}" y="22" width="${bandW}" height="${svgH - 36}" fill="var(--a2-bg)" opacity="0.8"></rect>
-        <text x="${bandX1 + bandW / 2}" y="14" text-anchor="middle" fill="var(--a2-ink)" font-size="10" font-family="ui-monospace, monospace" font-weight="700">CMS 45–52% Band</text>
-        <line x1="${plotX}" y1="22" x2="${plotX}" y2="${svgH - 14}" stroke="var(--border-strong)"></line>
+    const rowsSvg = metrics
+      .map((m, i) => {
+        const y = topPad + i * rowH;
+        const vU = cUrban ? Number(cUrban[m.key] || 0) : 0;
+        const vR = cRural ? Number(cRural[m.key] || 0) : 0;
+        const wU = Math.max(3, (vU / 100) * plotW);
+        const wR = Math.max(3, (vR / 100) * plotW);
+        const nU = cUrban ? fmtInt(cUrban[m.nKey]) : "0";
+        const dU = cUrban ? fmtInt(cUrban[m.dKey]) : "0";
+        const nR = cRural ? fmtInt(cRural[m.nKey]) : "0";
+        const dR = cRural ? fmtInt(cRural[m.dKey]) : "0";
+        return `
+          <text x="${plotX - 12}" y="${y + 20}" text-anchor="end" fill="var(--ink)" font-size="12" font-weight="500">${esc(m.label)}</text>
+          <rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${y + 2}" width="${wU}" height="14" rx="2.5" fill="var(--chart-primary)"
+            data-tip-title="Miami-Dade (Urban) — ${esc(m.label)}"
+            data-tip-body="${vU.toFixed(1)}% (${nU} of ${dU} audited NPIs)" />
+          <text x="${plotX + wU + 8}" y="${y + 13}" fill="var(--ink)" font-size="11" font-family="var(--font-mono)">${vU.toFixed(1)}% Urban</text>
+          <rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${y + 20}" width="${wR}" height="14" rx="2.5" fill="var(--chart-secondary)"
+            data-tip-title="Hendry County (Rural HPSA) — ${esc(m.label)}"
+            data-tip-body="${vR.toFixed(1)}% (${nR} of ${dR} audited NPIs)" />
+          <text x="${plotX + wR + 8}" y="${y + 31}" fill="var(--ink-secondary)" font-size="11" font-family="var(--font-mono)">${vR.toFixed(1)}% Rural</text>
+        `;
+      })
+      .join("");
+
+    const countyChart = $("#county-svg-chart");
+    countyChart.innerHTML = `
+      <svg viewBox="0 0 620 ${svgH}" width="100%" role="img" aria-label="Urban vs Rural directory discrepancy comparison with CMS 45-52% benchmark band">
+        ${gridSvg}
+        <rect x="${bandX1}" y="${topPad - 8}" width="${bandW}" height="${svgH - topPad - 14}" fill="var(--chart-band)" opacity="0.85" />
+        <text x="${bandX1 + bandW / 2}" y="15" text-anchor="middle" fill="var(--warn-ink)" font-size="10.5" font-family="var(--font-mono)" font-weight="600">CMS 45–52% Band</text>
         ${rowsSvg}
       </svg>
     `;
+    bindSvgTooltips(countyChart);
     $("#triangulation-note").textContent = tri.summary_comparison.interpretation;
 
     // Federal Reconciliation Box
@@ -1411,7 +1677,7 @@
     const pec = fed.pecos_national;
     const oig = fed.oig_leie;
     $("#federal-reconciliation-box").innerHTML = `
-      <div class="county-stat-grid">
+      <div class="county-stat-grid" style="margin-top:14px">
         <div class="kv-item">
           <div class="kv-k">National NPPES Total / Active</div>
           <div class="kv-v">${fmtInt(nn.total_npis)} / ${fmtInt(nn.active_npis)}</div>
@@ -1440,7 +1706,6 @@
       <p class="benchmark-note">${esc(fed.care_compare_note)}</p>
     `;
 
-    // Per-Payer County Table
     $("#payer-county-tbody").innerHTML = state.data.county_audit.payer_county_breakdown
       .map(
         (r) => `
@@ -1460,6 +1725,7 @@
       .join("");
   }
 
+  /* NPI Explorer */
   function renderExplorer() {
     const filtered = state.data.explorer_records.filter((r) => {
       if (state.expCounty !== "ALL" && r.county_id !== state.expCounty) return false;
@@ -1468,7 +1734,6 @@
       if (state.expIssue === "PHONE" && !r.has_phone_discordance) return false;
       if (state.expIssue === "SPEC" && !r.has_specialty_discordance) return false;
       if (state.expIssue === "L0_ALERT" && !(r.is_deactivated_in_network || r.is_oig_excluded_in_network)) return false;
-      if (state.expIssue === "CLEAN" && r.has_any_discrepancy) return false;
       if (state.expSearch) {
         const q = state.expSearch.toLowerCase();
         const hay = `${r.npi} ${r.provider_name} ${r.nppes_taxonomy} ${r.payers_listing.join(" ")}`.toLowerCase();
@@ -1481,7 +1746,7 @@
     const slice = filtered.slice(0, 100);
 
     if (!slice.length) {
-      $("#explorer-tbody").innerHTML = `<tr><td colspan="7">No NPI records match the selected filters.</td></tr>`;
+      $("#explorer-tbody").innerHTML = `<tr><td colspan="7" class="muted-caption" style="padding:20px">No NPI records match the selected filters.</td></tr>`;
       return;
     }
 
@@ -1506,7 +1771,7 @@
             <td>${livenessBadge(r.liveness_tier)}</td>
             <td class="num mono">${r.payer_count}</td>
             <td><div class="pill-grid" style="margin:0">${sigs.join("")}</div></td>
-            <td><button type="button" class="btn btn-outline btn-sm">Provenance</button></td>
+            <td class="num"><button type="button" class="btn btn-outline btn-sm">Provenance</button></td>
           </tr>
         `;
       })
@@ -1518,6 +1783,33 @@
         if (rec) openNpiModal(rec);
       });
     });
+  }
+
+  /* Modals */
+  function openModal(title, htmlContent) {
+    $("#modal-title").textContent = title;
+    $("#modal-body").innerHTML = htmlContent;
+    $("#modal-backdrop").hidden = false;
+  }
+
+  function closeModal() {
+    $("#modal-backdrop").hidden = true;
+  }
+
+  function openCorrectRecordModal(payer = null) {
+    const issueUrl = buildCorrectRecordUrl(payer);
+    const subject = payer ? esc(payer.display_name) : "any health plan or NPI record";
+    openModal(
+      "Correct the Record — Telemetry Triage",
+      `
+        <p style="margin-top:0">Open Lantern for Payers publishes strictly verifiable primary-source HTTP/FHIR telemetry. If a health plan has launched a new public Plan-Net endpoint, published a CMS-4208-F2 BulkPublish manifest, or resolved an access gate, submit the verification URL below.</p>
+        <div class="dossier-url" style="margin:14px 0">Target: <strong>${subject}</strong></div>
+        <p class="dossier-notes">Clicking the button below opens a pre-filled GitHub Issue form labeled <code>correct-the-record</code> + <code>triage</code> on <code>${esc(state.data.repo_slug)}</code>.</p>
+        <div class="dossier-actions">
+          <a class="btn btn-primary" href="${esc(issueUrl)}" target="_blank" rel="noopener">Open Pre-Filled GitHub Issue &rarr;</a>
+        </div>
+      `
+    );
   }
 
   function openNpiModal(r) {
@@ -1573,7 +1865,7 @@
           </table>
         </div>
 
-        <div class="dossier-actions" style="margin-top:14px">
+        <div class="dossier-actions" style="margin-top:16px">
           <a class="btn btn-primary btn-sm" href="https://npiregistry.cms.hhs.gov/provider-view/${esc(r.npi)}" target="_blank" rel="noopener">Verify on CMS NPPES Registry &rarr;</a>
           <a class="btn btn-outline btn-sm" href="https://exclusions.oig.hhs.gov/" target="_blank" rel="noopener">Check HHS-OIG LEIE</a>
         </div>
@@ -1581,8 +1873,46 @@
     );
   }
 
+  /* Open Data, DuckDB SQL & Methodology */
   function renderOpenData() {
-    $("#care-compare-disclosure").textContent = state.data.federal_context.care_compare_note;
+    const cfg = state.config || {};
+    const h = state.data.headline;
+
+    const provHint = $("#prov-count-hint");
+    if (provHint) provHint.textContent = `${fmtInt(h.total_provenance_artifacts)} Artifacts`;
+
+    const sqlCode = $("#duckdb-sql-code");
+    if (sqlCode && cfg.methodology && cfg.methodology.duckdbSql) {
+      sqlCode.textContent = cfg.methodology.duckdbSql;
+    }
+
+    const methGrid = $("#methodology-grid");
+    if (methGrid && cfg.methodology) {
+      const postureList = (cfg.methodology.postureRubric || [])
+        .map((r) => `<li><strong>${esc(r.code)} (${esc(r.label)}):</strong> ${esc(r.desc)}</li>`)
+        .join("");
+      const livenessList = (cfg.methodology.livenessRubric || [])
+        .map((r) => `<li><strong>${esc(r.code)} (${esc(r.label)}):</strong> ${esc(r.desc)}</li>`)
+        .join("");
+      methGrid.innerHTML = `
+        <div class="methodology-col">
+          <h4>Plan-Net Access Posture (A0–A3)</h4>
+          <ul class="clean-list">${postureList}</ul>
+        </div>
+        <div class="methodology-col">
+          <h4>Practice Liveness Rubric (L0–L3)</h4>
+          <ul class="clean-list">${livenessList}</ul>
+        </div>
+        <div class="methodology-col">
+          <h4>Scope &amp; Neutrality</h4>
+          <ul class="clean-list">
+            <li>Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ASTP/ONC Lantern &nearr;</a>, bringing open, neutral FHIR endpoint telemetry from EHRs to US health plans.</li>
+            <li>Strictly zero EHR vendor comparisons and zero PHI.</li>
+            <li>${esc(state.data.federal_context.care_compare_note)}</li>
+          </ul>
+        </div>
+      `;
+    }
 
     $("#exports-tbody").innerHTML = state.data.open_exports
       .map(
@@ -1610,11 +1940,23 @@
     `
       )
       .join("");
+
+    const dt = state.data.generated_at_utc
+      ? state.data.generated_at_utc.replace("T", " ").replace("Z", " UTC")
+      : "—";
+    const footerMeta = $("#footer-meta");
+    if (footerMeta) {
+      footerMeta.innerHTML = `<strong>Open Lantern for Payers</strong> · Snapshot ${esc(dt)} · ${h.total_payers_audited} US Health Plans · ${h.total_provenance_artifacts} SHA-256 Artifacts · Apache 2.0 / CC BY 4.0`;
+    }
   }
 
+  /* Event Bindings */
   function bindEvents() {
     $$(".nav-tab").forEach((btn) => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
+      btn.addEventListener("click", () => {
+        switchView(btn.dataset.view);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     });
 
     const brandHome = $("#brand-home-link");
@@ -1626,6 +1968,40 @@
       });
     }
 
+    // Overview SVG Chart segmented toggle
+    $$("#overview-chart-tabs .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$("#overview-chart-tabs .seg-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        state.overviewChartMode = btn.dataset.chartMode;
+        renderOverviewChart();
+      });
+    });
+
+    // Top 12 Payers segmented filter
+    $$("#top-payers-filter .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$("#top-payers-filter .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.topPayerFilter = btn.dataset.topFilter;
+        renderTopPayers();
+      });
+    });
+
+    // All 40 Payers filters & sorting
+    $$("#epa-tier-filters .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$("#epa-tier-filters .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.epaTierFilter = btn.dataset.epaTier;
+        renderEpaView();
+      });
+    });
+
     const postureSel = $("#posture-select");
     if (postureSel) {
       postureSel.addEventListener("change", (e) => {
@@ -1633,24 +2009,6 @@
         renderEpaView();
       });
     }
-
-    const expCounty = $("#exp-county-filter");
-    if (expCounty) expCounty.addEventListener("change", (e) => { state.expCounty = e.target.value; renderExplorer(); });
-    const expTier = $("#exp-tier-filter");
-    if (expTier) expTier.addEventListener("change", (e) => { state.expTier = e.target.value; renderExplorer(); });
-    const expIssue = $("#exp-issue-filter");
-    if (expIssue) expIssue.addEventListener("change", (e) => { state.expIssue = e.target.value; renderExplorer(); });
-    const expSearch = $("#exp-search");
-    if (expSearch) expSearch.addEventListener("input", (e) => { state.expSearch = e.target.value.trim(); renderExplorer(); });
-
-    $$("#epa-tier-filters .chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        $$("#epa-tier-filters .chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        state.epaTierFilter = chip.dataset.epaTier;
-        renderEpaView();
-      });
-    });
 
     const epaSearch = $("#epa-search");
     if (epaSearch) {
@@ -1660,6 +2018,30 @@
       });
     }
 
+    $$("#epa-matrix-table .sort-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const col = btn.dataset.sortCol;
+        if (state.epaSortCol === col) {
+          state.epaSortDir = state.epaSortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.epaSortCol = col;
+          state.epaSortDir = col === "name" || col === "latency" ? "asc" : "desc";
+        }
+        renderEpaView();
+      });
+    });
+
+    // Explorer filters
+    const expCounty = $("#exp-county-filter");
+    if (expCounty) expCounty.addEventListener("change", (e) => { state.expCounty = e.target.value; renderExplorer(); });
+    const expTier = $("#exp-tier-filter");
+    if (expTier) expTier.addEventListener("change", (e) => { state.expTier = e.target.value; renderExplorer(); });
+    const expIssue = $("#exp-issue-filter");
+    if (expIssue) expIssue.addEventListener("change", (e) => { state.expIssue = e.target.value; renderExplorer(); });
+    const expSearch = $("#exp-search");
+    if (expSearch) expSearch.addEventListener("input", (e) => { state.expSearch = e.target.value.trim(); renderExplorer(); });
+
+    // Hero CTA buttons
     const jumpBtn = $("#btn-jump-find-payer");
     if (jumpBtn) {
       jumpBtn.addEventListener("click", (e) => {
@@ -1673,7 +2055,7 @@
             inp.focus();
             renderFinderTypeahead(true);
           }
-        }, 250);
+        }, 260);
       });
     }
 
@@ -1685,6 +2067,7 @@
       });
     }
 
+    // Typeahead input
     const findInput = $("#find-payer-input");
     if (findInput) {
       findInput.addEventListener("focus", () => renderFinderTypeahead(true));
@@ -1727,14 +2110,13 @@
     }
 
     const stateSel = $("#find-state-select");
-    if (stateSel) {
-      stateSel.addEventListener("change", (e) => setSelectedState(e.target.value));
-    }
+    if (stateSel) stateSel.addEventListener("change", (e) => setSelectedState(e.target.value));
 
     const resetStateBtn = $("#btn-reset-state");
-    if (resetStateBtn) {
-      resetStateBtn.addEventListener("click", () => setSelectedState("ALL"));
-    }
+    if (resetStateBtn) resetStateBtn.addEventListener("click", () => setSelectedState("ALL"));
+
+    const exportMixBtn = $("#btn-export-mix");
+    if (exportMixBtn) exportMixBtn.addEventListener("click", exportPayerMixCsv);
 
     const clearMixBtn = $("#btn-clear-mix");
     if (clearMixBtn) {
@@ -1748,6 +2130,20 @@
       });
     }
 
+    const copySqlBtn = $("#btn-copy-sql");
+    if (copySqlBtn) {
+      copySqlBtn.addEventListener("click", () => {
+        const sql = ($("#duckdb-sql-code") || {}).textContent || "";
+        if (navigator.clipboard && sql) {
+          navigator.clipboard.writeText(sql).catch(() => {});
+        }
+        copySqlBtn.textContent = "Copied";
+        setTimeout(() => {
+          copySqlBtn.textContent = "Copy SQL";
+        }, 1600);
+      });
+    }
+
     const footerCorrect = $("#footer-correct-link");
     if (footerCorrect) {
       footerCorrect.addEventListener("click", (e) => {
@@ -1755,6 +2151,7 @@
         openCorrectRecordModal(null);
       });
     }
+
     const footerMethod = $("#footer-methodology-link");
     if (footerMethod) {
       footerMethod.addEventListener("click", (e) => {
@@ -1772,26 +2169,35 @@
     $("#modal-backdrop").addEventListener("click", (e) => {
       if (e.target === $("#modal-backdrop")) closeModal();
     });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!$("#modal-backdrop").hidden) closeModal();
         else if (!$("#payer-drawer-backdrop").hidden) closePayerDrawer();
       }
     });
+
     window.addEventListener("hashchange", () => {
       const h = window.location.hash.replace("#", "");
       if (h) switchView(h, false);
     });
   }
 
+  /* Boot */
   async function boot() {
     initTheme();
     loadPayerMix();
     bindEvents();
     try {
-      const resp = await fetch("data/dataset.json", { cache: "no-store" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      state.data = await resp.json();
+      const [cfgResp, dataResp] = await Promise.all([
+        fetch("site-config.json", { cache: "no-store" }),
+        fetch("data/dataset.json", { cache: "no-store" }),
+      ]);
+      if (!cfgResp.ok) throw new Error(`Config HTTP ${cfgResp.status}`);
+      if (!dataResp.ok) throw new Error(`Dataset HTTP ${dataResp.status}`);
+
+      state.config = await cfgResp.json();
+      state.data = await dataResp.json();
 
       const expCounty = $("#exp-county-filter");
       if (expCounty) {
@@ -1802,10 +2208,9 @@
             .join("");
       }
 
+      renderHeroAndKpis();
       renderComplianceCountdowns();
-      renderHeadline();
       renderReadinessLanding();
-      renderScorecard();
       renderMatrix();
       renderEpaView();
       renderCounties();
@@ -1820,7 +2225,8 @@
         openCorrectRecordModal(null);
       }
     } catch (err) {
-      $("#header-meta").textContent = `Failed to load telemetry dataset: ${err.message}`;
+      const summary = $("#readiness-summary-line");
+      if (summary) summary.textContent = `Failed to load telemetry dataset: ${err.message}`;
     }
   }
 
