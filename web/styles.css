@@ -492,14 +492,15 @@ body[data-theme="dark"] .editorial-intro {
 .ribbon-headline {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  margin: 2px 0;
+  gap: 2px;
+  margin: 4px 0;
 }
 
 .ribbon-days {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
   font-weight: 700;
+  line-height: 1.24;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }

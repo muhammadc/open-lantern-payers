@@ -72,6 +72,10 @@ def run_ui_verification() -> None:
             assert all("days until" in t and "h " not in t and "m " not in t for t in clocks_text), f"Expected 'days until' clocks: {clocks_text}"
             ribbon_full = page.locator("#compliance-countdown-strip").inner_text()
             assert "Payer Medical ePA APIs Go Live" in ribbon_full and "Mandatory Provider ePA Reporting" in ribbon_full
+            same_size = page.evaluate(
+                "getComputedStyle(document.querySelector('.ribbon-days')).fontSize === getComputedStyle(document.querySelector('.ribbon-event')).fontSize"
+            )
+            assert same_size, "Expected .ribbon-days and .ribbon-event to share identical font-size"
 
             # Assert favicon.ico returns HTTP 200
             ico_status = page.evaluate("fetch('favicon.ico').then(r => r.status)")
