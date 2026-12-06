@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
   <script>
     (function () {
       var saved = null;
@@ -227,7 +227,7 @@
                     id="find-payer-input"
                     class="finder-input"
                     autocomplete="off"
-                    placeholder="Search payer, brand, or UM vendor…"
+                    placeholder="Search 476 orgs &amp; 1,542+ plan names (e.g. WellCare, Horizon, WY Medicaid)…"
                     aria-autocomplete="list"
                     aria-controls="find-payer-dropdown"
                     aria-expanded="false"
@@ -364,32 +364,50 @@
             </div>
           </div>
 
-          <!-- SCOPE B: FULL CMS-0057-F REGULATED US PAYER UNIVERSE (~476 PARENT ORGS) -->
+          <!-- SCOPE B: FULL CMS-0057-F REGULATED US PAYER UNIVERSE (476 PARENT ORGS & 1,542+ PLAN NAMES) -->
           <div id="payers-universe-panel" hidden>
             <div class="universe-summary-bar" id="universe-summary-bar"></div>
             <div class="toolbar">
               <div class="segmented-control" id="universe-tier-filters" role="group" aria-label="Filter universe by coverage tier">
-                <button type="button" class="seg-btn active" data-uni-tier="ALL">All Orgs</button>
+                <button type="button" class="seg-btn active" data-uni-tier="ALL">All 476</button>
                 <button type="button" class="seg-btn" data-uni-tier="deep_audited">Deep Audited (40)</button>
                 <button type="button" class="seg-btn" data-uni-tier="availity_pa">Availity PA Hub (21)</button>
                 <button type="button" class="seg-btn" data-uni-tier="early_adopter">CMS Early Adopters</button>
                 <button type="button" class="seg-btn" data-uni-tier="registry_tracked">Registry Tracked</button>
               </div>
-              <div class="filter-controls">
+              <div class="filter-controls wide-controls">
+                <select id="universe-status-select" class="input-select" aria-label="Filter by operational status">
+                  <option value="ALL">All Statuses</option>
+                  <option value="verified_fhir">Verified FHIR (26)</option>
+                  <option value="hub_signal">Hub / EHR Signal (24)</option>
+                  <option value="metadata_qhp">Metadata / QHP Live (42)</option>
+                  <option value="portal_gated">Portal-Gated (39)</option>
+                  <option value="registry_only">Registry Only (345)</option>
+                </select>
                 <select id="universe-program-select" class="input-select" aria-label="Filter by CMS-0057-F program">
-                  <option value="ALL">All Regulated Programs</option>
+                  <option value="ALL">All Programs</option>
                   <option value="Medicare Advantage">Medicare Advantage</option>
                   <option value="Medicaid MCO">Medicaid MCO</option>
-                  <option value="Medicaid FFS">Medicaid FFS (56 Agencies)</option>
-                  <option value="FFM QHP">FFM QHP (Exchange)</option>
+                  <option value="Medicaid FFS">Medicaid FFS (56)</option>
+                  <option value="FFM QHP">FFM QHP</option>
                 </select>
-                <input type="search" id="universe-search" class="input-search" placeholder="Search org, state (e.g. CA), or signal…" aria-label="Search CMS-0057-F payer universe" />
+                <select id="universe-state-select" class="input-select" aria-label="Filter by US state">
+                  <option value="ALL">All States</option>
+                </select>
+                <select id="universe-sort-select" class="input-select" aria-label="Sort payer universe">
+                  <option value="score_desc">Score, highest first</option>
+                  <option value="score_asc">Score, lowest first</option>
+                  <option value="enr_desc">Regulated lives, highest first</option>
+                  <option value="name_asc">Name, A to Z</option>
+                  <option value="name_desc">Name, Z to A</option>
+                </select>
+                <input type="search" id="universe-search" class="input-search" placeholder="Search 476 orgs &amp; 1,542+ plan names (e.g. WellCare, Peoples Health)…" aria-label="Search CMS-0057-F payer universe and plan names" />
               </div>
             </div>
 
             <div class="table-meta-bar">
               <span class="result-count" id="universe-result-count">Showing 1–50 of 476 organizations</span>
-              <span class="muted-caption">Click any Deep Audited row for its full dossier · Click any Registry Tracked row for federal enrollment &amp; audit nomination</span>
+              <span class="muted-caption">Click any row to open its full 100-point Report Card &amp; download JSON/CSV</span>
             </div>
 
             <div class="table-wrap">
@@ -397,11 +415,11 @@
                 <thead>
                   <tr>
                     <th class="num">#</th>
-                    <th><button type="button" class="sort-btn" data-uni-sort="name">Parent Organization <span class="sort-ind"></span></button></th>
+                    <th><button type="button" class="sort-btn" data-uni-sort="name">Parent Organization / Plans <span class="sort-ind"></span></button></th>
+                    <th><button type="button" class="sort-btn" data-uni-sort="score">Score <span class="sort-ind"></span></button></th>
+                    <th>Status &amp; Signal</th>
                     <th>Regulated Programs</th>
                     <th class="num"><button type="button" class="sort-btn sort-num" data-uni-sort="enrollment">Regulated Lives <span class="sort-ind"></span></button></th>
-                    <th>Audit Tier / External Signal</th>
-                    <th>Compliance Calendar</th>
                   </tr>
                 </thead>
                 <tbody id="universe-tbody"></tbody>
@@ -687,6 +705,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=17" defer></script>
+  <script src="app.js?v=18" defer></script>
 </body>
 </html>

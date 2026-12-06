@@ -27,11 +27,205 @@ from pipeline.common import (
 
 HUBS_SNAPSHOT_PATH = DATA_DIR / "raw" / "hubs" / "intermediary_hubs_snapshot.json"
 UNIVERSE_JSON_PATH = DATA_DIR / "registry" / "cms_0057_payer_universe.json"
+UNIVERSE_PROBES_PATH = DATA_DIR / "raw" / "universe_probes" / "universe_fhir_probes.json"
 UNIVERSE_PARQUET_WEB_PATH = WEB_DATA_DIR / "exports" / "cms_0057_payer_universe.parquet"
+
+SCORECARD_RUBRIC = [
+    {"id": "meta_ok", "cat": "FHIR API", "label": "Public FHIR /metadata HTTP 200", "max_pts": 10},
+    {"id": "fhir_r4", "cat": "FHIR API", "label": "FHIR R4 (4.0.x) Declared", "max_pts": 5},
+    {"id": "open_search", "cat": "FHIR API", "label": "Live Unauthenticated Search / MR Index", "max_pts": 10},
+    {"id": "res_depth", "cat": "FHIR API", "label": "Plan-Net Resource Depth (up to 8)", "max_pts": 10},
+    {"id": "fast_lat", "cat": "FHIR API", "label": "Endpoint Latency (<1s full, <2.5s partial)", "max_pts": 5},
+    {"id": "smart_cfg", "cat": "Dev & Auth", "label": "SMART-on-FHIR Discovery (/.well-known)", "max_pts": 10},
+    {"id": "portal_url", "cat": "Dev & Auth", "label": "Public Developer / Agency Portal URL", "max_pts": 5},
+    {"id": "sw_disclosed", "cat": "Dev & Auth", "label": "FHIR Server Platform Disclosed", "max_pts": 5},
+    {"id": "epa_portal", "cat": "CMS-0057-F", "label": "Public Portal FHIR ePA Specs (CRD/DTR/PAS)", "max_pts": 20},
+    {"id": "epa_external", "cat": "CMS-0057-F", "label": "External ePA Execution (EHR / Hub / Early Adopter)", "max_pts": 20},
+]
+
+
+def _score_org(
+    o: dict[str, Any],
+    deep: dict[str, Any] | None,
+    probe: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Compute transparent, deterministic 0-100 Open Lantern Readiness Score & 10-criterion 3-state checklist."""
+    checks: list[str] = []  # 'P' (pass), 'H' (partial/half), 'U' (undisclosed/fail)
+    score = 0
+
+    # Derive live telemetry fields from deep Plan-Net probe or universe SMA/QHP probe
+    valid_cap = bool(
+        (deep and deep.get("valid_capability_statement"))
+        or (probe and probe.get("valid_capability_statement"))
+    )
+    fhir_ver = (deep.get("fhir_version") if deep else None) or (probe.get("fhir_version") if probe else None)
+    plannet_res = int(
+        (deep.get("plannet_resources_declared") or 0) if deep else (probe.get("plannet_resources_declared") or 0) if probe else 0
+    )
+    latency_ms = (
+        deep.get("metadata_latency_ms")
+        if (deep and deep.get("metadata_latency_ms") is not None)
+        else probe.get("metadata_latency_ms")
+        if (probe and probe.get("metadata_latency_ms") is not None)
+        else probe.get("qhp_latency_ms")
+        if (probe and probe.get("qhp_latency_ms") is not None)
+        else None
+    )
+    http_status = (
+        deep.get("metadata_http_status")
+        if (deep and deep.get("metadata_http_status") is not None)
+        else probe.get("metadata_http_status")
+        if (probe and probe.get("metadata_http_status") is not None)
+        else probe.get("qhp_http_status")
+        if (probe and probe.get("qhp_http_status") is not None)
+        else None
+    )
+    sw_name = (deep.get("software_name") if deep else None) or (probe.get("software_name") if probe else None)
+    smart_valid = bool(probe and probe.get("smart_valid"))
+    qhp_valid = bool(probe and probe.get("qhp_valid_json"))
+    posture = deep.get("access_posture") if deep else None
+
+    # 1. meta_ok (10)
+    if valid_cap:
+        checks.append("P")
+        score += 10
+    elif http_status == 200:
+        checks.append("H")
+        score += 5
+    else:
+        checks.append("U")
+
+    # 2. fhir_r4 (5)
+    if fhir_ver and str(fhir_ver).startswith("4."):
+        checks.append("P")
+        score += 5
+    else:
+        checks.append("U")
+
+    # 3. open_search (10)
+    if posture in ("A3", "A2"):
+        checks.append("P")
+        score += 10
+    elif (probe and probe.get("valid_capability_statement")) or qhp_valid:
+        checks.append("H")
+        score += 5
+    else:
+        checks.append("U")
+
+    # 4. res_depth (10)
+    if plannet_res >= 6:
+        checks.append("P")
+        score += 10
+    elif plannet_res >= 1:
+        checks.append("H")
+        score += 5
+    else:
+        checks.append("U")
+
+    # 5. fast_lat (5)
+    if latency_ms is not None and (valid_cap or posture in ("A3", "A2") or qhp_valid):
+        if latency_ms < 1000:
+            checks.append("P")
+            score += 5
+        elif latency_ms < 2500:
+            checks.append("H")
+            score += 2
+        else:
+            checks.append("U")
+    else:
+        checks.append("U")
+
+    # 6. smart_cfg (10)
+    if smart_valid:
+        checks.append("P")
+        score += 10
+    else:
+        checks.append("U")
+
+    # 7. portal_url (5)
+    portal_url = (
+        (deep.get("developer_portal_url") if deep else None)
+        or o.get("sma_registration_url")
+        or o.get("agency_url")
+        or ((o.get("qhp_mr_urls") or [None])[0])
+    )
+    if portal_url:
+        checks.append("P")
+        score += 5
+    else:
+        checks.append("U")
+
+    # 8. sw_disclosed (5)
+    if sw_name:
+        checks.append("P")
+        score += 5
+    else:
+        checks.append("U")
+
+    # 9. epa_portal (20)
+    epa_tier = (deep.get("epa_depth") or {}).get("disclosure_tier") if deep else None
+    if epa_tier == "fhir_documented":
+        checks.append("P")
+        score += 20
+    elif epa_tier == "preview_documented":
+        checks.append("H")
+        score += 10
+    else:
+        checks.append("U")
+
+    # 10. epa_external (20)
+    if o.get("live_ehr_signal"):
+        checks.append("P")
+        score += 20
+    elif o.get("availity_prior_auth"):
+        checks.append("H")
+        score += 15
+    elif o.get("cms_early_adopter"):
+        checks.append("H")
+        score += 10
+    elif o.get("availity_payer_to_payer"):
+        checks.append("H")
+        score += 4
+    else:
+        checks.append("U")
+
+    # Operational Status
+    if posture in ("A3", "A2") or (probe and probe.get("valid_capability_statement")):
+        status = "verified_fhir"
+    elif o.get("live_ehr_signal") or o.get("availity_prior_auth") or o.get("cms_early_adopter"):
+        status = "hub_signal"
+    elif posture == "A1" or smart_valid or qhp_valid:
+        status = "metadata_qhp"
+    elif deep is not None or (probe and probe.get("probe_kind") == "cms_sma_medicaid"):
+        status = "portal_gated"
+    else:
+        status = "registry_only"
+
+    fhir_url = (
+        (deep.get("plannet_base_url") if deep else None)
+        or o.get("sma_provider_dir_url")
+        or o.get("sma_capability_url")
+        or o.get("sma_patient_access_url")
+    )
+
+    return {
+        "score": min(100, score),
+        "status": status,
+        "checks": "".join(checks),
+        "fhir_url": fhir_url,
+        "portal_url": portal_url,
+        "http": http_status,
+        "lat": latency_ms,
+        "fver": fhir_ver,
+        "sw": sw_name,
+        "res": plannet_res,
+        "smart": smart_valid,
+        "qhp_ok": qhp_valid,
+    }
 
 
 def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, Any]:
-    """Attach live intermediary hubs and CMS-0057-F payer universe into dataset dict in-place."""
+    """Attach live intermediary hubs, universe probes, scorecard, and CMS-0057-F payer universe into dataset dict in-place."""
     # 1. Load live intermediary hubs snapshot
     hubs_by_payer: dict[str, list[dict[str, Any]]] = {}
     early_adopter_by_payer: dict[str, dict[str, Any]] = {}
@@ -74,24 +268,43 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             "cms_early_adopter_cohort": ea_cohort,
         }
 
-    # 2. Load CMS-0057-F regulated US payer universe
+    # Load live universe probes (SMART + CMS SMA Medicaid + QHP MR URLs)
+    uni_probes_by_org: dict[str, dict[str, Any]] = {}
+    uni_probes_summary: dict[str, Any] = {}
+    if UNIVERSE_PROBES_PATH.exists():
+        up_doc = json.loads(UNIVERSE_PROBES_PATH.read_text(encoding="utf-8"))
+        uni_probes_by_org = up_doc.get("probes_by_org") or {}
+        uni_probes_summary = up_doc.get("summary") or {}
+
+    deep_by_pid = {p.get("payer_id"): p for p in dataset.get("payers", [])}
+
+    # 2. Load CMS-0057-F regulated US payer universe & compute 100-pt Scorecard
     universe_by_payer: dict[str, dict[str, Any]] = {}
+    score_by_payer: dict[str, dict[str, Any]] = {}
     if UNIVERSE_JSON_PATH.exists():
         uni_doc = json.loads(UNIVERSE_JSON_PATH.read_text(encoding="utf-8"))
         orgs = uni_doc.get("organizations", [])
         compact_orgs = []
+        status_counts: dict[str, int] = {}
         for o in orgs:
-            if o.get("matched_payer_id"):
-                universe_by_payer[o["matched_payer_id"]] = o
+            mpid = o.get("matched_payer_id")
+            deep = deep_by_pid.get(mpid) if mpid else None
+            probe = uni_probes_by_org.get(o["org_id"])
+            sc = _score_org(o, deep, probe)
+            status_counts[sc["status"]] = status_counts.get(sc["status"], 0) + 1
+            if mpid:
+                universe_by_payer[mpid] = o
+                score_by_payer[mpid] = sc
             compact_orgs.append(
                 {
                     "r": o["universe_rank"],
                     "id": o["org_id"],
                     "name": o["parent_org"],
                     "tier": o["audit_tier"],
-                    "pid": o["matched_payer_id"],
+                    "pid": mpid,
                     "progs": o["programs"],
                     "states": o["states"],
+                    "aliases": (o.get("plan_aliases") or [])[:20],
                     "enr": o["regulated_enrollment"],
                     "ma": o["ma_enrollment"],
                     "mco": o["medicaid_mco_enrollment"],
@@ -103,20 +316,42 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                     "ehr": o["live_ehr_signal"],
                     "sig": o["external_signal_label"],
                     "cal": o["compliance_calendar"],
+                    "score": sc["score"],
+                    "status": sc["status"],
+                    "checks": sc["checks"],
+                    "fhir_url": sc["fhir_url"],
+                    "portal_url": sc["portal_url"],
+                    "http": sc["http"],
+                    "lat": sc["lat"],
+                    "fver": sc["fver"],
+                    "sw": sc["sw"],
+                    "res": sc["res"],
+                    "smart": sc["smart"],
+                    "qhp_ok": sc["qhp_ok"],
                 }
             )
+        summary_merged = dict(uni_doc.get("summary") or {})
+        summary_merged["status_counts"] = status_counts
+        summary_merged["live_probes"] = uni_probes_summary
+        dataset["scorecard_rubric"] = SCORECARD_RUBRIC
         dataset["universe_summary"] = {
             "generated_at_utc": uni_doc.get("generated_at_utc"),
             "sources": uni_doc.get("sources", {}),
-            "summary": uni_doc.get("summary", {}),
+            "summary": summary_merged,
         }
         dataset["payer_universe"] = compact_orgs
 
-    # 3. Enrich every deep-audited payer entry with hubs + enrollment + external signals
+    # 3. Enrich every deep-audited payer entry with hubs + enrollment + scorecard + external signals
     for p in dataset.get("payers", []):
         pid = p.get("payer_id")
         p["intermediary_hubs"] = hubs_by_payer.get(pid, [])
         u = universe_by_payer.get(pid)
+        sc = score_by_payer.get(pid)
+        if sc:
+            p["open_lantern_score"] = sc["score"]
+            p["scorecard_checks"] = sc["checks"]
+            p["operational_status"] = sc["status"]
+            p["smart_config_valid"] = sc["smart"]
         if u:
             p["regulated_enrollment"] = u.get("regulated_enrollment", 0)
             p["ma_enrollment"] = u.get("ma_enrollment", 0)
@@ -124,6 +359,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             p["compliance_calendar"] = u.get("compliance_calendar")
             p["cms_early_adopter"] = bool(u.get("cms_early_adopter"))
             p["live_ehr_signal"] = u.get("live_ehr_signal")
+            p["plan_aliases"] = (u.get("plan_aliases") or [])[:25]
         else:
             ea = early_adopter_by_payer.get(pid)
             p.setdefault("regulated_enrollment", 0)
@@ -148,12 +384,13 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         )
         dataset["open_exports"] = exports
 
-    # 5. Append hub & universe provenance entries if their .meta.json sidecars exist
+    # 5. Append hub, universe & probe provenance entries if their .meta.json sidecars exist
     prov = dataset.setdefault("provenance_manifest", [])
     existing_paths = {item.get("artifact_path") for item in prov}
     for meta_candidate in [
         Path(f"{HUBS_SNAPSHOT_PATH}.meta.json"),
         Path(f"{UNIVERSE_JSON_PATH}.meta.json"),
+        Path(f"{UNIVERSE_PROBES_PATH}.meta.json"),
     ]:
         if meta_candidate.exists():
             m = json.loads(meta_candidate.read_text(encoding="utf-8"))

@@ -59,6 +59,7 @@ MEDICAID_MCO_FALLBACK_CSV = (
 )
 
 CMS_QHP_MR_PUF_URL = "https://data.healthcare.gov/datafile/py2027/machine_readable_PUF.xlsx"
+CMS_SMA_DIRECTORY_URL = "https://raw.githubusercontent.com/CMSgov/SMA-Endpoint-Directory/main/SMAEndpointDirectory.csv"
 
 STATE_NAME_TO_ABBR: dict[str, str] = {
     "alabama": "AL", "alaska": "AK", "arizona": "AZ", "arkansas": "AR",
@@ -375,6 +376,12 @@ def _ensure_org(
             "qhp_issuer_ids": set(),
             "qhp_mr_urls": set(),
             "medicaid_ffs_agency": False,
+            "agency_url": None,
+            "sma_provider_dir_url": None,
+            "sma_capability_url": None,
+            "sma_patient_access_url": None,
+            "sma_registration_url": None,
+            "plan_aliases": set(),
             "availity_hub": None,
             "cms_early_adopter": slug in CMS_EARLY_ADOPTER_SLUGS,
             "live_ehr_signal": LIVE_EHR_SIGNALS.get(slug),
@@ -386,11 +393,30 @@ def _ensure_org(
     return orgs[slug]
 
 
+def _clean_alias(raw: str, parent_name: str = "") -> str:
+    s = re.sub(r"\s+", " ", (raw or "").strip())
+    if not s or len(s) < 3 or s.lower() in ("n/a", "none", "not applicable", "unknown", "other"):
+        return ""
+    if parent_name and s.lower() == parent_name.lower():
+        return ""
+    return s[:90]
+
+
+def _extract_first_https(raw: str) -> str | None:
+    if not raw:
+        return None
+    m = re.search(r"https?://[^\s,;\"'<>()]+", str(raw))
+    if not m:
+        return None
+    u = m.group(0).rstrip(".,;)")
+    return u
+
+
 def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
     RAW_REGISTRY_DIR.mkdir(parents=True, exist_ok=True)
     REGISTRY_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. Download & SHA-256 cache the 3 federal datasets
+    # 1. Download & SHA-256 cache the 4 federal datasets
     ma_url = discover_cms_ma_zip_url()
     ma_zip_path = RAW_REGISTRY_DIR / "cms_ma_enrollment_by_contract.zip"
     ma_meta = stream_download_with_meta(
@@ -417,12 +443,19 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         notes="CMS PY2027 FFM QHP Machine-Readable URL PUF",
     )
 
+    sma_csv_path = RAW_REGISTRY_DIR / "cms_sma_endpoint_directory.csv"
+    sma_meta = stream_download_with_meta(
+        CMS_SMA_DIRECTORY_URL,
+        sma_csv_path,
+        force=force_download,
+        notes="CMS State Medicaid Agency (SMA) Official Interoperability Endpoint Directory",
+    )
+
     orgs: dict[str, dict[str, Any]] = {}
 
     # Seed all 40 deep-audited payers first so every single audited plan is guaranteed in the universe
     deep_payers = load_payers()
     epa_cfg = json.loads((CONFIG_DIR / "epa_disclosures.json").read_text(encoding="utf-8")).get("payers", {})
-    deep_by_id = {p.payer_id: p for p in deep_payers}
     for p in deep_payers:
         slug, cname, pid = normalize_parent_org(p.parent_org, p.display_name)
         entry = _ensure_org(orgs, slug, cname, p.payer_id)
@@ -430,6 +463,10 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         for st in epa_rec.get("states") or []:
             if st != "NATIONAL" and len(st) == 2:
                 entry["states"].add(st)
+        for al in [p.display_name] + list(epa_rec.get("aliases") or []):
+            ca = _clean_alias(al, cname)
+            if ca:
+                entry["plan_aliases"].add(ca)
 
     # 2. Parse CMS Monthly MA Enrollment by Contract
     ma_rows_parsed = 0
@@ -450,7 +487,8 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                     continue
                 enrollment = _parse_int(row.get("Enrollment"))
                 parent_raw = (row.get("Parent Organization") or "").strip()
-                org_raw = (row.get("Organization Name") or row.get("Organization Marketing Name") or "").strip()
+                mkt_raw = (row.get("Organization Marketing Name") or "").strip()
+                org_raw = (row.get("Organization Name") or mkt_raw).strip()
                 slug, cname, pid = normalize_parent_org(parent_raw, org_raw)
                 if not slug:
                     continue
@@ -459,6 +497,10 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                 entry["ma_enrollment"] += enrollment
                 if contract_no:
                     entry["ma_contracts"].add(contract_no)
+                for candidate_alias in (mkt_raw, org_raw):
+                    ca = _clean_alias(candidate_alias, cname)
+                    if ca:
+                        entry["plan_aliases"].add(ca)
                 ma_rows_parsed += 1
                 ma_total_enrollment += enrollment
 
@@ -510,6 +552,9 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         entry["programs"].add("Medicaid MCO")
         entry["medicaid_mco_enrollment"] += total_enr
         entry["medicaid_mco_plans"] += 1
+        ca = _clean_alias(plan_raw, cname)
+        if ca:
+            entry["plan_aliases"].add(ca)
         if st_abbr:
             entry["states"].add(st_abbr)
         mco_rows_parsed += 1
@@ -647,7 +692,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                     qhp_rows_parsed += 1
     wb.close()
 
-    # 5. Add all 56 State & Territory Medicaid / CHIP FFS Agencies
+    # 5. Add all 56 State & Territory Medicaid / CHIP FFS Agencies + CMS Official SMA Endpoint Directory
     ffs_agencies = json.loads((CONFIG_DIR / "medicaid_ffs_agencies.json").read_text(encoding="utf-8"))
     for ag in ffs_agencies:
         slug = f"medicaid-ffs-{ag['state'].lower()}"
@@ -655,8 +700,36 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         entry["programs"].add("Medicaid FFS")
         entry["states"].add(ag["state"])
         entry["medicaid_ffs_agency"] = True
+        entry["plan_aliases"].add(f"{ag['state']} Medicaid")
         if ag.get("url"):
             entry["agency_url"] = ag["url"]
+
+    sma_linked_count = 0
+    with sma_csv_path.open("r", encoding="utf-8-sig", errors="replace") as f:
+        sma_rows = list(csv.reader(f))
+    if len(sma_rows) > 2:
+        for row in sma_rows[2:]:
+            if not row or not row[0].strip():
+                continue
+            st_key = row[0].strip().lower()
+            st_abbr = STATE_NAME_TO_ABBR.get(st_key, "")
+            if not st_abbr:
+                continue
+            slug = f"medicaid-ffs-{st_abbr.lower()}"
+            target = orgs.get(slug)
+            if not target:
+                continue
+            pa_url = _extract_first_https(row[5] if len(row) > 5 else "")
+            pd_url = _extract_first_https(row[22] if len(row) > 22 else "")
+            pd_cap = _extract_first_https(row[25] if len(row) > 25 else "")
+            pa_cap = _extract_first_https(row[11] if len(row) > 11 else "")
+            reg_url = _extract_first_https(row[32] if len(row) > 32 else "") or _extract_first_https(row[20] if len(row) > 20 else "")
+            target["sma_provider_dir_url"] = pd_url
+            target["sma_capability_url"] = pd_cap or pa_cap
+            target["sma_patient_access_url"] = pa_url
+            target["sma_registration_url"] = reg_url
+            if pd_url or pd_cap or pa_url:
+                sma_linked_count += 1
 
     # 6. Link Live-Scraped Availity CMS-0057-F Payer List (ALL 24 payers!)
     availity_linked = 0
@@ -674,6 +747,9 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                     slug, cname, pid = normalize_parent_org(raw_name)
                     target = _ensure_org(orgs, slug, cname, pid)
                 if target is not None:
+                    ca = _clean_alias(raw_name, target["parent_org"])
+                    if ca:
+                        target["plan_aliases"].add(ca)
                     target["availity_hub"] = {
                         "hub_id": "availity",
                         "hub_name": "Availity FHIR Gateway",
@@ -720,6 +796,16 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         else:
             ext_signal = None
 
+        # Deduplicate aliases case-insensitively, preferring shorter/cleaner brand names
+        seen_al: set[str] = set()
+        clean_aliases: list[str] = []
+        for al in sorted(o["plan_aliases"], key=lambda x: (len(x), x.lower())):
+            k = re.sub(r"[^a-z0-9]+", "", al.lower())
+            if not k or k in seen_al:
+                continue
+            seen_al.add(k)
+            clean_aliases.append(al)
+
         rec = {
             "org_id": o["org_id"],
             "parent_org": o["parent_org"],
@@ -728,6 +814,8 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             "programs": progs,
             "states": sorted(o["states"]),
             "state_count": len(o["states"]),
+            "plan_aliases": clean_aliases[:30],
+            "total_plan_aliases": len(clean_aliases),
             "regulated_enrollment": total_enr,
             "ma_enrollment": o["ma_enrollment"],
             "medicaid_mco_enrollment": o["medicaid_mco_enrollment"],
@@ -736,6 +824,11 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             "qhp_issuer_count": len(o["qhp_issuer_ids"]),
             "qhp_mr_urls": sorted(o["qhp_mr_urls"])[:5],
             "medicaid_ffs_agency": is_ffs,
+            "agency_url": o.get("agency_url"),
+            "sma_provider_dir_url": o.get("sma_provider_dir_url"),
+            "sma_capability_url": o.get("sma_capability_url"),
+            "sma_patient_access_url": o.get("sma_patient_access_url"),
+            "sma_registration_url": o.get("sma_registration_url"),
             "availity_prior_auth": bool(av and av.get("prior_auth")),
             "availity_provider_access": bool(av and av.get("provider_access")),
             "availity_payer_to_payer": bool(av and av.get("payer_to_payer")),
@@ -796,6 +889,12 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                 "fetched_at_utc": qhp_meta.fetched_at_utc,
                 "issuer_urls_parsed": qhp_rows_parsed,
             },
+            "cms_sma_endpoint_directory": {
+                "url": sma_meta.source_url,
+                "sha256": sma_meta.sha256,
+                "fetched_at_utc": sma_meta.fetched_at_utc,
+                "agencies_linked": sma_linked_count,
+            },
             "medicaid_ffs_agencies": {
                 "source": "config/medicaid_ffs_agencies.json",
                 "agency_count": len(ffs_agencies),
@@ -803,6 +902,8 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         },
         "summary": {
             "total_parent_orgs": total_orgs,
+            "total_plan_aliases": sum(r["total_plan_aliases"] for r in final_records),
+            "sma_endpoints_linked": sma_linked_count,
             "deep_audited_count": deep_count,
             "registry_tracked_count": total_orgs - deep_count,
             "medicaid_ffs_agencies_count": ffs_count,

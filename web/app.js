@@ -18,9 +18,11 @@
     epaSortCol: "epa",
     epaSortDir: "desc",
     uniTier: "ALL",
+    uniStatus: "ALL",
     uniProgram: "ALL",
+    uniState: "ALL",
     uniSearch: "",
-    uniSortCol: "enrollment",
+    uniSortCol: "score",
     uniSortDir: "desc",
     uniPage: 1,
     selectedState: "NJ",
@@ -898,7 +900,109 @@
     return `<span class="wf-badge wf-none">Undisclosed</span>`;
   }
 
-  /* Slide-Over Payer Readiness Drawer */
+  function statusBadgeHtml(status) {
+    const map = {
+      verified_fhir: ["Verified FHIR", "badge-a3"],
+      hub_signal: ["Hub / EHR Signal", "wf-rx"],
+      metadata_qhp: ["Metadata / QHP Live", "badge-a2"],
+      portal_gated: ["Portal-Gated", "badge-a1"],
+      registry_only: ["Registry Only", "badge-a0"],
+    };
+    const [lbl, cls] = map[status] || ["Registry Only", "badge-a0"];
+    return `<span class="badge ${cls}">${esc(lbl)}</span>`;
+  }
+
+  function scoreCellHtml(score) {
+    const s = Math.max(0, Math.min(100, Number(score) || 0));
+    const tierCls = s >= 60 ? "tier-high" : s >= 30 ? "tier-mid" : s > 0 ? "tier-low" : "tier-zero";
+    return `
+      <span class="score-cell" title="Open Lantern 100-point Readiness Score: ${s}/100">
+        <span class="score-num">${s}<span style="color:var(--ink-tertiary);font-weight:400">/100</span></span>
+        <span class="score-bar-track"><span class="score-bar-fill ${tierCls}" style="width:${s}%"></span></span>
+      </span>`;
+  }
+
+  function renderScorecardChecklistHtml(checksStr, score) {
+    const rubric = (state.data && state.data.scorecard_rubric) || [];
+    const ch = String(checksStr || "");
+    const rows = rubric
+      .map((item, idx) => {
+        const code = ch[idx] || "U";
+        const badge =
+          code === "P"
+            ? `<span class="wf-badge wf-doc">Verified</span>`
+            : code === "H"
+            ? `<span class="wf-badge wf-preview">Partial</span>`
+            : `<span class="wf-badge wf-none">Undisclosed</span>`;
+        return `<tr>
+          <td><span class="payer-seg-sub">${esc(item.cat)} · </span><strong>${esc(item.label)}</strong></td>
+          <td class="num mono">${item.max_pts} pts</td>
+          <td class="num">${badge}</td>
+        </tr>`;
+      })
+      .join("");
+    return `
+      <div class="scorecard-hero-row">
+        <div>
+          <div class="kv-k">Open Lantern Readiness Score</div>
+          <div class="payer-seg-sub">Deterministic 10-criterion primary-source rubric (FHIR API + SMART + CMS-0057-F)</div>
+        </div>
+        <div class="scorecard-hero-num">${Number(score) || 0}<span class="scorecard-hero-denom">/100</span></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  function triggerDownloadBlob(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadOrgReportCardJson(orgObj, deepPayer = null) {
+    const rubric = (state.data && state.data.scorecard_rubric) || [];
+    const checksStr = (orgObj && orgObj.checks) || (deepPayer && deepPayer.scorecard_checks) || "";
+    const checklist = rubric.map((r, i) => ({
+      id: r.id,
+      category: r.cat,
+      criterion: r.label,
+      max_points: r.max_pts,
+      state: checksStr[i] === "P" ? "verified" : checksStr[i] === "H" ? "partial" : "undisclosed",
+    }));
+    const payload = {
+      report_card_version: "1.0",
+      generated_at_utc: state.data ? state.data.generated_at_utc : null,
+      organization: orgObj ? orgObj.name : deepPayer.display_name,
+      org_id: orgObj ? orgObj.id : deepPayer.payer_id,
+      open_lantern_score: orgObj ? orgObj.score : deepPayer.open_lantern_score ?? 0,
+      operational_status: orgObj ? orgObj.status : deepPayer.operational_status || "unknown",
+      regulated_enrollment: orgObj ? orgObj.enr : deepPayer.regulated_enrollment || 0,
+      programs: orgObj ? orgObj.progs : deepPayer.lines_of_business || [],
+      states: orgObj ? orgObj.states : (deepPayer.epa_depth && deepPayer.epa_depth.states) || [],
+      plan_aliases: orgObj ? orgObj.aliases || [] : deepPayer.plan_aliases || [],
+      fhir_base_url: orgObj ? orgObj.fhir_url : deepPayer.plannet_base_url || null,
+      developer_portal_url: orgObj ? orgObj.portal_url : deepPayer.developer_portal_url || null,
+      checklist,
+      deep_audit: deepPayer || null,
+    };
+    const slug = (orgObj ? orgObj.id : deepPayer.payer_id || "payer").replace(/[^a-z0-9_-]+/gi, "-");
+    triggerDownloadBlob(
+      `open-lantern-report-card-${slug}.json`,
+      JSON.stringify(payload, null, 2) + "\n",
+      "application/json;charset=utf-8;"
+    );
+  }
+
+  /* Slide-Over Payer Readiness Drawer (Deep Audited) */
   function openPayerDrawer(p) {
     if (!p) return;
     const epa = p.epa_depth || {};
@@ -906,6 +1010,7 @@
     const tracked = state.payerMix.includes(p.payer_id);
     const issueUrl = buildCorrectRecordUrl(p);
     const aliases = (epa.aliases || []).join(", ");
+    const matchedUni = ((state.data && state.data.payer_universe) || []).find((u) => u.pid === p.payer_id) || null;
 
     $("#drawer-kicker").textContent = `${p.segment} · ${epa.footprint_label || "United States"}`;
     $("#drawer-title").textContent = p.display_name;
@@ -1067,9 +1172,15 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         ${epa.evidence_url ? `<a class="btn btn-primary btn-sm" href="${esc(epa.evidence_url)}" target="_blank" rel="noopener">Primary Evidence &nearr;</a>` : ""}
         <a class="btn btn-outline btn-sm" href="${esc(p.developer_portal_url)}" target="_blank" rel="noopener">Developer Portal &nearr;</a>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">Report Card JSON &darr;</button>
       </div>
       <a class="btn btn-ghost btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct the Record &rarr;</a>
     `;
+
+    const dlBtn = $("#btn-download-report-card");
+    if (dlBtn) {
+      dlBtn.addEventListener("click", () => downloadOrgReportCardJson(matchedUni, p));
+    }
 
     const dTrack = $("#drawer-track-btn");
     if (dTrack) {
@@ -1084,6 +1195,123 @@
       copyBtn.addEventListener("click", () => {
         if (navigator.clipboard) {
           navigator.clipboard.writeText(p.plannet_base_url).catch(() => {});
+        }
+        copyBtn.textContent = "Copied";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy";
+        }, 1600);
+      });
+    }
+
+    $("#payer-drawer-backdrop").hidden = false;
+  }
+
+  /* Slide-Over Report Card Drawer for ANY of the 476 CMS-0057-F Universe Organizations */
+  function openUniverseReportCardDrawer(org) {
+    if (!org) return;
+    if (org.pid) {
+      const deep = (state.data.payers || []).find((x) => x.payer_id === org.pid);
+      if (deep) {
+        openPayerDrawer(deep);
+        return;
+      }
+    }
+
+    const slug = (state.data && state.data.repo_slug) || "muhammadc/open-lantern-payers";
+    const params = new URLSearchParams({
+      template: "correct-the-record.yml",
+      labels: "correct-the-record,triage",
+      title: `[Deep Audit / Endpoint]: ${org.name}`,
+      payer_or_npi: org.id,
+      details: `CMS-0057-F Universe Org: ${org.name} (Rank #${org.r}, Score ${org.score}/100)\nPrograms: ${(org.progs || []).join(", ")}\nRegulated MA + Medicaid MCO lives: ${fmtInt(org.enr)}\n\nPlease share the payer's public Plan-Net or CMS-0057-F developer portal URL:`,
+    });
+    const issueUrl = `https://github.com/${slug}/issues/new?${params.toString()}`;
+
+    const statesLabel = (org.states || []).length ? org.states.join(", ") : org.ffs ? "State Agency" : "Multi-State";
+    $("#drawer-kicker").textContent = `CMS-0057-F Registry #${org.r} · ${(org.progs || []).join(" · ")}`;
+    $("#drawer-title").textContent = org.name;
+    $("#drawer-subtitle").textContent = `Markets: ${statesLabel} · ${org.cal || "Jan 1, 2027"}`;
+
+    const aliases = org.aliases || [];
+    const aliasesSection = aliases.length
+      ? `
+      <details class="drawer-section" open>
+        <summary><span>3. Included Plan &amp; Brand Names</span><span class="disclosure-hint">${aliases.length} Plans</span></summary>
+        <div class="drawer-section-body">
+          <div class="alias-pill-list">
+            ${aliases.map((al) => `<span class="um-tag">${esc(al)}</span>`).join("")}
+          </div>
+        </div>
+      </details>`
+      : "";
+
+    const avApis = [];
+    if (org.av_pa) avApis.push("Prior Auth ✓");
+    if (org.av_prv) avApis.push("Provider Access ✓");
+    if (org.av_p2p) avApis.push("Payer-to-Payer ✓");
+
+    $("#drawer-body").innerHTML = `
+      <div class="drawer-badges">
+        ${statusBadgeHtml(org.status)}
+        <span class="badge badge-a0">${org.score}/100 Score</span>
+        ${org.sig ? `<span class="wf-badge wf-rx">${esc(org.sig)}</span>` : ""}
+      </div>
+
+      <details class="drawer-section" open>
+        <summary><span>1. Open Lantern 100-Point Readiness Scorecard</span><span class="disclosure-hint">${org.score}/100</span></summary>
+        <div class="drawer-section-body">
+          ${renderScorecardChecklistHtml(org.checks, org.score)}
+        </div>
+      </details>
+
+      <details class="drawer-section" open>
+        <summary><span>2. Federal Enrollment &amp; Live Endpoint Telemetry</span><span class="disclosure-hint">${org.http ? "HTTP " + org.http : "Registry"}</span></summary>
+        <div class="drawer-section-body">
+          <div class="dossier-kv" style="margin-bottom:10px">
+            <div class="kv-item"><div class="kv-k">Regulated Lives (MA + MCO)</div><div class="kv-v mono">${org.enr > 0 ? fmtInt(org.enr) : "State FFS / Exchange"}</div></div>
+            <div class="kv-item"><div class="kv-k">CMS-0057-F Calendar</div><div class="kv-v">${esc(org.cal || "—")}</div></div>
+            <div class="kv-item"><div class="kv-k">Live Probe HTTP / Latency</div><div class="kv-v mono">${org.http != null ? `HTTP ${org.http} (${org.lat != null ? org.lat + " ms" : "—"})` : "Not yet probed"}</div></div>
+            <div class="kv-item"><div class="kv-k">FHIR / SMART Discovery</div><div class="kv-v mono">${esc(org.fver || "—")} · SMART: ${org.smart ? "HTTP 200 ✓" : "—"}</div></div>
+          </div>
+          ${
+            org.fhir_url
+              ? `<div class="dossier-url">
+                  <div class="url-copy-row">
+                    <span><strong>FHIR Endpoint:</strong> ${esc(org.fhir_url)}</span>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-copy-url">Copy</button>
+                  </div>
+                  ${org.sw ? `<div><strong>FHIR Platform:</strong> ${esc(org.sw)}</div>` : ""}
+                </div>`
+              : `<p class="dossier-notes">No public unauthenticated FHIR base URL linked yet. Use <strong>Submit FHIR Endpoint</strong> below to nominate this organization for live probing.</p>`
+          }
+          ${
+            avApis.length
+              ? `<div class="live-hub-card" style="margin-top:12px"><h5>Live Availity CMS-0057-F Hub Listing</h5><p>${esc(avApis.join(" · "))} — routed via shared gateway <code>https://api.availity.com</code> (rolling H1 2027 go-lives).</p></div>`
+              : ""
+          }
+        </div>
+      </details>
+      ${aliasesSection}
+    `;
+
+    $("#drawer-footer").innerHTML = `
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${org.portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(org.portal_url)}" target="_blank" rel="noopener">Official Portal / URL &nearr;</a>` : ""}
+        <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">Report Card JSON &darr;</button>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Submit FHIR Endpoint &rarr;</a>
+    `;
+
+    const dlBtn = $("#btn-download-report-card");
+    if (dlBtn) {
+      dlBtn.addEventListener("click", () => downloadOrgReportCardJson(org, null));
+    }
+
+    const copyBtn = $("#btn-copy-url");
+    if (copyBtn && org.fhir_url) {
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(org.fhir_url).catch(() => {});
         }
         copyBtn.textContent = "Copied";
         setTimeout(() => {
@@ -1267,18 +1495,22 @@
     updateTileCallout(null);
   }
 
-  /* Typeahead Search */
+  /* Typeahead Search (All 476 CMS-0057-F Orgs + 1,542+ Plan Aliases) */
   function searchPayersTypeahead(query) {
     const q = (query || "").trim().toLowerCase();
-    const all = state.data ? state.data.payers : [];
+    const deepAll = state.data ? state.data.payers : [];
+    const uniAll = (state.data && state.data.payer_universe) || [];
     const matchedState = getUsStates().find((s) => s[0].toLowerCase() === q || s[1].toLowerCase() === q);
 
     const scored = [];
-    for (const p of all) {
+    const seenPids = new Set();
+
+    for (const p of deepAll) {
       const epa = p.epa_depth || {};
-      const aliases = epa.aliases || [];
+      const aliases = [...(epa.aliases || []), ...(p.plan_aliases || [])];
       const states = payerStates(p);
       let score = 0;
+      let matchedAlias = null;
 
       if (!q) {
         if (state.selectedState !== "ALL") {
@@ -1291,28 +1523,66 @@
         const dn = p.display_name.toLowerCase();
         const po = (p.parent_org || "").toLowerCase();
         const pid = p.payer_id.toLowerCase();
-        const aliasHit = aliases.find((a) => a.toLowerCase().includes(q));
         const aliasStarts = aliases.find((a) => a.toLowerCase().startsWith(q));
+        const aliasHit = aliasStarts || aliases.find((a) => a.toLowerCase().includes(q));
         const um = (epa.delegated_um_carveouts || "").toLowerCase();
         const fp = (epa.footprint_label || "").toLowerCase();
 
-        if (dn.startsWith(q) || pid.startsWith(q) || aliasStarts) score += 120;
-        else if (dn.includes(q) || po.includes(q) || aliasHit) score += 90;
+        if (dn.startsWith(q) || pid.startsWith(q) || aliasStarts) {
+          score += 130;
+          if (aliasStarts && !dn.includes(q)) matchedAlias = aliasStarts;
+        } else if (dn.includes(q) || po.includes(q) || aliasHit) {
+          score += 95;
+          if (aliasHit && !dn.includes(q)) matchedAlias = aliasHit;
+        }
         if (matchedState && (states.includes(matchedState[0]) || states.includes("NATIONAL"))) {
           score += states.includes(matchedState[0]) ? 110 : 50;
         }
         if (um.includes(q) || fp.includes(q)) score += 60;
       }
 
-      if (score > 0) scored.push({ payer: p, score });
+      if (score > 0) {
+        seenPids.add(p.payer_id);
+        scored.push({ kind: "deep", payer: p, org: null, score, matchedAlias });
+      }
+    }
+
+    // Also search the remaining 436 CMS-0057-F universe orgs & their plan aliases when user types a query
+    if (q) {
+      for (const o of uniAll) {
+        if (o.pid && seenPids.has(o.pid)) continue;
+        const nameL = (o.name || "").toLowerCase();
+        const idL = (o.id || "").toLowerCase();
+        const aliases = o.aliases || [];
+        const aliasStarts = aliases.find((a) => a.toLowerCase().startsWith(q));
+        const aliasHit = aliasStarts || aliases.find((a) => a.toLowerCase().includes(q));
+        let score = 0;
+        let matchedAlias = null;
+
+        if (nameL.startsWith(q) || idL.startsWith(q) || aliasStarts) {
+          score += 115;
+          if (aliasStarts && !nameL.includes(q)) matchedAlias = aliasStarts;
+        } else if (nameL.includes(q) || idL.includes(q) || aliasHit) {
+          score += 80;
+          if (aliasHit && !nameL.includes(q)) matchedAlias = aliasHit;
+        }
+        if (matchedState && (o.states || []).includes(matchedState[0])) {
+          score += 70;
+        }
+        if (score > 0) {
+          score += Math.min(15, Math.floor((o.score || 0) / 10));
+          scored.push({ kind: "uni", payer: null, org: o, score, matchedAlias });
+        }
+      }
     }
 
     scored.sort(
       (a, b) =>
         b.score - a.score ||
-        ((a.payer.epa_depth || {}).top_rank || 99) - ((b.payer.epa_depth || {}).top_rank || 99)
+        ((b.org ? b.org.score : b.payer.open_lantern_score) || 0) -
+          ((a.org ? a.org.score : a.payer.open_lantern_score) || 0)
     );
-    return scored.slice(0, 8).map((x) => x.payer);
+    return scored.slice(0, 10);
   }
 
   /* Readiness Landing View */
@@ -1588,19 +1858,39 @@
     }
 
     dd.innerHTML = matches
-      .map((p, i) => {
-        const epa = p.epa_depth || {};
-        const aliases = (epa.aliases || []).slice(0, 3).join(", ");
+      .map((item, i) => {
         const act = i === state.typeaheadIndex ? "active" : "";
+        if (item.kind === "deep") {
+          const p = item.payer;
+          const epa = p.epa_depth || {};
+          const aliasNote = item.matchedAlias
+            ? `Matched plan: ${item.matchedAlias}`
+            : (epa.aliases || []).slice(0, 3).join(", ");
+          return `
+          <div class="typeahead-item ${act}" role="option" data-ta-payer="${esc(p.payer_id)}" data-ta-idx="${i}">
+            <div>
+              <div class="typeahead-name">${esc(p.display_name)}</div>
+              <div class="typeahead-sub">${esc(epa.footprint_label || p.segment)}${aliasNote ? " · " + esc(aliasNote) : ""}</div>
+            </div>
+            <div class="typeahead-right">
+              ${shortScopeLabel(epa, p.payer_id)}
+              ${postureBadge(p.access_posture)}
+            </div>
+          </div>`;
+        }
+        const o = item.org;
+        const sub = item.matchedAlias
+          ? `Matched plan: ${item.matchedAlias} · ${(o.progs || []).join(", ")}`
+          : `${(o.progs || []).join(", ")}${(o.states || []).length ? " · " + o.states.slice(0, 4).join(", ") : ""}`;
         return `
-        <div class="typeahead-item ${act}" role="option" data-ta-payer="${esc(p.payer_id)}" data-ta-idx="${i}">
+        <div class="typeahead-item ${act}" role="option" data-ta-uni="${esc(o.id)}" data-ta-idx="${i}">
           <div>
-            <div class="typeahead-name">${esc(p.display_name)}</div>
-            <div class="typeahead-sub">${esc(epa.footprint_label || p.segment)}${aliases ? " · " + esc(aliases) : ""}</div>
+            <div class="typeahead-name">${esc(o.name)}</div>
+            <div class="typeahead-sub">${esc(sub)}</div>
           </div>
           <div class="typeahead-right">
-            ${shortScopeLabel(epa, p.payer_id)}
-            ${postureBadge(p.access_posture)}
+            ${statusBadgeHtml(o.status)}
+            <span class="badge badge-a0">${o.score}/100</span>
           </div>
         </div>`;
       })
@@ -1608,15 +1898,25 @@
     dd.hidden = false;
     inp.setAttribute("aria-expanded", "true");
 
-    dd.querySelectorAll("[data-ta-payer]").forEach((el) => {
+    dd.querySelectorAll("[data-ta-payer], [data-ta-uni]").forEach((el) => {
       el.addEventListener("mousedown", (e) => {
         e.preventDefault();
-        const payer = state.data.payers.find((x) => x.payer_id === el.dataset.taPayer);
-        if (payer) {
-          inp.value = payer.display_name;
-          state.typeaheadQuery = inp.value;
-          renderFinderTypeahead(false);
-          openPayerDrawer(payer);
+        if (el.dataset.taPayer) {
+          const payer = state.data.payers.find((x) => x.payer_id === el.dataset.taPayer);
+          if (payer) {
+            inp.value = payer.display_name;
+            state.typeaheadQuery = inp.value;
+            renderFinderTypeahead(false);
+            openPayerDrawer(payer);
+          }
+        } else if (el.dataset.taUni) {
+          const org = (state.data.payer_universe || []).find((x) => x.id === el.dataset.taUni);
+          if (org) {
+            inp.value = org.name;
+            state.typeaheadQuery = inp.value;
+            renderFinderTypeahead(false);
+            openUniverseReportCardDrawer(org);
+          }
         }
       });
     });
@@ -1845,22 +2145,53 @@
     );
   }
 
+  function exportFilteredUniverseCsv(rows) {
+    if (!rows || !rows.length) return;
+    const headers = [
+      "universe_rank",
+      "org_id",
+      "parent_org",
+      "open_lantern_score",
+      "operational_status",
+      "audit_tier",
+      "regulated_enrollment",
+      "programs",
+      "states",
+      "external_signal",
+      "fhir_base_url",
+      "developer_portal_url",
+      "plan_aliases_sample",
+    ];
+    const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const lines = [
+      headers.join(","),
+      ...rows.map((o) =>
+        [
+          o.r,
+          o.id,
+          o.name,
+          o.score,
+          o.status,
+          o.tier,
+          o.enr,
+          (o.progs || []).join("; "),
+          (o.states || []).join("; "),
+          o.sig || "",
+          o.fhir_url || "",
+          o.portal_url || "",
+          (o.aliases || []).slice(0, 8).join("; "),
+        ]
+          .map(csvEsc)
+          .join(",")
+      ),
+    ].join("\n");
+    triggerDownloadBlob("open-lantern-cms-0057-scorecard.csv", lines + "\n", "text/csv;charset=utf-8;");
+  }
+
   function renderUniverseView() {
     const orgs = (state.data && state.data.payer_universe) || [];
     const uniMeta = (state.data && state.data.universe_summary && state.data.universe_summary.summary) || {};
-    const sumBar = $("#universe-summary-bar");
-    if (sumBar && orgs.length) {
-      sumBar.innerHTML = `
-        <div class="universe-summary-stats">
-          <span><strong>${fmtInt(uniMeta.total_parent_orgs || orgs.length)}</strong> CMS-0057-F Parent Orgs</span>
-          <span><strong>${fmtCompactLives(uniMeta.total_regulated_enrollment || 0)}</strong> Regulated MA + Medicaid Lives</span>
-          <span><strong>${uniMeta.deep_audited_count || 40}</strong> Deep Audited (${uniMeta.deep_audited_enrollment_share_pct || 68.7}% of lives)</span>
-          <span><strong>${uniMeta.medicaid_ffs_agencies_count || 56}</strong> State/Territory FFS Agencies</span>
-          <span><strong>${uniMeta.availity_prior_auth_orgs || 21}</strong> Availity PA Hub</span>
-        </div>
-        <a class="btn btn-outline btn-sm" href="data/exports/cms_0057_payer_universe.parquet" download>Download Parquet &darr;</a>
-      `;
-    }
+    const statusCounts = uniMeta.status_counts || {};
 
     const q = state.uniSearch.toLowerCase();
     const filtered = orgs.filter((o) => {
@@ -1868,18 +2199,45 @@
       if (state.uniTier === "registry_tracked" && o.tier !== "registry_tracked") return false;
       if (state.uniTier === "availity_pa" && !o.av_pa) return false;
       if (state.uniTier === "early_adopter" && !o.ea) return false;
+      if (state.uniStatus !== "ALL" && o.status !== state.uniStatus) return false;
       if (state.uniProgram !== "ALL" && !(o.progs || []).includes(state.uniProgram)) return false;
+      if (state.uniState !== "ALL" && !(o.states || []).includes(state.uniState)) return false;
       if (q) {
-        const hay = `${o.name} ${o.id} ${(o.progs || []).join(" ")} ${(o.states || []).join(" ")} ${o.sig || ""} ${o.cal || ""}`.toLowerCase();
+        const hay = `${o.name} ${o.id} ${(o.aliases || []).join(" ")} ${(o.progs || []).join(" ")} ${(o.states || []).join(" ")} ${o.sig || ""} ${o.cal || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
+    const sumBar = $("#universe-summary-bar");
+    if (sumBar && orgs.length) {
+      sumBar.innerHTML = `
+        <div class="universe-summary-stats">
+          <span><strong>${fmtInt(uniMeta.total_parent_orgs || orgs.length)}</strong> Parent Orgs</span>
+          <span><strong>${fmtInt(uniMeta.total_plan_aliases || 1542)}</strong> Plan / Brand Names</span>
+          <span><strong>${fmtInt(statusCounts.verified_fhir || 26)}</strong> Verified FHIR</span>
+          <span><strong>${fmtCompactLives(uniMeta.total_regulated_enrollment || 0)}</strong> Regulated Lives</span>
+          <span><strong>${uniMeta.deep_audited_count || 40}</strong> Deep Audited (${uniMeta.deep_audited_enrollment_share_pct || 68.7}%)</span>
+        </div>
+        <div class="universe-export-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-export-universe-csv">Export Filtered CSV (${fmtInt(filtered.length)})</button>
+          <a class="btn btn-outline btn-sm" href="data/exports/cms_0057_payer_universe.parquet" download>Parquet &darr;</a>
+        </div>
+      `;
+      const expBtn = $("#btn-export-universe-csv");
+      if (expBtn) {
+        expBtn.addEventListener("click", () => exportFilteredUniverseCsv(filtered));
+      }
+    }
+
     const dir = state.uniSortDir === "asc" ? 1 : -1;
     filtered.sort((a, b) => {
       if (state.uniSortCol === "name") {
         return dir * String(a.name).localeCompare(String(b.name));
+      }
+      if (state.uniSortCol === "score") {
+        const sd = (a.score || 0) - (b.score || 0);
+        return sd !== 0 ? dir * sd : (b.enr || 0) - (a.enr || 0) || a.r - b.r;
       }
       const diff = (a.enr || 0) - (b.enr || 0);
       return diff !== 0 ? dir * diff : a.r - b.r;
@@ -1896,7 +2254,7 @@
     if (cntEl) {
       const endNum = Math.min(startIdx + pageRows.length, filtered.length);
       cntEl.textContent = filtered.length
-        ? `Showing ${fmtInt(startIdx + 1)}–${fmtInt(endNum)} of ${fmtInt(filtered.length)} CMS-0057-F organizations (${fmtInt(orgs.length)} total)`
+        ? `Showing ${fmtInt(startIdx + 1)}–${fmtInt(endNum)} of ${fmtInt(filtered.length)} organizations (${fmtInt(orgs.length)} total · ${fmtInt(uniMeta.total_plan_aliases || 1542)} plan aliases)`
         : `0 of ${fmtInt(orgs.length)} organizations matched`;
     }
 
@@ -1910,11 +2268,10 @@
     const tbody = $("#universe-tbody");
     if (!tbody) return;
     if (!pageRows.length) {
-      tbody.innerHTML = `<tr><td colspan="6" class="muted-caption" style="padding:24px">No regulated organizations match the current filters.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="muted-caption" style="padding:24px">No regulated organizations or plan names match the current filters.</td></tr>`;
     } else {
       tbody.innerHTML = pageRows
         .map((o) => {
-          const isDeep = o.tier === "deep_audited";
           const progHtml = (o.progs || [])
             .map((pr) => `<span class="um-tag">${esc(pr)}</span>`)
             .join("");
@@ -1925,39 +2282,37 @@
             : o.ffs
             ? "State Agency"
             : "Multi-State";
-          const tierBadge = isDeep
-            ? `<span class="badge badge-a3">Deep Audited</span>`
-            : `<span class="badge badge-a0">Registry</span>`;
+          const matchedAlias =
+            q && !(o.name || "").toLowerCase().includes(q)
+              ? (o.aliases || []).find((a) => a.toLowerCase().includes(q))
+              : null;
+          const aliasPill = matchedAlias
+            ? `<div class="alias-match-pill">Matched plan: ${esc(matchedAlias)}</div>`
+            : (o.aliases || []).length > 1
+            ? `<div class="payer-seg-sub">${o.aliases.length} plans · ${esc(stateStr)}</div>`
+            : `<div class="payer-seg-sub">${esc(stateStr)}</div>`;
           const sigBadge = o.sig
-            ? ` <span class="wf-badge wf-rx">${esc(o.sig)}</span>`
+            ? `<div style="margin-top:4px"><span class="wf-badge wf-rx">${esc(o.sig)}</span></div>`
             : "";
           return `
             <tr class="clickable" data-uni-org="${esc(o.id)}" data-uni-pid="${esc(o.pid || "")}">
               <td class="num mono">${o.r}</td>
               <td>
                 <div class="payer-name-cell">${esc(o.name)}</div>
-                <div class="payer-seg-sub">${esc(stateStr)}</div>
+                ${aliasPill}
               </td>
+              <td>${scoreCellHtml(o.score)}</td>
+              <td>${statusBadgeHtml(o.status)}${sigBadge}</td>
               <td><div class="prog-tags">${progHtml}</div></td>
               <td class="num mono">${o.enr > 0 ? fmtInt(o.enr) : "—"}</td>
-              <td>${tierBadge}${sigBadge}</td>
-              <td class="payer-seg-sub">${esc(o.cal || "—")}</td>
             </tr>`;
         })
         .join("");
 
       tbody.querySelectorAll("tr.clickable[data-uni-org]").forEach((tr) => {
         tr.addEventListener("click", () => {
-          const pid = tr.dataset.uniPid;
-          if (pid) {
-            const payer = state.data.payers.find((x) => x.payer_id === pid);
-            if (payer) {
-              openPayerDrawer(payer);
-              return;
-            }
-          }
           const org = orgs.find((x) => x.id === tr.dataset.uniOrg);
-          if (org) openRegistryOrgModal(org);
+          if (org) openUniverseReportCardDrawer(org);
         });
       });
     }
@@ -2678,10 +3033,42 @@
       });
     });
 
+    const uniStatusSel = $("#universe-status-select");
+    if (uniStatusSel) {
+      uniStatusSel.addEventListener("change", (e) => {
+        state.uniStatus = e.target.value;
+        state.uniPage = 1;
+        renderUniverseView();
+      });
+    }
+
     const uniProgSel = $("#universe-program-select");
     if (uniProgSel) {
       uniProgSel.addEventListener("change", (e) => {
         state.uniProgram = e.target.value;
+        state.uniPage = 1;
+        renderUniverseView();
+      });
+    }
+
+    const uniStateSel = $("#universe-state-select");
+    if (uniStateSel) {
+      uniStateSel.addEventListener("change", (e) => {
+        state.uniState = e.target.value;
+        state.uniPage = 1;
+        renderUniverseView();
+      });
+    }
+
+    const uniSortSel = $("#universe-sort-select");
+    if (uniSortSel) {
+      uniSortSel.addEventListener("change", (e) => {
+        const val = e.target.value;
+        if (val === "score_desc") { state.uniSortCol = "score"; state.uniSortDir = "desc"; }
+        else if (val === "score_asc") { state.uniSortCol = "score"; state.uniSortDir = "asc"; }
+        else if (val === "enr_desc") { state.uniSortCol = "enrollment"; state.uniSortDir = "desc"; }
+        else if (val === "name_asc") { state.uniSortCol = "name"; state.uniSortDir = "asc"; }
+        else if (val === "name_desc") { state.uniSortCol = "name"; state.uniSortDir = "desc"; }
         state.uniPage = 1;
         renderUniverseView();
       });
@@ -2704,6 +3091,10 @@
         } else {
           state.uniSortCol = col;
           state.uniSortDir = col === "name" ? "asc" : "desc";
+        }
+        if (uniSortSel) {
+          const mapKey = `${state.uniSortCol === "enrollment" ? "enr" : state.uniSortCol}_${state.uniSortDir}`;
+          if ([...uniSortSel.options].some((o) => o.value === mapKey)) uniSortSel.value = mapKey;
         }
         state.uniPage = 1;
         renderUniverseView();
@@ -2807,7 +3198,7 @@
       findInput.addEventListener("keydown", (e) => {
         const dd = $("#find-payer-dropdown");
         if (!dd || dd.hidden) return;
-        const items = Array.from(dd.querySelectorAll("[data-ta-payer]"));
+        const items = Array.from(dd.querySelectorAll("[data-ta-payer], [data-ta-uni]"));
         if (!items.length) return;
         if (e.key === "ArrowDown") {
           e.preventDefault();
@@ -2821,12 +3212,21 @@
           e.preventDefault();
           const chosen = items[Math.max(0, state.typeaheadIndex)] || items[0];
           if (chosen) {
-            const pid = chosen.dataset.taPayer;
-            const payerObj = state.data.payers.find((x) => x.payer_id === pid);
-            findInput.value = payerObj ? payerObj.display_name : "";
-            state.typeaheadQuery = findInput.value;
-            renderFinderTypeahead(false);
-            if (payerObj) openPayerDrawer(payerObj);
+            if (chosen.dataset.taPayer) {
+              const pid = chosen.dataset.taPayer;
+              const payerObj = state.data.payers.find((x) => x.payer_id === pid);
+              findInput.value = payerObj ? payerObj.display_name : "";
+              state.typeaheadQuery = findInput.value;
+              renderFinderTypeahead(false);
+              if (payerObj) openPayerDrawer(payerObj);
+            } else if (chosen.dataset.taUni) {
+              const uid = chosen.dataset.taUni;
+              const orgObj = (state.data.payer_universe || []).find((x) => x.id === uid);
+              findInput.value = orgObj ? orgObj.name : "";
+              state.typeaheadQuery = findInput.value;
+              renderFinderTypeahead(false);
+              if (orgObj) openUniverseReportCardDrawer(orgObj);
+            }
           }
         } else if (e.key === "Escape") {
           renderFinderTypeahead(false);
@@ -2942,6 +3342,44 @@
           `<option value="ALL">Both Florida Counties</option>` +
           state.data.counties_config.counties
             .map((c) => `<option value="${esc(c.county_id)}">${esc(c.county_name)}, FL</option>`)
+            .join("");
+      }
+
+      // Populate Full Universe State/Territory filter & live Status counts
+      const uniStateSel = $("#universe-state-select");
+      if (uniStateSel) {
+        const extraTerr = { AS: "American Samoa", GU: "Guam", MP: "Northern Mariana Islands", PR: "Puerto Rico", VI: "U.S. Virgin Islands" };
+        const baseStates = getUsStatesAlpha();
+        const knownCodes = new Set(baseStates.map((s) => s[0]));
+        const uniStates = new Set();
+        (state.data.payer_universe || []).forEach((o) => (o.states || []).forEach((st) => uniStates.add(st)));
+        const combined = [...baseStates];
+        [...uniStates].sort().forEach((st) => {
+          if (!knownCodes.has(st)) combined.push([st, extraTerr[st] || st]);
+        });
+        combined.sort((a, b) => a[1].localeCompare(b[1]));
+        uniStateSel.innerHTML =
+          `<option value="ALL">All States &amp; Territories</option>` +
+          combined.map((s) => `<option value="${esc(s[0])}">${esc(s[1])} (${esc(s[0])})</option>`).join("");
+      }
+
+      const uniStatusSel = $("#universe-status-select");
+      const statusCounts =
+        state.data.universe_summary &&
+        state.data.universe_summary.summary &&
+        state.data.universe_summary.summary.status_counts;
+      if (uniStatusSel && statusCounts) {
+        const labels = {
+          verified_fhir: "Verified FHIR",
+          hub_signal: "Hub / EHR Signal",
+          metadata_qhp: "Metadata / QHP Live",
+          portal_gated: "Portal-Gated",
+          registry_only: "Registry Only",
+        };
+        uniStatusSel.innerHTML =
+          `<option value="ALL">All Statuses (${(state.data.payer_universe || []).length})</option>` +
+          Object.entries(labels)
+            .map(([k, lbl]) => `<option value="${k}">${lbl} (${statusCounts[k] || 0})</option>`)
             .join("");
       }
 

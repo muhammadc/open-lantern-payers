@@ -223,28 +223,53 @@ def run_ui_verification() -> None:
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02_all_payers.png"), full_page=False)
 
-            # Test View 2B: Full CMS-0057-F Universe (~476 orgs) toggle, filters, pagination & Registry modal
+            # Test View 2B: Full CMS-0057-F Universe (476 orgs + 1,542+ plan aliases), 100-pt scorecard & Report Card drawer
             page.click("#btn-scope-universe")
-            page.wait_for_timeout(150)
+            page.wait_for_timeout(180)
             assert page.locator("#universe-tbody tr.clickable").count() == 50, "Expected 50 rows on page 1"
             assert "476" in page.locator("#universe-result-count").inner_text()
+            assert page.locator("#btn-export-universe-csv").is_visible(), "Expected Export Filtered CSV button"
+            first_score_txt = page.locator("#universe-tbody tr.clickable .score-num").first.inner_text()
+            assert int(first_score_txt.split("/")[0]) >= 75, f"Expected highest-scored org first (>=75), got {first_score_txt}"
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02b_universe.png"), full_page=False)
+
+            # Filter universe by Verified FHIR status
+            page.select_option("#universe-status-select", "verified_fhir")
+            page.wait_for_timeout(100)
+            vf_rows = page.locator("#universe-tbody tr.clickable").count()
+            assert vf_rows >= 20, f"Expected >=20 Verified FHIR orgs, got {vf_rows}"
+            page.select_option("#universe-status-select", "ALL")
 
             # Filter universe by Availity PA Hub (21)
             page.click("#universe-tier-filters [data-uni-tier='availity_pa']")
             assert page.locator("#universe-tbody tr.clickable").count() == 21, "Expected 21 Availity PA Hub orgs"
             page.click("#universe-tier-filters [data-uni-tier='ALL']")
 
+            # Test plan-alias search ("Peoples Health") displays matched plan pill under UnitedHealth Group
+            page.fill("#universe-search", "Peoples Health")
+            page.wait_for_timeout(120)
+            assert page.locator("#universe-tbody tr.clickable").count() >= 1
+            assert page.locator("#universe-tbody .alias-match-pill").count() >= 1, "Expected matched plan alias pill"
+            page.fill("#universe-search", "")
+
+            # Filter by State (WY) and click Wyoming Medicaid FFS to open its 100-pt Report Card slide-over drawer
+            page.select_option("#universe-state-select", "WY")
+            page.wait_for_timeout(120)
+            page.locator("#universe-tbody tr.clickable[data-uni-org='medicaid-ffs-wy']").click()
+            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
+            assert "Wyoming Medicaid" in page.locator("#drawer-title").inner_text()
+            assert page.locator("#btn-download-report-card").is_visible(), "Expected Report Card JSON download button"
+            drawer_body_txt = page.locator("#drawer-body").inner_text()
+            assert "/100" in drawer_body_txt and "Open Lantern 100-Point Readiness Scorecard" in drawer_body_txt
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02c_report_card_drawer.png"), full_page=False)
+            page.click("#drawer-close")
+            page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
+            page.select_option("#universe-state-select", "ALL")
+
             # Test pagination Next button
             page.click("#btn-uni-next")
             assert "Page 2 of" in page.locator("#universe-pagination").inner_text()
             page.click("#btn-uni-prev")
-
-            # Click a Registry Tracked row (L.A. Care Health Plan) to verify Registry Record Modal
-            page.locator("#universe-tbody tr.clickable[data-uni-org='la-care-health-plan']").click()
-            page.wait_for_selector("#modal-backdrop:not([hidden])")
-            assert "L.A. Care Health Plan" in page.locator("#modal-title").inner_text()
-            page.click("#modal-close")
             page.click("#btn-scope-audited")
 
             # Test View 3: Research & Data (News & Announcements + 2-County Audit + NPI Explorer)

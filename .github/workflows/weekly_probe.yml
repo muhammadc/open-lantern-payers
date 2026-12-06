@@ -33,7 +33,11 @@ jobs:
         run: |
           PYTHONPATH=. python -m pipeline.probe_plannet
 
-      - name: Safely refresh web dataset (preserving epa_depth, hubs & payer universe)
+      - name: Run live universe FHIR, SMART & QHP probes (123+ orgs)
+        run: |
+          PYTHONPATH=. python -m pipeline.probe_universe_endpoints
+
+      - name: Safely refresh web dataset (preserving epa_depth, hubs, scorecard & payer universe)
         run: |
           PYTHONPATH=. python -m pipeline.refresh_web_dataset
 
@@ -41,7 +45,7 @@ jobs:
         run: |
           git config user.name "open-lantern-bot"
           git config user.email "open-lantern-bot@users.noreply.github.com"
-          git add data/raw/plannet data/raw/hubs data/history/probe_timeseries.jsonl web/data/dataset.json web/data/dataset.json.meta.json
+          git add data/raw/plannet data/raw/hubs data/raw/universe_probes data/history/probe_timeseries.jsonl web/data/dataset.json web/data/dataset.json.meta.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(telemetry): weekly Plan-Net & hub conformance snapshot $(date -u +%Y-%m-%d)"
             git push

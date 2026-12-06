@@ -2373,6 +2373,115 @@ summary:focus-visible {
   gap: 4px;
 }
 
+.universe-export-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Open Lantern 0-100 Score Pill & Mini Progress Bar */
+.score-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.score-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  min-width: 40px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.score-bar-track {
+  width: 54px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  display: inline-block;
+}
+
+.score-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.score-bar-fill.tier-high {
+  background: var(--ok-ink);
+}
+
+.score-bar-fill.tier-mid {
+  background: var(--accent);
+}
+
+.score-bar-fill.tier-low {
+  background: var(--warn-ink);
+}
+
+.score-bar-fill.tier-zero {
+  background: var(--border-strong);
+}
+
+.filter-controls.wide-controls {
+  width: 100%;
+}
+
+.filter-controls.wide-controls .input-search {
+  flex: 1 1 280px;
+  min-width: 260px;
+}
+
+.alias-match-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
+}
+
+.alias-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scorecard-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.scorecard-hero-num {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.scorecard-hero-denom {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-tertiary);
+}
+
 /* Responsive Breakpoints (Zero Horizontal Overflow down to 390px) */
 @media (max-width: 1024px) {
   .kpi-strip,

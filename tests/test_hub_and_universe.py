@@ -83,9 +83,24 @@ def test_web_dataset_and_research_feed_integrity() -> None:
 
     assert "hubs_summary" in ds and len(ds["hubs_summary"]["hubs"]) >= 1
     assert "universe_summary" in ds
-    assert len(ds["payer_universe"]) == ds["universe_summary"]["summary"]["total_parent_orgs"]
+    uni_sum = ds["universe_summary"]["summary"]
+    assert len(ds["payer_universe"]) == uni_sum["total_parent_orgs"]
+    assert uni_sum.get("total_plan_aliases", 0) >= 1000, f"Expected >=1000 plan aliases, got {uni_sum.get('total_plan_aliases')}"
+    assert uni_sum.get("sma_endpoints_linked", 0) >= 30, f"Expected >=30 SMA endpoints linked, got {uni_sum.get('sma_endpoints_linked')}"
     assert len(ds["explorer_records"]) >= 100
     assert len(ds["county_audit"]["triangulation"]["measured_counties"]) == 2
+
+    # Verify deterministic 100-point scorecard rubric & per-org checks
+    rubric = ds.get("scorecard_rubric") or []
+    assert len(rubric) == 10, f"Expected 10 scorecard criteria, got {len(rubric)}"
+    assert sum(c["max_pts"] for c in rubric) == 100, "Scorecard rubric points must sum to 100"
+    valid_statuses = {"verified_fhir", "hub_signal", "metadata_qhp", "portal_gated", "registry_only"}
+    for org in ds["payer_universe"]:
+        assert 0 <= org["score"] <= 100, f"Invalid score on {org['id']}: {org['score']}"
+        assert org["status"] in valid_statuses, f"Invalid status on {org['id']}: {org['status']}"
+        assert isinstance(org["checks"], str) and len(org["checks"]) == 10 and set(org["checks"]).issubset({"P", "H", "U"}), (
+            f"Invalid checks string on {org['id']}: {org['checks']}"
+        )
 
     # Verify every payerId referenced in research-feed.json exists in dataset.json
     rf = json.loads(RESEARCH_FEED_PATH.read_text(encoding="utf-8"))
@@ -95,6 +110,17 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     for art in rf.get("articles", []):
         for pid in art.get("payerIds", []):
             assert pid in valid_ids, f"Unknown payer_id '{pid}' in article {art['id']}"
+
+
+def test_universe_fhir_probes_contract() -> None:
+    probes_path = REPO_ROOT / "data" / "raw" / "universe_probes" / "universe_fhir_probes.json"
+    assert probes_path.exists(), "Missing universe_fhir_probes.json"
+    assert Path(f"{probes_path}.meta.json").exists(), "Missing universe_fhir_probes .meta.json sidecar"
+    data = json.loads(probes_path.read_text(encoding="utf-8"))
+    summary = data.get("summary") or {}
+    assert summary.get("total_orgs_probed", 0) >= 100, f"Expected >=100 orgs probed, got {summary}"
+    assert summary.get("sma_valid_capability_statements", 0) >= 5
+    assert summary.get("qhp_mr_urls_valid_json", 0) >= 30
 
 
 def test_portal_audit_report_contract() -> None:
