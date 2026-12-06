@@ -349,6 +349,10 @@ def run_ui_verification() -> None:
 
             page.locator("#research-methodology-drawer summary").click()
             assert page.locator("#scorecard-rubric-tbody tr").count() == 5, "Expected 4 criteria + total row"
+            assert page.locator("#methodology-pipeline .pipeline-step-card").count() == 5, "Expected 5 automated search pipeline steps"
+            page.locator("#methodology-pipeline").scroll_into_view_if_needed()
+            page.wait_for_timeout(120)
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03c_methodology_pipeline.png"), full_page=False)
             page.locator("#research-exports-drawer summary").click()
             assert "epa_readiness_100_payers.csv" in page.locator("#exports-tbody").inner_text()
 

@@ -2899,6 +2899,48 @@
       sqlCode.textContent = cfg.methodology.duckdbSql;
     }
 
+    const pipeEl = $("#methodology-pipeline");
+    if (pipeEl) {
+      pipeEl.innerHTML = `
+        <h4>How the Automated Search &amp; Recording Pipeline Works</h4>
+        <p class="muted-caption" style="margin:0">
+          Every figure on Open Lantern for Payers comes from automated, reproducible Python scripts running on a weekly GitHub Actions schedule (Mondays 06:00 UTC) with zero manual overrides and zero PHI.
+        </p>
+        <div class="pipeline-steps-grid">
+          <div class="pipeline-step-card">
+            <div class="pipeline-step-num">Step 01 · Federal Universe</div>
+            <h5>CMS Registry Assembly</h5>
+            <p>Downloads CMS Medicare Advantage enrollment, Medicaid.gov MCO enrollment, 56 State Medicaid FFS agencies, CMS's State Medicaid Agency (SMA) Endpoint Directory, and PY2027 FFM QHP machine-readable URLs into 477 parent orgs and 1,672+ plan aliases.</p>
+            <span class="pipeline-step-script">build_payer_universe.py</span>
+          </div>
+          <div class="pipeline-step-card">
+            <div class="pipeline-step-num">Step 02 · Live FHIR Probes</div>
+            <h5>Unauthenticated Endpoint Testing</h5>
+            <p>Sends concurrency-bounded async HTTP/FHIR requests (<code>OpenLanternPayers/1.0</code> User-Agent) to <code>/metadata</code>, live Plan-Net search &amp; pagination, <code>/.well-known/smart-configuration</code>, 37 SMA endpoints, and QHP JSON indexes. Captures HTTP status, latency (ms), FHIR R4 version, and resource count.</p>
+            <span class="pipeline-step-script">probe_plannet.py · probe_universe_endpoints.py</span>
+          </div>
+          <div class="pipeline-step-card">
+            <div class="pipeline-step-num">Step 03 · Clearinghouse Hubs</div>
+            <h5>Intermediary &amp; Hub Scraping</h5>
+            <p>Scrapes Availity's live CMS-0057-F Payer List and Companion Guide gateway URLs (<code>api.availity.com</code>, Production IP status), matches payers to the 477-org registry, and catalogs 9 partner-gated hubs and legacy EDI 278 clearinghouses separately without inflating FHIR scores.</p>
+            <span class="pipeline-step-script">ingest_intermediary_hubs.py</span>
+          </div>
+          <div class="pipeline-step-card">
+            <div class="pipeline-step-num">Step 04 · Portal Audits</div>
+            <h5>SHA-256 Diff-Cached Text Scan</h5>
+            <p>Fetches all 100 developer portals, extracts visible HTML text, and hashes normalized content into <code>portal_hash_cache.json</code> to skip unchanged pages. Runs deterministic regex screening for CRD, DTR, PAS, <code>Claim/$submit</code>, hubs, and delegated UM vendors; anything not explicitly published stays <em>Undisclosed Publicly</em>.</p>
+            <span class="pipeline-step-script">audit_payer_portals.py</span>
+          </div>
+          <div class="pipeline-step-card">
+            <div class="pipeline-step-num">Step 05 · Cryptographic Log</div>
+            <h5>SHA-256 Sidecars &amp; History</h5>
+            <p>Every raw response, HTML scrape, and dataset export is written with a <code>.meta.json</code> sidecar recording source URL, UTC timestamp, HTTP status, byte size, and SHA-256 hash. Longitudinal changes append to <code>probe_timeseries.jsonl</code> and publish via GitHub Pages.</p>
+            <span class="pipeline-step-script">refresh_web_dataset.py · weekly_probe.yml</span>
+          </div>
+        </div>
+      `;
+    }
+
     const methGrid = $("#methodology-grid");
     if (methGrid && cfg.methodology) {
       const postureList = (cfg.methodology.postureRubric || [])
@@ -3443,7 +3485,13 @@
       footerMethod.addEventListener("click", (e) => {
         e.preventDefault();
         switchView("research");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const methDrawer = $("#research-methodology-drawer");
+        if (methDrawer) {
+          methDrawer.open = true;
+          methDrawer.scrollIntoView({ behavior: "smooth" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       });
     }
 
