@@ -2,7 +2,7 @@
   "brand": {
     "name": "Open Lantern",
     "suffix": "for Payers",
-    "tagline": "Inspired by ONC Lantern — open FHIR telemetry extended to US health plans",
+    "tagline": "Inspired by ONC Lantern. Open FHIR telemetry for US health plans.",
     "oncLanternUrl": "https://lantern.healthit.gov/",
     "githubUrl": "https://github.com/muhammadc/open-lantern-payers",
     "licenseLabel": "CC BY 4.0"
@@ -15,9 +15,9 @@
   "hero": {
     "kickerPrefix": "Inspired by",
     "kickerLinkLabel": "ONC Lantern",
-    "kickerSuffix": "— open FHIR telemetry extended to US health plans",
-    "headlineTemplate": "Only {fhirDocs} of {totalPayers} health plans publish FHIR ePA specs — {hubCount} more tracked via hubs & EHRs",
-    "lead": "Primary-source CMS-0057-F readiness audits across {totalPayers} major US health plans ({deepSharePct}% of regulated MA & Medicaid MCO lives), backed by {universeTotal} regulated parent organizations so providers and health systems can verify local payer status.",
+    "kickerSuffix": "· Open FHIR telemetry for US health plans",
+    "headlineTemplate": "{fhirDocs} of {totalPayers} US health plans publish FHIR ePA specs. {hubCount} more are moving via hubs and EHRs.",
+    "lead": "Live CMS-0057-F readiness audits for {totalPayers} major US health plans ({deepSharePct}% of regulated MA and Medicaid MCO lives), plus a searchable directory of {universeTotal} regulated parent organizations to check local payer status.",
     "primaryCta": "Find your payer",
     "secondaryCta": "Explore {totalPayers} audited & {universeTotal} US payers"
   },
@@ -62,20 +62,20 @@
     },
     "findPayer": {
       "headline": "Check which health plans operate in your state and where delegated UM applies",
-      "sub": "Search by health plan, subsidiary brand, or UM vendor — or select any state on the map to inspect every monitored regional and national payer active there.",
+      "sub": "Search by plan name, card brand, or UM vendor, or pick a state on the map to see active local and national payers.",
       "defaultState": "NJ",
       "quickStates": ["NJ", "CA", "TX", "FL", "NY", "WA", "MA", "PA"]
     },
     "allPayers": {
-      "headlineTemplate": "US health plans — {totalPayers} deep-audited payers & {universeTotal} CMS-0057-F parent organizations",
+      "headlineTemplate": "US Health Plans: {totalPayers} Deep-Audited Payers & {universeTotal} Regulated Organizations",
       "workflowDrawerTitle": "Reference: The 6 distinct ePA workflows & CMS-0057-F scope",
       "workflowDrawerHint": "Framework",
       "matrixDrawerTitle": "Plan-Net 8-resource & search-parameter conformance matrix",
       "matrixDrawerHint": "FHIR R4"
     },
     "research": {
-      "headline": "Rural directories show 80.5% discrepancy rates — well above CMS's 45–52% benchmark",
-      "sub": "Empirical primary-source evidence and technical appendix behind Open Lantern for Payers. Zero PHI. Licensed under CC BY 4.0.",
+      "headline": "Rural directories show 80.5% discrepancy rates, well above CMS's 45–52% benchmark",
+      "sub": "Primary-source evidence and technical appendix behind Open Lantern for Payers. Zero PHI. Licensed under CC BY 4.0.",
       "countyDrawerTitle": "2-County Florida Ground-Truth Directory Audit (Miami-Dade Urban vs. Hendry Rural HPSA)",
       "explorerDrawerTitle": "NPI-Level Cross-Payer Discordance & Provenance Explorer",
       "qhpDrawerTitle": "CMS PY2027 ACA Exchange Machine-Readable URL PUF Coverage",
@@ -117,7 +117,7 @@
       },
       {
         "title": "6. Pharmacy / Rx ePA (Excluded from CMS-0057-F)",
-        "body": "Retail and Part D prescription drugs route via NCPDP SCRIPT / PBM rails — not CMS-0057-F medical FHIR APIs. Commercial ERISA plans are also exempt from CMS-0057-F."
+        "body": "Retail and Part D prescription drugs use NCPDP SCRIPT and PBM rails, outside CMS-0057-F medical FHIR APIs. Commercial ERISA plans are also exempt."
       }
     ]
   },

@@ -1331,7 +1331,7 @@
           }
           ${
             avApis.length
-              ? `<div class="live-hub-card" style="margin-top:12px"><h5>Live Availity CMS-0057-F Hub Listing</h5><p>${esc(avApis.join(" · "))} — routed via shared gateway <code>https://api.availity.com</code> (rolling H1 2027 go-lives).</p></div>`
+              ? `<div class="live-hub-card" style="margin-top:12px"><h5>Live Availity CMS-0057-F Hub Listing</h5><p>${esc(avApis.join(" · "))}. Routed via shared gateway <code>https://api.availity.com</code> (rolling H1 2027 go-lives).</p></div>`
               : ""
           }
         </div>
@@ -1504,7 +1504,7 @@
         ? `${counts.regional} regional + ${counts.national} national`
         : `${counts.national} national plans`;
     const verb = hoverCode && hoverCode !== state.selectedState ? "Select to filter:" : "Selected market:";
-    el.innerHTML = `${verb} <strong>${esc(stateNameFor(target))} (${esc(target)})</strong> — <strong>${counts.total}</strong> monitored payers (${regionalText}).`;
+    el.innerHTML = `${verb} <strong>${esc(stateNameFor(target))} (${esc(target)})</strong>: <strong>${counts.total}</strong> monitored payers (${regionalText}).`;
   }
 
   function renderUsTileMap() {
@@ -1521,7 +1521,7 @@
         ]
           .filter(Boolean)
           .join(" ");
-        const tip = `${name} (${code}) — ${counts.total} monitored payers (${counts.regional} regional, ${counts.national} national).`;
+        const tip = `${name} (${code}): ${counts.total} monitored payers (${counts.regional} regional, ${counts.national} national).`;
         return `<button type="button" class="${cls}" data-tile-state="${code}" style="grid-column:${col};grid-row:${row}" title="${esc(tip)}" aria-label="${esc(tip)}" aria-pressed="${state.selectedState === code}">${code}</button>`;
       })
       .join("");

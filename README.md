@@ -8,14 +8,14 @@ Live Interactive Explorer (GitHub Pages): **https://muhammadc.github.io/open-lan
 
 ## Why This Exists
 
-Healthcare providers and health systems face sweeping federal prior authorization deadlines under **CMS-0057-F** — with Medicare Advantage and Medicaid/CHIP FFS FHIR APIs due **January 1, 2027**, Medicaid MCOs aligned to 2027 rating periods, and mandatory clinician ePA reporting beginning **January 1, 2028**.
+Healthcare providers and health systems face federal prior authorization deadlines under **CMS-0057-F**. Medicare Advantage and Medicaid/CHIP FFS FHIR APIs are due **January 1, 2027**, Medicaid MCOs align to 2027 rating periods, and mandatory clinician ePA reporting begins **January 1, 2028**.
 
-While ONC operates [Lantern](https://lantern.healthit.gov) to monitor *EHR* FHIR endpoints, providers and health systems have had no open, primary-source way to answer a basic operational question: **which health plans in my state are actually ready for FHIR ePA, which ones are routing through clearinghouse hubs or EHR partnerships, and where do delegated UM carve-outs still apply?**
+ONC operates [Lantern](https://lantern.healthit.gov) to monitor *EHR* FHIR endpoints, but providers and health systems have had no open way to check which health plans in their state are actually ready for FHIR ePA, which ones route through clearinghouse hubs or EHR partnerships, and where delegated UM carve-outs apply.
 
-Open Lantern for Payers brings ONC Lantern's transparent telemetry model to US health plans:
+Open Lantern for Payers brings ONC Lantern's public telemetry model to US health plans:
 
-1. **Local Market & Plan-Level Lookup (`477` Regulated Parent Orgs · `1,672+` Plan / Brand Aliases):** Search by insurance card brand name (e.g., *WellCare*, *Ambetter*, *Peoples Health*), filter by US state or program, and immediately inspect local payer ePA status, delegated UM carve-outs (EviCore, Carelon, Evolent), and a deterministic **100-point Open Lantern Readiness Scorecard**.
-2. **Deep Primary-Source Audits (`100` Major US Health Plans — `87.8%` of Regulated Lives):** Weekly automated probing of public developer portals, live FHIR R4 Plan-Net `/metadata` & search endpoints, `/.well-known/smart-configuration` discovery, and **CMS-0057-F ePA workflow disclosure** across CRD, DTR, PAS Submit, and PAS Push.
+1. **Local Market & Plan-Level Lookup (`477` Regulated Parent Orgs · `1,672+` Plan / Brand Aliases):** Search by insurance card brand name (e.g., *WellCare*, *Ambetter*, *Peoples Health*), filter by US state or program, and inspect local payer ePA status, delegated UM carve-outs (EviCore, Carelon, Evolent), and a deterministic **100-point Open Lantern Readiness Scorecard**.
+2. **Deep Primary-Source Audits (`100` Major US Health Plans, `87.8%` of Regulated Lives):** Weekly automated probing of public developer portals, live FHIR R4 Plan-Net `/metadata` & search endpoints, `/.well-known/smart-configuration` discovery, and **CMS-0057-F ePA workflow disclosure** across CRD, DTR, PAS Submit, and PAS Push.
 3. **Live Intermediary Hub & Federal Registry Telemetry:** Automated scraping of **Availity's CMS-0057-F Payer List** (`24` listed payers, `21` Prior Auth API), CMS's official **State Medicaid Agency (SMA) Endpoint Directory** (`37` SMA FHIR URLs probed live), **PY2027 FFM QHP** machine-readable URLs, and **CMS MA / Medicaid.gov** enrollment registries.
 
 > **Transparency & Provenance:** Zero PHI. Every live probe and federal registry download is archived with a cryptographic **SHA-256 `.meta.json` sidecar**. Every health-plan dossier includes a one-click **"Correct the Record"** GitHub Issue link so payer engineering teams can submit updated public FHIR endpoints or documentation directly.
@@ -113,4 +113,4 @@ In addition to national ePA readiness and Plan-Net endpoint telemetry, the **Res
 
 ## License
 
-This entire project — including source code, configuration, telemetry snapshots, and open Parquet/JSON/CSV datasets — is licensed under **Creative Commons Attribution 4.0 International ([CC BY 4.0](LICENSE))**.
+This project (source code, configuration, telemetry snapshots, and open Parquet/JSON/CSV datasets) is licensed under **Creative Commons Attribution 4.0 International ([CC BY 4.0](LICENSE))**.

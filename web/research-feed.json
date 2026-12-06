@@ -1,7 +1,7 @@
 {
   "updated_at": "2026-12-05",
   "blindSpotsHeadline": "Why do only 2 of 40 public payer portals show FHIR ePA specs weeks before Jan 1?",
-  "blindSpotsLead": "Direct telemetry of public developer portals reveals genuine industry lag — confirmed by WEDI's Oct 2026 survey (10% ready, 52% routing via portals) and CAQH's 2025 Index — alongside four structural visibility gaps where payer ePA work happens outside open portals.",
+  "blindSpotsLead": "Public developer portal probes show real industry lag, backed up by WEDI's Oct 2026 survey (10% ready, 52% still using portals) and CAQH's 2025 Index. They also highlight four structural gaps where payer ePA work happens outside public portals.",
   "blindSpots": [
     {
       "id": "intermediary-hubs",
@@ -19,7 +19,7 @@
       "id": "staggered-calendar",
       "kicker": "Visibility Gap 03",
       "title": "No CMS endpoint registry & staggered 2027 legal cliffs",
-      "summary": "Mandatory CMS centralized FHIR endpoint reporting is still only proposed under CMS-0062-P (Apr 2026). Meanwhile, Jan 1, 2027 applies to MA and Medicaid/CHIP FFS — whereas Medicaid MCOs (like Centene & Molina) align to 2027 rating periods, commercial/ERISA (>180M lives) is exempt, and provider MIPS ePA reporting is optional until 2028."
+      "summary": "Mandatory CMS centralized FHIR endpoint reporting is still only proposed under CMS-0062-P (Apr 2026). Jan 1, 2027 applies to MA and Medicaid/CHIP FFS. Medicaid MCOs (like Centene & Molina) align to 2027 rating periods, commercial/ERISA (>180M lives) is exempt, and provider MIPS ePA reporting is optional until 2028."
     },
     {
       "id": "real-industry-lag",
@@ -170,7 +170,7 @@
       "categoryLabel": "CMS Proposed Rule",
       "source": "CMS · CY 2028 MA Proposed Rule (CMS-4214-P2)",
       "title": "CMS proposes requiring MA plans to contractually mandate in-network provider FHIR PA API use in 2028",
-      "summary": "Open for comment through Jan 19, 2027, CMS's CY 2028 MA proposed rule would require MA contracts to obligate in-network providers to submit non-drug prior authorizations via FHIR APIs starting Jan 1, 2028 — complementing optional CY 2027 / mandatory CY 2028 MIPS and hospital ePA measures.",
+      "summary": "Open for comment through Jan 19, 2027, CMS's CY 2028 MA proposed rule would require MA contracts to obligate in-network providers to submit non-drug prior authorizations via FHIR APIs starting Jan 1, 2028, alongside optional CY 2027 and mandatory CY 2028 MIPS and hospital ePA measures.",
       "url": "https://www.cms.gov/priorities/electronic-prior-authorization/overview",
       "payerIds": []
     },
@@ -206,7 +206,7 @@
       "categoryLabel": "Intermediary Hub",
       "source": "Availity · CMS-0057-F Payer List (Live Scraped)",
       "title": "Availity lists 24 health plans (21 for Prior Auth), signaling rolling H1 2027 go-lives and Production IP TBD",
-      "summary": "Availity's public tracker names 10 All-3-API plans (including HCSC, BCBS MI, Cambia), 5 PA+Provider Access plans (including Horizon BCBS NJ), 6 PA-only plans (BCBS MA/MN, Premera, Oscar), and 3 P2P-only plans (Centene, Florida Blue, Humana) — while Companion Guide v12.03.2026.1 lists Production IP as 'To be determined'.",
+      "summary": "Availity's public tracker names 10 All-3-API plans (including HCSC, BCBS MI, Cambia), 5 PA+Provider Access plans (including Horizon BCBS NJ), 6 PA-only plans (BCBS MA/MN, Premera, Oscar), and 3 P2P-only plans (Centene, Florida Blue, Humana). Companion Guide v12.03.2026.1 still lists Production IP as 'To be determined'.",
       "url": "https://www.availity.com/cms-0057-f-payer-list/",
       "payerIds": [
         "horizon-bcbsnj",
@@ -242,7 +242,7 @@
       "categoryLabel": "Live EHR CRD",
       "source": "Fierce Healthcare & ASGE · Epic UGM",
       "title": "UnitedHealthcare, Aetna, and Network Health go live on Epic real-time FHIR CRD checks (+16 plans testing)",
-      "summary": "Confirmed across Ochsner Health, Froedtert ThedaCare, Denver Health, and Summit Health, the launch covers 23.3% of U.S. health premiums via UHC and Aetna — though ASGE notes it activates CRD coverage discovery first rather than full automated DTR/PAS claim submission.",
+      "summary": "Confirmed across Ochsner Health, Froedtert ThedaCare, Denver Health, and Summit Health, the launch covers 23.3% of U.S. health premiums via UHC and Aetna. ASGE notes it activates CRD coverage discovery first, with full automated DTR/PAS claim submission coming later.",
       "url": "https://www.fiercehealthcare.com/health-tech/ochsner-summit-health-among-health-systems-launch-real-time-prior-authorization-checks",
       "payerIds": ["uhc-optum", "aetna"]
     },
