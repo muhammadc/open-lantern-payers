@@ -1,1 +1,337 @@
-No listener for endpoint: /provider/v1/fhir/Location
+{
+  "resourceType": "Bundle",
+  "id": "3ac1510b-8103-43d4-b6cd-49734a6c7245",
+  "meta": {
+    "lastUpdated": "2026-12-07T12:51:16.169120826-05:00"
+  },
+  "type": "searchset",
+  "link": [
+    {
+      "relation": "self",
+      "url": "https://eapics.ibx.com/provider/v1/fhir/Location?_count=2"
+    },
+    {
+      "relation": "next",
+      "url": "https://eapics.ibx.com/provider/v1/fhir/Location?_count=2&_page_token=ATV3SMHujlU5JKuEOWv_mMrgMMSYquMuilXNt6biLjrs9lYj-wcYg2fjDFMTGdXRZ0RI8l4d4HM-CmlXR-cXUcWSxKnAuWG6z0DP7_FI48B-ri4mNBh90ZFfd95aLFfqqqwVp-DGiXb0-z8VYJ1eu2CV_H56OhVxTeobBotwCoU8LNXoK6WZKyrpWDUwe5nu5Kx04Fjgco07BEFR96SDejGAEKAbJCxOsoBC-p70ywK5OYsXW4UTdHNzBacn0z9flWW_ntZRP6rCWc8UH7xepipG13MzNEwkfh5F-w%3D%3D"
+    }
+  ],
+  "entry": [
+    {
+      "fullUrl": "https://eapics.ibx.com/provider/v1/fhir/Location/2bd00cf4-1561-4b92-b3bb-ce218b367b10",
+      "resource": {
+        "address": {
+          "city": "SOMERSET",
+          "district": "035",
+          "line": [
+            "2 WORLDS FAIR DR STE 201"
+          ],
+          "postalCode": "08873",
+          "state": "NJ",
+          "text": "2 WORLDS FAIR DR STE 201, SOMERSET, NJ, 08873",
+          "type": "physical",
+          "use": "work"
+        },
+        "endpoint": [
+          {
+            "display": "Independence Blue Cross Provider Directory API",
+            "reference": "Endpoint/1dd6db48-6a11-4756-b324-667969cba000",
+            "type": "Endpoint"
+          }
+        ],
+        "extension": [
+          {
+            "extension": [
+              {
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "Independence HMO Medicare",
+                  "reference": "Organization/911354d8-a49f-41b6-9ac9-fa4adb2929de",
+                  "type": "Organization"
+                }
+              }
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          },
+          {
+            "extension": [
+              {
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "Independence PPO Medicare",
+                  "reference": "Organization/473517f3-f223-4604-b436-41dcdf04385e",
+                  "type": "Organization"
+                }
+              }
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          },
+          {
+            "extension": [
+              {
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "Independence PPO",
+                  "reference": "Organization/3b58bfaa-e037-4899-a4f7-2218680996fd",
+                  "type": "Organization"
+                }
+              }
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          },
+          {
+            "extension": [
+              {
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "Independence HMO",
+                  "reference": "Organization/72fb9cbb-9c51-4c3c-9ec8-440f205d7a19",
+                  "type": "Organization"
+                }
+              }
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          }
+        ],
+        "id": "2bd00cf4-1561-4b92-b3bb-ce218b367b10",
+        "identifier": [
+          {
+            "use": "official",
+            "value": "20669174-2"
+          }
+        ],
+        "managingOrganization": {
+          "display": "ORTHONJ LLC",
+          "reference": "Organization/20172f30-c442-4d45-a1d3-89db80acff96",
+          "type": "Organization"
+        },
+        "meta": {
+          "lastUpdated": "2026-09-30T14:56:39.926929+00:00",
+          "profile": [
+            "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location",
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ],
+          "versionId": "MTc5MDc4MDE5OTkyNjkyOTAwMA"
+        },
+        "name": "ORTHONJ LLC",
+        "resourceType": "Location",
+        "status": "active",
+        "telecom": [
+          {
+            "rank": 1,
+            "system": "phone",
+            "use": "work",
+            "value": "7325370909"
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "code": "HOSP",
+                "display": "Hospital",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+              }
+            ]
+          }
+        ]
+      },
+      "search": {
+        "mode": "match"
+      }
+    },
+    {
+      "fullUrl": "https://eapics.ibx.com/provider/v1/fhir/Location/3f43725e-b824-448c-b209-aff5b22617de",
+      "resource": {
+        "address": {
+          "city": "EDISON",
+          "district": "023",
+          "line": [
+            "2035 LINCOIN HWY"
+          ],
+          "postalCode": "08817",
+          "state": "NJ",
+          "text": "2035 LINCOIN HWY, EDISON, NJ, 08817",
+          "type": "physical",
+          "use": "work"
+        },
+        "endpoint": [
+          {
+            "display": "Independence Blue Cross Provider Directory API",
+            "reference": "Endpoint/1dd6db48-6a11-4756-b324-667969cba000",
+            "type": "Endpoint"
+          }
+        ],
+        "extension": [
+          {
+            "extension": [
+              {
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "Jefferson Affiliates PHO",
+                  "reference": "Organization/e5f7eaba-9d05-473a-a4fb-f83ebeb22d55",
+                  "type": "Organization"
+                }
+              }
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          },
+          {
+            "extension": [
+              {
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "PennCare HS PHO",
+                  "reference": "Organization/50b31595-1146-409d-9a86-42bb125496c6",
+                  "type": "Organization"
+                }
+              }
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          },
+          {
+            "extension": [
+              {
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "Doylestown Hosp Network",
+                  "reference": "Organization/c9304705-0a12-468d-9ea5-3701a9ce373e",
+                  "type": "Organization"
+                }
+              }
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          }
+        ],
+        "id": "3f43725e-b824-448c-b209-aff5b22617de",
+        "identifier": [
+          {
+            "use": "official",
+            "value": "20669174-11"
+          }
+        ],
+        "managingOrganization": {
+          "display": "ORTHONJ LLC",
+          "reference": "Organization/20172f30-c442-4d45-a1d3-89db80acff96",
+          "type": "Organization"
+        },
+        "meta": {
+          "lastUpdated": "2026-09-30T14:56:39.918398+00:00",
+          "profile": [
+            "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location",
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ],
+          "versionId": "MTc5MDc4MDE5OTkxODM5ODAwMA"
+        },
+        "name": "ORTHONJ LLC",
+        "resourceType": "Location",
+        "status": "active",
+        "telecom": [
+          {
+            "rank": 1,
+            "system": "phone",
+            "use": "work",
+            "value": "7329740404"
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "code": "HOSP",
+                "display": "Hospital",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+              }
+            ]
+          }
+        ]
+      },
+      "search": {
+        "mode": "match"
+      }
+    }
+  ]
+}
