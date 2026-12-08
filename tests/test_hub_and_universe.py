@@ -36,6 +36,14 @@ def test_availity_hub_snapshot_contract() -> None:
     for expected in ("horizon-bcbsnj", "hcsc", "bcbs-mi", "regence", "oscar-health", "premera-bc"):
         assert expected in matched_ids, f"Expected Availity match for {expected}"
 
+    ox = next((h for h in hubs if h.get("hub_id") == "onyx-safhir"), None)
+    assert ox is not None, "OnyxOS/Safhir hub entry missing"
+    assert ox["summary"]["total_listed_payers"] >= 40
+    assert ox["summary"]["prior_auth_count"] >= 20
+    ox_matched = {p["matched_payer_id"] for p in ox["payers"] if p.get("matched_payer_id") and p.get("prior_auth")}
+    for expected in ("wellmark-bcbs", "scan-group", "point32health", "nhpri", "medstar-family-choice"):
+        assert expected in ox_matched, f"Expected OnyxOS/Safhir ePA match for {expected}"
+
     partners = snap.get("partner_gated_intermediaries") or []
     partner_ids = {x["hub_id"] for x in partners}
     assert {

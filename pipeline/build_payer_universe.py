@@ -383,6 +383,7 @@ def _ensure_org(
             "sma_registration_url": None,
             "plan_aliases": set(),
             "availity_hub": None,
+            "onyx_hub": None,
             "cms_early_adopter": slug in CMS_EARLY_ADOPTER_SLUGS,
             "live_ehr_signal": LIVE_EHR_SIGNALS.get(slug),
         }
@@ -731,8 +732,9 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             if pd_url or pd_cap or pa_url:
                 sma_linked_count += 1
 
-    # 6. Link Live-Scraped Availity CMS-0057-F Payer List (ALL 24 payers!)
+    # 6. Link Live-Scraped Availity & OnyxOS/Safhir CMS-0057-F Payer Lists
     availity_linked = 0
+    onyx_linked = 0
     if HUBS_SNAPSHOT_PATH.exists():
         hubs_snap = json.loads(HUBS_SNAPSHOT_PATH.read_text(encoding="utf-8"))
         availity_hub = next((h for h in hubs_snap.get("hubs", []) if h.get("hub_id") == "availity"), None)
@@ -762,6 +764,33 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                     }
                     availity_linked += 1
 
+        onyx_hub = next((h for h in hubs_snap.get("hubs", []) if h.get("hub_id") == "onyx-safhir"), None)
+        if onyx_hub:
+            for op in onyx_hub.get("payers", []):
+                raw_name = op["raw_payer_name"]
+                mpid = op.get("matched_payer_id")
+                morg = op.get("matched_org_id")
+                target = None
+                if mpid:
+                    target = next((o for o in orgs.values() if o["matched_payer_id"] == mpid), None)
+                elif morg:
+                    target = orgs.get(morg)
+                else:
+                    slug, cname, pid = normalize_parent_org(raw_name)
+                    target = orgs.get(slug)
+                if target is not None:
+                    prev = target.get("onyx_hub") or {}
+                    target["onyx_hub"] = {
+                        "hub_id": "onyx-safhir",
+                        "hub_name": "OnyxOS / Safhir",
+                        "raw_payer_name": raw_name if op.get("prior_auth") or not prev.get("raw_payer_name") else prev.get("raw_payer_name"),
+                        "prior_auth": bool(op.get("prior_auth")) or bool(prev.get("prior_auth")),
+                        "um_vendor": bool(op.get("um_vendor")) or bool(prev.get("um_vendor")),
+                        "provider_access": bool(op.get("provider_access")) or bool(prev.get("provider_access")),
+                        "payer_to_payer": bool(op.get("payer_to_payer")) or bool(prev.get("payer_to_payer")),
+                    }
+                    onyx_linked += 1
+
     # 7. Filter noise (tiny 0-enrollment non-FFS/non-QHP/non-audited artifacts) & assemble final ranked list
     final_records: list[dict[str, Any]] = []
     for o in orgs.values():
@@ -785,14 +814,21 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
 
         # Compute clean external execution signal summary (distinct from public portal audit)
         av = o["availity_hub"]
+        ox = o["onyx_hub"]
         if o["live_ehr_signal"]:
             ext_signal = o["live_ehr_signal"]
+        elif av and av.get("prior_auth") and ox and ox.get("prior_auth"):
+            ext_signal = "Availity PA + OnyxOS ePA Hub"
         elif av and av.get("prior_auth"):
             ext_signal = "Availity PA Hub (H1 '27 Rolling)"
+        elif ox and ox.get("prior_auth"):
+            ext_signal = "OnyxOS / Safhir ePA Hub (Active)"
         elif o["cms_early_adopter"]:
             ext_signal = "CMS ePA Early Adopter"
         elif av and av.get("payer_to_payer"):
             ext_signal = "Availity P2P Only (No PA Listed)"
+        elif ox and (ox.get("provider_access") or ox.get("payer_to_payer")):
+            ext_signal = "OnyxOS / Safhir (PVA/P2P Only)"
         else:
             ext_signal = None
 
@@ -833,6 +869,11 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             "availity_provider_access": bool(av and av.get("provider_access")),
             "availity_payer_to_payer": bool(av and av.get("payer_to_payer")),
             "availity_raw_name": av.get("raw_payer_name") if av else None,
+            "onyx_prior_auth": bool(ox and ox.get("prior_auth")),
+            "onyx_um_vendor": bool(ox and ox.get("um_vendor")),
+            "onyx_provider_access": bool(ox and ox.get("provider_access")),
+            "onyx_payer_to_payer": bool(ox and ox.get("payer_to_payer")),
+            "onyx_raw_name": ox.get("raw_payer_name") if ox else None,
             "cms_early_adopter": o["cms_early_adopter"],
             "live_ehr_signal": o["live_ehr_signal"],
             "external_signal_label": ext_signal,
@@ -845,7 +886,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         key=lambda r: (
             -r["regulated_enrollment"],
             0 if r["audit_tier"] == "deep_audited" else 1,
-            0 if r["availity_prior_auth"] else 1,
+            0 if (r["availity_prior_auth"] or r["onyx_prior_auth"]) else 1,
             1 if r["medicaid_ffs_agency"] else 0,
             r["parent_org"].lower(),
         )
@@ -861,6 +902,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
     mco_orgs = sum(1 for r in final_records if "Medicaid MCO" in r["programs"])
     qhp_orgs = sum(1 for r in final_records if "FFM QHP" in r["programs"])
     availity_pa_orgs = sum(1 for r in final_records if r["availity_prior_auth"])
+    onyx_pa_orgs = sum(1 for r in final_records if r["onyx_prior_auth"])
     total_reg_lives = sum(r["regulated_enrollment"] for r in final_records)
     deep_reg_lives = sum(r["regulated_enrollment"] for r in final_records if r["audit_tier"] == "deep_audited")
     deep_share_pct = round(100.0 * deep_reg_lives / total_reg_lives, 1) if total_reg_lives else 0.0
@@ -912,6 +954,8 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             "qhp_parent_orgs": qhp_orgs,
             "availity_listed_matched": availity_linked,
             "availity_prior_auth_orgs": availity_pa_orgs,
+            "onyx_listed_matched": onyx_linked,
+            "onyx_prior_auth_orgs": onyx_pa_orgs,
             "cms_early_adopter_orgs": sum(1 for r in final_records if r["cms_early_adopter"]),
             "total_regulated_enrollment": total_reg_lives,
             "deep_audited_enrollment": deep_reg_lives,
@@ -952,6 +996,9 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             "availity_prior_auth": r["availity_prior_auth"],
             "availity_provider_access": r["availity_provider_access"],
             "availity_payer_to_payer": r["availity_payer_to_payer"],
+            "onyx_prior_auth": r["onyx_prior_auth"],
+            "onyx_provider_access": r["onyx_provider_access"],
+            "onyx_payer_to_payer": r["onyx_payer_to_payer"],
             "cms_early_adopter": r["cms_early_adopter"],
             "live_ehr_signal": r["live_ehr_signal"],
             "external_signal_label": r["external_signal_label"],
@@ -985,7 +1032,8 @@ def main() -> None:
         f"({s['deep_audited_count']} deep audited = {s['deep_audited_enrollment_share_pct']}% of "
         f"{s['total_regulated_enrollment']:,} regulated MA+Medicaid lives; "
         f"{s['medicaid_ffs_agencies_count']} FFS agencies; "
-        f"{s['availity_listed_matched']}/24 Availity matched, {s['availity_prior_auth_orgs']} Availity PA)"
+        f"{s['availity_listed_matched']}/24 Availity matched, {s['availity_prior_auth_orgs']} Availity PA; "
+        f"{s['onyx_listed_matched']} OnyxOS matched, {s['onyx_prior_auth_orgs']} OnyxOS ePA)"
     )
     print("\nTop 20 Regulated Parent Organizations:")
     for r in doc["organizations"][:20]:

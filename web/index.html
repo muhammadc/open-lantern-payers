@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Lantern for Payers | CMS-0057-F ePA Readiness &amp; FHIR Telemetry</title>
-  <meta name="description" content="Live CMS-0057-F electronic prior authorization readiness audits for 100 major US health plans (87.8% of regulated lives), 10 clearinghouses &amp; hubs, and a searchable 477-org directory." />
+  <meta name="description" content="Live CMS-0057-F electronic prior authorization readiness audits for 100 major US health plans (87.8% of regulated lives), 11 clearinghouses &amp; hubs, and a searchable 477-org directory." />
   <link rel="canonical" href="https://muhammadc.github.io/open-lantern-payers/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Open Lantern for Payers" />
   <meta property="og:url" content="https://muhammadc.github.io/open-lantern-payers/" />
   <meta property="og:title" content="Open Lantern for Payers · Live CMS-0057-F ePA Readiness Telemetry" />
-  <meta property="og:description" content="Only 2 of 100 US health plans publish open FHIR ePA specs; 24 more route through hubs and EHRs. Check local payer status across 477 regulated organizations." />
+  <meta property="og:description" content="Only 2 of 100 US health plans publish open FHIR ePA specs; 29 more route through hubs and EHRs. Check local payer status across 477 regulated organizations." />
   <meta property="og:image" content="https://muhammadc.github.io/open-lantern-payers/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Open Lantern for Payers — Payer ePA Readiness Beacon: Only 2 of 100 US health plans publish open FHIR ePA specs; 24 more route through hubs and EHRs." />
+  <meta property="og:image:alt" content="Open Lantern for Payers — Payer ePA Readiness Beacon: Only 2 of 100 US health plans publish open FHIR ePA specs; 29 more route through hubs and EHRs." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="@muhammadc" />
   <meta name="twitter:title" content="Open Lantern for Payers · Live CMS-0057-F ePA Readiness Telemetry" />
-  <meta name="twitter:description" content="Only 2 of 100 US health plans publish open FHIR ePA specs; 24 more route through hubs and EHRs. Check local payer status across 477 regulated organizations." />
+  <meta name="twitter:description" content="Only 2 of 100 US health plans publish open FHIR ePA specs; 29 more route through hubs and EHRs. Check local payer status across 477 regulated organizations." />
   <meta name="twitter:image" content="https://muhammadc.github.io/open-lantern-payers/og-image.png" />
   <link rel="icon" href="favicon.ico?v=5" sizes="any" />
   <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml" />
@@ -98,7 +98,7 @@
               <p class="hero-attribution">
                 Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a> &middot; Open FHIR telemetry for US health plans
               </p>
-              <h1 id="hero-heading">Only 2 of 100 US health plans publish open FHIR ePA specs; 24 more route through hubs and EHRs.</h1>
+              <h1 id="hero-heading">Only 2 of 100 US health plans publish open FHIR ePA specs; 29 more route through hubs and EHRs.</h1>
               <p class="hero-lead" id="hero-lead">
                 Live ePA readiness audits for <strong id="hero-payer-count">100</strong> major US health plans (87.8% of regulated MA and Medicaid MCO lives), plus a searchable directory of 477 regulated parent organizations to check local payer status.
               </p>
@@ -245,7 +245,7 @@
               <p class="section-eyebrow">Telemetry Snapshot</p>
               <h2 id="viz-heading">Public portal specs lag behind while clearinghouse hubs and EHR rollouts advance</h2>
               <p class="section-lead" id="viz-sub">
-                Toggle between CMS-0057-F prior authorization readiness tiers, live-scraped Availity &amp; partner-gated intermediary hubs, and live FHIR Plan-Net directory probes.
+                Toggle between CMS-0057-F prior authorization readiness tiers, live-scraped Availity &amp; OnyxOS/Safhir plus partner-gated intermediary hubs, and live FHIR Plan-Net directory probes.
               </p>
             </div>
             <div class="segmented-control" role="tablist" aria-label="Snapshot chart view" id="overview-chart-tabs">
@@ -459,6 +459,7 @@
                 <button type="button" class="seg-btn active" data-uni-tier="ALL">All 477</button>
                 <button type="button" class="seg-btn" data-uni-tier="deep_audited">Deep Audited (100)</button>
                 <button type="button" class="seg-btn" data-uni-tier="availity_pa">Availity PA Hub (21)</button>
+                <button type="button" class="seg-btn" data-uni-tier="onyx_pa">OnyxOS ePA Hub (26)</button>
                 <button type="button" class="seg-btn" data-uni-tier="early_adopter">CMS Early Adopters</button>
                 <button type="button" class="seg-btn" data-uni-tier="registry_tracked">Registry Tracked</button>
               </div>
@@ -587,7 +588,7 @@
               </summary>
               <div class="disclosure-body">
                 <p class="disclosure-lead">
-                  Most US health plans do not publish standalone FHIR ePA specs on open developer portals. Availity is the only major clearinghouse publishing an open CMS-0057-F FHIR payer roster; the other 9 tracked clearinghouses, association hubs, and UM networks either gate FHIR endpoints by contract or publish legacy EDI X12 278 lists (kept separate from FHIR CMS-0057-F readiness scores).
+                  Most US health plans do not publish standalone FHIR ePA specs on open developer portals. Availity and OnyxOS / Safhir are the two multi-payer hubs publishing open CMS-0057-F FHIR rosters; the other 9 tracked clearinghouses, association hubs, and UM networks either gate FHIR endpoints by contract or publish legacy EDI X12 278 lists (kept separate from FHIR CMS-0057-F readiness scores).
                 </p>
                 <div id="research-hubs-landscape"></div>
                 <div class="spaced-top-md">
@@ -724,6 +725,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=34" defer></script>
+  <script src="app.js?v=36" defer></script>
 </body>
 </html>

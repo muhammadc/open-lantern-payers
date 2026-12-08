@@ -320,6 +320,12 @@
     return p.intermediary_hubs.find((h) => h.hub_id === "availity") || null;
   }
 
+  function getLiveOnyxHub(payerId) {
+    const p = ((state.data && state.data.payers) || []).find((x) => x.payer_id === payerId);
+    if (!p || !Array.isArray(p.intermediary_hubs)) return null;
+    return p.intermediary_hubs.find((h) => h.hub_id === "onyx-safhir") || null;
+  }
+
   function getHubSignal(payerId) {
     const map = (state.researchFeed && state.researchFeed.announcedPriorAuthSignals) || {};
     if (map[payerId]) return map[payerId];
@@ -330,6 +336,15 @@
         shortLabel: "Availity PA Hub · H1 '27",
         partner: "Availity",
         note: `Live scraped from Availity CMS-0057-F Payer List (${liveAv.as_of_label || "live"}): ${liveAv.go_live_banner || ""}`,
+      };
+    }
+    const liveOx = getLiveOnyxHub(payerId);
+    if (liveOx && liveOx.prior_auth) {
+      return {
+        channel: "intermediary_hub",
+        shortLabel: "OnyxOS / Safhir ePA Hub",
+        partner: "OnyxOS / Safhir",
+        note: `Live scraped from OnyxOS / Safhir public Data Providers roster (${liveOx.raw_payer_name}, status: active): Electronic Prior Authorization (ePA) enabled via OAuth 2.0 / JWKS registration.`,
       };
     }
     return null;
@@ -515,7 +530,7 @@
           denom: `/${sum.total_payers}`,
           tone: "accent",
           label: (kpiMeta["hub-announced"] || {}).label || "Hub / EHR / Early Adopter",
-          context: (kpiMeta["hub-announced"] || {}).context || "Plans on Availity's PA hub, live EHR rollouts, or CMS Early Adopter roster (no open portal spec).",
+          context: (kpiMeta["hub-announced"] || {}).context || "Plans on Availity or OnyxOS/Safhir PA hubs, live EHR CRD/PAS rollouts, or CMS Early Adopter roster (no open portal spec).",
           cue: `View ${hubCount} plans →`,
         },
         {
@@ -619,7 +634,7 @@
 
     if (state.overviewChartMode === "epa") {
       if (titleEl) titleEl.textContent = `CMS-0057-F readiness tiers & workflow disclosure across ${total} US health plans`;
-      if (subEl) subEl.textContent = "Separates verified public portal specs from Availity/EHR/Early-Adopter external signals. Hover any bar segment for matching plans.";
+      if (subEl) subEl.textContent = "Separates verified public portal specs from Availity, OnyxOS/Safhir, EHR, and Early Adopter signals. Hover any bar segment for matching plans.";
       if (legendEl) {
         legendEl.innerHTML = `
           <span class="chart-legend-item"><span class="chart-swatch" style="background:#1d4ed8"></span> Public Docs</span>
@@ -742,80 +757,96 @@
       return;
     }
 
-    /* Mode B: Live Intermediary Hubs (Availity Gateway + Partner-Gated Ecosystem) */
+    /* Mode B: Live Intermediary Hubs (Availity + OnyxOS/Safhir + Partner-Gated Ecosystem) */
     if (state.overviewChartMode === "hubs") {
       const hs = state.data.hubs_summary || {};
       const av = (hs.hubs || []).find((h) => h.hub_id === "availity");
+      const ox = (hs.hubs || []).find((h) => h.hub_id === "onyx-safhir");
       const avPayers = (av && av.payers) || [];
+      const oxPayers = (ox && ox.payers) || [];
       const avTotal = avPayers.length || 24;
+      const oxTotal = oxPayers.length || 61;
 
-      if (titleEl) titleEl.textContent = `Availity CMS-0057-F FHIR Gateway (${avTotal} listed health plans) & partner-gated intermediaries`;
+      if (titleEl) {
+        titleEl.textContent = `Open CMS-0057-F FHIR Hubs: Availity (${avTotal} plans) & OnyxOS / Safhir (${oxTotal} active orgs)`;
+      }
       if (subEl) {
         subEl.textContent = av
-          ? `Live scraped ${String(av.scraped_at_utc || "").slice(0, 10)} · Companion Guide v${av.companion_guide_version || "—"} · Hover any bar for the exact Availity payer roster.`
+          ? `Live scraped ${String(av.scraped_at_utc || "").slice(0, 10)} · Availity Guide v${av.companion_guide_version || "—"} + OnyxOS/Safhir active roster · Hover any bar for the exact payer list.`
           : "Intermediary clearinghouse hub coverage across CMS-0057-F APIs.";
       }
       if (legendEl) {
         legendEl.innerHTML = `
-          <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-primary)"></span> Availity Listed (${avTotal})</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-primary)"></span> Availity (${avTotal} listed)</span>
+          <span class="chart-legend-item"><span class="chart-swatch" style="background:#059669"></span> OnyxOS / Safhir (${oxTotal} prod active)</span>
           <span class="chart-legend-item"><span class="chart-swatch" style="background:#60a5fa"></span> Matched Top ${total}</span>
         `;
       }
 
       if (hubMetaEl && av) {
         hubMetaEl.hidden = false;
+        const oxSum = (ox && ox.summary) || {};
         hubMetaEl.innerHTML = `
           <div class="hub-meta-strip">
             <div class="hub-meta-cell">
-              <div class="hub-meta-label">Production Gateway</div>
+              <div class="hub-meta-label">Availity Gateway</div>
               <div class="hub-meta-val">${esc(av.production_gateway_url || "https://api.availity.com")}</div>
             </div>
             <div class="hub-meta-cell">
-              <div class="hub-meta-label">Production IP Status</div>
-              <div class="hub-meta-val">${esc(av.production_ip_status || "To be determined")}</div>
+              <div class="hub-meta-label">Availity Prod IP &amp; Guide</div>
+              <div class="hub-meta-val">${esc(av.production_ip_status || "To be determined")} · v${esc(av.companion_guide_version || "—")}</div>
             </div>
             <div class="hub-meta-cell">
-              <div class="hub-meta-label">Non-Prod (QA) Gateway</div>
-              <div class="hub-meta-val">${esc(av.qa_gateway_url || "https://qua.api.availity.com")}</div>
+              <div class="hub-meta-label">OnyxOS / Safhir Portal</div>
+              <div class="hub-meta-val">${esc(String((ox && ox.production_gateway_url) || "https://developer.safhir.io/portal").replace(/\/+$/, ""))}</div>
             </div>
             <div class="hub-meta-cell">
-              <div class="hub-meta-label">Companion Guide / Roster</div>
-              <div class="hub-meta-val">v${esc(av.companion_guide_version || "—")} · ${esc(av.as_of_label || "Live")}</div>
+              <div class="hub-meta-label">OnyxOS Prod Active Orgs</div>
+              <div class="hub-meta-val">${oxTotal} active (${oxSum.prior_auth_count || 0} ePA · ${oxSum.matched_medicaid_ffs_epa || 0} State Medicaid)</div>
             </div>
           </div>
           <p class="hub-banner-note">
-            <strong>Availity Live Routing Note:</strong> ${esc(av.go_live_banner || "")} Single shared FHIR gateway routed via <code>Availity Payer ID</code> (requires OAuth 2.0, IP whitelisting, and Availity Essentials org approval).
-            <a href="${esc(av.payer_list_url)}" target="_blank" rel="noopener">Payer List &nearr;</a> ·
-            <a href="${esc(av.env_urls_page)}" target="_blank" rel="noopener">Environment URLs &nearr;</a>
+            <strong>2 Open FHIR Hub Rosters Scraped Live:</strong>
+            <strong>Availity</strong> (${avTotal} plans, ${avPayers.filter((p) => p.prior_auth).length} Prior Auth; ${esc(av.go_live_banner || "")})
+            <a href="${esc(av.payer_list_url)}" target="_blank" rel="noopener">Availity List &nearr;</a> ·
+            <a href="${esc(av.env_urls_page)}" target="_blank" rel="noopener">Guide URLs &nearr;</a>
+            &nbsp;|&nbsp;
+            <strong>OnyxOS / Safhir</strong> (${oxTotal} production active orgs, ${oxSum.prior_auth_count || 0} active ePA incl. Wellmark, SCAN, Point32Health, NHPRI, MedStar &amp; ${oxSum.matched_medicaid_ffs_epa || 0} State Medicaid agencies; OAuth 2.0 / JWKS onboarding).
+            ${ox && ox.payer_list_url ? `<a href="${esc(ox.payer_list_url)}" target="_blank" rel="noopener">OnyxOS Roster &nearr;</a>` : ""}
           </p>`;
       }
 
       const paList = avPayers.filter((p) => p.prior_auth);
       const prvList = avPayers.filter((p) => p.provider_access);
       const p2pList = avPayers.filter((p) => p.payer_to_payer);
-      const all3List = avPayers.filter((p) => p.prior_auth && p.provider_access && p.payer_to_payer);
-      const matchedList = avPayers.filter((p) => Boolean(p.matched_payer_id));
+      const avMatchedList = avPayers.filter((p) => Boolean(p.matched_payer_id));
+      const oxPaList = oxPayers.filter((p) => p.prior_auth);
+      const oxFfsPaList = oxPayers.filter((p) => p.prior_auth && p.matched_org_id);
+      const oxDeepPaList = oxPayers.filter((p) => p.prior_auth && p.matched_payer_id);
 
       const hubRows = [
-        { label: "Prior Authorization API", items: paList, color: "var(--chart-primary)" },
-        { label: "Provider Access API", items: prvList, color: "var(--chart-primary)" },
-        { label: "Payer-to-Payer API", items: p2pList, color: "var(--chart-primary)" },
-        { label: "All Three APIs Combined", items: all3List, color: "#1d4ed8" },
-        { label: `Matched to Top ${total} Audited`, items: matchedList, color: "#60a5fa" },
+        { label: "Availity · Prior Auth API", items: paList, color: "var(--chart-primary)" },
+        { label: "Availity · Provider Access", items: prvList, color: "var(--chart-primary)" },
+        { label: "Availity · Payer-to-Payer", items: p2pList, color: "var(--chart-primary)" },
+        { label: `Availity · Matched Top ${total}`, items: avMatchedList, color: "#60a5fa" },
+        { label: "OnyxOS · Active ePA Orgs", items: oxPaList, color: "#059669" },
+        { label: "OnyxOS · State Medicaid ePA", items: oxFfsPaList, color: "#10b981" },
+        { label: `OnyxOS · Matched Top ${total} ePA`, items: oxDeepPaList, color: "#60a5fa" },
       ];
 
-      const plotX = 215;
-      const plotW = 460;
+      const maxScale = Math.max(30, avTotal, oxPaList.length);
+      const plotX = 225;
+      const plotW = 450;
       const rightLabelX = plotX + plotW + 14;
-      const rowH = 40;
+      const rowH = 38;
       const topPad = 20;
       const svgW = 840;
       const svgH = topPad + hubRows.length * rowH + 26;
-      const ticks = [0, 6, 12, 18, 24];
+      const ticks = [0, 10, 20, 30];
 
       const gridLines = ticks
         .map((t) => {
-          const x = plotX + (t / avTotal) * plotW;
+          const x = plotX + (t / maxScale) * plotW;
           return `
             <line x1="${x}" y1="${topPad - 6}" x2="${x}" y2="${svgH - 22}" stroke="var(--chart-grid)" stroke-width="1" />
             <text x="${x}" y="${svgH - 6}" text-anchor="middle" fill="var(--ink-tertiary)" font-size="11" font-family="var(--font-mono)">${t}</text>
@@ -827,22 +858,24 @@
         .map((row, idx) => {
           const y = topPad + idx * rowH;
           const cnt = row.items.length;
-          const pct = ((100 * cnt) / avTotal).toFixed(0);
-          const w = Math.max(4, (cnt / avTotal) * plotW);
+          const isOnyx = row.label.startsWith("OnyxOS");
+          const w = Math.max(4, (cnt / maxScale) * plotW);
           const names = row.items.map((x) => x.raw_payer_name).join(", ");
           const barY = y + 7;
+          const tipSuffix = isOnyx ? `${cnt} prod active orgs` : `${cnt} of ${avTotal} Availity plans`;
+          const rightTxt = isOnyx ? `${cnt} orgs (active)` : `${cnt}/${avTotal} plans`;
           return `
             <text x="${plotX - 14}" y="${barY + 15}" text-anchor="end" fill="var(--ink)" font-size="12" font-weight="500">${esc(row.label)}</text>
             <rect class="chart-bar-hit" tabindex="0" x="${plotX}" y="${barY}" width="${w}" height="21" rx="3" fill="${row.color}"
-              data-tip-title="${esc(row.label)} (${cnt} of ${avTotal} Availity plans)"
+              data-tip-title="${esc(row.label)} (${tipSuffix})"
               data-tip-body="${esc(names)}" />
-            <text x="${rightLabelX}" y="${barY + 15}" fill="var(--ink-secondary)" font-size="11.5" font-family="var(--font-mono)">${cnt}/${avTotal} plans (${pct}%)</text>
+            <text x="${rightLabelX}" y="${barY + 15}" fill="var(--ink-secondary)" font-size="11.5" font-family="var(--font-mono)">${rightTxt}</text>
           `;
         })
         .join("");
 
       wrap.innerHTML = `
-        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" role="img" aria-label="Availity CMS-0057-F hub payer coverage across Prior Auth, Provider Access, and Payer-to-Payer APIs">
+        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" role="img" aria-label="Availity and OnyxOS/Safhir CMS-0057-F hub payer coverage across Prior Auth, Provider Access, and Payer-to-Payer APIs">
           ${gridLines}
           ${rowsSvg}
         </svg>`;
@@ -1176,10 +1209,27 @@
     const liveHubsHtml = liveHubs
       .map((lh) => {
         const apis = [
-          lh.prior_auth ? "Prior Auth ✓" : "Prior Auth —",
+          lh.prior_auth ? "Prior Auth (ePA) ✓" : "Prior Auth —",
           lh.provider_access ? "Provider Access ✓" : "Provider Access —",
           lh.payer_to_payer ? "Payer-to-Payer ✓" : "Payer-to-Payer —",
         ].join(" · ");
+        if (lh.hub_id === "onyx-safhir") {
+          return `
+            <div class="live-hub-card">
+              <h5>Live Intermediary Hub: ${esc(lh.hub_name || "OnyxOS / Safhir")}</h5>
+              <div class="dossier-kv" style="margin-top:8px">
+                <div class="kv-item"><div class="kv-k">Listed As (Prod Active)</div><div class="kv-v">${esc(lh.raw_payer_name)}</div></div>
+                <div class="kv-item"><div class="kv-k">Registration Portal</div><div class="kv-v mono">${esc(lh.production_gateway_url || "https://developer.safhir.io/portal/")}</div></div>
+                <div class="kv-item"><div class="kv-k">APIs Listed on Hub</div><div class="kv-v">${esc(apis)}</div></div>
+                <div class="kv-item"><div class="kv-k">UM Vendor Role</div><div class="kv-v">${lh.um_vendor ? "Active (UMV)" : "—"}</div></div>
+              </div>
+              <p>${esc(lh.go_live_banner || "")} Scraped <span class="mono">${esc(String(lh.scraped_at_utc || "").slice(0, 10))}</span> (SHA-256 <span class="mono">${esc(String(lh.payer_list_sha256 || "").slice(0, 12))}…</span>).</p>
+              <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap">
+                ${lh.payer_list_url ? `<a class="signal-link" href="${esc(lh.payer_list_url)}" target="_blank" rel="noopener">OnyxOS Data Providers Roster &nearr;</a>` : ""}
+                ${lh.portal_url ? `<a class="signal-link" href="${esc(lh.portal_url)}" target="_blank" rel="noopener">OnyxOS Registration Portal &nearr;</a>` : ""}
+              </div>
+            </div>`;
+        }
         return `
           <div class="live-hub-card">
             <h5>Live Intermediary Hub: ${esc(lh.hub_name || "Availity FHIR Gateway")}</h5>
@@ -1459,6 +1509,15 @@
               ? `<div class="live-hub-card" style="margin-top:12px"><h5>Live Availity CMS-0057-F Hub Listing</h5><p>${esc(avApis.join(" · "))}. Routed via shared gateway <code>https://api.availity.com</code> (rolling H1 2027 go-lives).</p></div>`
               : ""
           }
+          ${(() => {
+            const oxApis = [];
+            if (org.ox_pa) oxApis.push("Electronic Prior Auth (ePA)");
+            if (org.ox_prv) oxApis.push("Provider Access (PVA)");
+            if (org.ox_p2p) oxApis.push("Payer-to-Payer (P2P)");
+            return oxApis.length
+              ? `<div class="live-hub-card" style="margin-top:12px"><h5>Live OnyxOS / Safhir Hub Listing</h5><p>${esc(oxApis.join(" · "))}. Listed as production active on <a href="https://developer.safhir.io/portal/data-providers/list" target="_blank" rel="noopener">developer.safhir.io &nearr;</a> (OAuth 2.0 / JWKS onboarding).</p></div>`
+              : "";
+          })()}
         </div>
       </details>
       ${aliasesSection}
@@ -2413,6 +2472,7 @@
       if (state.uniTier === "deep_audited" && o.tier !== "deep_audited") return false;
       if (state.uniTier === "registry_tracked" && o.tier !== "registry_tracked") return false;
       if (state.uniTier === "availity_pa" && !o.av_pa) return false;
+      if (state.uniTier === "onyx_pa" && !o.ox_pa) return false;
       if (state.uniTier === "early_adopter" && !o.ea) return false;
       if (state.uniStatus !== "ALL" && o.status !== state.uniStatus) return false;
       if (state.uniProgram !== "ALL" && !(o.progs || []).includes(state.uniProgram)) return false;
@@ -2610,30 +2670,33 @@
 
     const hubsSum = state.data.hubs_summary || {};
     const av = (hubsSum.hubs || []).find((h) => h.hub_id === "availity") || null;
+    const ox = (hubsSum.hubs || []).find((h) => h.hub_id === "onyx-safhir") || null;
     const partners = hubsSum.partner_gated_intermediaries || [];
 
-    if (av) {
-      const avPayers = av.payers || [];
+    if (av || ox) {
+      const avPayers = (av && av.payers) || [];
       const paCnt = avPayers.filter((p) => p.prior_auth).length;
       const prvCnt = avPayers.filter((p) => p.provider_access).length;
       const p2pCnt = avPayers.filter((p) => p.payer_to_payer).length;
+      const oxPayers = (ox && ox.payers) || [];
+      const oxSum = (ox && ox.summary) || {};
       hubsEl.innerHTML = `
         <div class="hub-meta-strip">
           <div class="hub-meta-cell">
-            <div class="hub-meta-label">Availity Production Gateway</div>
-            <div class="hub-meta-val">${esc(av.production_gateway_url || "https://api.availity.com")}</div>
+            <div class="hub-meta-label">Availity Gateway (${avPayers.length} Plans)</div>
+            <div class="hub-meta-val">${paCnt} PA · ${prvCnt} Prov · ${p2pCnt} P2P · IP: ${esc((av && av.production_ip_status) || "TBD")}</div>
           </div>
           <div class="hub-meta-cell">
-            <div class="hub-meta-label">Production IP Whitelist</div>
-            <div class="hub-meta-val">${esc(av.production_ip_status || "To be determined")}</div>
+            <div class="hub-meta-label">Availity Companion Guide</div>
+            <div class="hub-meta-val">v${esc((av && av.companion_guide_version) || "—")} · <a href="${esc((av && av.payer_list_url) || "#")}" target="_blank" rel="noopener">Payer List &nearr;</a></div>
           </div>
           <div class="hub-meta-cell">
-            <div class="hub-meta-label">Availity Listed Payers</div>
-            <div class="hub-meta-val">${avPayers.length} total (${paCnt} PA · ${prvCnt} Prov · ${p2pCnt} P2P)</div>
+            <div class="hub-meta-label">OnyxOS / Safhir (${oxPayers.length} Prod Active)</div>
+            <div class="hub-meta-val">${oxSum.prior_auth_count || 0} active ePA · ${oxSum.matched_medicaid_ffs_epa || 0} State Medicaid · ${oxSum.matched_deep_audited_epa || 0} Top 100</div>
           </div>
           <div class="hub-meta-cell">
-            <div class="hub-meta-label">Companion Guide</div>
-            <div class="hub-meta-val">v${esc(av.companion_guide_version || "—")} · ${esc(av.as_of_label || "Live")}</div>
+            <div class="hub-meta-label">OnyxOS / Safhir Roster</div>
+            <div class="hub-meta-val">OAuth 2.0 / JWKS · <a href="${esc((ox && ox.payer_list_url) || "https://developer.safhir.io/portal/data-providers/list")}" target="_blank" rel="noopener">Data Providers &nearr;</a></div>
           </div>
         </div>
         <div class="hub-partners-grid spaced-top-sm">
@@ -2913,14 +2976,14 @@
             <ul class="clean-list">
               <li><strong>Federal Registries:</strong> CMS Medicare Advantage contract enrollment, Medicaid.gov MCO enrollment, 56 State/Territory Medicaid FFS agencies, CMS's State Medicaid Agency (SMA) Endpoint Directory (37 live SMA FHIR URLs), and PY2027 FFM QHP machine-readable index files (477 regulated parent orgs &amp; 1,672+ plan aliases).</li>
               <li><strong>Live Unauthenticated FHIR Probes:</strong> Direct weekly HTTP/FHIR requests (<code>OpenLanternPayers/1.0</code> User-Agent) against 100 major health plans' <code>/metadata</code> CapabilityStatements, unauthenticated Plan-Net searches, pagination links, and <code>/.well-known/smart-configuration</code> discovery endpoints.</li>
-              <li><strong>Developer Portals &amp; Intermediary Hubs:</strong> Automated HTML text capture of all 100 public developer portals, weekly live scraping of Availity's public CMS-0057-F Payer List and Companion Guide (<code>api.availity.com</code>), the CMS Health Tech Ecosystem ePA Early Adopter cohort, and verified bilateral EHR launches &amp; public provider bulletins.</li>
+              <li><strong>Developer Portals &amp; Intermediary Hubs:</strong> Automated HTML text capture of all 100 public developer portals, weekly live scraping of both open CMS-0057-F FHIR hub rosters — Availity's Payer List &amp; Companion Guide (<code>api.availity.com</code>) and OnyxOS / Safhir's Data Providers roster (<code>developer.safhir.io</code>) — plus the CMS Health Tech Ecosystem ePA Early Adopter cohort and verified bilateral EHR launches.</li>
             </ul>
           </div>
           <div class="methodology-source-box">
             <h5>2. Why a "Live" Payer May Not Count Under "Open Portal Specs"</h5>
             <ul class="clean-list">
               <li><strong>Public Portal FHIR ePA Specs (e.g., CareSource, Blue Cross NC):</strong> Reserved strictly for payers publishing verifiable Da Vinci CRD, DTR, or PAS technical documentation directly on their own public developer portal without requiring partner credentials.</li>
-              <li><strong>Hub / EHR / Early Adopter (e.g., Humana, Cambia/Regence, UHC, Aetna, HCSC, Horizon):</strong> Tracks plans with confirmed live bilateral EHR deployments (such as Humana + athenahealth/Availity, or UHC/Aetna/Network Health on Epic CRD), Availity CMS-0057-F PA Hub listings (such as Cambia/Regence, which still carries Availity's rolling H1 2027 go-live banner), or CMS Early Adopter pledges where standalone open specs are not published on the payer's own portal.</li>
+              <li><strong>Hub / EHR / Early Adopter (e.g., Humana, Cambia/Regence, UHC, Aetna, Wellmark, SCAN, Point32Health):</strong> Tracks plans with confirmed live bilateral EHR deployments (such as Humana + athenahealth/Availity, or UHC/Aetna/Network Health on Epic CRD), Availity CMS-0057-F PA Hub listings (such as Cambia/Regence, HCSC, Horizon), OnyxOS / Safhir active ePA hub listings (such as Wellmark, SCAN Health, Point32Health, NHPRI, MedStar), or CMS Early Adopter pledges where standalone open specs are not published on the payer's own portal.</li>
               <li><strong>Strict Guardrails:</strong> Partner-gated portals behind logins are never crawled with credentials; legacy EDI X12 278 clearinghouse payer lists (Waystar, Experian Health, TriZetto, SSI, Inovalon) are cataloged separately and never counted toward CMS-0057-F FHIR scores; undocumented capabilities remain <em>Undisclosed Publicly</em> until a verifiable public URL is published or submitted via <em>Correct the Record</em>.</li>
             </ul>
           </div>
@@ -2942,7 +3005,7 @@
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 03 · Clearinghouse Hubs</div>
             <h5>Intermediary &amp; Hub Scraping</h5>
-            <p>Scrapes Availity's live CMS-0057-F Payer List and Companion Guide gateway URLs, links listed plans to the 477-org registry, and catalogs 9 partner-gated hubs and legacy EDI 278 clearinghouses separately.</p>
+            <p>Scrapes both open CMS-0057-F hub rosters — Availity's Payer List &amp; Companion Guide and OnyxOS / Safhir's production-active Data Providers directory — links listed plans to the 477-org registry, and catalogs 9 partner-gated hubs and legacy EDI 278 clearinghouses separately.</p>
             <span class="pipeline-step-script">ingest_intermediary_hubs.py</span>
           </div>
           <div class="pipeline-step-card">

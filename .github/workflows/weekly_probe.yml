@@ -25,15 +25,19 @@ jobs:
           python -m pip install --upgrade pip
           pip install duckdb pyarrow httpx beautifulsoup4 usaddress phonenumbers pydantic openpyxl pytest
 
-      - name: Scrape live intermediary hub rosters (Availity CMS-0057-F)
+      - name: Scrape live intermediary hub rosters (Availity & OnyxOS/Safhir CMS-0057-F)
         run: |
           PYTHONPATH=. python -m pipeline.ingest_intermediary_hubs
 
-      - name: Run live 40-payer Plan-Net conformance probe
+      - name: Run live 100-payer Plan-Net conformance probe
         run: |
           PYTHONPATH=. python -m pipeline.probe_plannet
 
-      - name: Run live universe FHIR, SMART & QHP probes (123+ orgs)
+      - name: Rebuild CMS-0057-F payer universe with latest hub listings
+        run: |
+          PYTHONPATH=. python -m pipeline.build_payer_universe
+
+      - name: Run live universe FHIR, SMART & QHP probes (172 orgs)
         run: |
           PYTHONPATH=. python -m pipeline.probe_universe_endpoints
 
@@ -45,7 +49,7 @@ jobs:
         run: |
           git config user.name "open-lantern-bot"
           git config user.email "open-lantern-bot@users.noreply.github.com"
-          git add data/raw/plannet data/raw/hubs data/raw/universe_probes data/history/probe_timeseries.jsonl web/data/dataset.json web/data/dataset.json.meta.json
+          git add data/raw/plannet data/raw/hubs data/raw/universe_probes data/registry data/history/probe_timeseries.jsonl web/data/dataset.json web/data/dataset.json.meta.json web/data/exports
           if ! git diff --cached --quiet; then
             git commit -m "chore(telemetry): weekly Plan-Net & hub conformance snapshot $(date -u +%Y-%m-%d)"
             git push

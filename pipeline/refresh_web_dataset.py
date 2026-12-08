@@ -103,13 +103,13 @@ def _score_org(
     if o.get("live_ehr_signal"):
         checks.append("P")
         score += 25
-    elif o.get("availity_prior_auth"):
+    elif o.get("availity_prior_auth") or o.get("onyx_prior_auth"):
         checks.append("H")
         score += 18
     elif o.get("cms_early_adopter"):
         checks.append("H")
         score += 12
-    elif o.get("availity_payer_to_payer"):
+    elif o.get("availity_payer_to_payer") or o.get("onyx_provider_access") or o.get("onyx_payer_to_payer"):
         checks.append("H")
         score += 5
     else:
@@ -141,7 +141,7 @@ def _score_org(
     # Operational Status
     if posture in ("A3", "A2") or (probe and probe.get("valid_capability_statement")):
         status = "verified_fhir"
-    elif o.get("live_ehr_signal") or o.get("availity_prior_auth") or o.get("cms_early_adopter"):
+    elif o.get("live_ehr_signal") or o.get("availity_prior_auth") or o.get("onyx_prior_auth") or o.get("cms_early_adopter"):
         status = "hub_signal"
     elif posture == "A1" or smart_valid or qhp_valid:
         status = "metadata_qhp"
@@ -205,6 +205,38 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                             "payer_list_sha256": availity_hub.get("payer_list_sha256"),
                         }
                     )
+        onyx_hub = next((h for h in hubs_snap.get("hubs", []) if h.get("hub_id") == "onyx-safhir"), None)
+        if onyx_hub:
+            onyx_merged: dict[str, dict[str, Any]] = {}
+            for op in onyx_hub.get("payers", []):
+                mpid = op.get("matched_payer_id")
+                if not mpid:
+                    continue
+                cur = onyx_merged.get(mpid)
+                if cur is None:
+                    onyx_merged[mpid] = {
+                        "hub_id": "onyx-safhir",
+                        "hub_name": onyx_hub.get("hub_name"),
+                        "raw_payer_name": op.get("raw_payer_name"),
+                        "prior_auth": bool(op.get("prior_auth")),
+                        "um_vendor": bool(op.get("um_vendor")),
+                        "provider_access": bool(op.get("provider_access")),
+                        "payer_to_payer": bool(op.get("payer_to_payer")),
+                        "production_gateway_url": onyx_hub.get("production_gateway_url"),
+                        "go_live_banner": onyx_hub.get("go_live_banner"),
+                        "payer_list_url": onyx_hub.get("payer_list_url"),
+                        "portal_url": onyx_hub.get("portal_url"),
+                        "scraped_at_utc": onyx_hub.get("scraped_at_utc"),
+                        "payer_list_sha256": onyx_hub.get("payer_list_sha256"),
+                    }
+                else:
+                    cur["prior_auth"] = cur["prior_auth"] or bool(op.get("prior_auth"))
+                    cur["um_vendor"] = cur["um_vendor"] or bool(op.get("um_vendor"))
+                    cur["provider_access"] = cur["provider_access"] or bool(op.get("provider_access"))
+                    cur["payer_to_payer"] = cur["payer_to_payer"] or bool(op.get("payer_to_payer"))
+            for mpid, rec in onyx_merged.items():
+                hubs_by_payer.setdefault(mpid, []).append(rec)
+
         ea_cohort = hubs_snap.get("cms_early_adopter_cohort") or {}
         for ea in ea_cohort.get("payers") or []:
             if ea.get("payer_id"):
@@ -261,6 +293,9 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                     "av_pa": o["availity_prior_auth"],
                     "av_prv": o["availity_provider_access"],
                     "av_p2p": o["availity_payer_to_payer"],
+                    "ox_pa": bool(o.get("onyx_prior_auth")),
+                    "ox_prv": bool(o.get("onyx_provider_access")),
+                    "ox_p2p": bool(o.get("onyx_payer_to_payer")),
                     "ea": o["cms_early_adopter"],
                     "ehr": o["live_ehr_signal"],
                     "sig": o["external_signal_label"],

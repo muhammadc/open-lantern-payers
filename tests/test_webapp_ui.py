@@ -65,11 +65,11 @@ def run_ui_verification() -> None:
             bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert bg_light == "rgb(250, 250, 250)", f"Expected #FAFAFA light canvas, got {bg_light}"
 
-            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (24/100)
+            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (29/100)
             kpi_count = page.locator("#hero-kpi-strip .kpi-card-btn").count()
             assert kpi_count == 4, f"Expected 4 clickable hero KPI cards, got {kpi_count}"
             hub_kpi = page.locator("#hero-kpi-strip [data-kpi-id='hub-announced'] .kpi-value").inner_text()
-            assert hub_kpi == "24/100", f"Expected 24/100 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
+            assert hub_kpi == "29/100", f"Expected 29/100 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
 
             # Assert Market Lookup map sits directly under Regulatory Timeline (and above Telemetry Snapshot)
             section_order = page.evaluate(
@@ -136,6 +136,7 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(140)
             hub_meta_txt = page.locator("#overview-hub-meta").inner_text()
             assert "https://api.availity.com" in hub_meta_txt and "To be determined" in hub_meta_txt
+            assert "https://developer.safhir.io/portal" in hub_meta_txt, "Expected OnyxOS/Safhir portal in Intermediary Hubs"
             assert page.locator("#overview-hub-partners .hub-partner-card").count() == 9
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_hubs_tab.png"), full_page=False)
 
@@ -268,7 +269,7 @@ def run_ui_verification() -> None:
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == 100
             assert page.locator("#epa-matrix-tbody .score-num").count() == 100, "Expected 0-100 Score column on All Payers"
             page.click("#chip-epa-hub")
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 24, "Expected 24 Hub / EHR / Early Adopter payers"
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 29, "Expected 29 Hub / EHR / Early Adopter payers"
             page.click("#chip-epa-all")
             # Verify Watchlist bar & chip on All Payers view (1 item already pinned from WA state table)
             assert page.locator("#payers-watchlist-bar").is_visible(), "Expected Watchlist bar visible on All Payers"

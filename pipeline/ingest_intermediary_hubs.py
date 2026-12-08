@@ -33,6 +33,10 @@ AVAILITY_OVERVIEW_PAGE = (
     "overview/c_overview.html"
 )
 
+ONYX_SAFHIR_PROVIDERS_URL = "https://developer.safhir.io/portal/data-providers/list"
+ONYX_SAFHIR_PORTAL_URL = "https://developer.safhir.io/portal/"
+ONYX_SAFHIR_DOCS_URL = "https://docs.safhir.io/safhir_api_documentation.html"
+
 # Deterministic alias map from Availity CMS-0057-F Payer List names -> Open Lantern payer_id
 AVAILITY_NAME_TO_PAYER_ID: dict[str, str] = {
     "bcbs idaho": "bcbs-idaho",
@@ -58,6 +62,60 @@ AVAILITY_NAME_TO_PAYER_ID: dict[str, str] = {
     "oscar": "oscar-health",
     "premera": "premera-bc",
     "trillium": "trillium-health-resources",
+}
+
+# Deterministic alias map from OnyxOS / Safhir production active rows -> Open Lantern payer_id
+ONYX_NAME_TO_PAYER_ID: dict[str, str] = {
+    "wellmark": "wellmark-bcbs",
+    "emergient wyoming blue": "bcbs-wyoming",
+    "emergient north dakota": "bcbs-north-dakota",
+    "harvard pilgrim health care": "point32health",
+    "tufts health plan": "point32health",
+    "chgsd": "community-health-group-ca",
+    "neighborhood health plan of rhode island": "nhpri",
+    "scan health": "scan-group",
+    "medstar": "medstar-family-choice",
+    "cambia health solutions": "regence",
+    "blue cross blue shield of michigan": "bcbs-mi",
+    "bcbsma": "bcbs-ma",
+    "blue cross blue shield alabama": "bcbs-al",
+    "bluecross blueshield of louisiana": "bcbs-la",
+    "bluecross blueshield of louisiana medicare advantage": "bcbs-la",
+    "bluecross blueshield of nebraska": "bcbs-nebraska",
+    "blue cross idaho": "bcbs-idaho",
+    "bluecross blueshield of vermont": "bcbs-vermont",
+    "community first health plan": "community-first-health-plans",
+}
+
+# Deterministic map from OnyxOS / Safhir State Medicaid agency rows -> universe org_id
+ONYX_STATE_TO_FFS_ORG_ID: dict[str, str] = {
+    "state of alaska": "medicaid-ffs-ak",
+    "state of arkansas": "medicaid-ffs-ar",
+    "state of colorado": "medicaid-ffs-co",
+    "connecticut": "medicaid-ffs-ct",
+    "ct dss": "medicaid-ffs-ct",
+    "state of delaware": "medicaid-ffs-de",
+    "state of georgia": "medicaid-ffs-ga",
+    "idaho": "medicaid-ffs-id",
+    "state of indiana": "medicaid-ffs-in",
+    "state of iowa": "medicaid-ffs-ia",
+    "state of kansas": "medicaid-ffs-ks",
+    "state of kentucky": "medicaid-ffs-ky",
+    "state of louisiana": "medicaid-ffs-la",
+    "state of maine": "medicaid-ffs-me",
+    "maryland medicaid": "medicaid-ffs-md",
+    "state of massachusetts": "medicaid-ffs-ma",
+    "mississippi division of medicaid": "medicaid-ffs-ms",
+    "state of nevada": "medicaid-ffs-nv",
+    "state of new york": "medicaid-ffs-ny",
+    "state of ohio": "medicaid-ffs-oh",
+    "state of oklahoma": "medicaid-ffs-ok",
+    "state of oregon": "medicaid-ffs-or",
+    "state of pennsylvania": "medicaid-ffs-pa",
+    "state of rhode island": "medicaid-ffs-ri",
+    "state of vermont": "medicaid-ffs-vt",
+    "state of west virginia": "medicaid-ffs-wv",
+    "state of wisconsin": "medicaid-ffs-wi",
 }
 
 
@@ -206,6 +264,94 @@ def scrape_availity(client: httpx.Client, known_payers: dict[str, str]) -> dict[
     }
 
 
+def scrape_onyx_safhir(client: httpx.Client, known_payers: dict[str, str]) -> dict[str, Any]:
+    """Fetch OnyxOS / Safhir live Data Providers directory and parse production active CMS-0057-F APIs."""
+    t0 = time.monotonic()
+    resp = client.get(ONYX_SAFHIR_PROVIDERS_URL)
+    lat = int((time.monotonic() - t0) * 1000)
+    resp.raise_for_status()
+    meta = write_artifact_with_meta(
+        RAW_HUBS_DIR / "onyx_safhir_data_providers.html",
+        resp.content,
+        source_url=ONYX_SAFHIR_PROVIDERS_URL,
+        http_status=resp.status_code,
+        latency_ms=lat,
+        content_type=resp.headers.get("content-type"),
+        notes="Live scrape of OnyxOS / Safhir public Data Providers roster (CMS-0057-F PAA/P2P/PVA/ePA/UMV).",
+    )
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    payers_parsed: list[dict[str, Any]] = []
+    seen_names: set[str] = set()
+    test_rx = re.compile(r"\b(test|stg|stage|sandbox|dmdh)\b", re.I)
+
+    for tr in soup.find_all("tr")[1:]:
+        cells = [td.get_text(" ", strip=True) for td in tr.find_all(["th", "td"])]
+        if len(cells) < 3:
+            continue
+        raw_name, apps_str, status_str = cells[0], cells[1], cells[2].strip().lower()
+        if status_str != "active" or test_rx.search(raw_name):
+            continue
+        norm = _norm_name(raw_name)
+        if not norm or norm in seen_names:
+            continue
+        seen_names.add(norm)
+
+        apps_low = apps_str.lower()
+        prior_auth = "electronic prior authorization" in apps_low or "(epa)" in apps_low
+        um_vendor = "um vendor" in apps_low or "(umv)" in apps_low
+        provider_access = "provider access" in apps_low or "(pva)" in apps_low
+        payer_to_payer = "payer-to-payer" in apps_low or "(p2p)" in apps_low
+        patient_access = "patient access" in apps_low or "(paa)" in apps_low
+
+        matched_pid = ONYX_NAME_TO_PAYER_ID.get(norm)
+        matched_ffs_org = ONYX_STATE_TO_FFS_ORG_ID.get(norm)
+
+        payers_parsed.append(
+            {
+                "raw_payer_name": raw_name,
+                "matched_payer_id": matched_pid,
+                "matched_display_name": known_payers.get(matched_pid) if matched_pid else None,
+                "matched_org_id": matched_ffs_org,
+                "prior_auth": prior_auth,
+                "um_vendor": um_vendor,
+                "provider_access": provider_access,
+                "payer_to_payer": payer_to_payer,
+                "patient_access": patient_access,
+            }
+        )
+
+    payers_parsed.sort(key=lambda x: (0 if x["prior_auth"] else 1, x["raw_payer_name"].lower()))
+
+    return {
+        "hub_id": "onyx-safhir",
+        "hub_name": "OnyxOS / Safhir Registration Portal (Onyx Technology)",
+        "hub_type": "Multi-Payer & State Medicaid FHIR API Platform",
+        "visibility_posture": "Open Public Data-Providers Roster (OAuth 2.0 / JWKS Onboarding)",
+        "scraped_at_utc": utc_now_iso(),
+        "payer_list_url": ONYX_SAFHIR_PROVIDERS_URL,
+        "portal_url": ONYX_SAFHIR_PORTAL_URL,
+        "docs_url": ONYX_SAFHIR_DOCS_URL,
+        "production_gateway_url": "https://developer.safhir.io/portal/",
+        "go_live_banner": (
+            "Live production active organizations listed on OnyxOS / Safhir (TEST/STG/Sandbox and inactive rows excluded). "
+            "Requires OAuth 2.0 / JWKS app registration and per-payer approval."
+        ),
+        "payer_list_sha256": meta.sha256,
+        "summary": {
+            "total_listed_payers": len(payers_parsed),
+            "prior_auth_count": sum(1 for p in payers_parsed if p["prior_auth"]),
+            "um_vendor_count": sum(1 for p in payers_parsed if p["um_vendor"]),
+            "provider_access_count": sum(1 for p in payers_parsed if p["provider_access"]),
+            "payer_to_payer_count": sum(1 for p in payers_parsed if p["payer_to_payer"]),
+            "matched_deep_audited_payers": len({p["matched_payer_id"] for p in payers_parsed if p["matched_payer_id"]}),
+            "matched_deep_audited_epa": len({p["matched_payer_id"] for p in payers_parsed if p["matched_payer_id"] and p["prior_auth"]}),
+            "matched_medicaid_ffs_epa": len({p["matched_org_id"] for p in payers_parsed if p["matched_org_id"] and p["prior_auth"]}),
+        },
+        "payers": payers_parsed,
+    }
+
+
 def ingest_all_hubs() -> dict[str, Any]:
     RAW_HUBS_DIR.mkdir(parents=True, exist_ok=True)
     known_payers = {p.payer_id: p.display_name for p in load_payers()}
@@ -213,10 +359,11 @@ def ingest_all_hubs() -> dict[str, Any]:
 
     with httpx.Client(headers=headers, follow_redirects=True, timeout=25.0) as client:
         availity = scrape_availity(client, known_payers)
+        onyx_safhir = scrape_onyx_safhir(client, known_payers)
 
     snapshot = {
         "generated_at_utc": utc_now_iso(),
-        "hubs": [availity],
+        "hubs": [availity, onyx_safhir],
         "partner_gated_intermediaries": [
             {
                 "hub_id": "bcbsa-hub",
@@ -325,11 +472,11 @@ def ingest_all_hubs() -> dict[str, Any]:
     write_artifact_with_meta(
         out_path,
         (json.dumps(snapshot, indent=2) + "\n").encode("utf-8"),
-        source_url=AVAILITY_PAYER_LIST_URL,
+        source_url=f"{AVAILITY_PAYER_LIST_URL} + {ONYX_SAFHIR_PROVIDERS_URL}",
         http_status=200,
         latency_ms=0,
         content_type="application/json",
-        notes="Normalized multi-hub CMS-0057-F intermediary gateway snapshot (Availity)",
+        notes="Normalized multi-hub CMS-0057-F intermediary gateway snapshot (Availity + OnyxOS/Safhir)",
     )
     print(
         f"[hubs] Availity scraped: {availity['summary']['total_listed_payers']} payers "
@@ -337,6 +484,12 @@ def ingest_all_hubs() -> dict[str, Any]:
         f"{availity['summary']['provider_access_count']} Provider Access, "
         f"{availity['summary']['payer_to_payer_count']} P2P) · Guide v{availity['companion_guide_version']} · "
         f"Prod IP: {availity['production_ip_status']}"
+    )
+    print(
+        f"[hubs] OnyxOS/Safhir scraped: {onyx_safhir['summary']['total_listed_payers']} prod active orgs "
+        f"({onyx_safhir['summary']['prior_auth_count']} ePA, "
+        f"{onyx_safhir['summary']['matched_deep_audited_epa']} deep-audited ePA, "
+        f"{onyx_safhir['summary']['matched_medicaid_ffs_epa']} Medicaid FFS ePA)"
     )
     return snapshot
 

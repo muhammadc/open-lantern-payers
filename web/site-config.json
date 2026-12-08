@@ -30,7 +30,7 @@
     {
       "id": "hub-announced",
       "label": "Hub / EHR / Early Adopter",
-      "context": "Plans on Availity's PA hub, live EHR CRD/PAS rollouts, or CMS Early Adopter roster (no open portal spec)."
+      "context": "Plans on Availity or OnyxOS/Safhir PA hubs, live EHR CRD/PAS rollouts, or CMS Early Adopter roster (no open portal spec)."
     },
     {
       "id": "cpt-lists",
@@ -52,7 +52,7 @@
     },
     "overviewViz": {
       "headline": "Public portal specs lag behind while clearinghouse hubs and EHR rollouts advance",
-      "sub": "Toggle between CMS-0057-F ePA readiness tiers, live-scraped Availity & partner-gated intermediary hubs, and live FHIR Plan-Net directory probes."
+      "sub": "Toggle between CMS-0057-F ePA readiness tiers, live-scraped Availity & OnyxOS/Safhir plus partner-gated intermediary hubs, and live FHIR Plan-Net directory probes."
     },
     "topPayers": {
       "headline": "Major national payers rely on portals, hubs, and delegated UM vendors today",
@@ -126,7 +126,7 @@
       { "code": "A1", "label": "Metadata Only", "desc": "Public /metadata HTTP 200, while unauthenticated resource search returns 401/404/5xx." },
       { "code": "A0", "label": "Gated / Unavail", "desc": "Requires portal registration, OAuth2/API key, or returns HTTP 500/503." }
     ],
-    "duckdbSql": "-- Top regulated payers lacking public FHIR ePA portal specs\nSELECT display_name, regulated_enrollment, open_lantern_score,\n       availity_prior_auth, live_ehr_signal, delegated_um_carveouts\nFROM read_csv('data/exports/epa_readiness_100_payers.csv')\nWHERE disclosure_tier != 'fhir_documented'\nORDER BY regulated_enrollment DESC\nLIMIT 20;\n\n-- Full 477-org CMS-0057-F universe: Availity PA Hub & Early Adopter coverage\nSELECT audit_tier,\n       COUNT(*) AS orgs,\n       SUM(regulated_enrollment) AS regulated_lives,\n       SUM(CASE WHEN availity_prior_auth THEN 1 ELSE 0 END) AS availity_pa_orgs\nFROM read_parquet('data/exports/cms_0057_payer_universe.parquet')\nGROUP BY audit_tier;"
+    "duckdbSql": "-- Top regulated payers lacking public FHIR ePA portal specs\nSELECT display_name, regulated_enrollment, open_lantern_score,\n       availity_prior_auth, live_ehr_signal, delegated_um_carveouts\nFROM read_csv('data/exports/epa_readiness_100_payers.csv')\nWHERE disclosure_tier != 'fhir_documented'\nORDER BY regulated_enrollment DESC\nLIMIT 20;\n\n-- Full 477-org CMS-0057-F universe: Availity & OnyxOS/Safhir PA Hub coverage\nSELECT audit_tier,\n       COUNT(*) AS orgs,\n       SUM(regulated_enrollment) AS regulated_lives,\n       SUM(CASE WHEN availity_prior_auth THEN 1 ELSE 0 END) AS availity_pa_orgs,\n       SUM(CASE WHEN onyx_prior_auth THEN 1 ELSE 0 END) AS onyx_pa_orgs\nFROM read_parquet('data/exports/cms_0057_payer_universe.parquet')\nGROUP BY audit_tier;"
   },
   "usStates": [
     ["AK", "Alaska", 1, 1], ["ME", "Maine", 12, 1],
