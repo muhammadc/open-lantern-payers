@@ -2038,6 +2038,36 @@ body[data-theme="dark"] .surface-card {
   color: var(--ink);
 }
 
+.th-info-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin-left: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong, var(--border));
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: 0;
+  vertical-align: middle;
+  cursor: help;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.th-info-tip:hover,
+.th-info-tip:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft, var(--surface));
+  outline: none;
+}
+
 .pipeline-steps-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

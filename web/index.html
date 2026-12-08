@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
   <script>
     (function () {
       var saved = null;
@@ -155,7 +155,7 @@
         <div class="container">
           <div class="section-header">
             <p class="section-eyebrow">Market Lookup</p>
-            <h2 id="find-payer-heading">Check which health plans operate in your state and where delegated UM applies</h2>
+            <h2 id="find-payer-heading">Check which health plans operate in your state and where delegated UM (specialty PA vendors) applies</h2>
             <p class="section-lead">
               Search by plan name, card brand, or UM vendor, or pick a state on the map to see active local and national payers.
             </p>
@@ -321,7 +321,7 @@
                   <th>Health Plan</th>
                   <th>Portal ePA</th>
                   <th>FHIR Scope</th>
-                  <th>Delegated UM</th>
+                  <th>Delegated UM <span class="th-info-tip" tabindex="0" title="Delegated Utilization Management: third-party specialty prior-auth vendors (e.g., EviCore, Carelon, Evolent) handling radiology, cardiology, oncology, or MSK auths outside the payer's main portal/API." aria-label="Delegated Utilization Management: third-party specialty prior-auth vendors">?</span></th>
                   <th>Plan-Net</th>
                   <th class="num">Score</th>
                   <th class="num">Watchlist</th>
@@ -399,7 +399,7 @@
                 <button type="button" class="seg-btn" data-epa-tier="fhir_documented">FHIR ePA Docs</button>
                 <button type="button" class="seg-btn" data-epa-tier="preview_documented">Preview</button>
                 <button type="button" class="seg-btn" data-epa-tier="hub_announced" id="chip-epa-hub">Hub / EHR Signal</button>
-                <button type="button" class="seg-btn" data-epa-tier="delegated_only">Delegated UM</button>
+                <button type="button" class="seg-btn" data-epa-tier="delegated_only" title="Plans routing specialty prior auths through third-party UM vendors (EviCore, Carelon, Evolent) without public FHIR ePA specs">Delegated UM</button>
                 <button type="button" class="seg-btn" data-epa-tier="undisclosed">Undisclosed</button>
                 <button type="button" class="seg-btn" data-epa-tier="watchlist" id="chip-epa-watchlist">Watchlist (0)</button>
               </div>
@@ -440,7 +440,7 @@
                     <th><button type="button" class="sort-btn" data-sort-col="name">Health Plan <span class="sort-ind"></span></button></th>
                     <th><button type="button" class="sort-btn" data-sort-col="epa">Portal ePA <span class="sort-ind"></span></button></th>
                     <th>FHIR Scope</th>
-                    <th>Delegated UM</th>
+                    <th>Delegated UM <span class="th-info-tip" tabindex="0" title="Delegated Utilization Management: third-party specialty prior-auth vendors (e.g., EviCore, Carelon, Evolent) handling radiology, cardiology, oncology, or MSK auths outside the payer's main portal/API." aria-label="Delegated Utilization Management: third-party specialty prior-auth vendors">?</span></th>
                     <th><button type="button" class="sort-btn" data-sort-col="posture">Plan-Net <span class="sort-ind"></span></button></th>
                     <th class="num"><button type="button" class="sort-btn sort-num" data-sort-col="score">Score <span class="sort-ind"></span></button></th>
                     <th class="num">Watchlist</th>
@@ -582,8 +582,8 @@
             <!-- DRAWER 2: INTERMEDIARY HUBS & DELEGATED UM LANDSCAPE -->
             <details class="disclosure-panel" id="research-hubs-um-drawer" open>
               <summary>
-                <span class="disclosure-title">Intermediary Hubs &amp; Delegated UM Vendor Landscape</span>
-                <span class="disclosure-hint" id="hubs-um-hint">Availity · Partner Hubs · UM Carve-Outs</span>
+                <span class="disclosure-title">Intermediary Hubs &amp; Delegated UM (Specialty PA Vendors)</span>
+                <span class="disclosure-hint" id="hubs-um-hint">Availity · Partner Hubs · Specialty PA Vendors</span>
               </summary>
               <div class="disclosure-body">
                 <p class="disclosure-lead">
@@ -591,8 +591,8 @@
                 </p>
                 <div id="research-hubs-landscape"></div>
                 <div class="spaced-top-md">
-                  <h3 class="sub-section-title">Delegated UM Carve-Out Vendors Across 100 Deep-Audited Health Plans</h3>
-                  <p class="muted-caption">Click any vendor card to filter the All Payers ledger to plans documenting that carve-out.</p>
+                  <h3 class="sub-section-title">Delegated UM (Specialty PA Carve-Out) Vendors Across 100 Deep-Audited Health Plans</h3>
+                  <p class="muted-caption">Third-party utilization management vendors handling specialty prior auths (radiology, cardiology, oncology, MSK) outside a payer's main portal. Click any vendor card to filter All Payers.</p>
                   <div class="um-vendor-grid spaced-top-sm" id="research-um-grid"></div>
                 </div>
               </div>
@@ -724,6 +724,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=33" defer></script>
+  <script src="app.js?v=34" defer></script>
 </body>
 </html>

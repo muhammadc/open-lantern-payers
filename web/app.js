@@ -1308,7 +1308,7 @@
       </details>
 
       <details class="drawer-section" open>
-        <summary><span>3. Delegated UM Carve-Outs &amp; Verification Notes</span><span class="disclosure-hint">Routing Risk</span></summary>
+        <summary><span>3. Delegated UM (Specialty PA Vendors) &amp; Verification Notes</span><span class="disclosure-hint">Routing Risk</span></summary>
         <div class="drawer-section-body">
           <div style="margin-bottom:10px">${umTagsHtml(epa)}</div>
           <p class="dossier-notes" style="margin-top:0">${esc(epa.delegated_um_carveouts || "Undisclosed in public FHIR docs.")}</p>
@@ -1988,7 +1988,7 @@
                 <tr class="clickable" data-payer-row="${esc(p.payer_id)}">
                   <td>
                     <div class="payer-name-cell">${esc(p.display_name)} ${tag}</div>
-                    ${umShort ? `<div class="payer-seg-sub">UM: ${esc(umShort)}</div>` : ""}
+                    ${umShort ? `<div class="payer-seg-sub" title="Delegated Utilization Management (specialty prior-auth vendors)">PA Vendors: ${esc(umShort)}</div>` : ""}
                     ${hubSub}
                   </td>
                   <td>${wfMiniStrip(wf)}</td>
@@ -2153,7 +2153,7 @@
               <th>Tracked Health Plan</th>
               <th>CMS-0057-F Workflows</th>
               <th>FHIR Scope</th>
-              <th>Delegated UM</th>
+              <th>Delegated UM <span class="th-info-tip" tabindex="0" title="Delegated Utilization Management: third-party specialty prior-auth vendors (e.g., EviCore, Carelon, Evolent) handling radiology, cardiology, oncology, or MSK auths outside the payer's main portal/API." aria-label="Delegated Utilization Management: third-party specialty prior-auth vendors">?</span></th>
               <th>Plan-Net</th>
               <th class="num">Remove</th>
             </tr>
