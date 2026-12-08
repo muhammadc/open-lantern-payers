@@ -2902,39 +2902,59 @@
     const pipeEl = $("#methodology-pipeline");
     if (pipeEl) {
       pipeEl.innerHTML = `
-        <h4>How the Automated Search &amp; Recording Pipeline Works</h4>
+        <h4>How Data Is Collected, Classified &amp; Recorded</h4>
         <p class="muted-caption" style="margin:0">
-          Every figure on Open Lantern for Payers comes from automated, reproducible Python scripts running on a weekly GitHub Actions schedule (Mondays 06:00 UTC) with zero manual overrides and zero PHI.
+          Open Lantern for Payers collects primary-source public data via automated, open-source Python scripts running every Monday at 06:00 UTC on GitHub Actions. No private login credentials, NDA-gated specs, or PHI are ever used.
         </p>
+
+        <div class="methodology-sources-grid">
+          <div class="methodology-source-box">
+            <h5>1. Primary Data Sources Collected</h5>
+            <ul class="clean-list">
+              <li><strong>Federal Registries:</strong> CMS Medicare Advantage contract enrollment, Medicaid.gov MCO enrollment, 56 State/Territory Medicaid FFS agencies, CMS's State Medicaid Agency (SMA) Endpoint Directory (37 live SMA FHIR URLs), and PY2027 FFM QHP machine-readable index files (477 regulated parent orgs &amp; 1,672+ plan aliases).</li>
+              <li><strong>Live Unauthenticated FHIR Probes:</strong> Direct weekly HTTP/FHIR requests (<code>OpenLanternPayers/1.0</code> User-Agent) against 100 major health plans' <code>/metadata</code> CapabilityStatements, unauthenticated Plan-Net searches, pagination links, and <code>/.well-known/smart-configuration</code> discovery endpoints.</li>
+              <li><strong>Developer Portals &amp; Intermediary Hubs:</strong> Automated HTML text capture of all 100 public developer portals, weekly live scraping of Availity's public CMS-0057-F Payer List and Companion Guide (<code>api.availity.com</code>), the CMS Health Tech Ecosystem ePA Early Adopter cohort, and verified bilateral EHR launches &amp; public provider bulletins.</li>
+            </ul>
+          </div>
+          <div class="methodology-source-box">
+            <h5>2. Why a "Live" Payer May Not Count Under "Open Portal Specs"</h5>
+            <ul class="clean-list">
+              <li><strong>Public Portal FHIR ePA Specs (e.g., CareSource, Blue Cross NC):</strong> Reserved strictly for payers publishing verifiable Da Vinci CRD, DTR, or PAS technical documentation directly on their own public developer portal without requiring partner credentials.</li>
+              <li><strong>Hub / EHR / Early Adopter (e.g., Humana, Cambia/Regence, UHC, Aetna, HCSC, Horizon):</strong> Tracks plans with confirmed live bilateral EHR deployments (such as Humana + athenahealth/Availity, or UHC/Aetna/Network Health on Epic CRD), Availity CMS-0057-F PA Hub listings (such as Cambia/Regence, which still carries Availity's rolling H1 2027 go-live banner), or CMS Early Adopter pledges where standalone open specs are not published on the payer's own portal.</li>
+              <li><strong>Strict Guardrails:</strong> Partner-gated portals behind logins are never crawled with credentials; legacy EDI X12 278 clearinghouse payer lists (Waystar, Experian Health, TriZetto, SSI, Inovalon) are cataloged separately and never counted toward CMS-0057-F FHIR scores; undocumented capabilities remain <em>Undisclosed Publicly</em> until a verifiable public URL is published or submitted via <em>Correct the Record</em>.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="pipeline-steps-grid">
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 01 · Federal Universe</div>
             <h5>CMS Registry Assembly</h5>
-            <p>Downloads CMS Medicare Advantage enrollment, Medicaid.gov MCO enrollment, 56 State Medicaid FFS agencies, CMS's State Medicaid Agency (SMA) Endpoint Directory, and PY2027 FFM QHP machine-readable URLs into 477 parent orgs and 1,672+ plan aliases.</p>
+            <p>Ingests CMS MA enrollment, Medicaid.gov MCO enrollment, 56 Medicaid FFS agencies, CMS's SMA Endpoint Directory, and PY2027 QHP machine-readable URLs into 477 parent orgs and 1,672+ plan aliases.</p>
             <span class="pipeline-step-script">build_payer_universe.py</span>
           </div>
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 02 · Live FHIR Probes</div>
             <h5>Unauthenticated Endpoint Testing</h5>
-            <p>Sends concurrency-bounded async HTTP/FHIR requests (<code>OpenLanternPayers/1.0</code> User-Agent) to <code>/metadata</code>, live Plan-Net search &amp; pagination, <code>/.well-known/smart-configuration</code>, 37 SMA endpoints, and QHP JSON indexes. Captures HTTP status, latency (ms), FHIR R4 version, and resource count.</p>
+            <p>Runs concurrency-bounded async HTTP/FHIR probes against <code>/metadata</code>, live Plan-Net search &amp; pagination, <code>/.well-known/smart-configuration</code>, 37 SMA endpoints, and QHP JSON indexes, recording HTTP status, latency (ms), FHIR R4 version, and resource count.</p>
             <span class="pipeline-step-script">probe_plannet.py · probe_universe_endpoints.py</span>
           </div>
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 03 · Clearinghouse Hubs</div>
             <h5>Intermediary &amp; Hub Scraping</h5>
-            <p>Scrapes Availity's live CMS-0057-F Payer List and Companion Guide gateway URLs (<code>api.availity.com</code>, Production IP status), matches payers to the 477-org registry, and catalogs 9 partner-gated hubs and legacy EDI 278 clearinghouses separately without inflating FHIR scores.</p>
+            <p>Scrapes Availity's live CMS-0057-F Payer List and Companion Guide gateway URLs, links listed plans to the 477-org registry, and catalogs 9 partner-gated hubs and legacy EDI 278 clearinghouses separately.</p>
             <span class="pipeline-step-script">ingest_intermediary_hubs.py</span>
           </div>
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 04 · Portal Audits</div>
             <h5>SHA-256 Diff-Cached Text Scan</h5>
-            <p>Fetches all 100 developer portals, extracts visible HTML text, and hashes normalized content into <code>portal_hash_cache.json</code> to skip unchanged pages. Runs deterministic regex screening for CRD, DTR, PAS, <code>Claim/$submit</code>, hubs, and delegated UM vendors; anything not explicitly published stays <em>Undisclosed Publicly</em>.</p>
+            <p>Fetches all 100 developer portals, strips HTML to visible text, hashes normalized content into <code>portal_hash_cache.json</code> to skip unchanged pages, and runs deterministic regex screening for CRD, DTR, PAS, <code>Claim/$submit</code>, hubs, and delegated UM vendors.</p>
             <span class="pipeline-step-script">audit_payer_portals.py</span>
           </div>
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 05 · Cryptographic Log</div>
             <h5>SHA-256 Sidecars &amp; History</h5>
-            <p>Every raw response, HTML scrape, and dataset export is written with a <code>.meta.json</code> sidecar recording source URL, UTC timestamp, HTTP status, byte size, and SHA-256 hash. Longitudinal changes append to <code>probe_timeseries.jsonl</code> and publish via GitHub Pages.</p>
+            <p>Writes a <code>.meta.json</code> sidecar (source URL, UTC timestamp, HTTP status, byte size, SHA-256 digest) for every raw probe and export, appends weekly deltas to <code>probe_timeseries.jsonl</code>, and deploys via GitHub Pages.</p>
             <span class="pipeline-step-script">refresh_web_dataset.py · weekly_probe.yml</span>
           </div>
         </div>

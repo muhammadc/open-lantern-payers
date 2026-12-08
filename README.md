@@ -22,7 +22,7 @@ Open Lantern for Payers brings ONC Lantern's public telemetry model to US health
 
 ---
 
-## Live Telemetry Snapshot (`2026-12-06 UTC`)
+## Live Telemetry Snapshot (`2026-12-07 UTC`)
 
 ### CMS-0057-F ePA Readiness & Live FHIR Telemetry (`100` Deep-Audited Health Plans)
 
@@ -30,11 +30,11 @@ Open Lantern for Payers brings ONC Lantern's public telemetry model to US health
 | --- | ---: |
 | **Deep-Audited US Health Plans** | **100** (`98.5M` regulated lives · `87.8%` of US MA + Medicaid MCO enrollment) |
 | **Full CMS-0057-F Regulated Universe** | **477** parent organizations · **1,672** plan/brand aliases · **56** State Medicaid FFS agencies |
-| **Public Developer Portal FHIR ePA Specs (CRD/DTR/PAS)** | **2 / 100** (`CareSource`, `Humana`) |
-| **Hub / EHR / CMS Early Adopter Signals (No Open Portal Spec)** | **24 / 100** (Availity PA Hub, live EHR CRD/PAS rollouts incl. Network Health, CMS Early Adopters) |
+| **Public Developer Portal FHIR ePA Specs (CRD/DTR/PAS)** | **2 / 100** (`CareSource`, `Blue Cross NC`) |
+| **Hub / EHR / CMS Early Adopter Signals (No Open Portal Spec)** | **24 / 100** (Availity PA Hub incl. Cambia/Regence & HCSC, live EHR rollouts incl. Humana, UHC, Aetna & Network Health, CMS Early Adopters) |
 | **Tracked Clearinghouses & Multi-Payer Hubs** | **10** (`1` open FHIR PA roster on Availity + `9` partner-gated hubs & legacy EDI 278 clearinghouses) |
 | **Machine-Readable FHIR CPT / Prior-Auth Procedure Lists** | **0 / 100** |
-| **Open Unauthenticated FHIR Plan-Net APIs (`A3` + `A2`)** | **16 / 100** (`13` A3 Open Anonymous · `3` A2 Open w/ Quirk · `7` A1 Metadata Only · `77` A0 Gated/Unavail) |
+| **Open Unauthenticated FHIR Plan-Net APIs (`A3` + `A2`)** | **17 / 100** (`14` A3 Open Anonymous · `3` A2 Open w/ Quirk · `6` A1 Metadata Only · `77` A0 Gated/Unavail) |
 | **Live Universe Probes (Deep SMART + 37 SMAs + QHP MR)** | **172** organizations probed independently (`11/37` SMA valid FHIR CapabilityStatements) |
 
 ---
