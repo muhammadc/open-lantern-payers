@@ -114,7 +114,11 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(100)
             page.click("#hero-kpi-strip [data-kpi-id='open-plannet']")
             page.wait_for_timeout(120)
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 16, "Expected 16 filtered Open Plan-Net payers"
+            import json
+            expected_open = json.loads((WEB_DIR / "data" / "dataset.json").read_text(encoding="utf-8"))["headline"]["open_data_payers"]
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == expected_open, (
+                f"Expected {expected_open} filtered Open Plan-Net payers"
+            )
             # Reset filters and return to readiness view
             page.select_option("#posture-select", "ALL")
             page.click("#chip-epa-all")

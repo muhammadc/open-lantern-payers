@@ -422,7 +422,7 @@
       beaconEl.innerHTML = `
         <div class="hero-beacon-card">
           <div class="beacon-head">
-            <span class="beacon-eyebrow">LIVE TELEMETRY BEACON</span>
+            <span class="beacon-eyebrow">PAYER ePA READINESS BEACON</span>
             <span class="beacon-badge">${esc(String(deepSharePct))}% US Regulated Lives</span>
           </div>
           <div class="beacon-stage">
