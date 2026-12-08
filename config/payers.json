@@ -749,12 +749,12 @@
       "Commercial",
       "ACA QHP"
     ],
-    "developer_portal_url": "https://www.regence.com/developer",
-    "plannet_base_url": null,
+    "developer_portal_url": "https://www.regence.com/for-developers",
+    "plannet_base_url": "https://providers.regence.com/api/provider-fhir-service/v1/fhir",
     "bulk_publish_url": null,
-    "smoke_query": null,
+    "smoke_query": "Practitioner?_count=2",
     "county_adapter": null,
-    "access_notes": "Cambia Health Solutions regional BCBS plans (OR, WA, ID, UT); developer portal registration required."
+    "access_notes": "Cambia Health Solutions regional BCBS plans (OR, WA, ID, UT). /metadata is open HTTP 200 (Healthsparq HAPI FHIR); live Plan-Net search returns 1.57M+ Practitioners using a free unauthenticated 15-min Subject-Token from providers.regence.com/api/healthsparq-public-login-service/v1/token. Patient/Provider/P2P APIs run on OnyxOS/Safhir (developer.safhir.io); ePA is listed via Availity All-3 Hub."
   },
   {
     "payer_id": "bcbs-az",
