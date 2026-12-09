@@ -75,23 +75,45 @@
     return `<span class="badge ${cls}">${esc(code)}</span>`;
   }
 
-  function buildCorrectRecordUrl(payer) {
+  function buildCorrectRecordUrl(target, overrides = null) {
     const slug = (state.data && state.data.repo_slug) || "muhammadc/open-lantern-payers";
     const base = `https://github.com/${slug}/issues/new`;
     const params = new URLSearchParams({
       template: "correct-the-record.yml",
       labels: "correct-the-record,triage",
     });
-    if (payer) {
-      params.set("title", `[Correct the Record]: ${payer.display_name} (${payer.payer_id})`);
-      params.set("payer_or_npi", payer.payer_id);
-      if (payer.plannet_base_url || payer.developer_portal_url) {
-        params.set("primary_url", payer.plannet_base_url || payer.developer_portal_url);
+    const isDeep = target && target.payer_id;
+    const isOrg = target && !target.payer_id && target.id;
+    if (isDeep) {
+      params.set("title", `[Correct the Record]: ${target.display_name} (${target.payer_id})`);
+      params.set("payer_or_npi", target.payer_id);
+      if (target.plannet_base_url || target.developer_portal_url) {
+        params.set("primary_url", target.plannet_base_url || target.developer_portal_url);
       }
       params.set(
         "details",
-        `Observed posture: ${payer.access_posture} (${payer.access_posture_label})\nObserved /metadata status: ${payer.metadata_http_status ?? "none"}\nObserved search status: ${payer.smoke_http_status ?? "none"}\n\nPlease describe the updated public Plan-Net endpoint or correction:`
+        `Observed posture: ${target.access_posture} (${target.access_posture_label})\nObserved /metadata status: ${target.metadata_http_status ?? "none"}\nObserved search status: ${target.smoke_http_status ?? "none"}\n\nPlease describe the updated public Plan-Net endpoint or correction:`
       );
+    } else if (isOrg) {
+      params.set("title", `[Correct the Record]: ${target.name} (${target.id})`);
+      params.set("payer_or_npi", target.id);
+      if (target.fhir_url || target.portal_url) {
+        params.set("primary_url", target.fhir_url || target.portal_url);
+      }
+      params.set(
+        "details",
+        `CMS-0057-F Universe Org: ${target.name} (Rank #${target.r}, Score ${target.score}/100)\nPrograms: ${(target.progs || []).join(", ")}\n\nPlease share the payer's public Plan-Net or CMS-0057-F developer portal URL:`
+      );
+    }
+    if (overrides) {
+      if (overrides.payer_or_npi) {
+        const subj = overrides.display_name ? `${overrides.display_name} (${overrides.payer_or_npi})` : overrides.payer_or_npi;
+        params.set("title", `[Correct the Record]: ${subj}`);
+        params.set("payer_or_npi", overrides.payer_or_npi);
+      }
+      if (overrides.correction_type) params.set("correction_type", overrides.correction_type);
+      if (overrides.primary_url) params.set("primary_url", overrides.primary_url);
+      if (overrides.details) params.set("details", overrides.details);
     }
     return `${base}?${params.toString()}`;
   }
@@ -1394,8 +1416,16 @@
         <a class="btn btn-outline btn-sm" href="${esc(p.developer_portal_url)}" target="_blank" rel="noopener">Developer Portal &nearr;</a>
         <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">Report Card JSON &darr;</button>
       </div>
-      <a class="btn btn-ghost btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct the Record &rarr;</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-drawer-correct">Correct the Record &rarr;</button>
     `;
+
+    const drawerCorrectBtn = $("#btn-drawer-correct");
+    if (drawerCorrectBtn) {
+      drawerCorrectBtn.addEventListener("click", () => {
+        closePayerDrawer();
+        openCorrectRecordModal(p);
+      });
+    }
 
     const dlBtn = $("#btn-download-report-card");
     if (dlBtn) {
@@ -1528,8 +1558,16 @@
         ${org.portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(org.portal_url)}" target="_blank" rel="noopener">Official Portal / URL &nearr;</a>` : ""}
         <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">Report Card JSON &darr;</button>
       </div>
-      <a class="btn btn-ghost btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Submit FHIR Endpoint &rarr;</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-drawer-correct">Submit FHIR Endpoint &rarr;</button>
     `;
+
+    const drawerCorrectBtn = $("#btn-drawer-correct");
+    if (drawerCorrectBtn) {
+      drawerCorrectBtn.addEventListener("click", () => {
+        closePayerDrawer();
+        openCorrectRecordModal(org);
+      });
+    }
 
     const dlBtn = $("#btn-download-report-card");
     if (dlBtn) {
@@ -2903,20 +2941,154 @@
     }
   }
 
-  function openCorrectRecordModal(payer = null) {
-    const issueUrl = buildCorrectRecordUrl(payer);
-    const subject = payer ? esc(payer.display_name) : "any health plan or NPI record";
+  function openCorrectRecordModal(target = null) {
+    const isDeep = Boolean(target && target.payer_id);
+    const isOrg = Boolean(target && !target.payer_id && target.id);
+    const prefillId = isDeep ? target.payer_id : isOrg ? target.id : "";
+    const prefillName = isDeep ? target.display_name : isOrg ? target.name : "";
+    const prefillUrl = isDeep
+      ? target.plannet_base_url || target.developer_portal_url || ""
+      : isOrg
+        ? target.fhir_url || target.portal_url || ""
+        : "";
+    const prefillDetails = isDeep
+      ? `Observed posture: ${target.access_posture} (${target.access_posture_label})\nObserved /metadata status: ${target.metadata_http_status ?? "none"}\nObserved search status: ${target.smoke_http_status ?? "none"}\n\nPlease describe the updated public Plan-Net or CMS-0057-F endpoint:`
+      : isOrg
+        ? `CMS-0057-F Universe Org: ${target.name} (Rank #${target.r}, Score ${target.score}/100)\nPrograms: ${(target.progs || []).join(", ")}\n\nPlease share the payer's public Plan-Net or CMS-0057-F developer portal URL:`
+        : "";
+
+    const endpoint =
+      (state.config && state.config.brand && state.config.brand.correctRecordEndpoint) || "";
+    const fallbackUrl = buildCorrectRecordUrl(target);
+    const subject = prefillName ? esc(prefillName) : "any health plan or NPI record";
+
     openModal(
       "Correct the Record — Telemetry Triage",
       `
-        <p style="margin-top:0">Open Lantern for Payers publishes strictly verifiable primary-source HTTP/FHIR telemetry. If a health plan has launched a new public Plan-Net endpoint, published a CMS-4208-F2 BulkPublish manifest, or resolved an access gate, submit the verification URL below.</p>
-        <div class="dossier-url" style="margin:14px 0">Target: <strong>${subject}</strong></div>
-        <p class="dossier-notes">Clicking the button below opens a pre-filled GitHub Issue form labeled <code>correct-the-record</code> + <code>triage</code> on <code>${esc(state.data.repo_slug)}</code>.</p>
-        <div class="dossier-actions">
-          <a class="btn btn-primary" href="${esc(issueUrl)}" target="_blank" rel="noopener">Open Pre-Filled GitHub Issue &rarr;</a>
-        </div>
+        <p style="margin-top:0">Open Lantern for Payers publishes strictly verifiable primary-source HTTP/FHIR telemetry. Submit an updated Plan-Net base URL, CMS-0057-F ePA portal link, or access posture correction below — <strong>no GitHub account required</strong>.</p>
+        <div class="dossier-url" style="margin:10px 0">Target: <strong>${subject}</strong></div>
+        <form class="ctr-form" id="ctr-form" novalidate>
+          <input type="text" id="ctr-website" class="ctr-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="ctr-field">
+            <label class="ctr-label" for="ctr-payer-id">Health Plan / Payer ID or NPI</label>
+            <input type="text" id="ctr-payer-id" class="ctr-input" required maxlength="160" placeholder="e.g., aetna, florida-blue, or 10-digit NPI" value="${esc(prefillId)}" />
+          </div>
+          <div class="ctr-field">
+            <label class="ctr-label" for="ctr-type">Type of Update / Correction</label>
+            <select id="ctr-type" class="input-select" required>
+              <option value="CMS-0057-F ePA Portal / Hub Update">CMS-0057-F ePA Portal / Hub Update</option>
+              <option value="Updated public Plan-Net FHIR Base URL">Updated public Plan-Net FHIR Base URL</option>
+              <option value="New CMS-4208-F2 Bulk FHIR Publish URL">New CMS-4208-F2 Bulk FHIR Publish URL</option>
+              <option value="Authentication / Access Posture Change">Authentication / Access Posture Change</option>
+              <option value="Add New Health Plan to Cohort">Add New Health Plan to Cohort</option>
+              <option value="County Testbed / NPI Reconciliation Question">County Testbed / NPI Reconciliation Question</option>
+            </select>
+          </div>
+          <div class="ctr-field">
+            <label class="ctr-label" for="ctr-url">Primary-Source Verification URL</label>
+            <input type="url" id="ctr-url" class="ctr-input" required maxlength="500" placeholder="https://..." value="${esc(prefillUrl)}" />
+          </div>
+          <div class="ctr-field">
+            <label class="ctr-label" for="ctr-details">Technical Details / Observed Response</label>
+            <textarea id="ctr-details" class="ctr-textarea" required maxlength="4000" placeholder="curl -sS -H 'Accept: application/fhir+json' https://.../metadata">${esc(prefillDetails)}</textarea>
+          </div>
+          <div class="ctr-field">
+            <label class="ctr-label" for="ctr-contact">Contact Email or Handle <span class="ctr-label-opt">(Optional, for follow-up)</span></label>
+            <input type="text" id="ctr-contact" class="ctr-input" maxlength="160" placeholder="e.g., engineering@payer.com" />
+          </div>
+          <div id="ctr-status" class="ctr-status" hidden></div>
+          <div class="ctr-actions">
+            <button type="submit" class="btn btn-primary" id="ctr-submit-btn">Submit Correction &rarr;</button>
+            <a class="btn btn-ghost btn-sm" id="ctr-github-fallback" href="${esc(fallbackUrl)}" target="_blank" rel="noopener">Or submit via GitHub Issues &rarr;</a>
+          </div>
+        </form>
       `
     );
+
+    const form = $("#ctr-form");
+    const statusEl = $("#ctr-status");
+    const submitBtn = $("#ctr-submit-btn");
+    const ghLink = $("#ctr-github-fallback");
+    if (!form) return;
+
+    const getFormPayload = () => ({
+      payer_or_npi: ($("#ctr-payer-id") && $("#ctr-payer-id").value.trim()) || "",
+      display_name: prefillName,
+      correction_type: ($("#ctr-type") && $("#ctr-type").value) || "",
+      primary_url: ($("#ctr-url") && $("#ctr-url").value.trim()) || "",
+      details: ($("#ctr-details") && $("#ctr-details").value.trim()) || "",
+      contact: ($("#ctr-contact") && $("#ctr-contact").value.trim()) || "",
+      website: ($("#ctr-website") && $("#ctr-website").value) || "",
+    });
+
+    const syncGithubLink = () => {
+      if (ghLink) ghLink.href = buildCorrectRecordUrl(target, getFormPayload());
+    };
+    form.addEventListener("input", syncGithubLink);
+    form.addEventListener("change", syncGithubLink);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = getFormPayload();
+      syncGithubLink();
+
+      if (!payload.payer_or_npi || !payload.primary_url || payload.details.length < 10) {
+        statusEl.hidden = false;
+        statusEl.className = "ctr-status is-error";
+        statusEl.textContent = "Please provide a Payer ID/NPI, a valid https:// verification URL, and at least 10 characters of details.";
+        return;
+      }
+
+      if (!endpoint) {
+        statusEl.hidden = false;
+        statusEl.className = "ctr-status is-error";
+        statusEl.innerHTML = `Direct submission endpoint is not configured. Use <a href="${esc(ghLink.href)}" target="_blank" rel="noopener">GitHub Issues &rarr;</a>.`;
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting…";
+      statusEl.hidden = true;
+
+      try {
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.ok) {
+          statusEl.hidden = false;
+          statusEl.className = "ctr-status is-success";
+          statusEl.innerHTML = data.issue_url
+            ? `<strong>Submitted!</strong> Public triage ticket created: <a href="${esc(data.issue_url)}" target="_blank" rel="noopener">Issue #${esc(data.issue_number)} &nearr;</a>`
+            : `<strong>Submitted!</strong> Thank you — your telemetry correction has been recorded.`;
+          submitBtn.textContent = "Submitted";
+          return;
+        }
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      } catch (err) {
+        statusEl.hidden = false;
+        statusEl.className = "ctr-status is-error";
+        statusEl.innerHTML = `
+          <div><strong>Could not submit directly:</strong> ${esc(err.message)}</div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-outline btn-sm" href="${esc(ghLink.href)}" target="_blank" rel="noopener">Open Pre-Filled GitHub Issue &rarr;</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="ctr-copy-report">Copy Formatted Report</button>
+          </div>
+        `;
+        const copyReportBtn = $("#ctr-copy-report");
+        if (copyReportBtn) {
+          copyReportBtn.addEventListener("click", () => {
+            const md = `Health Plan / Payer ID: ${payload.payer_or_npi}\nType: ${payload.correction_type}\nVerification URL: ${payload.primary_url}\nContact: ${payload.contact || "N/A"}\n\n${payload.details}`;
+            if (navigator.clipboard) navigator.clipboard.writeText(md).catch(() => {});
+            copyReportBtn.textContent = "Copied";
+          });
+        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Correction →";
+      }
+    });
   }
 
   /* Open Data, 100-Point Scorecard Rubric, DuckDB SQL & Methodology */

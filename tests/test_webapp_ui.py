@@ -373,10 +373,13 @@ def run_ui_verification() -> None:
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03b_about_modal.png"), full_page=False)
             page.click("#modal-close")
 
-            # Verify Correct the Record is in footer and opens modal
+            # Verify Correct the Record is in footer and opens accountless form modal
             page.locator("#footer-correct-link").click()
             page.wait_for_selector("#modal-backdrop:not([hidden])")
             assert "Correct the Record" in page.locator("#modal-title").inner_text()
+            assert page.locator("#ctr-form").is_visible(), "Expected accountless Correct the Record form"
+            assert page.locator("#ctr-submit-btn").is_visible() and page.locator("#ctr-github-fallback").is_visible()
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03d_correct_record_modal.png"), full_page=False)
             page.click("#modal-close")
 
             # Test Dark Theme Toggle on Landing
