@@ -622,7 +622,15 @@ def refresh_web_dataset() -> dict[str, Any]:
 
     # Attach intermediary hubs & full CMS-0057-F payer universe
     enrich_dataset_with_hubs_and_universe(ds)
-    ds["generated_at_utc"] = utc_now_iso()
+    # Snapshot timestamp reflects the last FULL live probe / hub extract, not a one-off config rebuild
+    full_extract_timestamps = [
+        p["probed_at_utc"] for p in ds.get("payers", []) if p.get("probed_at_utc")
+    ]
+    hubs_ts = (ds.get("hubs_summary") or {}).get("generated_at_utc")
+    if hubs_ts:
+        full_extract_timestamps.append(hubs_ts)
+    ds["generated_at_utc"] = max(full_extract_timestamps) if full_extract_timestamps else utc_now_iso()
+    ds["dataset_rebuilt_at_utc"] = utc_now_iso()
 
     write_artifact_with_meta(
         ds_path,
