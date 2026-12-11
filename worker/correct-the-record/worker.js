@@ -192,13 +192,11 @@ export default {
     });
 
     if (!ghResp.ok) {
-      const errText = await ghResp.text().catch(() => "");
       return jsonResponse(
         request,
         {
           ok: false,
           error: `GitHub API rejected issue creation (HTTP ${ghResp.status}). Please use the GitHub Issues fallback link.`,
-          detail: errText.slice(0, 200),
         },
         502
       );

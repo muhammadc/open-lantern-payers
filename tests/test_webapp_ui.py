@@ -5,6 +5,7 @@ from __future__ import annotations
 import functools
 import http.server
 import os
+import tempfile
 import threading
 from pathlib import Path
 
@@ -15,7 +16,7 @@ WEB_DIR = REPO_ROOT / "web"
 SCREENSHOT_DIR = Path(
     os.environ.get(
         "SCREENSHOT_DIR",
-        "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c57ba829-d90c-44ac-82d0-f7f2eeea71e4/screenshots",
+        str(Path(tempfile.gettempdir()) / "open_lantern_screenshots"),
     )
 )
 
