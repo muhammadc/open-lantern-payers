@@ -447,7 +447,7 @@
       const activeSignalCount = docCount + prevCount + hubCount;
       const undisclosedCount = Math.max(0, tot - activeSignalCount);
       const aliasTotal = uniSum.total_plan_aliases || 1672;
-      const R = 56;
+      const R = 64;
       const C = 2 * Math.PI * R;
       const segDoc = (docCount / tot) * C;
       const segPrev = (prevCount / tot) * C;
@@ -471,20 +471,20 @@
                   <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
                 </radialGradient>
               </defs>
-              <circle cx="90" cy="90" r="82" fill="url(#lanternGlow)" />
-              <circle cx="90" cy="90" r="${R}" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="11" />
-              <circle cx="90" cy="90" r="${R}" fill="none" stroke="#10B981" stroke-width="11" stroke-linecap="butt"
+              <circle cx="90" cy="90" r="84" fill="url(#lanternGlow)" />
+              <circle cx="90" cy="90" r="${R}" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="10" />
+              <circle cx="90" cy="90" r="${R}" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="butt"
                 stroke-dasharray="${segDoc.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${offDoc.toFixed(1)}"
                 transform="rotate(-90 90 90)" />
-              <circle cx="90" cy="90" r="${R}" fill="none" stroke="#F59E0B" stroke-width="11" stroke-linecap="butt"
+              <circle cx="90" cy="90" r="${R}" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="butt"
                 stroke-dasharray="${segPrev.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${offPrev.toFixed(1)}"
                 transform="rotate(-90 90 90)" />
-              <circle cx="90" cy="90" r="${R}" fill="none" stroke="#60A5FA" stroke-width="11" stroke-linecap="butt"
+              <circle cx="90" cy="90" r="${R}" fill="none" stroke="#60A5FA" stroke-width="10" stroke-linecap="butt"
                 stroke-dasharray="${segHub.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${offHub.toFixed(1)}"
                 transform="rotate(-90 90 90)" />
-              <circle cx="90" cy="90" r="41" fill="rgba(15,23,42,0.72)" stroke="rgba(148,163,184,0.18)" stroke-width="1" />
+              <circle cx="90" cy="90" r="50" fill="rgba(15,23,42,0.72)" stroke="rgba(148,163,184,0.18)" stroke-width="1" />
               <!-- Centered Nautical Lantern Glyph -->
-              <g transform="translate(74, 68)">
+              <g transform="translate(74, 56)">
                 <circle cx="16" cy="4" r="2.2" fill="none" stroke="#93C5FD" stroke-width="1.5" />
                 <path d="M10 10.5C10 7.2 12.6 6 16 6C19.4 6 22 7.2 22 10.5" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" />
                 <path d="M11.5 11H20.5L21.5 13H10.5L11.5 11Z" fill="#F8FAFC" />
@@ -496,7 +496,8 @@
                 <rect x="9.5" y="25.5" width="13" height="2.4" rx="1" fill="#F8FAFC" />
                 <path d="M10.8 27.9H21.2L22.6 31H9.4L10.8 27.9Z" fill="#93C5FD" />
               </g>
-              <text x="90" y="118" text-anchor="middle" fill="#F8FAFC" font-family="var(--font-mono)" font-size="11.5" font-weight="600">${activeSignalCount}/${tot} active</text>
+              <text x="90" y="108" text-anchor="middle" fill="#F8FAFC" font-family="var(--font-mono)" font-size="13.5" font-weight="600">${activeSignalCount}/${tot}</text>
+              <text x="90" y="122" text-anchor="middle" fill="#94A3B8" font-family="var(--font-mono)" font-size="9" font-weight="600" letter-spacing="1.2">ACTIVE</text>
             </svg>
             <div class="beacon-legend">
               <div class="beacon-stat-row">
