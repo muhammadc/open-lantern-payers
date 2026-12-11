@@ -1362,10 +1362,7 @@
 
     $("#drawer-body").innerHTML = `
       <div class="drawer-score-actions">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          ${postureBadge(p.access_posture)}
-          <span class="payer-seg-sub mono">${esc(regLivesShort)}</span>
-        </div>
+        <span class="payer-seg-sub mono">${esc(regLivesShort)}</span>
         <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" id="drawer-track-btn">
           ${tracked ? "✓ In Watchlist" : "+ Add to Watchlist"}
         </button>
