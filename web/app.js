@@ -3148,7 +3148,8 @@
             <ul class="clean-list">
               <li><strong>Federal Registries:</strong> CMS Medicare Advantage contract enrollment, Medicaid.gov MCO enrollment, 56 State/Territory Medicaid FFS agencies, CMS's State Medicaid Agency (SMA) Endpoint Directory (37 live SMA FHIR URLs), and PY2027 FFM QHP machine-readable index files (477 regulated parent orgs &amp; 1,672+ plan aliases).</li>
               <li><strong>Live Unauthenticated FHIR Probes:</strong> Direct weekly HTTP/FHIR requests (<code>OpenLanternPayers/1.0</code> User-Agent) against 100 major health plans' <code>/metadata</code> CapabilityStatements, unauthenticated Plan-Net searches, pagination links, and <code>/.well-known/smart-configuration</code> discovery endpoints.</li>
-              <li><strong>Developer Portals &amp; Intermediary Hubs:</strong> Automated HTML text capture of all 100 public developer portals, weekly live scraping of both open CMS-0057-F FHIR hub rosters — Availity's Payer List &amp; Companion Guide (<code>api.availity.com</code>) and OnyxOS / Safhir's Data Providers roster (<code>developer.safhir.io</code>) — plus the CMS Health Tech Ecosystem ePA Early Adopter cohort and verified bilateral EHR launches.</li>
+              <li><strong>Developer Portals &amp; Intermediary Hubs:</strong> Automated HTML text capture of all 100 public developer portals, weekly live scraping of both open CMS-0057-F FHIR hub rosters — Availity's Payer List &amp; Companion Guide (<code>api.availity.com</code>) and OnyxOS / Safhir's Data Providers roster (<code>developer.safhir.io</code>) — plus the CMS Health Tech Ecosystem ePA Early Adopter cohort and verified bilateral EHR launches (including <a href="https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/" target="_blank" rel="noopener">Epic's Aug 2026 CRD launch &nearr;</a>).</li>
+              <li><strong>Not Used in Data (External Reference Only):</strong> <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=161057767&amp;spaceKey=DVP&amp;title=Da%2BVinci%2BIn%2BAction%2BInteractive%2B-%2BImplementations%2BTo%2BDate" target="_blank" rel="noopener">HL7 Da Vinci In Action Interactive — Implementations To Date (Confluence) &nearr;</a> — linked for reference only; its content is <strong>not used</strong> in Open Lantern datasets or scores because it requires a login (WAF-gated Confluence) and relies on voluntary self-reported cell shading rather than verifiable public FHIR endpoints.</li>
             </ul>
           </div>
           <div class="methodology-source-box">
@@ -3286,10 +3287,13 @@
       .join("");
     const extraCount = linkedPayers.length > maxChips ? `<span class="muted-caption">+${linkedPayers.length - maxChips} more</span>` : "";
 
+    const badgeCls = article.excludedFromData ? "badge-a0" : signalBadgeClass(article.category);
+    const linkLabel = article.excludedFromData ? "External Ref (Login Required) &nearr;" : "Source &nearr;";
+
     return `
       <article class="signal-card" data-signal-id="${esc(article.id)}">
         <div class="signal-meta">
-          <span class="badge ${signalBadgeClass(article.category)}">${esc(article.categoryLabel)}</span>
+          <span class="badge ${badgeCls}">${esc(article.categoryLabel)}</span>
           <span class="signal-date">${esc(article.dateLabel)}</span>
         </div>
         <div class="signal-source">${esc(article.source)}</div>
@@ -3299,7 +3303,7 @@
         <p class="signal-summary">${esc(article.summary)}</p>
         <div class="signal-footer">
           <div class="signal-payer-chips">${chipsHtml}${extraCount}</div>
-          <a class="signal-link" href="${esc(article.url)}" target="_blank" rel="noopener">Source &nearr;</a>
+          <a class="signal-link" href="${esc(article.url)}" target="_blank" rel="noopener">${linkLabel}</a>
         </div>
       </article>`;
   }
@@ -3340,8 +3344,14 @@
     if (bsResearch) bsResearch.innerHTML = blindSpotsHtml;
 
     const articles = rf.articles || [];
+    const excludedCount = articles.filter((a) => a.excludedFromData).length;
+    const primaryCount = articles.length - excludedCount;
     const newsHint = $("#news-count-hint");
-    if (newsHint) newsHint.textContent = `${articles.length} Primary Sources`;
+    if (newsHint) {
+      newsHint.textContent = excludedCount
+        ? `${primaryCount} Primary Sources · ${excludedCount} Excluded Ref`
+        : `${primaryCount} Primary Sources`;
+    }
 
     // Landing preview: top 3 most illuminating signals (WEDI survey, Availity 24-payer hub, Humana+athenahealth)
     const landingGrid = $("#landing-signals-grid");

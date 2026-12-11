@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-11",
   "blindSpotsHeadline": "Why do only 2 of 100 public payer portals show FHIR ePA specs weeks before Jan 1?",
   "blindSpotsLead": "Public developer portal probes show real industry lag, backed up by WEDI's Oct 2026 survey (10% ready, 52% still using portals) and CAQH's 2025 Index. They also highlight four structural gaps where payer ePA work happens outside public portals.",
   "blindSpots": [
@@ -247,10 +247,10 @@
       "dateLabel": "Aug 17, 2026",
       "category": "payer",
       "categoryLabel": "Live EHR CRD",
-      "source": "Fierce Healthcare & ASGE · Epic UGM",
+      "source": "Epic Newsroom",
       "title": "UnitedHealthcare, Aetna, and Network Health go live on Epic real-time FHIR CRD checks (+16 plans testing)",
-      "summary": "Confirmed across Ochsner Health, Froedtert ThedaCare, Denver Health, and Summit Health, the launch covers 23.3% of U.S. health premiums via UHC and Aetna. ASGE notes it activates CRD coverage discovery first, with full automated DTR/PAS claim submission coming later.",
-      "url": "https://www.fiercehealthcare.com/health-tech/ochsner-summit-health-among-health-systems-launch-real-time-prior-authorization-checks",
+      "summary": "Epic confirmed clinicians at Ochsner Health, Froedtert ThedaCare Health, Denver Health, and Summit Health are live on real-time Coverage Requirements Discovery (CRD) checks with UnitedHealthcare, Network Health, and Aetna more than five months ahead of Jan 1, 2027, with 16 more payers in testing. Activates CRD discovery first, ahead of full automated DTR/PAS submission.",
+      "url": "https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/",
       "payerIds": ["uhc-optum", "aetna", "network-health"]
     },
     {
@@ -300,6 +300,19 @@
       "summary": "Commercial and self-funded ERISA plans (>180M Americans) are exempt from CMS-0057-F, but ~60 AHIP/BCBSA insurers pledged 80% real-time FHIR approvals in 2027, joined in Oct 2026 by Amazon, Google, Meta, Oracle, and Axon backing self-funded ePA expansion.",
       "url": "https://www.bcbs.com/news-and-insights/article/simplifying-prior-authorization",
       "payerIds": ["uhc-optum", "elevance-anthem", "aetna", "cigna", "humana", "hcsc", "horizon-bcbsnj"]
+    },
+    {
+      "id": "hl7-davinci-implementations-ref",
+      "date": "2026-12-11",
+      "dateLabel": "External Ref",
+      "category": "survey",
+      "categoryLabel": "Not Used in Data · Login Required",
+      "excludedFromData": true,
+      "source": "HL7 Da Vinci Confluence (Excluded from Dataset & Scores)",
+      "title": "Da Vinci In Action Interactive — Implementations To Date (Content Not Used in Open Lantern Data)",
+      "summary": "Voluntary, member-edited HL7 Confluence wiki where organizations self-report Da Vinci use-case status via cell color shading. Linked here for community transparency only—its content is NOT used in Open Lantern datasets, telemetry, or readiness scores because it requires a login (WAF-gated Confluence), covers a small voluntary subset of payers, and lacks verifiable public FHIR endpoints or timestamps.",
+      "url": "https://confluence.hl7.org/pages/viewpage.action?pageId=161057767&spaceKey=DVP&title=Da%2BVinci%2BIn%2BAction%2BInteractive%2B-%2BImplementations%2BTo%2BDate",
+      "payerIds": []
     }
   ]
 }

@@ -338,7 +338,10 @@ def run_ui_verification() -> None:
             page.click("#tab-research")
             page.wait_for_timeout(150)
             assert page.locator("#view-research details.disclosure-panel").count() == 4, "Expected 4 focused ePA Research drawers"
-            assert page.locator("#research-signals-list .signal-card").count() == 11
+            assert page.locator("#research-signals-list .signal-card").count() == 12
+            assert page.locator("#research-signals-list a[href*='epic.com/epic/post/payers-providers-and-epic-launch']").count() >= 1
+            hl7_card = page.locator("#research-signals-list [data-signal-id='hl7-davinci-implementations-ref']")
+            assert hl7_card.count() == 1 and "Not Used in Data" in hl7_card.inner_text() and "Login Required" in hl7_card.inner_text()
             page.click("#news-category-filters [data-news-cat='payer']")
             assert page.locator("#research-signals-list .signal-card").count() == 5
             page.click("#news-category-filters [data-news-cat='ALL']")
@@ -355,6 +358,9 @@ def run_ui_verification() -> None:
             page.locator("#research-methodology-drawer summary").click()
             assert page.locator("#scorecard-rubric-tbody tr").count() == 5, "Expected 4 criteria + total row"
             assert page.locator("#methodology-pipeline .pipeline-step-card").count() == 5, "Expected 5 automated search pipeline steps"
+            assert page.locator("#methodology-pipeline a[href*='confluence.hl7.org/pages/viewpage.action?pageId=161057767']").count() == 1
+            meth_txt = page.locator("#methodology-pipeline").inner_text()
+            assert "not used" in meth_txt.lower() and "requires a login" in meth_txt.lower()
             page.locator("#methodology-pipeline").scroll_into_view_if_needed()
             page.wait_for_timeout(120)
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03c_methodology_pipeline.png"), full_page=False)
