@@ -95,9 +95,9 @@
     "regence": {
       "channel": "intermediary_hub",
       "shortLabel": "Availity All-3 Hub · Early Adopter",
-      "partner": "Availity / CMS Early Adopter",
+      "partner": "Availity / CMS Early Adopter / Da Vinci Pilot",
       "articleId": "availity-0057-list-nov-2026",
-      "note": "Cambia / Regence is both a CMS ePA Early Adopter and listed on Availity's live CMS-0057-F Payer List for Prior Auth, Provider Access & Payer-to-Payer APIs with rolling H1 2027 go-lives."
+      "note": "Cambia / Regence is a CMS ePA Early Adopter with a documented live HL7 Da Vinci CRD/DTR/PAS pilot with MultiCare Connected Care (94% immediate resolution reported at HIMSS25) and is listed on Availity's live CMS-0057-F Payer List for Prior Auth, Provider Access & Payer-to-Payer APIs with rolling H1 2027 go-lives."
     },
     "premera-bc": {
       "channel": "intermediary_hub",
@@ -300,6 +300,18 @@
       "summary": "Commercial and self-funded ERISA plans (>180M Americans) are exempt from CMS-0057-F, but ~60 AHIP/BCBSA insurers pledged 80% real-time FHIR approvals in 2027, joined in Oct 2026 by Amazon, Google, Meta, Oracle, and Axon backing self-funded ePA expansion.",
       "url": "https://www.bcbs.com/news-and-insights/article/simplifying-prior-authorization",
       "payerIds": ["uhc-optum", "elevance-anthem", "aetna", "cigna", "humana", "hcsc", "horizon-bcbsnj"]
+    },
+    {
+      "id": "regence-multicare-davinci-2026",
+      "date": "2026-01-06",
+      "dateLabel": "Jan 6, 2026",
+      "category": "payer",
+      "categoryLabel": "Da Vinci Pilot",
+      "source": "HL7 News · Da Vinci Project",
+      "title": "Regence (Cambia) and MultiCare Connected Care report 94% immediate prior auth resolution in live Da Vinci FHIR pilot",
+      "summary": "Highlighted in HL7's Da Vinci annual update (and presented at HIMSS25), Regence and MultiCare demonstrated real-world standards-based CRD/DTR/PAS prior authorization exchange alongside the Trebuchet / eHealth Exchange pilot—while Regence's public developer portal still lacks standalone open CRD/DTR/PAS endpoint specs and Availity lists Cambia for rolling H1 2027 go-lives.",
+      "url": "https://hl7news.hl7.org/2026/01/06/hl7-da-vinci-project-advances-transformational-work-in-2025/",
+      "payerIds": ["regence"]
     },
     {
       "id": "hl7-davinci-implementations-ref",

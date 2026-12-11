@@ -338,12 +338,13 @@ def run_ui_verification() -> None:
             page.click("#tab-research")
             page.wait_for_timeout(150)
             assert page.locator("#view-research details.disclosure-panel").count() == 4, "Expected 4 focused ePA Research drawers"
-            assert page.locator("#research-signals-list .signal-card").count() == 12
+            assert page.locator("#research-signals-list .signal-card").count() == 13
             assert page.locator("#research-signals-list a[href*='epic.com/epic/post/payers-providers-and-epic-launch']").count() >= 1
+            assert page.locator("#research-signals-list [data-signal-id='regence-multicare-davinci-2026']").count() == 1
             hl7_card = page.locator("#research-signals-list [data-signal-id='hl7-davinci-implementations-ref']")
             assert hl7_card.count() == 1 and "Not Used in Data" in hl7_card.inner_text() and "Login Required" in hl7_card.inner_text()
             page.click("#news-category-filters [data-news-cat='payer']")
-            assert page.locator("#research-signals-list .signal-card").count() == 5
+            assert page.locator("#research-signals-list .signal-card").count() == 6
             page.click("#news-category-filters [data-news-cat='ALL']")
             assert page.locator("#research-hubs-landscape .hub-partner-card").count() == 9, "Expected 9 clearinghouse & hub cards in Research"
             assert page.locator("#research-um-grid .um-vendor-card").count() >= 4, "Expected clickable Delegated UM vendor cards"
