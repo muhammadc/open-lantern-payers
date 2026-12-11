@@ -2386,6 +2386,8 @@ body[data-theme="dark"] .surface-card {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .dossier-col-card.accent {
@@ -2450,11 +2452,26 @@ body[data-theme="dark"] .surface-card {
 
 .dossier-meta-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   padding-bottom: 10px;
   margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
+}
+
+.dossier-meta-strip .kv-item {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dossier-meta-strip .kv-item-wide {
+  grid-column: 1 / -1;
+}
+
+.dossier-meta-strip .um-tag {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 @media (max-width: 560px) {

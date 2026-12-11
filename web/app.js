@@ -1313,13 +1313,13 @@
       { key: "pas_updates_push", label: "Push" },
     ];
     const portalDocCount = portalWfItems.filter((i) =>
-      ["documented", "preview_hub", "coming_soon", "partial_deferred"].includes(wf[i.key])
+      ["documented_ig", "preview_hub", "coming_soon", "partial_deferred"].includes(wf[i.key])
     ).length;
     const portalMiniChips = portalWfItems
       .map((i) => {
         const st = wf[i.key];
-        const cls = st === "documented" ? "ok" : st === "preview_hub" || st === "coming_soon" || st === "partial_deferred" ? "warn" : "";
-        const sym = st === "documented" ? "✓" : cls === "warn" ? "◐" : "–";
+        const cls = st === "documented_ig" ? "ok" : st === "preview_hub" || st === "coming_soon" || st === "partial_deferred" ? "warn" : "";
+        const sym = st === "documented_ig" ? "✓" : cls === "warn" ? "◐" : "–";
         return `<span class="wf-mini-chip ${cls}" title="${esc(i.label)} on public developer portal: ${esc(st || "undisclosed")}">${sym} ${esc(i.label)}</span>`;
       })
       .join("");
@@ -1407,7 +1407,7 @@
         <div class="dossier-meta-strip">
           <div class="kv-item"><div class="kv-k">CMS Regulated Scale</div><div class="kv-v mono">${esc(regLivesShort)}</div></div>
           <div class="kv-item"><div class="kv-k">CMS-0057-F Deadline</div><div class="kv-v">${esc(p.compliance_calendar || "Jan 1, 2027")}</div></div>
-          <div class="kv-item"><div class="kv-k">Delegated UM</div><div class="kv-v">${umTagsHtml(epa)}</div></div>
+          <div class="kv-item kv-item-wide"><div class="kv-k">Delegated UM</div><div class="kv-v">${umTagsHtml(epa)}</div></div>
         </div>
         <p class="dossier-notes" style="margin:0">${esc(epa.evidence_notes || "")}</p>
       </div>
