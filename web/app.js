@@ -1277,7 +1277,7 @@
     const signalsSectionHtml = totalSourcesCount
       ? `
       <details class="drawer-section" open>
-        <summary><span>5. Live Intermediary Hubs &amp; Supplemental Announcements</span><span class="disclosure-hint">${totalSourcesCount} ${totalSourcesCount === 1 ? "Source" : "Sources"}</span></summary>
+        <summary><span>Live Intermediary Hubs &amp; Supplemental Announcements</span><span class="disclosure-hint">${totalSourcesCount} ${totalSourcesCount === 1 ? "Source" : "Sources"}</span></summary>
         <div class="drawer-section-body">
           ${liveHubsHtml}
           <div class="drawer-signal-list">
@@ -1300,57 +1300,127 @@
       </details>`
       : "";
 
+    const regLivesShort = p.regulated_enrollment > 0 ? `${fmtInt(p.regulated_enrollment)} lives` : "Not reported";
     const regLivesText =
       p.regulated_enrollment > 0
         ? `${fmtInt(p.regulated_enrollment)} lives (MA: ${fmtInt(p.ma_enrollment)} · Medicaid MCO: ${fmtInt(p.medicaid_mco_enrollment)})`
         : "Not reported in federal MA/MCO files";
 
+    const portalWfItems = [
+      { key: "crd", label: "CRD" },
+      { key: "dtr", label: "DTR" },
+      { key: "pas_submit", label: "PAS" },
+      { key: "pas_updates_push", label: "Push" },
+    ];
+    const portalDocCount = portalWfItems.filter((i) =>
+      ["documented", "preview_hub", "coming_soon", "partial_deferred"].includes(wf[i.key])
+    ).length;
+    const portalMiniChips = portalWfItems
+      .map((i) => {
+        const st = wf[i.key];
+        const cls = st === "documented" ? "ok" : st === "preview_hub" || st === "coming_soon" || st === "partial_deferred" ? "warn" : "";
+        const sym = st === "documented" ? "✓" : cls === "warn" ? "◐" : "–";
+        return `<span class="wf-mini-chip ${cls}" title="${esc(i.label)} on public developer portal: ${esc(st || "undisclosed")}">${sym} ${esc(i.label)}</span>`;
+      })
+      .join("");
+
+    const portalSummaryCopy =
+      epa.disclosure_tier === "fhir_documented"
+        ? "Standalone Da Vinci FHIR ePA technical specs published on public developer portal."
+        : epa.disclosure_tier === "preview_documented"
+        ? "Public portal lists FHIR ePA as Preview / Coming Soon; gated onboarding required."
+        : "No standalone public CRD/DTR/PAS API specs published on their developer portal (0/4).";
+
+    const hasExternalSignal = Boolean(hubSignal || liveHubs.length || p.live_ehr_signal || p.cms_early_adopter);
+    const externalSummaryCopy = hubSignal
+      ? hubSignal.note
+      : p.live_ehr_signal
+      ? `Confirmed live EHR rollout: ${p.live_ehr_signal}.`
+      : liveHubs.length
+      ? `Listed on ${liveHubs.map((h) => h.hub_name).join(" & ")}.`
+      : "No public hub listing, live EHR rollout, or CMS Early Adopter signal found.";
+
+    const sc = Number(p.open_lantern_score ?? (matchedUni ? matchedUni.score : 0)) || 0;
+    const ch = String(p.scorecard_checks || (matchedUni ? matchedUni.checks : "") || "");
+    const rubric = (state.data && state.data.scorecard_rubric) || [];
+    const tierCls = sc >= 60 ? "tier-high" : sc >= 30 ? "tier-mid" : sc > 0 ? "tier-low" : "tier-zero";
+    const shortRubricNames = {
+      epa_portal: "Portal ePA",
+      epa_external: "Hub / EHR",
+      fhir_live: "Plan-Net API",
+      dev_smart: "Dev & SMART",
+    };
+    const pills = rubric
+      .map((item, idx) => {
+        const code = ch[idx] || "U";
+        const cls = code === "P" ? "wf-doc" : code === "H" ? "wf-preview" : "wf-none";
+        const stTxt = code === "P" ? "Verified" : code === "H" ? "Partial" : "None";
+        const shortName = shortRubricNames[item.id] || item.cat;
+        return `<span class="wf-badge ${cls}" title="${esc(item.label)} (${item.max_pts} pts): ${stTxt}">${esc(shortName)}: ${stTxt}</span>`;
+      })
+      .join("");
+
     $("#drawer-body").innerHTML = `
-      <div class="drawer-badges">
-        <span class="badge ${
-          epa.disclosure_tier === "fhir_documented"
-            ? "badge-a3"
-            : epa.disclosure_tier === "preview_documented"
-            ? "badge-a2"
-            : "badge-a0"
-        }">${esc(epa.disclosure_tier_label || "Undisclosed Publicly")}</span>
-        ${hubBadgeHtml}
-        ${postureBadge(p.access_posture)}
+      <div class="drawer-score-actions">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          ${postureBadge(p.access_posture)}
+          <span class="payer-seg-sub mono">${esc(regLivesShort)}</span>
+        </div>
         <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" id="drawer-track-btn">
           ${tracked ? "✓ In Watchlist" : "+ Add to Watchlist"}
         </button>
       </div>
 
-      ${(() => {
-        const sc = Number(p.open_lantern_score ?? (matchedUni ? matchedUni.score : 0)) || 0;
-        const ch = String(p.scorecard_checks || (matchedUni ? matchedUni.checks : "") || "");
-        const rubric = (state.data && state.data.scorecard_rubric) || [];
-        const tierCls = sc >= 60 ? "tier-high" : sc >= 30 ? "tier-mid" : sc > 0 ? "tier-low" : "tier-zero";
-        const pills = rubric
-          .map((item, idx) => {
-            const code = ch[idx] || "U";
-            const cls = code === "P" ? "wf-doc" : code === "H" ? "wf-preview" : "wf-none";
-            const stTxt = code === "P" ? "Verified" : code === "H" ? "Partial" : "Undisclosed";
-            return `<span class="wf-badge ${cls}" title="${esc(item.label)} (${item.max_pts} pts): ${stTxt}">${esc(item.cat)}: ${stTxt}</span>`;
-          })
-          .join("");
-        return `
-        <div class="drawer-score-card" id="drawer-score-card">
-          <div class="drawer-score-top">
-            <div>
-              <div class="kv-k">Open Lantern Readiness Score</div>
-              <div class="score-bar-track drawer-score-track"><span class="score-bar-fill ${tierCls}" style="width:${sc}%"></span></div>
-            </div>
-            <div class="scorecard-hero-num">${sc}<span class="scorecard-hero-denom">/100</span></div>
+      <div class="drawer-score-card" id="drawer-score-card">
+        <div class="drawer-score-top">
+          <div>
+            <div class="kv-k">Open Lantern Readiness Score</div>
+            <div class="score-bar-track drawer-score-track"><span class="score-bar-fill ${tierCls}" style="width:${sc}%"></span></div>
           </div>
-          ${pills ? `<div class="drawer-score-pills">${pills}</div>` : ""}
-        </div>`;
-      })()}
+          <div class="scorecard-hero-num">${sc}<span class="scorecard-hero-denom">/100</span></div>
+        </div>
+        ${pills ? `<div class="drawer-score-pills">${pills}</div>` : ""}
+      </div>
 
-      <details class="drawer-section" open>
-        <summary><span>1. 6-Workflow ePA Readiness Breakdown</span><span class="disclosure-hint">CMS-0057-F</span></summary>
+      <div class="dossier-split-grid">
+        <div class="dossier-col-card">
+          <div class="dossier-col-label">Public Developer Portal</div>
+          <div>
+            <span class="badge ${
+              epa.disclosure_tier === "fhir_documented"
+                ? "badge-a3"
+                : epa.disclosure_tier === "preview_documented"
+                ? "badge-a2"
+                : "badge-a0"
+            }">${esc(epa.disclosure_tier === "fhir_documented" ? `Open Specs (${portalDocCount}/4)` : epa.disclosure_tier === "preview_documented" ? "Preview / Coming Soon" : "No Public ePA Specs (0/4)")}</span>
+          </div>
+          <div class="wf-mini-row">${portalMiniChips}</div>
+          <p class="dossier-col-copy">${esc(portalSummaryCopy)}</p>
+        </div>
+        <div class="dossier-col-card ${hasExternalSignal ? "accent" : ""}">
+          <div class="dossier-col-label">Hubs, EHRs &amp; Pilots</div>
+          <div>
+            ${hubBadgeHtml || (p.live_ehr_signal ? `<span class="wf-badge wf-rx">${esc(p.live_ehr_signal)}</span>` : `<span class="wf-badge wf-none">No Hub / EHR Signal</span>`)}
+          </div>
+          <p class="dossier-col-copy">${esc(externalSummaryCopy)}</p>
+        </div>
+      </div>
+
+      <div class="dossier-summary-block">
+        <div class="dossier-meta-strip">
+          <div class="kv-item"><div class="kv-k">CMS Regulated Scale</div><div class="kv-v mono">${esc(regLivesShort)}</div></div>
+          <div class="kv-item"><div class="kv-k">CMS-0057-F Deadline</div><div class="kv-v">${esc(p.compliance_calendar || "Jan 1, 2027")}</div></div>
+          <div class="kv-item"><div class="kv-k">Delegated UM</div><div class="kv-v">${umTagsHtml(epa)}</div></div>
+        </div>
+        <p class="dossier-notes" style="margin:0">${esc(epa.evidence_notes || "")}</p>
+      </div>
+
+      ${signalsSectionHtml}
+
+      <details class="drawer-section">
+        <summary><span>Public Portal ePA Matrix, LOB &amp; UM Details</span><span class="disclosure-hint">${portalDocCount}/4 Public · 6 Workflows</span></summary>
         <div class="drawer-section-body">
-          <div class="table-wrap">
+          <div class="table-wrap" style="margin-bottom:12px">
             <table class="data-table">
               <tbody>
                 <tr><td><strong>CRD</strong> <span class="payer-seg-sub">(CDS Hooks)</span></td><td class="num">${wfBadge(wf.crd)}</td></tr>
@@ -1362,12 +1432,6 @@
               </tbody>
             </table>
           </div>
-        </div>
-      </details>
-
-      <details class="drawer-section" open>
-        <summary><span>2. Plan / LOB, Regulated Scale &amp; CPT Procedure Scope</span><span class="disclosure-hint">Scope Audit</span></summary>
-        <div class="drawer-section-body">
           <div class="dossier-kv" style="margin-bottom:10px">
             <div class="kv-item"><div class="kv-k">Plan Scope on FHIR</div><div class="kv-v">${esc(epa.lob_scope_disclosure || "Undisclosed")}</div></div>
             <div class="kv-item"><div class="kv-k">Specialty / CPT List</div><div class="kv-v">${esc(epa.specialty_procedure_disclosure || "Undisclosed")}</div></div>
@@ -1375,21 +1439,13 @@
             <div class="kv-item"><div class="kv-k">CMS-0057-F Calendar</div><div class="kv-v">${esc(p.compliance_calendar || "Jan 1, 2027 (Mandated Plans)")}</div></div>
           </div>
           <div style="margin-bottom:6px"><strong>CMS-0057-F Mandated LOBs:</strong> ${esc((epa.mandated_lobs || []).join(", ") || "—")}</div>
-          <div><strong>Exempt / Separate LOBs:</strong> ${esc((epa.exempt_lobs || []).join(", ") || "—")}</div>
-        </div>
-      </details>
-
-      <details class="drawer-section" open>
-        <summary><span>3. Delegated UM (Specialty PA Vendors) &amp; Verification Notes</span><span class="disclosure-hint">Routing Risk</span></summary>
-        <div class="drawer-section-body">
-          <div style="margin-bottom:10px">${umTagsHtml(epa)}</div>
-          <p class="dossier-notes" style="margin-top:0">${esc(epa.delegated_um_carveouts || "Undisclosed in public FHIR docs.")}</p>
-          <p class="dossier-notes" style="margin-bottom:0">${esc(epa.evidence_notes || "")}</p>
+          <div style="margin-bottom:8px"><strong>Exempt / Separate LOBs:</strong> ${esc((epa.exempt_lobs || []).join(", ") || "—")}</div>
+          <p class="dossier-notes" style="margin:0"><strong>Delegated UM Carve-Outs:</strong> ${esc(epa.delegated_um_carveouts || "Undisclosed in public FHIR docs.")}</p>
         </div>
       </details>
 
       <details class="drawer-section">
-        <summary><span>4. Live Public FHIR Plan-Net Telemetry</span><span class="disclosure-hint">${esc(p.access_posture)} · ${p.plannet_resources_declared}/8 Res</span></summary>
+        <summary><span>Live Public FHIR Plan-Net Telemetry</span><span class="disclosure-hint">${esc(p.access_posture)} · ${p.plannet_resources_declared}/8 Res</span></summary>
         <div class="drawer-section-body">
           <div class="dossier-kv">
             <div class="kv-item"><div class="kv-k">/metadata HTTP</div><div class="kv-v">${p.metadata_http_status ?? "Portal-Gated"} (${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"})</div></div>
@@ -1407,7 +1463,6 @@
           </div>
         </div>
       </details>
-      ${signalsSectionHtml}
     `;
 
     $("#drawer-footer").innerHTML = `

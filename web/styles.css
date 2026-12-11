@@ -2355,11 +2355,113 @@ body[data-theme="dark"] .surface-card {
 }
 
 .drawer-score-card {
-  padding: 12px 14px;
+  padding: 14px 16px;
   margin-bottom: 14px;
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
+}
+
+.drawer-score-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.dossier-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dossier-col-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dossier-col-card.accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.dossier-col-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-tertiary);
+}
+
+.dossier-col-card.accent .dossier-col-label {
+  color: var(--accent-ink);
+}
+
+.dossier-col-copy {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.wf-mini-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.wf-mini-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+}
+
+.wf-mini-chip.ok {
+  background: var(--ok-bg, #ecfdf5);
+  border-color: var(--ok-border, #a7f3d0);
+  color: var(--ok-ink, #065f46);
+}
+
+.wf-mini-chip.warn {
+  background: var(--warn-bg, #fffbeb);
+  border-color: var(--warn-border, #fde68a);
+  color: var(--warn-ink, #92400e);
+}
+
+.dossier-summary-block {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.dossier-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 560px) {
+  .dossier-split-grid,
+  .dossier-meta-strip {
+    grid-template-columns: 1fr;
+  }
 }
 
 .drawer-score-top {

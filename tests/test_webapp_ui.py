@@ -223,7 +223,8 @@ def run_ui_verification() -> None:
             page.locator("#state-results-tbody tr.clickable[data-payer-row='horizon-bcbsnj']").click()
             page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
             assert "Horizon Blue Cross Blue Shield of New Jersey" in page.locator("#drawer-title").inner_text()
-            assert page.locator("#payer-drawer details.drawer-section").count() == 5
+            assert page.locator("#payer-drawer details.drawer-section").count() == 3
+            assert page.locator("#payer-drawer .dossier-split-grid .dossier-col-card").count() == 2
             assert page.locator("#drawer-score-card").is_visible(), "Expected score bar card in payer drawer"
             assert page.locator("#payer-drawer .live-hub-card").count() == 1
             drawer_txt = page.locator("#drawer-body").inner_text()
