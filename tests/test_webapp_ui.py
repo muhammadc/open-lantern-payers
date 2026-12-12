@@ -250,7 +250,7 @@ def run_ui_verification() -> None:
             wa_text = page.locator("#state-results-wrap").inner_text()
             assert "Premera Blue Cross" in wa_text and "Regence" in wa_text and "UnitedHealthcare" in wa_text
 
-            # Test typeahead layout does not crush long names or clip hub badges
+            # Test typeahead layout does not crush long names or clip hub badges, and shows unified /100 scores
             page.fill("#find-payer-input", "horizo")
             page.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer='horizon-bcbsnj']")
             ta_metrics = page.evaluate("""() => {
@@ -259,16 +259,49 @@ def run_ui_verification() -> None:
                 const nameRect = dd.querySelector('.typeahead-name').getBoundingClientRect();
                 const badges = Array.from(dd.querySelectorAll('.typeahead-right .badge, .typeahead-right .wf-badge'));
                 const maxBadgeRight = Math.max(...badges.map((b) => b.getBoundingClientRect().right));
+                const horizonText = dd.querySelector("[data-ta-payer='horizon-bcbsnj'] .typeahead-right").innerText;
                 return {
                     scrollW: dd.scrollWidth,
                     clientW: dd.clientWidth,
                     nameWidth: nameRect.width,
                     badgeClipped: maxBadgeRight > ddRect.right + 1,
+                    horizonText,
                 };
             }""")
             assert ta_metrics["scrollW"] <= ta_metrics["clientW"], f"Desktop typeahead horizontal overflow: {ta_metrics}"
             assert ta_metrics["nameWidth"] >= 280, f"Desktop typeahead payer name crushed: {ta_metrics}"
             assert not ta_metrics["badgeClipped"], f"Desktop typeahead badge clipped: {ta_metrics}"
+            assert "/100" in ta_metrics["horizonText"], f"Expected /100 score badge on Horizon typeahead item: {ta_metrics}"
+
+            # Test Explain score button in typeahead footer opens Scoring Rubric modal
+            page.click("#typeahead-explain-score-btn")
+            page.wait_for_selector("#modal-backdrop:not([hidden])")
+            assert "Open Lantern Readiness Score" in page.locator("#modal-title").inner_text()
+            page.click("#modal-close")
+            page.wait_for_selector("#modal-backdrop[hidden]", state="attached")
+
+            # Test opening Horizon drawer and toggling inline Explain this score breakdown
+            page.fill("#find-payer-input", "horizo")
+            page.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer='horizon-bcbsnj']")
+            page.click("#find-payer-dropdown [data-ta-payer='horizon-bcbsnj']")
+            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
+            page.click("#drawer-explain-score-btn")
+            page.wait_for_selector("#drawer-score-breakdown:not([hidden])")
+            bd_text = page.locator("#drawer-score-breakdown").inner_text()
+            assert "18/25 pts" in bd_text and "5/15 pts" in bd_text and "23/100" in bd_text, f"Unexpected Horizon breakdown: {bd_text}"
+            page.click("#drawer-score-breakdown [data-explain-score]")
+            page.wait_for_selector("#modal-backdrop:not([hidden])")
+            page.keyboard.press("Escape")
+            page.wait_for_selector("#modal-backdrop[hidden]", state="attached")
+            assert page.locator("#payer-drawer-backdrop").is_visible(), "Escape should close modal without closing underlying drawer"
+            page.click("#drawer-close")
+            page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
+
+            # Test Score column ? info button opens Scoring Rubric modal
+            page.locator("#state-results-table .score-info-btn").click()
+            page.wait_for_selector("#modal-backdrop:not([hidden])")
+            assert "Open Lantern Readiness Score" in page.locator("#modal-title").inner_text()
+            page.click("#modal-close")
 
             # Test typeahead search opens drawer on Enter
             page.fill("#find-payer-input", "Premera")

@@ -1110,6 +1110,12 @@
     return `<span class="badge ${cls}">${esc(lbl)}</span>`;
   }
 
+  function scoreBadgeHtml(score) {
+    const s = Math.max(0, Math.min(100, Number(score) || 0));
+    const cls = s >= 60 ? "badge-a3" : s >= 30 ? "wf-rx" : s > 0 ? "badge-a2" : "badge-a0";
+    return `<span class="badge ${cls}" title="Open Lantern Readiness Score: ${s}/100">${s}/100</span>`;
+  }
+
   function scoreCellHtml(score) {
     const s = Math.max(0, Math.min(100, Number(score) || 0));
     const tierCls = s >= 60 ? "tier-high" : s >= 30 ? "tier-mid" : s > 0 ? "tier-low" : "tier-zero";
@@ -1120,21 +1126,212 @@
       </span>`;
   }
 
-  function renderScorecardChecklistHtml(checksStr, score) {
-    const rubric = (state.data && state.data.scorecard_rubric) || [];
-    const ch = String(checksStr || "");
-    const rows = rubric
-      .map((item, idx) => {
-        const code = ch[idx] || "U";
+  function computeScoreBreakdown(deep = null, org = null) {
+    const rubric = (state.data && state.data.scorecard_rubric) || [
+      { id: "epa_portal", cat: "CMS-0057-F", label: "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", max_pts: 35 },
+      { id: "epa_external", cat: "CMS-0057-F", label: "Live Hub / EHR / Early Adopter Execution", max_pts: 25 },
+      { id: "fhir_live", cat: "FHIR API", label: "Live Public FHIR API (/metadata & Open Search)", max_pts: 25 },
+      { id: "dev_smart", cat: "Dev & Auth", label: "SMART-on-FHIR & Developer Portal Discovery", max_pts: 15 },
+    ];
+    const ch = String((org && org.checks) || (deep && deep.scorecard_checks) || "UUUU");
+
+    // 1. Public Portal FHIR ePA Specs (35 pts)
+    const epaTier = deep && deep.epa_depth ? deep.epa_depth.disclosure_tier : null;
+    let pts1 = 0;
+    let reason1 = "No public CRD / DTR / PAS specs found on developer portal.";
+    if (epaTier === "fhir_documented") {
+      pts1 = 35;
+      reason1 = "Public developer portal documents FHIR ePA specs (CRD / DTR / PAS).";
+    } else if (epaTier === "preview_documented") {
+      pts1 = 18;
+      reason1 = "Public developer portal publishes preview / coming-soon ePA docs.";
+    }
+
+    // 2. Live Hub / EHR / Early Adopter Execution (25 pts)
+    let liveEhr = null;
+    let avPa = false;
+    let oxPa = false;
+    let ea = false;
+    let otherHub = false;
+    if (org) {
+      liveEhr = org.ehr || null;
+      avPa = Boolean(org.av_pa);
+      oxPa = Boolean(org.ox_pa);
+      ea = Boolean(org.ea);
+      otherHub = Boolean(org.av_p2p || org.ox_prv || org.ox_p2p);
+    } else if (deep) {
+      liveEhr = deep.live_ehr_signal || null;
+      const hubs = Array.isArray(deep.intermediary_hubs) ? deep.intermediary_hubs : [];
+      const av = hubs.find((h) => h.hub_id === "availity");
+      const ox = hubs.find((h) => h.hub_id === "onyx-safhir");
+      avPa = Boolean(av && av.prior_auth);
+      oxPa = Boolean(ox && ox.prior_auth);
+      ea = Boolean(deep.cms_early_adopter);
+      otherHub = Boolean((av && av.payer_to_payer) || (ox && (ox.provider_access || ox.payer_to_payer)));
+    }
+    let pts2 = 0;
+    let reason2 = "No live EHR rollout, PA clearinghouse hub listing, or CMS Early Adopter signal.";
+    if (liveEhr) {
+      pts2 = 25;
+      reason2 = `Confirmed live EHR rollout (${liveEhr}).`;
+    } else if (avPa || oxPa) {
+      pts2 = 18;
+      const hubNames = [avPa ? "Availity" : null, oxPa ? "OnyxOS / Safhir" : null].filter(Boolean).join(" & ");
+      reason2 = `Listed for Prior Auth on ${hubNames} hub.`;
+    } else if (ea) {
+      pts2 = 12;
+      reason2 = "Named CMS-0057-F Early Adopter.";
+    } else if (otherHub) {
+      pts2 = 5;
+      reason2 = "Listed on clearinghouse hub for Provider Access or Payer-to-Payer (no Prior Auth yet).";
+    }
+
+    // 3. Live Public FHIR API (25 pts)
+    const c3 = ch[2] || "U";
+    const posture = deep && deep.access_posture ? deep.access_posture : null;
+    const postureSuffix = posture ? ` (Plan-Net posture ${posture})` : "";
+    let pts3 = 0;
+    let reason3 = `Public FHIR endpoint gated, requires registration/auth, or unreachable${postureSuffix}.`;
+    if (c3 === "P") {
+      pts3 = 25;
+      reason3 = `Live FHIR R4 /metadata and open unauthenticated endpoint verified${postureSuffix}.`;
+    } else if (c3 === "H") {
+      pts3 = 15;
+      reason3 = `Public /metadata or QHP machine-readable JSON returned HTTP 200 without open search${postureSuffix}.`;
+    }
+
+    // 4. SMART-on-FHIR & Developer Portal Discovery (15 pts)
+    const smart = Boolean((org && org.smart) || (deep && deep.smart_config_valid));
+    const portal = Boolean((org && org.portal_url) || (deep && deep.developer_portal_url));
+    let pts4 = 0;
+    let reason4 = "No public SMART-on-FHIR discovery or developer portal URL found.";
+    if (smart && portal) {
+      pts4 = 15;
+      reason4 = "Valid .well-known/smart-configuration + discoverable developer portal URL.";
+    } else if (smart) {
+      pts4 = 10;
+      reason4 = "Valid .well-known/smart-configuration discovered.";
+    } else if (portal) {
+      pts4 = 5;
+      reason4 = "Discoverable developer portal / registration URL (no live SMART config).";
+    }
+
+    const earnedArr = [pts1, pts2, pts3, pts4];
+    const reasonsArr = [reason1, reason2, reason3, reason4];
+    const items = rubric.map((r, idx) => ({
+      id: r.id,
+      cat: r.cat,
+      label: r.label,
+      max_pts: r.max_pts,
+      earned: earnedArr[idx] ?? 0,
+      code: ch[idx] || "U",
+      reason: reasonsArr[idx] || "",
+    }));
+    const total = items.reduce((acc, x) => acc + x.earned, 0);
+    return { items, total };
+  }
+
+  function renderScoreBreakdownHtml(breakdown) {
+    return `
+      ${breakdown.items
+        .map(
+          (item) => `
+        <div class="score-breakdown-row">
+          <div class="score-breakdown-main">
+            <div class="score-breakdown-title">${esc(item.label)}</div>
+            <div class="score-breakdown-reason">${esc(item.reason)}</div>
+          </div>
+          <div class="score-breakdown-pts ${item.earned === 0 ? "is-zero" : ""}">${item.earned}/${item.max_pts} pts</div>
+        </div>`
+        )
+        .join("")}
+      <div class="score-breakdown-foot">
+        <span>Total: <strong class="mono">${breakdown.total}/100</strong></span>
+        <button type="button" class="score-explain-link" data-explain-score>Full scoring rubric &rarr;</button>
+      </div>
+    `;
+  }
+
+  function openScoreExplainerModal() {
+    const html = `
+      <div class="about-stack">
+        <div class="about-card">
+          <h4>Deterministic 100-Point Readiness Rubric</h4>
+          <p>
+            Every deeply audited payer (100) and regulated CMS-0057-F parent organization (477) is scored automatically on the same 4 criteria:
+            <strong>60 points</strong> for CMS-0057-F electronic prior authorization (ePA) readiness plus <strong>40 points</strong> for live public FHIR API &amp; SMART-on-FHIR discovery.
+          </p>
+          <div class="score-modal-tiers" aria-label="Score color tiers">
+            <span class="score-modal-tier-item"><span class="badge badge-a3">60–100</span> Strong public readiness</span>
+            <span class="score-modal-tier-item"><span class="badge wf-rx">30–59</span> Partial / active rollout</span>
+            <span class="score-modal-tier-item"><span class="badge badge-a2">1–29</span> Early or portal-only signal</span>
+            <span class="score-modal-tier-item"><span class="badge badge-a0">0</span> No public signal yet</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th class="num">Max</th>
+                <th>How Points Are Awarded</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="payer-seg-sub">CMS-0057-F</span><div class="payer-name-cell">Public Portal FHIR ePA Specs</div></td>
+                <td class="num mono"><strong>35</strong></td>
+                <td class="payer-seg-sub"><strong>35 pts</strong> public CRD/DTR/PAS specs · <strong>18 pts</strong> preview / coming-soon docs · <strong>0 pts</strong> undisclosed.</td>
+              </tr>
+              <tr>
+                <td><span class="payer-seg-sub">CMS-0057-F</span><div class="payer-name-cell">Live Hub / EHR / Early Adopter</div></td>
+                <td class="num mono"><strong>25</strong></td>
+                <td class="payer-seg-sub"><strong>25 pts</strong> confirmed live EHR rollout (e.g. Epic CRD, athenahealth) · <strong>18 pts</strong> Availity or OnyxOS/Safhir Prior Auth hub · <strong>12 pts</strong> CMS Early Adopter · <strong>5 pts</strong> non-PA hub listing (Provider Access / P2P) · <strong>0 pts</strong> none.</td>
+              </tr>
+              <tr>
+                <td><span class="payer-seg-sub">FHIR API</span><div class="payer-name-cell">Live Public FHIR API</div></td>
+                <td class="num mono"><strong>25</strong></td>
+                <td class="payer-seg-sub"><strong>25 pts</strong> valid FHIR R4 <code>/metadata</code> + open unauthenticated search (Plan-Net posture <code>A3</code> or <code>A2</code>) · <strong>15 pts</strong> public <code>/metadata</code> or QHP JSON HTTP 200 without open search (<code>A1</code>) · <strong>0 pts</strong> gated, auth-only, or error (<code>A0</code>).</td>
+              </tr>
+              <tr>
+                <td><span class="payer-seg-sub">Dev &amp; Auth</span><div class="payer-name-cell">SMART-on-FHIR &amp; Developer Portal</div></td>
+                <td class="num mono"><strong>15</strong></td>
+                <td class="payer-seg-sub"><strong>15 pts</strong> valid <code>.well-known/smart-configuration</code> + developer portal URL · <strong>10 pts</strong> SMART config only · <strong>5 pts</strong> developer portal URL only · <strong>0 pts</strong> neither found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="about-card">
+          <h4>Where Plan-Net Access Posture (A0–A3) Fits In</h4>
+          <p>
+            <strong>A0–A3</strong> is Open Lantern’s 4-tier public reachability rubric for CMS-9115-F FHIR Plan-Net directories:
+            <code>A3</code> (Open Anonymous), <code>A2</code> (Open w/ Quirk), <code>A1</code> (Metadata Only), and <code>A0</code> (Gated / Unavailable).
+            It feeds directly into the 25-point <strong>Live Public FHIR API</strong> bucket above. Click any payer row to view its exact point-by-point breakdown.
+          </p>
+        </div>
+      </div>
+    `;
+    openModal("Open Lantern Readiness Score (0–100)", html, "Scoring Methodology");
+  }
+
+  function renderScorecardChecklistHtml(checksStr, score, org = null, deep = null) {
+    const bd = computeScoreBreakdown(deep, org);
+    const rows = bd.items
+      .map((item) => {
         const badge =
-          code === "P"
+          item.code === "P"
             ? `<span class="wf-badge wf-doc">Verified</span>`
-            : code === "H"
+            : item.code === "H"
             ? `<span class="wf-badge wf-preview">Partial</span>`
             : `<span class="wf-badge wf-none">Undisclosed</span>`;
         return `<tr>
-          <td><span class="payer-seg-sub">${esc(item.cat)} · </span><strong>${esc(item.label)}</strong></td>
-          <td class="num mono">${item.max_pts} pts</td>
+          <td>
+            <span class="payer-seg-sub">${esc(item.cat)} · </span><strong>${esc(item.label)}</strong>
+            <div class="score-breakdown-reason">${esc(item.reason)}</div>
+          </td>
+          <td class="num mono">${item.earned}/${item.max_pts} pts</td>
           <td class="num">${badge}</td>
         </tr>`;
       })
@@ -1142,7 +1339,10 @@
     return `
       <div class="scorecard-hero-row">
         <div>
-          <div class="kv-k">Open Lantern Readiness Score</div>
+          <div class="drawer-score-head-row">
+            <div class="kv-k">Open Lantern Readiness Score</div>
+            <button type="button" class="score-explain-link" data-explain-score>Explain rubric</button>
+          </div>
           <div class="payer-seg-sub">Deterministic 4-criterion rubric (60 pts CMS-0057-F ePA · 40 pts FHIR API &amp; SMART)</div>
         </div>
         <div class="scorecard-hero-num">${Number(score) || 0}<span class="scorecard-hero-denom">/100</span></div>
@@ -1343,6 +1543,7 @@
     const ch = String(p.scorecard_checks || (matchedUni ? matchedUni.checks : "") || "");
     const rubric = (state.data && state.data.scorecard_rubric) || [];
     const tierCls = sc >= 60 ? "tier-high" : sc >= 30 ? "tier-mid" : sc > 0 ? "tier-low" : "tier-zero";
+    const scoreBreakdown = computeScoreBreakdown(p, matchedUni);
     const shortRubricNames = {
       epa_portal: "Portal ePA",
       epa_external: "Hub / EHR",
@@ -1370,12 +1571,20 @@
       <div class="drawer-score-card" id="drawer-score-card">
         <div class="drawer-score-top">
           <div>
-            <div class="kv-k">Open Lantern Readiness Score</div>
+            <div class="drawer-score-head-row">
+              <div class="kv-k">Open Lantern Readiness Score</div>
+              <button type="button" class="score-explain-link" id="drawer-explain-score-btn" aria-expanded="false" aria-controls="drawer-score-breakdown">
+                Explain this score
+              </button>
+            </div>
             <div class="score-bar-track drawer-score-track"><span class="score-bar-fill ${tierCls}" style="width:${sc}%"></span></div>
           </div>
           <div class="scorecard-hero-num">${sc}<span class="scorecard-hero-denom">/100</span></div>
         </div>
         ${pills ? `<div class="drawer-score-pills">${pills}</div>` : ""}
+        <div class="drawer-score-breakdown" id="drawer-score-breakdown" hidden>
+          ${renderScoreBreakdownHtml(scoreBreakdown)}
+        </div>
       </div>
 
       <div class="dossier-split-grid">
@@ -1491,6 +1700,17 @@
       });
     }
 
+    const explainScoreBtn = $("#drawer-explain-score-btn");
+    const scoreBreakdownEl = $("#drawer-score-breakdown");
+    if (explainScoreBtn && scoreBreakdownEl) {
+      explainScoreBtn.addEventListener("click", () => {
+        const willShow = scoreBreakdownEl.hidden;
+        scoreBreakdownEl.hidden = !willShow;
+        explainScoreBtn.setAttribute("aria-expanded", String(willShow));
+        explainScoreBtn.textContent = willShow ? "Hide breakdown" : "Explain this score";
+      });
+    }
+
     const copyBtn = $("#btn-copy-url");
     if (copyBtn && p.plannet_base_url) {
       copyBtn.addEventListener("click", () => {
@@ -1554,14 +1774,14 @@
     $("#drawer-body").innerHTML = `
       <div class="drawer-badges">
         ${statusBadgeHtml(org.status)}
-        <span class="badge badge-a0">${org.score}/100 Score</span>
+        ${scoreBadgeHtml(org.score)}
         ${org.sig ? `<span class="wf-badge wf-rx">${esc(org.sig)}</span>` : ""}
       </div>
 
       <details class="drawer-section" open>
         <summary><span>1. Open Lantern 100-Point Readiness Scorecard</span><span class="disclosure-hint">${org.score}/100</span></summary>
         <div class="drawer-section-body">
-          ${renderScorecardChecklistHtml(org.checks, org.score)}
+          ${renderScorecardChecklistHtml(org.checks, org.score, org)}
         </div>
       </details>
 
@@ -2113,7 +2333,7 @@
             <tr>
               <th>Health Plan</th>
               <th>Portal ePA</th>
-              <th class="num">Score</th>
+              <th class="num">Score <button type="button" class="th-info-tip score-info-btn" data-explain-score title="Explain Open Lantern Readiness Score (0–100)" aria-label="Explain Open Lantern Readiness Score">?</button></th>
               <th class="num">Watchlist</th>
             </tr>
           </thead>
@@ -2176,17 +2396,18 @@
       return;
     }
 
-    dd.innerHTML = matches
-      .map((item, i) => {
-        const isActive = i === state.typeaheadIndex;
-        const act = isActive ? "active" : "";
-        if (item.kind === "deep") {
-          const p = item.payer;
-          const epa = p.epa_depth || {};
-          const aliasNote = item.matchedAlias
-            ? `Matched plan: ${item.matchedAlias}`
-            : (epa.aliases || []).slice(0, 3).join(", ");
-          return `
+    dd.innerHTML =
+      matches
+        .map((item, i) => {
+          const isActive = i === state.typeaheadIndex;
+          const act = isActive ? "active" : "";
+          if (item.kind === "deep") {
+            const p = item.payer;
+            const epa = p.epa_depth || {};
+            const aliasNote = item.matchedAlias
+              ? `Matched plan: ${item.matchedAlias}`
+              : (epa.aliases || []).slice(0, 3).join(", ");
+            return `
           <div class="typeahead-item ${act}" role="option" aria-selected="${isActive}" data-ta-payer="${esc(p.payer_id)}" data-ta-idx="${i}">
             <div class="typeahead-main">
               <div class="typeahead-name">${esc(p.display_name)}</div>
@@ -2194,15 +2415,15 @@
             </div>
             <div class="typeahead-right">
               ${shortScopeLabel(epa, p.payer_id)}
-              ${postureBadge(p.access_posture)}
+              ${scoreBadgeHtml(p.open_lantern_score)}
             </div>
           </div>`;
-        }
-        const o = item.org;
-        const sub = item.matchedAlias
-          ? `Matched plan: ${item.matchedAlias} · ${(o.progs || []).join(", ")}`
-          : `${(o.progs || []).join(", ")}${(o.states || []).length ? " · " + o.states.slice(0, 4).join(", ") : ""}`;
-        return `
+          }
+          const o = item.org;
+          const sub = item.matchedAlias
+            ? `Matched plan: ${item.matchedAlias} · ${(o.progs || []).join(", ")}`
+            : `${(o.progs || []).join(", ")}${(o.states || []).length ? " · " + o.states.slice(0, 4).join(", ") : ""}`;
+          return `
         <div class="typeahead-item ${act}" role="option" aria-selected="${isActive}" data-ta-uni="${esc(o.id)}" data-ta-idx="${i}">
           <div class="typeahead-main">
             <div class="typeahead-name">${esc(o.name)}</div>
@@ -2210,15 +2431,33 @@
           </div>
           <div class="typeahead-right">
             ${statusBadgeHtml(o.status)}
-            <span class="badge badge-a0">${o.score}/100</span>
+            ${scoreBadgeHtml(o.score)}
           </div>
         </div>`;
-      })
-      .join("");
+        })
+        .join("") +
+      `<div class="typeahead-footer">
+        <span>Open Lantern Readiness Score (0–100)</span>
+        <button type="button" class="score-explain-link" id="typeahead-explain-score-btn">Explain score</button>
+      </div>`;
     dd.hidden = false;
     inp.setAttribute("aria-expanded", "true");
     const activeEl = dd.querySelector(".typeahead-item.active");
     if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+
+    const taExplainBtn = dd.querySelector("#typeahead-explain-score-btn");
+    if (taExplainBtn) {
+      taExplainBtn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        renderFinderTypeahead(false);
+        openScoreExplainerModal();
+      });
+      taExplainBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        renderFinderTypeahead(false);
+        openScoreExplainerModal();
+      });
+    }
 
     dd.querySelectorAll("[data-ta-payer], [data-ta-uni]").forEach((el) => {
       el.addEventListener("mousedown", (e) => {
@@ -3821,6 +4060,15 @@
     $("#modal-close").addEventListener("click", closeModal);
     $("#modal-backdrop").addEventListener("click", (e) => {
       if (e.target === $("#modal-backdrop")) closeModal();
+    });
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest("[data-explain-score]") : null;
+      if (btn) {
+        e.preventDefault();
+        e.stopPropagation();
+        openScoreExplainerModal();
+      }
     });
 
     document.addEventListener("keydown", (e) => {
