@@ -449,8 +449,13 @@ def run_ui_verification() -> None:
             page.click("#header-snapshot-label")
             page.wait_for_selector("#view-changes:not([hidden])")
             page.wait_for_selector("#changes-svg-chart svg")
+            assert page.locator("#changes-range-toggle .seg-btn").count() == 5, "Expected 5 range buttons (7d, 14d, 21d, 28d, All time)"
+            for rid in ("#btn-range-7", "#btn-range-14", "#btn-range-21", "#btn-range-28", "#btn-range-all"):
+                assert page.locator(rid).is_visible(), f"Expected range button {rid}"
+            assert page.locator("#changes-range-caption").inner_text().strip() != ""
+            assert page.locator("#changes-summary").inner_text().strip() != ""
             assert page.locator("#changes-kpi-strip .changes-kpi-card").count() == 4, "Expected 4 Changes KPI cards"
-            assert page.locator("#changes-tbody tr").count() >= 1, "Expected change rows in latest run diff"
+            assert page.locator("#changes-tbody tr").count() >= 1, "Expected change rows in selected range diff"
             # Switch trend chart modes
             page.click("#seg-trend-readiness")
             page.wait_for_timeout(80)
@@ -458,19 +463,21 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(80)
             page.click("#seg-trend-plannet")
             page.wait_for_timeout(80)
-            # Test Hide flapping endpoints toggle
+            # Test Hide unstable endpoints toggle
             total_before_mute = page.locator("#changes-tbody tr").count()
             page.check("#changes-hide-flapping")
             page.wait_for_timeout(80)
             assert page.locator("#changes-tbody tr").count() <= total_before_mute
             page.uncheck("#changes-hide-flapping")
-            # Test Since baseline preset (shows cohort expansion banner for 40 -> 100)
-            page.click("#btn-preset-baseline")
+            # Test 28d and All time range buttons (shows cohort expansion note for 40 -> 100)
+            page.click("#btn-range-28")
+            page.wait_for_timeout(80)
+            page.click("#btn-range-all")
             page.wait_for_timeout(100)
-            assert page.locator("#changes-context-banner").is_visible(), "Expected cohort/backfill context banner"
+            assert page.locator("#changes-context-banner").is_visible(), "Expected cohort/backfill context note"
             assert "common payers" in page.locator("#changes-context-banner").inner_text()
             # Open a payer row from Changes to verify Dossier Recent Run History strip
-            page.click("#btn-preset-latest")
+            page.click("#btn-range-7")
             page.wait_for_timeout(80)
             page.locator("#changes-tbody tr.clickable").first.click()
             page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
