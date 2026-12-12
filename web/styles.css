@@ -213,6 +213,18 @@ pre,
   padding: 0 24px;
 }
 
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1360px;
+  }
+}
+
 .main-shell {
   min-height: calc(100vh - 140px);
 }
@@ -1494,17 +1506,23 @@ body[data-theme="dark"] .surface-card {
   flex: 1 1 auto;
 }
 
-/* Find My Payer: 50/50 Split */
+/* Find My Payer: Asymmetric Map + Expanding Table Split */
 .finder-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 20px;
-  align-items: stretch;
+  grid-template-columns: minmax(340px, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.finder-map-pane {
+  position: sticky;
+  top: 76px;
 }
 
 .finder-list-pane {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .finder-controls {
@@ -1778,16 +1796,29 @@ body[data-theme="dark"] .surface-card {
 }
 
 .state-list-scroll {
-  max-height: 430px;
-  overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.state-list-scroll .data-table {
+  width: 100%;
 }
 
 .state-list-scroll .data-table th,
 .state-list-scroll .data-table td {
   padding: 10px 12px;
   font-size: 0.82rem;
+}
+
+.state-list-scroll .data-table td:first-child {
+  white-space: normal;
+  min-width: 0;
+}
+
+.state-list-scroll .data-table th:not(:first-child),
+.state-list-scroll .data-table td:not(:first-child) {
+  white-space: nowrap;
 }
 
 .state-empty-box {
@@ -3475,6 +3506,9 @@ button.th-info-tip.score-info-btn {
   .blindspots-grid {
     grid-template-columns: 1fr;
   }
+  .finder-map-pane {
+    position: static;
+  }
   .finder-controls {
     grid-template-columns: 1fr;
   }
@@ -3560,6 +3594,49 @@ button.th-info-tip.score-info-btn {
   .drawer-footer {
     padding-left: 18px;
     padding-right: 18px;
+  }
+  #state-results-table,
+  #state-results-table tbody {
+    display: block;
+    width: 100%;
+  }
+  #state-results-table thead {
+    display: none;
+  }
+  #state-results-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  #state-results-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  #state-results-table td {
+    display: block;
+    padding: 0;
+    border-bottom: none;
+  }
+  #state-results-table td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #state-results-table td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    text-align: right;
+  }
+  #state-results-table td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #state-results-table td:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
   }
 }
 
