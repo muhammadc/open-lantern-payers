@@ -33,6 +33,16 @@
     expTier: "ALL",
     expIssue: "ALL",
     expSearch: "",
+    history: null,
+    historyPromise: null,
+    changesFrom: null,
+    changesTo: null,
+    changesScope: "all",
+    changesTrendMode: "plannet",
+    changesCat: "ALL",
+    changesDir: "ALL",
+    changesSearch: "",
+    changesHideFlapping: false,
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -214,20 +224,39 @@
 
   /* View Switching */
   function switchView(viewName, pushHash = true) {
+    const raw = String(viewName || "");
+    const qIdx = raw.indexOf("?");
+    const baseView = qIdx >= 0 ? raw.slice(0, qIdx) : raw;
+    const hashQuery = qIdx >= 0 ? new URLSearchParams(raw.slice(qIdx + 1)) : null;
+
     const aliasMap = {
       epa: "payers",
       plannet: "payers",
       scorecard: "payers",
       matrix: "payers",
+      history: "changes",
+      changelog: "changes",
+      activity: "changes",
       counties: "research",
       explorer: "research",
       opendata: "research",
       "find-my-payer": "readiness",
     };
-    const normalized = aliasMap[viewName] || viewName;
-    const valid = ["readiness", "payers", "research"];
+    const normalized = aliasMap[baseView] || baseView;
+    const valid = ["readiness", "payers", "changes", "research"];
     const target = valid.includes(normalized) ? normalized : "readiness";
     state.activeView = target;
+
+    if (target === "changes" && hashQuery) {
+      if (hashQuery.get("from")) state.changesFrom = hashQuery.get("from");
+      if (hashQuery.get("to")) state.changesTo = hashQuery.get("to");
+      if (hashQuery.get("watchlist") === "1") state.changesScope = "watchlist";
+      if (hashQuery.get("q")) {
+        state.changesSearch = hashQuery.get("q");
+        const sEl = $("#changes-search");
+        if (sEl) sEl.value = state.changesSearch;
+      }
+    }
 
     $$(".nav-tab").forEach((btn) => {
       const isMatch = btn.dataset.view === target;
@@ -243,6 +272,10 @@
 
     if (pushHash && window.location.hash !== `#${target}`) {
       history.replaceState(null, "", `#${target}`);
+    }
+
+    if (target === "changes") {
+      ensureHistoryAndRender();
     }
   }
 
@@ -437,6 +470,15 @@
     const snapLabel = $("#header-snapshot-label");
     if (snapLabel && state.data.generated_at_utc) {
       snapLabel.textContent = `Snapshot ${state.data.generated_at_utc.slice(0, 10)}`;
+    }
+
+    const chgBadge = $("#nav-changes-badge");
+    const lc = state.data.latest_changes;
+    if (chgBadge && lc && lc.high_signal_count > 0) {
+      chgBadge.textContent = String(lc.high_signal_count);
+      chgBadge.hidden = false;
+    } else if (chgBadge) {
+      chgBadge.hidden = true;
     }
 
     const beaconEl = $("#hero-beacon-visual");
@@ -1668,7 +1710,11 @@
           </div>
         </div>
       </details>
+
+      <div id="drawer-run-history-slot"></div>
     `;
+
+    renderDossierRunHistory(p.payer_id, p.display_name);
 
     $("#drawer-footer").innerHTML = `
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -2499,6 +2545,12 @@
 
     const chipWatchlist = $("#chip-epa-watchlist");
     if (chipWatchlist) chipWatchlist.textContent = `Watchlist (${trackedPayers.length})`;
+
+    const chgWatchlistBtn = $("#btn-changes-scope-watchlist");
+    if (chgWatchlistBtn) chgWatchlistBtn.textContent = `My Watchlist (${trackedPayers.length})`;
+    if (state.activeView === "changes" && state.history) {
+      renderChangesView();
+    }
 
     const payersBar = $("#payers-watchlist-bar");
     if (payersBar) {
@@ -4071,6 +4123,109 @@
       }
     });
 
+    const snapBtn = $("#header-snapshot-label");
+    if (snapBtn) {
+      snapBtn.addEventListener("click", () => {
+        switchView("changes");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const fromSel = $("#changes-from-select");
+    if (fromSel) {
+      fromSel.addEventListener("change", (e) => {
+        state.changesFrom = e.target.value;
+        renderChangesView();
+      });
+    }
+
+    const toSel = $("#changes-to-select");
+    if (toSel) {
+      toSel.addEventListener("change", (e) => {
+        state.changesTo = e.target.value;
+        renderChangesView();
+      });
+    }
+
+    const presetLatest = $("#btn-preset-latest");
+    if (presetLatest) {
+      presetLatest.addEventListener("click", () => {
+        if (!state.history || !state.history.runs || state.history.runs.length < 2) return;
+        const runs = state.history.runs;
+        state.changesFrom = runs[runs.length - 2].run_id;
+        state.changesTo = runs[runs.length - 1].run_id;
+        renderChangesView();
+      });
+    }
+
+    const presetBase = $("#btn-preset-baseline");
+    if (presetBase) {
+      presetBase.addEventListener("click", () => {
+        if (!state.history || !state.history.runs || state.history.runs.length < 2) return;
+        const runs = state.history.runs;
+        state.changesFrom = runs[0].run_id;
+        state.changesTo = runs[runs.length - 1].run_id;
+        renderChangesView();
+      });
+    }
+
+    $$("#changes-scope-toggle .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.changesScope = btn.dataset.changesScope || "all";
+        $$("#changes-scope-toggle .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderChangesView();
+      });
+    });
+
+    $$("#changes-chart-tabs .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.changesTrendMode = btn.dataset.trendMode || "plannet";
+        $$("#changes-chart-tabs .seg-btn").forEach((b) => {
+          const isMatch = b === btn;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-selected", String(isMatch));
+        });
+        renderChangesTrendChart();
+      });
+    });
+
+    $$("#changes-cat-filters .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.changesCat = btn.dataset.changeCat || "ALL";
+        $$("#changes-cat-filters .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderChangesView();
+      });
+    });
+
+    const chgDirSel = $("#changes-dir-select");
+    if (chgDirSel) {
+      chgDirSel.addEventListener("change", (e) => {
+        state.changesDir = e.target.value;
+        renderChangesView();
+      });
+    }
+
+    const chgSearch = $("#changes-search");
+    if (chgSearch) {
+      chgSearch.addEventListener("input", (e) => {
+        state.changesSearch = e.target.value;
+        renderChangesView();
+      });
+    }
+
+    const chgHideFlap = $("#changes-hide-flapping");
+    if (chgHideFlap) {
+      chgHideFlap.addEventListener("change", (e) => {
+        state.changesHideFlapping = Boolean(e.target.checked);
+        renderChangesView();
+      });
+    }
+
+    const chgExportBtn = $("#btn-changes-export-csv");
+    if (chgExportBtn) {
+      chgExportBtn.addEventListener("click", exportChangesCsv);
+    }
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!$("#modal-backdrop").hidden) closeModal();
@@ -4082,6 +4237,1024 @@
       const h = window.location.hash.replace("#", "");
       if (h) switchView(h, false);
     });
+  }
+
+  /* ==========================================================================
+     CHANGES OVER TIME (LAZY HISTORY, CLIENT DIFF ENGINE, SVG TRENDS & DOSSIER)
+     ========================================================================== */
+
+  const POSTURE_ORDER = { A3: 3, A2: 2, A1: 1, A0: 0 };
+  const POSTURE_NAMES = {
+    A3: "A3 Open",
+    A2: "A2 Quirk",
+    A1: "A1 Metadata",
+    A0: "A0 Gated",
+  };
+  const EPA_ORDER = {
+    fhir_documented: 3,
+    preview_documented: 2,
+    hub_announced: 1,
+    delegated_only: 0,
+    undisclosed: 0,
+  };
+  const EPA_NAMES = {
+    fhir_documented: "FHIR ePA Docs",
+    preview_documented: "Portal Preview",
+    hub_announced: "Hub / EHR Signal",
+    delegated_only: "Delegated UM",
+    undisclosed: "Undisclosed",
+  };
+
+  function loadHistoryData() {
+    if (state.history) return Promise.resolve(state.history);
+    if (state.historyPromise) return state.historyPromise;
+    state.historyPromise = fetch("data/history.json", { cache: "no-store" })
+      .then((resp) => {
+        if (!resp.ok) throw new Error(`History HTTP ${resp.status}`);
+        return resp.json();
+      })
+      .then((json) => {
+        state.history = json;
+        const runs = json.runs || [];
+        if (runs.length >= 2) {
+          if (!state.changesFrom || !json.snapshots[state.changesFrom]) {
+            state.changesFrom = runs[runs.length - 2].run_id;
+          }
+          if (!state.changesTo || !json.snapshots[state.changesTo]) {
+            state.changesTo = runs[runs.length - 1].run_id;
+          }
+        } else if (runs.length === 1) {
+          state.changesFrom = runs[0].run_id;
+          state.changesTo = runs[0].run_id;
+        }
+        return json;
+      })
+      .catch((err) => {
+        state.historyPromise = null;
+        throw err;
+      });
+    return state.historyPromise;
+  }
+
+  function ensureHistoryAndRender() {
+    const countEl = $("#changes-result-count");
+    if (!state.history && countEl) {
+      countEl.textContent = "Loading longitudinal run history…";
+    }
+    loadHistoryData()
+      .then(() => {
+        renderChangesView();
+      })
+      .catch((err) => {
+        if (countEl) countEl.textContent = `Could not load change history: ${err.message}`;
+      });
+  }
+
+  function lookupEntityName(payerId, orgId) {
+    if (payerId && state.data && state.data.payers) {
+      const p = state.data.payers.find((x) => x.payer_id === payerId);
+      if (p) return { name: p.display_name, sub: p.segment || p.parent_org || "", payer: p, org: null };
+    }
+    if (orgId && state.data && state.data.payer_universe) {
+      const o = state.data.payer_universe.find((x) => x.id === orgId);
+      if (o) return { name: o.name, sub: (o.progs || []).join(" · "), payer: null, org: o };
+    }
+    const id = payerId || orgId || "Unknown";
+    return { name: id, sub: "", payer: null, org: null };
+  }
+
+  function computeClientRunDiff(fromId, toId) {
+    const hist = state.history;
+    if (!hist || !hist.snapshots || !hist.snapshots[fromId] || !hist.snapshots[toId]) {
+      return null;
+    }
+    const snapA = hist.snapshots[fromId];
+    const snapB = hist.snapshots[toId];
+    const runMetaA = (hist.runs || []).find((r) => r.run_id === fromId) || {};
+    const runMetaB = (hist.runs || []).find((r) => r.run_id === toId) || {};
+    const payersA = snapA.payers || {};
+    const payersB = snapB.payers || {};
+    const dimsA = new Set(snapA.tracked_dimensions || ["plannet"]);
+    const dimsB = new Set(snapB.tracked_dimensions || ["plannet"]);
+    const sharedDims = new Set([...dimsA].filter((d) => dimsB.has(d)));
+    const flappingMap = hist.flapping_payers || {};
+
+    const idsA = Object.keys(payersA);
+    const idsB = Object.keys(payersB);
+    const setA = new Set(idsA);
+    const setB = new Set(idsB);
+    const commonIds = idsB.filter((id) => setA.has(id)).sort();
+    const addedIds = idsB.filter((id) => !setA.has(id)).sort();
+    const removedIds = idsA.filter((id) => !setB.has(id)).sort();
+
+    const events = [];
+    const scoreDeltas = [];
+
+    commonIds.forEach((pid) => {
+      const a = payersA[pid];
+      const b = payersB[pid];
+      const flap = flappingMap[pid] || null;
+      const isFlap = Boolean(flap);
+
+      if (sharedDims.has("epa") && a.epa !== b.epa) {
+        const ra = EPA_ORDER[a.epa] || 0;
+        const rb = EPA_ORDER[b.epa] || 0;
+        events.push({
+          payer_id: pid,
+          category: "compliance",
+          kind: "epa_tier",
+          signalLabel: rb > ra ? "ePA Docs ↑" : "ePA Docs ↓",
+          direction: rb > ra ? "up" : rb < ra ? "down" : "neutral",
+          beforeText: EPA_NAMES[a.epa] || a.epa || "—",
+          afterText: EPA_NAMES[b.epa] || b.epa || "—",
+          evidence: "Public CMS-0057-F portal disclosure tier updated.",
+          flapping: false,
+        });
+      }
+
+      if (sharedDims.has("score")) {
+        if (a.smart != null && b.smart != null && Boolean(a.smart) !== Boolean(b.smart)) {
+          events.push({
+            payer_id: pid,
+            category: "compliance",
+            kind: "smart_config",
+            signalLabel: b.smart ? "SMART-on-FHIR ↑" : "SMART-on-FHIR ↓",
+            direction: b.smart ? "up" : "down",
+            beforeText: a.smart ? "Valid" : "None",
+            afterText: b.smart ? "Valid" : "None",
+            evidence: "/.well-known/smart-configuration live discovery probe.",
+            flapping: false,
+          });
+        }
+        if (a.ehr != null && b.ehr != null && Boolean(a.ehr) !== Boolean(b.ehr)) {
+          events.push({
+            payer_id: pid,
+            category: "compliance",
+            kind: "live_ehr",
+            signalLabel: b.ehr ? "Live EHR Signal ↑" : "Live EHR Signal ↓",
+            direction: b.ehr ? "up" : "down",
+            beforeText: a.ehr ? "Active" : "None",
+            afterText: b.ehr ? "Active" : "None",
+            evidence: "Verified direct EHR / Da Vinci ePA rollout disclosure.",
+            flapping: false,
+          });
+        }
+      }
+
+      if (sharedDims.has("hubs")) {
+        [
+          ["av_pa", "Availity PA Hub"],
+          ["ox_pa", "OnyxOS / Safhir ePA"],
+        ].forEach(([k, hubLbl]) => {
+          if (Boolean(a[k]) !== Boolean(b[k])) {
+            const added = Boolean(b[k]);
+            events.push({
+              payer_id: pid,
+              category: "compliance",
+              subCategory: "hubs",
+              kind: k,
+              signalLabel: added ? `${hubLbl} +` : `${hubLbl} −`,
+              direction: added ? "up" : "down",
+              beforeText: added ? "Not listed" : "Listed",
+              afterText: added ? "Listed" : "Removed",
+              evidence: `Live ${hubLbl} CMS-0057-F roster scrape.`,
+              flapping: false,
+            });
+          }
+        });
+      }
+
+      if (sharedDims.has("score") && a.score != null && b.score != null) {
+        const delta = Number(b.score) - Number(a.score);
+        scoreDeltas.push(delta);
+        if (delta !== 0) {
+          events.push({
+            payer_id: pid,
+            category: "score",
+            kind: "readiness_score",
+            signalLabel: delta > 0 ? "Score ↑" : "Score ↓",
+            direction: delta > 0 ? "up" : "down",
+            beforeText: `${a.score}/100`,
+            afterText: `${b.score}/100`,
+            deltaText: `${delta > 0 ? "+" : ""}${delta}`,
+            evidence: `Open Lantern 100-pt readiness scorecard (${a.checks || "—"} → ${b.checks || "—"}).`,
+            flapping: isFlap,
+            flips: flap ? flap.flips : 0,
+          });
+        }
+      }
+
+      if (sharedDims.has("plannet")) {
+        const pa = a.posture || "A0";
+        const pb = b.posture || "A0";
+        if (pa !== pb) {
+          const isUp = (POSTURE_ORDER[pb] || 0) > (POSTURE_ORDER[pa] || 0);
+          const httpPart =
+            a.http !== b.http ? `HTTP ${a.http ?? "none"} → ${b.http ?? "none"}` : `HTTP ${b.http ?? "none"}`;
+          const resPart = `${a.res ?? 0} → ${b.res ?? 0}/8 Plan-Net resources`;
+          const flapNote = isFlap ? ` · ${flap.flips} posture flips in recent runs` : "";
+          events.push({
+            payer_id: pid,
+            category: "endpoint",
+            kind: "posture",
+            signalLabel: isFlap ? "Flapping ~" : isUp ? "Plan-Net ↑" : "Plan-Net ↓",
+            direction: isUp ? "up" : "down",
+            beforeText: POSTURE_NAMES[pa] || pa,
+            afterText: POSTURE_NAMES[pb] || pb,
+            evidence: `${httpPart} · ${resPart}${flapNote}`,
+            flapping: isFlap,
+            flips: flap ? flap.flips : 0,
+          });
+        } else if (Number(a.res || 0) !== Number(b.res || 0)) {
+          const isUp = Number(b.res || 0) > Number(a.res || 0);
+          events.push({
+            payer_id: pid,
+            category: "endpoint",
+            kind: "plannet_resources",
+            signalLabel: isUp ? "Resources ↑" : "Resources ↓",
+            direction: isUp ? "up" : "down",
+            beforeText: `${a.res || 0}/8 res`,
+            afterText: `${b.res || 0}/8 res`,
+            evidence: `FHIR Plan-Net CapabilityStatement declared resource count changed.`,
+            flapping: isFlap,
+            flips: flap ? flap.flips : 0,
+          });
+        }
+      }
+
+      if (sharedDims.has("portal_hash") && a.portal_sha && b.portal_sha && a.portal_sha !== b.portal_sha) {
+        const cats = (b.portal_cats || []).join(", ");
+        events.push({
+          payer_id: pid,
+          category: "portal",
+          kind: "portal_sha",
+          signalLabel: "Portal Diff",
+          direction: "neutral",
+          beforeText: String(a.portal_sha).slice(0, 8),
+          afterText: String(b.portal_sha).slice(0, 8),
+          evidence: cats
+            ? `Developer portal text SHA-256 changed · keywords: ${cats}`
+            : "Developer portal visible text SHA-256 hash changed.",
+          flapping: false,
+        });
+      }
+    });
+
+    // Universe-wide hub roster adds/removes for non-deep-audited orgs
+    if (sharedDims.has("hubs") && snapA.hub_rosters && snapB.hub_rosters) {
+      [
+        ["availity_pa", "Availity PA Hub"],
+        ["onyx_epa", "OnyxOS / Safhir ePA"],
+      ].forEach(([hubKey, hubLbl]) => {
+        const hA = new Set(snapA.hub_rosters[hubKey] || []);
+        const hB = new Set(snapB.hub_rosters[hubKey] || []);
+        [...hB].filter((oid) => !hA.has(oid) && !payersB[oid]).sort().forEach((oid) => {
+          events.push({
+            org_id: oid,
+            category: "compliance",
+            subCategory: "hubs",
+            kind: hubKey,
+            signalLabel: `${hubLbl} +`,
+            direction: "up",
+            beforeText: "Not listed",
+            afterText: "Listed",
+            evidence: `Added to live ${hubLbl} CMS-0057-F roster (477-org universe).`,
+            flapping: false,
+          });
+        });
+        [...hA].filter((oid) => !hB.has(oid) && !payersA[oid]).sort().forEach((oid) => {
+          events.push({
+            org_id: oid,
+            category: "compliance",
+            subCategory: "hubs",
+            kind: hubKey,
+            signalLabel: `${hubLbl} −`,
+            direction: "down",
+            beforeText: "Listed",
+            afterText: "Removed",
+            evidence: `Removed from live ${hubLbl} CMS-0057-F roster (477-org universe).`,
+            flapping: false,
+          });
+        });
+      });
+    }
+
+    // Cohort added/removed events (kept in dedicated cohort category)
+    addedIds.forEach((pid) => {
+      const b = payersB[pid];
+      events.push({
+        payer_id: pid,
+        category: "cohort",
+        kind: "cohort_added",
+        signalLabel: "Added to Cohort",
+        direction: "neutral",
+        beforeText: "Not tracked",
+        afterText: POSTURE_NAMES[b.posture] || b.posture || "Tracked",
+        evidence: "Newly added to Open Lantern deep-audited cohort (excluded from same-cohort deltas).",
+        flapping: false,
+      });
+    });
+    removedIds.forEach((pid) => {
+      events.push({
+        payer_id: pid,
+        category: "cohort",
+        kind: "cohort_removed",
+        signalLabel: "Removed",
+        direction: "neutral",
+        beforeText: "Tracked",
+        afterText: "Not in run",
+        evidence: "Removed from tracked cohort in comparison run.",
+        flapping: false,
+      });
+    });
+
+    // Sort: compliance/hubs first, then non-flapping endpoints, scores, portals, flapping, cohort
+    const catRank = (e) => {
+      if (e.category === "compliance") return 0;
+      if (e.category === "score" && !e.flapping) return 1;
+      if (e.category === "endpoint" && !e.flapping) return 2;
+      if (e.category === "portal") return 3;
+      if (e.flapping) return 4;
+      return 5;
+    };
+    events.sort((x, y) => {
+      const d = catRank(x) - catRank(y);
+      if (d !== 0) return d;
+      return String(x.payer_id || x.org_id || "").localeCompare(String(y.payer_id || y.org_id || ""));
+    });
+
+    const meanScoreDelta = scoreDeltas.length
+      ? Number((scoreDeltas.reduce((acc, v) => acc + v, 0) / scoreDeltas.length).toFixed(2))
+      : null;
+
+    return {
+      fromId,
+      toId,
+      runMetaA,
+      runMetaB,
+      sharedDims: [...sharedDims],
+      commonCount: commonIds.length,
+      addedCount: addedIds.length,
+      removedCount: removedIds.length,
+      meanScoreDelta,
+      events,
+    };
+  }
+
+  function renderChangesView() {
+    const hist = state.history;
+    if (!hist || !hist.runs || !hist.runs.length) return;
+    const runs = hist.runs;
+
+    // 1. Populate From / To selectors
+    const fromSel = $("#changes-from-select");
+    const toSel = $("#changes-to-select");
+    if (fromSel && toSel) {
+      const optsHtml = runs
+        .map((r) => {
+          const n = (r.aggregates && r.aggregates.deep_payers) || 0;
+          const tag = r.schema_version >= 2 ? "Full" : "Plan-Net";
+          return `<option value="${esc(r.run_id)}">${esc(r.run_id)} (${n} · ${tag})</option>`;
+        })
+        .join("");
+      fromSel.innerHTML = optsHtml;
+      toSel.innerHTML = optsHtml;
+      fromSel.value = state.changesFrom || runs[Math.max(0, runs.length - 2)].run_id;
+      toSel.value = state.changesTo || runs[runs.length - 1].run_id;
+    }
+
+    // Sync Watchlist toggle label
+    const wlBtn = $("#btn-changes-scope-watchlist");
+    if (wlBtn) wlBtn.textContent = `My Watchlist (${state.payerMix.length})`;
+
+    const diff = computeClientRunDiff(state.changesFrom, state.changesTo);
+    if (!diff) return;
+
+    // Apply Watchlist scope first for KPIs & feed
+    const wlSet = new Set(state.payerMix);
+    const scopedEvents =
+      state.changesScope === "watchlist"
+        ? diff.events.filter((e) => e.payer_id && wlSet.has(e.payer_id))
+        : diff.events;
+
+    const sameCohortEvents = scopedEvents.filter((e) => e.category !== "cohort");
+    const complianceMoves = sameCohortEvents.filter((e) => e.category === "compliance" && e.subCategory !== "hubs");
+    const hubMoves = sameCohortEvents.filter((e) => e.subCategory === "hubs");
+    const scoreMoves = sameCohortEvents.filter((e) => e.category === "score");
+    const endpointUp = sameCohortEvents.filter((e) => e.category === "endpoint" && e.direction === "up" && !e.flapping);
+    const endpointDown = sameCohortEvents.filter((e) => e.category === "endpoint" && e.direction === "down" && !e.flapping);
+    const flappingEvents = sameCohortEvents.filter((e) => e.flapping);
+    const portalEvents = sameCohortEvents.filter((e) => e.category === "portal");
+    const cohortEvents = scopedEvents.filter((e) => e.category === "cohort");
+
+    // 2. Render 4 Delta KPI Cards
+    const kpiStrip = $("#changes-kpi-strip");
+    if (kpiStrip) {
+      const hasFullDims = diff.sharedDims.includes("score");
+      const scoreVal = hasFullDims
+        ? `${diff.meanScoreDelta > 0 ? "+" : ""}${diff.meanScoreDelta ?? 0} pts`
+        : "Plan-Net only";
+      const scoreSub = hasFullDims
+        ? `${scoreMoves.filter((e) => e.direction === "up").length} up · ${scoreMoves.filter((e) => e.direction === "down").length} down (${diff.commonCount} common)`
+        : "Full score diffs begin with two v2 runs";
+
+      const compTotal = complianceMoves.length + hubMoves.length;
+      kpiStrip.innerHTML = `
+        <div class="changes-kpi-card">
+          <div class="changes-kpi-label">Compliance &amp; Hub Moves</div>
+          <div class="changes-kpi-value ${compTotal > 0 ? "tone-ok" : ""}">${compTotal}</div>
+          <div class="changes-kpi-sub">${hasFullDims ? `${complianceMoves.length} ePA/SMART · ${hubMoves.length} Availity/OnyxOS` : "Tracked on full-schema runs"}</div>
+        </div>
+        <div class="changes-kpi-card">
+          <div class="changes-kpi-label">Net Readiness Score</div>
+          <div class="changes-kpi-value ${diff.meanScoreDelta > 0 ? "tone-ok" : diff.meanScoreDelta < 0 ? "tone-alert" : ""}">${esc(scoreVal)}</div>
+          <div class="changes-kpi-sub">${esc(scoreSub)}</div>
+        </div>
+        <div class="changes-kpi-card">
+          <div class="changes-kpi-label">Endpoint Posture Moves</div>
+          <div class="changes-kpi-value ${endpointUp.length > endpointDown.length ? "tone-ok" : endpointDown.length > 0 ? "tone-alert" : ""}">${endpointUp.length} &uarr; &middot; ${endpointDown.length} &darr;</div>
+          <div class="changes-kpi-sub">Stable Plan-Net transitions across ${diff.commonCount} common payers</div>
+        </div>
+        <div class="changes-kpi-card">
+          <div class="changes-kpi-label">Flapping Endpoints</div>
+          <div class="changes-kpi-value ${flappingEvents.length > 0 ? "tone-warn" : ""}">${flappingEvents.length}</div>
+          <div class="changes-kpi-sub">Endpoints oscillating &ge;2 times in recent runs (WAF / transient)</div>
+        </div>
+      `;
+    }
+
+    // 3. Conditional Context Banner (Cohort shift / Methodology note / Backfill note)
+    const banner = $("#changes-context-banner");
+    if (banner) {
+      const notes = [];
+      if (diff.addedCount > 0 || diff.removedCount > 0) {
+        notes.push(
+          `<strong>Cohort size changed (${diff.addedCount > 0 ? `+${diff.addedCount} added` : ""}${diff.addedCount && diff.removedCount ? ", " : ""}${diff.removedCount > 0 ? `-${diff.removedCount} removed` : ""}):</strong> Headline KPIs compare the <strong>${diff.commonCount} common payers</strong> present in both runs. Newly added payers are separated under the <em>Cohort</em> filter.`
+        );
+      }
+      if (diff.runMetaB && diff.runMetaB.methodology_note) {
+        notes.push(`<strong>Run note (${esc(diff.toId)}):</strong> ${esc(diff.runMetaB.methodology_note)}`);
+      }
+      if (!diff.sharedDims.includes("score")) {
+        const firstFull = runs.find((r) => (r.tracked_dimensions || []).includes("score"));
+        notes.push(
+          `<strong>Backfilled baseline:</strong> ${esc(diff.fromId)} was backfilled from Plan-Net probe history. Score, ePA disclosure, hub roster, and portal SHA-256 diffs compare across full-schema runs (starting ${esc(firstFull ? firstFull.run_id : diff.toId)}).`
+        );
+      }
+      if (notes.length) {
+        banner.innerHTML = notes.map((n) => `<div>${n}</div>`).join("");
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+      }
+    }
+
+    // 4. Update category filter chip counts
+    const chipCounts = {
+      ALL: sameCohortEvents.length,
+      compliance: complianceMoves.length + hubMoves.length,
+      score: scoreMoves.length,
+      endpoint: sameCohortEvents.filter((e) => e.category === "endpoint").length,
+      portal: portalEvents.length,
+      flapping: flappingEvents.length,
+      cohort: cohortEvents.length,
+    };
+    const chipLabels = {
+      ALL: "All",
+      compliance: "Compliance & Hubs",
+      score: "Scores",
+      endpoint: "Endpoints",
+      portal: "Portal Diffs",
+      flapping: "Flapping",
+      cohort: "Cohort",
+    };
+    $$("#changes-cat-filters .seg-btn").forEach((btn) => {
+      const k = btn.dataset.changeCat;
+      if (k && chipLabels[k]) {
+        btn.textContent = `${chipLabels[k]} (${chipCounts[k] || 0})`;
+      }
+    });
+
+    // 5. Filter change rows for table
+    const feedHeading = $("#changes-feed-heading");
+    if (feedHeading) {
+      feedHeading.textContent = `What changed (${diff.fromId} → ${diff.toId})`;
+    }
+
+    const q = (state.changesSearch || "").trim().toLowerCase();
+    let filtered = state.changesCat === "cohort" ? cohortEvents : sameCohortEvents;
+    if (state.changesCat === "compliance") {
+      filtered = sameCohortEvents.filter((e) => e.category === "compliance");
+    } else if (state.changesCat === "score") {
+      filtered = sameCohortEvents.filter((e) => e.category === "score");
+    } else if (state.changesCat === "endpoint") {
+      filtered = sameCohortEvents.filter((e) => e.category === "endpoint");
+    } else if (state.changesCat === "portal") {
+      filtered = sameCohortEvents.filter((e) => e.category === "portal");
+    } else if (state.changesCat === "flapping") {
+      filtered = flappingEvents;
+    }
+
+    if (state.changesHideFlapping && state.changesCat !== "flapping") {
+      filtered = filtered.filter((e) => !e.flapping);
+    }
+
+    if (state.changesDir !== "ALL") {
+      filtered = filtered.filter((e) => e.direction === state.changesDir);
+    }
+
+    if (q) {
+      filtered = filtered.filter((e) => {
+        const ent = lookupEntityName(e.payer_id, e.org_id);
+        const hay = `${ent.name} ${ent.sub} ${e.payer_id || ""} ${e.signalLabel} ${e.beforeText} ${e.afterText} ${e.evidence}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    const resultCountEl = $("#changes-result-count");
+    if (resultCountEl) {
+      const scopeTxt = state.changesScope === "watchlist" ? " in My Watchlist" : "";
+      resultCountEl.textContent = `Showing ${filtered.length} change${filtered.length === 1 ? "" : "s"}${scopeTxt}`;
+    }
+
+    // 6. Render Table or Intentional Empty State
+    const tbody = $("#changes-tbody");
+    const tableWrap = $("#changes-table-wrap");
+    const emptyEl = $("#changes-empty-state");
+
+    if (!filtered.length) {
+      if (tableWrap) tableWrap.hidden = true;
+      if (emptyEl) {
+        const isWlEmpty = state.changesScope === "watchlist" && state.payerMix.length === 0;
+        const title = isWlEmpty
+          ? "Your Practice Watchlist is empty"
+          : diff.fromId === diff.toId
+            ? "Select two different runs to compare"
+            : "All quiet across these filters";
+        const sub = isWlEmpty
+          ? "Pin your local payers (+ Track) from Market Lookup or All 100 Payers to monitor their weekly changes here."
+          : `No matching changes detected between ${diff.fromId} and ${diff.toId}. Try comparing against the earliest baseline run or clearing active filters.`;
+        emptyEl.innerHTML = `
+          <h3 class="changes-empty-title">${esc(title)}</h3>
+          <p class="changes-empty-sub">${esc(sub)}</p>
+          <div class="changes-empty-actions">
+            ${
+              isWlEmpty
+                ? `<button type="button" class="btn btn-primary btn-sm" id="btn-chg-switch-all">Show All Tracked</button>`
+                : `<button type="button" class="btn btn-outline btn-sm" id="btn-chg-widen-range">Compare since ${esc(runs[0].run_id)}</button>
+                   <button type="button" class="btn btn-ghost btn-sm" id="btn-chg-reset-filters">Reset filters</button>`
+            }
+          </div>
+        `;
+        emptyEl.hidden = false;
+        const swAll = $("#btn-chg-switch-all");
+        if (swAll) {
+          swAll.addEventListener("click", () => {
+            state.changesScope = "all";
+            $$("#changes-scope-toggle .seg-btn").forEach((b) =>
+              b.classList.toggle("active", b.dataset.changesScope === "all")
+            );
+            renderChangesView();
+          });
+        }
+        const widenBtn = $("#btn-chg-widen-range");
+        if (widenBtn) {
+          widenBtn.addEventListener("click", () => {
+            state.changesFrom = runs[0].run_id;
+            state.changesTo = runs[runs.length - 1].run_id;
+            renderChangesView();
+          });
+        }
+        const resetBtn = $("#btn-chg-reset-filters");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            state.changesCat = "ALL";
+            state.changesDir = "ALL";
+            state.changesSearch = "";
+            state.changesHideFlapping = false;
+            $$("#changes-cat-filters .seg-btn").forEach((b) =>
+              b.classList.toggle("active", b.dataset.changeCat === "ALL")
+            );
+            if ($("#changes-dir-select")) $("#changes-dir-select").value = "ALL";
+            if ($("#changes-search")) $("#changes-search").value = "";
+            if ($("#changes-hide-flapping")) $("#changes-hide-flapping").checked = false;
+            renderChangesView();
+          });
+        }
+      }
+    } else {
+      if (emptyEl) emptyEl.hidden = true;
+      if (tableWrap) tableWrap.hidden = false;
+      if (tbody) {
+        tbody.innerHTML = filtered
+          .map((ev) => {
+            const ent = lookupEntityName(ev.payer_id, ev.org_id);
+            const sigClass = ev.flapping
+              ? "sig-flapping"
+              : ev.direction === "up"
+                ? "sig-up"
+                : ev.direction === "down"
+                  ? "sig-down"
+                  : "sig-info";
+            const afterClass = ev.flapping
+              ? "is-warn"
+              : ev.direction === "up"
+                ? "is-up"
+                : ev.direction === "down"
+                  ? "is-down"
+                  : "";
+            const deltaChip = ev.deltaText
+              ? `<span class="chg-delta-chip ${ev.direction === "up" ? "is-up" : "is-down"}">${esc(ev.deltaText)}</span>`
+              : "";
+            const clickable = ent.payer || ent.org ? "clickable" : "";
+            const rowCls = [clickable, ev.flapping ? "chg-row-flapping" : ""].filter(Boolean).join(" ");
+            return `
+              <tr class="${rowCls}" data-chg-payer="${esc(ev.payer_id || "")}" data-chg-org="${esc(ev.org_id || "")}">
+                <td>
+                  <div class="payer-name-cell">
+                    <strong>${esc(ent.name)}</strong>
+                    ${ent.sub ? `<div class="payer-seg-sub">${esc(ent.sub)}</div>` : ""}
+                  </div>
+                </td>
+                <td><span class="chg-signal-pill ${sigClass}">${esc(ev.signalLabel)}</span></td>
+                <td>
+                  <span class="chg-transition">
+                    <span class="chg-val-before">${esc(ev.beforeText)}</span>
+                    <span class="chg-val-arrow" aria-hidden="true">&rarr;</span>
+                    <span class="chg-val-after ${afterClass}">${esc(ev.afterText)}</span>
+                    ${deltaChip}
+                  </span>
+                </td>
+                <td class="chg-evidence-cell">${esc(ev.evidence)}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        tbody.querySelectorAll("tr.clickable").forEach((tr) => {
+          tr.addEventListener("click", () => {
+            const pid = tr.dataset.chgPayer;
+            const oid = tr.dataset.chgOrg;
+            const ent = lookupEntityName(pid, oid);
+            if (ent.payer) openPayerDrawer(ent.payer);
+            else if (ent.org) openUniverseReportCardDrawer(ent.org);
+          });
+        });
+      }
+    }
+
+    // 7. Render Macro Trend Chart & Run Archive
+    renderChangesTrendChart();
+    renderChangesArchive();
+  }
+
+  function renderChangesTrendChart() {
+    const hist = state.history;
+    const wrap = $("#changes-svg-chart");
+    const legendEl = $("#changes-chart-legend");
+    const titleEl = $("#changes-chart-title");
+    if (!hist || !hist.runs || !hist.runs.length || !wrap) return;
+
+    const runs = hist.runs;
+    const mode = state.changesTrendMode || "plannet";
+
+    let series = [];
+    if (mode === "plannet") {
+      if (titleEl) titleEl.textContent = "Open Plan-Net endpoints (A3 + A2) and metadata-only (A1) across runs";
+      series = [
+        {
+          id: "open",
+          label: "Open Plan-Net (A3 + A2)",
+          color: "var(--chart-primary)",
+          getVal: (r) => (r.aggregates && r.aggregates.open_plannet) ?? 0,
+        },
+        {
+          id: "a1",
+          label: "Metadata Only (A1)",
+          color: "var(--lantern)",
+          getVal: (r) => (r.aggregates && r.aggregates.posture && r.aggregates.posture.A1) ?? 0,
+        },
+      ];
+    } else if (mode === "readiness") {
+      if (titleEl) titleEl.textContent = "ePA disclosures, hub/EHR signals, and average readiness score";
+      series = [
+        {
+          id: "hub_ehr",
+          label: "Hub / EHR / Early Adopter",
+          color: "var(--chart-primary)",
+          getVal: (r) => (r.aggregates && r.aggregates.hub_ehr_signal != null ? r.aggregates.hub_ehr_signal : null),
+        },
+        {
+          id: "mean_score",
+          label: "Mean Score (0–100)",
+          color: "var(--lantern)",
+          getVal: (r) => (r.aggregates && r.aggregates.mean_score != null ? r.aggregates.mean_score : null),
+        },
+        {
+          id: "docs",
+          label: "Public Docs + Preview",
+          color: "var(--ok-ink)",
+          getVal: (r) =>
+            r.aggregates && r.aggregates.fhir_docs != null
+              ? (r.aggregates.fhir_docs || 0) + (r.aggregates.preview_docs || 0)
+              : null,
+        },
+      ];
+    } else {
+      if (titleEl) titleEl.textContent = "Live intermediary hub PA rosters & SMA / QHP universe probes";
+      series = [
+        {
+          id: "onyx",
+          label: "OnyxOS / Safhir ePA",
+          color: "var(--chart-primary)",
+          getVal: (r) => (r.aggregates && r.aggregates.onyx_epa != null ? r.aggregates.onyx_epa : null),
+        },
+        {
+          id: "availity",
+          label: "Availity PA Hub",
+          color: "var(--lantern)",
+          getVal: (r) => (r.aggregates && r.aggregates.availity_pa != null ? r.aggregates.availity_pa : null),
+        },
+        {
+          id: "sma",
+          label: "SMA Valid FHIR",
+          color: "var(--ok-ink)",
+          getVal: (r) => (r.aggregates && r.aggregates.sma_valid_fhir != null ? r.aggregates.sma_valid_fhir : null),
+        },
+      ];
+    }
+
+    if (legendEl) {
+      legendEl.innerHTML = series
+        .map(
+          (s) =>
+            `<span class="legend-item"><span class="legend-swatch" style="background:${s.color}"></span> ${esc(s.label)}</span>`
+        )
+        .join("");
+    }
+
+    const W = 820;
+    const H = 230;
+    const padL = 44;
+    const padR = 28;
+    const padT = 26;
+    const padB = 38;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const allVals = [];
+    series.forEach((s) =>
+      runs.forEach((r) => {
+        const v = s.getVal(r);
+        if (v != null) allVals.push(v);
+      })
+    );
+    const maxVal = Math.max(10, Math.ceil((Math.max(0, ...allVals) * 1.18) / 5) * 5);
+
+    const xFor = (i) => (runs.length <= 1 ? padL + plotW / 2 : padL + (i / (runs.length - 1)) * plotW);
+    const yFor = (v) => padT + plotH - (v / maxVal) * plotH;
+
+    // Horizontal grid lines
+    const yTicks = [0, Math.round(maxVal / 2), maxVal];
+    const gridSvg = yTicks
+      .map((tv) => {
+        const y = yFor(tv);
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1" />
+          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--ink-tertiary)" font-family="var(--font-mono)" font-size="11">${tv}</text>
+        `;
+      })
+      .join("");
+
+    // Methodology / cohort expansion annotations
+    const noteSvg = runs
+      .map((r, i) => {
+        if (!r.methodology_note) return "";
+        const x = xFor(i);
+        return `
+          <line x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65" />
+          <text x="${x + 4}" y="${padT - 10}" fill="var(--accent-ink)" font-family="var(--font-sans)" font-size="10.5" font-weight="600">Cohort &rarr; ${(r.aggregates && r.aggregates.deep_payers) || ""}</text>
+        `;
+      })
+      .join("");
+
+    // Selected From/To highlight band
+    const idxFrom = runs.findIndex((r) => r.run_id === state.changesFrom);
+    const idxTo = runs.findIndex((r) => r.run_id === state.changesTo);
+    let bandSvg = "";
+    if (idxFrom >= 0 && idxTo >= 0 && idxFrom !== idxTo) {
+      const bx1 = Math.min(xFor(idxFrom), xFor(idxTo));
+      const bx2 = Math.max(xFor(idxFrom), xFor(idxTo));
+      bandSvg = `<rect x="${bx1}" y="${padT}" width="${Math.max(2, bx2 - bx1)}" height="${plotH}" fill="var(--accent-soft)" opacity="0.55" />`;
+    }
+
+    // Series polylines & clickable dots
+    const seriesSvg = series
+      .map((s) => {
+        const pts = runs
+          .map((r, i) => ({ r, i, v: s.getVal(r) }))
+          .filter((pt) => pt.v != null);
+        if (!pts.length) return "";
+        const pathD =
+          pts.length >= 2
+            ? pts.map((pt, k) => `${k === 0 ? "M" : "L"}${xFor(pt.i).toFixed(1)},${yFor(pt.v).toFixed(1)}`).join(" ")
+            : "";
+        const dots = pts
+          .map((pt) => {
+            const cx = xFor(pt.i).toFixed(1);
+            const cy = yFor(pt.v).toFixed(1);
+            const isSelected = pt.r.run_id === state.changesTo || pt.r.run_id === state.changesFrom;
+            const tipTitle = `${pt.r.run_id} · ${s.label}`;
+            const tipBody = `Value: ${pt.v} · Cohort: ${(pt.r.aggregates && pt.r.aggregates.deep_payers) || 0} payers (click to inspect run)`;
+            return `
+              <circle cx="${cx}" cy="${cy}" r="${isSelected ? 5.5 : 4}" fill="${s.color}" stroke="var(--surface)" stroke-width="2"
+                class="trend-point-hit" tabindex="0" data-run-click="${esc(pt.r.run_id)}"
+                data-tip-title="${esc(tipTitle)}" data-tip-body="${esc(tipBody)}" />
+            `;
+          })
+          .join("");
+        return `
+          ${pathD ? `<path d="${pathD}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />` : ""}
+          ${dots}
+        `;
+      })
+      .join("");
+
+    // X-axis run labels
+    const xLabelsSvg = runs
+      .map((r, i) => {
+        const x = xFor(i);
+        const isSel = r.run_id === state.changesFrom || r.run_id === state.changesTo;
+        return `
+          <text x="${x}" y="${H - 12}" text-anchor="middle" fill="${isSel ? "var(--ink)" : "var(--ink-tertiary)"}"
+            font-family="var(--font-mono)" font-size="11" font-weight="${isSel ? "600" : "400"}">${esc(r.run_id.slice(5))}</text>
+        `;
+      })
+      .join("");
+
+    wrap.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Longitudinal telemetry trend chart">
+        ${bandSvg}
+        ${gridSvg}
+        ${noteSvg}
+        ${seriesSvg}
+        ${xLabelsSvg}
+      </svg>
+    `;
+
+    bindSvgTooltips(wrap);
+    wrap.querySelectorAll("[data-run-click]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const clickedId = el.dataset.runClick;
+        const idx = runs.findIndex((r) => r.run_id === clickedId);
+        if (idx > 0) {
+          state.changesFrom = runs[idx - 1].run_id;
+          state.changesTo = clickedId;
+          renderChangesView();
+        }
+      });
+    });
+  }
+
+  function renderChangesArchive() {
+    const hist = state.history;
+    const tbody = $("#changes-archive-tbody");
+    const titleEl = $("#changes-archive-title");
+    if (!hist || !hist.runs || !tbody) return;
+    const runs = hist.runs;
+    if (titleEl) {
+      titleEl.textContent = `Run Archive & Downloadable History (${runs.length} recorded run${runs.length === 1 ? "" : "s"})`;
+    }
+
+    tbody.innerHTML = [...runs]
+      .reverse()
+      .map((r, revIdx) => {
+        const origIdx = runs.length - 1 - revIdx;
+        const agg = r.aggregates || {};
+        const chg = r.changes_from_prev;
+        const chgSummary = chg
+          ? `${chg.total_events} total (${chg.high_signal} high-signal${chg.flapping ? `, ${chg.flapping} flapping` : ""})`
+          : "Baseline run";
+        const noteText =
+          r.methodology_note ||
+          (r.schema_version >= 2 ? "Full snapshot (Plan-Net, Score, ePA, Hubs, Portals)" : "Plan-Net probe backfill");
+        const canInspect = origIdx > 0;
+        const prevId = canInspect ? runs[origIdx - 1].run_id : "";
+        return `
+          <tr>
+            <td><code>${esc(r.run_id)}</code></td>
+            <td><code>${esc((r.snapshot_utc || "").replace("T", " ").replace("Z", ""))}</code></td>
+            <td class="num">${fmtInt(agg.deep_payers)}</td>
+            <td class="num">${fmtInt(agg.open_plannet)}</td>
+            <td class="num">${esc(chgSummary)}</td>
+            <td class="chg-evidence-cell">${esc(noteText)}</td>
+            <td class="num">
+              ${
+                canInspect
+                  ? `<button type="button" class="btn btn-outline btn-sm" data-inspect-from="${esc(prevId)}" data-inspect-to="${esc(r.run_id)}">Inspect</button>`
+                  : `<span class="muted-caption">—</span>`
+              }
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    tbody.querySelectorAll("[data-inspect-to]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.changesFrom = btn.dataset.inspectFrom;
+        state.changesTo = btn.dataset.inspectTo;
+        renderChangesView();
+        const bar = $("#changes-compare-bar");
+        if (bar) bar.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function exportChangesCsv() {
+    if (!state.history) return;
+    const diff = computeClientRunDiff(state.changesFrom, state.changesTo);
+    if (!diff) return;
+    const rows = [["from_run", "to_run", "payer_or_org_id", "name", "category", "signal", "direction", "before", "after", "flapping", "evidence"]];
+    diff.events.forEach((ev) => {
+      const ent = lookupEntityName(ev.payer_id, ev.org_id);
+      rows.push([
+        diff.fromId,
+        diff.toId,
+        ev.payer_id || ev.org_id || "",
+        ent.name,
+        ev.category,
+        ev.signalLabel,
+        ev.direction,
+        ev.beforeText,
+        ev.afterText,
+        ev.flapping ? "true" : "false",
+        ev.evidence,
+      ]);
+    });
+    const csv = rows
+      .map((r) => r.map((v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `open-lantern-changes-${diff.fromId}-to-${diff.toId}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function renderDossierRunHistory(payerId, displayName) {
+    const slot = $("#drawer-run-history-slot");
+    if (!slot || !payerId) return;
+    loadHistoryData()
+      .then((hist) => {
+        const curSlot = $("#drawer-run-history-slot");
+        if (!curSlot || !hist || !hist.runs) return;
+        const recent = hist.runs.slice(-8);
+        const chips = [];
+        recent.forEach((r) => {
+          const snap = hist.snapshots && hist.snapshots[r.run_id];
+          const rec = snap && snap.payers && snap.payers[payerId];
+          if (!rec) return;
+          chips.push(`
+            <div class="dossier-run-chip">
+              <span class="dossier-run-date">${esc(r.run_id.slice(5))}</span>
+              <span class="dossier-run-vals">
+                ${postureBadge(rec.posture || "A0")}
+                ${rec.score != null ? `<span>${rec.score}</span>` : ""}
+              </span>
+            </div>
+          `);
+        });
+        if (!chips.length) return;
+        const flap = hist.flapping_payers && hist.flapping_payers[payerId];
+        curSlot.innerHTML = `
+          <div class="dossier-history-box">
+            <div class="dossier-history-head">
+              <span class="dossier-history-title">
+                Recent Run History (${chips.length} run${chips.length === 1 ? "" : "s"})${flap ? ` · <span class="chg-signal-pill sig-flapping">Flapping (${flap.flips} flips)</span>` : ""}
+              </span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-dossier-view-changes">View in Changes &rarr;</button>
+            </div>
+            <div class="dossier-history-strip">${chips.join("")}</div>
+          </div>
+        `;
+        const jumpBtn = $("#btn-dossier-view-changes");
+        if (jumpBtn) {
+          jumpBtn.addEventListener("click", () => {
+            closePayerDrawer();
+            state.changesSearch = displayName || payerId;
+            const sEl = $("#changes-search");
+            if (sEl) sEl.value = state.changesSearch;
+            switchView("changes");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+      })
+      .catch(() => {});
   }
 
   /* Scroll Progress & Section Entrance */

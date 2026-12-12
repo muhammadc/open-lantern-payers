@@ -632,6 +632,11 @@ def refresh_web_dataset() -> dict[str, Any]:
     ds["generated_at_utc"] = max(full_extract_timestamps) if full_extract_timestamps else utc_now_iso()
     ds["dataset_rebuilt_at_utc"] = utc_now_iso()
 
+    # Build/upsert longitudinal run snapshots & web/data/history.json
+    from pipeline.build_change_history import build_change_history
+
+    ds["latest_changes"] = build_change_history(ds)
+
     write_artifact_with_meta(
         ds_path,
         (json.dumps(ds, separators=(",", ":")) + "\n").encode("utf-8"),

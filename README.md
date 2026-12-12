@@ -56,16 +56,18 @@ open-lantern-payers/
 │   ├── probe_universe_endpoints.py # Live SMART-on-FHIR, 37 SMA Medicaid & PY2027 QHP MR prober
 │   ├── audit_payer_portals.py      # SHA-256 diff-cached developer portal ePA keyword auditor
 │   ├── refresh_web_dataset.py      # Deterministic 100-pt scorecard & web/data/dataset.json builder
+│   ├── build_change_history.py     # Per-run snapshots, run-to-run diffs & flapping detection (Changes tab)
 │   └── common.py                   # SHA-256 sidecars, USPS Pub 28, E.164, Luhn NPI helpers
 ├── data/
 │   ├── raw/plannet/                # Live raw /metadata & smoke responses + .meta.json
 │   ├── raw/hubs/                   # Live Availity & OnyxOS/Safhir hub snapshots + .meta.json
 │   ├── raw/universe_probes/        # Live SMART, SMA Medicaid & QHP MR probe results
 │   ├── registry/                   # 477-org CMS-0057-F payer universe JSON & Parquet
-│   └── history/                    # Longitudinal weekly probe_timeseries.jsonl
-├── web/                            # Zero-dependency static explorer (GitHub Pages)
+│   └── history/                    # probe_timeseries.jsonl + run_snapshots.jsonl (one full snapshot per run)
+├── web/                            # Zero-dependency static explorer (GitHub Pages); data/history.json powers the Changes tab
 ├── tests/
 │   ├── test_hub_and_universe.py    # Data contract & 100-pt scorecard rubric tests
+│   ├── test_change_history.py      # Snapshot backfill, run-diff & flapping detection tests
 │   └── test_webapp_ui.py           # Playwright Desktop (1440x900) & Mobile (390x844) checks
 └── .github/
     ├── ISSUE_TEMPLATE/correct-the-record.yml
