@@ -510,60 +510,49 @@
     <div class="view-panel" id="view-changes" role="tabpanel" aria-labelledby="tab-changes" hidden>
       <section class="page-section">
         <div class="container">
-          <div class="section-header-row">
-            <div class="section-header">
-              <p class="section-eyebrow">Changes Over Time</p>
-              <h1 class="view-h1" id="changes-heading">How payer CMS-0057-F readiness and live endpoints changed between runs</h1>
-              <p class="section-lead" id="changes-lead">
-                Compare any two automated telemetry snapshots. Same-cohort compliance milestones and hub roster moves are separated from cohort expansions and flapping endpoints.
-              </p>
-            </div>
-            <div class="changes-header-actions">
-              <div class="segmented-control" role="group" aria-label="Changes scope" id="changes-scope-toggle">
-                <button type="button" class="seg-btn active" data-changes-scope="all" id="btn-changes-scope-all">All Tracked</button>
-                <button type="button" class="seg-btn" data-changes-scope="watchlist" id="btn-changes-scope-watchlist">My Watchlist (0)</button>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" id="btn-changes-export-csv">Export Diff CSV</button>
-            </div>
+          <div class="section-header">
+            <p class="section-eyebrow">Changes</p>
+            <h1 class="view-h1" id="changes-heading">What changed</h1>
+            <p class="section-lead" id="changes-lead">
+              Net changes across the payers we audit, comparing the latest weekly run with where things stood at the start of the period.
+            </p>
           </div>
 
-          <!-- RUN COMPARISON PICKER BAR -->
-          <div class="surface-card changes-compare-bar" id="changes-compare-bar">
-            <div class="changes-picker-group">
-              <label for="changes-from-select" class="changes-picker-label">From</label>
-              <select id="changes-from-select" class="input-select changes-run-select" aria-label="Baseline run date"></select>
-              <span class="changes-arrow" aria-hidden="true">&rarr;</span>
-              <label for="changes-to-select" class="changes-picker-label">To</label>
-              <select id="changes-to-select" class="input-select changes-run-select" aria-label="Comparison run date"></select>
+          <!-- RANGE PICKER -->
+          <div class="changes-range-bar" id="changes-range-bar">
+            <div class="segmented-control" role="group" aria-label="Time range" id="changes-range-toggle">
+              <button type="button" class="seg-btn active" data-changes-range="7" id="btn-range-7">7 days</button>
+              <button type="button" class="seg-btn" data-changes-range="14" id="btn-range-14">14 days</button>
+              <button type="button" class="seg-btn" data-changes-range="21" id="btn-range-21">21 days</button>
+              <button type="button" class="seg-btn" data-changes-range="30" id="btn-range-30">30 days</button>
+              <button type="button" class="seg-btn" data-changes-range="all" id="btn-range-all">All time</button>
             </div>
-            <div class="changes-presets" role="group" aria-label="Quick comparison ranges">
-              <button type="button" class="btn btn-ghost btn-sm" data-changes-preset="latest" id="btn-preset-latest">Latest run</button>
-              <button type="button" class="btn btn-ghost btn-sm" data-changes-preset="baseline" id="btn-preset-baseline">Since baseline</button>
-            </div>
+            <span class="changes-range-caption" id="changes-range-caption"></span>
           </div>
 
-          <!-- 4 DELTA KPI CARDS -->
-          <div class="kpi-strip changes-kpi-strip" id="changes-kpi-strip" aria-label="Run comparison summary"></div>
+          <!-- SUMMARY SENTENCE + 4 STATS -->
+          <p class="changes-summary" id="changes-summary" aria-live="polite"></p>
+          <div class="changes-kpi-strip" id="changes-kpi-strip" aria-label="Summary for the selected period"></div>
 
-          <!-- CONDITIONAL COHORT / METHODOLOGY / BACKFILL CALLOUT -->
-          <div class="changes-context-banner" id="changes-context-banner" hidden></div>
+          <!-- QUIET CONTEXT NOTES (history length, cohort growth, partial fields) -->
+          <ul class="changes-context-banner" id="changes-context-banner" hidden></ul>
 
-          <!-- MACRO TREND CHART -->
-          <div class="surface-card chart-card spaced-top-md" id="changes-trend-card">
+          <!-- TREND CHART -->
+          <div class="surface-card chart-card spaced-top-lg" id="changes-trend-card">
             <div class="chart-card-head">
               <div>
-                <h2 class="chart-title" id="changes-chart-title">Plan-Net endpoint openness and latency across runs</h2>
-                <p class="chart-subtitle" id="changes-chart-subtitle">Click any run marker to set it as the comparison target. Dashed vertical lines note methodology or cohort expansions.</p>
+                <h2 class="chart-title" id="changes-chart-title">Open directory endpoints</h2>
+                <p class="chart-subtitle" id="changes-chart-subtitle">One point per weekly run in the selected period.</p>
               </div>
               <div class="segmented-control" role="tablist" aria-label="Trend chart metric" id="changes-chart-tabs">
                 <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-trend-mode="plannet" id="seg-trend-plannet">
-                  Plan-Net &amp; Latency
+                  Endpoints
                 </button>
                 <button type="button" class="seg-btn" role="tab" aria-selected="false" data-trend-mode="readiness" id="seg-trend-readiness">
-                  ePA &amp; Score
+                  Readiness
                 </button>
                 <button type="button" class="seg-btn" role="tab" aria-selected="false" data-trend-mode="hubs" id="seg-trend-hubs">
-                  Hubs &amp; Universe
+                  Hubs
                 </button>
               </div>
             </div>
@@ -571,42 +560,36 @@
             <div class="svg-chart-wrap" id="changes-svg-chart"></div>
           </div>
 
-          <!-- CATEGORIZED CHANGE FEED -->
+          <!-- CHANGE LIST -->
           <div class="changes-feed-section spaced-top-lg" id="changes-feed-section">
-            <div class="section-header-row">
-              <div class="section-header">
-                <h2 class="sub-section-title" id="changes-feed-heading">What changed</h2>
-                <p class="muted-caption" id="changes-feed-sub">Click any row to open the full Payer Readiness Dossier with run history.</p>
-              </div>
-            </div>
+            <h2 class="sub-section-title" id="changes-feed-heading">Every change</h2>
 
             <div class="toolbar">
-              <div class="segmented-control" id="changes-cat-filters" role="group" aria-label="Filter changes by category">
+              <div class="segmented-control" id="changes-cat-filters" role="group" aria-label="Filter changes by type">
                 <button type="button" class="seg-btn active" data-change-cat="ALL" id="chip-chg-all">All</button>
-                <button type="button" class="seg-btn" data-change-cat="compliance">Compliance &amp; Hubs</button>
-                <button type="button" class="seg-btn" data-change-cat="score">Scores</button>
+                <button type="button" class="seg-btn" data-change-cat="readiness">Readiness</button>
                 <button type="button" class="seg-btn" data-change-cat="endpoint">Endpoints</button>
-                <button type="button" class="seg-btn" data-change-cat="portal">Portal Diffs</button>
-                <button type="button" class="seg-btn" data-change-cat="flapping">Flapping</button>
-                <button type="button" class="seg-btn" data-change-cat="cohort">Cohort</button>
+                <button type="button" class="seg-btn" data-change-cat="portal">Portals</button>
+                <button type="button" class="seg-btn" data-change-cat="cohort">New payers</button>
               </div>
               <div class="filter-controls">
-                <select id="changes-dir-select" class="input-select" aria-label="Filter by direction">
-                  <option value="ALL">All Directions</option>
-                  <option value="up">Improvements / Added</option>
-                  <option value="down">Regressions / Removed</option>
-                  <option value="neutral">Informational</option>
-                </select>
-                <input type="search" id="changes-search" class="input-search" placeholder="Filter payer or signal…" aria-label="Filter changes" />
+                <input type="search" id="changes-search" class="input-search" placeholder="Find a payer…" aria-label="Find a payer" />
               </div>
             </div>
 
             <div class="table-meta-bar">
-              <span class="result-count" id="changes-result-count">Loading change history…</span>
-              <label class="changes-mute-flapping">
-                <input type="checkbox" id="changes-hide-flapping" />
-                <span>Hide flapping endpoints</span>
-              </label>
+              <span class="result-count" id="changes-result-count">Loading history…</span>
+              <div class="changes-meta-actions">
+                <label class="changes-mute-flapping" title="Endpoints that flipped between open and blocked at least twice in recent runs, usually due to firewalls or outages.">
+                  <input type="checkbox" id="changes-hide-flapping" />
+                  <span>Hide unstable endpoints</span>
+                </label>
+                <label class="changes-mute-flapping">
+                  <input type="checkbox" id="changes-watchlist-only" />
+                  <span id="changes-watchlist-label">Watchlist only</span>
+                </label>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-changes-export-csv">Download CSV</button>
+              </div>
             </div>
 
             <div class="changes-empty-state surface-card" id="changes-empty-state" hidden></div>
@@ -615,10 +598,10 @@
               <table class="data-table" id="changes-table">
                 <thead>
                   <tr>
-                    <th>Health Plan</th>
-                    <th>Signal</th>
+                    <th>Payer</th>
+                    <th>Change</th>
                     <th>Before &rarr; After</th>
-                    <th>Evidence &amp; Context</th>
+                    <th>Details</th>
                   </tr>
                 </thead>
                 <tbody id="changes-tbody"></tbody>
