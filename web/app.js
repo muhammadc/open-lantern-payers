@@ -2178,7 +2178,8 @@
 
     dd.innerHTML = matches
       .map((item, i) => {
-        const act = i === state.typeaheadIndex ? "active" : "";
+        const isActive = i === state.typeaheadIndex;
+        const act = isActive ? "active" : "";
         if (item.kind === "deep") {
           const p = item.payer;
           const epa = p.epa_depth || {};
@@ -2186,8 +2187,8 @@
             ? `Matched plan: ${item.matchedAlias}`
             : (epa.aliases || []).slice(0, 3).join(", ");
           return `
-          <div class="typeahead-item ${act}" role="option" data-ta-payer="${esc(p.payer_id)}" data-ta-idx="${i}">
-            <div>
+          <div class="typeahead-item ${act}" role="option" aria-selected="${isActive}" data-ta-payer="${esc(p.payer_id)}" data-ta-idx="${i}">
+            <div class="typeahead-main">
               <div class="typeahead-name">${esc(p.display_name)}</div>
               <div class="typeahead-sub">${esc(epa.footprint_label || p.segment)}${aliasNote ? " · " + esc(aliasNote) : ""}</div>
             </div>
@@ -2202,8 +2203,8 @@
           ? `Matched plan: ${item.matchedAlias} · ${(o.progs || []).join(", ")}`
           : `${(o.progs || []).join(", ")}${(o.states || []).length ? " · " + o.states.slice(0, 4).join(", ") : ""}`;
         return `
-        <div class="typeahead-item ${act}" role="option" data-ta-uni="${esc(o.id)}" data-ta-idx="${i}">
-          <div>
+        <div class="typeahead-item ${act}" role="option" aria-selected="${isActive}" data-ta-uni="${esc(o.id)}" data-ta-idx="${i}">
+          <div class="typeahead-main">
             <div class="typeahead-name">${esc(o.name)}</div>
             <div class="typeahead-sub">${esc(sub)}</div>
           </div>
@@ -2216,6 +2217,8 @@
       .join("");
     dd.hidden = false;
     inp.setAttribute("aria-expanded", "true");
+    const activeEl = dd.querySelector(".typeahead-item.active");
+    if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
 
     dd.querySelectorAll("[data-ta-payer], [data-ta-uni]").forEach((el) => {
       el.addEventListener("mousedown", (e) => {

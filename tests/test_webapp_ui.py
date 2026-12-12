@@ -250,6 +250,26 @@ def run_ui_verification() -> None:
             wa_text = page.locator("#state-results-wrap").inner_text()
             assert "Premera Blue Cross" in wa_text and "Regence" in wa_text and "UnitedHealthcare" in wa_text
 
+            # Test typeahead layout does not crush long names or clip hub badges
+            page.fill("#find-payer-input", "horizo")
+            page.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer='horizon-bcbsnj']")
+            ta_metrics = page.evaluate("""() => {
+                const dd = document.querySelector('#find-payer-dropdown');
+                const ddRect = dd.getBoundingClientRect();
+                const nameRect = dd.querySelector('.typeahead-name').getBoundingClientRect();
+                const badges = Array.from(dd.querySelectorAll('.typeahead-right .badge, .typeahead-right .wf-badge'));
+                const maxBadgeRight = Math.max(...badges.map((b) => b.getBoundingClientRect().right));
+                return {
+                    scrollW: dd.scrollWidth,
+                    clientW: dd.clientWidth,
+                    nameWidth: nameRect.width,
+                    badgeClipped: maxBadgeRight > ddRect.right + 1,
+                };
+            }""")
+            assert ta_metrics["scrollW"] <= ta_metrics["clientW"], f"Desktop typeahead horizontal overflow: {ta_metrics}"
+            assert ta_metrics["nameWidth"] >= 280, f"Desktop typeahead payer name crushed: {ta_metrics}"
+            assert not ta_metrics["badgeClipped"], f"Desktop typeahead badge clipped: {ta_metrics}"
+
             # Test typeahead search opens drawer on Enter
             page.fill("#find-payer-input", "Premera")
             page.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer]")
@@ -437,6 +457,28 @@ def run_ui_verification() -> None:
 
             mpage.click("#tab-readiness")
             mpage.wait_for_timeout(220)
+            mpage.locator("#find-my-payer").scroll_into_view_if_needed()
+            mpage.fill("#find-payer-input", "horizo")
+            mpage.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer='horizon-bcbsnj']")
+            mta_metrics = mpage.evaluate("""() => {
+                const dd = document.querySelector('#find-payer-dropdown');
+                const ddRect = dd.getBoundingClientRect();
+                const nameRect = dd.querySelector('.typeahead-name').getBoundingClientRect();
+                const badges = Array.from(dd.querySelectorAll('.typeahead-right .badge, .typeahead-right .wf-badge'));
+                const maxBadgeRight = Math.max(...badges.map((b) => b.getBoundingClientRect().right));
+                return {
+                    scrollW: dd.scrollWidth,
+                    clientW: dd.clientWidth,
+                    nameWidth: nameRect.width,
+                    badgeClipped: maxBadgeRight > ddRect.right + 1,
+                    pageOverflow: document.documentElement.scrollWidth > window.innerWidth,
+                };
+            }""")
+            assert mta_metrics["scrollW"] <= mta_metrics["clientW"], f"Mobile typeahead horizontal overflow: {mta_metrics}"
+            assert mta_metrics["nameWidth"] >= 220, f"Mobile typeahead payer name crushed: {mta_metrics}"
+            assert not mta_metrics["badgeClipped"], f"Mobile typeahead badge clipped: {mta_metrics}"
+            assert not mta_metrics["pageOverflow"], f"Mobile page overflow with open typeahead: {mta_metrics}"
+            mpage.press("#find-payer-input", "Escape")
             mpage.screenshot(path=str(SCREENSHOT_DIR / "mobile_390x844_readiness.png"), full_page=False)
 
             mpage.goto(f"{base_url}/?correct=1", wait_until="networkidle")
