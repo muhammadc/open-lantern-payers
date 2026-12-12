@@ -82,7 +82,7 @@ def run_ui_verification() -> None:
                 }"""
             )
             assert section_order["ok"], f"Expected Timeline -> Market Lookup -> Telemetry order: {section_order}"
-            assert page.locator("[data-parallax-bridge]").count() == 4, "Expected 4 parallax scroll bridges"
+            assert page.locator("[data-parallax-bridge]").count() == 0, "Expected decorative parallax scroll bridges to be removed"
 
             # Assert ONC branding (no ASTP) and CC BY 4.0 (no Apache 2.0)
             body_text = page.locator("body").inner_text()
@@ -375,7 +375,7 @@ def run_ui_verification() -> None:
             page.wait_for_selector("#modal-backdrop:not([hidden])")
             assert "Open Lantern for Payers" in page.locator("#modal-title").inner_text()
             about_txt = page.locator("#modal-body").inner_text()
-            for expected in ("AUTHOR", "SOURCE CODE", "LICENSE", "BUILT WITH", "REFERENCES", "Google Antigravity"):
+            for expected in ("Author", "Source Code", "License", "Built With", "References", "Google Antigravity"):
                 assert expected in about_txt, f"Missing {expected} in About modal"
             page.locator("#about-prompt-details summary").click()
             assert page.locator("#about-rebuild-prompt").is_visible()

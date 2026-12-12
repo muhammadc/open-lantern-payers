@@ -63,7 +63,7 @@
   --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 14px 28px -12px rgba(15, 23, 42, 0.12);
   --shadow-popover: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
   --shadow-overlay: 0 20px 48px -12px rgba(15, 23, 42, 0.18);
-  --ease: 180ms cubic-bezier(0.2, 0, 0, 1);
+  --ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Typography */
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -454,21 +454,17 @@ summary:focus-visible {
   width: 240px;
 }
 
-/* Hero Section — Atmospheric Maritime Editorial Composition */
+/* Hero Section */
 .hero-section {
   position: relative;
   padding-top: 56px;
   padding-bottom: 60px;
-  background:
-    radial-gradient(680px 320px at 84% 12%, rgba(245, 158, 11, 0.09), transparent 70%),
-    radial-gradient(640px 360px at 14% 0%, rgba(37, 99, 235, 0.07), transparent 68%);
+  background: var(--bg);
 }
 
 html[data-theme="dark"] .hero-section,
 body[data-theme="dark"] .hero-section {
-  background:
-    radial-gradient(680px 320px at 84% 12%, rgba(245, 158, 11, 0.08), transparent 72%),
-    radial-gradient(640px 360px at 14% 0%, rgba(59, 130, 246, 0.1), transparent 68%);
+  background: var(--bg);
 }
 
 .hero-grid {
@@ -487,7 +483,7 @@ body[data-theme="dark"] .hero-section {
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-secondary);
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
 }
 
 .hero-attribution a {
@@ -536,12 +532,11 @@ body[data-theme="dark"] .hero-section {
 .hero-actions .btn-primary {
   padding: 11px 20px;
   font-weight: 600;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .hero-actions .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .hero-actions .btn-outline {
@@ -549,18 +544,18 @@ body[data-theme="dark"] .hero-section {
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
-/* Right Column: Bespoke Nautical Lantern Telemetry Beacon Card */
+/* Right Column: Nautical Lantern Telemetry Beacon Card */
 .hero-visual {
   min-width: 0;
 }
 
 .hero-beacon-card {
-  background: linear-gradient(155deg, #0f172a 0%, #152238 62%, #111c30 100%);
+  background: #0f172a;
   color: #f8fafc;
   border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: var(--radius-lg);
   padding: 22px 24px 18px 24px;
-  box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.22);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -757,10 +752,9 @@ body[data-theme="dark"] .kpi-tone-navy .kpi-meter-fill {
 .section-eyebrow {
   margin: 0 0 8px 0;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
   color: var(--accent-hover);
 }
 
@@ -1319,10 +1313,9 @@ body[data-theme="dark"] .surface-card {
 
 .explainer-step-num {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.01em;
   color: var(--accent-hover);
   margin-bottom: 6px;
 }
@@ -1398,10 +1391,9 @@ body[data-theme="dark"] .surface-card {
 
 .data-table th {
   text-align: left;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   color: var(--ink-tertiary);
   background: var(--surface-subtle);
   padding: 12px 16px;
@@ -2086,9 +2078,8 @@ body[data-theme="dark"] .surface-card {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   color: var(--accent);
-  text-transform: uppercase;
   margin-bottom: 4px;
 }
 
@@ -2520,10 +2511,9 @@ body[data-theme="dark"] .surface-card {
 }
 
 .about-card-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--ink-muted);
   margin-bottom: 4px;
 }
@@ -2667,10 +2657,9 @@ body[data-theme="dark"] .surface-card {
 
 .blindspot-kicker {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.01em;
   color: var(--accent-hover);
   margin-bottom: 6px;
 }
@@ -2862,10 +2851,9 @@ body[data-theme="dark"] .surface-card {
 }
 
 .hub-meta-label {
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   color: var(--ink-tertiary);
   margin-bottom: 3px;
 }
@@ -3166,96 +3154,17 @@ body[data-theme="dark"] .surface-card {
 .header-scroll-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent), #60a5fa);
+  background: var(--accent);
   transition: width 60ms linear;
-}
-
-/* Interactive Parallax Scroll Bridges & Center-Focus Section Transitions */
-.scroll-bridge {
-  position: relative;
-  width: 100%;
-  height: 68px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(180deg, transparent, var(--surface-subtle) 50%, transparent);
-  --p: 0;
-}
-
-.scroll-bridge-track {
-  position: relative;
-  width: 100%;
-  max-width: 1120px;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.scroll-bridge-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--accent);
-  opacity: 0.28;
-  pointer-events: none;
-}
-
-.bridge-arc-bg {
-  transform: translate3d(calc(var(--p) * -28px), calc(var(--p) * 8px), 0);
-  transition: transform 80ms linear;
-}
-
-.bridge-arc-fg {
-  transform: translate3d(calc(var(--p) * 32px), calc(var(--p) * -6px), 0);
-  transition: transform 80ms linear;
-}
-
-.bridge-node {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: translate3d(calc(var(--p) * 44px), 0, 0) scale(calc(1 + (1 - abs(var(--p))) * 0.25));
-  transition: transform 80ms linear;
-}
-
-.scroll-bridge-pill {
-  position: relative;
-  z-index: 1;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink-secondary);
-  border: 1px solid var(--border);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-  transform: translate3d(0, calc(var(--p) * -10px), 0);
-  transition: transform 80ms linear, border-color 220ms ease, color 220ms ease;
-}
-
-.scroll-bridge.is-centered .scroll-bridge-pill {
-  border-color: rgba(217, 119, 6, 0.35);
-  color: var(--ink);
-  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.12);
-}
-
-.scroll-bridge.is-centered .bridge-node {
-  fill: var(--lantern-glow);
 }
 
 /* Tactile Timeline & Cartographic Map Tray Enhancements */
 .ribbon-cell {
   box-shadow: var(--shadow-card);
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  transition: box-shadow var(--ease), border-color var(--ease);
 }
 
 .ribbon-cell:hover {
-  transform: translateY(-2px);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -3268,16 +3177,15 @@ body[data-theme="dark"] .surface-card {
 
 .us-tile {
   box-shadow: 0 1px 1px rgba(15, 23, 42, 0.04);
-  transition: transform 140ms ease, background-color var(--ease), border-color var(--ease), color var(--ease), box-shadow 140ms ease;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
 }
 
 .us-tile:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.14);
+  border-color: var(--accent);
 }
 
 .us-tile.selected {
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
 }
 
 /* Research Drawer 2: Delegated UM Vendor Grid */

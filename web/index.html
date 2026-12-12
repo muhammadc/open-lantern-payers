@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
   <script>
     (function () {
       var saved = null;
@@ -138,18 +138,6 @@
         </div>
       </section>
 
-      <!-- PARALLAX BRIDGE 1: TIMELINE -> LOCAL MARKET LOOKUP -->
-      <div class="scroll-bridge" data-parallax-bridge aria-hidden="true">
-        <div class="scroll-bridge-track">
-          <svg class="scroll-bridge-svg" viewBox="0 0 1200 72" preserveAspectRatio="none">
-            <path class="bridge-arc-bg" d="M0 52 Q 300 12, 600 36 T 1200 20" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
-            <path class="bridge-arc-fg" d="M0 24 Q 360 62, 600 36 T 1200 48" fill="none" stroke="currentColor" stroke-width="1.4" />
-            <circle class="bridge-node" cx="600" cy="36" r="4.5" fill="currentColor" />
-          </svg>
-          <span class="scroll-bridge-pill">01 · Check Your Local Payer Market</span>
-        </div>
-      </div>
-
       <!-- FIND MY PAYER SECTION (DIRECTLY UNDER REGULATORY TIMELINE) -->
       <section class="page-section section-bordered scroll-stage-section" id="find-my-payer" aria-labelledby="find-payer-heading">
         <div class="container">
@@ -172,7 +160,7 @@
                     id="find-payer-input"
                     class="finder-input"
                     autocomplete="off"
-                    placeholder="Search 477 orgs &amp; 1,672+ plan names (e.g. WellCare, Horizon, WY Medicaid)…"
+                    placeholder="Search 477 orgs or plan names…"
                     aria-autocomplete="list"
                     aria-controls="find-payer-dropdown"
                     aria-expanded="false"
@@ -225,18 +213,6 @@
         </div>
       </section>
 
-      <!-- PARALLAX BRIDGE 2: MARKET LOOKUP -> TELEMETRY SNAPSHOT -->
-      <div class="scroll-bridge" data-parallax-bridge aria-hidden="true">
-        <div class="scroll-bridge-track">
-          <svg class="scroll-bridge-svg" viewBox="0 0 1200 72" preserveAspectRatio="none">
-            <path class="bridge-arc-bg" d="M0 20 Q 300 60, 600 36 T 1200 52" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
-            <path class="bridge-arc-fg" d="M0 48 Q 360 10, 600 36 T 1200 24" fill="none" stroke="currentColor" stroke-width="1.4" />
-            <circle class="bridge-node" cx="600" cy="36" r="4.5" fill="currentColor" />
-          </svg>
-          <span class="scroll-bridge-pill">02 · National FHIR &amp; Hub Telemetry</span>
-        </div>
-      </div>
-
       <!-- VISUAL SNAPSHOT SECTION (INTERACTIVE SVG CHART WITH SEGMENTED TOGGLE) -->
       <section class="page-section section-bordered scroll-stage-section" id="viz-section" aria-labelledby="viz-heading">
         <div class="container">
@@ -284,18 +260,6 @@
         </div>
       </section>
 
-      <!-- PARALLAX BRIDGE 3: TELEMETRY -> NATIONAL BENCHMARKS -->
-      <div class="scroll-bridge" data-parallax-bridge aria-hidden="true">
-        <div class="scroll-bridge-track">
-          <svg class="scroll-bridge-svg" viewBox="0 0 1200 72" preserveAspectRatio="none">
-            <path class="bridge-arc-bg" d="M0 52 Q 300 12, 600 36 T 1200 20" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
-            <path class="bridge-arc-fg" d="M0 24 Q 360 62, 600 36 T 1200 48" fill="none" stroke="currentColor" stroke-width="1.4" />
-            <circle class="bridge-node" cx="600" cy="36" r="4.5" fill="currentColor" />
-          </svg>
-          <span class="scroll-bridge-pill">03 · Top National Health Plans</span>
-        </div>
-      </div>
-
       <!-- TOP HEALTH PLANS SECTION -->
       <section class="page-section section-bordered scroll-stage-section" id="top-payers-section" aria-labelledby="top-payers-heading">
         <div class="container">
@@ -340,18 +304,6 @@
           </details>
         </div>
       </section>
-
-      <!-- PARALLAX BRIDGE 4: BENCHMARKS -> MARKET SIGNALS -->
-      <div class="scroll-bridge" data-parallax-bridge aria-hidden="true">
-        <div class="scroll-bridge-track">
-          <svg class="scroll-bridge-svg" viewBox="0 0 1200 72" preserveAspectRatio="none">
-            <path class="bridge-arc-bg" d="M0 20 Q 300 60, 600 36 T 1200 52" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
-            <path class="bridge-arc-fg" d="M0 48 Q 360 10, 600 36 T 1200 24" fill="none" stroke="currentColor" stroke-width="1.4" />
-            <circle class="bridge-node" cx="600" cy="36" r="4.5" fill="currentColor" />
-          </svg>
-          <span class="scroll-bridge-pill">04 · Industry Signals &amp; Announcements</span>
-        </div>
-      </div>
 
       <!-- SUPPLEMENTAL RESEARCH: NEWS & PAYER ANNOUNCEMENTS PREVIEW -->
       <section class="page-section section-bordered scroll-stage-section" id="market-signals-preview" aria-labelledby="signals-preview-heading">
@@ -725,6 +677,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=37" defer></script>
+  <script src="app.js?v=38" defer></script>
 </body>
 </html>

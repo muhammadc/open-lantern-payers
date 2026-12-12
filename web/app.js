@@ -579,19 +579,17 @@
       ];
 
       kpiStrip.innerHTML = cards
-        .map((c) => {
-          const pct = Math.min(100, Math.max(0, Math.round((c.val / Math.max(1, c.max)) * 100)));
-          return `
+        .map(
+          (c) => `
         <button type="button" class="kpi-card kpi-card-btn kpi-tone-${esc(c.tone)}" data-kpi-id="${esc(c.id)}">
           <div>
             <div class="kpi-label">${esc(c.label)}</div>
             <div class="kpi-value">${fmtInt(c.val)}<span class="kpi-denom">${esc(c.denom)}</span></div>
-            <div class="kpi-meter-track" aria-hidden="true"><span class="kpi-meter-fill" style="width:${pct}%"></span></div>
             <p class="kpi-context">${esc(c.context)}</p>
           </div>
           <span class="kpi-action-cue">${esc(c.cue)}</span>
-        </button>`;
-        })
+        </button>`
+        )
         .join("");
 
       const openFilteredPayers = (tier, posture) => {
@@ -3835,10 +3833,9 @@
     });
   }
 
-  /* Interactive Scroll Progress & Parallax Bridges */
+  /* Scroll Progress & Section Entrance */
   function initParallaxScroll() {
     const progressEl = $("#epa-scroll-progress");
-    const bridges = Array.from(document.querySelectorAll("[data-parallax-bridge]"));
     const stages = Array.from(document.querySelectorAll(".scroll-stage-section"));
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -3866,35 +3863,23 @@
     }
 
     let ticking = false;
-    const updateParallax = () => {
+    const updateProgress = () => {
       ticking = false;
       const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
       if (progressEl) progressEl.style.width = `${pct.toFixed(1)}%`;
-
-      if (reduced) return;
-      const vh = window.innerHeight || 900;
-      const center = vh * 0.5;
-      bridges.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom < -100 || rect.top > vh + 100) return;
-        const mid = rect.top + rect.height * 0.5;
-        const norm = Math.max(-1, Math.min(1, (mid - center) / (vh * 0.65)));
-        el.style.setProperty("--p", norm.toFixed(3));
-        el.classList.toggle("is-centered", Math.abs(norm) < 0.35);
-      });
     };
 
     const onScroll = () => {
       if (!ticking) {
         ticking = true;
-        window.requestAnimationFrame(updateParallax);
+        window.requestAnimationFrame(updateProgress);
       }
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-    updateParallax();
+    updateProgress();
   }
 
   /* Boot */
