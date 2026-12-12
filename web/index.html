@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=33" />
+  <link rel="stylesheet" href="styles.css?v=34" />
   <script>
     (function () {
       var saved = null;
@@ -71,9 +71,6 @@
           <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="payers" id="tab-payers">
             All 100 Payers
           </button>
-          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="changes" id="tab-changes">
-            Changes
-          </button>
           <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="research" id="tab-research">
             Research &amp; Data
           </button>
@@ -81,7 +78,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="header-snapshot header-snapshot-btn" id="header-snapshot-label" title="View changes in latest telemetry run" aria-label="Telemetry snapshot date — view changes"></button>
+        <span class="header-snapshot" id="header-snapshot-label" aria-label="Telemetry snapshot date"></span>
         <button type="button" class="btn btn-outline btn-sm" id="btn-theme-toggle" aria-label="Toggle light or dark theme" aria-pressed="false">
           Dark
         </button>
@@ -506,148 +503,7 @@
       </section>
     </div>
 
-    <!-- VIEW 3: CHANGES OVER TIME (LONGITUDINAL RUN-TO-RUN DIFFS & TRENDS) -->
-    <div class="view-panel" id="view-changes" role="tabpanel" aria-labelledby="tab-changes" hidden>
-      <section class="page-section">
-        <div class="container">
-          <div class="section-header-row changes-top-row" id="changes-top-row">
-            <div class="section-header">
-              <p class="section-eyebrow">Changes</p>
-              <h1 class="view-h1" id="changes-heading">What changed</h1>
-              <p class="section-lead" id="changes-lead">
-                Net changes across audited US health plans, comparing the latest run with the start of the selected window.
-              </p>
-            </div>
-
-            <div class="changes-range-wrap" id="changes-range-bar">
-              <div class="segmented-control" role="group" aria-label="Time range" id="changes-range-toggle">
-                <button type="button" class="seg-btn active" data-changes-range="7" id="btn-range-7" aria-pressed="true">7d</button>
-                <button type="button" class="seg-btn" data-changes-range="14" id="btn-range-14" aria-pressed="false">14d</button>
-                <button type="button" class="seg-btn" data-changes-range="21" id="btn-range-21" aria-pressed="false">21d</button>
-                <button type="button" class="seg-btn" data-changes-range="28" id="btn-range-28" aria-pressed="false">28d</button>
-                <button type="button" class="seg-btn" data-changes-range="all" id="btn-range-all" aria-pressed="false">All time</button>
-              </div>
-              <div class="changes-range-caption" id="changes-range-caption" aria-live="polite"></div>
-            </div>
-          </div>
-
-          <!-- SUMMARY SENTENCE + 4 KEY METRICS -->
-          <p class="changes-summary" id="changes-summary" aria-live="polite"></p>
-          <div class="changes-kpi-strip" id="changes-kpi-strip" aria-label="Summary for the selected period"></div>
-
-          <!-- QUIET CONTEXT NOTES (history length, cohort growth, partial fields) -->
-          <ul class="changes-context-banner" id="changes-context-banner" hidden></ul>
-
-          <!-- TREND CHART -->
-          <div class="surface-card chart-card spaced-top-lg" id="changes-trend-card">
-            <div class="chart-card-head">
-              <div>
-                <h2 class="chart-title" id="changes-chart-title">Open directory endpoints</h2>
-                <p class="chart-subtitle" id="changes-chart-subtitle">One point per run in the selected period.</p>
-              </div>
-              <div class="segmented-control" role="tablist" aria-label="Trend chart metric" id="changes-chart-tabs">
-                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-trend-mode="plannet" id="seg-trend-plannet">
-                  Endpoints
-                </button>
-                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-trend-mode="readiness" id="seg-trend-readiness">
-                  Readiness
-                </button>
-                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-trend-mode="hubs" id="seg-trend-hubs">
-                  Hubs
-                </button>
-              </div>
-            </div>
-            <div class="chart-legend" id="changes-chart-legend"></div>
-            <div class="svg-chart-wrap" id="changes-svg-chart"></div>
-          </div>
-
-          <!-- CHANGE LIST -->
-          <div class="changes-feed-section spaced-top-lg" id="changes-feed-section">
-            <div class="changes-feed-head">
-              <h2 class="sub-section-title" id="changes-feed-heading">Every change</h2>
-              <span class="result-count" id="changes-result-count">Loading history…</span>
-            </div>
-
-            <div class="toolbar changes-toolbar">
-              <div class="segmented-control" id="changes-cat-filters" role="group" aria-label="Filter changes by type">
-                <button type="button" class="seg-btn active" data-change-cat="ALL" id="chip-chg-all">All</button>
-                <button type="button" class="seg-btn" data-change-cat="readiness">Readiness</button>
-                <button type="button" class="seg-btn" data-change-cat="endpoint">Endpoints</button>
-                <button type="button" class="seg-btn" data-change-cat="portal">Portals</button>
-                <button type="button" class="seg-btn" data-change-cat="cohort">New payers</button>
-              </div>
-              <div class="filter-controls">
-                <input type="search" id="changes-search" class="input-search" placeholder="Find a payer…" aria-label="Find a payer" />
-              </div>
-            </div>
-
-            <div class="changes-meta-bar">
-              <div class="changes-meta-toggles">
-                <label class="changes-mute-flapping" title="Endpoints that flipped between open and blocked at least twice in recent runs, usually due to firewalls or outages.">
-                  <input type="checkbox" id="changes-hide-flapping" />
-                  <span>Hide unstable endpoints</span>
-                </label>
-                <label class="changes-mute-flapping">
-                  <input type="checkbox" id="changes-watchlist-only" />
-                  <span id="changes-watchlist-label">Watchlist only</span>
-                </label>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-changes-export-csv">Download CSV</button>
-            </div>
-
-            <div class="changes-empty-state surface-card" id="changes-empty-state" hidden></div>
-
-            <div class="table-wrap" id="changes-table-wrap">
-              <table class="data-table" id="changes-table">
-                <thead>
-                  <tr>
-                    <th>Payer</th>
-                    <th>Change</th>
-                    <th>Before &rarr; After</th>
-                    <th>Details</th>
-                  </tr>
-                </thead>
-                <tbody id="changes-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- RUN ARCHIVE & PROVENANCE -->
-          <div class="disclosure-stack spaced-top-lg">
-            <details class="disclosure-panel" id="changes-archive-drawer">
-              <summary>
-                <span class="disclosure-title" id="changes-archive-title">Run Archive &amp; Downloadable History</span>
-                <span class="disclosure-hint">JSONL · CC BY 4.0</span>
-              </summary>
-              <div class="disclosure-body">
-                <div class="watchlist-toolbar">
-                  <span class="muted-caption">Every automated run is appended to <code>run_snapshots.jsonl</code> with SHA-256 provenance.</span>
-                  <a href="data/exports/run_snapshots.jsonl" download class="btn btn-outline btn-sm">Download run_snapshots.jsonl</a>
-                </div>
-                <div class="table-wrap spaced-top-sm">
-                  <table class="data-table" id="changes-archive-table">
-                    <thead>
-                      <tr>
-                        <th>Run Date</th>
-                        <th>Captured (UTC)</th>
-                        <th class="num">Cohort</th>
-                        <th class="num">Open Plan-Net</th>
-                        <th class="num">Changes vs. Prev</th>
-                        <th>Notes</th>
-                        <th class="num">Inspect</th>
-                      </tr>
-                    </thead>
-                    <tbody id="changes-archive-tbody"></tbody>
-                  </table>
-                </div>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- VIEW 4: ePA RESEARCH, HUBS & UM LANDSCAPE, METHODOLOGY & OPEN DATA -->
+    <!-- VIEW 3: ePA RESEARCH, HUBS & UM LANDSCAPE, METHODOLOGY & OPEN DATA -->
     <div class="view-panel" id="view-research" role="tabpanel" aria-labelledby="tab-research" hidden>
       <section class="page-section">
         <div class="container">
@@ -821,6 +677,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=40" defer></script>
+  <script src="app.js?v=41" defer></script>
 </body>
 </html>

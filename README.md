@@ -64,7 +64,7 @@ open-lantern-payers/
 │   ├── raw/universe_probes/        # Live SMART, SMA Medicaid & QHP MR probe results
 │   ├── registry/                   # 477-org CMS-0057-F payer universe JSON & Parquet
 │   └── history/                    # probe_timeseries.jsonl + run_snapshots.jsonl (one full snapshot per run)
-├── web/                            # Zero-dependency static explorer (GitHub Pages); data/history.json powers the Changes tab
+├── web/                            # Zero-dependency static explorer (GitHub Pages); data/history.json is collected for a future Changes view (archived on branch archive/changes-tab)
 ├── tests/
 │   ├── test_hub_and_universe.py    # Data contract & 100-pt scorecard rubric tests
 │   ├── test_change_history.py      # Snapshot backfill, run-diff & flapping detection tests

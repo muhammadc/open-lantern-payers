@@ -58,9 +58,8 @@ def run_ui_verification() -> None:
             page.goto(base_url, wait_until="networkidle")
             page.wait_for_selector("#top-payers-tbody tr.clickable")
 
-            # Assert 4-tab sticky header (including Changes), Lantern SVG mark, ONC Lantern links, light default #FAFAFA
-            assert page.locator(".nav-tab").count() == 4, "Expected 4-tab navigation (including Changes)"
-            assert page.locator("#tab-changes").is_visible(), "Expected Changes nav tab to be visible"
+            # Assert 3-tab sticky header, Lantern SVG mark, ONC Lantern links, light default #FAFAFA
+            assert page.locator(".nav-tab").count() == 3, "Expected simplified 3-tab navigation"
             assert page.locator(".brand-lantern svg").count() == 1, "Expected Open Lantern SVG mark"
             assert page.locator("a[href*='lantern.healthit.gov']").count() >= 2, "Expected ONC Lantern attribution links"
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
@@ -191,7 +190,7 @@ def run_ui_verification() -> None:
             )
             assert tile_check == {"count": 51, "allSquare": True, "cleanLabels": True}, f"Bad US tile map: {tile_check}"
 
-            # Assert side-by-side 5fr/7fr split: map on left, wider payer list on right (widened desktop layout)
+            # Assert 50/50 split: map on left half, payer list on right half
             split_check = page.evaluate(
                 """() => {
                     const left = document.querySelector('.finder-map-pane').getBoundingClientRect();
@@ -445,47 +444,6 @@ def run_ui_verification() -> None:
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03d_correct_record_modal.png"), full_page=False)
             page.click("#modal-close")
 
-            # Verify Changes Over Time tab (Desktop 1440x900)
-            page.click("#header-snapshot-label")
-            page.wait_for_selector("#view-changes:not([hidden])")
-            page.wait_for_selector("#changes-svg-chart svg")
-            assert page.locator("#changes-range-toggle .seg-btn").count() == 5, "Expected 5 range buttons (7d, 14d, 21d, 28d, All time)"
-            for rid in ("#btn-range-7", "#btn-range-14", "#btn-range-21", "#btn-range-28", "#btn-range-all"):
-                assert page.locator(rid).is_visible(), f"Expected range button {rid}"
-            assert page.locator("#changes-range-caption").inner_text().strip() != ""
-            assert page.locator("#changes-summary").inner_text().strip() != ""
-            assert page.locator("#changes-kpi-strip .changes-kpi-card").count() == 4, "Expected 4 Changes KPI cards"
-            assert page.locator("#changes-tbody tr").count() >= 1, "Expected change rows in selected range diff"
-            # Switch trend chart modes
-            page.click("#seg-trend-readiness")
-            page.wait_for_timeout(80)
-            page.click("#seg-trend-hubs")
-            page.wait_for_timeout(80)
-            page.click("#seg-trend-plannet")
-            page.wait_for_timeout(80)
-            # Test Hide unstable endpoints toggle
-            total_before_mute = page.locator("#changes-tbody tr").count()
-            page.check("#changes-hide-flapping")
-            page.wait_for_timeout(80)
-            assert page.locator("#changes-tbody tr").count() <= total_before_mute
-            page.uncheck("#changes-hide-flapping")
-            # Test 28d and All time range buttons (shows cohort expansion note for 40 -> 100)
-            page.click("#btn-range-28")
-            page.wait_for_timeout(80)
-            page.click("#btn-range-all")
-            page.wait_for_timeout(100)
-            assert page.locator("#changes-context-banner").is_visible(), "Expected cohort/backfill context note"
-            assert "common payers" in page.locator("#changes-context-banner").inner_text()
-            # Open a payer row from Changes to verify Dossier Recent Run History strip
-            page.click("#btn-range-7")
-            page.wait_for_timeout(80)
-            page.locator("#changes-tbody tr.clickable").first.click()
-            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
-            page.wait_for_selector("#drawer-run-history-slot .dossier-history-box")
-            assert page.locator("#drawer-run-history-slot .dossier-run-chip").count() >= 2
-            page.click("#drawer-close")
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03e_changes_view.png"), full_page=False)
-
             # Test Dark Theme Toggle on Landing
             page.click("#tab-readiness")
             page.evaluate("window.scrollTo(0, 0)")
@@ -517,9 +475,9 @@ def run_ui_verification() -> None:
             assert sw <= iw, f"Mobile 390x844 overflow on Intermediary Hubs tab: {sw} > {iw}"
             mpage.click("#seg-chart-epa")
 
-            for tab_id in ("#tab-readiness", "#tab-payers", "#tab-changes", "#tab-research"):
+            for tab_id in ("#tab-readiness", "#tab-payers", "#tab-research"):
                 mpage.click(tab_id)
-                mpage.wait_for_timeout(200)
+                mpage.wait_for_timeout(150)
                 sw, iw = mpage.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
                 assert sw <= iw, f"Mobile 390x844 overflow on {tab_id}: scrollWidth={sw} > innerWidth={iw}"
 
