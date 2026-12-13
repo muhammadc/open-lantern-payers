@@ -287,6 +287,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                     "states": o["states"],
                     "aliases": (o.get("plan_aliases") or [])[:20],
                     "enr": o["regulated_enrollment"],
+                    "enr_basis": o.get("enrollment_basis"),
                     "ma": o["ma_enrollment"],
                     "mco": o["medicaid_mco_enrollment"],
                     "ffs": o["medicaid_ffs_agency"],
@@ -338,6 +339,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             p["smart_config_valid"] = sc["smart"]
         if u:
             p["regulated_enrollment"] = u.get("regulated_enrollment", 0)
+            p["enrollment_basis"] = u.get("enrollment_basis", "MA + Medicaid MCO")
             p["ma_enrollment"] = u.get("ma_enrollment", 0)
             p["medicaid_mco_enrollment"] = u.get("medicaid_mco_enrollment", 0)
             p["compliance_calendar"] = u.get("compliance_calendar")
@@ -347,6 +349,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         else:
             ea = early_adopter_by_payer.get(pid)
             p.setdefault("regulated_enrollment", 0)
+            p.setdefault("enrollment_basis", "Unreported in CMS MA / Medicaid MCO")
             p.setdefault("ma_enrollment", 0)
             p.setdefault("medicaid_mco_enrollment", 0)
             p["cms_early_adopter"] = bool(ea)
@@ -354,13 +357,20 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
 
     # 4. Build ePA-focused CC BY 4.0 open_exports (dropping legacy Florida directory exports)
     WEB_EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    epa_csv_path = WEB_EXPORTS_DIR / "epa_readiness_100_payers.csv"
+    n_payers = len(dataset.get("payers", []))
+    epa_csv_filename = f"epa_readiness_{n_payers}_payers.csv"
+    epa_csv_path = WEB_EXPORTS_DIR / epa_csv_filename
+    # Clean up stale differently-numbered epa_readiness_*_payers.csv exports
+    for old_csv in WEB_EXPORTS_DIR.glob("epa_readiness_*_payers.csv"):
+        if old_csv.name != epa_csv_filename:
+            old_csv.unlink(missing_ok=True)
     csv_cols = [
         "payer_id",
         "display_name",
         "parent_org",
         "segment",
         "regulated_enrollment",
+        "enrollment_basis",
         "open_lantern_score",
         "operational_status",
         "disclosure_tier",
@@ -391,6 +401,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                     "parent_org": p.get("parent_org"),
                     "segment": p.get("segment"),
                     "regulated_enrollment": p.get("regulated_enrollment", 0),
+                    "enrollment_basis": p.get("enrollment_basis", ""),
                     "open_lantern_score": p.get("open_lantern_score", 0),
                     "operational_status": p.get("operational_status", ""),
                     "disclosure_tier": epa.get("disclosure_tier", ""),
@@ -411,10 +422,10 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
 
     exports: list[dict[str, Any]] = [
         {
-            "filename": "epa_readiness_100_payers.csv",
-            "path": "data/exports/epa_readiness_100_payers.csv",
+            "filename": epa_csv_filename,
+            "path": f"data/exports/{epa_csv_filename}",
             "format": "CSV (UTF-8)",
-            "rows": len(dataset.get("payers", [])),
+            "rows": n_payers,
             "size_kb": round(epa_csv_path.stat().st_size / 1024.0, 1),
         }
     ]

@@ -1,0 +1,62 @@
+{
+  "payer_id": "amerihealth-caritas",
+  "display_name": "AmeriHealth Caritas",
+  "parent_org": "AmeriHealth Caritas (Independence Health Group / BCBS MI)",
+  "segment": "Medicaid & Public MCO",
+  "lines_of_business": [
+    "Medicaid MCO",
+    "Medicare Advantage",
+    "ACA QHP"
+  ],
+  "developer_portal_url": "https://developer.amerihealthcaritas.com/dvp/v1/apidocumentation",
+  "plannet_base_url": "https://api-ext.amerihealthcaritas.com/0100/provider-api",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-13T23:03:52Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 337,
+  "metadata_sha256": "d083020e0b4e2bf4da536243cf8bd8e7c20dddac736769637282fc1befa345c7",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.4.0",
+  "software_name": "provider-fhir-service",
+  "software_version": "v1",
+  "total_resources_declared": 10,
+  "plannet_resources_declared": 8,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": true
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 675,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": 61001,
+  "smoke_sha256": "63590b5a812f2950f5ce8892441f7fd8fcfdcc747e2db89d66bfe8a35d37fefe",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "broken_next_http_err",
+  "access_posture": "A2",
+  "access_posture_label": "Open Anonymous (Pagination: broken_next_http_err)",
+  "posture_reason": "Live Bundles returned HTTP 200, but pagination follow-up reported broken_next_http_err.",
+  "access_notes": "Public unauthenticated HealthSparq FHIR R4 Plan-Net API; separate developer portal and Medicaid/D-SNP/ACA tech stack from Independence Blue Cross (IBX)."
+}

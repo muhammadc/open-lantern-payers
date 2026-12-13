@@ -1,8 +1,8 @@
 {
   "resourceType": "Bundle",
-  "id": "40371e5a-6461-45cb-9ee4-7fe1a0c2fd56",
+  "id": "80a3e10b-c5bb-4580-a851-3cb552d70c98",
   "meta": {
-    "lastUpdated": "2026-12-08T15:04:29.690168606-05:00"
+    "lastUpdated": "2026-12-13T18:03:51.376171845-05:00"
   },
   "type": "searchset",
   "link": [
@@ -12,22 +12,23 @@
     },
     {
       "relation": "next",
-      "url": "https://eapics.ibx.com/provider/v1/fhir/Location?_count=2&_page_token=ATV3SMERoMAtlgidC3w_w9e1-cR7SiCXyvj-1E8NGcPhcHhscnaB6kJJ3aqTEJLIXuMIecBKbwYx5JWY7zRvPPSObvUIj0uArfasfas1izv7FHTZqL1_b36NATHnBU7fJTdqvGsx2zbyxl3EOuiXv97UP8YMu1ahXdcxJ2RYEUnFfKNSNHdL7L_D_eWrR3C4jOVu_O06f3GrYe-25PTSd-c-Hh4vKBcGODfXOI_G7uZCzx-gE5zkaUYV3JRMEDIBwuB5EfwvFUqgHtiPlnxGNDr9W140iprrI5bPu-8%3D"
+      "url": "https://eapics.ibx.com/provider/v1/fhir/Location?_count=2&_page_token=ARmFngj0mpOo4oB-eIlmutSA1wWH0go5twJo7bZm7WVgNkooWOABXA_Bi7VwpKRU8ing3T59Bz02crdB5ooTw9rpeFOY00KAZ0Xoah4olb1tGeUCBc5TWKu0XIZ0bX4aTaIM7qwEVQzmyZ5PlcQfg7g5nHXbprWx0kYp69pWcYsADZCBbMW1AGtrfgF55W4-suKyAV126jfhrZxuJ2KGRLU0vKtrmoWgS5yGJUxbThfFMDi3wkBTMvZf4KYIEMV5PZ2WxyoNyYOOR7QmDu6lMx1cbLlDJhqNOg%3D%3D"
     }
   ],
   "entry": [
     {
-      "fullUrl": "https://eapics.ibx.com/provider/v1/fhir/Location/2bd00cf4-1561-4b92-b3bb-ce218b367b10",
+      "fullUrl": "https://eapics.ibx.com/provider/v1/fhir/Location/93f80fb8-8db0-40cc-983f-f2a7ce9d3d36",
       "resource": {
         "address": {
-          "city": "SOMERSET",
-          "district": "035",
+          "city": "Morristown",
+          "country": "US",
+          "district": "027",
           "line": [
-            "2 WORLDS FAIR DR STE 201"
+            "25 Lindsley Dr Ste 201A"
           ],
-          "postalCode": "08873",
+          "postalCode": "07960",
           "state": "NJ",
-          "text": "2 WORLDS FAIR DR STE 201, SOMERSET, NJ, 08873",
+          "text": "25 Lindsley Dr Ste 201A, Morristown, NJ, 07960, US",
           "type": "physical",
           "use": "work"
         },
@@ -56,8 +57,8 @@
               {
                 "url": "fromNetwork",
                 "valueReference": {
-                  "display": "Independence HMO Medicare",
-                  "reference": "Organization/911354d8-a49f-41b6-9ac9-fa4adb2929de",
+                  "display": "Independence PPO",
+                  "reference": "Organization/3b58bfaa-e037-4899-a4f7-2218680996fd",
                   "type": "Organization"
                 }
               }
@@ -106,8 +107,33 @@
               {
                 "url": "fromNetwork",
                 "valueReference": {
-                  "display": "Independence PPO",
-                  "reference": "Organization/3b58bfaa-e037-4899-a4f7-2218680996fd",
+                  "display": "Independence PPO Limited",
+                  "reference": "Organization/59c74c8a-9856-4465-98c8-97c5375c6412",
+                  "type": "Organization"
+                }
+              }
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          },
+          {
+            "extension": [
+              {
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "Jefferson PHO",
+                  "reference": "Organization/618bbf67-541c-4393-a673-7f5a9b4a157d",
                   "type": "Organization"
                 }
               }
@@ -138,78 +164,82 @@
               }
             ],
             "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          }
-        ],
-        "id": "2bd00cf4-1561-4b92-b3bb-ce218b367b10",
-        "identifier": [
+          },
           {
-            "use": "official",
-            "value": "20669174-2"
-          }
-        ],
-        "managingOrganization": {
-          "display": "ORTHONJ LLC",
-          "reference": "Organization/20172f30-c442-4d45-a1d3-89db80acff96",
-          "type": "Organization"
-        },
-        "meta": {
-          "lastUpdated": "2026-09-30T14:56:39.926929+00:00",
-          "profile": [
-            "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location",
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
-          ],
-          "versionId": "MTc5MDc4MDE5OTkyNjkyOTAwMA"
-        },
-        "name": "ORTHONJ LLC",
-        "resourceType": "Location",
-        "status": "active",
-        "telecom": [
-          {
-            "rank": 1,
-            "system": "phone",
-            "use": "work",
-            "value": "7325370909"
-          }
-        ],
-        "type": [
-          {
-            "coding": [
+            "extension": [
               {
-                "code": "HOSP",
-                "display": "Hospital",
-                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "CHOP PPO",
+                  "reference": "Organization/8020b13e-c8d1-4eaf-8f17-e59c654c9522",
+                  "type": "Organization"
+                }
               }
-            ]
-          }
-        ]
-      },
-      "search": {
-        "mode": "match"
-      }
-    },
-    {
-      "fullUrl": "https://eapics.ibx.com/provider/v1/fhir/Location/3f43725e-b824-448c-b209-aff5b22617de",
-      "resource": {
-        "address": {
-          "city": "EDISON",
-          "district": "023",
-          "line": [
-            "2035 LINCOIN HWY"
-          ],
-          "postalCode": "08817",
-          "state": "NJ",
-          "text": "2035 LINCOIN HWY, EDISON, NJ, 08817",
-          "type": "physical",
-          "use": "work"
-        },
-        "endpoint": [
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          },
           {
-            "display": "Independence Blue Cross Provider Directory API",
-            "reference": "Endpoint/1dd6db48-6a11-4756-b324-667969cba000",
-            "type": "Endpoint"
-          }
-        ],
-        "extension": [
+            "extension": [
+              {
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "Independence HMO Medicare",
+                  "reference": "Organization/911354d8-a49f-41b6-9ac9-fa4adb2929de",
+                  "type": "Organization"
+                }
+              }
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          },
+          {
+            "extension": [
+              {
+                "url": "acceptingPatients",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "newpt",
+                      "display": "Accepting",
+                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
+                    }
+                  ]
+                }
+              },
+              {
+                "url": "fromNetwork",
+                "valueReference": {
+                  "display": "Main Line Health PHO",
+                  "reference": "Organization/a11b4bfa-6812-40be-b1b5-4b0862e11334",
+                  "type": "Organization"
+                }
+              }
+            ],
+            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
+          },
           {
             "extension": [
               {
@@ -252,14 +282,102 @@
               {
                 "url": "fromNetwork",
                 "valueReference": {
-                  "display": "PennCare HS PHO",
-                  "reference": "Organization/50b31595-1146-409d-9a86-42bb125496c6",
+                  "display": "Independence HMO Proactive Preferred",
+                  "reference": "Organization/fbf61dac-2298-4249-9e9e-d7408bcdb7a9",
                   "type": "Organization"
                 }
               }
             ],
             "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          },
+          }
+        ],
+        "hoursOfOperation": [
+          {
+            "allDay": true,
+            "daysOfWeek": [
+              "tue",
+              "mon",
+              "thu",
+              "wed",
+              "fri"
+            ]
+          }
+        ],
+        "id": "93f80fb8-8db0-40cc-983f-f2a7ce9d3d36",
+        "identifier": [
+          {
+            "assigner": {
+              "display": "Centers for Medicare and Medicaid Services (CMS)"
+            },
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "use": "official",
+            "value": "1548215536"
+          }
+        ],
+        "managingOrganization": {
+          "display": "Regional Womens Health Group LLC",
+          "reference": "Organization/5d82f4d3-51e5-4029-9045-ac15333fa7f4",
+          "type": "Organization"
+        },
+        "meta": {
+          "lastUpdated": "2026-12-13T21:54:14.408442+00:00",
+          "profile": [
+            "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location",
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ],
+          "versionId": "MTc5NzE5ODg1NDQwODQ0MjAwMA"
+        },
+        "name": "Regional Womens Health Group LLC",
+        "resourceType": "Location",
+        "status": "active",
+        "telecom": [
+          {
+            "rank": 1,
+            "system": "phone",
+            "use": "work",
+            "value": "9739987922"
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "code": "HOSP",
+                "display": "Hospital",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+              }
+            ]
+          }
+        ]
+      },
+      "search": {
+        "mode": "match"
+      }
+    },
+    {
+      "fullUrl": "https://eapics.ibx.com/provider/v1/fhir/Location/40611b16-6e49-489e-a08e-4153bc970e26",
+      "resource": {
+        "address": {
+          "city": "Bryan",
+          "country": "US",
+          "district": "041",
+          "line": [
+            "2900 E 29th St"
+          ],
+          "postalCode": "77802",
+          "state": "TX",
+          "text": "2900 E 29th St, Bryan, TX, 77802, US",
+          "type": "physical",
+          "use": "work"
+        },
+        "endpoint": [
+          {
+            "display": "Independence Blue Cross Provider Directory API",
+            "reference": "Endpoint/1dd6db48-6a11-4756-b324-667969cba000",
+            "type": "Endpoint"
+          }
+        ],
+        "extension": [
           {
             "extension": [
               {
@@ -277,8 +395,8 @@
               {
                 "url": "fromNetwork",
                 "valueReference": {
-                  "display": "Doylestown Hosp Network",
-                  "reference": "Organization/c9304705-0a12-468d-9ea5-3701a9ce373e",
+                  "display": "PennCare HS PHO",
+                  "reference": "Organization/50b31595-1146-409d-9a86-42bb125496c6",
                   "type": "Organization"
                 }
               }
@@ -286,27 +404,31 @@
             "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
           }
         ],
-        "id": "3f43725e-b824-448c-b209-aff5b22617de",
+        "id": "40611b16-6e49-489e-a08e-4153bc970e26",
         "identifier": [
           {
+            "assigner": {
+              "display": "Centers for Medicare and Medicaid Services (CMS)"
+            },
+            "system": "http://hl7.org/fhir/sid/us-npi",
             "use": "official",
-            "value": "20669174-11"
+            "value": "1407316532"
           }
         ],
         "managingOrganization": {
-          "display": "ORTHONJ LLC",
-          "reference": "Organization/20172f30-c442-4d45-a1d3-89db80acff96",
+          "display": "SPENCER S HOFFMAN",
+          "reference": "Organization/da89faf5-02fb-4220-9b97-ab7bf27185d4",
           "type": "Organization"
         },
         "meta": {
-          "lastUpdated": "2026-09-30T14:56:39.918398+00:00",
+          "lastUpdated": "2026-12-13T21:54:14.406105+00:00",
           "profile": [
             "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location",
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
           ],
-          "versionId": "MTc5MDc4MDE5OTkxODM5ODAwMA"
+          "versionId": "MTc5NzE5ODg1NDQwNjEwNTAwMA"
         },
-        "name": "ORTHONJ LLC",
+        "name": "SPENCER S HOFFMAN",
         "resourceType": "Location",
         "status": "active",
         "telecom": [
@@ -314,7 +436,7 @@
             "rank": 1,
             "system": "phone",
             "use": "work",
-            "value": "7329740404"
+            "value": "9794360485"
           }
         ],
         "type": [

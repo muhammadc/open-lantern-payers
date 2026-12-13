@@ -1,15 +1,18 @@
 {
-  "payer_id": "ucare-mn",
-  "display_name": "UCare",
-  "parent_org": "UCare Minnesota",
-  "segment": "Regional / Nonprofit",
+  "payer_id": "mgb-health-plan",
+  "display_name": "Mass General Brigham Health Plan",
+  "parent_org": "Mass General Brigham",
+  "segment": "Provider-Sponsored / IDN",
   "lines_of_business": [
-    "Medicaid MCO"
+    "Medicaid MCO",
+    "Medicare Advantage",
+    "ACA QHP",
+    "Commercial"
   ],
-  "developer_portal_url": "https://www.ucare.org/",
+  "developer_portal_url": "https://massgeneralbrighamhealthplan.org/interoperability",
   "plannet_base_url": null,
   "bulk_publish_url": null,
-  "probed_at_utc": "2026-12-08T20:04:31Z",
+  "probed_at_utc": "2026-12-13T23:03:53Z",
   "metadata_http_status": null,
   "metadata_latency_ms": null,
   "metadata_sha256": null,
@@ -50,6 +53,6 @@
   "pagination_status": "not_applicable",
   "access_posture": "A0",
   "access_posture_label": "Portal / Registration Gated",
-  "posture_reason": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
-  "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+  "posture_reason": "MassHealth ACO, Medicare Advantage, One Care/SCO, and Massachusetts Health Connector QHP plan; uses 1upHealth for patient access APIs.",
+  "access_notes": "MassHealth ACO, Medicare Advantage, One Care/SCO, and Massachusetts Health Connector QHP plan; uses 1upHealth for patient access APIs."
 }

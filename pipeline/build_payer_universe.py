@@ -86,7 +86,6 @@ CMS_EARLY_ADOPTER_SLUGS: set[str] = {
     "cvs-health-aetna",
     "humana",
     "elevance-health",
-    "the-cigna-group",
     "highmark-health",
     "blue-shield-of-california",
     "horizon-bcbs-of-new-jersey",
@@ -101,20 +100,38 @@ LIVE_EHR_SIGNALS: dict[str, str] = {
     "humana": "athenahealth / Availity Live (Nov 2026)",
 }
 
+# Distinct operating-plan overrides checked against Organization/Marketing/Plan name BEFORE corporate parent
+# so subsidiaries with separate FHIR/developer portals (HealthSpring, AmeriHealth Caritas, Triple-S, Wellmark,
+# BCBS Vermont, Blue KC, Independent Health, Geisinger, Fallon) receive their own enrollment without colliding.
+SUBSIDIARY_OVERRIDE_RULES: list[tuple[str, str, str, str | None]] = [
+    (r"\bhealthspring\b", "healthspring", "HealthSpring (HCSC Medicare)", "healthspring"),
+    (r"\bamerihealth\s+caritas|\bkeystone\s+first|\bperformcare\b|\bfirst\s+choice\s+(?:by\s+select\s+health|vip\s+care)|\bvista\s+health\s+plan", "amerihealth-caritas", "AmeriHealth Caritas", "amerihealth-caritas"),
+    (r"\btriple[-\s]*s\b", "triple-s-pr", "Triple-S Salud (BCBS Puerto Rico — GuideWell)", "triple-s-pr"),
+    (r"\bwellmark\b", "wellmark-bcbs", "Wellmark Inc. (BCBS IA/SD)", "wellmark-bcbs"),
+    (r"\bblue\s+cross.*vermont|\bbcbs\s+vermont|\bvermont\s+blue\s+advantage", "bcbs-vermont", "Blue Cross and Blue Shield of Vermont", "bcbs-vermont"),
+    (r"\bblue\s+cross.*kansas\s+city|\bblue\s+kc\b", "blue-kc", "Blue Cross and Blue Shield of Kansas City (Blue KC)", "blue-kc"),
+    (r"\bindependent\s+health\b", "independent-health-ny", "Independent Health (NY)", "independent-health-ny"),
+    (r"\bgeisinger\b|\brisant\s+health", "geisinger-risant-health", "Geisinger / Risant Health", "geisinger"),
+    (r"\bfallon\s+(?:community\s+)?health", "fallon-health", "Fallon Health", "fallon-health"),
+    (r"\barkansas\s+blue\s+(?:cross|medicare)|\busable\s+(?:mutual|hmo)", "arkansas-bcbs", "Arkansas Blue Cross and Blue Shield", "arkansas-bcbs"),
+]
+
 # Canonical parent organization roll-up rules: (regex_pattern, canonical_slug, canonical_name, matched_payer_id)
 CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
+    # Distinct subsidiaries tracked separately for their own FHIR/developer portals (must precede parent orgs)
+    *SUBSIDIARY_OVERRIDE_RULES,
     (r"\bunitedhealth|\bunited\s*health\s*care|\buhc\b|\boptum\b|\boxford\s+health|\bpreferred\s+care\s+partners|\bmedica\s+healthcare\s+plans.*florida", "unitedhealth-group", "UnitedHealth Group (UnitedHealthcare)", "uhc-optum"),
     (r"\bhumana\b", "humana", "Humana Inc.", "humana"),
     (r"\bcvs\s+health|\baetna\b|\bmeritain|\bsilver\s*script", "cvs-health-aetna", "CVS Health (Aetna)", "aetna"),
     (r"\belevance\b|\banthem\b|\bamerigroup|\bwellpoint|\bsimply\s+healthcare|\bblue\s*cross\s+of\s+california|\bempire\s+healthchoice|\bhealthy\s+blue.*(?:louisiana|missouri|nebraska|north\s+carolina|south\s+carolina)", "elevance-health", "Elevance Health (Anthem / Wellpoint)", "elevance-anthem"),
-    (r"\bcentene\b|\bwellcare\b|\bambetter\b|\bhealth\s+net\b|\bsunshine\s+state\s+health|\bpeach\s+state|\bsuperior\s+healthplan|\bbuckeye\s+community|\bfidelis\s+care|\bcalviva\b", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
+    (r"\bcentene\b|\bwellcare\b|\bambetter\b|\bhealth\s+net\b|\bsunshine\s+state\s+health|\bpeach\s+state|\bsuperior\s+healthplan|\bbuckeye\s+community|\bfidelis\s+care|\bcalviva\b|\bcarolina\s+complete\s+health|\boklahoma\s+complete\s+health", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
     (r"\bkaiser\s+foundation|\bkaiser\s+permanente", "kaiser-permanente", "Kaiser Foundation Health Plan (Kaiser Permanente)", "kaiser-permanente"),
     (r"\bmolina\b", "molina-healthcare", "Molina Healthcare Inc.", "molina"),
     (r"\bhealth\s*care\s+service\s+corp|\bhcsc\b|\bbcbs\s+(?:il|tx|ok|nm|mt)\b|\bblue\s+cross.*(?:illinois|texas|oklahoma|new\s+mexico|montana)", "hcsc", "Health Care Service Corporation (HCSC — BCBS IL/TX/OK/NM/MT)", "hcsc"),
-    (r"\bcigna\b|\bhealthspring", "the-cigna-group", "The Cigna Group (Cigna Healthcare)", "cigna"),
+    (r"\bcigna\b", "the-cigna-group", "The Cigna Group (Commercial-Only in 2027)", None),
     (r"\bguidewell\b|\bflorida\s+blue|\bblue\s+cross.*florida", "guidewell-florida-blue", "GuideWell Mutual Holding Corp. (Florida Blue)", "florida-blue"),
     (r"\bhighmark\b", "highmark-health", "Highmark Health (BCBS PA/DE/WV/NY)", "highmark"),
-    (r"\bindependence\s+health\s+group|\bindependence\s+blue\s+cross|\bamerihealth\s+caritas|\bkeystone\s+health\s+plan\s+east", "independence-health-group", "Independence Health Group (IBX / AmeriHealth)", "ibx"),
+    (r"\bindependence\s+health\s+group|\bindependence\s+blue\s+cross|\bkeystone\s+health\s+plan\s+east", "independence-health-group", "Independence Health Group (IBX)", "ibx"),
     (r"\bblue\s+cross.*michigan|\bbcbs\s+michigan|\bbcbsm\b", "bcbs-michigan", "Blue Cross Blue Shield of Michigan", "bcbs-mi"),
     (r"\bhorizon\s+healthcare|\bhorizon\s+blue|\bbraven\s+health|\bbcbs\s+new\s+jersey", "horizon-bcbs-of-new-jersey", "Horizon BCBS of New Jersey (Braven Health)", "horizon-bcbsnj"),
     (r"\bcalifornia\s+physicians|\bblue\s+shield\s+of\s+california", "blue-shield-of-california", "California Physicians' Service (Blue Shield of CA)", "blue-shield-ca"),
@@ -122,10 +139,10 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bcaresource\b", "caresource", "CareSource Management Group", "caresource"),
     (r"\bupmc\b|\buniversity\s+of\s+pittsburgh\s+medical", "upmc-health-plan", "UPMC Health Plan", "upmc-health-plan"),
     (r"\bblue\s+cross.*north\s+carolina|\bbcbs\s*nc\b|\bblue\s+cross\s+nc", "bcbs-north-carolina", "Blue Cross and Blue Shield of North Carolina", "bcbs-nc"),
-    (r"\bblue\s+cross.*minnesota|\bstella\s+health|\bbcbs\s+minnesota|\baware\s+integrated", "bcbs-minnesota", "Blue Cross and Blue Shield of Minnesota (Stella Health)", "bcbs-mn"),
+    (r"\bblue\s+cross.*minnesota|\bblue\s+cross\s+blue\s+shield\s+mn\b|\bblue\s+plus\b|\bstella\s+health|\bbcbs\s+minnesota|\baware\s+integrated", "bcbs-minnesota", "Blue Cross and Blue Shield of Minnesota (Stella Health)", "bcbs-mn"),
     (r"\bblue\s+cross.*massachusetts|\bbcbs\s+massachusetts", "bcbs-massachusetts", "Blue Cross Blue Shield of Massachusetts", "bcbs-ma"),
     (r"\bblue\s+cross.*alabama|\bbcbs\s+alabama", "bcbs-alabama", "Blue Cross and Blue Shield of Alabama", "bcbs-al"),
-    (r"\bblue\s*cross.*tennessee|\bbcbs\s+tennessee|\bbluecare\s+tennessee", "bcbs-tennessee", "BlueCross BlueShield of Tennessee", "bcbs-tn"),
+    (r"\bblue\s*cross.*tennessee|\bbcbs\s+tennessee|\bbluecare\s+tennessee|\bvolunteer\s+state\s+health\s+plan", "bcbs-tennessee", "BlueCross BlueShield of Tennessee", "bcbs-tn"),
     (r"\bblue\s*cross.*south\s+carolina|\bbcbs\s+south\s+carolina|\bbluechoice\s+healthplan", "bcbs-south-carolina", "BlueCross BlueShield of South Carolina", "bcbs-sc"),
     (r"\bblue\s+cross.*louisiana|\blouisiana\s+blue|\bhmo\s+louisiana", "bcbs-louisiana", "Blue Cross and Blue Shield of Louisiana (Louisiana Blue)", "bcbs-la"),
     (r"\bblue\s+cross.*arizona|\baz\s+blue|\bbcbs\s+arizona", "bcbs-arizona", "Blue Cross Blue Shield of Arizona (AZ Blue)", "bcbs-az"),
@@ -137,122 +154,118 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bst\.?\s*luke'?s\s+health\s+(?:plan|system)", "st-lukes-health-plan", "St. Luke's Health Plan", "st-lukes-health-plan"),
     (r"\boscar\b", "oscar-health", "Oscar Health Inc.", "oscar-health"),
     (r"\bexcellus\b|\blifetime\s+healthcare", "lifetime-healthcare-excellus", "The Lifetime Healthcare Companies (Excellus BCBS)", "excellus-bcbs"),
-    (r"\bhealthpartners\b", "healthpartners", "HealthPartners Inc.", "healthpartners"),
+    (r"\bhealth\s*partners\b(?!\s+plan)", "healthpartners", "HealthPartners Inc.", "healthpartners"),
     (r"\bintermountain\b|\bselect\s*health\b", "intermountain-selecthealth", "Intermountain Health (Select Health)", "selecthealth"),
     (r"\bcorewell\b|\bpriority\s+health|\bspectrum\s+health", "corewell-priority-health", "Corewell Health (Priority Health)", "priority-health"),
-    (r"\bgeisinger\b|\brisant\s+health", "geisinger-risant-health", "Geisinger / Risant Health", "geisinger"),
-    (r"\bemblemhealth\b|\bhealth\s+insurance\s+plan\s+of\s+greater\s+new\s+york|\bconnecticare\b", "emblemhealth", "EmblemHealth (HIP / GHI / ConnectiCare)", "emblemhealth"),
+    (r"\bemblemhealth\b|\bhealth\s+insurance\s+plan\s+of\s+greater\s+new\s+york|\bhip\s+combined\b|\bconnecticare\b", "emblemhealth", "EmblemHealth (HIP / GHI / ConnectiCare)", "emblemhealth"),
     (r"\bpoint32health\b|\bharvard\s+pilgrim|\btufts\s+(?:health|associated)", "point32health", "Point32Health (Harvard Pilgrim / Tufts)", "point32health"),
-    # Notable non-deep-audited national/regional/Availity/Epic payers
-    (r"\bl\.?a\.?\s*care\b|\blocal\s+initiative\s+health\s+authority", "la-care-health-plan", "L.A. Care Health Plan", None),
-    (r"\bnetwork\s+health\b", "network-health", "Network Health", None),
+    # Deep-audited & notable regional/IDN/BCBS/Medicaid payers
+    (r"\bl\.?a\.?\s*care\b|\blocal\s+initiative\s+health\s+authority", "la-care-health-plan", "L.A. Care Health Plan", "la-care-health-plan"),
+    (r"\bnetwork\s+health\b", "network-health", "Network Health", "network-health"),
     (r"\bsummacare\b", "summacare", "SummaCare Inc.", None),
-    (r"\bblue\s+cross\s+of\s+idaho|\bbcbs\s+idaho", "bcbs-idaho", "Blue Cross of Idaho", None),
-    (r"\bblue\s+cross.*kansas\s+city|\bblue\s+kc\b", "blue-kc", "Blue Cross and Blue Shield of Kansas City", None),
-    (r"\bblue\s+cross.*kansas\b(?!\s+city)|\bbcbs\s+kansas\b(?!\s+city)", "bcbs-kansas", "Blue Cross and Blue Shield of Kansas", None),
-    (r"\bblue\s+cross.*nebraska|\bbcbs\s+nebraska", "bcbs-nebraska", "Blue Cross and Blue Shield of Nebraska", None),
-    (r"\bblue\s+cross.*north\s+dakota|\bnoridian\s+mutual|\bbcbs\s+north\s+dakota", "bcbs-north-dakota", "Blue Cross Blue Shield of North Dakota", None),
-    (r"\bblue\s+cross.*vermont|\bbcbs\s+vermont", "bcbs-vermont", "Blue Cross and Blue Shield of Vermont", None),
-    (r"\bblue\s+cross.*wyoming|\bbcbs\s+wyoming", "bcbs-wyoming", "Blue Cross Blue Shield of Wyoming", None),
-    (r"\bblue\s+cross.*rhode\s+island|\bbcbs\s+rhode\s+island", "bcbs-rhode-island", "Blue Cross & Blue Shield of Rhode Island", None),
-    (r"\bwellmark\b", "wellmark-bcbs", "Wellmark Inc. (BCBS IA/SD)", None),
-    (r"\bhawaii\s+medical\s+service|\bhmsa\b", "hmsa-bcbs-hawaii", "Hawaii Medical Service Association (HMSA)", None),
-    (r"\bmedica\s+(?:holding|health|insurance)|\bmedica\b(?!\s+healthcare\s+plans)", "medica-health-plans", "Medica Health Plans", None),
-    (r"\bcommunity\s+first\s+health\s+plans", "community-first-health-plans", "Community First Health Plans", None),
+    (r"\bblue\s+cross\s+of\s+idaho|\bbcbs\s+idaho", "bcbs-idaho", "Blue Cross of Idaho", "bcbs-idaho"),
+    (r"\bblue\s+cross.*kansas\b(?!\s+city)|\bbcbs\s+kansas\b(?!\s+city)", "bcbs-kansas", "Blue Cross and Blue Shield of Kansas", "bcbs-kansas"),
+    (r"\bblue\s+cross.*nebraska|\bbcbs\s+nebraska", "bcbs-nebraska", "Blue Cross and Blue Shield of Nebraska", "bcbs-nebraska"),
+    (r"\bblue\s+cross.*north\s+dakota|\bnoridian\s+mutual|\bbcbs\s+north\s+dakota", "bcbs-north-dakota", "Blue Cross Blue Shield of North Dakota", "bcbs-north-dakota"),
+    (r"\bblue\s+cross.*wyoming|\bbcbs\s+wyoming", "bcbs-wyoming", "Blue Cross Blue Shield of Wyoming", "bcbs-wyoming"),
+    (r"\bblue\s+cross.*rhode\s+island|\bbcbs\s*(?:ri|rhode\s+island)", "bcbs-rhode-island", "Blue Cross & Blue Shield of Rhode Island (BCBSRI)", "bcbs-rhode-island"),
+    (r"\bblue\s+cross.*mississippi|\bbcbs\s*ms\b|\bshared\s+health\s+mississippi|\bmississippi\s+true", "bcbs-mississippi", "Blue Cross & Blue Shield of Mississippi", "bcbs-mississippi"),
+    (r"\bhawaii\s+medical\s+service|\bhmsa\b", "hmsa-bcbs-hawaii", "Hawaii Medical Service Association (HMSA)", "hmsa-bcbs-hawaii"),
+    # UCare MN Medicaid & ACA books acquired by Medica (Oct 2026 / Jan 2027)
+    (r"\bmedica\s+(?:holding|health|insurance)|\bmedica\b(?!\s+healthcare\s+plans)|\bucare\b", "medica-health-plans", "Medica Health Plans", "medica-health-plans"),
+    (r"\bcommunity\s+first\s+health\s+plans", "community-first-health-plans", "Community First Health Plans", "community-first-health-plans"),
     (r"\bflorida\s+health\s+care\s+plan", "florida-health-care-plans", "Florida Health Care Plans", None),
-    (r"\btrillium\s+health\s+resources", "trillium-health-resources", "Trillium Health Resources", None),
-    (r"\bhealthfirst\b", "healthfirst-ny", "Healthfirst (NY)", None),
-    (r"\bmetroplus", "metroplus-health", "MetroPlus Health Plan", None),
-    (r"\bscan\s+group|\bscan\s+health", "scan-group", "SCAN Group (SCAN Health Plan)", None),
-    (r"\balignment\s+health", "alignment-healthcare", "Alignment Healthcare", None),
-    (r"\bclover\s+health", "clover-health", "Clover Health", None),
+    (r"\btrillium\s+health\s+resources", "trillium-health-resources", "Trillium Health Resources", "trillium-health-resources"),
+    (r"\bhealthfirst\b", "healthfirst-ny", "Healthfirst (NY)", "healthfirst-ny"),
+    (r"\bmetroplus", "metroplus-health", "MetroPlus Health Plan", "metroplus-health"),
+    (r"\bscan\s+group|\bscan\s+health", "scan-group", "SCAN Group (SCAN Health Plan)", "scan-group"),
+    (r"\balignment\s+health", "alignment-healthcare", "Alignment Healthcare", "alignment-healthcare"),
+    (r"\bclover\s+health", "clover-health", "Clover Health", "clover-health"),
     (r"\bzing\s+health", "zing-health", "Zing Health", None),
-    (r"\bshared\s+health\s+mississippi|\bmississippi\s+true", "bcbs-mississippi", "Blue Cross & Blue Shield of Mississippi", None),
-    (r"\barkansas\s+blue\s+cross|\busa\s+ble\s+mutual", "arkansas-bcbs", "Arkansas Blue Cross and Blue Shield", None),
     (r"\bmutual\s+of\s+omaha", "mutual-of-omaha", "Mutual of Omaha", None),
     (r"\bmedical\s+mutual\s+of\s+ohio", "medical-mutual-of-ohio", "Medical Mutual of Ohio", None),
-    (r"\bsentara\b|\boptima\s+health", "sentara-health-plans", "Sentara Health Plans", None),
-    (r"\bsutter\s+health", "sutter-health-plan", "Sutter Health Plan", None),
-    (r"\bsharp\s+health", "sharp-health-plan", "Sharp Health Plan", None),
+    (r"\bsentara\b|\boptima\s+health", "sentara-health-plans", "Sentara Health Plans", "sentara-health-plans"),
+    (r"\bsutter\s+health|\bsutter\s+valley\s+hospitals", "sutter-health-plan", "Sutter Health Plan", "sutter-health-plan"),
+    (r"\bsharp\s+health", "sharp-health-plan", "Sharp Health Plan", "sharp-health-plan"),
     (r"\bscripps\b", "scripps-health-plan", "Scripps Health Plan", None),
-    (r"\bcaloptima\b", "caloptima-health", "CalOptima Health", None),
-    (r"\binland\s+empire\s+health\s+plan|\biehp\b", "iehp", "Inland Empire Health Plan (IEHP)", None),
-    (r"\bsan\s+francisco\s+health\s+plan", "sfhp", "San Francisco Health Plan", None),
-    (r"\bcentral\s+california\s+alliance", "ccah", "Central California Alliance for Health", None),
-    (r"\bhealth\s+plan\s+of\s+san\s+mateo", "hpsm", "Health Plan of San Mateo", None),
-    (r"\balameda\s+alliance", "alameda-alliance", "Alameda Alliance for Health", None),
-    (r"\bpartnership\s+healthplan", "partnership-healthplan-ca", "Partnership HealthPlan of California", None),
-    (r"\bsanta\s+clara\s+family\s+health", "scfhp", "Santa Clara Family Health Plan", None),
-    (r"\bcommunity\s+health\s+group", "community-health-group-ca", "Community Health Group", None),
-    (r"\bhealth\s+plan\s+of\s+san\s+joaquin", "hpsj", "Health Plan of San Joaquin", None),
-    (r"\bkern\s+health\s+systems|\bkern\s+family\s+health", "kern-health-systems", "Kern Health Systems", None),
-    (r"\bgold\s+coast\s+health\s+plan", "gold-coast-health-plan", "Gold Coast Health Plan", None),
-    (r"\bcontra\s+costa\s+health\s+plan", "contra-costa-health-plan", "Contra Costa Health Plan", None),
-    (r"\bcencal\s+health", "cencal-health", "CenCal Health", None),
-    (r"\bmmm\s+holdings|\bmmm\s+healthcare", "mmm-holdings-pr", "MMM Holdings (Puerto Rico)", None),
-    (r"\btriple[-\s]*s\b", "triple-s-pr", "Triple-S Management (BCBS Puerto Rico)", None),
-    (r"\bmcs\s+(?:life|advantage|healthcare)|medical\s+card\s+system", "mcs-puerto-rico", "Medical Card System (MCS Puerto Rico)", None),
+    (r"\bcaloptima\b", "caloptima-health", "CalOptima Health", "caloptima-health"),
+    (r"\binland\s+empire\s+health\s+plan|\biehp\b", "iehp", "Inland Empire Health Plan (IEHP)", "iehp"),
+    (r"\bsan\s+francisco\s+health\s+plan", "sfhp", "San Francisco Health Plan", "sfhp"),
+    (r"\bcentral\s+california\s+alliance", "ccah", "Central California Alliance for Health", "ccah"),
+    (r"\bhealth\s+plan\s+of\s+san\s+mateo", "hpsm", "Health Plan of San Mateo", "hpsm"),
+    (r"\balameda\s+alliance", "alameda-alliance", "Alameda Alliance for Health", "alameda-alliance"),
+    (r"\bpartnership\s+healthplan", "partnership-healthplan-ca", "Partnership HealthPlan of California", "partnership-healthplan-ca"),
+    (r"\bsanta\s+clara\s+family\s+health", "scfhp", "Santa Clara Family Health Plan", "scfhp"),
+    (r"\bcommunity\s+health\s+group", "community-health-group-ca", "Community Health Group", "community-health-group-ca"),
+    (r"\bhealth\s+plan\s+of\s+san\s+joaquin", "hpsj", "Health Plan of San Joaquin", "hpsj"),
+    (r"\bkern\s+health\s+systems|\bkern\s+family\s+health", "kern-health-systems", "Kern Health Systems", "kern-health-systems"),
+    (r"\bgold\s+coast\s+health\s+plan", "gold-coast-health-plan", "Gold Coast Health Plan", "gold-coast-health-plan"),
+    (r"\bcontra\s+costa\s+health\s+plan", "contra-costa-health-plan", "Contra Costa Health Plan", "contra-costa-health-plan"),
+    (r"\bcencal\b", "cencal-health", "CenCal Health", "cencal-health"),
+    (r"\bmmm\s+holdings|\bmmm\s+healthcare|\bmmm\s+multi\s+health", "mmm-holdings-pr", "MMM Holdings (Puerto Rico)", None),
+    (r"\bmcs\s+(?:life|advantage|healthcare)|medical\s+card\s+system", "mcs-puerto-rico", "Medical Card System (MCS Puerto Rico)", "mcs-puerto-rico"),
     (r"\bplan\s+de\s+salud\s+menonita", "menonita-pr", "Plan de Salud Menonita", None),
-    (r"\bpresbyterian\s+healthcare\s+services", "presbyterian-nm", "Presbyterian Healthcare Services", None),
+    (r"\bpresbyterian\s+health", "presbyterian-nm", "Presbyterian Healthcare Services", "presbyterian-nm"),
+    (r"\bbanner\s+(?:–\s*)?university\s+family\s+care", "banner-university-family-care", "Banner – University Family Care", "banner-university-family-care"),
     (r"\bbanner\s+health", "banner-health", "Banner Health Plans", None),
-    (r"\bquartz\s+health", "quartz-health", "Quartz Health Solutions", None),
+    (r"\bquartz\s+health", "quartz-health", "Quartz Health Solutions", "quartz-health"),
     (r"\bdean\s+health|\bssm\s+health|\bwellfirst", "ssm-dean-health", "SSM Health / Dean Health Plan", None),
     (r"\bsecurity\s+health\s+plan|\bmarshfield\s+clinic", "security-health-plan", "Security Health Plan (Marshfield Clinic)", None),
     (r"\bmercycare\b", "mercycare-health", "MercyCare Health Plans", None),
-    (r"\bsanford\s+health\s+plan", "sanford-health-plan", "Sanford Health Plan", None),
+    (r"\bsanford\s+health\s+plan", "sanford-health-plan", "Sanford Health Plan", "sanford-health-plan"),
     (r"\bavera\s+health\s+plans", "avera-health-plans", "Avera Health Plans", None),
-    (r"\bfallon\s+(?:community\s+)?health", "fallon-health", "Fallon Health", None),
-    (r"\bmass\s+general\s+brigham\s+health|\ballways\s+health", "mgb-health-plan", "Mass General Brigham Health Plan", None),
-    (r"\bwellsense\b|\bboston\s+medical\s+center\s+health", "wellsense-health-plan", "WellSense Health Plan (BMCHP)", None),
-    (r"\bneighborhood\s+health\s+plan\s+of\s+rhode\s+island", "nhpri", "Neighborhood Health Plan of Rhode Island", None),
+    (r"\bmass\s+general\s+brigham\s+health|\ballways\s+health", "mgb-health-plan", "Mass General Brigham Health Plan", "mgb-health-plan"),
+    (r"\bwellsense\b|\bboston\s+medical\s+center\s+health", "wellsense-health-plan", "WellSense Health Plan (BMCHP)", "wellsense-health-plan"),
+    (r"\bneighborhood\s+health\s+plan\s+of\s+rhode\s+island", "nhpri", "Neighborhood Health Plan of Rhode Island", "nhpri"),
     (r"\bcommonwealth\s+care\s+alliance", "commonwealth-care-alliance", "Commonwealth Care Alliance", None),
     (r"\bhealthfirst\s+health\s+plans|\bhealth\s+first\s+health\s+plans", "health-first-fl", "Health First Health Plans (FL)", None),
     (r"\bcapital\s+health\s+plan", "capital-health-plan-fl", "Capital Health Plan (FL)", None),
     (r"\bavmed\b", "avmed", "AvMed Health Plans", None),
-    (r"\bcommunity\s+health\s+plan\s+of\s+washington|\bcommunity\s+health\s+network\s+of\s+washington", "chpw", "Community Health Plan of Washington", None),
+    (r"\bcommunity\s+health\s+plan\s+of\s+washington|\bcommunity\s+health\s+network\s+of\s+washington", "chpw", "Community Health Plan of Washington", "chpw"),
     (r"\bcoordinated\s+care\b", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
-    (r"\bpacificsource\b", "pacificsource", "PacificSource Health Plans", None),
+    (r"\bpacificsource\b", "pacificsource", "PacificSource Health Plans", "pacificsource"),
     (r"\bcareoregon\b", "careoregon", "CareOregon", None),
     (r"\bmoda\s+(?:health|partners)", "moda-health", "Moda Health", None),
     (r"\bprovidence\s+health\s+plan", "providence-health-plan", "Providence Health Plan", None),
-    (r"\bscott\s+and\s+white|\bbaylor\s+scott", "baylor-scott-white-hp", "Baylor Scott & White Health Plan", None),
-    (r"\bcommunity\s+health\s+choice", "community-health-choice-tx", "Community Health Choice (TX)", None),
-    (r"\bparkland\s+community\s+health", "parkland-community-hp", "Parkland Community Health Plan", None),
-    (r"\bdriscoll\s+health\s+plan", "driscoll-health-plan", "Driscoll Health Plan", None),
-    (r"\btexas\s+children'?s\s+health\s+plan", "texas-childrens-hp", "Texas Children's Health Plan", None),
-    (r"\bcook\s+children'?s\s+health\s+plan", "cook-childrens-hp", "Cook Children's Health Plan", None),
+    (r"\bscott\s+(?:and|&)\s+white|\bbaylor\s+scott", "baylor-scott-white-hp", "Baylor Scott & White Health Plan", None),
+    (r"\bcommunity\s+health\s+choice", "community-health-choice-tx", "Community Health Choice (TX)", "community-health-choice-tx"),
+    (r"\bparkland\s+community\s+health", "parkland-community-hp", "Parkland Community Health Plan", "parkland-community-hp"),
+    (r"\bdriscoll\b", "driscoll-health-plan", "Driscoll Health Plan", "driscoll-health-plan"),
+    (r"\btexas\s+children'?s\s+health\s+plan", "texas-childrens-hp", "Texas Children's Health Plan", "texas-childrens-hp"),
+    (r"\bcook\s+children'?s\s+health\s+(?:plan|care\s+system|system)", "cook-childrens-hp", "Cook Children's Health Plan", "cook-childrens-hp"),
     (r"\bel\s+paso\s+first\s+health", "el-paso-first-hp", "El Paso First Health Plans", None),
     (r"\bmemorial\s+hermann\s+health\s+plan", "memorial-hermann-hp", "Memorial Hermann Health Plan", None),
     (r"\bsendero\s+health\s+plans", "sendero-health-plans", "Sendero Health Plans", None),
     (r"\bfriday\s+health", "friday-health-plans", "Friday Health Plans", None),
     (r"\bdenver\s+health\s+medical\s+plan", "denver-health-mp", "Denver Health Medical Plan", None),
     (r"\brockymountain|\brocky\s+mountain\s+health", "unitedhealth-group", "UnitedHealth Group (UnitedHealthcare)", "uhc-optum"),
-    (r"\bmclaren\s+health\s+plan", "mclaren-health-plan", "McLaren Health Plan", None),
-    (r"\bhap\b|\bhealth\s+alliance\s+plan\s+of\s+michigan|\bhenry\s+ford\s+health", "hap-henry-ford", "Henry Ford Health / HAP", None),
+    (r"\bmclaren\s+health\s+plan", "mclaren-health-plan", "McLaren Health Plan", "mclaren-health-plan"),
+    (r"\bhap\b|\bhealth\s+alliance\s+plan\s+of\s+michigan|\bhenry\s+ford\s+health", "hap-henry-ford", "Henry Ford Health / HAP", "hap-henry-ford"),
     (r"\bmeridian\s+health\s+plan", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
     (r"\bparamount\s+(?:advantage|care|health)", "paramount-health-care", "Paramount Health Care", None),
     (r"\bmedical\s+mutual", "medical-mutual-of-ohio", "Medical Mutual of Ohio", None),
-    (r"\bucare\b", "ucare-mn", "UCare Minnesota", None),
-    (r"\bcountycare\b|\bcook\s+county\s+health", "countycare-il", "CountyCare (Cook County Health)", None),
+    (r"\bcountycare\b|\bcook\s+county\s+health", "countycare-il", "CountyCare (Cook County Health)", "countycare-il"),
     (r"\bhealth\s+alliance\s+medical\s+plans|\bcarle\s+health", "carle-health-alliance", "Carle Health / Health Alliance", None),
     (r"\biu\s+health\s+plans|\bindiana\s+university\s+health", "iu-health-plans", "Indiana University Health Plans", None),
-    (r"\bmdwise\b", "mdwise", "MDwise (McLaren)", None),
     (r"\bpassport\s+health\s+plan", "molina-healthcare", "Molina Healthcare Inc.", "molina"),
-    (r"\bmvp\s+health", "mvp-health-care", "MVP Health Care", None),
-    (r"\bindependent\s+health\b", "independent-health-ny", "Independent Health (NY)", None),
-    (r"\bcapital\s+district\s+physicians|\bcdphp\b", "cdphp", "CDPHP (Capital District Physicians' Health Plan)", None),
-    (r"\bvns\s+health|\bvisiting\s+nurse\s+service", "vns-health", "VNS Health", None),
+    (r"\bmvp\s+health", "mvp-health-care", "MVP Health Care", "mvp-health-care"),
+    (r"\bcapital\s+district\s+physician'?s?\s+health\s+plan|\bcdphp\b", "cdphp", "CDPHP (Capital District Physicians' Health Plan)", None),
+    (r"\bvns\s+(?:health|choice)|\bvnsny\b|\bvisiting\s+nurse\s+service", "vns-health", "VNS Health", "vns-health"),
     (r"\belderplan\b|\bmjhs\b", "elderplan-mjhs", "Elderplan / MJHS", None),
     (r"\bvillagecare\b", "villagecaremax", "VillageCareMAX", None),
     (r"\bmagellan\b", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
     (r"\bcarelon\b", "elevance-health", "Elevance Health (Anthem / Wellpoint)", "elevance-anthem"),
-    (r"\bamerihealth\b", "independence-health-group", "Independence Health Group (IBX / AmeriHealth)", "ibx"),
-    (r"\bjohns\s+hopkins\s+health\s+plans|\bpriority\s+partners", "johns-hopkins-hp", "Johns Hopkins Health Plans", None),
-    (r"\bmedstar\s+family\s+choice", "medstar-family-choice", "MedStar Family Choice", None),
-    (r"\bvirginia\s+premier", "sentara-health-plans", "Sentara Health Plans", None),
+    (r"\bamerihealth\b", "independence-health-group", "Independence Health Group (IBX)", "ibx"),
+    (r"\bjohns\s+hopkins\s+health\s+plans|\bpriority\s+partners", "johns-hopkins-hp", "Johns Hopkins Health Plans", "johns-hopkins-hp"),
+    (r"\bmedstar\s+family\s+choice", "medstar-family-choice", "MedStar Family Choice", "medstar-family-choice"),
+    (r"\bhealth\s+partners\s+plan|\bjefferson\s+health\s+plans", "health-partners-plan", "Jefferson Health Plans (Health Partners)", "health-partners-plan"),
+    (r"\bmaryland\s+physicians\s+care|\bmaryland\s+care\b", "maryland-care", "Maryland Physicians Care", "maryland-care"),
+    (r"\bcommunity\s+behavioral\s+health\b", "community-behavioral-health", "Community Behavioral Health (CBH Philly)", "community-behavioral-health"),
+    (r"\bhealth\s*share\s+of\s+oregon", "healthshare-of-oregon", "Health Share of Oregon", "healthshare-of-oregon"),
+    (r"\bvirginia\s+premier", "sentara-health-plans", "Sentara Health Plans", "sentara-health-plans"),
     (r"\bmartin'?s\s+point\s+health", "martins-point-hc", "Martin's Point Health Care", None),
     (r"\btufts\s+health", "point32health", "Point32Health (Harvard Pilgrim / Tufts)", "point32health"),
-    (r"\bnhp\b|\bneighborhood\s+health\s+plan\s+of\s+ri", "nhpri", "Neighborhood Health Plan of Rhode Island", None),
+    (r"\bnhp\b|\bneighborhood\s+health\s+plan\s+of\s+ri", "nhpri", "Neighborhood Health Plan of Rhode Island", "nhpri"),
     (r"\baloha\s*care\b", "alohacare", "AlohaCare", None),
     (r"\bohana\s+health", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
     (r"\bhealth\s+plan\s+of\s+nevada", "unitedhealth-group", "UnitedHealth Group (UnitedHealthcare)", "uhc-optum"),
@@ -269,6 +282,10 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bcobalt\b", "cobalt-health", "Cobalt", None),
     (r"\bemergient\b", "emergient", "Emergient", None),
     (r"\bhealth\s+management\s+administrators", "health-management-administrators", "Health Management Administrators", None),
+]
+
+COMPILED_SUBSIDIARY_RULES = [
+    (re.compile(pat, re.I), slug, name, pid) for pat, slug, name, pid in SUBSIDIARY_OVERRIDE_RULES
 ]
 
 COMPILED_PARENT_RULES = [
@@ -306,6 +323,18 @@ def normalize_parent_org(raw_name: str, fallback_name: str = "") -> tuple[str, s
     clean_disp = re.sub(r",\s*(Inc\.?|LLC|L\.L\.C\.|Corp\.?)$", "", clean_disp, flags=re.I).strip()
     slug = _slugify(clean_disp)
     return (slug, clean_disp, None)
+
+
+def match_subsidiary_override(*candidates: str) -> tuple[str, str, str | None] | None:
+    """Match distinct operating plans (HealthSpring, AmeriHealth Caritas, Triple-S, Wellmark, etc.) before parent org."""
+    for raw in candidates:
+        s = (raw or "").strip()
+        if not s:
+            continue
+        for rx, slug, cname, pid in COMPILED_SUBSIDIARY_RULES:
+            if rx.search(s):
+                return (slug, cname, pid)
+    return None
 
 
 def _parse_int(val: Any) -> int:
@@ -368,6 +397,7 @@ def _ensure_org(
             "matched_payer_id": matched_payer_id,
             "audit_tier": "deep_audited" if matched_payer_id else "registry_tracked",
             "programs": set(),
+            "deep_lobs": set(),
             "states": set(),
             "ma_enrollment": 0,
             "ma_contracts": set(),
@@ -454,12 +484,15 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
 
     orgs: dict[str, dict[str, Any]] = {}
 
-    # Seed all 40 deep-audited payers first so every single audited plan is guaranteed in the universe
+    # Seed all deep-audited payers first (matching display_name before corporate parent so distinct operating plans
+    # like Triple-S, HealthSpring, Blue KC, AmeriHealth Caritas, Independent Health, Geisinger, and Fallon never collide)
     deep_payers = load_payers()
     epa_cfg = json.loads((CONFIG_DIR / "epa_disclosures.json").read_text(encoding="utf-8")).get("payers", {})
     for p in deep_payers:
-        slug, cname, pid = normalize_parent_org(p.parent_org, p.display_name)
+        slug, cname, pid = normalize_parent_org(p.display_name, p.parent_org)
         entry = _ensure_org(orgs, slug, cname, p.payer_id)
+        for lob in p.lines_of_business:
+            entry["deep_lobs"].add(lob)
         epa_rec = epa_cfg.get(p.payer_id, {})
         for st in epa_rec.get("states") or []:
             if st != "NATIONAL" and len(st) == 2:
@@ -490,7 +523,11 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                 parent_raw = (row.get("Parent Organization") or "").strip()
                 mkt_raw = (row.get("Organization Marketing Name") or "").strip()
                 org_raw = (row.get("Organization Name") or mkt_raw).strip()
-                slug, cname, pid = normalize_parent_org(parent_raw, org_raw)
+                sub_match = match_subsidiary_override(mkt_raw, org_raw)
+                if sub_match:
+                    slug, cname, pid = sub_match
+                else:
+                    slug, cname, pid = normalize_parent_org(parent_raw, org_raw)
                 if not slug:
                     continue
                 entry = _ensure_org(orgs, slug, cname, pid)
@@ -527,23 +564,36 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         plan_raw = (row.get("Plan Name") or "").strip()
         program_raw = (row.get("Program Name") or "").strip()
         total_enr = _parse_int(row.get("Total Enrollment"))
-        # Skip non-MCO dental, NEMT transportation, pharmacy/PBM carveouts, and PCCM programs
+        # Skip non-MCO dental, NEMT transportation, pharmacy/PBM carveouts, PCCM programs, and closed MDwise (Jan 1, 2026)
         prog_l = program_raw.lower()
         plan_l = plan_raw.lower()
         parent_l = parent_raw.lower()
         if any(skip in prog_l for skip in ("dental", "transport", "pccm", "non-emergency", "pharmacy", "pbm")) or any(
-            skip in plan_l for skip in ("dentaquest", "mcna dental", "liberty dental", "delta dental", "mtm ", "modivcare", "logisticare", "optumrx", "magellan rx", "express scripts", "caremark")
+            skip in plan_l for skip in ("dentaquest", "mcna dental", "liberty dental", "delta dental", "mtm ", "modivcare", "logisticare", "optumrx", "magellan rx", "express scripts", "caremark", "mdwise")
         ) or any(
-            skip in parent_l for skip in ("optumrx", "dentaquest", "delta dental", "modivcare", "oklahoma health care authority")
+            skip in parent_l for skip in ("optumrx", "dentaquest", "delta dental", "modivcare", "oklahoma health care authority", "mdwise")
         ):
             continue
         if not parent_raw and not plan_raw:
             continue
         if total_enr < 1000 and not parent_raw:
             continue
-        # "Blue Cross Blue Shield Association" is a national federation, not an operating health plan; resolve via Plan Name
-        effective_parent = "" if "blue cross blue shield association" in parent_l else parent_raw
-        slug, cname, pid = normalize_parent_org(effective_parent, plan_raw)
+        # Operating-plan routing for Medicaid Table 4:
+        # - Washington "Community Health Plan" is Community Health Plan of Washington (CHPW)
+        # - Medicaid MCO rows with "AmeriHealth" / "Keystone First" / "PerformCare" / PA parent "Vista" belong to AmeriHealth Caritas
+        # - Distinct subsidiaries (HealthSpring, Triple-S, CenCal, Driscoll, etc.) match plan_raw before parent_raw
+        # - "Blue Cross Blue Shield Association" is a national federation; resolve via Plan Name
+        if st_abbr == "WA" and plan_l == "community health plan":
+            slug, cname, pid = ("chpw", "Community Health Plan of Washington", "chpw")
+        elif "amerihealth" in plan_l or "amerihealth" in parent_l or "keystone first" in plan_l or "performcare" in parent_l or "performcare" in plan_l:
+            slug, cname, pid = ("amerihealth-caritas", "AmeriHealth Caritas", "amerihealth-caritas")
+        else:
+            sub_match = match_subsidiary_override(plan_raw)
+            if sub_match:
+                slug, cname, pid = sub_match
+            else:
+                effective_parent = "" if any(x in parent_l for x in ("blue cross blue shield association", "vista")) else parent_raw
+                slug, cname, pid = normalize_parent_org(effective_parent, plan_raw)
         if not slug:
             continue
         # Exclude pure state-administered PCCM rows when they duplicate FFS agency
@@ -571,6 +621,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
     state_i = h_idx.get("state", 0)
     issuer_i = h_idx.get("issuer id", 1)
     url_i = h_idx.get("url submitted", 2)
+    email_i = h_idx.get("tech poc email", 3)
 
     # Stand-alone dental plan (SADP) domains excluded from CMS-0057-F medical PA mandate
     sadp_rx = re.compile(
@@ -579,14 +630,13 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         re.I,
     )
 
-    # Map known QHP URL domains to parent orgs cleanly
+    # Map known QHP URL domains & Tech POC email domains to parent orgs cleanly
     qhp_domain_hints: list[tuple[str, str]] = [
         (r"uhc|unitedhealth|optum", "UnitedHealth Group"),
         (r"aetna|cvs", "CVS Health"),
         (r"anthem|elevance|wellpoint|amerigroup", "Elevance Health"),
         (r"ambetter|centene|wellcare|sunshine|peachstate|superiorhealth|buckeye|silversummit|coordinatedcare|mhsindiana|healthnet", "Centene Corporation"),
         (r"molina", "Molina Healthcare"),
-        (r"cigna", "The Cigna Group"),
         (r"humana", "Humana Inc."),
         (r"hcsc|bcbsil|bcbstx|bcbsok|bcbsnm|bcbsmt", "Health Care Service Corporation"),
         (r"floridablue|bcbsfl|guidewell", "GuideWell Mutual Holding Corporation"),
@@ -601,11 +651,12 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         (r"bluekc", "Blue Cross and Blue Shield of Kansas City"),
         (r"nebraskablue|bcbsne", "Blue Cross and Blue Shield of Nebraska"),
         (r"bcbsnd", "Blue Cross Blue Shield of North Dakota"),
-        (r"bcbswy", "Blue Cross Blue Shield of Wyoming"),
+        (r"bcbswy|11269-wy|wy_json_notification", "Blue Cross Blue Shield of Wyoming"),
         (r"wellmark", "Wellmark Inc."),
-        (r"arkansasbluecross|arkansasoctave", "Arkansas Blue Cross and Blue Shield"),
+        (r"arkansasbluecross|arkansasoctave|arkbluecross", "Arkansas Blue Cross and Blue Shield"),
         (r"bcbsms", "Blue Cross & Blue Shield of Mississippi"),
         (r"highmark", "Highmark Health"),
+        (r"amerihealthcaritas|firstchoicenext", "AmeriHealth Caritas"),
         (r"ibx\.com|amerihealth", "Independence Health Group"),
         (r"carefirst", "CareFirst Inc."),
         (r"horizonblue", "Horizon BCBS of New Jersey"),
@@ -624,7 +675,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         (r"commongroundhealthcare", "Common Ground Healthcare Cooperative"),
         (r"ghcscw", "Group Health Cooperative of South Central Wisconsin"),
         (r"chorushealthplans", "Chorus Community Health Plans"),
-        (r"christushealthplan", "CHRISTUS Health Plan"),
+        (r"christushealth", "CHRISTUS Health Plan"),
         (r"bswhealth|swhp", "Baylor Scott & White Health Plan"),
         (r"communityhealthchoice", "Community Health Choice"),
         (r"senderohealth", "Sendero Health Plans"),
@@ -656,13 +707,18 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         st = str(row[state_i] or "").strip().upper()
         issuer_id = str(row[issuer_i] or "").strip()
         mr_url = str(row[url_i] or "").strip()
+        tech_email = str(row[email_i] or "").strip() if len(row) > email_i else ""
         if not issuer_id or not mr_url or not mr_url.lower().startswith("http"):
             continue
-        if sadp_rx.search(mr_url):
+        match_haystack = f"{mr_url} {tech_email}"
+        if sadp_rx.search(match_haystack):
+            continue
+        # Skip Cigna QHP rows — Cigna Healthcare formally withdrew from all ACA Marketplaces effective Jan 1, 2027
+        if re.search(r"\bcigna\b", match_haystack, re.I):
             continue
         matched_hint = None
         for rx, hint in qhp_compiled:
-            if rx.search(mr_url):
+            if rx.search(match_haystack):
                 matched_hint = hint
                 break
         if matched_hint:
@@ -842,6 +898,24 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             seen_al.add(k)
             clean_aliases.append(al)
 
+        # Clear enrollment basis so 0 MA+MCO enrollment on QHP-only / 2027 MA entrants is never misleading
+        deep_lobs = o.get("deep_lobs") or set()
+        has_any_qhp = has_qhp or ("ACA QHP" in deep_lobs)
+        if o["ma_enrollment"] > 0 and o["medicaid_mco_enrollment"] > 0:
+            enr_basis = "MA + Medicaid MCO (QHP excl.)" if has_any_qhp else "MA + Medicaid MCO"
+        elif o["ma_enrollment"] > 0:
+            enr_basis = "MA only (QHP excl.)" if has_any_qhp else "MA only"
+        elif o["medicaid_mco_enrollment"] > 0:
+            enr_basis = "Medicaid MCO only (QHP excl.)" if has_any_qhp else "Medicaid MCO only"
+        elif is_ffs:
+            enr_basis = "State Medicaid FFS (not in MA/MCO count)"
+        elif has_any_qhp and "Medicare Advantage" in deep_lobs:
+            enr_basis = "ACA QHP / 2027 MA (unreported in MA/MCO)"
+        elif has_any_qhp:
+            enr_basis = "ACA QHP only (unreported in MA/MCO)"
+        else:
+            enr_basis = "Unreported in CMS MA / Medicaid MCO"
+
         rec = {
             "org_id": o["org_id"],
             "parent_org": o["parent_org"],
@@ -853,6 +927,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             "plan_aliases": clean_aliases[:30],
             "total_plan_aliases": len(clean_aliases),
             "regulated_enrollment": total_enr,
+            "enrollment_basis": enr_basis,
             "ma_enrollment": o["ma_enrollment"],
             "medicaid_mco_enrollment": o["medicaid_mco_enrollment"],
             "ma_contract_count": len(o["ma_contracts"]),
@@ -987,6 +1062,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             "states_json": json.dumps(r["states"]),
             "state_count": r["state_count"],
             "regulated_enrollment": r["regulated_enrollment"],
+            "enrollment_basis": r["enrollment_basis"],
             "ma_enrollment": r["ma_enrollment"],
             "medicaid_mco_enrollment": r["medicaid_mco_enrollment"],
             "ma_contract_count": r["ma_contract_count"],

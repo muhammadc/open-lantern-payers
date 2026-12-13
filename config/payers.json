@@ -3,7 +3,7 @@
     "payer_id": "uhc-optum",
     "display_name": "UnitedHealthcare (Optum)",
     "parent_org": "UnitedHealth Group",
-    "segment": "National Diversified / MA",
+    "segment": "National Diversified",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -27,7 +27,7 @@
     "payer_id": "humana",
     "display_name": "Humana",
     "parent_org": "Humana Inc.",
-    "segment": "National Diversified / MA",
+    "segment": "National Diversified",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -48,34 +48,10 @@
     "access_notes": "Public unauthenticated FHIR R4 server; PractitionerRole references use absolute Location URLs so Location?_revinclude=PractitionerRole:location is used for bounded ZIP pulls."
   },
   {
-    "payer_id": "cigna",
-    "display_name": "Cigna Healthcare",
-    "parent_org": "The Cigna Group",
-    "segment": "National Diversified / MA",
-    "lines_of_business": [
-      "Medicare Advantage",
-      "ACA QHP",
-      "Commercial"
-    ],
-    "developer_portal_url": "https://developer.cigna.com/docs/service-apis/provider-directory/docs",
-    "plannet_base_url": "https://fhir.cigna.com/ProviderDirectory/v1",
-    "bulk_publish_url": null,
-    "smoke_query": "/Location?address-postalcode=33136&_count=2",
-    "query_strategy": "per-location",
-    "supports_include": false,
-    "bare_location_ids": true,
-    "accept_header": "application/fhir+json",
-    "metadata_format_param": null,
-    "pause_ms": 150,
-    "page_size": 50,
-    "serves_florida_testbed": true,
-    "access_notes": "Public unauthenticated FHIR R4 Plan-Net API; requires Accept: application/fhir+json (rejects _format=json with 406) and bare Location IDs for PractitionerRole?location=<id>."
-  },
-  {
     "payer_id": "centene",
     "display_name": "Centene (Ambetter / WellCare / Sunshine)",
     "parent_org": "Centene Corporation",
-    "segment": "National Diversified / MA",
+    "segment": "National Diversified",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -99,7 +75,7 @@
     "payer_id": "aetna",
     "display_name": "Aetna (CVS Health)",
     "parent_org": "CVS Health",
-    "segment": "National Diversified / MA",
+    "segment": "National Diversified",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -124,7 +100,7 @@
     "payer_id": "elevance-anthem",
     "display_name": "Elevance Health (Anthem)",
     "parent_org": "Elevance Health",
-    "segment": "National Diversified / MA",
+    "segment": "National Diversified",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -149,7 +125,7 @@
     "payer_id": "hcsc",
     "display_name": "HCSC (BCBS IL / TX / OK / NM / MT)",
     "parent_org": "Health Care Service Corporation",
-    "segment": "National Diversified / MA",
+    "segment": "National Diversified",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -174,7 +150,7 @@
     "payer_id": "florida-blue",
     "display_name": "Florida Blue (BCBS FL)",
     "parent_org": "GuideWell Mutual Holding Corporation",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "ACA QHP",
@@ -198,7 +174,7 @@
     "payer_id": "bcbs-nc",
     "display_name": "Blue Cross NC",
     "parent_org": "Blue Cross and Blue Shield of North Carolina",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -223,7 +199,7 @@
     "payer_id": "bcbs-mn",
     "display_name": "Blue Cross and Blue Shield of Minnesota",
     "parent_org": "Stella Health / BCBS Minnesota",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -247,7 +223,7 @@
     "payer_id": "bcbs-mi",
     "display_name": "Blue Cross Blue Shield of Michigan",
     "parent_org": "Blue Cross Blue Shield of Michigan",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -272,7 +248,7 @@
     "payer_id": "ibx",
     "display_name": "Independence Blue Cross (IBX)",
     "parent_org": "Independence Health Group",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -297,7 +273,7 @@
     "payer_id": "capital-bc",
     "display_name": "Capital Blue Cross",
     "parent_org": "Capital Blue Cross",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "ACA QHP",
@@ -321,7 +297,7 @@
     "payer_id": "highmark",
     "display_name": "Highmark Health (BCBS PA / DE / WV / NY)",
     "parent_org": "Highmark Health",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -346,7 +322,7 @@
     "payer_id": "carefirst",
     "display_name": "CareFirst BlueCross BlueShield",
     "parent_org": "CareFirst Inc.",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -371,7 +347,7 @@
     "payer_id": "blue-shield-ca",
     "display_name": "Blue Shield of California",
     "parent_org": "California Physicians' Service",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -396,7 +372,7 @@
     "payer_id": "kaiser-permanente",
     "display_name": "Kaiser Permanente",
     "parent_org": "Kaiser Foundation Health Plan",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -421,7 +397,7 @@
     "payer_id": "molina",
     "display_name": "Molina Healthcare",
     "parent_org": "Molina Healthcare Inc.",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "National Diversified",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -445,7 +421,7 @@
     "payer_id": "caresource",
     "display_name": "CareSource",
     "parent_org": "CareSource Management Group",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid",
       "Medicare Advantage",
@@ -469,7 +445,7 @@
     "payer_id": "devoted-health",
     "display_name": "Devoted Health",
     "parent_org": "Devoted Health Inc.",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicare Advantage"
     ],
@@ -491,7 +467,7 @@
     "payer_id": "christus-health-plan",
     "display_name": "CHRISTUS Health Plan",
     "parent_org": "CHRISTUS Health",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "Medicare Advantage",
       "ACA QHP",
@@ -515,8 +491,9 @@
     "payer_id": "st-lukes-health-plan",
     "display_name": "St. Luke's Health Plan",
     "parent_org": "St. Luke's Health System",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
+      "ACA QHP",
       "Medicare Advantage",
       "Commercial"
     ],
@@ -538,7 +515,7 @@
     "payer_id": "upmc-health-plan",
     "display_name": "UPMC Health Plan",
     "parent_org": "University of Pittsburgh Medical Center",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
@@ -563,7 +540,7 @@
     "payer_id": "oscar-health",
     "display_name": "Oscar Health",
     "parent_org": "Oscar Health Inc.",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "ACA QHP",
       "Commercial"
@@ -586,7 +563,7 @@
     "payer_id": "premera-bc",
     "display_name": "Premera Blue Cross",
     "parent_org": "Premera Blue Cross",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Commercial",
@@ -603,7 +580,7 @@
     "payer_id": "bcbs-al",
     "display_name": "Blue Cross and Blue Shield of Alabama",
     "parent_org": "Blue Cross and Blue Shield of Alabama",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Commercial",
@@ -619,8 +596,8 @@
   {
     "payer_id": "excellus-bcbs",
     "display_name": "Excellus BlueCross BlueShield",
-    "parent_org": "Lifetime Healthcare Companies",
-    "segment": "Major BCBS & Regional",
+    "parent_org": "The Lifetime Healthcare Companies",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid MCO",
@@ -632,13 +609,13 @@
     "bulk_publish_url": null,
     "smoke_query": "/Location?address-postalcode=14604&_count=2",
     "county_adapter": null,
-    "access_notes": "Public Plan-Net R4 endpoint serving Upstate NY; requires a search parameter on /Location."
+    "access_notes": "Public Plan-Net R4 endpoint serving Upstate NY; requires a search parameter on /Location. Lifetime Healthcare Companies also affiliated with CDPHP (separate HealthSparq FHIR endpoint)."
   },
   {
     "payer_id": "healthpartners",
     "display_name": "HealthPartners",
     "parent_org": "HealthPartners",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid MCO",
@@ -656,7 +633,7 @@
     "payer_id": "bcbs-sc",
     "display_name": "BlueCross BlueShield of South Carolina",
     "parent_org": "BlueCross BlueShield of South Carolina",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Commercial",
@@ -673,7 +650,7 @@
     "payer_id": "bcbs-la",
     "display_name": "Louisiana Blue (BCBS LA)",
     "parent_org": "Blue Cross and Blue Shield of Louisiana",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Commercial",
@@ -690,7 +667,7 @@
     "payer_id": "bcbs-ma",
     "display_name": "Blue Cross Blue Shield of Massachusetts",
     "parent_org": "Blue Cross Blue Shield of Massachusetts",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Commercial",
@@ -707,7 +684,7 @@
     "payer_id": "horizon-bcbsnj",
     "display_name": "Horizon Blue Cross Blue Shield of New Jersey",
     "parent_org": "Horizon Healthcare Services (Braven Health)",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid MCO",
@@ -725,7 +702,7 @@
     "payer_id": "bcbs-tn",
     "display_name": "BlueCross BlueShield of Tennessee",
     "parent_org": "BlueCross BlueShield of Tennessee",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid MCO (BlueCare)",
@@ -743,7 +720,7 @@
     "payer_id": "regence",
     "display_name": "Regence BlueCross BlueShield (Cambia)",
     "parent_org": "Cambia Health Solutions",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Commercial",
@@ -760,7 +737,7 @@
     "payer_id": "bcbs-az",
     "display_name": "Blue Cross Blue Shield of Arizona (AZ Blue)",
     "parent_org": "Blue Cross Blue Shield of Arizona",
-    "segment": "Major BCBS & Regional",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid MCO",
@@ -778,7 +755,7 @@
     "payer_id": "selecthealth",
     "display_name": "Select Health (Intermountain Health)",
     "parent_org": "Intermountain Health",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid MCO",
@@ -796,7 +773,7 @@
     "payer_id": "priority-health",
     "display_name": "Priority Health (Corewell Health)",
     "parent_org": "Corewell Health",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid MCO",
@@ -813,8 +790,8 @@
   {
     "payer_id": "geisinger",
     "display_name": "Geisinger Health Plan",
-    "parent_org": "Geisinger / Risant Health",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "parent_org": "Risant Health (Kaiser Foundation)",
+    "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid MCO",
@@ -832,7 +809,7 @@
     "payer_id": "emblemhealth",
     "display_name": "EmblemHealth",
     "parent_org": "EmblemHealth (GHI / HIP)",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid MCO",
@@ -850,7 +827,7 @@
     "payer_id": "point32health",
     "display_name": "Point32Health (Harvard Pilgrim / Tufts)",
     "parent_org": "Point32Health",
-    "segment": "Medicaid MCO / Integrated / Digital-Native",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid MCO",
@@ -868,7 +845,7 @@
     "payer_id": "hmsa-bcbs-hawaii",
     "display_name": "HMSA (BCBS of Hawaii)",
     "parent_org": "Hawaii Medical Service Association (HMSA)",
-    "segment": "Regional Blues",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "FFM QHP",
       "Medicaid MCO",
@@ -892,8 +869,8 @@
   {
     "payer_id": "triple-s-pr",
     "display_name": "Triple-S Salud (BCBS Puerto Rico)",
-    "parent_org": "Triple-S Management (BCBS Puerto Rico)",
-    "segment": "Regional Blues",
+    "parent_org": "GuideWell Mutual Holding Corporation",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicaid MCO",
       "Commercial"
@@ -910,13 +887,13 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Subsidiary of GuideWell Mutual Holding Corporation (acquired Feb 2022); tracked separately for Puerto Rico Triple-S Salud FHIR/interoperability endpoints."
   },
   {
     "payer_id": "wellmark-bcbs",
     "display_name": "Wellmark Blue Cross and Blue Shield",
     "parent_org": "Wellmark Inc. (BCBS IA/SD)",
-    "segment": "Regional Blues",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "FFM QHP",
       "Commercial"
@@ -939,7 +916,7 @@
     "payer_id": "arkansas-bcbs",
     "display_name": "Arkansas Blue Cross and Blue Shield",
     "parent_org": "Arkansas Blue Cross and Blue Shield",
-    "segment": "Regional Blues",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "FFM QHP",
       "Commercial"
@@ -962,7 +939,7 @@
     "payer_id": "bcbs-idaho",
     "display_name": "Blue Cross of Idaho",
     "parent_org": "Blue Cross of Idaho",
-    "segment": "Regional Blues",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage",
@@ -986,7 +963,7 @@
     "payer_id": "bcbs-nebraska",
     "display_name": "Blue Cross and Blue Shield of Nebraska",
     "parent_org": "Blue Cross and Blue Shield of Nebraska",
-    "segment": "Regional Blues",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "FFM QHP",
       "Medicare Advantage",
@@ -1010,7 +987,7 @@
     "payer_id": "bcbs-north-dakota",
     "display_name": "Blue Cross Blue Shield of North Dakota",
     "parent_org": "Blue Cross Blue Shield of North Dakota",
-    "segment": "Regional Blues",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicaid MCO",
       "Commercial"
@@ -1033,7 +1010,7 @@
     "payer_id": "bcbs-kansas",
     "display_name": "Blue Cross and Blue Shield of Kansas",
     "parent_org": "Blue Cross and Blue Shield of Kansas",
-    "segment": "Regional Blues",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "FFM QHP",
       "Medicare Advantage",
@@ -1057,9 +1034,10 @@
     "payer_id": "bcbs-vermont",
     "display_name": "Blue Cross and Blue Shield of Vermont",
     "parent_org": "Blue Cross and Blue Shield of Vermont",
-    "segment": "Regional Blues",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
-      "Medicaid MCO",
+      "ACA QHP",
+      "Medicare Advantage",
       "Commercial"
     ],
     "developer_portal_url": "https://www.bluecrossvt.org/interoperability",
@@ -1080,9 +1058,9 @@
     "payer_id": "bcbs-wyoming",
     "display_name": "Blue Cross Blue Shield of Wyoming",
     "parent_org": "Blue Cross Blue Shield of Wyoming",
-    "segment": "Regional Blues",
+    "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
-      "Medicaid MCO",
+      "ACA QHP",
       "Commercial"
     ],
     "developer_portal_url": "https://www.bcbswy.com/interoperability/",
@@ -1103,7 +1081,7 @@
     "payer_id": "la-care-health-plan",
     "display_name": "L.A. Care Health Plan",
     "parent_org": "L.A. Care Health Plan",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1126,7 +1104,7 @@
     "payer_id": "iehp",
     "display_name": "Inland Empire Health Plan (IEHP)",
     "parent_org": "Inland Empire Health Plan (IEHP)",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1149,7 +1127,7 @@
     "payer_id": "partnership-healthplan-ca",
     "display_name": "Partnership HealthPlan of California",
     "parent_org": "Partnership HealthPlan of California",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1171,7 +1149,7 @@
     "payer_id": "caloptima-health",
     "display_name": "CalOptima Health",
     "parent_org": "CalOptima Health",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1193,7 +1171,7 @@
     "payer_id": "scan-group",
     "display_name": "SCAN Health Plan",
     "parent_org": "SCAN Group (SCAN Health Plan)",
-    "segment": "Medicare Advantage",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1216,7 +1194,7 @@
     "payer_id": "community-health-group-ca",
     "display_name": "Community Health Group",
     "parent_org": "Community Health Group",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1239,7 +1217,7 @@
     "payer_id": "hpsj",
     "display_name": "Health Plan of San Joaquin (HPSJ)",
     "parent_org": "Health Plan of San Joaquin",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1261,7 +1239,7 @@
     "payer_id": "kern-health-systems",
     "display_name": "Kern Health Systems (Kern Family)",
     "parent_org": "Kern Health Systems",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1284,7 +1262,7 @@
     "payer_id": "alameda-alliance",
     "display_name": "Alameda Alliance for Health",
     "parent_org": "Alameda Alliance for Health",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1307,7 +1285,7 @@
     "payer_id": "ccah",
     "display_name": "Central California Alliance for Health",
     "parent_org": "Central California Alliance for Health",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1329,7 +1307,7 @@
     "payer_id": "scfhp",
     "display_name": "Santa Clara Family Health Plan (SCFHP)",
     "parent_org": "Santa Clara Family Health Plan",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1351,7 +1329,7 @@
     "payer_id": "contra-costa-health-plan",
     "display_name": "Contra Costa Health Plan",
     "parent_org": "Contra Costa Health Plan",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1374,7 +1352,7 @@
     "payer_id": "gold-coast-health-plan",
     "display_name": "Gold Coast Health Plan",
     "parent_org": "Gold Coast Health Plan",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1396,7 +1374,7 @@
     "payer_id": "sfhp",
     "display_name": "San Francisco Health Plan (SFHP)",
     "parent_org": "San Francisco Health Plan",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1418,8 +1396,8 @@
   {
     "payer_id": "cencal-health",
     "display_name": "CenCal Health",
-    "parent_org": "CenCal - Santa Barbara",
-    "segment": "Medicaid / Public Plan",
+    "parent_org": "CenCal Health",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1441,7 +1419,7 @@
     "payer_id": "hpsm",
     "display_name": "Health Plan of San Mateo (HPSM)",
     "parent_org": "Health Plan of San Mateo",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1464,7 +1442,7 @@
     "payer_id": "healthfirst-ny",
     "display_name": "Healthfirst",
     "parent_org": "Healthfirst (NY)",
-    "segment": "Regional / Medicaid MCO",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1510,7 +1488,7 @@
     "payer_id": "wellsense-health-plan",
     "display_name": "WellSense Health Plan",
     "parent_org": "WellSense Health Plan (BMCHP)",
-    "segment": "Regional / Medicaid MCO",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "FFM QHP",
       "Medicaid MCO",
@@ -1534,7 +1512,7 @@
     "payer_id": "mcs-puerto-rico",
     "display_name": "MCS Healthcare (Puerto Rico)",
     "parent_org": "Medical Card System (MCS Puerto Rico)",
-    "segment": "Regional / Medicaid MCO",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1557,7 +1535,7 @@
     "payer_id": "metroplus-health",
     "display_name": "MetroPlusHealth",
     "parent_org": "MetroPlus Health Plan",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1580,7 +1558,7 @@
     "payer_id": "healthshare-of-oregon",
     "display_name": "Health Share of Oregon",
     "parent_org": "HealthShare of Oregon",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1625,7 +1603,7 @@
     "payer_id": "countycare-il",
     "display_name": "CountyCare Health Plan",
     "parent_org": "CountyCare (Cook County Health)",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1691,56 +1669,12 @@
     "payer_id": "pacificsource",
     "display_name": "PacificSource Health Plans",
     "parent_org": "PacificSource Health Plans",
-    "segment": "Regional / Nonprofit",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
     ],
     "developer_portal_url": "https://pacificsource.com/resources/interoperability-and-transparency/interoperability-resources",
-    "plannet_base_url": null,
-    "bulk_publish_url": null,
-    "smoke_query": null,
-    "query_strategy": "chain",
-    "supports_include": false,
-    "bare_location_ids": false,
-    "accept_header": "application/fhir+json",
-    "metadata_format_param": null,
-    "pause_ms": 200,
-    "page_size": 50,
-    "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
-  },
-  {
-    "payer_id": "ucare-mn",
-    "display_name": "UCare",
-    "parent_org": "UCare Minnesota",
-    "segment": "Regional / Nonprofit",
-    "lines_of_business": [
-      "Medicaid MCO"
-    ],
-    "developer_portal_url": "https://www.ucare.org/",
-    "plannet_base_url": null,
-    "bulk_publish_url": null,
-    "smoke_query": null,
-    "query_strategy": "chain",
-    "supports_include": false,
-    "bare_location_ids": false,
-    "accept_header": "application/fhir+json",
-    "metadata_format_param": null,
-    "pause_ms": 200,
-    "page_size": 50,
-    "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
-  },
-  {
-    "payer_id": "mdwise",
-    "display_name": "MDwise",
-    "parent_org": "MDwise (McLaren)",
-    "segment": "Regional / Medicaid MCO",
-    "lines_of_business": [
-      "Medicaid MCO"
-    ],
-    "developer_portal_url": "https://www.mdwise.org/",
     "plannet_base_url": null,
     "bulk_publish_url": null,
     "smoke_query": null,
@@ -1780,7 +1714,7 @@
     "payer_id": "medica-health-plans",
     "display_name": "Medica Health Plans",
     "parent_org": "Medica Health Plans",
-    "segment": "Regional / Nonprofit",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "FFM QHP",
       "Medicaid MCO",
@@ -1804,7 +1738,7 @@
     "payer_id": "alignment-healthcare",
     "display_name": "Alignment Health Plan",
     "parent_org": "Alignment Healthcare",
-    "segment": "Medicare Advantage",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicare Advantage"
     ],
@@ -1871,7 +1805,7 @@
     "payer_id": "maryland-care",
     "display_name": "Maryland Physicians Care",
     "parent_org": "Maryland Care",
-    "segment": "Regional / Medicaid MCO",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1893,7 +1827,7 @@
     "payer_id": "community-health-choice-tx",
     "display_name": "Community Health Choice",
     "parent_org": "Community Health Choice (TX)",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "FFM QHP",
       "Medicaid MCO",
@@ -1916,8 +1850,8 @@
   {
     "payer_id": "chpw",
     "display_name": "Community Health Plan of Washington (CHPW)",
-    "parent_org": "Community Health Plan",
-    "segment": "Medicaid / Public Plan",
+    "parent_org": "Community Health Network of Washington",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1939,7 +1873,7 @@
     "payer_id": "mvp-health-care",
     "display_name": "MVP Health Care",
     "parent_org": "MVP Health Care",
-    "segment": "Regional / Nonprofit",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -1962,7 +1896,7 @@
     "payer_id": "trillium-health-resources",
     "display_name": "Trillium Health Resources",
     "parent_org": "Trillium Health Resources",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -1983,7 +1917,7 @@
   {
     "payer_id": "driscoll-health-plan",
     "display_name": "Driscoll Health Plan",
-    "parent_org": "Driscoll",
+    "parent_org": "Driscoll Health System",
     "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "Medicaid MCO"
@@ -2030,7 +1964,7 @@
     "payer_id": "nhpri",
     "display_name": "Neighborhood Health Plan of Rhode Island",
     "parent_org": "Neighborhood Health Plan of Rhode Island",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -2098,7 +2032,7 @@
     "payer_id": "clover-health",
     "display_name": "Clover Health",
     "parent_org": "Clover Health",
-    "segment": "Medicare Advantage",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicare Advantage"
     ],
@@ -2142,8 +2076,8 @@
   {
     "payer_id": "independent-health-ny",
     "display_name": "Independent Health",
-    "parent_org": "Independent Health (NY)",
-    "segment": "Regional / Nonprofit",
+    "parent_org": "MVP Health Care (Independent Health affiliation)",
+    "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicaid MCO",
       "Medicare Advantage"
@@ -2160,7 +2094,7 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Affiliation with MVP Health Care closed Dec 8, 2026; tracked separately for distinct Independent Health developer portal & FHIR endpoints."
   },
   {
     "payer_id": "quartz-health",
@@ -2213,7 +2147,7 @@
     "payer_id": "community-behavioral-health",
     "display_name": "Community Behavioral Health (CBH Philly)",
     "parent_org": "Community Behavioral Health",
-    "segment": "Medicaid / Public Plan",
+    "segment": "Medicaid & Public MCO",
     "lines_of_business": [
       "Medicaid MCO"
     ],
@@ -2230,5 +2164,289 @@
     "page_size": 50,
     "serves_florida_testbed": false,
     "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+  },
+  {
+    "payer_id": "amerihealth-caritas",
+    "display_name": "AmeriHealth Caritas",
+    "parent_org": "AmeriHealth Caritas (Independence Health Group / BCBS MI)",
+    "segment": "Medicaid & Public MCO",
+    "lines_of_business": [
+      "Medicaid MCO",
+      "Medicare Advantage",
+      "ACA QHP"
+    ],
+    "developer_portal_url": "https://developer.amerihealthcaritas.com/dvp/v1/apidocumentation",
+    "plannet_base_url": "https://api-ext.amerihealthcaritas.com/0100/provider-api",
+    "bulk_publish_url": null,
+    "smoke_query": "/Location?_count=2",
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Public unauthenticated HealthSparq FHIR R4 Plan-Net API; separate developer portal and Medicaid/D-SNP/ACA tech stack from Independence Blue Cross (IBX)."
+  },
+  {
+    "payer_id": "healthspring",
+    "display_name": "HealthSpring (HCSC Medicare)",
+    "parent_org": "Health Care Service Corporation (HCSC)",
+    "segment": "National Diversified",
+    "lines_of_business": [
+      "Medicare Advantage"
+    ],
+    "developer_portal_url": "https://interoperability.healthspring.com/",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Former Cigna Medicare Advantage business acquired by HCSC (Mar 2025). Operates dedicated developer portal (interoperability.healthspring.com) announcing Jan 1, 2027 Prior Auth, Provider Access, and P2P APIs; MA enrollment is consolidated under HCSC parent org in CMS Monthly Enrollment."
+  },
+  {
+    "payer_id": "bcbs-rhode-island",
+    "display_name": "Blue Cross & Blue Shield of Rhode Island (BCBSRI)",
+    "parent_org": "Blue Cross & Blue Shield of Rhode Island",
+    "segment": "Blue Cross Blue Shield",
+    "lines_of_business": [
+      "Medicare Advantage",
+      "ACA QHP",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://www.bcbsri.com/developers",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Publishes public CMS-0057-F Provider/EHR Onboarding Guide & Technical Specifications (interop.bcbsri.com) covering Provider Access, CRD, DTR, PAS, and Payer-to-Payer APIs; FHIR sandbox/production base URLs require portal onboarding."
+  },
+  {
+    "payer_id": "blue-kc",
+    "display_name": "Blue Cross and Blue Shield of Kansas City (Blue KC)",
+    "parent_org": "Highmark Inc. (Blue KC affiliation)",
+    "segment": "Blue Cross Blue Shield",
+    "lines_of_business": [
+      "ACA QHP",
+      "Medicare Advantage",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://data.bluekc.com/",
+    "plannet_base_url": "https://bluekc.sapphirecareselect.com/fhir",
+    "bulk_publish_url": null,
+    "smoke_query": "/Location?_count=2",
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Public unauthenticated Zelis/Sapphire FHIR R4 Plan-Net endpoint. Affiliated with Highmark Inc. (closed Mar 31, 2026) while maintaining local Blue KC brand and separate developer portal."
+  },
+  {
+    "payer_id": "bcbs-mississippi",
+    "display_name": "Blue Cross & Blue Shield of Mississippi",
+    "parent_org": "Blue Cross & Blue Shield of Mississippi",
+    "segment": "Blue Cross Blue Shield",
+    "lines_of_business": [
+      "ACA QHP",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://www.bcbsms.com/",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Independent BCBSA licensee and active FFM ACA QHP issuer in Mississippi; no public unauthenticated FHIR Plan-Net base URL or CMS-0057-F ePA specification indexed publicly."
+  },
+  {
+    "payer_id": "parkland-community-hp",
+    "display_name": "Parkland Community Health Plan",
+    "parent_org": "Parkland Health (Dallas County Hospital District)",
+    "segment": "Provider-Sponsored / IDN",
+    "lines_of_business": [
+      "Medicaid MCO",
+      "CHIP"
+    ],
+    "developer_portal_url": "https://parklandhealthplan.com/interoperability",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Dallas-area Texas Medicaid STAR/CHIP MCO using HealthTranzform developer portal and Availity Essentials/ICR for provider portal prior authorizations."
+  },
+  {
+    "payer_id": "mgb-health-plan",
+    "display_name": "Mass General Brigham Health Plan",
+    "parent_org": "Mass General Brigham",
+    "segment": "Provider-Sponsored / IDN",
+    "lines_of_business": [
+      "Medicaid MCO",
+      "Medicare Advantage",
+      "ACA QHP",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://massgeneralbrighamhealthplan.org/interoperability",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "MassHealth ACO, Medicare Advantage, One Care/SCO, and Massachusetts Health Connector QHP plan; uses 1upHealth for patient access APIs."
+  },
+  {
+    "payer_id": "fallon-health",
+    "display_name": "Fallon Health",
+    "parent_org": "Fallon Health (Mass General Brigham acquisition announced)",
+    "segment": "Regional & Specialty",
+    "lines_of_business": [
+      "Medicaid MCO",
+      "Medicare Advantage",
+      "PACE"
+    ],
+    "developer_portal_url": "https://fallonhealth.org/providers/provider-tools",
+    "plannet_base_url": "https://gateway.1up.health/v1/fallon-health/r4/public",
+    "bulk_publish_url": null,
+    "smoke_query": "/Location?_count=2",
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Public unauthenticated 1upHealth FHIR R4 Plan-Net API; announced acquisition by Mass General Brigham (Jan 2026) while operating separate Fallon Health endpoints."
+  },
+  {
+    "payer_id": "cook-childrens-hp",
+    "display_name": "Cook Children's Health Plan",
+    "parent_org": "Cook Children's Health Care System",
+    "segment": "Provider-Sponsored / IDN",
+    "lines_of_business": [
+      "Medicaid MCO",
+      "CHIP"
+    ],
+    "developer_portal_url": "https://www.cookchp.org/providers/prior-authorization-search/",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Tarrant/Fort Worth Texas Medicaid STAR, STAR Kids, and CHIP MCO; no public unauthenticated FHIR Plan-Net base URL or CMS-0057-F ePA specification disclosed publicly."
+  },
+  {
+    "payer_id": "vns-health",
+    "display_name": "VNS Health",
+    "parent_org": "VNS Health (Visiting Nurse Service of New York)",
+    "segment": "Medicaid & Public MCO",
+    "lines_of_business": [
+      "Medicaid MCO",
+      "Medicare Advantage",
+      "MLTC"
+    ],
+    "developer_portal_url": "https://www.vnshealthplans.org/",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "New York MLTC, Medicaid, and D-SNP/Medicare Advantage plan (formerly VNSNY CHOICE); no public unauthenticated FHIR Plan-Net base URL or CMS-0057-F ePA specification disclosed publicly."
+  },
+  {
+    "payer_id": "sutter-health-plan",
+    "display_name": "Sutter Health Plan",
+    "parent_org": "Sutter Health",
+    "segment": "Provider-Sponsored / IDN",
+    "lines_of_business": [
+      "Medicare Advantage",
+      "ACA QHP",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://www.sutterhealthplan.org/technical-information",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Northern California IDN health plan (Covered California QHP, MA, commercial); listed on OnyxOS / Safhir data-providers roster (docs.safhir.io/client-sutterhealthplus.html)."
+  },
+  {
+    "payer_id": "sharp-health-plan",
+    "display_name": "Sharp Health Plan",
+    "parent_org": "Sharp HealthCare",
+    "segment": "Provider-Sponsored / IDN",
+    "lines_of_business": [
+      "Medicare Advantage",
+      "ACA QHP",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://www.sharphealthplan.com/api-access-for-developers",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "San Diego IDN health plan (Covered California QHP, Sharp Direct Advantage MA, commercial); publishes CMS-0057-F CRD/DTR/PAS, Provider Access, and Payer-to-Payer Epic onboarding guide and MuleSoft Provider Directory API."
   }
 ]

@@ -1,0 +1,160 @@
+{
+  "resourceType": "Bundle",
+  "id": "0",
+  "type": "searchset",
+  "total": 61001,
+  "link": [ {
+    "relation": "self",
+    "url": "/v1/fhir/Location?_count=2"
+  }, {
+    "relation": "next",
+    "url": "/v1/fhir/Location?_count=2&_getpagesoffset=2"
+  } ],
+  "entry": [ {
+    "fullUrl": "/v1/fhir/Location/location-7521935924118745-451468663844778",
+    "resource": {
+      "resourceType": "Location",
+      "id": "location-7521935924118745-451468663844778",
+      "meta": {
+        "versionId": "1.0",
+        "lastUpdated": "2026-12-11T14:52:11.000+00:00",
+        "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
+      },
+      "identifier": [ {
+        "use": "official",
+        "type": {
+          "coding": [ {
+            "code": "provider_location_key",
+            "display": "Healthsparq Provider Location key"
+          } ]
+        },
+        "value": "7521935924118745-451468663844778"
+      } ],
+      "status": "active",
+      "name": "CHCA GENETICS AND METABOLISM",
+      "alias": [ "ALANNA STRONG", "CHCA GENETICS AND METABOLISM" ],
+      "type": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+          "code": "PROFF",
+          "display": "Provider's Office"
+        } ]
+      } ],
+      "telecom": [ {
+        "system": "phone",
+        "value": "2155902920",
+        "use": "work"
+      }, {
+        "system": "fax",
+        "value": "2155903298",
+        "use": "work"
+      } ],
+      "address": {
+        "use": "work",
+        "type": "physical",
+        "text": "3500 CIVIC CENTER BLVD Address(address1=3500 CIVIC CENTER BLVD, address2=null, city=PHILADELPHIA, state=PA, zip=19104, postalSubCode=null, county=Philadelphia, country=US, point=Point(latitude=39.947186, longitude=-75.19383), distance=0.0)",
+        "line": [ "3500 CIVIC CENTER BLVD" ],
+        "city": "PHILADELPHIA",
+        "district": "Philadelphia",
+        "state": "PA",
+        "postalCode": "19104",
+        "country": "US"
+      },
+      "position": {
+        "longitude": 39.947186,
+        "latitude": -75.19383
+      },
+      "managingOrganization": {
+        "extension": [ {
+          "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+          "valueCode": "unknown"
+        } ]
+      },
+      "partOf": {
+        "extension": [ {
+          "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+          "valueCode": "unknown"
+        } ]
+      },
+      "endpoint": [ {
+        "extension": [ {
+          "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+          "valueCode": "unknown"
+        } ]
+      } ]
+    }
+  }, {
+    "fullUrl": "/v1/fhir/Location/location-7521935924118745-5457157862854072",
+    "resource": {
+      "resourceType": "Location",
+      "id": "location-7521935924118745-5457157862854072",
+      "meta": {
+        "versionId": "1.0",
+        "lastUpdated": "2026-12-11T14:52:11.000+00:00",
+        "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
+      },
+      "identifier": [ {
+        "use": "official",
+        "type": {
+          "coding": [ {
+            "code": "provider_location_key",
+            "display": "Healthsparq Provider Location key"
+          } ]
+        },
+        "value": "7521935924118745-5457157862854072"
+      } ],
+      "status": "active",
+      "name": "CHCA GENETICS AND METABOLISM",
+      "alias": [ "ALANNA STRONG", "CHCA GENETICS AND METABOLISM" ],
+      "type": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+          "code": "PROFF",
+          "display": "Provider's Office"
+        } ]
+      } ],
+      "telecom": [ {
+        "system": "fax",
+        "value": "2155902180",
+        "use": "work"
+      }, {
+        "system": "phone",
+        "value": "2155901000",
+        "use": "work"
+      } ],
+      "address": {
+        "use": "work",
+        "type": "physical",
+        "text": "3401 CIVIC CENTER BLVD Address(address1=3401 CIVIC CENTER BLVD, address2=null, city=PHILADELPHIA, state=PA, zip=19104, postalSubCode=null, county=Philadelphia, country=US, point=Point(latitude=39.9487, longitude=-75.19354), distance=0.0)",
+        "line": [ "3401 CIVIC CENTER BLVD" ],
+        "city": "PHILADELPHIA",
+        "district": "Philadelphia",
+        "state": "PA",
+        "postalCode": "19104",
+        "country": "US"
+      },
+      "position": {
+        "longitude": 39.9487,
+        "latitude": -75.19354
+      },
+      "managingOrganization": {
+        "extension": [ {
+          "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+          "valueCode": "unknown"
+        } ]
+      },
+      "partOf": {
+        "extension": [ {
+          "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+          "valueCode": "unknown"
+        } ]
+      },
+      "endpoint": [ {
+        "extension": [ {
+          "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+          "valueCode": "unknown"
+        } ]
+      } ]
+    }
+  } ]
+}

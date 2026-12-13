@@ -85,6 +85,7 @@ ONYX_NAME_TO_PAYER_ID: dict[str, str] = {
     "blue cross idaho": "bcbs-idaho",
     "bluecross blueshield of vermont": "bcbs-vermont",
     "community first health plan": "community-first-health-plans",
+    "sutter health plan": "sutter-health-plan",
 }
 
 # Deterministic map from OnyxOS / Safhir State Medicaid agency rows -> universe org_id
@@ -454,7 +455,7 @@ def ingest_all_hubs() -> dict[str, Any]:
                 {"payer_id": "aetna", "name": "CVS Health / Aetna", "ehr_live": "Epic CRD Live (Aug 2026)"},
                 {"payer_id": "humana", "name": "Humana", "ehr_live": "athenahealth / Availity Live (Nov 2026)"},
                 {"payer_id": "elevance-anthem", "name": "Elevance Health (Anthem)", "ehr_live": None},
-                {"payer_id": "cigna", "name": "Cigna Healthcare", "ehr_live": None},
+                {"payer_id": None, "name": "Cigna Healthcare (Commercial-only in 2027)", "ehr_live": None},
                 {"payer_id": "highmark", "name": "Highmark Health", "ehr_live": None},
                 {"payer_id": "blue-shield-ca", "name": "Blue Shield of California", "ehr_live": None},
                 {"payer_id": "horizon-bcbsnj", "name": "Horizon BCBS of New Jersey", "ehr_live": None},

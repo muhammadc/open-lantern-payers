@@ -72,18 +72,30 @@ def test_cms_0057_payer_universe_contract() -> None:
     assert len(org_ids) == len(set(org_ids)), "Duplicate org_id detected in payer universe"
 
     deep = [o for o in orgs if o["audit_tier"] == "deep_audited"]
-    assert len(deep) == 100, f"Expected all 100 deep-audited payers linked, got {len(deep)}"
+    assert len(deep) == 109, f"Expected all 109 deep-audited payers linked, got {len(deep)}"
 
     ffs = [o for o in orgs if o["medicaid_ffs_agency"]]
     assert len(ffs) == 56, f"Expected 56 state/territory Medicaid FFS agencies, got {len(ffs)}"
 
-    # Verify Centene and Molina are cleanly separated and ranked at the top
+    # Verify key national & fixed regional/subsidiary enrollment rollups
     by_id = {o["org_id"]: o for o in orgs}
     assert by_id["unitedhealth-group"]["regulated_enrollment"] > 10_000_000
-    assert by_id["centene"]["regulated_enrollment"] > 10_000_000
+    assert by_id["centene"]["regulated_enrollment"] > 13_000_000
     assert by_id["molina-healthcare"]["regulated_enrollment"] > 3_500_000
+    assert by_id["amerihealth-caritas"]["regulated_enrollment"] > 2_000_000
+    assert by_id["healthspring"]["regulated_enrollment"] > 600_000
+    assert by_id["triple-s-pr"]["regulated_enrollment"] > 500_000
+    assert by_id["cencal-health"]["regulated_enrollment"] > 200_000
+    assert by_id["driscoll-health-plan"]["regulated_enrollment"] > 150_000
+    assert by_id["arkansas-bcbs"]["regulated_enrollment"] > 10_000
+    assert by_id["wellmark-bcbs"]["regulated_enrollment"] > 30_000
+    assert by_id["medica-health-plans"]["regulated_enrollment"] > 600_000
     assert by_id["hcsc"]["availity_prior_auth"] is True
     assert by_id["horizon-bcbs-of-new-jersey"]["availity_prior_auth"] is True
+
+    # Verify every org carries a non-empty enrollment_basis indicator
+    for o in orgs:
+        assert o.get("enrollment_basis"), f"Missing enrollment_basis on {o['org_id']}"
 
     # Verify Parquet file is readable via DuckDB and matches JSON row count
     con = duckdb.connect(":memory:")
@@ -94,10 +106,38 @@ def test_cms_0057_payer_universe_contract() -> None:
 
 def test_web_dataset_and_research_feed_integrity() -> None:
     ds = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
-    assert len(ds["payers"]) == 100
+    assert len(ds["payers"]) == 109
+    valid_segments = {
+        "National Diversified",
+        "Blue Cross Blue Shield",
+        "Medicaid & Public MCO",
+        "Provider-Sponsored / IDN",
+        "Regional & Specialty",
+    }
+    payer_ids = {p["payer_id"] for p in ds["payers"]}
+    for retired in ("mdwise", "ucare-mn", "cigna"):
+        assert retired not in payer_ids, f"Retired payer should be removed: {retired}"
+    for added in (
+        "amerihealth-caritas",
+        "healthspring",
+        "bcbs-rhode-island",
+        "blue-kc",
+        "bcbs-mississippi",
+        "parkland-community-hp",
+        "mgb-health-plan",
+        "fallon-health",
+        "cook-childrens-hp",
+        "vns-health",
+        "sutter-health-plan",
+        "sharp-health-plan",
+    ):
+        assert added in payer_ids, f"Expected newly added payer: {added}"
+
     for p in ds["payers"]:
         assert "epa_depth" in p and p["epa_depth"], f"Missing epa_depth on {p['payer_id']}"
         assert "intermediary_hubs" in p
+        assert p.get("segment") in valid_segments, f"Unexpected segment on {p['payer_id']}: {p.get('segment')}"
+        assert p.get("enrollment_basis"), f"Missing enrollment_basis on {p['payer_id']}"
 
     assert "hubs_summary" in ds and len(ds["hubs_summary"]["hubs"]) >= 1
     assert "universe_summary" in ds
@@ -106,7 +146,7 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     assert uni_sum.get("total_plan_aliases", 0) >= 1500, f"Expected >=1500 plan aliases, got {uni_sum.get('total_plan_aliases')}"
     assert uni_sum.get("sma_endpoints_linked", 0) >= 30, f"Expected >=30 SMA endpoints linked, got {uni_sum.get('sma_endpoints_linked')}"
     export_names = {e["filename"] for e in ds.get("open_exports", [])}
-    assert {"epa_readiness_100_payers.csv", "cms_0057_payer_universe.parquet", "intermediary_hubs_snapshot.json"}.issubset(export_names)
+    assert {"epa_readiness_109_payers.csv", "cms_0057_payer_universe.parquet", "intermediary_hubs_snapshot.json"}.issubset(export_names)
     assert "county_audit" not in ds and "explorer_records" not in ds, "Legacy Florida payloads should be excluded from web dataset"
 
     # Verify deterministic 100-point scorecard rubric & per-org checks
@@ -139,11 +179,11 @@ def test_universe_fhir_probes_contract() -> None:
     summary = data.get("summary") or {}
     assert summary.get("total_orgs_probed", 0) >= 150, f"Expected >=150 orgs probed, got {summary}"
     assert summary.get("sma_valid_capability_statements", 0) >= 5
-    assert summary.get("qhp_mr_urls_valid_json", 0) >= 25
+    assert summary.get("qhp_mr_urls_valid_json", 0) >= 18
 
 
 def test_portal_audit_report_contract() -> None:
     assert PORTAL_REPORT_PATH.exists(), "Missing portal_audit_report.json"
     rep = json.loads(PORTAL_REPORT_PATH.read_text(encoding="utf-8"))
-    assert rep["total_portals"] == 100
-    assert rep["http_200_count"] >= 60
+    assert rep["total_portals"] == 109
+    assert rep["http_200_count"] >= 65

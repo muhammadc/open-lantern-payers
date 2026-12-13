@@ -1499,11 +1499,15 @@
       </details>`
       : "";
 
-    const regLivesShort = p.regulated_enrollment > 0 ? `${fmtInt(p.regulated_enrollment)} lives` : "Not reported";
+    const enrBasis = p.enrollment_basis || "";
+    const regLivesShort =
+      p.regulated_enrollment > 0
+        ? `${fmtInt(p.regulated_enrollment)} lives`
+        : enrBasis || "Not reported";
     const regLivesText =
       p.regulated_enrollment > 0
-        ? `${fmtInt(p.regulated_enrollment)} lives (MA: ${fmtInt(p.ma_enrollment)} · Medicaid MCO: ${fmtInt(p.medicaid_mco_enrollment)})`
-        : "Not reported in federal MA/MCO files";
+        ? `${fmtInt(p.regulated_enrollment)} lives (MA: ${fmtInt(p.ma_enrollment)} · Medicaid MCO: ${fmtInt(p.medicaid_mco_enrollment)}${enrBasis.includes("QHP excl.") ? " · ACA QHP excl." : ""})`
+        : enrBasis || "Not reported in federal MA/MCO files";
 
     const portalWfItems = [
       { key: "crd", label: "CRD" },
@@ -2507,7 +2511,8 @@
       if (cntSpan) cntSpan.textContent = String(trackedPayers.length);
       const filterBtn = $("#btn-payers-filter-watchlist");
       if (filterBtn) {
-        filterBtn.textContent = state.epaTierFilter === "watchlist" ? "Show All 100" : `View Watchlist (${trackedPayers.length})`;
+        const totalAudited = (state.data && state.data.payers ? state.data.payers.length : 109);
+        filterBtn.textContent = state.epaTierFilter === "watchlist" ? `Show All ${totalAudited}` : `View Watchlist (${trackedPayers.length})`;
       }
       const pExportBtn = $("#btn-payers-export-mix");
       if (pExportBtn) pExportBtn.hidden = trackedPayers.length === 0;
@@ -2524,7 +2529,7 @@
       const sampleBtn = $("#btn-load-sample-mix");
       if (sampleBtn) {
         sampleBtn.addEventListener("click", () => {
-          state.payerMix = ["uhc-optum", "elevance-anthem", "aetna", "cigna", "humana"];
+          state.payerMix = ["uhc-optum", "centene", "elevance-anthem", "humana", "aetna"];
           savePayerMix();
           renderTopPayers();
           renderStateResults();
@@ -2689,7 +2694,7 @@
         const sampleBtn = $("#btn-epa-load-sample-mix");
         if (sampleBtn) {
           sampleBtn.addEventListener("click", () => {
-            state.payerMix = ["uhc-optum", "elevance-anthem", "aetna", "cigna", "humana"];
+            state.payerMix = ["uhc-optum", "centene", "elevance-anthem", "humana", "aetna"];
             savePayerMix();
             renderTopPayers();
             renderStateResults();
@@ -2706,7 +2711,7 @@
     bindPayerTableEvents(tbody);
   }
 
-  /* View 2B: Full CMS-0057-F Regulated US Payer Universe (~476 Parent Orgs) */
+  /* View 2B: Full CMS-0057-F Regulated US Payer Universe */
   function openRegistryOrgModal(org) {
     if (!org) return;
     const slug = (state.data && state.data.repo_slug) || "muhammadc/open-lantern-payers";
@@ -2722,13 +2727,14 @@
     if (org.av_pa) avApis.push("Prior Auth");
     if (org.av_prv) avApis.push("Provider Access");
     if (org.av_p2p) avApis.push("Payer-to-Payer");
+    const auditedCount = state.data && state.data.payers ? state.data.payers.length : 109;
 
     openModal(
       `${org.name} — Federal Registry Record`,
       `
         <div class="dossier-kv" style="margin-bottom:14px">
           <div class="kv-item"><div class="kv-k">Universe Rank &amp; Tier</div><div class="kv-v mono">#${org.r} · Registry Tracked (Federal)</div></div>
-          <div class="kv-item"><div class="kv-k">Total Regulated Lives</div><div class="kv-v mono">${org.enr > 0 ? fmtInt(org.enr) : "State FFS / Exchange"}</div></div>
+          <div class="kv-item"><div class="kv-k">Total Regulated Lives</div><div class="kv-v mono">${org.enr > 0 ? fmtInt(org.enr) : esc(org.enr_basis || "State FFS / Exchange")}</div></div>
           <div class="kv-item"><div class="kv-k">Medicare Advantage</div><div class="kv-v mono">${org.ma > 0 ? fmtInt(org.ma) : "—"}</div></div>
           <div class="kv-item"><div class="kv-k">Medicaid MCO</div><div class="kv-v mono">${org.mco > 0 ? fmtInt(org.mco) : "—"}</div></div>
           <div class="kv-item"><div class="kv-k">Regulated Programs</div><div class="kv-v">${esc((org.progs || []).join(", ") || "—")}</div></div>
@@ -2742,7 +2748,7 @@
             ? esc(org.sig)
             : "None publicly listed on Availity or CMS Early Adopter roster"
         }</div>
-        <p class="dossier-notes">This parent organization is tracked deterministically from CMS Monthly MA Contract Enrollment, Medicaid.gov Table 4 MCO Enrollment, CMS PY2027 QHP MR-PUF, and State Medicaid FFS agency registries. It is not yet in the 40-plan deep manual FHIR endpoint audit cohort.</p>
+        <p class="dossier-notes">This parent organization is tracked deterministically from CMS Monthly MA Contract Enrollment, Medicaid.gov Table 4 MCO Enrollment, CMS PY2027 QHP MR-PUF, and State Medicaid FFS agency registries. It is not yet in the ${auditedCount}-plan deep manual FHIR endpoint audit cohort.</p>
         <div class="dossier-actions" style="margin-top:16px">
           <a class="btn btn-primary btn-sm" href="${esc(issueUrl)}" target="_blank" rel="noopener">Submit FHIR Endpoint / Nominate for Deep Audit &rarr;</a>
         </div>
@@ -2760,6 +2766,7 @@
       "operational_status",
       "audit_tier",
       "regulated_enrollment",
+      "enrollment_basis",
       "programs",
       "states",
       "external_signal",
@@ -2779,6 +2786,7 @@
           o.status,
           o.tier,
           o.enr,
+          o.enr_basis || "",
           (o.progs || []).join("; "),
           (o.states || []).join("; "),
           o.sig || "",

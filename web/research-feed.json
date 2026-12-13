@@ -120,13 +120,6 @@
       "articleId": "cms-early-adopters-2026",
       "note": "CMS Health Tech Ecosystem ePA Early Adopter; HealthOS FHIR documentation renders as a client-side React app without publicly indexable PAS specs, while 2026 Anthem billing guides continue routing specialty PA via Availity ICR and Carelon."
     },
-    "cigna": {
-      "channel": "cms_early_adopter",
-      "shortLabel": "CMS Early Adopter · Gated",
-      "partner": "CMS Early Adopter / EviCore",
-      "articleId": "cms-early-adopters-2026",
-      "note": "CMS Health Tech Ecosystem ePA Early Adopter with prior HL7 FHIR PA pilot announcements; no open Da Vinci PAS sandbox URL publicly indexed and not on Availity's CMS-0057-F roster."
-    },
     "highmark": {
       "channel": "cms_early_adopter",
       "shortLabel": "CMS Early Adopter · Gated",
@@ -167,7 +160,7 @@
       "title": "HCSC confirms Jan 1, 2027 Prior Auth & Provider Access APIs as a single entry point wrapping EviCore and Carelon",
       "summary": "HCSC's provider FAQ confirms EHR-routed Prior Authorization APIs and Availity Essentials Provider Access across BCBS IL/TX/OK/NM/MT, explicitly promising a unified entry point covering delegated vendors EviCore and Carelon (subject to Availity's rolling H1 2027 schedule).",
       "url": "https://www.bcbsil.com/provider/education/education-reference/news/2026/9-11-2026-interoperability-and-prior-authorization-faq",
-      "payerIds": ["hcsc"]
+      "payerIds": ["hcsc", "healthspring"]
     },
     {
       "id": "cms-cy2028-proposed",
@@ -263,7 +256,7 @@
       "title": "9 major insurers and 7 EHR vendors join CMS Electronic Prior Authorization Early Adopter cohort",
       "summary": "UHC, Aetna, Humana, Elevance, Cigna, Highmark, Blue Shield of CA, Horizon BCBS NJ, Cambia/Regence (plus SummaCare) and 7 EHR vendors (Epic, athenahealth, eClinicalWorks, MEDITECH, ModMed, Oracle, TruBridge) pledged end-to-end FHIR ePA deployment beyond minimum compliance.",
       "url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/early-adopters-all-pledgees/additional-use-case/additional-use-case-electronic-prior-authorization",
-      "payerIds": ["uhc-optum", "aetna", "humana", "elevance-anthem", "cigna", "highmark", "blue-shield-ca", "horizon-bcbsnj", "regence"]
+      "payerIds": ["uhc-optum", "aetna", "humana", "elevance-anthem", "highmark", "blue-shield-ca", "horizon-bcbsnj", "regence"]
     },
     {
       "id": "cohere-cms-0062p-2026",
@@ -299,7 +292,7 @@
       "title": "60+ insurers detail 2026–2027 voluntary pledge; 5 major employers back self-funded ERISA ePA expansion",
       "summary": "Commercial and self-funded ERISA plans (>180M Americans) are exempt from CMS-0057-F, but ~60 AHIP/BCBSA insurers pledged 80% real-time FHIR approvals in 2027, joined in Oct 2026 by Amazon, Google, Meta, Oracle, and Axon backing self-funded ePA expansion.",
       "url": "https://www.bcbs.com/news-and-insights/article/simplifying-prior-authorization",
-      "payerIds": ["uhc-optum", "elevance-anthem", "aetna", "cigna", "humana", "hcsc", "horizon-bcbsnj"]
+      "payerIds": ["uhc-optum", "elevance-anthem", "aetna", "humana", "hcsc", "horizon-bcbsnj"]
     },
     {
       "id": "regence-multicare-davinci-2026",

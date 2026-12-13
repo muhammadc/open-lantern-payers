@@ -1,5 +1,5 @@
 {
-  "audit_date_utc": "2026-12-05T00:00:00Z",
+  "audit_date_utc": "2026-12-13T00:00:00Z",
   "methodology_statement": "Public health plan developer portals and provider utilization management pages were audited on Dec 5, 2026 across 6 distinct ePA workflows and 3 scope-depth dimensions (Line of Business, Specialty/CPT procedure list disclosure, and Delegated UM vendor carve-outs). Blanket ePA support is NEVER implied: any workflow, plan line, or procedure list not explicitly published in public documentation is recorded as Undisclosed Publicly.",
   "workflows_catalog": [
     {
@@ -229,47 +229,6 @@
         "Carelon (Rehab/Spec)"
       ]
     },
-    "cigna": {
-      "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Delegated UM",
-      "workflows": {
-        "crd": "undisclosed",
-        "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
-        "pas_updates_push": "undisclosed",
-        "portal_x12_fallback": "active_portal",
-        "pharmacy_rx_epa": "separate_pbm_ncpdp"
-      },
-      "mandated_lobs": [
-        "FFM QHP (ACA)",
-        "Medicare Advantage (legacy/divested transition)"
-      ],
-      "exempt_lobs": [
-        "Commercial / ERISA (Majority of Cigna book)",
-        "Rx Drugs (Express Scripts / CoverMyMeds NCPDP)"
-      ],
-      "lob_scope_disclosure": "Undisclosed Publicly",
-      "specialty_procedure_disclosure": "PDF / EviCore Portal Only (No public FHIR CPT list)",
-      "delegated_um_carveouts": "EviCore by Evernorth (verified 2026 delegation for DME eff. Mar 7 2026, Outpatient Medical Oncology, Radiology, Cardiology, MSK)",
-      "evidence_url": "https://www.evicore.com/resources/healthplan/cigna",
-      "evidence_notes": "No public unauthenticated FHIR CRD/DTR/PAS documentation found on Cigna developer portal. Major specialty categories and DME (eff. March 7, 2026) are delegated to EviCore by Evernorth with separate portal/code lists; pharmacy PA routes through CoverMyMeds/Express Scripts.",
-      "is_top_payer": true,
-      "top_rank": 4,
-      "footprint_label": "National (Commercial & ACA QHP)",
-      "states": [
-        "NATIONAL"
-      ],
-      "aliases": [
-        "Cigna",
-        "Evernorth",
-        "Express Scripts",
-        "EviCore",
-        "Cigna Healthcare"
-      ],
-      "delegated_um_short": [
-        "EviCore (DME/Onc/Rad)"
-      ]
-    },
     "humana": {
       "disclosure_tier": "delegated_only",
       "disclosure_tier_label": "Partner-Gated Portal \u00b7 Delegated UM",
@@ -466,7 +425,7 @@
       "specialty_procedure_disclosure": "Portal / PDF Only (Availity & Carelon)",
       "delegated_um_carveouts": "Carelon Medical Benefits Management (verified commercial non-HMO & specialty imaging/MSK routing on BCBS IL/TX)",
       "evidence_url": "https://www.bcbsil.com/provider/claims/claims-eligibility/utilization-management/prior-authorization",
-      "evidence_notes": "HCSC developer portal requires registration; no public CRD/DTR/PAS workflow depth or machine-readable CPT scope is disclosed. Provider PA instructions route across Availity and Carelon.",
+      "evidence_notes": "HCSC developer portal requires registration; no public CRD/DTR/PAS workflow depth or machine-readable CPT scope is disclosed. Provider PA instructions route across Availity and Carelon Acquired Cigna Medicare business (rebranded HealthSpring) is tracked separately for its dedicated interoperability.healthspring.com portal.",
       "is_top_payer": true,
       "top_rank": 7,
       "footprint_label": "5 States (IL, TX, OK, NM, MT)",
@@ -876,7 +835,7 @@
       "specialty_procedure_disclosure": "Portal / PDF Only",
       "delegated_um_carveouts": "Specialty benefit managers (imaging/MSK/oncology) vary by IBX product (not mapped in public FHIR docs)",
       "evidence_url": "https://www.ibx.com/interoperability",
-      "evidence_notes": "Open Plan-Net data verified (A2), but CMS-0057-F CRD/DTR/PAS endpoints, plan rollout, and CPT lists are undisclosed publicly.",
+      "evidence_notes": "Open Plan-Net data verified (A2), but CMS-0057-F CRD/DTR/PAS endpoints, plan rollout, and CPT lists are undisclosed publicly AmeriHealth Caritas (61.3% Independence Health Group / 38.7% BCBS MI) is tracked separately for its distinct developer portal and FHIR endpoints.",
       "is_top_payer": false,
       "top_rank": 18,
       "footprint_label": "PA / NJ / DE (Greater Philadelphia)",
@@ -1280,7 +1239,8 @@
       "aliases": [
         "Excellus",
         "Excellus BCBS",
-        "Univera Healthcare"
+        "Univera Healthcare",
+        "CDPHP (Lifetime affiliate)"
       ]
     },
     "healthpartners": {
@@ -3056,70 +3016,6 @@
         "PacificSource Community Solutions"
       ]
     },
-    "ucare-mn": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
-      "workflows": {
-        "crd": "undisclosed",
-        "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
-        "pas_updates_push": "undisclosed",
-        "portal_x12_fallback": "active_portal",
-        "pharmacy_rx_epa": "separate_pbm_ncpdp"
-      },
-      "mandated_lobs": [
-        "Medicaid MCO"
-      ],
-      "exempt_lobs": [
-        "Commercial / ERISA (Exempt from CMS-0057-F)",
-        "Part D Rx (NCPDP SCRIPT)"
-      ],
-      "lob_scope_disclosure": "Undisclosed Publicly",
-      "specialty_procedure_disclosure": "Undisclosed Publicly",
-      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
-      "evidence_url": "https://www.ucare.org/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
-      "states": [
-        "MN"
-      ],
-      "footprint_label": "MN",
-      "aliases": [
-        "UCare Minnesota",
-        "UCare Medicare"
-      ]
-    },
-    "mdwise": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
-      "workflows": {
-        "crd": "undisclosed",
-        "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
-        "pas_updates_push": "undisclosed",
-        "portal_x12_fallback": "active_portal",
-        "pharmacy_rx_epa": "separate_pbm_ncpdp"
-      },
-      "mandated_lobs": [
-        "Medicaid MCO"
-      ],
-      "exempt_lobs": [
-        "Commercial / ERISA (Exempt from CMS-0057-F)",
-        "Part D Rx (NCPDP SCRIPT)"
-      ],
-      "lob_scope_disclosure": "Undisclosed Publicly",
-      "specialty_procedure_disclosure": "Undisclosed Publicly",
-      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
-      "evidence_url": "https://www.mdwise.org/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
-      "states": [
-        "IN"
-      ],
-      "footprint_label": "IN",
-      "aliases": [
-        "MDwise Hoosier Healthwise",
-        "MDwise HIP"
-      ]
-    },
     "health-partners-plan": {
       "disclosure_tier": "undisclosed",
       "disclosure_tier_label": "Undisclosed Publicly",
@@ -3177,7 +3073,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.medica.com/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly Assumed UCare Minnesota Medicaid (Oct 1, 2026) and Individual/Family ACA (Jan 1, 2027) books.",
       "states": [
         "IA",
         "MN",
@@ -3190,7 +3086,9 @@
       "aliases": [
         "Medica",
         "Dean Health Plan",
-        "WellFirst"
+        "WellFirst",
+        "UCare",
+        "UCare Minnesota"
       ]
     },
     "alignment-healthcare": {
@@ -3831,6 +3729,484 @@
       "aliases": [
         "CBH Philadelphia",
         "CBH PA"
+      ]
+    },
+    "amerihealth-caritas": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicaid MCO",
+        "Medicare Advantage",
+        "FFM QHP"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "PerformCare (behavioral health) and state-specific specialty UM vendors vary by market (not mapped in public FHIR docs)",
+      "evidence_url": "https://developer.amerihealthcaritas.com/dvp/v1/apidocumentation",
+      "evidence_notes": "Publishes Patient Access, Provider Directory (HealthSparq FHIR R4), and Formulary APIs on developer.amerihealthcaritas.com; no public CMS-0057-F CRD/DTR/PAS endpoint specification published.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Multi-State (PA, NC, LA, SC, DC, DE, FL, MI, NH, OH)",
+      "states": [
+        "DC",
+        "DE",
+        "FL",
+        "LA",
+        "MI",
+        "NC",
+        "NH",
+        "OH",
+        "PA",
+        "SC"
+      ],
+      "aliases": [
+        "AmeriHealth Caritas",
+        "Keystone First",
+        "AmeriHealth Caritas Next",
+        "PerformCare",
+        "BlueCare Plus"
+      ],
+      "delegated_um_short": [
+        "PerformCare"
+      ]
+    },
+    "healthspring": {
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon",
+      "workflows": {
+        "crd": "coming_soon",
+        "dtr": "coming_soon",
+        "pas_submit": "coming_soon",
+        "pas_updates_push": "coming_soon",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage"
+      ],
+      "exempt_lobs": [
+        "Part D Rx (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Medicare Advantage (Jan 1, 2027 Preview)",
+      "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
+      "delegated_um_carveouts": "EviCore / specialty UM routing for legacy Cigna Medicare Advantage lines (not mapped in public FHIR docs)",
+      "evidence_url": "https://interoperability.healthspring.com/",
+      "evidence_notes": "Dedicated HealthSpring (HCSC) Developer Portal announces Provider Access (via Availity Essentials), Payer-to-Payer, and Prior Authorization APIs launching January 1, 2027, with sandbox/production registration gated behind developer login.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Multi-State Medicare Advantage (HCSC Subsidiary)",
+      "states": [
+        "AL",
+        "AZ",
+        "CO",
+        "FL",
+        "GA",
+        "IL",
+        "KS",
+        "MO",
+        "MS",
+        "NC",
+        "PA",
+        "SC",
+        "TN",
+        "TX"
+      ],
+      "aliases": [
+        "HealthSpring",
+        "Cigna Medicare (Acquired by HCSC)",
+        "Cigna-HealthSpring"
+      ],
+      "delegated_um_short": [
+        "EviCore"
+      ]
+    },
+    "bcbs-rhode-island": {
+      "disclosure_tier": "fhir_documented",
+      "disclosure_tier_label": "Public FHIR ePA Docs (CRD / DTR / PAS)",
+      "workflows": {
+        "crd": "documented_ig",
+        "dtr": "documented_ig",
+        "pas_submit": "documented_ig",
+        "pas_updates_push": "documented_ig",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "ACA QHP"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Medicare Advantage & QHP (Onboarding Guide)",
+      "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://interop.bcbsri.com/",
+      "evidence_notes": "Publishes public CMS-0057-F Provider & EHR Onboarding Guide and Technical Specifications (interop.bcbsri.com, linked from bcbsri.com/developers) covering Provider Access, Coverage Requirements Discovery (CRD), Documentation Templates and Rules (DTR), Prior Authorization Support (PAS), and Payer-to-Payer APIs.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Rhode Island (RI)",
+      "states": [
+        "RI"
+      ],
+      "aliases": [
+        "BCBSRI",
+        "Blue Cross RI",
+        "Blue Cross & Blue Shield of Rhode Island"
+      ],
+      "delegated_um_short": []
+    },
+    "blue-kc": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "FFM QHP",
+        "Medicare Advantage"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://data.bluekc.com/",
+      "evidence_notes": "Publishes open Zelis/Sapphire FHIR R4 Provider Directory API on data.bluekc.com; provider newsletter invites EHR FHIR ePA testing via account executives without publishing public CRD/DTR/PAS specs. Affiliated with Highmark Inc. (Mar 2026).",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Kansas City Metro (MO / KS)",
+      "states": [
+        "MO",
+        "KS"
+      ],
+      "aliases": [
+        "Blue KC",
+        "BCBS Kansas City",
+        "Blue Cross and Blue Shield of Kansas City"
+      ],
+      "delegated_um_short": []
+    },
+    "bcbs-mississippi": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "FFM QHP"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://www.bcbsms.com/",
+      "evidence_notes": "Active FFM QHP issuer in Mississippi; no public CMS-0057-F CRD/DTR/PAS endpoint specification or open FHIR Plan-Net base URL disclosed publicly.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Mississippi (MS)",
+      "states": [
+        "MS"
+      ],
+      "aliases": [
+        "BCBSMS",
+        "Blue Cross & Blue Shield of Mississippi",
+        "Blue Cross Mississippi"
+      ],
+      "delegated_um_short": []
+    },
+    "parkland-community-hp": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicaid MCO",
+        "CHIP"
+      ],
+      "exempt_lobs": [
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "Availity Interactive Care Reviewer (ICR) used for provider portal PA; no public FHIR ePA endpoint specification published",
+      "evidence_url": "https://parklandhealthplan.com/interoperability",
+      "evidence_notes": "Dallas-area Texas Medicaid STAR/CHIP MCO using HealthTranzform developer portal for Patient Access; no public CMS-0057-F CRD/DTR/PAS endpoint specification disclosed.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Texas (Dallas / North TX)",
+      "states": [
+        "TX"
+      ],
+      "aliases": [
+        "PCHP",
+        "Parkland Community Health Plan",
+        "Parkland HEALTHfirst",
+        "Parkland KIDSfirst"
+      ],
+      "delegated_um_short": []
+    },
+    "mgb-health-plan": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicaid MCO",
+        "Medicare Advantage",
+        "ACA QHP"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "EviCore by Evernorth (specialty medical UM carve-outs); 1upHealth used for Patient Access interoperability",
+      "evidence_url": "https://massgeneralbrighamhealthplan.org/interoperability",
+      "evidence_notes": "MassHealth ACO, MA, and Massachusetts Health Connector QHP plan (formerly AllWays Health Partners); no public CMS-0057-F CRD/DTR/PAS endpoint specification disclosed publicly.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Massachusetts (MA)",
+      "states": [
+        "MA"
+      ],
+      "aliases": [
+        "MGB Health Plan",
+        "MGBHP",
+        "AllWays Health Partners",
+        "Mass General Brigham Health Plan"
+      ],
+      "delegated_um_short": [
+        "EviCore"
+      ]
+    },
+    "fallon-health": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicaid MCO",
+        "Medicare Advantage"
+      ],
+      "exempt_lobs": [
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "Carelon Behavioral Health (behavioral health UM); ProAuth portal for medical PA",
+      "evidence_url": "https://fallonhealth.org/providers/provider-tools",
+      "evidence_notes": "Publishes open 1upHealth FHIR R4 Plan-Net Provider Directory API; no public CMS-0057-F CRD/DTR/PAS endpoint specification disclosed. Announced acquisition by Mass General Brigham (Jan 2026).",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Massachusetts (MA) / Western NY",
+      "states": [
+        "MA",
+        "NY"
+      ],
+      "aliases": [
+        "Fallon Health",
+        "Fallon Community Health Plan",
+        "NaviCare",
+        "Summit ElderCare"
+      ],
+      "delegated_um_short": [
+        "Carelon"
+      ]
+    },
+    "cook-childrens-hp": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicaid MCO",
+        "CHIP"
+      ],
+      "exempt_lobs": [
+        "Rx Drugs (Navitus / NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "ProgenyHealth (NICU UM) and Navitus Health Solutions (Rx PA); medical/BH PA routed through Cook Children's Secure Provider Portal",
+      "evidence_url": "https://www.cookchp.org/providers/prior-authorization-search/",
+      "evidence_notes": "Tarrant/Fort Worth Texas Medicaid STAR, STAR Kids, and CHIP MCO; no public CMS-0057-F CRD/DTR/PAS endpoint specification or open FHIR Plan-Net base URL disclosed publicly.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Texas (Tarrant / Fort Worth)",
+      "states": [
+        "TX"
+      ],
+      "aliases": [
+        "CCHP",
+        "Cook Children's Health Plan"
+      ],
+      "delegated_um_short": []
+    },
+    "vns-health": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicaid MCO",
+        "Medicare Advantage"
+      ],
+      "exempt_lobs": [
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "evidence_url": "https://www.vnshealthplans.org/",
+      "evidence_notes": "New York MLTC, Medicaid, and Medicare Advantage / D-SNP plan (VNS Health EasyCare / Total / SelectHealth / MLTC); published 2026 CMS-0057-F PA decision timeframe inserts without public FHIR CRD/DTR/PAS endpoint specs.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "New York (NY)",
+      "states": [
+        "NY"
+      ],
+      "aliases": [
+        "VNS Health",
+        "VNS Choice",
+        "VNSNY CHOICE",
+        "Visiting Nurse Service of New York"
+      ],
+      "delegated_um_short": []
+    },
+    "sutter-health-plan": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "ACA QHP"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "Delegated California medical groups / IPAs & OnyxOS/Safhir API hosting (not mapped in public FHIR docs)",
+      "evidence_url": "https://www.sutterhealthplan.org/technical-information",
+      "evidence_notes": "Northern California IDN plan (Covered California QHP & Medicare Advantage) using OnyxOS/Safhir developer portal (docs.safhir.io/client-sutterhealthplus.html); no public CMS-0057-F CRD/DTR/PAS specs published.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Northern California (CA)",
+      "states": [
+        "CA"
+      ],
+      "aliases": [
+        "Sutter Health Plan",
+        "Sutter Health Plus"
+      ],
+      "delegated_um_short": [
+        "CA Delegated IPAs"
+      ]
+    },
+    "sharp-health-plan": {
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon",
+      "workflows": {
+        "crd": "preview_hub",
+        "dtr": "preview_hub",
+        "pas_submit": "preview_hub",
+        "pas_updates_push": "preview_hub",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "ACA QHP"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (CVS Caremark / NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Medicare Advantage & Covered CA QHP (Epic Onboarding)",
+      "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
+      "delegated_um_carveouts": "Optum Behavioral Health (mental health / SUD carve-out) and delegated San Diego medical groups",
+      "evidence_url": "https://www.sharphealthplan.com/api-access-for-developers",
+      "evidence_notes": "Publishes CMS-0057-F Prior Authorization API (CRD, DTR, PAS), Provider Access API, and Payer-to-Payer API onboarding instructions via Epic client registration (SHP.ServiceDesk@sharp.com) alongside MuleSoft FHIR R4 Provider Directory documentation.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "San Diego, California (CA)",
+      "states": [
+        "CA"
+      ],
+      "aliases": [
+        "Sharp Health Plan",
+        "Sharp Direct Advantage"
+      ],
+      "delegated_um_short": [
+        "Optum Behavioral"
       ]
     }
   }
