@@ -1,0 +1,62 @@
+{
+  "payer_id": "humana",
+  "display_name": "Humana",
+  "parent_org": "Humana Inc.",
+  "segment": "National Diversified",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Medicaid",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://developers.humana.com/",
+  "plannet_base_url": "https://fhir.humana.com/api",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-13T23:52:08Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 649,
+  "metadata_sha256": "89b4b9a8d9bd35548ebef0c2985df7c2ebb30ee97e440b5ef9e6f627f5e089ea",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": "HumanaFHIR",
+  "software_version": null,
+  "total_resources_declared": 22,
+  "plannet_resources_declared": 5,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": false,
+    "Location": true,
+    "HealthcareService": false,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": false,
+    "_lastUpdated": true
+  },
+  "ig_versions": [],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 125,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": 506,
+  "smoke_sha256": "b148ea2a02b6e37fe21e40623649989150b063595002f4d190958e651c28b95f",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": null,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "working",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 5/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
+  "access_notes": "Public unauthenticated FHIR R4 server; PractitionerRole references use absolute Location URLs so Location?_revinclude=PractitionerRole:location is used for bounded ZIP pulls."
+}

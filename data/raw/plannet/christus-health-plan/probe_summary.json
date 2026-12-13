@@ -1,0 +1,63 @@
+{
+  "payer_id": "christus-health-plan",
+  "display_name": "CHRISTUS Health Plan",
+  "parent_org": "CHRISTUS Health",
+  "segment": "Provider-Sponsored / IDN",
+  "lines_of_business": [
+    "ACA QHP",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/provider-directory-api",
+  "plannet_base_url": "https://doctors.christushealthplan.org/fhir/provider-directory",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-13T23:52:08Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 310,
+  "metadata_sha256": "797bca508c1ab9f1e74124e9d171d32cb5170a70ac46fe535256311e2565ec59",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": null,
+  "software_version": null,
+  "total_resources_declared": 7,
+  "plannet_resources_declared": 7,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": false
+  },
+  "search_param_matrix": {
+    "_include": false,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": true
+  },
+  "ig_versions": [
+    "Plan-Net (unversioned profile)"
+  ],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 579,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": 103389,
+  "smoke_sha256": "d535ed577b9bc5077d4813015af199aadd8553699f8e5aee875ba97309996966",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 200,
+    "PractitionerRole": 200,
+    "Organization": 200,
+    "InsurancePlan": 200
+  },
+  "pagination_status": "working",
+  "access_posture": "A3",
+  "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
+  "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 7/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
+  "access_notes": "Ending all Medicare Advantage HMO plans in TX/NM effective Dec 31, 2026; remains CMS-0057-F impacted via HealthCare.gov FFE QHP plans in Texas and Louisiana."
+}

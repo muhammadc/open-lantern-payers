@@ -1,0 +1,229 @@
+{
+  "generated_at_utc": "2026-12-05T17:38:00Z",
+  "description": "External ground-truth canaries verified against live payer endpoints, CMS NPPES V2, CMS PECOS PPEF, CMS Order & Referring, and HHS-OIG LEIE UPDATED.csv",
+  "canary_payers": [
+    {
+      "payer_id": "cigna",
+      "expected_postures": [
+        "A3"
+      ],
+      "rationale": "Open anonymous R4 8/8 resources with working pagination"
+    },
+    {
+      "payer_id": "uhc-optum",
+      "expected_postures": [
+        "A3"
+      ],
+      "rationale": "Open anonymous R4 8/8 resources via Optum Flex"
+    },
+    {
+      "payer_id": "humana",
+      "expected_postures": [
+        "A3"
+      ],
+      "rationale": "Open anonymous R4 Plan-Net server"
+    },
+    {
+      "payer_id": "centene",
+      "expected_postures": [
+        "A3"
+      ],
+      "rationale": "Open anonymous R4 8/8 resources"
+    },
+    {
+      "payer_id": "kaiser-permanente",
+      "expected_postures": [
+        "A3"
+      ],
+      "rationale": "Open anonymous R4 server (339K+ Locations)"
+    },
+    {
+      "payer_id": "caresource",
+      "expected_postures": [
+        "A3"
+      ],
+      "rationale": "CareEvolution public Plan-Net endpoint"
+    },
+    {
+      "payer_id": "devoted-health",
+      "expected_postures": [
+        "A3"
+      ],
+      "rationale": "HAPI FHIR R4 Plan-Net server"
+    },
+    {
+      "payer_id": "florida-blue",
+      "expected_postures": [
+        "A2",
+        "A3"
+      ],
+      "rationale": "Open Plan-Net Bundles (/metadata 404 quirk)"
+    },
+    {
+      "payer_id": "aetna",
+      "expected_postures": [
+        "A1"
+      ],
+      "rationale": "Public /metadata 200; search returns 401"
+    },
+    {
+      "payer_id": "elevance-anthem",
+      "expected_postures": [
+        "A1"
+      ],
+      "rationale": "Public /metadata 200; search returns 500 without token"
+    }
+  ],
+  "canary_npis": [
+    {
+      "npi": "1003114950",
+      "provider_name": "DAVID TUTTON",
+      "category": "deactivated_nppes",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1003544388",
+      "provider_name": "",
+      "category": "deactivated_nppes",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1003809716",
+      "provider_name": "",
+      "category": "deactivated_nppes",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1013032093",
+      "provider_name": "",
+      "category": "deactivated_nppes",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1013165083",
+      "provider_name": "",
+      "category": "deactivated_nppes",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1013237577",
+      "provider_name": "",
+      "category": "deactivated_nppes",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1003049693",
+      "provider_name": "SERGE FRANCOIS",
+      "category": "oig_leie_excluded",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1003066291",
+      "provider_name": "DAVID MALEN",
+      "category": "oig_leie_excluded",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1003078684",
+      "provider_name": "HAYRIYE GOK",
+      "category": "oig_leie_excluded",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1003107186",
+      "provider_name": "LAZARO HERNANDEZ",
+      "category": "oig_leie_excluded",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1003184888",
+      "provider_name": "DENNIS GOWIN",
+      "category": "oig_leie_excluded",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1003624487",
+      "provider_name": "ALEXANDER LEVIN",
+      "category": "oig_leie_excluded",
+      "expected_liveness_tier": "L0"
+    },
+    {
+      "npi": "1104208099",
+      "provider_name": "SHAUN NAZAR",
+      "category": "pecos_active_testbed",
+      "expected_liveness_tier": "L3"
+    },
+    {
+      "npi": "1316112089",
+      "provider_name": "BARRY DAVIS",
+      "category": "pecos_active_testbed",
+      "expected_liveness_tier": "L3"
+    },
+    {
+      "npi": "1033670237",
+      "provider_name": "NIKHIL GUPTA",
+      "category": "pecos_active_testbed",
+      "expected_liveness_tier": "L3"
+    },
+    {
+      "npi": "1295358240",
+      "provider_name": "ORESTES QUINONES MORALES",
+      "category": "pecos_active_testbed",
+      "expected_liveness_tier": "L3"
+    },
+    {
+      "npi": "1326253816",
+      "provider_name": "JACQUES DANIEL",
+      "category": "pecos_active_testbed",
+      "expected_liveness_tier": "L3"
+    },
+    {
+      "npi": "1366881161",
+      "provider_name": "HANIN ABOU AYASH",
+      "category": "pecos_active_testbed",
+      "expected_liveness_tier": "L3"
+    },
+    {
+      "npi": "1740713536",
+      "provider_name": "CUONG LE",
+      "category": "pecos_active_testbed",
+      "expected_liveness_tier": "L3"
+    },
+    {
+      "npi": "1003027970",
+      "provider_name": "TED WILLIAMS",
+      "category": "order_referring_only",
+      "expected_liveness_tier": "L2"
+    },
+    {
+      "npi": "1003042193",
+      "provider_name": "RACHEL HAYNES",
+      "category": "order_referring_only",
+      "expected_liveness_tier": "L2"
+    },
+    {
+      "npi": "1003051095",
+      "provider_name": "JODI WEINSTEIN",
+      "category": "order_referring_only",
+      "expected_liveness_tier": "L2"
+    },
+    {
+      "npi": "1003017724",
+      "provider_name": "AKUA ASARE",
+      "category": "nppes_only_uncorroborated",
+      "expected_liveness_tier": "L1"
+    },
+    {
+      "npi": "1003042219",
+      "provider_name": "MARILUZ SANCHEZ",
+      "category": "nppes_only_uncorroborated",
+      "expected_liveness_tier": "L1"
+    },
+    {
+      "npi": "1003042946",
+      "provider_name": "TASHA COOKE",
+      "category": "nppes_only_uncorroborated",
+      "expected_liveness_tier": "L1"
+    }
+  ]
+}

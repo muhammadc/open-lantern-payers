@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Lantern for Payers | CMS-0057-F ePA Readiness &amp; FHIR Telemetry</title>
+  <meta name="description" content="Live CMS-0057-F electronic prior authorization readiness audits for 116 major US health plans (92.3% of regulated lives), 11 clearinghouses &amp; hubs, and a searchable 438-org directory." />
+  <meta name="author" content="Muhammad Chebli" />
+  <link rel="canonical" href="https://payerlantern.org/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Open Lantern for Payers" />
+  <meta property="og:url" content="https://payerlantern.org/" />
+  <meta property="og:title" content="Open Lantern for Payers · Live CMS-0057-F ePA Readiness Telemetry" />
+  <meta property="og:description" content="Only 3 of 116 US health plans publish open FHIR ePA specs; 27 more rely on hubs or direct EHR rollouts. Check local payer status across 438 regulated organizations." />
+  <meta property="og:image" content="https://payerlantern.org/og-card.png" />
+  <meta property="og:image:secure_url" content="https://payerlantern.org/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Open Lantern for Payers — Payer ePA Readiness Beacon: Only 3 of 116 US health plans publish open FHIR ePA specs; 27 more rely on hubs or direct EHR rollouts." />
+  <meta property="article:author" content="Muhammad Chebli" />
+  <meta property="article:published_time" content="2026-12-08T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-12-13T00:00:00Z" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@muhammadc" />
+  <meta name="twitter:title" content="Open Lantern for Payers · Live CMS-0057-F ePA Readiness Telemetry" />
+  <meta name="twitter:description" content="Only 3 of 116 US health plans publish open FHIR ePA specs; 27 more rely on hubs or direct EHR rollouts. Check local payer status across 438 regulated organizations." />
+  <meta name="twitter:image" content="https://payerlantern.org/og-card.png" />
+  <link rel="icon" href="favicon.ico?v=5" sizes="any" />
+  <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=34" />
+  <script>
+    (function () {
+      var saved = null;
+      try {
+        saved = window.localStorage.getItem("olp-theme");
+      } catch (e) {}
+      var theme = saved === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="#readiness" class="brand" id="brand-home-link">
+        <span class="brand-mark brand-lantern" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="7" fill="currentColor" />
+            <circle cx="16" cy="5.2" r="1.7" stroke="#93C5FD" stroke-width="1.4" />
+            <path d="M11 10.2C11 7.6 13.2 6.6 16 6.6C18.8 6.6 21 7.6 21 10.2" stroke="#E2E8F0" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M12.2 10.5C12.8 8.7 14.2 8 16 8C17.8 8 19.2 8.7 19.8 10.5H12.2Z" fill="#F8FAFC" />
+            <rect x="10.2" y="10.3" width="11.6" height="1.8" rx="0.9" fill="#F8FAFC" />
+            <path d="M11.6 12.1H20.4C21.2 15 21.2 18.4 20.4 21.3H11.6C10.8 18.4 10.8 15 11.6 12.1Z" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.15" />
+            <path d="M16 13.7C17.4 15.4 18 16.7 18 17.9C18 19.1 17.1 20 16 20C14.9 20 14 19.1 14 17.9C14 16.7 14.6 15.4 16 13.7Z" fill="#FBBF24" />
+            <path d="M16 15.6C16.7 16.5 17 17.2 17 17.9C17 18.5 16.6 19 16 19C15.4 19 15 18.5 15 17.9C15 17.2 15.3 16.5 16 15.6Z" fill="#FEF3C7" />
+            <line x1="10.4" y1="12.1" x2="10.4" y2="21.3" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round" />
+            <line x1="21.6" y1="12.1" x2="21.6" y2="21.3" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round" />
+            <rect x="10" y="21.3" width="12" height="2" rx="0.9" fill="#F8FAFC" />
+            <path d="M11.2 23.3H20.8L22 25.8H10L11.2 23.3Z" fill="#93C5FD" />
+            <rect x="9" y="25.6" width="14" height="1.7" rx="0.85" fill="#F8FAFC" />
+          </svg>
+        </span>
+        <span class="brand-title">Open Lantern <span class="brand-sub">for Payers</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <div class="nav-tabs" role="tablist">
+          <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-view="readiness" id="tab-readiness">
+            ePA Readiness
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="payers" id="tab-payers">
+            All 116 Payers
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="research" id="tab-research">
+            Research &amp; Data
+          </button>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-snapshot" id="header-snapshot-label" aria-label="Telemetry snapshot date"></span>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-theme-toggle" aria-label="Toggle light or dark theme" aria-pressed="false">
+          Dark
+        </button>
+      </div>
+    </div>
+    <div class="header-scroll-track" aria-hidden="true"><div class="header-scroll-fill" id="epa-scroll-progress"></div></div>
+  </header>
+
+  <main id="main-content" class="main-shell">
+    <!-- VIEW 1: ePA READINESS (HERO, 4 CLICKABLE KPIs, TIMELINE, MARKET LOOKUP MAP, TELEMETRY, TOP PAYERS, SIGNALS) -->
+    <div class="view-panel active" id="view-readiness" role="tabpanel" aria-labelledby="tab-readiness">
+      <!-- HERO SECTION -->
+      <section class="page-section hero-section" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="hero-attribution">
+                Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a> &middot; Open FHIR telemetry for US health plans
+              </p>
+              <h1 id="hero-heading">Only 3 of 116 US health plans publish open FHIR ePA specs; 27 more rely on hubs or direct EHR rollouts.</h1>
+              <p class="hero-lead" id="hero-lead">
+                Weekly ePA readiness audits for <strong id="hero-payer-count">116</strong> major US health plans (92.3% of regulated MA and Medicaid MCO lives), plus a searchable directory of 438 regulated parent organizations to check local payer status.
+              </p>
+              <div class="hero-actions">
+                <a href="#find-my-payer" class="btn btn-primary" id="btn-jump-find-payer">Find your payer</a>
+                <button type="button" class="btn btn-outline" id="btn-view-all-epa">Explore all 116 payers &rarr;</button>
+              </div>
+            </div>
+            <div class="hero-visual" id="hero-beacon-visual" aria-label="Live CMS-0057-F readiness telemetry visual"></div>
+          </div>
+
+          <!-- 4 HERO METRICS STRIP -->
+          <div class="kpi-strip" id="hero-kpi-strip" aria-label="Key telemetry findings"></div>
+        </div>
+      </section>
+
+      <!-- REGULATORY TIMELINE SECTION -->
+      <section class="page-section section-bordered scroll-stage-section" id="timeline-section" aria-labelledby="timeline-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Regulatory Timeline</p>
+            <h2 id="timeline-heading">Three federal milestones govern the shift to FHIR prior authorization</h2>
+            <p class="section-lead" id="timeline-sub">
+              CMS-0057-F requires Medicare Advantage, Medicaid, CHIP, and FFM QHP plans to launch medical ePA APIs first; mandatory clinician reporting follows in 2028.
+            </p>
+          </div>
+
+          <div class="compliance-ribbon" id="compliance-countdown-strip" aria-label="CMS Regulatory Compliance Countdowns"></div>
+
+          <details class="disclosure-panel" id="reg-scope-drawer">
+            <summary>
+              <span class="disclosure-title">Regulatory deadlines, CFR citations &amp; exemptions</span>
+              <span class="disclosure-hint">CFR &amp; links</span>
+            </summary>
+            <div class="disclosure-body" id="reg-scope-body"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FIND MY PAYER SECTION (DIRECTLY UNDER REGULATORY TIMELINE) -->
+      <section class="page-section section-bordered scroll-stage-section" id="find-my-payer" aria-labelledby="find-payer-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Market Lookup</p>
+            <h2 id="find-payer-heading">Check which health plans operate in your state and where delegated UM (specialty PA vendors) applies</h2>
+            <p class="section-lead">
+              Search by plan name, card brand, or UM vendor, or pick a state on the map to see active local and national payers.
+            </p>
+          </div>
+
+          <div class="finder-split">
+            <!-- LEFT 50%: SEARCH + US TILE MAP -->
+            <div class="surface-card finder-map-pane">
+              <div class="finder-controls">
+                <div class="typeahead-wrap">
+                  <label for="find-payer-input" class="sr-only">Search for your health plan</label>
+                  <input
+                    type="search"
+                    id="find-payer-input"
+                    class="finder-input"
+                    autocomplete="off"
+                    placeholder="Search 438 orgs or plan names…"
+                    aria-autocomplete="list"
+                    aria-controls="find-payer-dropdown"
+                    aria-expanded="false"
+                  />
+                  <div class="typeahead-dropdown" id="find-payer-dropdown" role="listbox" hidden></div>
+                </div>
+
+                <select id="find-state-select" class="input-select finder-state-select" aria-label="Filter payers by US state">
+                  <option value="ALL">All US States</option>
+                </select>
+              </div>
+
+              <div class="us-tile-map-panel" id="us-tile-map-panel">
+                <div class="us-tile-header">
+                  <div class="us-tile-legend" aria-label="Map legend">
+                    <span class="legend-item"><span class="legend-swatch swatch-regional"></span> Regional + National</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-national"></span> National only</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-selected"></span> Selected</span>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-state">Reset</button>
+                </div>
+                <div class="us-tile-callout" id="us-tile-callout" aria-live="polite">
+                  Select any state square to view every monitored health plan in that market.
+                </div>
+                <div class="us-tile-map" id="us-tile-map" role="group" aria-label="Geometric US state tile map"></div>
+              </div>
+            </div>
+
+            <!-- RIGHT 50%: STATE PAYER LIST -->
+            <div class="surface-card finder-list-pane" id="state-results-wrap" aria-live="polite"></div>
+          </div>
+
+          <!-- COLLAPSIBLE PRACTICE PAYER MIX WATCHLIST -->
+          <details class="disclosure-panel" id="watchlist-drawer">
+            <summary>
+              <span class="disclosure-title" id="watchlist-summary-title">My Practice Watchlist (0)</span>
+              <span class="disclosure-hint">Compare pinned payers</span>
+            </summary>
+            <div class="disclosure-body">
+              <div class="watchlist-toolbar">
+                <span class="muted-caption">Pin your practice's key payers (+ Track) to compare readiness side by side or export as CSV.</span>
+                <div class="watchlist-actions">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-export-mix" hidden>Export CSV</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-mix">Clear</button>
+                </div>
+              </div>
+              <div id="my-payer-mix-body" class="spaced-top-sm"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- VISUAL SNAPSHOT SECTION (INTERACTIVE SVG CHART WITH SEGMENTED TOGGLE) -->
+      <section class="page-section section-bordered scroll-stage-section" id="viz-section" aria-labelledby="viz-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <p class="section-eyebrow">Telemetry Snapshot</p>
+              <h2 id="viz-heading">Public portal specs lag behind while clearinghouse hubs and EHR rollouts advance</h2>
+              <p class="section-lead" id="viz-sub">
+                Toggle between CMS-0057-F prior authorization readiness tiers, live-scraped Availity &amp; OnyxOS/Safhir plus partner-gated intermediary hubs, and live FHIR Plan-Net directory probes.
+              </p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Snapshot chart view" id="overview-chart-tabs">
+              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-chart-mode="epa" id="seg-chart-epa">
+                ePA Readiness
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="hubs" id="seg-chart-hubs">
+                Intermediary Hubs
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="plannet" id="seg-chart-plannet">
+                Plan-Net Access
+              </button>
+            </div>
+          </div>
+
+          <div class="surface-card chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 class="chart-title" id="overview-chart-title">CMS-0057-F readiness tiers and workflow disclosure across 116 health plans</h3>
+                <p class="chart-subtitle" id="overview-chart-subtitle">Hover any bar segment to inspect counts and matching health plans.</p>
+              </div>
+              <div class="chart-legend" id="overview-chart-legend"></div>
+            </div>
+            <div id="overview-hub-meta" hidden></div>
+            <div class="svg-chart-wrap" id="overview-svg-chart"></div>
+            <div id="overview-hub-partners" hidden></div>
+          </div>
+
+          <details class="disclosure-panel" id="blind-spots-drawer">
+            <summary>
+              <span class="disclosure-title">Why do only 3 of 116 public portals show FHIR ePA specs? (What public probes miss &amp; WEDI survey)</span>
+              <span class="disclosure-hint">Readiness context</span>
+            </summary>
+            <div class="disclosure-body" id="blind-spots-body"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- TOP HEALTH PLANS SECTION -->
+      <section class="page-section section-bordered scroll-stage-section" id="top-payers-section" aria-labelledby="top-payers-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <p class="section-eyebrow">National Benchmarks</p>
+              <h2 id="top-payers-heading">Major national payers rely on portals, hubs, and delegated UM vendors today</h2>
+              <p class="section-lead" id="readiness-summary-line">Loading telemetry…</p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Filter top health plans" id="top-payers-filter">
+              <button type="button" class="seg-btn active" data-top-filter="all">All Top 12</button>
+              <button type="button" class="seg-btn" data-top-filter="active_epa">Docs / Preview / Hub</button>
+              <button type="button" class="seg-btn" data-top-filter="open_plannet">Open Plan-Net</button>
+            </div>
+          </div>
+
+          <div class="harvey-legend-bar" id="harvey-legend-bar" aria-label="Harvey ball readiness key"></div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="top-payers-table">
+              <thead>
+                <tr>
+                  <th>Health Plan</th>
+                  <th>Portal ePA</th>
+                  <th>FHIR Scope</th>
+                  <th>Delegated UM <span class="th-info-tip" tabindex="0" title="Delegated Utilization Management: third-party specialty prior-auth vendors (e.g., EviCore, Carelon, Evolent) handling radiology, cardiology, oncology, or MSK auths outside the payer's main portal/API." aria-label="Delegated Utilization Management: third-party specialty prior-auth vendors">?</span></th>
+                  <th>Plan-Net</th>
+                  <th class="num">Score <button type="button" class="th-info-tip score-info-btn" data-explain-score title="Explain Open Lantern Readiness Score (0–100)" aria-label="Explain Open Lantern Readiness Score">?</button></th>
+                  <th class="num">Watchlist</th>
+                </tr>
+              </thead>
+              <tbody id="top-payers-tbody"></tbody>
+            </table>
+          </div>
+
+          <details class="disclosure-panel" id="epa-explainer-drawer">
+            <summary>
+              <span class="disclosure-title">How the 4 mandated CMS-0057-F workflows fit together (CRD · DTR · PAS · Push)</span>
+              <span class="disclosure-hint">Workflow guide</span>
+            </summary>
+            <div class="disclosure-body" id="epa-explainer-body"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SUPPLEMENTAL RESEARCH: NEWS & PAYER ANNOUNCEMENTS PREVIEW -->
+      <section class="page-section section-bordered scroll-stage-section" id="market-signals-preview" aria-labelledby="signals-preview-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <p class="section-eyebrow">Supplemental Research</p>
+              <h2 id="signals-preview-heading">Intermediary hubs and private rollouts are moving faster than public portals</h2>
+              <p class="section-lead">
+                Curated news, WEDI readiness surveys, clearinghouse payer lists, and company announcements supplementing our live endpoint probes.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-view-all-research">All research &amp; news &rarr;</button>
+          </div>
+          <div class="signals-grid" id="landing-signals-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: ALL PAYERS (DEEP AUDITED 40 + FULL CMS-0057-F UNIVERSE 476) -->
+    <div class="view-panel" id="view-payers" role="tabpanel" aria-labelledby="tab-payers" hidden>
+      <section class="page-section">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <p class="section-eyebrow">Full Payer Ledger</p>
+              <h1 class="view-h1" id="epa-view-heading">US Health Plans: 116 Deep-Audited Payers &amp; 438 Regulated Organizations</h1>
+              <p class="section-lead" id="epa-methodology-note"></p>
+            </div>
+            <div class="segmented-control" id="payers-scope-tabs" role="tablist" aria-label="Payer ledger scope">
+              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-payers-scope="audited" id="btn-scope-audited">
+                Deep Audited (116)
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-payers-scope="universe" id="btn-scope-universe">
+                Full CMS-0057-F Universe (438)
+              </button>
+            </div>
+          </div>
+
+          <!-- SCOPE A: DEEP AUDITED 40 PAYERS -->
+          <div id="payers-audited-panel">
+            <div class="toolbar">
+              <div class="segmented-control" id="epa-tier-filters" role="group" aria-label="Filter by ePA disclosure tier">
+                <button type="button" class="seg-btn active" data-epa-tier="ALL" id="chip-epa-all">All 116</button>
+                <button type="button" class="seg-btn" data-epa-tier="fhir_documented">FHIR ePA Docs</button>
+                <button type="button" class="seg-btn" data-epa-tier="preview_documented">Preview</button>
+                <button type="button" class="seg-btn" data-epa-tier="hub_announced" id="chip-epa-hub">Hub / EHR Signal</button>
+                <button type="button" class="seg-btn" data-epa-tier="delegated_only" title="Plans routing specialty prior auths through third-party UM vendors (EviCore, Carelon, Evolent) without public FHIR ePA specs">Delegated UM</button>
+                <button type="button" class="seg-btn" data-epa-tier="undisclosed">Undisclosed</button>
+                <button type="button" class="seg-btn" data-epa-tier="watchlist" id="chip-epa-watchlist">Watchlist (0)</button>
+              </div>
+              <div class="filter-controls">
+                <select id="posture-select" class="input-select" aria-label="Filter by Plan-Net posture">
+                  <option value="ALL">All Plan-Net Postures</option>
+                  <option value="OPEN">A3 + A2 · Open Plan-Net</option>
+                  <option value="A3">A3 · Open Anonymous</option>
+                  <option value="A2">A2 · Open w/ Quirk</option>
+                  <option value="A1">A1 · Metadata Only</option>
+                  <option value="A0">A0 · Gated / Unavail</option>
+                </select>
+                <input type="search" id="epa-search" class="input-search" placeholder="Filter payer, brand, state, or UM…" aria-label="Filter payers" />
+              </div>
+            </div>
+
+            <div class="payers-watchlist-bar" id="payers-watchlist-bar" hidden>
+              <div class="payers-watchlist-info">
+                <strong>My Practice Watchlist (<span id="payers-watchlist-count">0</span>)</strong>
+                <span class="muted-caption">Pinned payers persist in your browser across tabs.</span>
+              </div>
+              <div class="watchlist-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-payers-filter-watchlist">View Watchlist Only</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-payers-export-mix">Export Watchlist CSV</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-payers-clear-mix">Clear</button>
+              </div>
+            </div>
+
+            <div class="table-meta-bar">
+              <span class="result-count" id="epa-result-count">Showing 109 of 116 health plans</span>
+              <span class="muted-caption">Click any column header to sort · Click any row to open the full dossier</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table sortable-table" id="epa-matrix-table">
+                <thead>
+                  <tr>
+                    <th><button type="button" class="sort-btn" data-sort-col="name">Health Plan <span class="sort-ind"></span></button></th>
+                    <th><button type="button" class="sort-btn" data-sort-col="epa">Portal ePA <span class="sort-ind"></span></button></th>
+                    <th>FHIR Scope</th>
+                    <th>Delegated UM <span class="th-info-tip" tabindex="0" title="Delegated Utilization Management: third-party specialty prior-auth vendors (e.g., EviCore, Carelon, Evolent) handling radiology, cardiology, oncology, or MSK auths outside the payer's main portal/API." aria-label="Delegated Utilization Management: third-party specialty prior-auth vendors">?</span></th>
+                    <th><button type="button" class="sort-btn" data-sort-col="posture">Plan-Net <span class="sort-ind"></span></button></th>
+                    <th class="num"><button type="button" class="sort-btn sort-num" data-sort-col="score">Score <span class="sort-ind"></span></button><button type="button" class="th-info-tip score-info-btn" data-explain-score title="Explain Open Lantern Readiness Score (0–100)" aria-label="Explain Open Lantern Readiness Score">?</button></th>
+                    <th class="num">Watchlist</th>
+                  </tr>
+                </thead>
+                <tbody id="epa-matrix-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SCOPE B: FULL CMS-0057-F REGULATED US PAYER UNIVERSE (476 PARENT ORGS & 1,542+ PLAN NAMES) -->
+          <div id="payers-universe-panel" hidden>
+            <div class="universe-summary-bar" id="universe-summary-bar"></div>
+            <div class="toolbar">
+              <div class="segmented-control" id="universe-tier-filters" role="group" aria-label="Filter universe by coverage tier">
+                <button type="button" class="seg-btn active" data-uni-tier="ALL">All 438</button>
+                <button type="button" class="seg-btn" data-uni-tier="deep_audited">Deep Audited (116)</button>
+                <button type="button" class="seg-btn" data-uni-tier="availity_pa">Availity PA Hub (21)</button>
+                <button type="button" class="seg-btn" data-uni-tier="onyx_pa">OnyxOS ePA Hub (26)</button>
+                <button type="button" class="seg-btn" data-uni-tier="early_adopter">CMS Early Adopters</button>
+                <button type="button" class="seg-btn" data-uni-tier="registry_tracked">Registry Tracked</button>
+              </div>
+              <div class="filter-controls wide-controls">
+                <select id="universe-status-select" class="input-select" aria-label="Filter by operational status">
+                  <option value="ALL">All Statuses</option>
+                  <option value="verified_fhir">Verified FHIR (26)</option>
+                  <option value="hub_signal">Hub / EHR Signal (24)</option>
+                  <option value="metadata_qhp">Metadata / QHP Live (42)</option>
+                  <option value="portal_gated">Portal-Gated (39)</option>
+                  <option value="registry_only">Registry Only (345)</option>
+                </select>
+                <select id="universe-program-select" class="input-select" aria-label="Filter by CMS-0057-F program">
+                  <option value="ALL">All Programs</option>
+                  <option value="Medicare Advantage">Medicare Advantage</option>
+                  <option value="Medicaid MCO">Medicaid MCO</option>
+                  <option value="Medicaid FFS">Medicaid FFS (56)</option>
+                  <option value="FFM QHP">FFM QHP</option>
+                </select>
+                <select id="universe-state-select" class="input-select" aria-label="Filter by US state">
+                  <option value="ALL">All States</option>
+                </select>
+                <select id="universe-sort-select" class="input-select" aria-label="Sort payer universe">
+                  <option value="score_desc">Score, highest first</option>
+                  <option value="score_asc">Score, lowest first</option>
+                  <option value="enr_desc">Regulated lives, highest first</option>
+                  <option value="name_asc">Name, A to Z</option>
+                  <option value="name_desc">Name, Z to A</option>
+                </select>
+                <input type="search" id="universe-search" class="input-search" placeholder="Search 438 orgs &amp; 1,700+ plan names (e.g. WellCare, Peoples Health)…" aria-label="Search CMS-0057-F payer universe and plan names" />
+              </div>
+            </div>
+
+            <div class="table-meta-bar">
+              <span class="result-count" id="universe-result-count">Showing 1–50 of 438 organizations</span>
+              <span class="muted-caption">Click any row to open its full 100-point Report Card &amp; download JSON/CSV</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table sortable-table" id="universe-table">
+                <thead>
+                  <tr>
+                    <th class="num">#</th>
+                    <th><button type="button" class="sort-btn" data-uni-sort="name">Parent Organization / Plans <span class="sort-ind"></span></button></th>
+                    <th><button type="button" class="sort-btn" data-uni-sort="score">Score <span class="sort-ind"></span></button><button type="button" class="th-info-tip score-info-btn" data-explain-score title="Explain Open Lantern Readiness Score (0–100)" aria-label="Explain Open Lantern Readiness Score">?</button></th>
+                    <th>Status &amp; Signal</th>
+                    <th>Regulated Programs</th>
+                    <th class="num"><button type="button" class="sort-btn sort-num" data-uni-sort="enrollment">Regulated Lives <span class="sort-ind"></span></button></th>
+                  </tr>
+                </thead>
+                <tbody id="universe-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar" id="universe-pagination"></div>
+          </div>
+
+          <div class="disclosure-stack">
+            <details class="disclosure-panel">
+              <summary>
+                <span class="disclosure-title">Reference: The 6 distinct ePA workflows &amp; CMS-0057-F scope</span>
+                <span class="disclosure-hint">Framework</span>
+              </summary>
+              <div class="disclosure-body">
+                <p class="disclosure-lead">
+                  CMS-0057-F mandates four distinct FHIR API capabilities (<strong>CRD</strong>, <strong>DTR</strong>, <strong>PAS Submit</strong>, and <strong>PAS Push/Updates</strong>)
+                  for <em>non-drug medical items &amp; services only</em> across MA, Medicaid, CHIP, and FFM QHP plans, excluding Commercial ERISA and pharmacy drugs (<strong>NCPDP SCRIPT</strong>).
+                </p>
+                <div class="workflow-grid" id="epa-workflows-grid"></div>
+              </div>
+            </details>
+
+            <details class="disclosure-panel">
+              <summary>
+                <span class="disclosure-title">Plan-Net 8-resource &amp; search-parameter conformance matrix (All 116 payers)</span>
+                <span class="disclosure-hint">FHIR R4 Matrix</span>
+              </summary>
+              <div class="disclosure-body">
+                <div class="table-wrap">
+                  <table class="data-table matrix-table" id="resource-matrix-table">
+                    <thead id="resource-matrix-thead"></thead>
+                    <tbody id="resource-matrix-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 3: ePA RESEARCH, HUBS & UM LANDSCAPE, METHODOLOGY & OPEN DATA -->
+    <div class="view-panel" id="view-research" role="tabpanel" aria-labelledby="tab-research" hidden>
+      <section class="page-section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">CMS-0057-F Research &amp; Open Data</p>
+            <h1 class="view-h1" id="research-heading">What live probes miss: intermediary hubs, EHR rollouts, and delegated UM</h1>
+            <p class="section-lead" id="research-lead">
+              Primary-source market intelligence, intermediary hub architecture, 100-point scoring methodology, and CC BY 4.0 ePA datasets behind Open Lantern for Payers. Zero PHI.
+            </p>
+          </div>
+
+          <div class="disclosure-stack">
+            <!-- DRAWER 1: NEWS, INDUSTRY SURVEYS & COMPANY ANNOUNCEMENTS -->
+            <details class="disclosure-panel" id="research-news-drawer" open>
+              <summary>
+                <span class="disclosure-title">News, Industry Surveys &amp; Company Announcements</span>
+                <span class="disclosure-hint" id="news-count-hint">12 Primary Sources · 1 Excluded Ref</span>
+              </summary>
+              <div class="disclosure-body">
+                <div class="research-context-box" id="research-blindspots-box"></div>
+                <div class="toolbar spaced-top-md">
+                  <div class="segmented-control" id="news-category-filters" role="group" aria-label="Filter announcements by category"></div>
+                  <span class="result-count" id="news-result-count"></span>
+                </div>
+                <div class="signals-list" id="research-signals-list"></div>
+              </div>
+            </details>
+
+            <!-- DRAWER 2: INTERMEDIARY HUBS & DELEGATED UM LANDSCAPE -->
+            <details class="disclosure-panel" id="research-hubs-um-drawer" open>
+              <summary>
+                <span class="disclosure-title">Intermediary Hubs &amp; Delegated UM (Specialty PA Vendors)</span>
+                <span class="disclosure-hint" id="hubs-um-hint">Availity · Partner Hubs · Specialty PA Vendors</span>
+              </summary>
+              <div class="disclosure-body">
+                <p class="disclosure-lead">
+                  Most US health plans do not publish standalone FHIR ePA specs on open developer portals. Availity and OnyxOS / Safhir are the two multi-payer hubs publishing open CMS-0057-F FHIR rosters; the other 9 tracked clearinghouses, association hubs, and UM networks either gate FHIR endpoints by contract or publish legacy EDI X12 278 lists (kept separate from FHIR CMS-0057-F readiness scores).
+                </p>
+                <div id="research-hubs-landscape"></div>
+                <div class="spaced-top-md">
+                  <h3 class="sub-section-title">Delegated UM (Specialty PA Carve-Out) Vendors Across 116 Deep-Audited Health Plans</h3>
+                  <p class="muted-caption">Third-party utilization management vendors handling specialty prior auths (radiology, cardiology, oncology, MSK) outside a payer's main portal. Click any vendor card to filter All Payers.</p>
+                  <div class="um-vendor-grid spaced-top-sm" id="research-um-grid"></div>
+                </div>
+              </div>
+            </details>
+
+            <!-- DRAWER 3: DATA SOURCES, COLLECTION METHODOLOGY, 100-POINT RUBRIC & SHA-256 PROVENANCE -->
+            <details class="disclosure-panel" id="research-methodology-drawer">
+              <summary>
+                <span class="disclosure-title">Data Sources, Collection Methodology &amp; 100-Point Rubric</span>
+                <span class="disclosure-hint" id="prov-count-hint">SHA-256 Verified</span>
+              </summary>
+              <div class="disclosure-body">
+                <div class="table-wrap">
+                  <table class="data-table" id="scorecard-rubric-table">
+                    <thead>
+                      <tr>
+                        <th>Category</th>
+                        <th>Scoring Criterion</th>
+                        <th class="num">Max Points</th>
+                      </tr>
+                    </thead>
+                    <tbody id="scorecard-rubric-tbody"></tbody>
+                  </table>
+                </div>
+
+                <div class="methodology-pipeline spaced-top-md" id="methodology-pipeline"></div>
+
+                <div class="methodology-grid spaced-top-md" id="methodology-grid"></div>
+
+                <div class="table-wrap spaced-top-md">
+                  <table class="data-table" id="provenance-table">
+                    <thead>
+                      <tr>
+                        <th>Artifact</th>
+                        <th>Fetched (UTC)</th>
+                        <th class="num">HTTP</th>
+                        <th>SHA-256</th>
+                        <th>Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody id="provenance-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+
+            <!-- DRAWER 4: OPEN ePA DATASETS (CC BY 4.0) & DUCKDB SQL -->
+            <details class="disclosure-panel" id="research-exports-drawer">
+              <summary>
+                <span class="disclosure-title">Open ePA Datasets (CC BY 4.0) &amp; DuckDB SQL Recipes</span>
+                <span class="disclosure-hint">CC BY 4.0</span>
+              </summary>
+              <div class="disclosure-body">
+                <div class="two-col-section">
+                  <div class="table-wrap">
+                    <table class="data-table" id="exports-table">
+                      <thead>
+                        <tr>
+                          <th>Artifact</th>
+                          <th>Format</th>
+                          <th class="num">Rows</th>
+                          <th class="num">Size</th>
+                        </tr>
+                      </thead>
+                      <tbody id="exports-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="code-card">
+                    <div class="code-card-head">
+                      <span>DuckDB SQL</span>
+                      <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-sql">Copy SQL</button>
+                    </div>
+                    <pre class="code-block"><code id="duckdb-sql-code"></code></pre>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div id="footer-meta">
+        <strong>Open Lantern for Payers</strong> · Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern</a> · CC BY 4.0
+      </div>
+      <div class="footer-links">
+        <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a>
+        <a href="https://github.com/muhammadc/open-lantern-payers" target="_blank" rel="noopener">GitHub</a>
+        <a href="#research" id="footer-methodology-link">Methodology &amp; Data</a>
+        <button type="button" class="btn btn-outline btn-sm" id="footer-about-btn">About</button>
+        <a href="?correct=1" id="footer-correct-link" class="btn btn-outline btn-sm">Correct the Record</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER PAYER READINESS DOSSIER DRAWER -->
+  <div class="drawer-backdrop" id="payer-drawer-backdrop" hidden>
+    <aside class="exec-drawer" id="payer-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <div class="section-eyebrow" id="drawer-kicker">Payer Readiness Dossier</div>
+          <h3 id="drawer-title">Health Plan</h3>
+          <div class="payer-seg-sub" id="drawer-subtitle"></div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm drawer-close" id="drawer-close" aria-label="Close drawer">Close &times;</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-footer" id="drawer-footer"></div>
+    </aside>
+  </div>
+
+  <!-- MODAL: About / Correct the Record -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="section-eyebrow" id="modal-eyebrow" hidden></div>
+          <h3 id="modal-title">Details</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm modal-close" id="modal-close" aria-label="Close modal">Close &times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
+
+  <script src="app.js?v=41" defer></script>
+</body>
+</html>

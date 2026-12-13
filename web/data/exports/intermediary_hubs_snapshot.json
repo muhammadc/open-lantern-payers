@@ -1,0 +1,1082 @@
+{
+  "generated_at_utc": "2026-12-08T20:19:53Z",
+  "hubs": [
+    {
+      "hub_id": "availity",
+      "hub_name": "Availity FHIR Gateway (CMS-0057-F Connectivity Hub)",
+      "hub_type": "Clearinghouse / Multi-Payer FHIR Gateway",
+      "routing_model": "Single shared gateway routed via Availity Payer ID (requires Developer Portal approval, OAuth 2.0, IP whitelisting, and Availity Essentials registration)",
+      "production_gateway_url": "https://api.availity.com",
+      "qa_gateway_url": "https://qua.api.availity.com",
+      "production_ip_status": "To be determined",
+      "companion_guide_version": "12.08.2026.1",
+      "companion_guide_url": "https://essentials.availity.com/availity/help-open/oxy_ex-1/onb-implementation-docs/implementation_docs/prior_authorization_connectivity_hub/overview/c_overview.html",
+      "env_urls_page": "https://essentials.availity.com/availity/help-open/oxy_ex-1/onb-implementation-docs/implementation_docs/prior_authorization_connectivity_hub/References%20and%20Resources/c_environment_urls.html",
+      "payer_list_url": "https://www.availity.com/cms-0057-f-payer-list/",
+      "as_of_label": "November 1st, 2026",
+      "go_live_banner": "Expected rolling go-lives throughout H1 2027. A confirmed January 1, 2027 live payer list will be provided as that date approaches.",
+      "scraped_at_utc": "2026-12-08T20:19:51Z",
+      "payer_list_sha256": "e7f8fe616e430872f1b3f14c0c0904541a1f41d1adf43e5dc631bacf5b96359c",
+      "env_urls_sha256": "4cf9174f73c262778f416e26ee08578d33f2eee42c1b86b1fb9b2e1f84bd47aa",
+      "environments": [
+        {
+          "environment": "Non-Production environment",
+          "url": "https://qua.api.availity.com",
+          "ip_address": "Primary: 20.122.33.64 Secondary: 52.165.199.16"
+        },
+        {
+          "environment": "Non-Production (DataPower Whitelisting)",
+          "url": "N/A",
+          "ip_address": "199.116.184.0/21 208.79.132.0/22 154.57.48.0/21"
+        },
+        {
+          "environment": "Production environment",
+          "url": "https://api.availity.com",
+          "ip_address": "To be determined"
+        }
+      ],
+      "summary": {
+        "total_listed_payers": 24,
+        "prior_auth_count": 21,
+        "provider_access_count": 15,
+        "payer_to_payer_count": 13,
+        "matched_deep_audited_payers": 19
+      },
+      "payers": [
+        {
+          "raw_payer_name": "BCBS Idaho",
+          "matched_payer_id": "bcbs-idaho",
+          "payer_to_payer": false,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Kansas",
+          "matched_payer_id": "bcbs-kansas",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Massachusetts",
+          "matched_payer_id": "bcbs-ma",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Michigan",
+          "matched_payer_id": "bcbs-mi",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Minnesota",
+          "matched_payer_id": "bcbs-mn",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Nebraska",
+          "matched_payer_id": "bcbs-nebraska",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS New Jersey / Horizon",
+          "matched_payer_id": "horizon-bcbsnj",
+          "payer_to_payer": false,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS North Dakota",
+          "matched_payer_id": "bcbs-north-dakota",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Vermont",
+          "matched_payer_id": null,
+          "payer_to_payer": false,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "BCBS Wyoming",
+          "matched_payer_id": "bcbs-wyoming",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Cambia",
+          "matched_payer_id": "regence",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Centene",
+          "matched_payer_id": "centene",
+          "payer_to_payer": true,
+          "provider_access": false,
+          "prior_auth": false
+        },
+        {
+          "raw_payer_name": "Cobalt",
+          "matched_payer_id": null,
+          "payer_to_payer": false,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Community First Health Plans",
+          "matched_payer_id": "community-first-health-plans",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Emergient",
+          "matched_payer_id": null,
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Florida Blue",
+          "matched_payer_id": "florida-blue",
+          "payer_to_payer": true,
+          "provider_access": false,
+          "prior_auth": false
+        },
+        {
+          "raw_payer_name": "Florida Health Care Plans",
+          "matched_payer_id": null,
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "HCSC / HMOReDirect",
+          "matched_payer_id": "hcsc",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Health Management Administrators",
+          "matched_payer_id": null,
+          "payer_to_payer": false,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Humana",
+          "matched_payer_id": "humana",
+          "payer_to_payer": true,
+          "provider_access": false,
+          "prior_auth": false
+        },
+        {
+          "raw_payer_name": "Medica Health Plans",
+          "matched_payer_id": "medica-health-plans",
+          "payer_to_payer": true,
+          "provider_access": true,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Oscar",
+          "matched_payer_id": "oscar-health",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Premera",
+          "matched_payer_id": "premera-bc",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        },
+        {
+          "raw_payer_name": "Trillium Health Resources",
+          "matched_payer_id": "trillium-health-resources",
+          "payer_to_payer": false,
+          "provider_access": false,
+          "prior_auth": true
+        }
+      ]
+    },
+    {
+      "hub_id": "onyx-safhir",
+      "hub_name": "OnyxOS / Safhir Registration Portal (Onyx Technology)",
+      "hub_type": "Multi-Payer & State Medicaid FHIR API Platform",
+      "visibility_posture": "Open Public Data-Providers Roster (OAuth 2.0 / JWKS Onboarding)",
+      "scraped_at_utc": "2026-12-08T20:19:53Z",
+      "payer_list_url": "https://developer.safhir.io/portal/data-providers/list",
+      "portal_url": "https://developer.safhir.io/portal/",
+      "docs_url": "https://docs.safhir.io/safhir_api_documentation.html",
+      "production_gateway_url": "https://developer.safhir.io/portal/",
+      "go_live_banner": "Live production active organizations listed on OnyxOS / Safhir (TEST/STG/Sandbox and inactive rows excluded). Requires OAuth 2.0 / JWKS app registration and per-payer approval.",
+      "payer_list_sha256": "dfb6dd78a2d57d94b0cbd8e683842c0f9384d611727c5f033857e52d5b582116",
+      "summary": {
+        "total_listed_payers": 61,
+        "prior_auth_count": 28,
+        "um_vendor_count": 28,
+        "provider_access_count": 42,
+        "payer_to_payer_count": 48,
+        "matched_deep_audited_payers": 18,
+        "matched_deep_audited_epa": 7,
+        "matched_medicaid_ffs_epa": 18
+      },
+      "payers": [
+        {
+          "raw_payer_name": "BlueKC",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "CHGSD",
+          "matched_payer_id": "community-health-group-ca",
+          "matched_display_name": "Community Health Group",
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Connecticut",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ct",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Elderplan",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Emergient Wyoming Blue",
+          "matched_payer_id": "bcbs-wyoming",
+          "matched_display_name": "Blue Cross Blue Shield of Wyoming",
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Harvard Pilgrim Health Care",
+          "matched_payer_id": "point32health",
+          "matched_display_name": "Point32Health (Harvard Pilgrim / Tufts)",
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": false,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Medstar",
+          "matched_payer_id": "medstar-family-choice",
+          "matched_display_name": "MedStar Family Choice",
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Neighborhood Health Plan of Rhode Island",
+          "matched_payer_id": "nhpri",
+          "matched_display_name": "Neighborhood Health Plan of Rhode Island",
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Providence Health Plan",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "SCAN Health",
+          "matched_payer_id": "scan-group",
+          "matched_display_name": "SCAN Health Plan",
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Alaska",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ak",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Colorado",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-co",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State Of Delaware",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-de",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Georgia",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ga",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Indiana",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-in",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Kansas",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ks",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Louisiana",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-la",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Maine",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-me",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Massachusetts",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ma",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Nevada",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-nv",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Ohio",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-oh",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Oklahoma",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ok",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Pennsylvania",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-pa",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Rhode Island",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ri",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Vermont",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-vt",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of West Virginia",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-wv",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Wisconsin",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-wi",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Wellmark",
+          "matched_payer_id": "wellmark-bcbs",
+          "matched_display_name": "Wellmark Blue Cross and Blue Shield",
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": false
+        },
+        {
+          "raw_payer_name": "ALTERWOOD",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "American Health Plan",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "BCBSMA",
+          "matched_payer_id": "bcbs-ma",
+          "matched_display_name": "Blue Cross Blue Shield of Massachusetts",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": false
+        },
+        {
+          "raw_payer_name": "Blue Cross Blue Shield Alabama",
+          "matched_payer_id": "bcbs-al",
+          "matched_display_name": "Blue Cross and Blue Shield of Alabama",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Blue Cross Blue Shield of Michigan",
+          "matched_payer_id": "bcbs-mi",
+          "matched_display_name": "Blue Cross Blue Shield of Michigan",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Blue Cross Idaho",
+          "matched_payer_id": "bcbs-idaho",
+          "matched_display_name": "Blue Cross of Idaho",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "BlueCross BlueShield of Louisiana",
+          "matched_payer_id": "bcbs-la",
+          "matched_display_name": "Louisiana Blue (BCBS LA)",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "BlueCross BlueShield of Louisiana Medicare Advantage",
+          "matched_payer_id": "bcbs-la",
+          "matched_display_name": "Louisiana Blue (BCBS LA)",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "BlueCross BlueShield of Nebraska",
+          "matched_payer_id": "bcbs-nebraska",
+          "matched_display_name": "Blue Cross and Blue Shield of Nebraska",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "BlueCross BlueShield of Vermont",
+          "matched_payer_id": null,
+          "matched_display_name": "Blue Cross and Blue Shield of Vermont",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": false,
+          "patient_access": false
+        },
+        {
+          "raw_payer_name": "Cambia Health Solutions",
+          "matched_payer_id": "regence",
+          "matched_display_name": "Regence BlueCross BlueShield (Cambia)",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Community First Health Plan",
+          "matched_payer_id": "community-first-health-plans",
+          "matched_display_name": "Community First Health Plans",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "CT DSS",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ct",
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Emerald",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Emergient North Dakota",
+          "matched_payer_id": "bcbs-north-dakota",
+          "matched_display_name": "Blue Cross Blue Shield of North Dakota",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": true,
+          "patient_access": false
+        },
+        {
+          "raw_payer_name": "Florida Health Care Plans",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "IDAHO",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-id",
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Inclusa",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Independent Care Health Plan",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Maryland Medicaid",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-md",
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Mississippi Division of Medicaid",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ms",
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Patrius Health",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "SHP",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": false
+        },
+        {
+          "raw_payer_name": "Star Health",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Arkansas",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ar",
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Iowa",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ia",
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Kentucky",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ky",
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of New York",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ny",
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Oregon",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-or",
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Sutter Health Plan",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": false
+        },
+        {
+          "raw_payer_name": "Texas Independence Health Plan",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Tufts Health Plan",
+          "matched_payer_id": "point32health",
+          "matched_display_name": "Point32Health (Harvard Pilgrim / Tufts)",
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Vantage - VHP1",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": false,
+          "um_vendor": false,
+          "provider_access": false,
+          "payer_to_payer": false,
+          "patient_access": true
+        }
+      ]
+    }
+  ],
+  "partner_gated_intermediaries": [
+    {
+      "hub_id": "bcbsa-hub",
+      "hub_name": "BCBSA Interoperability Hub (Blue Cross Blue Shield Association)",
+      "hub_type": "Association-Wide Multi-Payer FHIR Hub",
+      "visibility_posture": "Association-Mandated \u00b7 No Public Roster",
+      "portal_url": "https://opala.com/news/bcbsa-interoperability-hub-advancing-standardized-data-exchange-across-blue-plans/",
+      "summary": "Requires all ~33 independent Blue Cross Blue Shield plans to connect to a shared Da Vinci FHIR hub (initial connection deadline Mar 31, 2026; cross-LOB exchange due Jan 1, 2027) for out-of-area Provider Access, Payer-to-Payer, and prior auth workflows.",
+      "confirmed_payers": [
+        "All ~33 independent BCBS plans (no public plan-by-plan API status table)"
+      ]
+    },
+    {
+      "hub_id": "optum-real",
+      "hub_name": "Optum Real + Change Healthcare / InterQual Criteria Hub",
+      "hub_type": "Clearinghouse & Payer-Affiliated FHIR Hub",
+      "visibility_posture": "OAuth 2.0 Preview / Partner-Gated",
+      "portal_url": "https://developer.optum.com/optumreal-medical/reference/overview-prior-authorization",
+      "summary": "Operates major legacy EDI rails alongside UnitedHealth Group's FHIR R4 stack and sells InterQual digital criteria plus Optum Real CRD/DTR/PAS APIs to external MA and commercial plans. Public portal still marks Optum Real PA API as '(coming soon)'.",
+      "confirmed_payers": [
+        "UnitedHealthcare (Live Epic CRD)",
+        "External MA/Commercial licensees (undisclosed roster)"
+      ]
+    },
+    {
+      "hub_id": "cohere-health",
+      "hub_name": "Cohere Health (Cohere Connect + Policy Studio)",
+      "hub_type": "Clinical UM Orchestrator",
+      "visibility_posture": "Partner-Gated \u00b7 No Public Base URL",
+      "portal_url": "https://www.coherehealth.com/utilization-management/api-based",
+      "summary": "Supports Da Vinci CRD, DTR, and PAS across medical services and medical-benefit drugs (15M+ authorizations, 600k+ providers). PAS endpoints are provisioned per health plan with no self-serve public developer URL.",
+      "confirmed_payers": [
+        "Partner-provisioned health plans (no public CMS-0057-F roster published)"
+      ]
+    },
+    {
+      "hub_id": "ehr-networks",
+      "hub_name": "Bilateral EHR Networks (Epic, athenahealth & CMS Early Adopters)",
+      "hub_type": "EHR-to-Payer Direct & Hub-Routed",
+      "visibility_posture": "Bilateral EHR Coupling",
+      "portal_url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/early-adopters-all-pledgees/additional-use-case/additional-use-case-electronic-prior-authorization",
+      "summary": "Epic confirmed 3 health plans live on real-time FHIR CRD checks (UnitedHealthcare, CVS Health/Aetna, Network Health) across 4 health systems in Aug 2026 (+16 unnamed plans in testing). athenahealth + Availity launched nationwide FHIR CRD/DTR/PAS with Humana across 180k clinicians in Nov 2026.",
+      "confirmed_payers": [
+        "UnitedHealthcare (Epic CRD)",
+        "CVS Health / Aetna (Epic CRD)",
+        "Network Health (Epic CRD)",
+        "Humana (athenahealth / Availity)"
+      ]
+    },
+    {
+      "hub_id": "waystar",
+      "hub_name": "Waystar (Authorization Manager)",
+      "hub_type": "Hospital & Health System RCM Clearinghouse",
+      "visibility_posture": "Legacy EDI 278 / Portal \u00b7 No Public FHIR List",
+      "portal_url": "https://www.waystar.com/our-platform/financial-clearance/authorizations/",
+      "summary": "Handles ~70M authorization transactions per year across hospitals and specialty practices via EDI X12 278 and portal automation. Publishes an EDI payer list, with no public CMS-0057-F FHIR PAS payer matrix yet.",
+      "confirmed_payers": [
+        "Broad EDI 278 / portal payer network (no public CMS-0057-F FHIR roster)"
+      ]
+    },
+    {
+      "hub_id": "experian-health",
+      "hub_name": "Experian Health (Authorizations)",
+      "hub_type": "Hospital & Epic Financial Clearance Clearinghouse",
+      "visibility_posture": "Legacy EDI 278 / RPA \u00b7 No Public FHIR List",
+      "portal_url": "https://www.experian.com/healthcare/products/authorizations",
+      "summary": "Widely deployed inside hospital and Epic registration workflows for automated coverage discovery and prior auth submission via X12 278 and portal rails. Does not publish an open CMS-0057-F FHIR payer list.",
+      "confirmed_payers": [
+        "Hospital / Epic clearinghouse network (no public CMS-0057-F FHIR roster)"
+      ]
+    },
+    {
+      "hub_id": "covermymeds-medical",
+      "hub_name": "CoverMyMeds Medical Benefit Prior Auth (McKesson)",
+      "hub_type": "Medical & Pharmacy ePA Network",
+      "visibility_posture": "Partner-Gated \u00b7 Medical FHIR SaaS",
+      "portal_url": "https://www.covermymeds.health/who-we-serve/payers-and-pbms/health-plan-medical-prior-authorization",
+      "summary": "Expanding from NCPDP SCRIPT pharmacy ePA into CMS-0057-F FHIR medical-benefit prior authorization for health plans and PBMs. No public medical FHIR participating-payer roster is published.",
+      "confirmed_payers": [
+        "Contracted health plans and PBMs (undisclosed public roster)"
+      ]
+    },
+    {
+      "hub_id": "trizetto-ssi-inovalon",
+      "hub_name": "Cognizant TriZetto, The SSI Group & Inovalon",
+      "hub_type": "EDI Clearinghouses & Payer Core Admin Stacks",
+      "visibility_posture": "Legacy EDI 278 Lists \u00b7 Payer Stack Vendors",
+      "portal_url": "https://thessigroup.com/cms-0057-f-requirements/",
+      "summary": "Major provider clearinghouses publishing legacy EDI payer directories (837/270/278), not public FHIR PAS lists. Cognizant TriZetto (Facets/QNXT) and SSI also supply payer-side Da Vinci CMS-0057-F API modules to regional MCOs and Blues.",
+      "confirmed_payers": [
+        "Legacy EDI 278 payer lists (not scored as live FHIR CMS-0057-F)"
+      ]
+    },
+    {
+      "hub_id": "rhyme-fhir-gateways",
+      "hub_name": "Rhyme, 1upHealth (1up Gateway), Opala & MCG / InterQual",
+      "hub_type": "ePA Networks, FHIR Gateways & DTR Criteria Engines",
+      "visibility_posture": "Partner-Gated Gateways & Clinical Rules",
+      "portal_url": "https://1up.health/solutions/cms-0057-f/",
+      "summary": "Rhyme embeds touchless medical ePA in EHRs; 1upHealth and Opala (HealthSynq) connect Blues and regional plans (such as McLaren) to CMS-0057-F and BCBSA Hub APIs; MCG Health and InterQual supply the underlying clinical criteria digitized into Da Vinci DTR.",
+      "confirmed_payers": [
+        "Regional MCOs & Blues (e.g., McLaren on 1upHealth; partner-provisioned)"
+      ]
+    }
+  ],
+  "cms_early_adopter_cohort": {
+    "source_url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/early-adopters-all-pledgees/additional-use-case/additional-use-case-electronic-prior-authorization",
+    "payers": [
+      {
+        "payer_id": "uhc-optum",
+        "name": "UnitedHealthcare",
+        "ehr_live": "Epic CRD Live (Aug 2026)"
+      },
+      {
+        "payer_id": "aetna",
+        "name": "CVS Health / Aetna",
+        "ehr_live": "Epic CRD Live (Aug 2026)"
+      },
+      {
+        "payer_id": "humana",
+        "name": "Humana",
+        "ehr_live": "athenahealth / Availity Live (Nov 2026)"
+      },
+      {
+        "payer_id": "elevance-anthem",
+        "name": "Elevance Health (Anthem)",
+        "ehr_live": null
+      },
+      {
+        "payer_id": null,
+        "name": "Cigna Healthcare (Commercial-only in 2027)",
+        "ehr_live": null
+      },
+      {
+        "payer_id": "highmark",
+        "name": "Highmark Health",
+        "ehr_live": null
+      },
+      {
+        "payer_id": "blue-shield-ca",
+        "name": "Blue Shield of California",
+        "ehr_live": null
+      },
+      {
+        "payer_id": "horizon-bcbsnj",
+        "name": "Horizon BCBS of New Jersey",
+        "ehr_live": null
+      },
+      {
+        "payer_id": "regence",
+        "name": "Cambia Health Solutions (Regence)",
+        "ehr_live": null
+      },
+      {
+        "payer_id": null,
+        "name": "SummaCare",
+        "ehr_live": null
+      }
+    ],
+    "ehr_vendors": [
+      "Epic",
+      "athenahealth",
+      "eClinicalWorks",
+      "MEDITECH",
+      "Modernizing Medicine",
+      "Oracle Health",
+      "TruBridge"
+    ]
+  }
+}

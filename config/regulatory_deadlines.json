@@ -1,0 +1,71 @@
+{
+  "as_of_note": "Focused federal compliance deadlines that matter most to health systems, hospitals, and ambulatory practices preparing for electronic prior authorization (ePA).",
+  "milestones": [
+    {
+      "id": "cms-0057-f-apis",
+      "rule_code": "CMS-0057-F",
+      "clear_event_title": "Payer Medical ePA APIs Go Live",
+      "title": "Payer Medical ePA APIs Go Live (CRD, DTR, PAS)",
+      "plain_subtitle": "Health plans (MA, Medicaid, CHIP, FFM QHP) must launch FHIR Prior Auth APIs",
+      "target_utc": "2027-01-01T00:00:00Z",
+      "deadline_label": "Jan 1, 2027",
+      "status_kind": "upcoming_urgent",
+      "cfr_citation": "89 FR 8758 · 42 CFR §§422.119, 422.121–122, 438.242; 45 CFR §§156.221–223",
+      "scope_summary": "MA, Medicaid, CHIP, and FFM QHP payers must launch Da Vinci CRD/DTR/PAS Prior Auth APIs (non-drug medical only) and Provider Access APIs. Commercial ERISA & retail Rx excluded.",
+      "links": [
+        {
+          "label": "89 FR 8758 (Federal Register)",
+          "url": "https://www.federalregister.gov/documents/2024/02/08/2024-00895/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-advancing-interoperability"
+        },
+        {
+          "label": "CMS-0057-F Rule Page",
+          "url": "https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-prior-authorization-final-rule-cms-0057-f"
+        }
+      ]
+    },
+    {
+      "id": "cms-0062-p-drugs",
+      "rule_code": "CMS-0062-P",
+      "clear_event_title": "Proposed Drug ePA Rule Deadline",
+      "title": "Proposed Drug & Rx ePA Standards",
+      "plain_subtitle": "Medical-benefit drug FHIR ePA & NCPDP SCRIPT alignment (proposed)",
+      "target_utc": "2027-10-01T00:00:00Z",
+      "deadline_label": "Oct 1, 2027 · Proposed",
+      "status_kind": "proposed",
+      "cfr_citation": "91 FR 19890 (Proposed) · 45 CFR §170.215 (CRD 2.2.1 / DTR 2.2.0 / PAS 2.2.1 eff. Oct 1, 2026)",
+      "scope_summary": "Proposed rule extending FHIR Prior Auth APIs to medical-benefit drugs (J-codes) and NCPDP SCRIPT for retail Rx; Da Vinci 2.2.x standards already adopted at 45 CFR §170.215.",
+      "links": [
+        {
+          "label": "HL7 Da Vinci PAS IG",
+          "url": "https://build.fhir.org/ig/HL7/davinci-pas/"
+        },
+        {
+          "label": "CMS PA API Workflow PDF",
+          "url": "https://www.cms.gov/files/document/prior-authorization-api-workflow-cms-0057-f.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mips-pi-epa-2028",
+      "rule_code": "MIPS & Hospital PI",
+      "clear_event_title": "Mandatory Provider ePA Reporting",
+      "title": "Mandatory Provider & Hospital ePA Attestation",
+      "plain_subtitle": "Clinicians & hospitals must report FHIR ePA usage (optional bonus in CY 2027)",
+      "target_utc": "2028-01-01T00:00:00Z",
+      "deadline_label": "Jan 1, 2028",
+      "status_kind": "upcoming",
+      "cfr_citation": "89 FR 8758 · CY 2027 PFS & FY 2027 IPPS Final Rules (Optional Bonus CY 2027; Mandatory CY 2028)",
+      "scope_summary": "MIPS clinicians and hospitals must attest to submitting at least one medical ePA via a payer's FHIR PA API using CEHRT (optional bonus in CY 2027; mandatory CY 2028, plus Rx ePA).",
+      "links": [
+        {
+          "label": "CMS-0057-F Fact Sheet",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f"
+        },
+        {
+          "label": "CMS-4208-F2 Directory Rule",
+          "url": "https://www.federalregister.gov/documents/2025/09/19/2025-18236/medicare-and-medicaid-programs-contract-year-2026-policy-and-technical-changes-to-the-medicare"
+        }
+      ]
+    }
+  ]
+}

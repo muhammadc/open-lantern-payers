@@ -1,0 +1,149 @@
+{
+  "brand": {
+    "name": "Open Lantern",
+    "suffix": "for Payers",
+    "tagline": "Inspired by ONC Lantern. Open FHIR telemetry for US health plans.",
+    "oncLanternUrl": "https://lantern.healthit.gov/",
+    "githubUrl": "https://github.com/muhammadc/open-lantern-payers",
+    "licenseLabel": "CC BY 4.0",
+    "correctRecordEndpoint": "https://open-lantern-correct-record.muhammadc-3ee.workers.dev"
+  },
+  "navigation": [
+    { "id": "readiness", "label": "ePA Readiness" },
+    { "id": "payers", "label": "All Payers" },
+    { "id": "research", "label": "Research & Data" }
+  ],
+  "hero": {
+    "kickerPrefix": "Inspired by",
+    "kickerLinkLabel": "ONC Lantern",
+    "kickerSuffix": "· Open FHIR telemetry for US health plans",
+    "headlineTemplate": "Only {fhirDocs} of {totalPayers} US health plans publish open FHIR ePA specs; {hubCount} more rely on hubs or direct EHR rollouts.",
+    "lead": "Weekly ePA readiness audits for {totalPayers} major US health plans ({deepSharePct}% of regulated MA and Medicaid MCO lives), plus a searchable directory of {universeTotal} regulated parent organizations to check local payer status.",
+    "primaryCta": "Find your payer",
+    "secondaryCta": "Explore {totalPayers} audited & {universeTotal} US payers"
+  },
+  "heroKpis": [
+    {
+      "id": "fhir-docs",
+      "label": "Public FHIR ePA Specs",
+      "context": "Plans publishing verifiable CRD, DTR, or PAS docs on their own developer portal."
+    },
+    {
+      "id": "hub-announced",
+      "label": "Hub / EHR / Early Adopter",
+      "context": "Plans on Availity or OnyxOS/Safhir PA hubs, live EHR CRD/PAS rollouts, or CMS Early Adopter roster (no open portal spec)."
+    },
+    {
+      "id": "cpt-lists",
+      "label": "Machine-Readable CPT Lists",
+      "context": "Payers publishing structured FHIR prior-auth procedure scopes publicly."
+    },
+    {
+      "id": "open-plannet",
+      "label": "Open Plan-Net FHIR APIs",
+      "context": "Health plans serving live unauthenticated provider directory bundles."
+    }
+  ],
+  "sections": {
+    "timeline": {
+      "headline": "Three federal milestones govern the shift to FHIR prior authorization",
+      "sub": "CMS-0057-F requires MA and Medicaid/CHIP FFS APIs on Jan 1, 2027, with Medicaid MCOs aligned to 2027 rating periods; mandatory clinician reporting follows in 2028.",
+      "drawerTitle": "Regulatory deadlines, CFR citations & exemptions",
+      "drawerHint": "CFR & links"
+    },
+    "overviewViz": {
+      "headline": "Public portal specs lag behind while clearinghouse hubs and EHR rollouts advance",
+      "sub": "Toggle between CMS-0057-F ePA readiness tiers, live-scraped Availity & OnyxOS/Safhir plus partner-gated intermediary hubs, and live FHIR Plan-Net directory probes."
+    },
+    "topPayers": {
+      "headline": "Major national payers rely on portals, hubs, and delegated UM vendors today",
+      "subTemplate": "{fhirDocs} of {totalPayers} plans publish public FHIR ePA specs, {hubCount} have external hub, EHR, or CMS Early Adopter signals, {cptCount} publish FHIR CPT lists, and {openApi} run open Plan-Net APIs. Select any row for the full dossier.",
+      "explainerTitle": "How the 4 mandated CMS-0057-F workflows fit together (CRD · DTR · PAS · Push)",
+      "explainerHint": "Workflow guide"
+    },
+    "findPayer": {
+      "headline": "Check which health plans operate in your state and where delegated UM (specialty PA vendors) applies",
+      "sub": "Search by plan name, card brand, or PA vendor, or pick a state on the map to see active local and national payers.",
+      "defaultState": "NJ",
+      "quickStates": ["NJ", "CA", "TX", "FL", "NY", "WA", "MA", "PA"]
+    },
+    "allPayers": {
+      "headlineTemplate": "US Health Plans: {totalPayers} Deep-Audited Payers & {universeTotal} Regulated Organizations",
+      "workflowDrawerTitle": "Reference: The 6 distinct ePA workflows & CMS-0057-F scope",
+      "workflowDrawerHint": "Framework",
+      "matrixDrawerTitle": "Plan-Net 8-resource & search-parameter conformance matrix",
+      "matrixDrawerHint": "FHIR R4"
+    },
+    "research": {
+      "headline": "What live probes miss: intermediary hubs, EHR rollouts, and delegated UM",
+      "sub": "Primary-source market intelligence, intermediary hub architecture, 100-point scoring methodology, and CC BY 4.0 ePA datasets behind Open Lantern for Payers. Zero PHI.",
+      "hubsUmDrawerTitle": "Intermediary Hubs & Delegated UM (Specialty PA Vendors)",
+      "exportsDrawerTitle": "Open ePA Datasets (CC BY 4.0) & DuckDB SQL Recipes",
+      "methodologyDrawerTitle": "Data Sources, Collection Methodology & 100-Point Rubric"
+    }
+  },
+  "epaExplainer": {
+    "steps": [
+      {
+        "code": "CRD",
+        "step": "Step 1",
+        "title": "Coverage Requirements Discovery",
+        "summary": "Real-time CDS Hooks check at order entry: asks the payer whether prior authorization is required for this patient, plan, and CPT/HCPCS code."
+      },
+      {
+        "code": "DTR",
+        "step": "Step 2",
+        "title": "Documentation Templates & Rules",
+        "summary": "Pulls payer-specific FHIR Questionnaires and CQL rules so clinical evidence can be auto-populated from the chart before submission."
+      },
+      {
+        "code": "PAS Submit",
+        "step": "Step 3",
+        "title": "Prior Authorization Support",
+        "summary": "Submits the structured medical prior authorization request via FHIR Claim/$submit (mapped to X12 278) for near-real-time or pended determination."
+      },
+      {
+        "code": "PAS Push",
+        "step": "Step 4",
+        "title": "Status, Inquiries & Updates",
+        "summary": "Delivers pended determinations via FHIR Subscriptions (push notifications), $inquire status polling, and authorization updates or cancellations."
+      }
+    ],
+    "notes": [
+      {
+        "title": "5. Portal / X12 278 Fallback (Outside FHIR)",
+        "body": "Legacy provider portals (Availity, NaviNet) and delegated UM vendor portals (EviCore, Carelon, Evolent) remain required where FHIR endpoints or carved-out specialties are not live."
+      },
+      {
+        "title": "6. Pharmacy / Rx ePA (Excluded from CMS-0057-F)",
+        "body": "Retail and Part D prescription drugs use NCPDP SCRIPT and PBM rails, outside CMS-0057-F medical FHIR APIs. Commercial ERISA plans are also exempt."
+      }
+    ]
+  },
+  "methodology": {
+    "postureRubric": [
+      { "code": "A3", "label": "Open Anonymous", "desc": "Valid FHIR R4 /metadata HTTP 200 plus live unauthenticated FHIR Bundles." },
+      { "code": "A2", "label": "Open w/ Quirk", "desc": "Live unauthenticated FHIR Bundles, while /metadata returns HTTP 400/404." },
+      { "code": "A1", "label": "Metadata Only", "desc": "Public /metadata HTTP 200, while unauthenticated resource search returns 401/404/5xx." },
+      { "code": "A0", "label": "Gated / Unavail", "desc": "Requires portal registration, OAuth2/API key, or returns HTTP 500/503." }
+    ],
+    "duckdbSql": "-- Top regulated payers lacking public FHIR ePA portal specs\nSELECT display_name, regulated_enrollment, open_lantern_score,\n       availity_prior_auth, live_ehr_signal, delegated_um_carveouts\nFROM read_csv('data/exports/epa_readiness_100_payers.csv')\nWHERE disclosure_tier != 'fhir_documented'\nORDER BY regulated_enrollment DESC\nLIMIT 20;\n\n-- Full 477-org CMS-0057-F universe: Availity & OnyxOS/Safhir PA Hub coverage\nSELECT audit_tier,\n       COUNT(*) AS orgs,\n       SUM(regulated_enrollment) AS regulated_lives,\n       SUM(CASE WHEN availity_prior_auth THEN 1 ELSE 0 END) AS availity_pa_orgs,\n       SUM(CASE WHEN onyx_prior_auth THEN 1 ELSE 0 END) AS onyx_pa_orgs\nFROM read_parquet('data/exports/cms_0057_payer_universe.parquet')\nGROUP BY audit_tier;"
+  },
+  "usStates": [
+    ["AK", "Alaska", 1, 1], ["ME", "Maine", 12, 1],
+    ["VT", "Vermont", 11, 2], ["NH", "New Hampshire", 12, 2],
+    ["WA", "Washington", 2, 3], ["ID", "Idaho", 3, 3], ["MT", "Montana", 4, 3], ["ND", "North Dakota", 5, 3],
+    ["MN", "Minnesota", 6, 3], ["WI", "Wisconsin", 7, 3], ["MI", "Michigan", 9, 3], ["NY", "New York", 10, 3],
+    ["MA", "Massachusetts", 11, 3], ["RI", "Rhode Island", 12, 3],
+    ["OR", "Oregon", 2, 4], ["NV", "Nevada", 3, 4], ["WY", "Wyoming", 4, 4], ["SD", "South Dakota", 5, 4],
+    ["IA", "Iowa", 6, 4], ["IL", "Illinois", 7, 4], ["IN", "Indiana", 8, 4], ["OH", "Ohio", 9, 4],
+    ["PA", "Pennsylvania", 10, 4], ["NJ", "New Jersey", 11, 4], ["CT", "Connecticut", 12, 4],
+    ["CA", "California", 2, 5], ["UT", "Utah", 3, 5], ["CO", "Colorado", 4, 5], ["NE", "Nebraska", 5, 5],
+    ["MO", "Missouri", 6, 5], ["KY", "Kentucky", 7, 5], ["WV", "West Virginia", 8, 5], ["VA", "Virginia", 9, 5],
+    ["MD", "Maryland", 10, 5], ["DE", "Delaware", 11, 5],
+    ["AZ", "Arizona", 3, 6], ["NM", "New Mexico", 4, 6], ["KS", "Kansas", 5, 6], ["AR", "Arkansas", 6, 6],
+    ["TN", "Tennessee", 7, 6], ["NC", "North Carolina", 8, 6], ["SC", "South Carolina", 9, 6], ["DC", "District of Columbia", 10, 6],
+    ["OK", "Oklahoma", 5, 7], ["LA", "Louisiana", 6, 7], ["MS", "Mississippi", 7, 7], ["AL", "Alabama", 8, 7], ["GA", "Georgia", 9, 7],
+    ["HI", "Hawaii", 1, 8], ["TX", "Texas", 5, 8], ["FL", "Florida", 10, 8]
+  ]
+}

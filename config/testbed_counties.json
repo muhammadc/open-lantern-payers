@@ -1,0 +1,33 @@
+{
+  "state_code": "FL",
+  "state_name": "Florida",
+  "selection_rationale": "Single-state apples-to-apples urban metro vs. rural HRSA HPSA comparison across 7 live open unauthenticated Plan-Net payers (UHC/Optum, Humana, Cigna, Centene, Molina, Florida Blue, Devoted Health), eliminating cross-state regulatory confounding.",
+  "counties": [
+    {
+      "county_id": "miami-dade-fl",
+      "county_name": "Miami-Dade County",
+      "state_code": "FL",
+      "fips": "12086",
+      "classification": "Urban Metro (Medical Corridor Core)",
+      "ruca_primary_tier": "1 — Metropolitan Area Core",
+      "hpsa_status": "Mixed (Low-income pockets only; dense tertiary hospital corridor)",
+      "zip_scope_note": "Bounded to 3 dense downtown & medical-district ZIP codes (Jackson Memorial / UM Health / Brickell-Downtown corridor) for complete multi-payer pagination capture without server overload.",
+      "zips": ["33136", "33131", "33130"],
+      "cities": ["MIAMI"],
+      "target_payers": ["uhc-optum", "humana", "cigna", "centene", "molina", "florida-blue", "devoted-health"]
+    },
+    {
+      "county_id": "hendry-fl",
+      "county_name": "Hendry County",
+      "state_code": "FL",
+      "fips": "12051",
+      "classification": "Rural HRSA HPSA Shortage County",
+      "ruca_primary_tier": "4–7 — Micropolitan / Small Town Rural",
+      "hpsa_status": "Whole-County / High-Need HRSA Primary Care & Mental Health HPSA",
+      "zip_scope_note": "Complete county coverage across all 3 populated Hendry County ZIP codes (Clewiston, LaBelle, Felda).",
+      "zips": ["33440", "33935", "33930"],
+      "cities": ["CLEWISTON", "LABELLE", "FELDA"],
+      "target_payers": ["uhc-optum", "humana", "cigna", "centene", "molina", "florida-blue", "devoted-health"]
+    }
+  ]
+}

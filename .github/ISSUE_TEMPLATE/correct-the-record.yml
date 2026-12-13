@@ -1,0 +1,45 @@
+name: Correct the Record (Payer Endpoint or Directory Triage)
+description: Submit an updated FHIR Plan-Net base URL, CMS-4208-F2 BulkPublish manifest, or flag a false positive in Open Lantern for Payers.
+title: "[Correct the Record]: "
+labels: ["correct-the-record", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep **Open Lantern for Payers** accurate and verifiable.
+        All telemetry is derived strictly from primary HTTP/FHIR responses and public federal registries.
+  - type: input
+    id: payer_or_npi
+    attributes:
+      label: Health Plan / Payer ID or NPI
+      placeholder: "e.g., aetna, florida-blue, or 10-digit NPI"
+    validations:
+      required: true
+  - type: dropdown
+    id: correction_type
+    attributes:
+      label: Type of Update / Correction
+      options:
+        - Updated public Plan-Net FHIR Base URL
+        - New CMS-4208-F2 Bulk FHIR Publish URL
+        - Authentication / Access Posture Change
+        - County Testbed / NPI Reconciliation Question
+        - Add New Health Plan to Cohort
+    validations:
+      required: true
+  - type: input
+    id: primary_url
+    attributes:
+      label: Primary-Source Verification URL
+      description: Direct link to the official developer portal page, /metadata CapabilityStatement, or BulkPublish manifest.
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Technical Details / Observed Response
+      description: Include relevant HTTP headers, search parameters, or curl command needed to reproduce.
+      placeholder: "curl -sS -H 'Accept: application/fhir+json' https://.../metadata"
+    validations:
+      required: true
