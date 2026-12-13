@@ -72,7 +72,7 @@ def test_cms_0057_payer_universe_contract() -> None:
     assert len(org_ids) == len(set(org_ids)), "Duplicate org_id detected in payer universe"
 
     deep = [o for o in orgs if o["audit_tier"] == "deep_audited"]
-    assert len(deep) == 114, f"Expected all 114 deep-audited payers linked, got {len(deep)}"
+    assert len(deep) == 116, f"Expected all 116 deep-audited payers linked, got {len(deep)}"
 
     ffs = [o for o in orgs if o["medicaid_ffs_agency"]]
     assert len(ffs) == 56, f"Expected 56 state/territory Medicaid FFS agencies, got {len(ffs)}"
@@ -91,12 +91,23 @@ def test_cms_0057_payer_universe_contract() -> None:
     assert by_id["wellmark-bcbs"]["regulated_enrollment"] > 30_000
     assert by_id["medica-health-plans"]["regulated_enrollment"] > 600_000
     assert by_id["colorado-access"]["regulated_enrollment"] > 300_000
-    assert by_id["baylor-scott-white-hp"]["regulated_enrollment"] > 150_000
+    # BSWHP exited TX Medicaid STAR Aug 31, 2026 -> MA only (~47.9k)
+    assert 40_000 < by_id["baylor-scott-white-hp"]["regulated_enrollment"] < 60_000
+    assert by_id["baylor-scott-white-hp"]["enrollment_basis"] == "MA only"
+    # CHRISTUS ended MA Dec 31, 2026 -> ACA QHP only (FFE)
+    assert by_id["christus-health-plan"]["regulated_enrollment"] == 0
+    assert by_id["christus-health-plan"]["enrollment_basis"] == "ACA QHP only (FFE)"
+    # Horizon ended Braven Health MA Dec 31, 2026 -> NJ FamilyCare Medicaid MCO only
+    assert by_id["horizon-bcbs-of-new-jersey"]["ma_enrollment"] == 0
+    assert by_id["horizon-bcbs-of-new-jersey"]["medicaid_mco_enrollment"] > 800_000
     assert by_id["cdphp"]["regulated_enrollment"] > 150_000
     assert by_id["security-health-plan"]["regulated_enrollment"] > 120_000
     assert by_id["careoregon"]["regulated_enrollment"] > 100_000
     assert by_id["medical-mutual-of-ohio"]["regulated_enrollment"] > 80_000
     assert by_id["university-of-utah-health-plans"]["regulated_enrollment"] > 50_000
+    assert by_id["alliance-health"]["regulated_enrollment"] > 140_000
+    assert by_id["vaya-partners"]["regulated_enrollment"] > 220_000
+    assert by_id["commonwealth-care-alliance"]["regulated_enrollment"] > 55_000
     assert by_id["hcsc"]["availity_prior_auth"] is True
     assert by_id["horizon-bcbs-of-new-jersey"]["availity_prior_auth"] is True
 
@@ -113,7 +124,7 @@ def test_cms_0057_payer_universe_contract() -> None:
 
 def test_web_dataset_and_research_feed_integrity() -> None:
     ds = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
-    assert len(ds["payers"]) == 114
+    assert len(ds["payers"]) == 116
     valid_segments = {
         "National Diversified",
         "Blue Cross Blue Shield",
@@ -123,14 +134,13 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     }
     by_pid = {p["payer_id"]: p for p in ds["payers"]}
     payer_ids = set(by_pid.keys())
-    for retired in ("mdwise", "ucare-mn", "cigna", "bcbs-vermont", "sutter-health-plan"):
+    for retired in ("mdwise", "ucare-mn", "cigna", "bcbs-vermont", "sutter-health-plan", "bcbs-mississippi"):
         assert retired not in payer_ids, f"Retired payer should be removed: {retired}"
     for added in (
         "amerihealth-caritas",
         "healthspring",
         "bcbs-rhode-island",
         "blue-kc",
-        "bcbs-mississippi",
         "parkland-community-hp",
         "mgb-health-plan",
         "fallon-health",
@@ -144,6 +154,9 @@ def test_web_dataset_and_research_feed_integrity() -> None:
         "university-of-utah-health-plans",
         "cdphp",
         "security-health-plan",
+        "alliance-health",
+        "vaya-partners",
+        "commonwealth-care-alliance",
     ):
         assert added in payer_ids, f"Expected newly added payer: {added}"
 
@@ -155,6 +168,9 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     assert by_pid["mgb-health-plan"]["parent_org"] == by_pid["fallon-health"]["parent_org"]
     assert by_pid["excellus-bcbs"]["parent_org"] == by_pid["cdphp"]["parent_org"]
     assert by_pid["sanford-health-plan"]["parent_org"] == by_pid["security-health-plan"]["parent_org"]
+    assert by_pid["regence"]["parent_org"] == by_pid["bcbs-north-dakota"]["parent_org"] == by_pid["arkansas-bcbs"]["parent_org"]
+    assert by_pid["caresource"]["parent_org"] == by_pid["commonwealth-care-alliance"]["parent_org"]
+    assert "Braven" not in by_pid["horizon-bcbsnj"]["parent_org"]
 
     # Verified A2 live-search payers earn Criterion 3 partial credit (>=20 pts total)
     assert by_pid["sentara-health-plans"]["open_lantern_score"] >= 20
@@ -164,6 +180,7 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     # Clean enrollment_basis on 0-enrollment rows
     assert by_pid["premera-bc"]["enrollment_basis"] == "ACA QHP only (FFE)"
     assert by_pid["blue-kc"]["enrollment_basis"] == "ACA QHP only (FFE)"
+    assert by_pid["christus-health-plan"]["enrollment_basis"] == "ACA QHP only (FFE)"
     assert "2027 MA" in by_pid["st-lukes-health-plan"]["enrollment_basis"]
 
     for p in ds["payers"]:
@@ -179,7 +196,7 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     assert uni_sum.get("total_plan_aliases", 0) >= 1500, f"Expected >=1500 plan aliases, got {uni_sum.get('total_plan_aliases')}"
     assert uni_sum.get("sma_endpoints_linked", 0) >= 30, f"Expected >=30 SMA endpoints linked, got {uni_sum.get('sma_endpoints_linked')}"
     export_names = {e["filename"] for e in ds.get("open_exports", [])}
-    assert {"epa_readiness_114_payers.csv", "cms_0057_payer_universe.parquet", "intermediary_hubs_snapshot.json"}.issubset(export_names)
+    assert {"epa_readiness_116_payers.csv", "cms_0057_payer_universe.parquet", "intermediary_hubs_snapshot.json"}.issubset(export_names)
     assert "county_audit" not in ds and "explorer_records" not in ds, "Legacy Florida payloads should be excluded from web dataset"
 
     # Verify deterministic 100-point scorecard rubric & per-org checks
@@ -218,5 +235,5 @@ def test_universe_fhir_probes_contract() -> None:
 def test_portal_audit_report_contract() -> None:
     assert PORTAL_REPORT_PATH.exists(), "Missing portal_audit_report.json"
     rep = json.loads(PORTAL_REPORT_PATH.read_text(encoding="utf-8"))
-    assert rep["total_portals"] == 114
+    assert rep["total_portals"] == 116
     assert rep["http_200_count"] >= 70

@@ -1197,7 +1197,10 @@
       reason3 = `Live FHIR R4 /metadata and open unauthenticated endpoint verified${postureSuffix}.`;
     } else if (c3 === "H") {
       pts3 = 15;
-      reason3 = `Public /metadata or QHP machine-readable JSON returned HTTP 200 without open search${postureSuffix}.`;
+      reason3 =
+        posture === "A2"
+          ? `Live unauthenticated FHIR search Bundles returned HTTP 200 with a /metadata quirk${postureSuffix}.`
+          : `Public /metadata or QHP machine-readable JSON returned HTTP 200 without open search${postureSuffix}.`;
     }
 
     // 4. SMART-on-FHIR & Developer Portal Discovery (15 pts)
@@ -1253,12 +1256,14 @@
   }
 
   function openScoreExplainerModal() {
+    const deepCount = (state.data && state.data.payers ? state.data.payers.length : 116);
+    const uniCount = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 438);
     const html = `
       <div class="about-stack">
         <div class="about-card">
           <h4>Deterministic 100-Point Readiness Rubric</h4>
           <p>
-            Every deeply audited payer (100) and regulated CMS-0057-F parent organization (477) is scored automatically on the same 4 criteria:
+            Every deeply audited payer (${deepCount}) and regulated CMS-0057-F parent organization (${fmtInt(uniCount)}) is scored automatically on the same 4 criteria:
             <strong>60 points</strong> for CMS-0057-F electronic prior authorization (ePA) readiness plus <strong>40 points</strong> for live public FHIR API &amp; SMART-on-FHIR discovery.
           </p>
           <div class="score-modal-tiers" aria-label="Score color tiers">
@@ -1292,7 +1297,7 @@
               <tr>
                 <td><span class="payer-seg-sub">FHIR API</span><div class="payer-name-cell">Live Public FHIR API</div></td>
                 <td class="num mono"><strong>25</strong></td>
-                <td class="payer-seg-sub"><strong>25 pts</strong> valid FHIR R4 <code>/metadata</code> + open unauthenticated search (Plan-Net posture <code>A3</code> or <code>A2</code>) · <strong>15 pts</strong> public <code>/metadata</code> or QHP JSON HTTP 200 without open search (<code>A1</code>) · <strong>0 pts</strong> gated, auth-only, or error (<code>A0</code>).</td>
+                <td class="payer-seg-sub"><strong>25 pts</strong> valid FHIR R4 <code>/metadata</code> + open unauthenticated search (<code>A3</code> or <code>A2</code>) · <strong>15 pts</strong> live open Bundles with <code>/metadata</code> quirk (<code>A2</code>), or public <code>/metadata</code> / QHP JSON HTTP 200 without open search (<code>A1</code>) · <strong>0 pts</strong> gated, auth-only, or error (<code>A0</code>).</td>
               </tr>
               <tr>
                 <td><span class="payer-seg-sub">Dev &amp; Auth</span><div class="payer-name-cell">SMART-on-FHIR &amp; Developer Portal</div></td>
@@ -1304,11 +1309,11 @@
         </div>
 
         <div class="about-card">
-          <h4>Where Plan-Net Access Posture (A0–A3) Fits In</h4>
+          <h4>Plan-Net Posture (A0–A3) vs. Operational Status</h4>
           <p>
-            <strong>A0–A3</strong> is Open Lantern’s 4-tier public reachability rubric for CMS-9115-F FHIR Plan-Net directories:
+            <strong>A0–A3</strong> measures public reachability of CMS-9115-F FHIR Plan-Net directories:
             <code>A3</code> (Open Anonymous), <code>A2</code> (Open w/ Quirk), <code>A1</code> (Metadata Only), and <code>A0</code> (Gated / Unavailable).
-            It feeds directly into the 25-point <strong>Live Public FHIR API</strong> bucket above. Click any payer row to view its exact point-by-point breakdown.
+            Similarly, <code>operational_status</code> (<em>Verified FHIR</em>, <em>Hub / EHR Signal</em>, <em>Metadata / QHP Live</em>, <em>Portal-Gated</em>, <em>Registry Only</em>) reflects live FHIR endpoint and hub probe reachability <strong>independently of Criterion 1 ePA portal documentation</strong>—so a plan publishing open FHIR ePA specs or previews with an <code>A0</code> gated Plan-Net directory can score 23–40/100 while showing <em>Portal-Gated</em>.
           </p>
         </div>
       </div>
@@ -2511,7 +2516,7 @@
       if (cntSpan) cntSpan.textContent = String(trackedPayers.length);
       const filterBtn = $("#btn-payers-filter-watchlist");
       if (filterBtn) {
-        const totalAudited = (state.data && state.data.payers ? state.data.payers.length : 114);
+        const totalAudited = (state.data && state.data.payers ? state.data.payers.length : 116);
         filterBtn.textContent = state.epaTierFilter === "watchlist" ? `Show All ${totalAudited}` : `View Watchlist (${trackedPayers.length})`;
       }
       const pExportBtn = $("#btn-payers-export-mix");
@@ -2727,7 +2732,7 @@
     if (org.av_pa) avApis.push("Prior Auth");
     if (org.av_prv) avApis.push("Provider Access");
     if (org.av_p2p) avApis.push("Payer-to-Payer");
-    const auditedCount = state.data && state.data.payers ? state.data.payers.length : 114;
+    const auditedCount = state.data && state.data.payers ? state.data.payers.length : 116;
 
     openModal(
       `${org.name} — Federal Registry Record`,
@@ -3143,9 +3148,9 @@
     const rebuildPrompt = `Build "Open Lantern for Payers" — an open-source, zero-PHI tracker for US health plan CMS-0057-F electronic prior authorization (CRD, DTR, PAS) readiness and live FHIR Plan-Net telemetry, inspired by ONC Lantern.
 
 1. Data & Live Probing Pipeline (Python):
-   - Audit 114 major US health plans (91.9% of regulated MA + Medicaid MCO lives) across public developer portals, live FHIR R4 Plan-Net /metadata & search endpoints, SMART-on-FHIR discovery, and delegated UM carve-outs (Carelon, EviCore, Evolent, Cohere).
+   - Audit 116 major US health plans (92.3% of regulated MA + Medicaid MCO lives) across public developer portals, live FHIR R4 Plan-Net /metadata & search endpoints, SMART-on-FHIR discovery, and delegated UM carve-outs (Carelon, EviCore, Evolent, Cohere).
    - Scrape Availity's live CMS-0057-F Payer List and track 9 additional clearinghouses & multi-payer hubs (BCBSA Hub, Optum Real, Cohere, Waystar, Experian Health, CoverMyMeds Medical, TriZetto/SSI/Inovalon, Rhyme/1upHealth/Opala/MCG, and Bilateral EHR Networks) without inflating FHIR scores with legacy EDI 278 lists.
-   - Build a 442-parent-org CMS-0057-F registry with 1,700+ plan aliases, 56 Medicaid FFS agencies, 37 CMS SMA endpoints, and PY2027 QHP MR URLs, scored via a deterministic 100-point rubric and archived with SHA-256 .meta.json sidecars + DuckDB/Parquet exports.
+   - Build a 438-parent-org CMS-0057-F registry with 1,700+ plan aliases, 56 Medicaid FFS agencies, 37 CMS SMA endpoints, and PY2027 QHP MR URLs, scored via a deterministic 100-point rubric and archived with SHA-256 .meta.json sidecars + DuckDB/Parquet exports.
 
 2. Static Web Explorer (HTML/CSS/JS + GitHub Pages):
    - Use Newsreader + Plus Jakarta Sans + JetBrains Mono, #FAFAFA light default + #0B0F19 dark toggle, and a nautical lantern mark.

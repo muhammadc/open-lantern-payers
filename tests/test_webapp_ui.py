@@ -318,11 +318,11 @@ def run_ui_verification() -> None:
             assert page.locator("#my-payer-mix-body tbody tr").count() >= 1
             assert page.locator("#btn-export-mix").is_visible()
 
-            # Test View 2: Deep Audited (114) + Hub / EHR Signal filter + column sorting
+            # Test View 2: Deep Audited (116) + Hub / EHR Signal filter + column sorting
             page.click("#tab-payers")
             page.wait_for_timeout(150)
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 114
-            assert page.locator("#epa-matrix-tbody .score-num").count() == 114, "Expected 0-100 Score column on All Payers"
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 116
+            assert page.locator("#epa-matrix-tbody .score-num").count() == 116, "Expected 0-100 Score column on All Payers"
             page.click("#chip-epa-hub")
             assert page.locator("#epa-matrix-tbody tr.clickable").count() >= 25, "Expected >=25 Hub / EHR / Early Adopter payers"
             page.click("#chip-epa-all")
@@ -340,11 +340,11 @@ def run_ui_verification() -> None:
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02_all_payers.png"), full_page=False)
 
-            # Test View 2B: Full CMS-0057-F Universe (442 orgs + 1,700+ plan aliases), 100-pt scorecard & Report Card drawer
+            # Test View 2B: Full CMS-0057-F Universe (438 orgs + 1,700+ plan aliases), 100-pt scorecard & Report Card drawer
             page.click("#btn-scope-universe")
             page.wait_for_timeout(180)
             assert page.locator("#universe-tbody tr.clickable").count() == 50, "Expected 50 rows on page 1"
-            assert "442" in page.locator("#universe-result-count").inner_text()
+            assert "438" in page.locator("#universe-result-count").inner_text()
             assert page.locator("#btn-export-universe-csv").is_visible(), "Expected Export Filtered CSV button"
             first_score_txt = page.locator("#universe-tbody tr.clickable .score-num").first.inner_text()
             assert int(first_score_txt.split("/")[0]) >= 75, f"Expected highest-scored org first (>=75), got {first_score_txt}"
@@ -421,7 +421,7 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(120)
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03c_methodology_pipeline.png"), full_page=False)
             page.locator("#research-exports-drawer summary").click()
-            assert "epa_readiness_114_payers.csv" in page.locator("#exports-tbody").inner_text()
+            assert "epa_readiness_116_payers.csv" in page.locator("#exports-tbody").inner_text()
 
             # Verify About modal in footer opens with Author, Source Code, License, Built With, References & Prompt
             page.locator("#footer-about-btn").click()

@@ -37,6 +37,8 @@ def _short_payer_name(display_name: str, payer_id: str) -> str:
         "wellmark-bcbs": "Wellmark",
         "healthspring": "HealthSpring",
         "sharp-health-plan": "Sharp",
+        "alliance-health": "Alliance",
+        "commonwealth-care-alliance": "CCA",
         "caresource": "CareSource",
         "bcbs-nc": "Blue Cross NC",
         "bcbs-rhode-island": "BCBSRI",

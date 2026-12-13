@@ -116,6 +116,7 @@ SUBSIDIARY_OVERRIDE_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\barkansas\s+blue\s+(?:cross|medicare)|\busable\s+(?:mutual|hmo)", "arkansas-bcbs", "Arkansas Blue Cross and Blue Shield", "arkansas-bcbs"),
     (r"\bcapital\s+district\s+physician'?s?\s+health\s+plan|\bcdphp\b", "cdphp", "CDPHP", "cdphp"),
     (r"\bsecurity\s+health\s+plan|\bmarshfield\s+clinic", "security-health-plan", "Security Health Plan", "security-health-plan"),
+    (r"\bcommonwealth\s+care\s+alliance\b", "commonwealth-care-alliance", "Commonwealth Care Alliance (CCA)", "commonwealth-care-alliance"),
 ]
 
 # Canonical parent organization roll-up rules: (regex_pattern, canonical_slug, canonical_name, matched_payer_id)
@@ -135,7 +136,7 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bhighmark\b", "highmark-health", "Highmark Health (BCBS PA/DE/WV/NY)", "highmark"),
     (r"\bindependence\s+health\s+group|\bindependence\s+blue\s+cross|\bkeystone\s+health\s+plan\s+east", "independence-health-group", "Independence Health Group (IBX)", "ibx"),
     (r"\bblue\s+cross.*michigan|\bbcbs\s+michigan|\bbcbsm\b", "bcbs-michigan", "Blue Cross Blue Shield of Michigan", "bcbs-mi"),
-    (r"\bhorizon\s+healthcare|\bhorizon\s+blue|\bbraven\s+health|\bbcbs\s+new\s+jersey", "horizon-bcbs-of-new-jersey", "Horizon BCBS of New Jersey (Braven Health)", "horizon-bcbsnj"),
+    (r"\bhorizon\s+healthcare|\bhorizon\s+blue|\bbcbs\s+new\s+jersey", "horizon-bcbs-of-new-jersey", "Horizon Blue Cross Blue Shield of New Jersey", "horizon-bcbsnj"),
     (r"\bcalifornia\s+physicians|\bblue\s+shield\s+of\s+california", "blue-shield-of-california", "California Physicians' Service (Blue Shield of CA)", "blue-shield-ca"),
     (r"\bcarefirst\b", "carefirst", "CareFirst Inc. (BCBS MD/DC/VA)", "carefirst"),
     (r"\bcaresource\b", "caresource", "CareSource Management Group", "caresource"),
@@ -171,13 +172,15 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bblue\s+cross.*north\s+dakota|\bnoridian\s+mutual|\bbcbs\s+north\s+dakota", "bcbs-north-dakota", "Blue Cross Blue Shield of North Dakota", "bcbs-north-dakota"),
     (r"\bblue\s+cross.*wyoming|\bbcbs\s+wyoming", "bcbs-wyoming", "Blue Cross Blue Shield of Wyoming", "bcbs-wyoming"),
     (r"\bblue\s+cross.*rhode\s+island|\bbcbs\s*(?:ri|rhode\s+island)", "bcbs-rhode-island", "Blue Cross & Blue Shield of Rhode Island (BCBSRI)", "bcbs-rhode-island"),
-    (r"\bblue\s+cross.*mississippi|\bbcbs\s*ms\b|\bshared\s+health\s+mississippi|\bmississippi\s+true", "bcbs-mississippi", "Blue Cross & Blue Shield of Mississippi", "bcbs-mississippi"),
+    (r"\bblue\s+cross.*mississippi|\bbcbs\s*ms\b|\bshared\s+health\s+mississippi|\bmississippi\s+true", "bcbs-mississippi", "Blue Cross & Blue Shield of Mississippi", None),
     (r"\bhawaii\s+medical\s+service|\bhmsa\b", "hmsa-bcbs-hawaii", "Hawaii Medical Service Association (HMSA)", "hmsa-bcbs-hawaii"),
     # UCare MN Medicaid & ACA books acquired by Medica (Oct 2026 / Jan 2027)
     (r"\bmedica\s+(?:holding|health|insurance)|\bmedica\b(?!\s+healthcare\s+plans)|\bucare\b", "medica-health-plans", "Medica Health Plans", "medica-health-plans"),
     (r"\bcommunity\s+first\s+health\s+plans", "community-first-health-plans", "Community First Health Plans", "community-first-health-plans"),
     (r"\bflorida\s+health\s+care\s+plan", "florida-health-care-plans", "Florida Health Care Plans", None),
     (r"\btrillium\s+health\s+resources", "trillium-health-resources", "Trillium Health Resources", "trillium-health-resources"),
+    (r"\balliance\s+(?:health|behavioral\s+healthcare)", "alliance-health", "Alliance Health", "alliance-health"),
+    (r"\bvaya\s+(?:health|partners)|\bpartners\s+(?:behavioral\s+)?health\s+management", "vaya-partners", "Vaya Partners", "vaya-partners"),
     (r"\bhealthfirst\b", "healthfirst-ny", "Healthfirst (NY)", "healthfirst-ny"),
     (r"\bmetroplus", "metroplus-health", "MetroPlus Health Plan", "metroplus-health"),
     (r"\bscan\s+group|\bscan\s+health", "scan-group", "SCAN Group (SCAN Health Plan)", "scan-group"),
@@ -218,7 +221,7 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bmass\s+general\s+brigham\s+health|\ballways\s+health", "mgb-health-plan", "Mass General Brigham Health Plan", "mgb-health-plan"),
     (r"\bwellsense\b|\bboston\s+medical\s+center\s+health", "wellsense-health-plan", "WellSense Health Plan (BMCHP)", "wellsense-health-plan"),
     (r"\bneighborhood\s+health\s+plan\s+of\s+rhode\s+island", "nhpri", "Neighborhood Health Plan of Rhode Island", "nhpri"),
-    (r"\bcommonwealth\s+care\s+alliance", "commonwealth-care-alliance", "Commonwealth Care Alliance", None),
+    (r"\bcommonwealth\s+care\s+alliance", "commonwealth-care-alliance", "Commonwealth Care Alliance (CCA)", "commonwealth-care-alliance"),
     (r"\bhealthfirst\s+health\s+plans|\bhealth\s+first\s+health\s+plans", "health-first-fl", "Health First Health Plans (FL)", None),
     (r"\bcapital\s+health\s+plan", "capital-health-plan-fl", "Capital Health Plan (FL)", None),
     (r"\bavmed\b", "avmed", "AvMed Health Plans", None),
@@ -520,6 +523,10 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                 # Skip pure standalone PDP (Part D prescription drugs are excluded from CMS-0057-F)
                 if "pdp" in org_type.lower() or plan_type.lower() == "medicare prescription drug plan" or contract_no.startswith("S"):
                     continue
+                # Skip confirmed Dec 31, 2026 Medicare Advantage exits ahead of Jan 1, 2027 CMS-0057-F mandate:
+                # H1189 (CHRISTUS TX/NM), H8298 & H0885 (Horizon/Braven Health NJ), H6202 (NextBlue ND), H1347 (Patrius/BCBS MS)
+                if contract_no in {"H1189", "H8298", "H0885", "H6202", "H1347"}:
+                    continue
                 enrollment = _parse_int(row.get("Enrollment"))
                 parent_raw = (row.get("Parent Organization") or "").strip()
                 mkt_raw = (row.get("Organization Marketing Name") or "").strip()
@@ -565,7 +572,8 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         plan_raw = (row.get("Plan Name") or "").strip()
         program_raw = (row.get("Program Name") or "").strip()
         total_enr = _parse_int(row.get("Total Enrollment"))
-        # Skip non-MCO dental, NEMT transportation, pharmacy/PBM carveouts, pure PCCM programs (except Colorado Access RAE/PIHP), and closed MDwise (Jan 1, 2026)
+        # Skip non-MCO dental, NEMT transportation, pharmacy/PBM carveouts, pure PCCM programs (except Colorado Access RAE/PIHP),
+        # closed MDwise (Jan 1, 2026), and Baylor Scott & White / FirstCare TX Medicaid exit (Aug 31, 2026)
         prog_l = program_raw.lower()
         plan_l = plan_raw.lower()
         parent_l = parent_raw.lower()
@@ -573,9 +581,9 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         if any(skip in prog_l for skip in ("dental", "transport", "non-emergency", "pharmacy", "pbm")) or (
             "pccm" in prog_l and not is_co_access_rae
         ) or any(
-            skip in plan_l for skip in ("dentaquest", "mcna dental", "liberty dental", "delta dental", "mtm ", "modivcare", "logisticare", "optumrx", "magellan rx", "express scripts", "caremark", "mdwise")
+            skip in plan_l for skip in ("dentaquest", "mcna dental", "liberty dental", "delta dental", "mtm ", "modivcare", "logisticare", "optumrx", "magellan rx", "express scripts", "caremark", "mdwise", "scott & white", "firstcare health plans")
         ) or any(
-            skip in parent_l for skip in ("optumrx", "dentaquest", "delta dental", "modivcare", "oklahoma health care authority", "mdwise")
+            skip in parent_l for skip in ("optumrx", "dentaquest", "delta dental", "modivcare", "oklahoma health care authority", "mdwise", "baylor scott & white", "scott & white health plan")
         ):
             continue
         if not parent_raw and not plan_raw:
@@ -718,8 +726,8 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         match_haystack = f"{mr_url} {tech_email}"
         if sadp_rx.search(match_haystack):
             continue
-        # Skip Cigna QHP rows — Cigna Healthcare formally withdrew from all ACA Marketplaces effective Jan 1, 2027
-        if re.search(r"\bcigna\b", match_haystack, re.I):
+        # Skip Cigna and Baylor Scott & White QHP rows — both withdrew from ACA Marketplaces effective Jan 1, 2027
+        if re.search(r"\bcigna\b|bswhealth|swhp", match_haystack, re.I):
             continue
         matched_hint = None
         for rx, hint in qhp_compiled:

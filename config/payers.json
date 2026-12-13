@@ -469,9 +469,8 @@
     "parent_org": "CHRISTUS Health",
     "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
-      "Medicare Advantage",
       "ACA QHP",
-      "TRICARE"
+      "Commercial"
     ],
     "developer_portal_url": "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/provider-directory-api",
     "plannet_base_url": "https://doctors.christushealthplan.org/fhir/provider-directory",
@@ -485,7 +484,7 @@
     "pause_ms": 150,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Open unauthenticated FHIR R4 Plan-Net API; explicitly documents zero registration/key requirement and full 7-resource directory model."
+    "access_notes": "Ending all Medicare Advantage HMO plans in TX/NM effective Dec 31, 2026; remains CMS-0057-F impacted via HealthCare.gov FFE QHP plans in Texas and Louisiana."
   },
   {
     "payer_id": "st-lukes-health-plan",
@@ -681,20 +680,18 @@
   {
     "payer_id": "horizon-bcbsnj",
     "display_name": "Horizon Blue Cross Blue Shield of New Jersey",
-    "parent_org": "Horizon Healthcare Services (Braven Health)",
+    "parent_org": "Horizon Blue Cross Blue Shield of New Jersey",
     "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
-      "Medicare Advantage",
       "Medicaid MCO",
-      "Commercial",
-      "ACA QHP"
+      "Commercial"
     ],
     "developer_portal_url": "https://developer.interop.horizonblue.com/",
     "plannet_base_url": null,
     "bulk_publish_url": null,
     "smoke_query": null,
     "county_adapter": null,
-    "access_notes": "Cognizant-hosted Horizon Developer Portal documents Plan-Net Directory API behind portal registration."
+    "access_notes": "NJ FamilyCare Medicaid MCO remains CMS-0057-F impacted; Braven Health Medicare Advantage plans end Dec 31, 2026 (retired MA enrollment excluded). Listed on Availity CMS-0057-F PA Hub (H1 2027 rolling) and CMS ePA Early Adopter cohort."
   },
   {
     "payer_id": "bcbs-tn",
@@ -913,7 +910,7 @@
   {
     "payer_id": "arkansas-bcbs",
     "display_name": "Arkansas Blue Cross and Blue Shield",
-    "parent_org": "Arkansas Blue Cross and Blue Shield",
+    "parent_org": "Cambia Health Solutions",
     "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "FFM QHP",
@@ -931,7 +928,7 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Affiliated with Cambia Health Solutions effective Oct 1, 2026 (retains local Arkansas Blue Cross and Blue Shield brand and foundation); active MA and AR FFE QHP issuer."
   },
   {
     "payer_id": "bcbs-idaho",
@@ -984,10 +981,11 @@
   {
     "payer_id": "bcbs-north-dakota",
     "display_name": "Blue Cross Blue Shield of North Dakota",
-    "parent_org": "Blue Cross Blue Shield of North Dakota",
+    "parent_org": "Cambia Health Solutions",
     "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "Medicaid MCO",
+      "ACA QHP",
       "Commercial"
     ],
     "developer_portal_url": "https://www.bcbsnd.com/interoperability",
@@ -1002,7 +1000,7 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Affiliated with Cambia Health Solutions effective Feb 1, 2026; NextBlue Medicare Advantage ends Dec 31, 2026 while ND Medicaid Expansion and ND FFE QHP remain CMS-0057-F impacted. Listed on Availity PA Hub and OnyxOS/Safhir."
   },
   {
     "payer_id": "bcbs-kansas",
@@ -1548,7 +1546,7 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Portland tri-county Oregon Health Plan Medicaid CCO (CareOregon is a primary plan partner and hosts Health Share's Edifecs FHIR portal; tracked separately from CareOregon's wholly-operated Jackson Care Connect / Columbia Pacific CCOs with zero enrollment overlap)."
   },
   {
     "payer_id": "presbyterian-nm",
@@ -2233,29 +2231,6 @@
     "access_notes": "Public unauthenticated Zelis/Sapphire FHIR R4 Plan-Net endpoint. Affiliated with Highmark Inc. (closed Mar 31, 2026) while maintaining local Blue KC brand and separate developer portal. Exited Medicare Advantage in 2025; CMS-0057-F scope is MO/KS FFE QHP (Highmark Inc. affiliation)."
   },
   {
-    "payer_id": "bcbs-mississippi",
-    "display_name": "Blue Cross & Blue Shield of Mississippi",
-    "parent_org": "Blue Cross & Blue Shield of Mississippi",
-    "segment": "Blue Cross Blue Shield",
-    "lines_of_business": [
-      "ACA QHP",
-      "Commercial"
-    ],
-    "developer_portal_url": "https://www.bcbsms.com/",
-    "plannet_base_url": null,
-    "bulk_publish_url": null,
-    "smoke_query": null,
-    "query_strategy": "chain",
-    "supports_include": false,
-    "bare_location_ids": false,
-    "accept_header": "application/fhir+json",
-    "metadata_format_param": null,
-    "pause_ms": 200,
-    "page_size": 50,
-    "serves_florida_testbed": false,
-    "access_notes": "Independent BCBSA licensee and active FFM ACA QHP issuer in Mississippi; no public unauthenticated FHIR Plan-Net base URL or CMS-0057-F ePA specification indexed publicly."
-  },
-  {
     "payer_id": "parkland-community-hp",
     "display_name": "Parkland Community Health Plan",
     "parent_org": "Parkland Health (Dallas County Hospital District)",
@@ -2396,7 +2371,7 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "San Diego IDN health plan (Covered California QHP, Sharp Direct Advantage MA, commercial); publishes CMS-0057-F CRD/DTR/PAS, Provider Access, and Payer-to-Payer Epic onboarding guide and MuleSoft Provider Directory API."
+    "access_notes": "San Diego IDN health plan exiting individual Medicare Advantage in San Diego County for 2027 while retaining employer-group MA (EGWP) and Covered California QHP (2026 CMS MA count of 19,957 reflects pre-exit book); publishes CMS-0057-F CRD/DTR/PAS, Provider Access, and Payer-to-Payer Epic onboarding guide and MuleSoft Provider Directory API."
   },
   {
     "payer_id": "medical-mutual-of-ohio",
@@ -2443,7 +2418,7 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Major Oregon Medicaid CCO administrator (Health Share of Oregon, Jackson Care Connect, Columbia Pacific CCO) and CareOregon Advantage D-SNP; hosts FHIR developer portal via Edifecs (fdp.edifecsfedcloud.com/#/portal/careoregon) and absorbs transitioning Providence Oregon Medicaid members Jan 1, 2027."
+    "access_notes": "Major Oregon Medicaid CCO administrator (wholly-operated Jackson Care Connect & Columbia Pacific CCO) and CareOregon Advantage D-SNP; enrollment excludes Health Share of Oregon (tracked separately under healthshare-of-oregon to prevent overlap) and absorbs transitioning Providence Oregon Medicaid members Jan 1, 2027. Hosts FHIR portal via Edifecs (fdp.edifecsfedcloud.com/#/portal/careoregon)."
   },
   {
     "payer_id": "baylor-scott-white-hp",
@@ -2452,7 +2427,6 @@
     "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "Medicare Advantage",
-      "Medicaid MCO",
       "Commercial"
     ],
     "developer_portal_url": "https://www.bswhealthplan.com/api",
@@ -2467,7 +2441,7 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Texas IDN health plan (Scott & White Health Plan + FirstCare Health Plans TX Medicaid STAR & Medicare Advantage; exiting TX ACA Marketplace Dec 31, 2026); uses Inovalon ONE Developer Portal for Patient Access API and publishes CMS-0057-F PA metrics."
+    "access_notes": "Texas IDN health plan retaining Medicare Advantage for 2027 (exited Texas Medicaid STAR / FirstCare effective Aug 31, 2026 and exiting Texas ACA Marketplace Dec 31, 2026); uses Inovalon ONE Developer Portal for Patient Access API and publishes CMS-0057-F PA metrics."
   },
   {
     "payer_id": "colorado-access",
@@ -2564,5 +2538,72 @@
     "page_size": 50,
     "serves_florida_testbed": false,
     "access_notes": "Wisconsin IDN health plan (Marshfield Clinic Health System, merged into Sanford Health in Jan 2025; operates a separate InterSystems FHIR R4 Plan-Net endpoint at fhir.securityhealth.org/hspd/r4 requiring a filter param on search)."
+  },
+  {
+    "payer_id": "alliance-health",
+    "display_name": "Alliance Health",
+    "parent_org": "Alliance Health",
+    "segment": "Medicaid & Public MCO",
+    "lines_of_business": [
+      "Medicaid MCO"
+    ],
+    "developer_portal_url": "https://www.alliancehealthplan.org/provider-updates/new-prior-authorization-process/",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "North Carolina Medicaid Tailored Plan & PIHP LME-MCO (148k+ members); published June 2026 CMS-0057-F provider notice announcing electronic PA APIs for Jiva and HealthUnity SMART-on-FHIR Payer-to-Payer API catalog."
+  },
+  {
+    "payer_id": "vaya-partners",
+    "display_name": "Vaya Partners",
+    "parent_org": "Vaya Partners",
+    "segment": "Medicaid & Public MCO",
+    "lines_of_business": [
+      "Medicaid MCO"
+    ],
+    "developer_portal_url": "https://providers.vayapartners.org/",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "North Carolina's largest Medicaid Tailored Plan & PIHP LME-MCO formed by the Oct 1, 2026 merger of Vaya Health and Partners Health Management (47 NC counties, 228k+ members); completes NC's 3 Tailored Plan LME-MCOs alongside Alliance Health and Trillium Health Resources."
+  },
+  {
+    "payer_id": "commonwealth-care-alliance",
+    "display_name": "Commonwealth Care Alliance (CCA)",
+    "parent_org": "CareSource Management Group",
+    "segment": "Medicaid & Public MCO",
+    "lines_of_business": [
+      "Medicare Advantage",
+      "Medicaid MCO"
+    ],
+    "developer_portal_url": "https://www.commonwealthcarealliance.org/interoperability/",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Massachusetts dual-eligible health plan operating One Care (transitioned to FIDE SNP in 2026) and Senior Care Options (D-SNP) under CareSource; Dec 2026 CMS-0057-F provider notice directs onboarding through CareSource Interoperability APIs (Interoperability@CareSource.com) effective Jan 1, 2027."
   }
 ]
