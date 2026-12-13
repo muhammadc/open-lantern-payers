@@ -19,11 +19,13 @@ const ALLOWED_CORRECTION_TYPES = new Set([
 function corsHeaders(request) {
   const origin = request.headers.get("Origin") || "";
   const allowed =
+    origin === "https://payerlantern.org" ||
+    origin === "https://www.payerlantern.org" ||
     origin === "https://muhammadc.github.io" ||
     origin.startsWith("http://localhost:") ||
     origin.startsWith("http://127.0.0.1:");
   return {
-    "Access-Control-Allow-Origin": allowed ? origin : "https://muhammadc.github.io",
+    "Access-Control-Allow-Origin": allowed ? origin : "https://payerlantern.org",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
