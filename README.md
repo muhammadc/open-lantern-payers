@@ -108,6 +108,24 @@ PYTHONPATH=. python3 tests/test_webapp_ui.py
 
 ---
 
+## Suggested Citation
+
+If you reference Open Lantern for Payers, its readiness scorecard, or its open datasets in articles, briefings, or research, please cite:
+
+> Chebli, Muhammad ([@muhammadc](https://x.com/muhammadc)). *Open Lantern for Payers: CMS-0057-F ePA Readiness & FHIR Telemetry*. 2026. https://payerlantern.org/ (GitHub: https://github.com/muhammadc/open-lantern-payers). Licensed under CC BY 4.0.
+
+```bibtex
+@misc{chebli2026payerlantern,
+  author       = {Chebli, Muhammad},
+  title        = {Open Lantern for Payers: CMS-0057-F ePA Readiness \& FHIR Telemetry},
+  year         = {2026},
+  howpublished = {\url{https://payerlantern.org/}},
+  note         = {X: @muhammadc; GitHub: https://github.com/muhammadc/open-lantern-payers; CC BY 4.0}
+}
+```
+
+---
+
 ## License
 
 This project (source code, configuration, telemetry snapshots, and open Parquet/JSON/CSV datasets) is licensed under **Creative Commons Attribution 4.0 International ([CC BY 4.0](LICENSE))**.
