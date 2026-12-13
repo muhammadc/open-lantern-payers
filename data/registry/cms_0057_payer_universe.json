@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-13T23:05:00Z",
+  "generated_at_utc": "2026-12-13T23:36:10Z",
   "sources": {
     "cms_ma_enrollment": {
       "url": "https://www.cms.gov/files/zip/monthly-enrollment-contract-november-2026.zip",
@@ -13,14 +13,14 @@
       "sha256": "5de41a08f10bf3cb39135d63e224fec77283f502ab0907774263a03a45bf887c",
       "fetched_at_utc": "2026-12-13T22:58:18Z",
       "latest_year": 2024,
-      "plan_rows_parsed": 842,
-      "total_mco_enrollment": 75531998
+      "plan_rows_parsed": 844,
+      "total_mco_enrollment": 75896633
     },
     "cms_py2027_qhp_mr_puf": {
       "url": "https://data.healthcare.gov/datafile/py2027/machine_readable_PUF.xlsx",
       "sha256": "2dd92209a0ec2e3d108ee8268f0ea7741b891d0139c8f65feea52c40cd94fa70",
       "fetched_at_utc": "2026-12-13T22:58:19Z",
-      "issuer_urls_parsed": 174
+      "issuer_urls_parsed": 175
     },
     "cms_sma_endpoint_directory": {
       "url": "https://raw.githubusercontent.com/CMSgov/SMA-Endpoint-Directory/main/SMAEndpointDirectory.csv",
@@ -34,23 +34,23 @@
     }
   },
   "summary": {
-    "total_parent_orgs": 445,
-    "total_plan_aliases": 1700,
+    "total_parent_orgs": 442,
+    "total_plan_aliases": 1709,
     "sma_endpoints_linked": 37,
-    "deep_audited_count": 109,
-    "registry_tracked_count": 336,
+    "deep_audited_count": 114,
+    "registry_tracked_count": 328,
     "medicaid_ffs_agencies_count": 56,
     "ma_parent_orgs": 220,
     "medicaid_mco_parent_orgs": 234,
-    "qhp_parent_orgs": 61,
+    "qhp_parent_orgs": 62,
     "availity_listed_matched": 24,
     "availity_prior_auth_orgs": 21,
-    "onyx_listed_matched": 50,
+    "onyx_listed_matched": 49,
     "onyx_prior_auth_orgs": 26,
     "cms_early_adopter_orgs": 9,
-    "total_regulated_enrollment": 111876198,
-    "deep_audited_enrollment": 102084603,
-    "deep_audited_enrollment_share_pct": 91.2
+    "total_regulated_enrollment": 112240833,
+    "deep_audited_enrollment": 103122532,
+    "deep_audited_enrollment_share_pct": 91.9
   },
   "organizations": [
     {
@@ -126,7 +126,7 @@
         "UnitedHealthcare Community Plan",
         "UnitedHealthcare Dual Complete LP",
         "UNITEDHEALTHCARE OF FLORIDA, INC.",
-        "UNITEDHEALTHCARE INSURANCE COMPANY",
+        "UnitedHealthcare Insurance Company",
         "UNITEDHEALTHCARE OF NEW YORK, INC.",
         "ROCKY MOUNTAIN HEALTH CARE SERVICES",
         "UNITEDHEALTHCARE OF WISCONSIN, INC.",
@@ -332,10 +332,10 @@
         "Simply Healthcare",
         "HMO COLORADO, INC.",
         "Wellpoint Maryland",
-        "HEALTHKEEPERS, INC.",
+        "HealthKeepers, Inc.",
         "MMM HEALTHCARE, LLC",
         "Anthem Healthkeepers",
-        "FREEDOM HEALTH, INC.",
+        "Freedom Health, Inc.",
         "WELLPOINT IOWA, INC.",
         "Summit Community Care",
         "WELLPOINT TEXAS, INC.",
@@ -427,12 +427,12 @@
         "Humana Healthy Horizons",
         "CARITEN HEALTH PLAN INC.",
         "HUMANA HEALTH PLAN, INC.",
-        "Humana Insurance Company",
+        "HUMANA INSURANCE COMPANY",
         "HUMANA MEDICAL PLAN, INC.",
         "Medicare Platino - HUMANA",
         "ARCADIAN HEALTH PLAN, INC.",
         "EMPHESYS INSURANCE COMPANY",
-        "CAREPLUS HEALTH PLANS, INC.",
+        "CarePlus Health Plans, Inc.",
         "INDEPENDENT CARE HEALTH PLAN",
         "HUMANA HEALTH PLAN OF OHIO, INC.",
         "HUMANA HEALTH PLAN OF TEXAS, INC.",
@@ -622,13 +622,13 @@
         "Molina Healthcare of Virginia",
         "Molina Healthcare of Wisconsin",
         "Molina Complete Care of Arizona",
-        "MOLINA HEALTHCARE OF CALIFORNIA",
+        "Molina Healthcare of California",
         "MOLINA HEALTHCARE OF NEVADA INC",
-        "Molina Healthcare of Ohio, Inc.",
+        "MOLINA HEALTHCARE OF OHIO, INC.",
         "MOLINA HEALTHCARE OF UTAH, INC.",
         "Molina Healthcare of Washington",
         "Senior Whole Health of New York",
-        "MOLINA HEALTHCARE OF TEXAS, INC."
+        "Molina Healthcare of Texas, Inc."
       ],
       "total_plan_aliases": 52,
       "regulated_enrollment": 4607898,
@@ -915,7 +915,7 @@
         "CARESOURCE OHIO, INC.",
         "CARESOURCE GEORGIA CO.",
         "ELDERSERVE HEALTH, INC.",
-        "COMMONWEALTH CARE ALLIANCE, INC.",
+        "Commonwealth Care Alliance, Inc.",
         "COMMUNITY CARE HEALTH PLAN, INC.",
         "CareSource MyCare Ohio (HMO D-SNP)",
         "Commonwealth Care Alliance Massachusetts"
@@ -2147,7 +2147,7 @@
         "DEVOTED HEALTH PLAN OF MISSOURI INC",
         "DEVOTED HEALTH PLAN OF VIRGINIA INC",
         "DEVOTED HEALTH PLAN OF ARIZONA, INC.",
-        "DEVOTED HEALTH PLAN OF FLORIDA, INC.",
+        "Devoted Health Plan of Florida, Inc.",
         "DEVOTED HEALTH PLAN OF TENNESSEE INC",
         "DEVOTED HEALTH PLAN OF ILLINOIS, INC.",
         "DEVOTED HEALTH PLAN OF NEW MEXICO, INC.",
@@ -2213,7 +2213,7 @@
         "Geisinger Gold",
         "LIFE Geisinger",
         "HealthTeam Advantage",
-        "Geisinger Health Plan",
+        "GEISINGER HEALTH PLAN",
         "LIFE Geisinger H-2064",
         "GEISINGER QUALITY OPTIONS, INC.",
         "GEISINGER COMMUNITY HEALTH SERVICES",
@@ -2314,62 +2314,6 @@
       "universe_rank": 33
     },
     {
-      "org_id": "lifetime-healthcare-excellus",
-      "parent_org": "The Lifetime Healthcare Companies (Excellus BCBS)",
-      "audit_tier": "deep_audited",
-      "matched_payer_id": "excellus-bcbs",
-      "programs": [
-        "Medicaid MCO",
-        "Medicare Advantage"
-      ],
-      "states": [
-        "NY"
-      ],
-      "state_count": 1,
-      "plan_aliases": [
-        "Excellus",
-        "Excellus BCBS",
-        "Univera Healthcare",
-        "Excellus Health Plan",
-        "CDPHP Medicare Advantage",
-        "Excellus Health Plan, Inc",
-        "CDPHP (Lifetime affiliate)",
-        "Excellus BlueCross BlueShield",
-        "CDPHP UNIVERSAL BENEFITS, INC.",
-        "EXCELLUS HEALTH PLAN COMMUNITY CARE LLC",
-        "CAPITAL DISTRICT PHYSICIANS' HEALTH PLAN, INC."
-      ],
-      "total_plan_aliases": 11,
-      "regulated_enrollment": 533942,
-      "enrollment_basis": "MA + Medicaid MCO (QHP excl.)",
-      "ma_enrollment": 335316,
-      "medicaid_mco_enrollment": 198626,
-      "ma_contract_count": 5,
-      "medicaid_mco_plan_count": 2,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": false,
-      "availity_provider_access": false,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": null,
-      "onyx_prior_auth": false,
-      "onyx_um_vendor": false,
-      "onyx_provider_access": false,
-      "onyx_payer_to_payer": false,
-      "onyx_raw_name": null,
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": null,
-      "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 34
-    },
-    {
       "org_id": "mcs-puerto-rico",
       "parent_org": "Medical Card System (MCS Puerto Rico)",
       "audit_tier": "deep_audited",
@@ -2418,7 +2362,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 35
+      "universe_rank": 34
     },
     {
       "org_id": "scan-group",
@@ -2481,6 +2425,59 @@
       "cms_early_adopter": false,
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
+      "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
+      "universe_rank": 35
+    },
+    {
+      "org_id": "lifetime-healthcare-excellus",
+      "parent_org": "The Lifetime Healthcare Companies (Excellus BCBS)",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "excellus-bcbs",
+      "programs": [
+        "Medicaid MCO",
+        "Medicare Advantage"
+      ],
+      "states": [
+        "NY"
+      ],
+      "state_count": 1,
+      "plan_aliases": [
+        "Excellus",
+        "Excellus BCBS",
+        "Univera Healthcare",
+        "Excellus Health Plan",
+        "Excellus Health Plan, Inc",
+        "CDPHP (Lifetime affiliate)",
+        "Excellus BlueCross BlueShield",
+        "Excellus Health Plan Community Care LLC"
+      ],
+      "total_plan_aliases": 8,
+      "regulated_enrollment": 460394,
+      "enrollment_basis": "MA + Medicaid MCO (QHP excl.)",
+      "ma_enrollment": 261768,
+      "medicaid_mco_enrollment": 198626,
+      "ma_contract_count": 3,
+      "medicaid_mco_plan_count": 2,
+      "qhp_issuer_count": 0,
+      "qhp_mr_urls": [],
+      "medicaid_ffs_agency": false,
+      "agency_url": null,
+      "sma_provider_dir_url": null,
+      "sma_capability_url": null,
+      "sma_patient_access_url": null,
+      "sma_registration_url": null,
+      "availity_prior_auth": false,
+      "availity_provider_access": false,
+      "availity_payer_to_payer": false,
+      "availity_raw_name": null,
+      "onyx_prior_auth": false,
+      "onyx_um_vendor": false,
+      "onyx_provider_access": false,
+      "onyx_payer_to_payer": false,
+      "onyx_raw_name": null,
+      "cms_early_adopter": false,
+      "live_ehr_signal": null,
+      "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
       "universe_rank": 36
     },
@@ -3166,6 +3163,52 @@
       "universe_rank": 50
     },
     {
+      "org_id": "colorado-access",
+      "parent_org": "Colorado Access",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "colorado-access",
+      "programs": [
+        "Medicaid MCO"
+      ],
+      "states": [
+        "CO"
+      ],
+      "state_count": 1,
+      "plan_aliases": [
+        "RAE 3: Colorado Access",
+        "RAE 5: Colorado Access"
+      ],
+      "total_plan_aliases": 2,
+      "regulated_enrollment": 364635,
+      "enrollment_basis": "Medicaid MCO only",
+      "ma_enrollment": 0,
+      "medicaid_mco_enrollment": 364635,
+      "ma_contract_count": 0,
+      "medicaid_mco_plan_count": 2,
+      "qhp_issuer_count": 0,
+      "qhp_mr_urls": [],
+      "medicaid_ffs_agency": false,
+      "agency_url": null,
+      "sma_provider_dir_url": null,
+      "sma_capability_url": null,
+      "sma_patient_access_url": null,
+      "sma_registration_url": null,
+      "availity_prior_auth": false,
+      "availity_provider_access": false,
+      "availity_payer_to_payer": false,
+      "availity_raw_name": null,
+      "onyx_prior_auth": false,
+      "onyx_um_vendor": false,
+      "onyx_provider_access": false,
+      "onyx_payer_to_payer": false,
+      "onyx_raw_name": null,
+      "cms_early_adopter": false,
+      "live_ehr_signal": null,
+      "external_signal_label": null,
+      "compliance_calendar": "2027 Rating Period (MCO / QHP)",
+      "universe_rank": 51
+    },
+    {
       "org_id": "mmm-holdings-pr",
       "parent_org": "MMM Holdings (Puerto Rico)",
       "audit_tier": "registry_tracked",
@@ -3209,7 +3252,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 51
+      "universe_rank": 52
     },
     {
       "org_id": "health-partners-plan",
@@ -3257,7 +3300,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 52
+      "universe_rank": 53
     },
     {
       "org_id": "blue-shield-of-california",
@@ -3308,7 +3351,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "CMS ePA Early Adopter",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 53
+      "universe_rank": 54
     },
     {
       "org_id": "alignment-healthcare",
@@ -3329,7 +3372,7 @@
       "state_count": 6,
       "plan_aliases": [
         "Alignment Health",
-        "Alignment Health Plan",
+        "ALIGNMENT HEALTH PLAN",
         "ALIGNMENT HEALTH ADVANTAGE PLAN INC",
         "ALIGNMENT HEALTH PLAN OF NEVADA, INC.",
         "ALIGNMENT HEALTH PLAN OF ARIZONA, INC.",
@@ -3364,7 +3407,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 54
+      "universe_rank": 55
     },
     {
       "org_id": "scfhp",
@@ -3411,7 +3454,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 55
+      "universe_rank": 56
     },
     {
       "org_id": "mclaren-health-plan",
@@ -3459,7 +3502,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 56
+      "universe_rank": 57
     },
     {
       "org_id": "chpw",
@@ -3509,7 +3552,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 57
+      "universe_rank": 58
     },
     {
       "org_id": "point32health",
@@ -3569,7 +3612,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 58
+      "universe_rank": 59
     },
     {
       "org_id": "government-health-plan-first-medical",
@@ -3612,7 +3655,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 59
+      "universe_rank": 60
     },
     {
       "org_id": "lakeshore-regional-entity",
@@ -3655,7 +3698,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 60
+      "universe_rank": 61
     },
     {
       "org_id": "banner-university-family-care",
@@ -3702,7 +3745,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 61
+      "universe_rank": 62
     },
     {
       "org_id": "maryland-care",
@@ -3747,7 +3790,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 62
+      "universe_rank": 63
     },
     {
       "org_id": "community-health-choice-tx",
@@ -3767,7 +3810,7 @@
         "CHC Texas",
         "Community Health Choice",
         "Community Health Choice Marketplace",
-        "Community Health Choice Texas, Inc."
+        "COMMUNITY HEALTH CHOICE TEXAS, INC."
       ],
       "total_plan_aliases": 4,
       "regulated_enrollment": 265317,
@@ -3799,7 +3842,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 63
+      "universe_rank": 64
     },
     {
       "org_id": "contra-costa-health-plan",
@@ -3849,7 +3892,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 64
+      "universe_rank": 65
     },
     {
       "org_id": "hmsa-bcbs-hawaii",
@@ -3871,7 +3914,7 @@
         "HMSA (BCBS of Hawaii)",
         "HMSA Akamai Advantage",
         "HMSA Akamai Advantage Dual Care",
-        "HAWAII MEDICAL SERVICE ASSOCIATION",
+        "Hawaii Medical Service Association",
         "Hawaii Medical Service Association (HMSA) QUEST Integration"
       ],
       "total_plan_aliases": 7,
@@ -3904,7 +3947,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 65
+      "universe_rank": 66
     },
     {
       "org_id": "bcbs-arizona",
@@ -3961,7 +4004,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 66
+      "universe_rank": 67
     },
     {
       "org_id": "gold-coast-health-plan",
@@ -4008,7 +4051,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 67
+      "universe_rank": 68
     },
     {
       "org_id": "cencal-health",
@@ -4059,7 +4102,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 68
+      "universe_rank": 69
     },
     {
       "org_id": "mvp-health-care",
@@ -4110,7 +4153,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 69
+      "universe_rank": 70
     },
     {
       "org_id": "healthpartners",
@@ -4171,7 +4214,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 70
+      "universe_rank": 71
     },
     {
       "org_id": "trillium-health-resources",
@@ -4217,7 +4260,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 71
+      "universe_rank": 72
     },
     {
       "org_id": "macomb-county-cmh",
@@ -4260,7 +4303,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 72
+      "universe_rank": 73
     },
     {
       "org_id": "bcbs-south-carolina",
@@ -4316,7 +4359,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 73
+      "universe_rank": 74
     },
     {
       "org_id": "southwest-michigan-behavioral-health",
@@ -4359,7 +4402,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 74
+      "universe_rank": 75
     },
     {
       "org_id": "driscoll-health-plan",
@@ -4406,7 +4449,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 75
+      "universe_rank": 76
     },
     {
       "org_id": "intermountain-selecthealth",
@@ -4464,7 +4507,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 76
+      "universe_rank": 77
     },
     {
       "org_id": "region-10-pihp",
@@ -4507,7 +4550,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 77
+      "universe_rank": 78
     },
     {
       "org_id": "network-health",
@@ -4559,7 +4602,7 @@
       "live_ehr_signal": "Epic CRD Live (Aug 2026)",
       "external_signal_label": "Epic CRD Live (Aug 2026)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 78
+      "universe_rank": 79
     },
     {
       "org_id": "nhpri",
@@ -4606,7 +4649,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 79
+      "universe_rank": 80
     },
     {
       "org_id": "sfhp",
@@ -4655,7 +4698,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 80
+      "universe_rank": 81
     },
     {
       "org_id": "emblemhealth",
@@ -4709,7 +4752,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 81
+      "universe_rank": 82
     },
     {
       "org_id": "oakland-county-cmh-authority",
@@ -4752,13 +4795,13 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 82
+      "universe_rank": 83
     },
     {
       "org_id": "baylor-scott-white-hp",
       "parent_org": "Baylor Scott & White Health Plan",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "baylor-scott-white-hp",
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -4768,12 +4811,13 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "FirstCare Health Plans",
         "Scott & White Health Plan",
         "SCOTT AND WHITE HEALTH PLAN",
         "SHA, LLC dba FirstCare Health Plans",
         "Baylor Scott & White Insurance Company"
       ],
-      "total_plan_aliases": 4,
+      "total_plan_aliases": 5,
       "regulated_enrollment": 173087,
       "enrollment_basis": "MA + Medicaid MCO",
       "ma_enrollment": 47895,
@@ -4801,7 +4845,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 83
+      "universe_rank": 84
     },
     {
       "org_id": "medstar-family-choice",
@@ -4848,7 +4892,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 84
+      "universe_rank": 85
     },
     {
       "org_id": "carefirst",
@@ -4905,7 +4949,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 85
+      "universe_rank": 86
     },
     {
       "org_id": "hap-henry-ford",
@@ -4926,7 +4970,7 @@
         "HAP CARESOURCE",
         "Henry Ford Health",
         "PACE Southeast MI",
-        "PACE SOUTHEAST MICHIGAN",
+        "PACE Southeast Michigan",
         "HEALTH ALLIANCE PLAN OF MICHIGAN",
         "HAP CareSource MI Coordinated Health",
         "Health Alliance Plan (HAP / Henry Ford)",
@@ -4961,7 +5005,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 86
+      "universe_rank": 87
     },
     {
       "org_id": "vermont-agency-of-human",
@@ -5006,7 +5050,57 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 87
+      "universe_rank": 88
+    },
+    {
+      "org_id": "cdphp",
+      "parent_org": "CDPHP",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "cdphp",
+      "programs": [
+        "Medicaid MCO",
+        "Medicare Advantage"
+      ],
+      "states": [
+        "NY"
+      ],
+      "state_count": 1,
+      "plan_aliases": [
+        "CDPHP Medicare Advantage",
+        "CDPHP Universal Benefits",
+        "CDPHP UNIVERSAL BENEFITS, INC.",
+        "Capital District Physician's Health Plan",
+        "CAPITAL DISTRICT PHYSICIANS' HEALTH PLAN, INC."
+      ],
+      "total_plan_aliases": 5,
+      "regulated_enrollment": 162104,
+      "enrollment_basis": "MA + Medicaid MCO",
+      "ma_enrollment": 73548,
+      "medicaid_mco_enrollment": 88556,
+      "ma_contract_count": 2,
+      "medicaid_mco_plan_count": 2,
+      "qhp_issuer_count": 0,
+      "qhp_mr_urls": [],
+      "medicaid_ffs_agency": false,
+      "agency_url": null,
+      "sma_provider_dir_url": null,
+      "sma_capability_url": null,
+      "sma_patient_access_url": null,
+      "sma_registration_url": null,
+      "availity_prior_auth": false,
+      "availity_provider_access": false,
+      "availity_payer_to_payer": false,
+      "availity_raw_name": null,
+      "onyx_prior_auth": false,
+      "onyx_um_vendor": false,
+      "onyx_provider_access": false,
+      "onyx_payer_to_payer": false,
+      "onyx_raw_name": null,
+      "cms_early_adopter": false,
+      "live_ehr_signal": null,
+      "external_signal_label": null,
+      "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
+      "universe_rank": 89
     },
     {
       "org_id": "clover-health",
@@ -5058,7 +5152,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 88
+      "universe_rank": 90
     },
     {
       "org_id": "parkland-community-hp",
@@ -5106,7 +5200,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 89
+      "universe_rank": 91
     },
     {
       "org_id": "mgb-health-plan",
@@ -5156,7 +5250,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 90
+      "universe_rank": 92
     },
     {
       "org_id": "hpsm",
@@ -5205,7 +5299,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 91
+      "universe_rank": 93
     },
     {
       "org_id": "menonita-pr",
@@ -5250,7 +5344,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 92
+      "universe_rank": 94
     },
     {
       "org_id": "alliance-behavioral-healthcare",
@@ -5293,7 +5387,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 93
+      "universe_rank": 95
     },
     {
       "org_id": "mainecarenet",
@@ -5339,14 +5433,15 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 94
+      "universe_rank": 96
     },
     {
       "org_id": "security-health-plan",
-      "parent_org": "Security Health Plan (Marshfield Clinic)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "parent_org": "Security Health Plan",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "security-health-plan",
       "programs": [
+        "FFM QHP",
         "Medicaid MCO",
         "Medicare Advantage"
       ],
@@ -5355,18 +5450,21 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "Marshfield Clinic Health Plan",
         "Security Health Plan of Wisconsin",
-        "SECURITY HEALTH PLAN OF WISCONSIN, INC."
+        "Security Health Plan of Wisconsin, Inc."
       ],
-      "total_plan_aliases": 2,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 143234,
-      "enrollment_basis": "MA + Medicaid MCO",
+      "enrollment_basis": "MA + Medicaid MCO (QHP excl.)",
       "ma_enrollment": 79289,
       "medicaid_mco_enrollment": 63945,
       "ma_contract_count": 1,
       "medicaid_mco_plan_count": 2,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
+      "qhp_issuer_count": 1,
+      "qhp_mr_urls": [
+        "https://shp-web-public.s3.amazonaws.com/PRD/exchange/cms-data-index.json"
+      ],
       "medicaid_ffs_agency": false,
       "agency_url": null,
       "sma_provider_dir_url": null,
@@ -5386,7 +5484,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 95
+      "universe_rank": 97
     },
     {
       "org_id": "guidewell-florida-blue",
@@ -5411,7 +5509,7 @@
         "Truli for Health",
         "Capital Health Plan",
         "Florida Blue (BCBS FL)",
-        "Florida Blue Medicare, Inc.",
+        "FLORIDA BLUE MEDICARE, INC.",
         "BLUE CROSS AND BLUE SHIELD OF FLORIDA, INC."
       ],
       "total_plan_aliases": 10,
@@ -5444,7 +5542,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity P2P Only (No PA Listed)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 96
+      "universe_rank": 98
     },
     {
       "org_id": "chorus-community-hp",
@@ -5487,7 +5585,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 97
+      "universe_rank": 99
     },
     {
       "org_id": "community-first-health-plans",
@@ -5536,7 +5634,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 98
+      "universe_rank": 100
     },
     {
       "org_id": "independence-health-group",
@@ -5590,7 +5688,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 99
+      "universe_rank": 101
     },
     {
       "org_id": "fallon-health",
@@ -5612,7 +5710,7 @@
         "Fallon 365 Care",
         "Summit ElderCare",
         "Fallon Health Weinberg",
-        "Fallon Community Health Plan",
+        "FALLON COMMUNITY HEALTH PLAN",
         "FALLON HEALTH WEINBERG, INC.",
         "Fallon Health Summit Eldercare",
         "Berkshire Fallon Health Collaborative",
@@ -5646,7 +5744,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 100
+      "universe_rank": 102
     },
     {
       "org_id": "cmh-partnership-of-southeast-michigan",
@@ -5689,7 +5787,58 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 101
+      "universe_rank": 103
+    },
+    {
+      "org_id": "careoregon",
+      "parent_org": "CareOregon",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "careoregon",
+      "programs": [
+        "Medicaid MCO",
+        "Medicare Advantage"
+      ],
+      "states": [
+        "OR"
+      ],
+      "state_count": 1,
+      "plan_aliases": [
+        "Columbia Pacific",
+        "CareOregon Advantage",
+        "Columbia Pacific CCO",
+        "Jackson Care Connect",
+        "Health Share of Oregon",
+        "HEALTH PLAN OF CAREOREGON, INC."
+      ],
+      "total_plan_aliases": 6,
+      "regulated_enrollment": 114801,
+      "enrollment_basis": "MA + Medicaid MCO",
+      "ma_enrollment": 13070,
+      "medicaid_mco_enrollment": 101731,
+      "ma_contract_count": 1,
+      "medicaid_mco_plan_count": 2,
+      "qhp_issuer_count": 0,
+      "qhp_mr_urls": [],
+      "medicaid_ffs_agency": false,
+      "agency_url": null,
+      "sma_provider_dir_url": null,
+      "sma_capability_url": null,
+      "sma_patient_access_url": null,
+      "sma_registration_url": null,
+      "availity_prior_auth": false,
+      "availity_provider_access": false,
+      "availity_payer_to_payer": false,
+      "availity_raw_name": null,
+      "onyx_prior_auth": false,
+      "onyx_um_vendor": false,
+      "onyx_provider_access": false,
+      "onyx_payer_to_payer": false,
+      "onyx_raw_name": null,
+      "cms_early_adopter": false,
+      "live_ehr_signal": null,
+      "external_signal_label": null,
+      "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
+      "universe_rank": 104
     },
     {
       "org_id": "bcbs-alabama",
@@ -5739,7 +5888,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir (PVA/P2P Only)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 102
+      "universe_rank": 105
     },
     {
       "org_id": "partners-behavioral-health-management",
@@ -5782,7 +5931,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 103
+      "universe_rank": 106
     },
     {
       "org_id": "vaya-health",
@@ -5825,7 +5974,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 104
+      "universe_rank": 107
     },
     {
       "org_id": "cook-childrens-hp",
@@ -5870,7 +6019,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 105
+      "universe_rank": 108
     },
     {
       "org_id": "northern-michigan-regional-entity",
@@ -5913,7 +6062,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 106
+      "universe_rank": 109
     },
     {
       "org_id": "vns-health",
@@ -5964,7 +6113,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 107
+      "universe_rank": 110
     },
     {
       "org_id": "independent-health-ny",
@@ -6016,7 +6165,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 108
+      "universe_rank": 111
     },
     {
       "org_id": "trinity-health",
@@ -6035,10 +6184,10 @@
       "plan_aliases": [
         "MediGold",
         "Mercy LIFE",
-        "LIFE St. Mary",
+        "LIFE ST. MARY",
         "Eddy SeniorCare",
         "MERCY LIFE, INC.",
-        "Saint Joseph PACE",
+        "SAINT JOSEPH PACE",
         "Saint Francis LIFE",
         "LIFE AT LOURDES, INC.",
         "Mercy Life of Alabama",
@@ -6051,7 +6200,7 @@
         "Trinity Health LIFE New Jersey",
         "Trinity Health Plan of Michigan",
         "Trinity Health PACE of Pensacola",
-        "Trinity Health PACE of Alexandria",
+        "TRINITY HEALTH PACE OF ALEXANDRIA",
         "LIFE ST. JOSEPH OF THE PINES, INC.",
         "TRINITY HEALTH PLAN OF MICHIGAN INC",
         "LIFE AT ST. FRANCIS HEALTHCARE, INC.",
@@ -6089,7 +6238,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 109
+      "universe_rank": 112
     },
     {
       "org_id": "the-health-plan-of-wv",
@@ -6132,7 +6281,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 110
+      "universe_rank": 113
     },
     {
       "org_id": "chp-imperial",
@@ -6177,13 +6326,13 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 111
+      "universe_rank": 114
     },
     {
       "org_id": "medical-mutual-of-ohio",
       "parent_org": "Medical Mutual of Ohio",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "medical-mutual-of-ohio",
       "programs": [
         "FFM QHP",
         "Medicare Advantage"
@@ -6193,11 +6342,14 @@
       ],
       "state_count": 1,
       "plan_aliases": [
+        "MedMutual Advantage",
+        "Paramount Advantage",
         "PARAMOUNT CARE, INC.",
+        "Paramount Health Care",
         "PARAMOUNT INSURANCE COMPANY",
         "Paramount Elite Medicare Plans"
       ],
-      "total_plan_aliases": 3,
+      "total_plan_aliases": 6,
       "regulated_enrollment": 90541,
       "enrollment_basis": "MA only (QHP excl.)",
       "ma_enrollment": 90541,
@@ -6227,52 +6379,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 112
-    },
-    {
-      "org_id": "cdphp",
-      "parent_org": "CDPHP (Capital District Physicians' Health Plan)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
-      "programs": [
-        "Medicaid MCO"
-      ],
-      "states": [
-        "NY"
-      ],
-      "state_count": 1,
-      "plan_aliases": [
-        "Capital District Physician's Health Plan"
-      ],
-      "total_plan_aliases": 1,
-      "regulated_enrollment": 88556,
-      "enrollment_basis": "Medicaid MCO only",
-      "ma_enrollment": 0,
-      "medicaid_mco_enrollment": 88556,
-      "ma_contract_count": 0,
-      "medicaid_mco_plan_count": 2,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": false,
-      "availity_provider_access": false,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": null,
-      "onyx_prior_auth": false,
-      "onyx_um_vendor": false,
-      "onyx_provider_access": false,
-      "onyx_payer_to_payer": false,
-      "onyx_raw_name": null,
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": null,
-      "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 113
+      "universe_rank": 115
     },
     {
       "org_id": "children-s-medical-network",
@@ -6315,7 +6422,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 114
+      "universe_rank": 116
     },
     {
       "org_id": "bcbs-massachusetts",
@@ -6364,7 +6471,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 115
+      "universe_rank": 117
     },
     {
       "org_id": "salt-lake-county-division-of-behavioral-health",
@@ -6407,7 +6514,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 116
+      "universe_rank": 118
     },
     {
       "org_id": "intercommunity-health-network",
@@ -6450,7 +6557,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 117
+      "universe_rank": 119
     },
     {
       "org_id": "alohacare",
@@ -6496,7 +6603,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 118
+      "universe_rank": 120
     },
     {
       "org_id": "bcbs-rhode-island",
@@ -6513,7 +6620,7 @@
       "plan_aliases": [
         "BCBSRI",
         "Blue Cross RI",
-        "BLUE CROSS & BLUE SHIELD OF RHODE ISLAND"
+        "Blue Cross & Blue Shield of Rhode Island"
       ],
       "total_plan_aliases": 3,
       "regulated_enrollment": 76893,
@@ -6543,7 +6650,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 119
+      "universe_rank": 121
     },
     {
       "org_id": "kaiser-san-diego",
@@ -6588,7 +6695,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 120
+      "universe_rank": 122
     },
     {
       "org_id": "eastern-oregon-cco",
@@ -6631,7 +6738,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 121
+      "universe_rank": 123
     },
     {
       "org_id": "cambia-health-solutions",
@@ -6653,7 +6760,7 @@
         "Asuris",
         "Cambia",
         "Regence",
-        "Regence BlueShield",
+        "REGENCE BLUESHIELD",
         "Regence BCBS Oregon",
         "Regence BlueShield of Idaho",
         "REGENCE BLUESHIELD OF IDAHO, INC.",
@@ -6691,7 +6798,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 122
+      "universe_rank": 124
     },
     {
       "org_id": "allcare-health-plan",
@@ -6736,7 +6843,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 123
+      "universe_rank": 125
     },
     {
       "org_id": "el-paso-county-hospital-district-dba-university-medical-center-o",
@@ -6781,7 +6888,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 124
+      "universe_rank": 126
     },
     {
       "org_id": "martins-point-hc",
@@ -6825,50 +6932,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 125
-    },
-    {
-      "org_id": "jackson-care-connect",
-      "parent_org": "Jackson Care Connect",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
-      "programs": [
-        "Medicaid MCO"
-      ],
-      "states": [
-        "OR"
-      ],
-      "state_count": 1,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
-      "regulated_enrollment": 64541,
-      "enrollment_basis": "Medicaid MCO only",
-      "ma_enrollment": 0,
-      "medicaid_mco_enrollment": 64541,
-      "ma_contract_count": 0,
-      "medicaid_mco_plan_count": 1,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": false,
-      "availity_provider_access": false,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": null,
-      "onyx_prior_auth": false,
-      "onyx_um_vendor": false,
-      "onyx_provider_access": false,
-      "onyx_payer_to_payer": false,
-      "onyx_raw_name": null,
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": null,
-      "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 126
+      "universe_rank": 127
     },
     {
       "org_id": "quartz-health",
@@ -6925,7 +6989,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 127
+      "universe_rank": 128
     },
     {
       "org_id": "providence-st-joseph-health",
@@ -6969,14 +7033,15 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 128
+      "universe_rank": 129
     },
     {
       "org_id": "university-of-utah-health-plans",
       "parent_org": "University of Utah Health Plans",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "university-of-utah-health-plans",
       "programs": [
+        "FFM QHP",
         "Medicaid MCO"
       ],
       "states": [
@@ -6986,18 +7051,21 @@
       "plan_aliases": [
         "HOME",
         "Healthy U",
+        "U of U Health Plans",
         "Healthy U Integrated",
         "Healthy U Behavioral Health"
       ],
-      "total_plan_aliases": 4,
+      "total_plan_aliases": 5,
       "regulated_enrollment": 63412,
-      "enrollment_basis": "Medicaid MCO only",
+      "enrollment_basis": "Medicaid MCO only (QHP excl.)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 63412,
       "ma_contract_count": 0,
       "medicaid_mco_plan_count": 4,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
+      "qhp_issuer_count": 1,
+      "qhp_mr_urls": [
+        "https://doc.uhealthplan.utah.edu/individual/json/42261_UT_index.json"
+      ],
       "medicaid_ffs_agency": false,
       "agency_url": null,
       "sma_provider_dir_url": null,
@@ -7017,7 +7085,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 129
+      "universe_rank": 130
     },
     {
       "org_id": "lumeris",
@@ -7062,7 +7130,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 130
+      "universe_rank": 131
     },
     {
       "org_id": "northcare-network",
@@ -7105,7 +7173,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 131
+      "universe_rank": 132
     },
     {
       "org_id": "elderplan-mjhs",
@@ -7121,7 +7189,7 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "ElderPlan",
+        "Elderplan",
         "ELDERPLAN, INC.",
         "ElderPlan, Inc. (Homefirst)"
       ],
@@ -7153,7 +7221,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 132
+      "universe_rank": 133
     },
     {
       "org_id": "upper-peninsula-health-plan",
@@ -7196,7 +7264,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 133
+      "universe_rank": 134
     },
     {
       "org_id": "astiva-health-incorporated",
@@ -7240,7 +7308,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 134
+      "universe_rank": 135
     },
     {
       "org_id": "centers-plan-for-healthy-living",
@@ -7285,7 +7353,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 135
+      "universe_rank": 136
     },
     {
       "org_id": "clever-care-health-plan",
@@ -7328,7 +7396,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 136
+      "universe_rank": 137
     },
     {
       "org_id": "imperial-health-plan-of-california",
@@ -7371,7 +7439,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 137
+      "universe_rank": 138
     },
     {
       "org_id": "government-agency-non-profit-entity",
@@ -7417,7 +7485,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 138
+      "universe_rank": 139
     },
     {
       "org_id": "triton-health-systems",
@@ -7461,7 +7529,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 139
+      "universe_rank": 140
     },
     {
       "org_id": "capital-blue-cross",
@@ -7509,7 +7577,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 140
+      "universe_rank": 141
     },
     {
       "org_id": "health-cooperative-of-eau-claire",
@@ -7553,7 +7621,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 141
+      "universe_rank": 142
     },
     {
       "org_id": "horizon",
@@ -7597,7 +7665,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 142
+      "universe_rank": 143
     },
     {
       "org_id": "bcbs-idaho",
@@ -7645,7 +7713,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 143
+      "universe_rank": 144
     },
     {
       "org_id": "trillium-community-health-plan-tri-county",
@@ -7688,7 +7756,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 144
+      "universe_rank": 145
     },
     {
       "org_id": "zing-health",
@@ -7731,7 +7799,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 145
+      "universe_rank": 146
     },
     {
       "org_id": "prime-west-health",
@@ -7774,7 +7842,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 146
+      "universe_rank": 147
     },
     {
       "org_id": "health-new-england",
@@ -7819,7 +7887,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 147
+      "universe_rank": 148
     },
     {
       "org_id": "wellmark-bcbs",
@@ -7874,7 +7942,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 148
+      "universe_rank": 149
     },
     {
       "org_id": "medicare-platino-preferred-medicare-choice",
@@ -7917,7 +7985,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 149
+      "universe_rank": 150
     },
     {
       "org_id": "wasatch-behavioral-health",
@@ -7960,7 +8028,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 150
+      "universe_rank": 151
     },
     {
       "org_id": "lmc-family",
@@ -7973,7 +8041,7 @@
       "states": [],
       "state_count": 0,
       "plan_aliases": [
-        "Leon Health, Inc."
+        "LEON HEALTH, INC."
       ],
       "total_plan_aliases": 1,
       "regulated_enrollment": 40737,
@@ -8003,7 +8071,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 151
+      "universe_rank": 152
     },
     {
       "org_id": "umpqua-health-alliance",
@@ -8046,7 +8114,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 152
+      "universe_rank": 153
     },
     {
       "org_id": "ssm-dean-health",
@@ -8091,7 +8159,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 153
+      "universe_rank": 154
     },
     {
       "org_id": "community-care-plan",
@@ -8134,7 +8202,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 154
+      "universe_rank": 155
     },
     {
       "org_id": "umwa-health-and-retirement-funds",
@@ -8178,7 +8246,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 155
+      "universe_rank": 156
     },
     {
       "org_id": "st-francis-health-system-st-john-health-system",
@@ -8222,7 +8290,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 156
+      "universe_rank": 157
     },
     {
       "org_id": "trillium-community-health-plan",
@@ -8265,7 +8333,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 157
+      "universe_rank": 158
     },
     {
       "org_id": "health-first-fl",
@@ -8314,49 +8382,6 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 158
-    },
-    {
-      "org_id": "columbia-pacific",
-      "parent_org": "Columbia Pacific",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
-      "programs": [
-        "Medicaid MCO"
-      ],
-      "states": [
-        "OR"
-      ],
-      "state_count": 1,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
-      "regulated_enrollment": 37190,
-      "enrollment_basis": "Medicaid MCO only",
-      "ma_enrollment": 0,
-      "medicaid_mco_enrollment": 37190,
-      "ma_contract_count": 0,
-      "medicaid_mco_plan_count": 1,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": false,
-      "availity_provider_access": false,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": null,
-      "onyx_prior_auth": false,
-      "onyx_um_vendor": false,
-      "onyx_provider_access": false,
-      "onyx_payer_to_payer": false,
-      "onyx_raw_name": null,
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": null,
-      "compliance_calendar": "2027 Rating Period (MCO / QHP)",
       "universe_rank": 159
     },
     {
@@ -8691,7 +8716,7 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "Doctors HealthCare Plans, Inc."
+        "DOCTORS HEALTHCARE PLANS, INC."
       ],
       "total_plan_aliases": 1,
       "regulated_enrollment": 30423,
@@ -9281,7 +9306,7 @@
       "state_count": 1,
       "plan_aliases": [
         "Ultimate Health Plans",
-        "ULTIMATE HEALTH PLANS, INC."
+        "Ultimate Health Plans, Inc."
       ],
       "total_plan_aliases": 2,
       "regulated_enrollment": 23222,
@@ -9500,7 +9525,7 @@
       "states": [],
       "state_count": 0,
       "plan_aliases": [
-        "Medical Associates Health Plan, Inc.",
+        "MEDICAL ASSOCIATES HEALTH PLAN, INC.",
         "MEDICAL ASSOCIATES CLINIC HEALTH PLAN",
         "Medical Associates Clinic Health Plan of Wisconsin"
       ],
@@ -10297,28 +10322,42 @@
       "universe_rank": 202
     },
     {
-      "org_id": "careoregon",
-      "parent_org": "CareOregon",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
+      "org_id": "sanford-health-plan",
+      "parent_org": "Sanford Health Plan",
+      "audit_tier": "deep_audited",
+      "matched_payer_id": "sanford-health-plan",
       "programs": [
+        "FFM QHP",
         "Medicare Advantage"
       ],
-      "states": [],
-      "state_count": 0,
-      "plan_aliases": [
-        "CareOregon Advantage",
-        "HEALTH PLAN OF CAREOREGON, INC."
+      "states": [
+        "IA",
+        "MN",
+        "ND",
+        "SD"
       ],
-      "total_plan_aliases": 2,
-      "regulated_enrollment": 13070,
-      "enrollment_basis": "MA only",
-      "ma_enrollment": 13070,
+      "state_count": 4,
+      "plan_aliases": [
+        "Sanford",
+        "BESHP, INC.",
+        "Align powered by Sanford",
+        "MyAdvocate Medicare Advantage",
+        "Great Plains Medicare Advantage",
+        "SANFORD HEALTH PLAN OF MINNESOTA",
+        "Align powered by Sanford Health Plan",
+        "GOOD SAMARITAN INSURANCE PLAN OF NEBRASKA, INC."
+      ],
+      "total_plan_aliases": 8,
+      "regulated_enrollment": 13514,
+      "enrollment_basis": "MA only (QHP excl.)",
+      "ma_enrollment": 13514,
       "medicaid_mco_enrollment": 0,
-      "ma_contract_count": 1,
+      "ma_contract_count": 6,
       "medicaid_mco_plan_count": 0,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
+      "qhp_issuer_count": 2,
+      "qhp_mr_urls": [
+        "https://tools.sanfordhealthplan.com/json/index.json"
+      ],
       "medicaid_ffs_agency": false,
       "agency_url": null,
       "sma_provider_dir_url": null,
@@ -10385,61 +10424,6 @@
       "universe_rank": 204
     },
     {
-      "org_id": "sanford-health-plan",
-      "parent_org": "Sanford Health Plan",
-      "audit_tier": "deep_audited",
-      "matched_payer_id": "sanford-health-plan",
-      "programs": [
-        "FFM QHP",
-        "Medicare Advantage"
-      ],
-      "states": [
-        "IA",
-        "MN",
-        "ND",
-        "SD"
-      ],
-      "state_count": 4,
-      "plan_aliases": [
-        "Sanford",
-        "Align powered by Sanford",
-        "Great Plains Medicare Advantage",
-        "SANFORD HEALTH PLAN OF MINNESOTA",
-        "Align powered by Sanford Health Plan"
-      ],
-      "total_plan_aliases": 5,
-      "regulated_enrollment": 12817,
-      "enrollment_basis": "MA only (QHP excl.)",
-      "ma_enrollment": 12817,
-      "medicaid_mco_enrollment": 0,
-      "ma_contract_count": 4,
-      "medicaid_mco_plan_count": 0,
-      "qhp_issuer_count": 2,
-      "qhp_mr_urls": [
-        "https://tools.sanfordhealthplan.com/json/index.json"
-      ],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": false,
-      "availity_provider_access": false,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": null,
-      "onyx_prior_auth": false,
-      "onyx_um_vendor": false,
-      "onyx_provider_access": false,
-      "onyx_payer_to_payer": false,
-      "onyx_raw_name": null,
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": null,
-      "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 205
-    },
-    {
       "org_id": "mercycare-health",
       "parent_org": "MercyCare Health Plans",
       "audit_tier": "registry_tracked",
@@ -10480,7 +10464,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 206
+      "universe_rank": 205
     },
     {
       "org_id": "the-regents-of-the-university-of-california",
@@ -10524,7 +10508,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 207
+      "universe_rank": 206
     },
     {
       "org_id": "santa-clara-county-health-authority",
@@ -10567,7 +10551,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 208
+      "universe_rank": 207
     },
     {
       "org_id": "northeastern-counseling-center",
@@ -10610,7 +10594,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 209
+      "universe_rank": 208
     },
     {
       "org_id": "siho",
@@ -10654,7 +10638,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 210
+      "universe_rank": 209
     },
     {
       "org_id": "mercy-care",
@@ -10697,7 +10681,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 211
+      "universe_rank": 210
     },
     {
       "org_id": "champion-health-plans-usa",
@@ -10741,7 +10725,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 212
+      "universe_rank": 211
     },
     {
       "org_id": "village-care-of-new-york",
@@ -10785,7 +10769,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 213
+      "universe_rank": 212
     },
     {
       "org_id": "total-community-options",
@@ -10857,7 +10841,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 214
+      "universe_rank": 213
     },
     {
       "org_id": "rifkin-managed-care",
@@ -10908,7 +10892,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 215
+      "universe_rank": 214
     },
     {
       "org_id": "bcbs-kansas",
@@ -10958,7 +10942,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 216
+      "universe_rank": 215
     },
     {
       "org_id": "eternal-health-of-delaware",
@@ -11003,7 +10987,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 217
+      "universe_rank": 216
     },
     {
       "org_id": "central-utah-counseling-center",
@@ -11046,7 +11030,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 218
+      "universe_rank": 217
     },
     {
       "org_id": "gold-kidney-health-plan",
@@ -11090,7 +11074,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 219
+      "universe_rank": 218
     },
     {
       "org_id": "christus-health-plan",
@@ -11142,7 +11126,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 220
+      "universe_rank": 219
     },
     {
       "org_id": "amidacare-special-needs",
@@ -11185,7 +11169,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 221
+      "universe_rank": 220
     },
     {
       "org_id": "welbehealth",
@@ -11247,7 +11231,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 222
+      "universe_rank": 221
     },
     {
       "org_id": "mitchell-family-office",
@@ -11313,7 +11297,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 223
+      "universe_rank": 222
     },
     {
       "org_id": "simply-dba-clear-health-alliance-specialty-plan",
@@ -11356,7 +11340,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 224
+      "universe_rank": 223
     },
     {
       "org_id": "mvhp-el-dorado",
@@ -11401,7 +11385,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 225
+      "universe_rank": 224
     },
     {
       "org_id": "altamed-health",
@@ -11448,7 +11432,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 226
+      "universe_rank": 225
     },
     {
       "org_id": "montage-health",
@@ -11492,7 +11476,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 227
+      "universe_rank": 226
     },
     {
       "org_id": "hamaspik-choice",
@@ -11537,7 +11521,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 228
+      "universe_rank": 227
     },
     {
       "org_id": "central-mass-health",
@@ -11581,7 +11565,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 229
+      "universe_rank": 228
     },
     {
       "org_id": "area-agencies-on-aging",
@@ -11636,7 +11620,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 230
+      "universe_rank": 229
     },
     {
       "org_id": "inclusa-wi",
@@ -11681,7 +11665,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir (PVA/P2P Only)",
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 231
+      "universe_rank": 230
     },
     {
       "org_id": "multiple-sites",
@@ -11724,7 +11708,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 232
+      "universe_rank": 231
     },
     {
       "org_id": "health-cooperative-of-south-central-wi",
@@ -11767,7 +11751,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 233
+      "universe_rank": 232
     },
     {
       "org_id": "itasca-medical",
@@ -11810,7 +11794,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 234
+      "universe_rank": 233
     },
     {
       "org_id": "centerlight-healthcare",
@@ -11855,7 +11839,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 235
+      "universe_rank": 234
     },
     {
       "org_id": "longevity-health-founders",
@@ -11906,7 +11890,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 236
+      "universe_rank": 235
     },
     {
       "org_id": "vna-homecare-options",
@@ -11951,7 +11935,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 237
+      "universe_rank": 236
     },
     {
       "org_id": "aspirus",
@@ -11995,7 +11979,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 238
+      "universe_rank": 237
     },
     {
       "org_id": "chinese-hospital",
@@ -12039,7 +12023,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 239
+      "universe_rank": 238
     },
     {
       "org_id": "hip-gny",
@@ -12082,7 +12066,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 240
+      "universe_rank": 239
     },
     {
       "org_id": "thomas-jefferson-university",
@@ -12127,7 +12111,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 241
+      "universe_rank": 240
     },
     {
       "org_id": "denver-health-mp",
@@ -12171,7 +12155,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 242
+      "universe_rank": 241
     },
     {
       "org_id": "children-s-national",
@@ -12216,7 +12200,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 243
+      "universe_rank": 242
     },
     {
       "org_id": "ny-hotel-trades-council-hotel-assn-of-nyc",
@@ -12260,7 +12244,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 244
+      "universe_rank": 243
     },
     {
       "org_id": "pace",
@@ -12314,7 +12298,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 245
+      "universe_rank": 244
     },
     {
       "org_id": "bluecross-blueshield-of-alabama",
@@ -12358,7 +12342,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 246
+      "universe_rank": 245
     },
     {
       "org_id": "coxhealth",
@@ -12402,7 +12386,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 247
+      "universe_rank": 246
     },
     {
       "org_id": "icircle-of-the-finger-lakes",
@@ -12447,7 +12431,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 248
+      "universe_rank": 247
     },
     {
       "org_id": "curana-health",
@@ -12497,7 +12481,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 249
+      "universe_rank": 248
     },
     {
       "org_id": "unico",
@@ -12542,7 +12526,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 250
+      "universe_rank": 249
     },
     {
       "org_id": "snp",
@@ -12588,7 +12572,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 251
+      "universe_rank": 250
     },
     {
       "org_id": "verda-healthcare",
@@ -12634,7 +12618,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 252
+      "universe_rank": 251
     },
     {
       "org_id": "providence",
@@ -12679,7 +12663,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 253
+      "universe_rank": 252
     },
     {
       "org_id": "associated-care-ventures",
@@ -12723,7 +12707,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 254
+      "universe_rank": 253
     },
     {
       "org_id": "providence-health",
@@ -12769,7 +12753,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 255
+      "universe_rank": 254
     },
     {
       "org_id": "centerlight-health-system",
@@ -12813,7 +12797,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 256
+      "universe_rank": 255
     },
     {
       "org_id": "liberty-healthcare-insurance",
@@ -12857,7 +12841,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 257
+      "universe_rank": 256
     },
     {
       "org_id": "primewest-rural-mn-health-care-access-initiative",
@@ -12900,7 +12884,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 258
+      "universe_rank": 257
     },
     {
       "org_id": "dlp-marquette-health-plan",
@@ -12944,7 +12928,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 259
+      "universe_rank": 258
     },
     {
       "org_id": "regency-isnp",
@@ -12988,7 +12972,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 260
+      "universe_rank": 259
     },
     {
       "org_id": "san-diego-pace",
@@ -13033,7 +13017,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 261
+      "universe_rank": 260
     },
     {
       "org_id": "select-founders",
@@ -13077,7 +13061,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 262
+      "universe_rank": 261
     },
     {
       "org_id": "hamaspik-of-rockland-county",
@@ -13120,7 +13104,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 263
+      "universe_rank": 262
     },
     {
       "org_id": "senior-life",
@@ -13170,7 +13154,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 264
+      "universe_rank": 263
     },
     {
       "org_id": "innovative-integrated-health",
@@ -13218,7 +13202,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 265
+      "universe_rank": 264
     },
     {
       "org_id": "prime-west",
@@ -13261,7 +13245,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 266
+      "universe_rank": 265
     },
     {
       "org_id": "centro-de-salud-de-la-comunidad-de-san-ysidro",
@@ -13305,7 +13289,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 267
+      "universe_rank": 266
     },
     {
       "org_id": "center-for-elders-independence",
@@ -13353,7 +13337,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 268
+      "universe_rank": 267
     },
     {
       "org_id": "the-schroer",
@@ -13397,7 +13381,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 269
+      "universe_rank": 268
     },
     {
       "org_id": "allcare-health",
@@ -13441,7 +13425,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 270
+      "universe_rank": 269
     },
     {
       "org_id": "innovage",
@@ -13492,7 +13476,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 271
+      "universe_rank": 270
     },
     {
       "org_id": "el-paso-first-hp",
@@ -13536,7 +13520,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 272
+      "universe_rank": 271
     },
     {
       "org_id": "element-care",
@@ -13583,7 +13567,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 273
+      "universe_rank": 272
     },
     {
       "org_id": "perennial-consortium",
@@ -13628,7 +13612,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 274
+      "universe_rank": 273
     },
     {
       "org_id": "on-lok-lifeways",
@@ -13675,7 +13659,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 275
+      "universe_rank": 274
     },
     {
       "org_id": "on-lok",
@@ -13719,7 +13703,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 276
+      "universe_rank": 275
     },
     {
       "org_id": "union-health",
@@ -13763,7 +13747,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 277
+      "universe_rank": 276
     },
     {
       "org_id": "partners-health-plan",
@@ -13808,7 +13792,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 278
+      "universe_rank": 277
     },
     {
       "org_id": "troy",
@@ -13852,7 +13836,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 279
+      "universe_rank": 278
     },
     {
       "org_id": "fenyx-health",
@@ -13896,7 +13880,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 280
+      "universe_rank": 279
     },
     {
       "org_id": "community-eldercare-of-san-diego",
@@ -13941,7 +13925,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 281
+      "universe_rank": 280
     },
     {
       "org_id": "elder-plan",
@@ -13988,7 +13972,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 282
+      "universe_rank": 281
     },
     {
       "org_id": "missouri-healthcare-advisors",
@@ -14032,7 +14016,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 283
+      "universe_rank": 282
     },
     {
       "org_id": "samaritan-health",
@@ -14076,7 +14060,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 284
+      "universe_rank": 283
     },
     {
       "org_id": "c-o-employees-hospital",
@@ -14089,7 +14073,7 @@
       "states": [],
       "state_count": 0,
       "plan_aliases": [
-        "C AND O EMPLOYEES' HOSPITAL ASSOCIATION"
+        "C and O Employees' Hospital Association"
       ],
       "total_plan_aliases": 1,
       "regulated_enrollment": 1349,
@@ -14119,7 +14103,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 285
+      "universe_rank": 284
     },
     {
       "org_id": "comprehensive-senior-care",
@@ -14166,7 +14150,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 286
+      "universe_rank": 285
     },
     {
       "org_id": "st-paul-s-episcopal-home",
@@ -14210,7 +14194,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 287
+      "universe_rank": 286
     },
     {
       "org_id": "miami-jewish-health-systems",
@@ -14253,7 +14237,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 288
+      "universe_rank": 287
     },
     {
       "org_id": "independent-living-systems",
@@ -14301,7 +14285,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 289
+      "universe_rank": 288
     },
     {
       "org_id": "santa-cruz-monterey-merced-san-benito-mariposa-man",
@@ -14345,7 +14329,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 290
+      "universe_rank": 289
     },
     {
       "org_id": "one-senior-care",
@@ -14393,7 +14377,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 291
+      "universe_rank": 290
     },
     {
       "org_id": "brightspring-health",
@@ -14437,7 +14421,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 292
+      "universe_rank": 291
     },
     {
       "org_id": "marquis-companies-i",
@@ -14481,7 +14465,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 293
+      "universe_rank": 292
     },
     {
       "org_id": "mmm-of-florida",
@@ -14526,13 +14510,13 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 294
+      "universe_rank": 293
     },
     {
       "org_id": "sutter-health-plan",
       "parent_org": "Sutter Health Plan",
-      "audit_tier": "deep_audited",
-      "matched_payer_id": "sutter-health-plan",
+      "audit_tier": "registry_tracked",
+      "matched_payer_id": null,
       "programs": [
         "Medicaid MCO",
         "Medicare Advantage"
@@ -14542,14 +14526,13 @@
       ],
       "state_count": 1,
       "plan_aliases": [
-        "Sutter Health Plus",
         "Sutter SeniorCare PACE",
         "SUTTER VALLEY HOSPITALS",
         "Sutter SeniorCare PACE/Sacramento"
       ],
-      "total_plan_aliases": 4,
+      "total_plan_aliases": 3,
       "regulated_enrollment": 1034,
-      "enrollment_basis": "MA + Medicaid MCO (QHP excl.)",
+      "enrollment_basis": "MA + Medicaid MCO",
       "ma_enrollment": 527,
       "medicaid_mco_enrollment": 507,
       "ma_contract_count": 1,
@@ -14575,7 +14558,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 295
+      "universe_rank": 294
     },
     {
       "org_id": "kalos-health",
@@ -14620,7 +14603,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 296
+      "universe_rank": 295
     },
     {
       "org_id": "morse-life-home-care",
@@ -14664,7 +14647,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 297
+      "universe_rank": 296
     },
     {
       "org_id": "florida-pace",
@@ -14707,7 +14690,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 298
+      "universe_rank": 297
     },
     {
       "org_id": "first-sacramento-capital-funding",
@@ -14751,7 +14734,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 299
+      "universe_rank": 298
     },
     {
       "org_id": "hamaspik",
@@ -14796,7 +14779,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 300
+      "universe_rank": 299
     },
     {
       "org_id": "ascension-health-alliance",
@@ -14846,7 +14829,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 301
+      "universe_rank": 300
     },
     {
       "org_id": "a-d-home-health-care",
@@ -14891,7 +14874,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 302
+      "universe_rank": 301
     },
     {
       "org_id": "volunteers-national",
@@ -14946,7 +14929,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 303
+      "universe_rank": 302
     },
     {
       "org_id": "tri-county-office-on-aging",
@@ -14989,7 +14972,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 304
+      "universe_rank": 303
     },
     {
       "org_id": "consolidated-assoc-of-railroad-employees-hc",
@@ -15030,7 +15013,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 305
+      "universe_rank": 304
     },
     {
       "org_id": "catholic-health-care-system",
@@ -15074,7 +15057,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 306
+      "universe_rank": 305
     },
     {
       "org_id": "morselife",
@@ -15117,7 +15100,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 307
+      "universe_rank": 306
     },
     {
       "org_id": "reliance-community-care-partners",
@@ -15160,7 +15143,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 308
+      "universe_rank": 307
     },
     {
       "org_id": "kansas-superior-select",
@@ -15204,7 +15187,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 309
+      "universe_rank": 308
     },
     {
       "org_id": "boldage-pace",
@@ -15223,7 +15206,7 @@
         "BOLDAGE PACE KENTUCKY, LLC",
         "ACUTECARE PACE FRANKLIN, LLC",
         "Beacon of Life North NJ, LLC",
-        "ACUTECARE PACE MONTGOMERY, LLC",
+        "Acutecare PACE Montgomery, LLC",
         "BEACON OF LIFE CENTRAL NJ, LLC"
       ],
       "total_plan_aliases": 8,
@@ -15254,7 +15237,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 310
+      "universe_rank": 309
     },
     {
       "org_id": "golden-valley-health-centers",
@@ -15302,7 +15285,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 311
+      "universe_rank": 310
     },
     {
       "org_id": "neighborhealth",
@@ -15345,7 +15328,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 312
+      "universe_rank": 311
     },
     {
       "org_id": "community-life-h-3917",
@@ -15390,7 +15373,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 313
+      "universe_rank": 312
     },
     {
       "org_id": "bienvivir-senior-health",
@@ -15431,7 +15414,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 314
+      "universe_rank": 313
     },
     {
       "org_id": "rochester-regional-health",
@@ -15475,7 +15458,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 315
+      "universe_rank": 314
     },
     {
       "org_id": "catholic-managed-long-term-care",
@@ -15520,7 +15503,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 316
+      "universe_rank": 315
     },
     {
       "org_id": "mercy-life-h-3919",
@@ -15565,7 +15548,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 317
+      "universe_rank": 316
     },
     {
       "org_id": "ventura-county-medi-cal-managed-care-commission",
@@ -15608,7 +15591,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 318
+      "universe_rank": 317
     },
     {
       "org_id": "centra-health",
@@ -15658,7 +15641,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 319
+      "universe_rank": 318
     },
     {
       "org_id": "neighborhood-pace",
@@ -15701,7 +15684,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 320
+      "universe_rank": 319
     },
     {
       "org_id": "mcgregor-at-overlook",
@@ -15714,7 +15697,7 @@
       "states": [],
       "state_count": 0,
       "plan_aliases": [
-        "MCGREGOR PACE"
+        "McGregor PACE"
       ],
       "total_plan_aliases": 1,
       "regulated_enrollment": 748,
@@ -15744,7 +15727,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 321
+      "universe_rank": 320
     },
     {
       "org_id": "independent-living-for-seniors",
@@ -15789,7 +15772,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 322
+      "universe_rank": 321
     },
     {
       "org_id": "life-nwpa-h-4999",
@@ -15834,53 +15817,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 323
-    },
-    {
-      "org_id": "sanford-health",
-      "parent_org": "Sanford Health",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
-      "programs": [
-        "Medicare Advantage"
-      ],
-      "states": [],
-      "state_count": 0,
-      "plan_aliases": [
-        "BESHP, INC.",
-        "MyAdvocate Medicare Advantage",
-        "Great Plains Medicare Advantage",
-        "GOOD SAMARITAN INSURANCE PLAN OF NEBRASKA, INC."
-      ],
-      "total_plan_aliases": 4,
-      "regulated_enrollment": 697,
-      "enrollment_basis": "MA only",
-      "ma_enrollment": 697,
-      "medicaid_mco_enrollment": 0,
-      "ma_contract_count": 2,
-      "medicaid_mco_plan_count": 0,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": false,
-      "availity_provider_access": false,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": null,
-      "onyx_prior_auth": false,
-      "onyx_um_vendor": false,
-      "onyx_provider_access": false,
-      "onyx_payer_to_payer": false,
-      "onyx_raw_name": null,
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": null,
-      "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 324
+      "universe_rank": 322
     },
     {
       "org_id": "franciscan-alliance",
@@ -15931,7 +15868,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 325
+      "universe_rank": 323
     },
     {
       "org_id": "cambridge-health-alliance",
@@ -15975,7 +15912,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 326
+      "universe_rank": 324
     },
     {
       "org_id": "family-health-centers-of-san-diego",
@@ -16023,7 +15960,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 327
+      "universe_rank": 325
     },
     {
       "org_id": "humboldt-senior-resource-center",
@@ -16071,7 +16008,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 328
+      "universe_rank": 326
     },
     {
       "org_id": "mcgregor-pace",
@@ -16114,7 +16051,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 329
+      "universe_rank": 327
     },
     {
       "org_id": "visiting-nurse-of-central-new-york",
@@ -16158,7 +16095,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 330
+      "universe_rank": 328
     },
     {
       "org_id": "area-agency-on-aging",
@@ -16203,7 +16140,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 331
+      "universe_rank": 329
     },
     {
       "org_id": "chapters-health-system",
@@ -16247,7 +16184,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 332
+      "universe_rank": 330
     },
     {
       "org_id": "immanuel",
@@ -16293,7 +16230,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 333
+      "universe_rank": 331
     },
     {
       "org_id": "tru-community-care",
@@ -16340,7 +16277,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 334
+      "universe_rank": 332
     },
     {
       "org_id": "lutheran-seniorlife",
@@ -16388,7 +16325,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 335
+      "universe_rank": 333
     },
     {
       "org_id": "midland-care-connection",
@@ -16431,7 +16368,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 336
+      "universe_rank": 334
     },
     {
       "org_id": "senior-life-lehigh-valley",
@@ -16475,7 +16412,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 337
+      "universe_rank": 335
     },
     {
       "org_id": "valir-pace",
@@ -16521,7 +16458,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 338
+      "universe_rank": 336
     },
     {
       "org_id": "midland-care",
@@ -16564,7 +16501,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 339
+      "universe_rank": 337
     },
     {
       "org_id": "serenity-care",
@@ -16608,7 +16545,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 340
+      "universe_rank": 338
     },
     {
       "org_id": "aids-healthcare-foundation",
@@ -16651,7 +16588,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 341
+      "universe_rank": 339
     },
     {
       "org_id": "itasca-medical-care",
@@ -16694,7 +16631,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 342
+      "universe_rank": 340
     },
     {
       "org_id": "seniorlife-washington",
@@ -16738,7 +16675,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 343
+      "universe_rank": 341
     },
     {
       "org_id": "loretto-management",
@@ -16782,7 +16719,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 344
+      "universe_rank": 342
     },
     {
       "org_id": "loretto-independent-living",
@@ -16827,7 +16764,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 345
+      "universe_rank": 343
     },
     {
       "org_id": "living-independence-for-the-elderly-pittsburgh",
@@ -16870,7 +16807,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 346
+      "universe_rank": 344
     },
     {
       "org_id": "043-iih-dba-bakersfield-pace-kern",
@@ -16915,7 +16852,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 347
+      "universe_rank": 345
     },
     {
       "org_id": "the-senior-alliance",
@@ -16958,7 +16895,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 348
+      "universe_rank": 346
     },
     {
       "org_id": "piedmont-health",
@@ -17005,7 +16942,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 349
+      "universe_rank": 347
     },
     {
       "org_id": "isnp",
@@ -17049,7 +16986,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 350
+      "universe_rank": 348
     },
     {
       "org_id": "serenity-care-pace-program",
@@ -17092,7 +17029,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 351
+      "universe_rank": 349
     },
     {
       "org_id": "innovage-life-h-9830",
@@ -17137,7 +17074,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 352
+      "universe_rank": 350
     },
     {
       "org_id": "life-pittsburgh-h-3918",
@@ -17182,7 +17119,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 353
+      "universe_rank": 351
     },
     {
       "org_id": "senior-life-altoona",
@@ -17226,7 +17163,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 354
+      "universe_rank": 352
     },
     {
       "org_id": "imperial-county-local-health-authority",
@@ -17269,7 +17206,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 355
+      "universe_rank": 353
     },
     {
       "org_id": "community-care",
@@ -17314,7 +17251,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 356
+      "universe_rank": 354
     },
     {
       "org_id": "hope-select-care",
@@ -17357,7 +17294,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 357
+      "universe_rank": 355
     },
     {
       "org_id": "singh",
@@ -17400,56 +17337,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 358
-    },
-    {
-      "org_id": "bcbs-vermont",
-      "parent_org": "Blue Cross and Blue Shield of Vermont",
-      "audit_tier": "deep_audited",
-      "matched_payer_id": "bcbs-vermont",
-      "programs": [
-        "Medicare Advantage"
-      ],
-      "states": [
-        "VT"
-      ],
-      "state_count": 1,
-      "plan_aliases": [
-        "BCBSVT",
-        "BCBS Vermont",
-        "Blue Cross VT",
-        "Vermont Blue Advantage",
-        "VERMONT BLUE ADVANTAGE, INC."
-      ],
-      "total_plan_aliases": 5,
-      "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP / 2027 MA (unreported in MA/MCO)",
-      "ma_enrollment": 0,
-      "medicaid_mco_enrollment": 0,
-      "ma_contract_count": 2,
-      "medicaid_mco_plan_count": 0,
-      "qhp_issuer_count": 0,
-      "qhp_mr_urls": [],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": true,
-      "availity_provider_access": true,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": "BCBS Vermont",
-      "onyx_prior_auth": false,
-      "onyx_um_vendor": false,
-      "onyx_provider_access": true,
-      "onyx_payer_to_payer": false,
-      "onyx_raw_name": "BlueCross BlueShield of Vermont",
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
-      "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 359
+      "universe_rank": 356
     },
     {
       "org_id": "bcbs-wyoming",
@@ -17469,7 +17357,7 @@
       ],
       "total_plan_aliases": 2,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -17497,7 +17385,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA + OnyxOS ePA Hub",
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 360
+      "universe_rank": 357
     },
     {
       "org_id": "oscar-health",
@@ -17540,7 +17428,7 @@
       ],
       "total_plan_aliases": 3,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -17568,7 +17456,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 361
+      "universe_rank": 358
     },
     {
       "org_id": "premera-blue-cross",
@@ -17590,7 +17478,7 @@
       ],
       "total_plan_aliases": 3,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP / 2027 MA (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -17618,7 +17506,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 362
+      "universe_rank": 359
     },
     {
       "org_id": "bcbs-mississippi",
@@ -17662,7 +17550,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 363
+      "universe_rank": 360
     },
     {
       "org_id": "blue-kc",
@@ -17684,7 +17572,7 @@
       ],
       "total_plan_aliases": 3,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP / 2027 MA (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -17712,7 +17600,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 364
+      "universe_rank": 361
     },
     {
       "org_id": "st-lukes-health-plan",
@@ -17732,7 +17620,7 @@
       ],
       "total_plan_aliases": 3,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP / 2027 MA (unreported in MA/MCO)",
+      "enrollment_basis": "2027 MA entrant (unreported in 2026 MA/MCO)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -17758,7 +17646,52 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 365
+      "universe_rank": 362
+    },
+    {
+      "org_id": "bcbs-vermont",
+      "parent_org": "Blue Cross and Blue Shield of Vermont",
+      "audit_tier": "registry_tracked",
+      "matched_payer_id": null,
+      "programs": [
+        "Medicare Advantage"
+      ],
+      "states": [],
+      "state_count": 0,
+      "plan_aliases": [
+        "BCBS Vermont",
+        "Vermont Blue Advantage",
+        "VERMONT BLUE ADVANTAGE, INC."
+      ],
+      "total_plan_aliases": 3,
+      "regulated_enrollment": 0,
+      "enrollment_basis": "Unreported in CMS MA / Medicaid MCO",
+      "ma_enrollment": 0,
+      "medicaid_mco_enrollment": 0,
+      "ma_contract_count": 2,
+      "medicaid_mco_plan_count": 0,
+      "qhp_issuer_count": 0,
+      "qhp_mr_urls": [],
+      "medicaid_ffs_agency": false,
+      "agency_url": null,
+      "sma_provider_dir_url": null,
+      "sma_capability_url": null,
+      "sma_patient_access_url": null,
+      "sma_registration_url": null,
+      "availity_prior_auth": true,
+      "availity_provider_access": true,
+      "availity_payer_to_payer": false,
+      "availity_raw_name": "BCBS Vermont",
+      "onyx_prior_auth": false,
+      "onyx_um_vendor": false,
+      "onyx_provider_access": false,
+      "onyx_payer_to_payer": false,
+      "onyx_raw_name": null,
+      "cms_early_adopter": false,
+      "live_ehr_signal": null,
+      "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
+      "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
+      "universe_rank": 363
     },
     {
       "org_id": "cobalt-health",
@@ -17797,7 +17730,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 366
+      "universe_rank": 364
     },
     {
       "org_id": "emergient",
@@ -17836,7 +17769,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 367
+      "universe_rank": 365
     },
     {
       "org_id": "florida-health-care-plans",
@@ -17853,7 +17786,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -17881,7 +17814,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 368
+      "universe_rank": 366
     },
     {
       "org_id": "health-management-administrators",
@@ -17920,7 +17853,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "Availity PA Hub (H1 '27 Rolling)",
       "compliance_calendar": "Jan 1, 2027 (Mandated Plans)",
-      "universe_rank": 369
+      "universe_rank": 367
     },
     {
       "org_id": "medicaid-ffs-ak",
@@ -17965,7 +17898,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 370
+      "universe_rank": 368
     },
     {
       "org_id": "medicaid-ffs-co",
@@ -18010,7 +17943,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 371
+      "universe_rank": 369
     },
     {
       "org_id": "medicaid-ffs-ct",
@@ -18055,7 +17988,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 372
+      "universe_rank": 370
     },
     {
       "org_id": "medicaid-ffs-de",
@@ -18100,7 +18033,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 373
+      "universe_rank": 371
     },
     {
       "org_id": "medicaid-ffs-ga",
@@ -18145,7 +18078,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 374
+      "universe_rank": 372
     },
     {
       "org_id": "medicaid-ffs-in",
@@ -18190,7 +18123,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 375
+      "universe_rank": 373
     },
     {
       "org_id": "medicaid-ffs-ks",
@@ -18235,7 +18168,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 376
+      "universe_rank": 374
     },
     {
       "org_id": "medicaid-ffs-la",
@@ -18280,7 +18213,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 377
+      "universe_rank": 375
     },
     {
       "org_id": "medicaid-ffs-me",
@@ -18325,7 +18258,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 378
+      "universe_rank": 376
     },
     {
       "org_id": "medicaid-ffs-ma",
@@ -18370,7 +18303,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 379
+      "universe_rank": 377
     },
     {
       "org_id": "medicaid-ffs-nv",
@@ -18415,7 +18348,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 380
+      "universe_rank": 378
     },
     {
       "org_id": "medicaid-ffs-oh",
@@ -18460,7 +18393,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 381
+      "universe_rank": 379
     },
     {
       "org_id": "medicaid-ffs-ok",
@@ -18505,7 +18438,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 382
+      "universe_rank": 380
     },
     {
       "org_id": "medicaid-ffs-pa",
@@ -18550,7 +18483,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 383
+      "universe_rank": 381
     },
     {
       "org_id": "medicaid-ffs-ri",
@@ -18595,7 +18528,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 384
+      "universe_rank": 382
     },
     {
       "org_id": "medicaid-ffs-vt",
@@ -18640,7 +18573,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 385
+      "universe_rank": 383
     },
     {
       "org_id": "medicaid-ffs-wv",
@@ -18685,7 +18618,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 386
+      "universe_rank": 384
     },
     {
       "org_id": "medicaid-ffs-wi",
@@ -18730,7 +18663,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir ePA Hub (Active)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 387
+      "universe_rank": 385
     },
     {
       "org_id": "22healthplan-ffm-qhp-issuer",
@@ -18747,7 +18680,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -18775,7 +18708,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 388
+      "universe_rank": 386
     },
     {
       "org_id": "ahsecure-ffm-qhp-issuer",
@@ -18793,7 +18726,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -18821,7 +18754,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 389
+      "universe_rank": 387
     },
     {
       "org_id": "alliantplans-ffm-qhp-issuer",
@@ -18838,7 +18771,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -18866,7 +18799,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 390
+      "universe_rank": 388
     },
     {
       "org_id": "antidotehealth-ffm-qhp-issuer",
@@ -18885,7 +18818,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -18915,7 +18848,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 391
+      "universe_rank": 389
     },
     {
       "org_id": "capital-health-plan-fl",
@@ -18932,7 +18865,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -18960,7 +18893,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 392
+      "universe_rank": 390
     },
     {
       "org_id": "caremark-ffm-qhp-issuer",
@@ -18979,7 +18912,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19009,7 +18942,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 393
+      "universe_rank": 391
     },
     {
       "org_id": "ccok-ffm-qhp-issuer",
@@ -19026,7 +18959,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19054,7 +18987,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 394
+      "universe_rank": 392
     },
     {
       "org_id": "communityfirsthealthplans-ffm-qhp-issuer",
@@ -19071,7 +19004,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19099,7 +19032,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 395
+      "universe_rank": 393
     },
     {
       "org_id": "dencap-ffm-qhp-issuer",
@@ -19116,7 +19049,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19144,7 +19077,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 396
+      "universe_rank": 394
     },
     {
       "org_id": "harborhealth-ffm-qhp-issuer",
@@ -19161,7 +19094,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19189,7 +19122,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 397
+      "universe_rank": 395
     },
     {
       "org_id": "harvardpilgrim-ffm-qhp-issuer",
@@ -19206,7 +19139,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19234,7 +19167,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 398
+      "universe_rank": 396
     },
     {
       "org_id": "insuringsmiles-ffm-qhp-issuer",
@@ -19252,7 +19185,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19280,7 +19213,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 399
+      "universe_rank": 397
     },
     {
       "org_id": "lablue-ffm-qhp-issuer",
@@ -19297,7 +19230,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19326,7 +19259,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 400
+      "universe_rank": 398
     },
     {
       "org_id": "mclaren-ffm-qhp-issuer",
@@ -19343,7 +19276,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19371,7 +19304,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 401
+      "universe_rank": 399
     },
     {
       "org_id": "mercycarehealthplans-ffm-qhp-issuer",
@@ -19388,7 +19321,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19416,7 +19349,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 402
+      "universe_rank": 400
     },
     {
       "org_id": "moda-health",
@@ -19433,7 +19366,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19461,7 +19394,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 403
+      "universe_rank": 401
     },
     {
       "org_id": "peakhealth-ffm-qhp-issuer",
@@ -19478,7 +19411,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19506,7 +19439,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 404
+      "universe_rank": 402
     },
     {
       "org_id": "pfpdata-ffm-qhp-issuer",
@@ -19525,7 +19458,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19555,7 +19488,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 405
+      "universe_rank": 403
     },
     {
       "org_id": "sendero-health-plans",
@@ -19572,7 +19505,7 @@
       "plan_aliases": [],
       "total_plan_aliases": 0,
       "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
+      "enrollment_basis": "ACA QHP only (FFE)",
       "ma_enrollment": 0,
       "medicaid_mco_enrollment": 0,
       "ma_contract_count": 0,
@@ -19600,52 +19533,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 406
-    },
-    {
-      "org_id": "utah-ffm-qhp-issuer",
-      "parent_org": "UTAH (FFM QHP Issuer)",
-      "audit_tier": "registry_tracked",
-      "matched_payer_id": null,
-      "programs": [
-        "FFM QHP"
-      ],
-      "states": [
-        "UT"
-      ],
-      "state_count": 1,
-      "plan_aliases": [],
-      "total_plan_aliases": 0,
-      "regulated_enrollment": 0,
-      "enrollment_basis": "ACA QHP only (unreported in MA/MCO)",
-      "ma_enrollment": 0,
-      "medicaid_mco_enrollment": 0,
-      "ma_contract_count": 0,
-      "medicaid_mco_plan_count": 0,
-      "qhp_issuer_count": 1,
-      "qhp_mr_urls": [
-        "https://doc.uhealthplan.utah.edu/individual/json/42261_UT_index.json"
-      ],
-      "medicaid_ffs_agency": false,
-      "agency_url": null,
-      "sma_provider_dir_url": null,
-      "sma_capability_url": null,
-      "sma_patient_access_url": null,
-      "sma_registration_url": null,
-      "availity_prior_auth": false,
-      "availity_provider_access": false,
-      "availity_payer_to_payer": false,
-      "availity_raw_name": null,
-      "onyx_prior_auth": false,
-      "onyx_um_vendor": false,
-      "onyx_provider_access": false,
-      "onyx_payer_to_payer": false,
-      "onyx_raw_name": null,
-      "cms_early_adopter": false,
-      "live_ehr_signal": null,
-      "external_signal_label": null,
-      "compliance_calendar": "2027 Rating Period (MCO / QHP)",
-      "universe_rank": 407
+      "universe_rank": 404
     },
     {
       "org_id": "medicaid-ffs-al",
@@ -19690,7 +19578,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 408
+      "universe_rank": 405
     },
     {
       "org_id": "medicaid-ffs-as",
@@ -19735,7 +19623,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 409
+      "universe_rank": 406
     },
     {
       "org_id": "medicaid-ffs-az",
@@ -19780,7 +19668,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 410
+      "universe_rank": 407
     },
     {
       "org_id": "medicaid-ffs-ar",
@@ -19825,7 +19713,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir (PVA/P2P Only)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 411
+      "universe_rank": 408
     },
     {
       "org_id": "medicaid-ffs-ca",
@@ -19870,7 +19758,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 412
+      "universe_rank": 409
     },
     {
       "org_id": "medicaid-ffs-dc",
@@ -19915,7 +19803,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 413
+      "universe_rank": 410
     },
     {
       "org_id": "medicaid-ffs-fl",
@@ -19960,7 +19848,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 414
+      "universe_rank": 411
     },
     {
       "org_id": "medicaid-ffs-gu",
@@ -20005,7 +19893,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 415
+      "universe_rank": 412
     },
     {
       "org_id": "medicaid-ffs-hi",
@@ -20050,7 +19938,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 416
+      "universe_rank": 413
     },
     {
       "org_id": "medicaid-ffs-id",
@@ -20095,7 +19983,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 417
+      "universe_rank": 414
     },
     {
       "org_id": "medicaid-ffs-il",
@@ -20140,7 +20028,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 418
+      "universe_rank": 415
     },
     {
       "org_id": "medicaid-ffs-ia",
@@ -20185,7 +20073,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir (PVA/P2P Only)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 419
+      "universe_rank": 416
     },
     {
       "org_id": "medicaid-ffs-ky",
@@ -20230,7 +20118,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir (PVA/P2P Only)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 420
+      "universe_rank": 417
     },
     {
       "org_id": "medicaid-ffs-md",
@@ -20275,7 +20163,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 421
+      "universe_rank": 418
     },
     {
       "org_id": "medicaid-ffs-mi",
@@ -20320,7 +20208,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 422
+      "universe_rank": 419
     },
     {
       "org_id": "medicaid-ffs-mn",
@@ -20365,7 +20253,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 423
+      "universe_rank": 420
     },
     {
       "org_id": "medicaid-ffs-ms",
@@ -20410,7 +20298,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 424
+      "universe_rank": 421
     },
     {
       "org_id": "medicaid-ffs-mo",
@@ -20455,7 +20343,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 425
+      "universe_rank": 422
     },
     {
       "org_id": "medicaid-ffs-mt",
@@ -20500,7 +20388,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 426
+      "universe_rank": 423
     },
     {
       "org_id": "medicaid-ffs-ne",
@@ -20545,7 +20433,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 427
+      "universe_rank": 424
     },
     {
       "org_id": "medicaid-ffs-nh",
@@ -20590,7 +20478,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 428
+      "universe_rank": 425
     },
     {
       "org_id": "medicaid-ffs-nj",
@@ -20635,7 +20523,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 429
+      "universe_rank": 426
     },
     {
       "org_id": "medicaid-ffs-nm",
@@ -20680,7 +20568,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 430
+      "universe_rank": 427
     },
     {
       "org_id": "medicaid-ffs-ny",
@@ -20725,7 +20613,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 431
+      "universe_rank": 428
     },
     {
       "org_id": "medicaid-ffs-nc",
@@ -20770,7 +20658,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 432
+      "universe_rank": 429
     },
     {
       "org_id": "medicaid-ffs-nd",
@@ -20815,7 +20703,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 433
+      "universe_rank": 430
     },
     {
       "org_id": "medicaid-ffs-mp",
@@ -20860,7 +20748,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 434
+      "universe_rank": 431
     },
     {
       "org_id": "medicaid-ffs-or",
@@ -20905,7 +20793,7 @@
       "live_ehr_signal": null,
       "external_signal_label": "OnyxOS / Safhir (PVA/P2P Only)",
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 435
+      "universe_rank": 432
     },
     {
       "org_id": "medicaid-ffs-pr",
@@ -20950,7 +20838,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 436
+      "universe_rank": 433
     },
     {
       "org_id": "medicaid-ffs-sc",
@@ -20995,7 +20883,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 437
+      "universe_rank": 434
     },
     {
       "org_id": "medicaid-ffs-sd",
@@ -21040,7 +20928,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 438
+      "universe_rank": 435
     },
     {
       "org_id": "medicaid-ffs-tn",
@@ -21085,7 +20973,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 439
+      "universe_rank": 436
     },
     {
       "org_id": "medicaid-ffs-tx",
@@ -21130,7 +21018,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 440
+      "universe_rank": 437
     },
     {
       "org_id": "medicaid-ffs-vi",
@@ -21175,7 +21063,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 441
+      "universe_rank": 438
     },
     {
       "org_id": "medicaid-ffs-ut",
@@ -21220,7 +21108,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 442
+      "universe_rank": 439
     },
     {
       "org_id": "medicaid-ffs-va",
@@ -21265,7 +21153,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 443
+      "universe_rank": 440
     },
     {
       "org_id": "medicaid-ffs-wa",
@@ -21310,7 +21198,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 444
+      "universe_rank": 441
     },
     {
       "org_id": "medicaid-ffs-wy",
@@ -21355,7 +21243,7 @@
       "live_ehr_signal": null,
       "external_signal_label": null,
       "compliance_calendar": "Jan 1, 2027 (MA / FFS)",
-      "universe_rank": 445
+      "universe_rank": 442
     }
   ]
 }

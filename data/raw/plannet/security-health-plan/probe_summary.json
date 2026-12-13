@@ -1,0 +1,63 @@
+{
+  "payer_id": "security-health-plan",
+  "display_name": "Security Health Plan",
+  "parent_org": "Sanford Health",
+  "segment": "Provider-Sponsored / IDN",
+  "lines_of_business": [
+    "Medicare Advantage",
+    "Medicaid MCO",
+    "ACA QHP",
+    "Commercial"
+  ],
+  "developer_portal_url": "https://www.securityhealth.org/developer-third-party-application",
+  "plannet_base_url": "https://fhir.securityhealth.org/hspd/r4",
+  "bulk_publish_url": null,
+  "probed_at_utc": "2026-12-13T23:35:42Z",
+  "metadata_http_status": 200,
+  "metadata_latency_ms": 313,
+  "metadata_sha256": "5c80c632acf8b65d98a19856356a648653fff64b6a403cf7cd4d59ac52b12133",
+  "metadata_error": null,
+  "valid_capability_statement": true,
+  "fhir_version": "4.0.1",
+  "software_name": "InterSystems HealthShare Provider Directory FHIR Server",
+  "software_version": "2020.2",
+  "total_resources_declared": 8,
+  "plannet_resources_declared": 8,
+  "resource_matrix": {
+    "Practitioner": true,
+    "PractitionerRole": true,
+    "Organization": true,
+    "OrganizationAffiliation": true,
+    "Location": true,
+    "HealthcareService": true,
+    "InsurancePlan": true,
+    "Endpoint": true
+  },
+  "search_param_matrix": {
+    "_include": true,
+    "address-postalcode": true,
+    "specialty": true,
+    "network": true,
+    "_lastUpdated": false
+  },
+  "ig_versions": [],
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
+  "smoke_http_status": 200,
+  "smoke_latency_ms": 65,
+  "smoke_bundle_entries": 2,
+  "smoke_bundle_total": 189,
+  "smoke_sha256": "f52f342eb24f3afb81e023edf494718b811a89f004753792b90f41b7be4cda7e",
+  "smoke_error": null,
+  "live_resource_checks": {
+    "Location": 413,
+    "PractitionerRole": 200,
+    "Organization": 413,
+    "InsurancePlan": 413
+  },
+  "pagination_status": "broken_next_http_err",
+  "access_posture": "A2",
+  "access_posture_label": "Open Anonymous (Pagination: broken_next_http_err)",
+  "posture_reason": "Live Bundles returned HTTP 200, but pagination follow-up reported broken_next_http_err.",
+  "access_notes": "Wisconsin IDN health plan (Marshfield Clinic Health System, merged into Sanford Health in Jan 2025; operates a separate InterSystems FHIR R4 Plan-Net endpoint at fhir.securityhealth.org/hspd/r4 requiring a filter param on search)."
+}

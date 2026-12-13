@@ -119,7 +119,7 @@ def _score_org(
     if valid_cap and (posture in ("A3", "A2") or (probe and probe.get("valid_capability_statement"))):
         checks.append("P")
         score += 25
-    elif valid_cap or qhp_valid or http_status == 200:
+    elif valid_cap or posture == "A2" or qhp_valid or http_status == 200:
         checks.append("H")
         score += 15
     else:

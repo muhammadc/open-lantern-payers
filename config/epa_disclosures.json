@@ -866,8 +866,7 @@
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
       },
       "mandated_lobs": [
-        "Medicare Advantage",
-        "FFM QHP (ID)"
+        "Medicare Advantage"
       ],
       "exempt_lobs": [
         "Commercial",
@@ -1133,8 +1132,7 @@
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
       },
       "mandated_lobs": [
-        "Medicare Advantage",
-        "FFM QHP (AK)"
+        "ACA QHP"
       ],
       "exempt_lobs": [
         "WA Healthplanfinder (SBM)",
@@ -2056,38 +2054,6 @@
       "aliases": [
         "BCBSKS",
         "BCBS Kansas"
-      ]
-    },
-    "bcbs-vermont": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
-      "workflows": {
-        "crd": "undisclosed",
-        "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
-        "pas_updates_push": "undisclosed",
-        "portal_x12_fallback": "active_portal",
-        "pharmacy_rx_epa": "separate_pbm_ncpdp"
-      },
-      "mandated_lobs": [
-        "Medicaid MCO"
-      ],
-      "exempt_lobs": [
-        "Commercial / ERISA (Exempt from CMS-0057-F)",
-        "Part D Rx (NCPDP SCRIPT)"
-      ],
-      "lob_scope_disclosure": "Undisclosed Publicly",
-      "specialty_procedure_disclosure": "Undisclosed Publicly",
-      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
-      "evidence_url": "https://www.bluecrossvt.org/interoperability",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
-      "states": [
-        "VT"
-      ],
-      "footprint_label": "VT",
-      "aliases": [
-        "BCBSVT",
-        "Blue Cross VT"
       ]
     },
     "bcbs-wyoming": {
@@ -3881,8 +3847,7 @@
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
       },
       "mandated_lobs": [
-        "FFM QHP",
-        "Medicare Advantage"
+        "ACA QHP"
       ],
       "exempt_lobs": [
         "Commercial / ERISA",
@@ -4133,44 +4098,6 @@
       ],
       "delegated_um_short": []
     },
-    "sutter-health-plan": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
-      "workflows": {
-        "crd": "undisclosed",
-        "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
-        "pas_updates_push": "undisclosed",
-        "portal_x12_fallback": "active_portal",
-        "pharmacy_rx_epa": "separate_pbm_ncpdp"
-      },
-      "mandated_lobs": [
-        "Medicare Advantage",
-        "ACA QHP"
-      ],
-      "exempt_lobs": [
-        "Commercial / ERISA",
-        "Rx Drugs (NCPDP SCRIPT)"
-      ],
-      "lob_scope_disclosure": "Undisclosed Publicly",
-      "specialty_procedure_disclosure": "Undisclosed Publicly",
-      "delegated_um_carveouts": "Delegated California medical groups / IPAs & OnyxOS/Safhir API hosting (not mapped in public FHIR docs)",
-      "evidence_url": "https://www.sutterhealthplan.org/technical-information",
-      "evidence_notes": "Northern California IDN plan (Covered California QHP & Medicare Advantage) using OnyxOS/Safhir developer portal (docs.safhir.io/client-sutterhealthplus.html); no public CMS-0057-F CRD/DTR/PAS specs published.",
-      "is_top_payer": false,
-      "top_rank": null,
-      "footprint_label": "Northern California (CA)",
-      "states": [
-        "CA"
-      ],
-      "aliases": [
-        "Sutter Health Plan",
-        "Sutter Health Plus"
-      ],
-      "delegated_um_short": [
-        "CA Delegated IPAs"
-      ]
-    },
     "sharp-health-plan": {
       "disclosure_tier": "preview_documented",
       "disclosure_tier_label": "FHIR ePA Preview / Coming Soon",
@@ -4207,6 +4134,282 @@
       ],
       "delegated_um_short": [
         "Optum Behavioral"
+      ]
+    },
+    "medical-mutual-of-ohio": {
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "Delegated UM Only (No Public FHIR ePA)",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "ACA QHP"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly (MA & OH FFE QHP)",
+      "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
+      "delegated_um_carveouts": "Cohere Health (transitioning inpatient prior authorization from MedCommunity to Cohere Health, Sep 2026) and Availity provider portal",
+      "evidence_url": "https://www.medmutual.com/About-Medical-Mutual/Interoperability-Information",
+      "evidence_notes": "Edifecs developer portal covers CMS-9115-F Patient Access & Provider Directory APIs; provider news (Nov 2026) notes Provider Access API coming soon and inpatient PA transition to Cohere Health, with no public FHIR CRD/DTR/PAS endpoints published yet.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Ohio (OH)",
+      "states": [
+        "OH"
+      ],
+      "aliases": [
+        "Medical Mutual of Ohio",
+        "MedMutual Advantage",
+        "Paramount Health Care",
+        "Paramount Advantage"
+      ],
+      "delegated_um_short": [
+        "Cohere Health"
+      ]
+    },
+    "careoregon": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicaid MCO",
+        "Medicare Advantage"
+      ],
+      "exempt_lobs": [
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "CareOregon Connect provider portal for physical/behavioral health PA across Health Share of Oregon, Jackson Care Connect, and Columbia Pacific CCO",
+      "evidence_url": "https://www.careoregon.org/members/resources/patient-access-api-usage-reporting",
+      "evidence_notes": "Hosts Edifecs interoperability portal (fdp.edifecsfedcloud.com/#/portal/careoregon) for Patient Access & Provider Directory; no public CMS-0057-F FHIR CRD/DTR/PAS documentation published.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Oregon (OR)",
+      "states": [
+        "OR"
+      ],
+      "aliases": [
+        "CareOregon",
+        "CareOregon Advantage",
+        "Health Share of Oregon",
+        "Jackson Care Connect",
+        "Columbia Pacific CCO"
+      ],
+      "delegated_um_short": [
+        "Connect Portal"
+      ]
+    },
+    "baylor-scott-white-hp": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly (MA & TX Medicaid STAR)",
+      "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
+      "delegated_um_carveouts": "BSWHP provider portal and regional Texas medical/specialty UM programs (exiting TX ACA Marketplace Dec 31, 2026)",
+      "evidence_url": "https://www.bswhealthplan.com/api",
+      "evidence_notes": "Publishes CMS-0057-F prior authorization metrics and links to Inovalon ONE Developer Portal for CMS-9115-F Patient Access API; no public FHIR CRD/DTR/PAS specs published.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Texas (TX)",
+      "states": [
+        "TX"
+      ],
+      "aliases": [
+        "Baylor Scott & White Health Plan",
+        "Scott & White Health Plan",
+        "FirstCare Health Plans"
+      ],
+      "delegated_um_short": [
+        "Undisclosed"
+      ]
+    },
+    "colorado-access": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicaid MCO"
+      ],
+      "exempt_lobs": [
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
+      "delegated_um_carveouts": "Behavioral health PA under Health First Colorado RAE 3 & RAE 5 PIHP contracts and physical/behavioral health PA for CHP+ HMO (InterQual/ASAM criteria)",
+      "evidence_url": "https://www.coaccess.com/providers/resources/um/",
+      "evidence_notes": "Publishes CMS-0057-F prior authorization metrics on coaccess.com; no public FHIR ePA CRD/DTR/PAS developer documentation found.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Colorado (CO)",
+      "states": [
+        "CO"
+      ],
+      "aliases": [
+        "Colorado Access",
+        "RAE 3: Colorado Access",
+        "RAE 5: Colorado Access"
+      ],
+      "delegated_um_short": [
+        "Integrated UM"
+      ]
+    },
+    "university-of-utah-health-plans": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicaid MCO",
+        "Medicare Advantage",
+        "ACA QHP"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "HealthTrio / UHealth provider portal UM for Healthy U Medicaid, Utah FFE QHP, and MA lines",
+      "evidence_url": "https://uhealthplan.utah.edu/interoperability/developers",
+      "evidence_notes": "Publishes Epic on FHIR Patient Access and Plan-Net Provider Directory API (hearth.med.utah.edu:8446/uuhp); no public FHIR CRD/DTR/PAS specifications published.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Utah (UT)",
+      "states": [
+        "UT"
+      ],
+      "aliases": [
+        "University of Utah Health Plans",
+        "Healthy U",
+        "Healthy U Integrated",
+        "U of U Health Plans"
+      ],
+      "delegated_um_short": [
+        "Undisclosed"
+      ]
+    },
+    "cdphp": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "CDPHP provider portal & regional specialty UM programs (affiliated with The Lifetime Healthcare Companies / Excellus BCBS; separate FHIR stack)",
+      "evidence_url": "https://www.cdphp.com/interoperability/app-developers",
+      "evidence_notes": "Publishes CMS-0057-F prior authorization metrics, HealthSparq Plan-Net API, and 1upHealth formulary FHIR API; no public FHIR CRD/DTR/PAS developer specs published.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "New York (NY)",
+      "states": [
+        "NY"
+      ],
+      "aliases": [
+        "CDPHP",
+        "Capital District Physicians' Health Plan",
+        "CDPHP Universal Benefits"
+      ],
+      "delegated_um_short": [
+        "Undisclosed"
+      ]
+    },
+    "security-health-plan": {
+      "disclosure_tier": "undisclosed",
+      "disclosure_tier_label": "Undisclosed Publicly",
+      "workflows": {
+        "crd": "undisclosed",
+        "dtr": "undisclosed",
+        "pas_submit": "undisclosed",
+        "pas_updates_push": "undisclosed",
+        "portal_x12_fallback": "active_portal",
+        "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "mandated_lobs": [
+        "Medicare Advantage",
+        "Medicaid MCO",
+        "ACA QHP"
+      ],
+      "exempt_lobs": [
+        "Commercial / ERISA",
+        "Rx Drugs (NCPDP SCRIPT)"
+      ],
+      "lob_scope_disclosure": "Undisclosed Publicly",
+      "specialty_procedure_disclosure": "Undisclosed Publicly",
+      "delegated_um_carveouts": "Marshfield Clinic / Sanford Health integrated UM & Wisconsin regional specialty PA portal",
+      "evidence_url": "https://www.securityhealth.org/developer-third-party-application",
+      "evidence_notes": "Operates live InterSystems FHIR R4 Plan-Net endpoint (fhir.securityhealth.org/hspd/r4) and Patient Access API separately from Sanford Health Plan; no public FHIR CRD/DTR/PAS developer docs published.",
+      "is_top_payer": false,
+      "top_rank": null,
+      "footprint_label": "Wisconsin (WI)",
+      "states": [
+        "WI"
+      ],
+      "aliases": [
+        "Security Health Plan",
+        "Security Health Plan of Wisconsin",
+        "Marshfield Clinic Health Plan"
+      ],
+      "delegated_um_short": [
+        "Integrated UM"
       ]
     }
   }

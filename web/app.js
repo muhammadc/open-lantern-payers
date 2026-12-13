@@ -2511,7 +2511,7 @@
       if (cntSpan) cntSpan.textContent = String(trackedPayers.length);
       const filterBtn = $("#btn-payers-filter-watchlist");
       if (filterBtn) {
-        const totalAudited = (state.data && state.data.payers ? state.data.payers.length : 109);
+        const totalAudited = (state.data && state.data.payers ? state.data.payers.length : 114);
         filterBtn.textContent = state.epaTierFilter === "watchlist" ? `Show All ${totalAudited}` : `View Watchlist (${trackedPayers.length})`;
       }
       const pExportBtn = $("#btn-payers-export-mix");
@@ -2727,7 +2727,7 @@
     if (org.av_pa) avApis.push("Prior Auth");
     if (org.av_prv) avApis.push("Provider Access");
     if (org.av_p2p) avApis.push("Payer-to-Payer");
-    const auditedCount = state.data && state.data.payers ? state.data.payers.length : 109;
+    const auditedCount = state.data && state.data.payers ? state.data.payers.length : 114;
 
     openModal(
       `${org.name} — Federal Registry Record`,
@@ -3067,7 +3067,7 @@
       .map((vd) => {
         const matches = payers.filter((p) => {
           const txt = String(((p.epa_depth || {}).delegated_um_carveouts) || "").toLowerCase();
-          if (vd.key === "evolent") return txt.includes("evolent") || txt.includes("nia");
+          if (vd.key === "evolent") return /\b(evolent|nia)\b/i.test(txt);
           return txt.includes(vd.key);
         });
         return { ...vd, count: matches.length, sample: matches.slice(0, 4).map((m) => m.display_name) };
@@ -3143,9 +3143,9 @@
     const rebuildPrompt = `Build "Open Lantern for Payers" — an open-source, zero-PHI tracker for US health plan CMS-0057-F electronic prior authorization (CRD, DTR, PAS) readiness and live FHIR Plan-Net telemetry, inspired by ONC Lantern.
 
 1. Data & Live Probing Pipeline (Python):
-   - Audit 100 major US health plans (~88% of regulated MA + Medicaid MCO lives) across public developer portals, live FHIR R4 Plan-Net /metadata & search endpoints, SMART-on-FHIR discovery, and delegated UM carve-outs (Carelon, EviCore, Evolent, Cohere).
+   - Audit 114 major US health plans (91.9% of regulated MA + Medicaid MCO lives) across public developer portals, live FHIR R4 Plan-Net /metadata & search endpoints, SMART-on-FHIR discovery, and delegated UM carve-outs (Carelon, EviCore, Evolent, Cohere).
    - Scrape Availity's live CMS-0057-F Payer List and track 9 additional clearinghouses & multi-payer hubs (BCBSA Hub, Optum Real, Cohere, Waystar, Experian Health, CoverMyMeds Medical, TriZetto/SSI/Inovalon, Rhyme/1upHealth/Opala/MCG, and Bilateral EHR Networks) without inflating FHIR scores with legacy EDI 278 lists.
-   - Build a 477-parent-org CMS-0057-F registry with 1,672+ plan aliases, 56 Medicaid FFS agencies, 37 CMS SMA endpoints, and PY2027 QHP MR URLs, scored via a deterministic 100-point rubric and archived with SHA-256 .meta.json sidecars + DuckDB/Parquet exports.
+   - Build a 442-parent-org CMS-0057-F registry with 1,700+ plan aliases, 56 Medicaid FFS agencies, 37 CMS SMA endpoints, and PY2027 QHP MR URLs, scored via a deterministic 100-point rubric and archived with SHA-256 .meta.json sidecars + DuckDB/Parquet exports.
 
 2. Static Web Explorer (HTML/CSS/JS + GitHub Pages):
    - Use Newsreader + Plus Jakarta Sans + JetBrains Mono, #FAFAFA light default + #0B0F19 dark toggle, and a nautical lantern mark.

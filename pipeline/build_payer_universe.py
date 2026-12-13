@@ -108,12 +108,14 @@ SUBSIDIARY_OVERRIDE_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bamerihealth\s+caritas|\bkeystone\s+first|\bperformcare\b|\bfirst\s+choice\s+(?:by\s+select\s+health|vip\s+care)|\bvista\s+health\s+plan", "amerihealth-caritas", "AmeriHealth Caritas", "amerihealth-caritas"),
     (r"\btriple[-\s]*s\b", "triple-s-pr", "Triple-S Salud (BCBS Puerto Rico — GuideWell)", "triple-s-pr"),
     (r"\bwellmark\b", "wellmark-bcbs", "Wellmark Inc. (BCBS IA/SD)", "wellmark-bcbs"),
-    (r"\bblue\s+cross.*vermont|\bbcbs\s+vermont|\bvermont\s+blue\s+advantage", "bcbs-vermont", "Blue Cross and Blue Shield of Vermont", "bcbs-vermont"),
+    (r"\bblue\s+cross.*vermont|\bbcbs\s+vermont|\bvermont\s+blue\s+advantage", "bcbs-vermont", "Blue Cross and Blue Shield of Vermont", None),
     (r"\bblue\s+cross.*kansas\s+city|\bblue\s+kc\b", "blue-kc", "Blue Cross and Blue Shield of Kansas City (Blue KC)", "blue-kc"),
     (r"\bindependent\s+health\b", "independent-health-ny", "Independent Health (NY)", "independent-health-ny"),
     (r"\bgeisinger\b|\brisant\s+health", "geisinger-risant-health", "Geisinger / Risant Health", "geisinger"),
     (r"\bfallon\s+(?:community\s+)?health", "fallon-health", "Fallon Health", "fallon-health"),
     (r"\barkansas\s+blue\s+(?:cross|medicare)|\busable\s+(?:mutual|hmo)", "arkansas-bcbs", "Arkansas Blue Cross and Blue Shield", "arkansas-bcbs"),
+    (r"\bcapital\s+district\s+physician'?s?\s+health\s+plan|\bcdphp\b", "cdphp", "CDPHP", "cdphp"),
+    (r"\bsecurity\s+health\s+plan|\bmarshfield\s+clinic", "security-health-plan", "Security Health Plan", "security-health-plan"),
 ]
 
 # Canonical parent organization roll-up rules: (regex_pattern, canonical_slug, canonical_name, matched_payer_id)
@@ -183,9 +185,9 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bclover\s+health", "clover-health", "Clover Health", "clover-health"),
     (r"\bzing\s+health", "zing-health", "Zing Health", None),
     (r"\bmutual\s+of\s+omaha", "mutual-of-omaha", "Mutual of Omaha", None),
-    (r"\bmedical\s+mutual\s+of\s+ohio", "medical-mutual-of-ohio", "Medical Mutual of Ohio", None),
+    (r"\bmedical\s+mutual(?:\s+of\s+ohio)?|\bparamount\s+(?:advantage|care|health|insurance)", "medical-mutual-of-ohio", "Medical Mutual of Ohio", "medical-mutual-of-ohio"),
     (r"\bsentara\b|\boptima\s+health", "sentara-health-plans", "Sentara Health Plans", "sentara-health-plans"),
-    (r"\bsutter\s+health|\bsutter\s+valley\s+hospitals", "sutter-health-plan", "Sutter Health Plan", "sutter-health-plan"),
+    (r"\bsutter\s+health|\bsutter\s+valley\s+hospitals", "sutter-health-plan", "Sutter Health Plan", None),
     (r"\bsharp\s+health", "sharp-health-plan", "Sharp Health Plan", "sharp-health-plan"),
     (r"\bscripps\b", "scripps-health-plan", "Scripps Health Plan", None),
     (r"\bcaloptima\b", "caloptima-health", "CalOptima Health", "caloptima-health"),
@@ -210,9 +212,8 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bbanner\s+health", "banner-health", "Banner Health Plans", None),
     (r"\bquartz\s+health", "quartz-health", "Quartz Health Solutions", "quartz-health"),
     (r"\bdean\s+health|\bssm\s+health|\bwellfirst", "ssm-dean-health", "SSM Health / Dean Health Plan", None),
-    (r"\bsecurity\s+health\s+plan|\bmarshfield\s+clinic", "security-health-plan", "Security Health Plan (Marshfield Clinic)", None),
     (r"\bmercycare\b", "mercycare-health", "MercyCare Health Plans", None),
-    (r"\bsanford\s+health\s+plan", "sanford-health-plan", "Sanford Health Plan", "sanford-health-plan"),
+    (r"\bsanford\s+health(?:\s+plan)?", "sanford-health-plan", "Sanford Health Plan", "sanford-health-plan"),
     (r"\bavera\s+health\s+plans", "avera-health-plans", "Avera Health Plans", None),
     (r"\bmass\s+general\s+brigham\s+health|\ballways\s+health", "mgb-health-plan", "Mass General Brigham Health Plan", "mgb-health-plan"),
     (r"\bwellsense\b|\bboston\s+medical\s+center\s+health", "wellsense-health-plan", "WellSense Health Plan (BMCHP)", "wellsense-health-plan"),
@@ -224,10 +225,13 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bcommunity\s+health\s+plan\s+of\s+washington|\bcommunity\s+health\s+network\s+of\s+washington", "chpw", "Community Health Plan of Washington", "chpw"),
     (r"\bcoordinated\s+care\b", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
     (r"\bpacificsource\b", "pacificsource", "PacificSource Health Plans", "pacificsource"),
-    (r"\bcareoregon\b", "careoregon", "CareOregon", None),
+    # CareOregon D-SNP + wholly-operated Oregon CCOs (Jackson Care Connect & Columbia Pacific CCO; Health Share of Oregon tracked separately)
+    (r"\bcareoregon\b|\bjackson\s+care\s+connect|\bcolumbia\s+pacific", "careoregon", "CareOregon", "careoregon"),
     (r"\bmoda\s+(?:health|partners)", "moda-health", "Moda Health", None),
     (r"\bprovidence\s+health\s+plan", "providence-health-plan", "Providence Health Plan", None),
-    (r"\bscott\s+(?:and|&)\s+white|\bbaylor\s+scott", "baylor-scott-white-hp", "Baylor Scott & White Health Plan", None),
+    (r"\bscott\s+(?:and|&)\s+white|\bbaylor\s+scott|\bfirstcare\s+health\s+plans", "baylor-scott-white-hp", "Baylor Scott & White Health Plan", "baylor-scott-white-hp"),
+    (r"\bcolorado\s+access\b", "colorado-access", "Colorado Access", "colorado-access"),
+    (r"\buniversity\s+of\s+utah\s+health\s+plans|\bhealthy\s+u\b", "university-of-utah-health-plans", "University of Utah Health Plans", "university-of-utah-health-plans"),
     (r"\bcommunity\s+health\s+choice", "community-health-choice-tx", "Community Health Choice (TX)", "community-health-choice-tx"),
     (r"\bparkland\s+community\s+health", "parkland-community-hp", "Parkland Community Health Plan", "parkland-community-hp"),
     (r"\bdriscoll\b", "driscoll-health-plan", "Driscoll Health Plan", "driscoll-health-plan"),
@@ -242,14 +246,11 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bmclaren\s+health\s+plan", "mclaren-health-plan", "McLaren Health Plan", "mclaren-health-plan"),
     (r"\bhap\b|\bhealth\s+alliance\s+plan\s+of\s+michigan|\bhenry\s+ford\s+health", "hap-henry-ford", "Henry Ford Health / HAP", "hap-henry-ford"),
     (r"\bmeridian\s+health\s+plan", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
-    (r"\bparamount\s+(?:advantage|care|health)", "paramount-health-care", "Paramount Health Care", None),
-    (r"\bmedical\s+mutual", "medical-mutual-of-ohio", "Medical Mutual of Ohio", None),
     (r"\bcountycare\b|\bcook\s+county\s+health", "countycare-il", "CountyCare (Cook County Health)", "countycare-il"),
     (r"\bhealth\s+alliance\s+medical\s+plans|\bcarle\s+health", "carle-health-alliance", "Carle Health / Health Alliance", None),
     (r"\biu\s+health\s+plans|\bindiana\s+university\s+health", "iu-health-plans", "Indiana University Health Plans", None),
     (r"\bpassport\s+health\s+plan", "molina-healthcare", "Molina Healthcare Inc.", "molina"),
     (r"\bmvp\s+health", "mvp-health-care", "MVP Health Care", "mvp-health-care"),
-    (r"\bcapital\s+district\s+physician'?s?\s+health\s+plan|\bcdphp\b", "cdphp", "CDPHP (Capital District Physicians' Health Plan)", None),
     (r"\bvns\s+(?:health|choice)|\bvnsny\b|\bvisiting\s+nurse\s+service", "vns-health", "VNS Health", "vns-health"),
     (r"\belderplan\b|\bmjhs\b", "elderplan-mjhs", "Elderplan / MJHS", None),
     (r"\bvillagecare\b", "villagecaremax", "VillageCareMAX", None),
@@ -564,11 +565,14 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         plan_raw = (row.get("Plan Name") or "").strip()
         program_raw = (row.get("Program Name") or "").strip()
         total_enr = _parse_int(row.get("Total Enrollment"))
-        # Skip non-MCO dental, NEMT transportation, pharmacy/PBM carveouts, PCCM programs, and closed MDwise (Jan 1, 2026)
+        # Skip non-MCO dental, NEMT transportation, pharmacy/PBM carveouts, pure PCCM programs (except Colorado Access RAE/PIHP), and closed MDwise (Jan 1, 2026)
         prog_l = program_raw.lower()
         plan_l = plan_raw.lower()
         parent_l = parent_raw.lower()
-        if any(skip in prog_l for skip in ("dental", "transport", "pccm", "non-emergency", "pharmacy", "pbm")) or any(
+        is_co_access_rae = "colorado access" in parent_l or "colorado access" in plan_l
+        if any(skip in prog_l for skip in ("dental", "transport", "non-emergency", "pharmacy", "pbm")) or (
+            "pccm" in prog_l and not is_co_access_rae
+        ) or any(
             skip in plan_l for skip in ("dentaquest", "mcna dental", "liberty dental", "delta dental", "mtm ", "modivcare", "logisticare", "optumrx", "magellan rx", "express scripts", "caremark", "mdwise")
         ) or any(
             skip in parent_l for skip in ("optumrx", "dentaquest", "delta dental", "modivcare", "oklahoma health care authority", "mdwise")
@@ -666,17 +670,18 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         (r"selecthealth", "Intermountain Health"),
         (r"priorityhealth", "Corewell Health"),
         (r"medica\.com", "Medica Health Plans"),
+        (r"securityhealth|shp-web-public", "Security Health Plan"),
         (r"sanfordhealthplan", "Sanford Health Plan"),
         (r"averahealthplans", "Avera Health Plans"),
         (r"quartzbenefits", "Quartz Health Solutions"),
         (r"deancare|ssmhealth", "SSM Health / Dean Health Plan"),
-        (r"securityhealth", "Security Health Plan"),
         (r"networkhealth", "Network Health"),
         (r"commongroundhealthcare", "Common Ground Healthcare Cooperative"),
         (r"ghcscw", "Group Health Cooperative of South Central Wisconsin"),
         (r"chorushealthplans", "Chorus Community Health Plans"),
         (r"christushealth", "CHRISTUS Health Plan"),
         (r"bswhealth|swhp", "Baylor Scott & White Health Plan"),
+        (r"uhealthplan|utah\.edu", "University of Utah Health Plans"),
         (r"communityhealthchoice", "Community Health Choice"),
         (r"senderohealth", "Sendero Health Plans"),
         (r"avmed", "AvMed Health Plans"),
@@ -911,8 +916,12 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             enr_basis = "State Medicaid FFS (not in MA/MCO count)"
         elif has_any_qhp and "Medicare Advantage" in deep_lobs:
             enr_basis = "ACA QHP / 2027 MA (unreported in MA/MCO)"
+        elif has_qhp:
+            enr_basis = "ACA QHP only (FFE)"
         elif has_any_qhp:
             enr_basis = "ACA QHP only (unreported in MA/MCO)"
+        elif "Medicare Advantage" in deep_lobs:
+            enr_basis = "2027 MA entrant (unreported in 2026 MA/MCO)"
         else:
             enr_basis = "Unreported in CMS MA / Medicaid MCO"
 

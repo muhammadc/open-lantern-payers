@@ -48,7 +48,6 @@ AVAILITY_NAME_TO_PAYER_ID: dict[str, str] = {
     "bcbs nebraska": "bcbs-nebraska",
     "bcbs new jersey / horizon": "horizon-bcbsnj",
     "bcbs north dakota": "bcbs-north-dakota",
-    "bcbs vermont": "bcbs-vermont",
     "bcbs wyoming": "bcbs-wyoming",
     "horizon": "horizon-bcbsnj",
     "cambia": "regence",
@@ -83,9 +82,7 @@ ONYX_NAME_TO_PAYER_ID: dict[str, str] = {
     "bluecross blueshield of louisiana medicare advantage": "bcbs-la",
     "bluecross blueshield of nebraska": "bcbs-nebraska",
     "blue cross idaho": "bcbs-idaho",
-    "bluecross blueshield of vermont": "bcbs-vermont",
     "community first health plan": "community-first-health-plans",
-    "sutter health plan": "sutter-health-plan",
 }
 
 # Deterministic map from OnyxOS / Safhir State Medicaid agency rows -> universe org_id

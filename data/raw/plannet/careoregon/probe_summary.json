@@ -1,17 +1,16 @@
 {
-  "payer_id": "sutter-health-plan",
-  "display_name": "Sutter Health Plan",
-  "parent_org": "Sutter Health",
-  "segment": "Provider-Sponsored / IDN",
+  "payer_id": "careoregon",
+  "display_name": "CareOregon",
+  "parent_org": "CareOregon, Inc.",
+  "segment": "Medicaid & Public MCO",
   "lines_of_business": [
-    "Medicare Advantage",
-    "ACA QHP",
-    "Commercial"
+    "Medicaid MCO",
+    "Medicare Advantage"
   ],
-  "developer_portal_url": "https://www.sutterhealthplan.org/technical-information",
+  "developer_portal_url": "https://www.careoregon.org/members/resources/patient-access-api-usage-reporting",
   "plannet_base_url": null,
   "bulk_publish_url": null,
-  "probed_at_utc": "2026-12-13T23:03:53Z",
+  "probed_at_utc": "2026-12-13T23:35:41Z",
   "metadata_http_status": null,
   "metadata_latency_ms": null,
   "metadata_sha256": null,
@@ -52,6 +51,6 @@
   "pagination_status": "not_applicable",
   "access_posture": "A0",
   "access_posture_label": "Portal / Registration Gated",
-  "posture_reason": "Northern California IDN health plan (Covered California QHP, MA, commercial); listed on OnyxOS / Safhir data-providers roster (docs.safhir.io/client-sutterhealthplus.html).",
-  "access_notes": "Northern California IDN health plan (Covered California QHP, MA, commercial); listed on OnyxOS / Safhir data-providers roster (docs.safhir.io/client-sutterhealthplus.html)."
+  "posture_reason": "Major Oregon Medicaid CCO administrator (Health Share of Oregon, Jackson Care Connect, Columbia Pacific CCO) and CareOregon Advantage D-SNP; hosts FHIR developer portal via Edifecs (fdp.edifecsfedcloud.com/#/portal/careoregon) and absorbs transitioning Providence Oregon Medicaid members Jan 1, 2027.",
+  "access_notes": "Major Oregon Medicaid CCO administrator (Health Share of Oregon, Jackson Care Connect, Columbia Pacific CCO) and CareOregon Advantage D-SNP; hosts FHIR developer portal via Edifecs (fdp.edifecsfedcloud.com/#/portal/careoregon) and absorbs transitioning Providence Oregon Medicaid members Jan 1, 2027."
 }

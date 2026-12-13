@@ -4,16 +4,15 @@
   "parent_org": "Premera Blue Cross",
   "segment": "Blue Cross Blue Shield",
   "lines_of_business": [
-    "Medicare Advantage",
-    "Commercial",
-    "ACA QHP"
+    "ACA QHP",
+    "Commercial"
   ],
   "developer_portal_url": "https://www.premera.com/visitor/developers",
   "plannet_base_url": "https://opala.tech/provdir/premera/v1/fhir-r4",
   "bulk_publish_url": null,
-  "probed_at_utc": "2026-12-13T23:03:50Z",
+  "probed_at_utc": "2026-12-13T23:35:39Z",
   "metadata_http_status": 200,
-  "metadata_latency_ms": 524,
+  "metadata_latency_ms": 587,
   "metadata_sha256": "4a3ffe856c2312109b4884b469f46ab6a50f318e437184bd730996703454c60e",
   "metadata_error": null,
   "valid_capability_statement": true,
@@ -46,10 +45,10 @@
   "bulk_publish_supported": false,
   "bulk_publish_evidence": "Not advertised in /metadata",
   "smoke_http_status": 200,
-  "smoke_latency_ms": 220,
+  "smoke_latency_ms": 150,
   "smoke_bundle_entries": 2,
   "smoke_bundle_total": null,
-  "smoke_sha256": "9fdd49a58bbae0e27a5df5a6104640ed5ad4eb3eedf398a77af3812fd3d4bd18",
+  "smoke_sha256": "58b5e31b8b4ff5030a5e14e8c8e3fb21b28c6dbbb17ffd10335b34b1511df01c",
   "smoke_error": null,
   "live_resource_checks": {
     "Location": 200,
@@ -61,5 +60,5 @@
   "access_posture": "A3",
   "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
   "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 8/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
-  "access_notes": "Public unauthenticated Plan-Net R4 endpoint hosted via Opala (WA / AK)."
+  "access_notes": "Public unauthenticated Plan-Net R4 endpoint hosted via Opala (WA / AK). Exited Medicare Advantage Jan 1, 2025; CMS-0057-F scope is Alaska FFE QHP (WA is an SBE)."
 }

@@ -493,7 +493,6 @@
     "parent_org": "St. Luke's Health System",
     "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
-      "ACA QHP",
       "Medicare Advantage",
       "Commercial"
     ],
@@ -509,7 +508,7 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Public FHIR R4 /metadata (7 Plan-Net resources) plus explicit CMS-4208-F2 /api/FHIR/BulkPublish/Public/{bulkPublishId} manifest endpoints in OpenAPI 3.1 spec."
+    "access_notes": "Public FHIR R4 /metadata (7 Plan-Net resources) plus explicit CMS-4208-F2 /api/FHIR/BulkPublish/Public/{bulkPublishId} manifest endpoints in OpenAPI 3.1 spec. Launching Medicare Advantage (St. Luke's Advantage Rx) for 2027; Idaho Marketplace is an SBE."
   },
   {
     "payer_id": "upmc-health-plan",
@@ -565,16 +564,15 @@
     "parent_org": "Premera Blue Cross",
     "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
-      "Medicare Advantage",
-      "Commercial",
-      "ACA QHP"
+      "ACA QHP",
+      "Commercial"
     ],
     "developer_portal_url": "https://www.premera.com/visitor/developers",
     "plannet_base_url": "https://opala.tech/provdir/premera/v1/fhir-r4",
     "bulk_publish_url": null,
     "smoke_query": "/Location?_count=2",
     "county_adapter": null,
-    "access_notes": "Public unauthenticated Plan-Net R4 endpoint hosted via Opala (WA / AK)."
+    "access_notes": "Public unauthenticated Plan-Net R4 endpoint hosted via Opala (WA / AK). Exited Medicare Advantage Jan 1, 2025; CMS-0057-F scope is Alaska FFE QHP (WA is an SBE)."
   },
   {
     "payer_id": "bcbs-al",
@@ -790,7 +788,7 @@
   {
     "payer_id": "geisinger",
     "display_name": "Geisinger Health Plan",
-    "parent_org": "Risant Health (Kaiser Foundation)",
+    "parent_org": "Kaiser Foundation Health Plan",
     "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "Medicare Advantage",
@@ -1017,30 +1015,6 @@
       "Commercial"
     ],
     "developer_portal_url": "https://www.bcbsks.com/interoperability",
-    "plannet_base_url": null,
-    "bulk_publish_url": null,
-    "smoke_query": null,
-    "query_strategy": "chain",
-    "supports_include": false,
-    "bare_location_ids": false,
-    "accept_header": "application/fhir+json",
-    "metadata_format_param": null,
-    "pause_ms": 200,
-    "page_size": 50,
-    "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
-  },
-  {
-    "payer_id": "bcbs-vermont",
-    "display_name": "Blue Cross and Blue Shield of Vermont",
-    "parent_org": "Blue Cross and Blue Shield of Vermont",
-    "segment": "Blue Cross Blue Shield",
-    "lines_of_business": [
-      "ACA QHP",
-      "Medicare Advantage",
-      "Commercial"
-    ],
-    "developer_portal_url": "https://www.bluecrossvt.org/interoperability",
     "plannet_base_url": null,
     "bulk_publish_url": null,
     "smoke_query": null,
@@ -2076,7 +2050,7 @@
   {
     "payer_id": "independent-health-ny",
     "display_name": "Independent Health",
-    "parent_org": "MVP Health Care (Independent Health affiliation)",
+    "parent_org": "MVP Health Care",
     "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicaid MCO",
@@ -2123,7 +2097,7 @@
   {
     "payer_id": "sanford-health-plan",
     "display_name": "Sanford Health Plan",
-    "parent_org": "Sanford Health Plan",
+    "parent_org": "Sanford Health",
     "segment": "Provider-Sponsored / IDN",
     "lines_of_business": [
       "FFM QHP",
@@ -2192,7 +2166,7 @@
   {
     "payer_id": "healthspring",
     "display_name": "HealthSpring (HCSC Medicare)",
-    "parent_org": "Health Care Service Corporation (HCSC)",
+    "parent_org": "Health Care Service Corporation",
     "segment": "National Diversified",
     "lines_of_business": [
       "Medicare Advantage"
@@ -2238,11 +2212,10 @@
   {
     "payer_id": "blue-kc",
     "display_name": "Blue Cross and Blue Shield of Kansas City (Blue KC)",
-    "parent_org": "Highmark Inc. (Blue KC affiliation)",
+    "parent_org": "Highmark Health",
     "segment": "Blue Cross Blue Shield",
     "lines_of_business": [
       "ACA QHP",
-      "Medicare Advantage",
       "Commercial"
     ],
     "developer_portal_url": "https://data.bluekc.com/",
@@ -2257,7 +2230,7 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Public unauthenticated Zelis/Sapphire FHIR R4 Plan-Net endpoint. Affiliated with Highmark Inc. (closed Mar 31, 2026) while maintaining local Blue KC brand and separate developer portal."
+    "access_notes": "Public unauthenticated Zelis/Sapphire FHIR R4 Plan-Net endpoint. Affiliated with Highmark Inc. (closed Mar 31, 2026) while maintaining local Blue KC brand and separate developer portal. Exited Medicare Advantage in 2025; CMS-0057-F scope is MO/KS FFE QHP (Highmark Inc. affiliation)."
   },
   {
     "payer_id": "bcbs-mississippi",
@@ -2333,7 +2306,7 @@
   {
     "payer_id": "fallon-health",
     "display_name": "Fallon Health",
-    "parent_org": "Fallon Health (Mass General Brigham acquisition announced)",
+    "parent_org": "Mass General Brigham",
     "segment": "Regional & Specialty",
     "lines_of_business": [
       "Medicaid MCO",
@@ -2402,30 +2375,6 @@
     "access_notes": "New York MLTC, Medicaid, and D-SNP/Medicare Advantage plan (formerly VNSNY CHOICE); no public unauthenticated FHIR Plan-Net base URL or CMS-0057-F ePA specification disclosed publicly."
   },
   {
-    "payer_id": "sutter-health-plan",
-    "display_name": "Sutter Health Plan",
-    "parent_org": "Sutter Health",
-    "segment": "Provider-Sponsored / IDN",
-    "lines_of_business": [
-      "Medicare Advantage",
-      "ACA QHP",
-      "Commercial"
-    ],
-    "developer_portal_url": "https://www.sutterhealthplan.org/technical-information",
-    "plannet_base_url": null,
-    "bulk_publish_url": null,
-    "smoke_query": null,
-    "query_strategy": "chain",
-    "supports_include": false,
-    "bare_location_ids": false,
-    "accept_header": "application/fhir+json",
-    "metadata_format_param": null,
-    "pause_ms": 200,
-    "page_size": 50,
-    "serves_florida_testbed": false,
-    "access_notes": "Northern California IDN health plan (Covered California QHP, MA, commercial); listed on OnyxOS / Safhir data-providers roster (docs.safhir.io/client-sutterhealthplus.html)."
-  },
-  {
     "payer_id": "sharp-health-plan",
     "display_name": "Sharp Health Plan",
     "parent_org": "Sharp HealthCare",
@@ -2448,5 +2397,172 @@
     "page_size": 50,
     "serves_florida_testbed": false,
     "access_notes": "San Diego IDN health plan (Covered California QHP, Sharp Direct Advantage MA, commercial); publishes CMS-0057-F CRD/DTR/PAS, Provider Access, and Payer-to-Payer Epic onboarding guide and MuleSoft Provider Directory API."
+  },
+  {
+    "payer_id": "medical-mutual-of-ohio",
+    "display_name": "Medical Mutual of Ohio",
+    "parent_org": "Medical Mutual of Ohio",
+    "segment": "Regional & Specialty",
+    "lines_of_business": [
+      "Medicare Advantage",
+      "ACA QHP",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://www.medmutual.com/About-Medical-Mutual/Interoperability-Information",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Major Ohio mutual insurer (1.2M+ members including acquired Paramount Health MA/ACA book); hosts developer portal via Edifecs (fdp.edifecsfedcloud.com) and announced Provider Access API coming soon (Nov 2026) and transition to Cohere Health for inpatient PA (Sep 2026)."
+  },
+  {
+    "payer_id": "careoregon",
+    "display_name": "CareOregon",
+    "parent_org": "CareOregon, Inc.",
+    "segment": "Medicaid & Public MCO",
+    "lines_of_business": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "developer_portal_url": "https://www.careoregon.org/members/resources/patient-access-api-usage-reporting",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Major Oregon Medicaid CCO administrator (Health Share of Oregon, Jackson Care Connect, Columbia Pacific CCO) and CareOregon Advantage D-SNP; hosts FHIR developer portal via Edifecs (fdp.edifecsfedcloud.com/#/portal/careoregon) and absorbs transitioning Providence Oregon Medicaid members Jan 1, 2027."
+  },
+  {
+    "payer_id": "baylor-scott-white-hp",
+    "display_name": "Baylor Scott & White Health Plan",
+    "parent_org": "Baylor Scott & White Health",
+    "segment": "Provider-Sponsored / IDN",
+    "lines_of_business": [
+      "Medicare Advantage",
+      "Medicaid MCO",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://www.bswhealthplan.com/api",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Texas IDN health plan (Scott & White Health Plan + FirstCare Health Plans TX Medicaid STAR & Medicare Advantage; exiting TX ACA Marketplace Dec 31, 2026); uses Inovalon ONE Developer Portal for Patient Access API and publishes CMS-0057-F PA metrics."
+  },
+  {
+    "payer_id": "colorado-access",
+    "display_name": "Colorado Access",
+    "parent_org": "Colorado Access",
+    "segment": "Medicaid & Public MCO",
+    "lines_of_business": [
+      "Medicaid MCO"
+    ],
+    "developer_portal_url": "https://www.coaccess.com/providers/resources/um/",
+    "plannet_base_url": null,
+    "bulk_publish_url": null,
+    "smoke_query": null,
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Largest Colorado Medicaid/CHP+ regional entity (Health First Colorado RAE 3 & RAE 5 Behavioral Health PIHP and CHP+ HMO); publishes CMS-0057-F prior authorization metrics on coaccess.com with no public FHIR ePA developer portal discovered."
+  },
+  {
+    "payer_id": "university-of-utah-health-plans",
+    "display_name": "University of Utah Health Plans",
+    "parent_org": "University of Utah Health",
+    "segment": "Provider-Sponsored / IDN",
+    "lines_of_business": [
+      "Medicaid MCO",
+      "Medicare Advantage",
+      "ACA QHP",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://uhealthplan.utah.edu/interoperability/developers",
+    "plannet_base_url": "https://hearth.med.utah.edu:8446/uuhp",
+    "bulk_publish_url": null,
+    "smoke_query": "Practitioner?_count=2",
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Utah academic IDN health plan (Healthy U Medicaid MCO, Utah FFE QHP, and Medicare Advantage); uses Epic on FHIR for Patient Access and publishes Plan-Net Provider Directory endpoint at hearth.med.utah.edu:8446/uuhp (missing intermediate TLS chain on direct probe)."
+  },
+  {
+    "payer_id": "cdphp",
+    "display_name": "CDPHP",
+    "parent_org": "The Lifetime Healthcare Companies",
+    "segment": "Regional & Specialty",
+    "lines_of_business": [
+      "Medicare Advantage",
+      "Medicaid MCO",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://www.cdphp.com/interoperability/app-developers",
+    "plannet_base_url": "https://cdphpfhir.healthsparq.com/api/provider-fhir-service",
+    "bulk_publish_url": null,
+    "smoke_query": "Practitioner?_count=2",
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Capital District Physicians' Health Plan (NY; affiliated with The Lifetime Healthcare Companies / Excellus BCBS in late 2024 but operates a separate FHIR stack via HealthSparq Plan-Net public subject-token endpoint and 1upHealth formulary API)."
+  },
+  {
+    "payer_id": "security-health-plan",
+    "display_name": "Security Health Plan",
+    "parent_org": "Sanford Health",
+    "segment": "Provider-Sponsored / IDN",
+    "lines_of_business": [
+      "Medicare Advantage",
+      "Medicaid MCO",
+      "ACA QHP",
+      "Commercial"
+    ],
+    "developer_portal_url": "https://www.securityhealth.org/developer-third-party-application",
+    "plannet_base_url": "https://fhir.securityhealth.org/hspd/r4",
+    "bulk_publish_url": null,
+    "smoke_query": "Organization?name=Marshfield&_count=2",
+    "query_strategy": "chain",
+    "supports_include": false,
+    "bare_location_ids": false,
+    "accept_header": "application/fhir+json",
+    "metadata_format_param": null,
+    "pause_ms": 200,
+    "page_size": 50,
+    "serves_florida_testbed": false,
+    "access_notes": "Wisconsin IDN health plan (Marshfield Clinic Health System, merged into Sanford Health in Jan 2025; operates a separate InterSystems FHIR R4 Plan-Net endpoint at fhir.securityhealth.org/hspd/r4 requiring a filter param on search)."
   }
 ]

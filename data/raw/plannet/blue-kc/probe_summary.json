@@ -1,19 +1,18 @@
 {
   "payer_id": "blue-kc",
   "display_name": "Blue Cross and Blue Shield of Kansas City (Blue KC)",
-  "parent_org": "Highmark Inc. (Blue KC affiliation)",
+  "parent_org": "Highmark Health",
   "segment": "Blue Cross Blue Shield",
   "lines_of_business": [
     "ACA QHP",
-    "Medicare Advantage",
     "Commercial"
   ],
   "developer_portal_url": "https://data.bluekc.com/",
   "plannet_base_url": "https://bluekc.sapphirecareselect.com/fhir",
   "bulk_publish_url": null,
-  "probed_at_utc": "2026-12-13T23:03:52Z",
+  "probed_at_utc": "2026-12-13T23:35:41Z",
   "metadata_http_status": 200,
-  "metadata_latency_ms": 91,
+  "metadata_latency_ms": 123,
   "metadata_sha256": "5479367f7ecf3bd4e25fbc62df3f567016a9161c971f1b820b324588bbe0efec",
   "metadata_error": null,
   "valid_capability_statement": true,
@@ -45,10 +44,10 @@
   "bulk_publish_supported": false,
   "bulk_publish_evidence": "Not advertised in /metadata",
   "smoke_http_status": 200,
-  "smoke_latency_ms": 97,
+  "smoke_latency_ms": 128,
   "smoke_bundle_entries": 2,
   "smoke_bundle_total": 25624,
-  "smoke_sha256": "f9b3b8b2992f7fac92dc6c9ddef2288d5416d32841b59801bb820ba17b6f1ad3",
+  "smoke_sha256": "7eac64730162ea02d67c6cd228ed4860288951f407a6a16b8be554d7f73e5cd8",
   "smoke_error": null,
   "live_resource_checks": {
     "Location": 200,
@@ -60,5 +59,5 @@
   "access_posture": "A3",
   "access_posture_label": "Open Anonymous (FHIR R4 + Pagination)",
   "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1, 6/8 Plan-Net resources) + live HTTP 200 Bundles (working).",
-  "access_notes": "Public unauthenticated Zelis/Sapphire FHIR R4 Plan-Net endpoint. Affiliated with Highmark Inc. (closed Mar 31, 2026) while maintaining local Blue KC brand and separate developer portal."
+  "access_notes": "Public unauthenticated Zelis/Sapphire FHIR R4 Plan-Net endpoint. Affiliated with Highmark Inc. (closed Mar 31, 2026) while maintaining local Blue KC brand and separate developer portal. Exited Medicare Advantage in 2025; CMS-0057-F scope is MO/KS FFE QHP (Highmark Inc. affiliation)."
 }

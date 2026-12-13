@@ -4,16 +4,15 @@
   "parent_org": "St. Luke's Health System",
   "segment": "Provider-Sponsored / IDN",
   "lines_of_business": [
-    "ACA QHP",
     "Medicare Advantage",
     "Commercial"
   ],
   "developer_portal_url": "https://developer.stlukeshealthplan.org/",
   "plannet_base_url": "https://developer.stlukeshealthplan.org/api/FHIR",
   "bulk_publish_url": "https://developer.stlukeshealthplan.org/swagger",
-  "probed_at_utc": "2026-12-13T23:03:50Z",
+  "probed_at_utc": "2026-12-13T23:35:39Z",
   "metadata_http_status": 200,
-  "metadata_latency_ms": 664,
+  "metadata_latency_ms": 535,
   "metadata_sha256": "4077cf31b43c3d6f7fb625c926d736134268c6af1c961151cc1ead0e58573224",
   "metadata_error": null,
   "valid_capability_statement": true,
@@ -45,15 +44,15 @@
   "bulk_publish_supported": true,
   "bulk_publish_evidence": "Documented BulkPublish API spec: https://developer.stlukeshealthplan.org/swagger",
   "smoke_http_status": 502,
-  "smoke_latency_ms": 11624,
+  "smoke_latency_ms": 9830,
   "smoke_bundle_entries": 0,
   "smoke_bundle_total": null,
-  "smoke_sha256": "44189be3ffc3f1e74ec8a1e61ddd095b2eb34ab86817df49a25f7583d6c45ca9",
+  "smoke_sha256": "2073c6e7c31dfa3f19d582574f2bbea1041a60e822b2ccdd75be42f94afaff53",
   "smoke_error": null,
   "live_resource_checks": {},
   "pagination_status": "not_applicable",
   "access_posture": "A1",
   "access_posture_label": "Public /metadata Only (Search HTTP 502)",
   "posture_reason": "/metadata HTTP 200 (FHIR 4.0.1), while unauthenticated search returned HTTP 502.",
-  "access_notes": "Public FHIR R4 /metadata (7 Plan-Net resources) plus explicit CMS-4208-F2 /api/FHIR/BulkPublish/Public/{bulkPublishId} manifest endpoints in OpenAPI 3.1 spec."
+  "access_notes": "Public FHIR R4 /metadata (7 Plan-Net resources) plus explicit CMS-4208-F2 /api/FHIR/BulkPublish/Public/{bulkPublishId} manifest endpoints in OpenAPI 3.1 spec. Launching Medicare Advantage (St. Luke's Advantage Rx) for 2027; Idaho Marketplace is an SBE."
 }
