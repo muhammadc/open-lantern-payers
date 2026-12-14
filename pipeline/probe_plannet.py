@@ -250,9 +250,9 @@ async def probe_single_payer(client: httpx.AsyncClient, payer: PayerConfig) -> d
             "smoke_error": "Skipped (no public base URL)",
             "live_resource_checks": {},
             "pagination_status": "not_applicable",
-            "access_posture": "A0",
-            "access_posture_label": "Portal / Registration Gated",
-            "posture_reason": payer.access_notes,
+            "access_posture": "U",
+            "access_posture_label": "Not Cataloged",
+            "posture_reason": "Plan-Net FHIR base URL not yet cataloged by Open Lantern.",
             "access_notes": payer.access_notes,
         }
         write_artifact_with_meta(
@@ -262,7 +262,7 @@ async def probe_single_payer(client: httpx.AsyncClient, payer: PayerConfig) -> d
             http_status=None,
             latency_ms=0,
             content_type="application/json",
-            notes="Portal-documented registration/API-key gate",
+            notes="Plan-Net base URL not yet cataloged",
         )
         return record
 

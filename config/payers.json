@@ -2194,18 +2194,18 @@
       "Commercial"
     ],
     "developer_portal_url": "https://www.bcbsri.com/developers",
-    "plannet_base_url": null,
+    "plannet_base_url": "https://transmitapi.goperspecta.com/v2/bcbsri",
     "bulk_publish_url": null,
-    "smoke_query": null,
+    "smoke_query": "/Location?address-postalcode=02903&_count=2",
     "query_strategy": "chain",
-    "supports_include": false,
+    "supports_include": true,
     "bare_location_ids": false,
     "accept_header": "application/fhir+json",
     "metadata_format_param": null,
     "pause_ms": 200,
-    "page_size": 50,
+    "page_size": 25,
     "serves_florida_testbed": false,
-    "access_notes": "Publishes public CMS-0057-F Provider/EHR Onboarding Guide & Technical Specifications (interop.bcbsri.com) covering Provider Access, CRD, DTR, PAS, and Payer-to-Payer APIs; FHIR sandbox/production base URLs require portal onboarding."
+    "access_notes": "Public Da Vinci PDex Plan-Net STU 1.2 provider directory hosted via Perspecta (https://transmitapi.goperspecta.com/v2/bcbsri, per BCBSRI_FHIR_Technical_Documentation_v2.2.pdf). Separate OAuth 2.0 CMS-0057-F Provider Access & ePA FHIR API documented at interop.bcbsri.com (production https://apix.bcbsri.com/providers/fhir; sandbox https://uat.apix.bcbsri.com/providers/fhir)."
   },
   {
     "payer_id": "blue-kc",
