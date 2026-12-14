@@ -36,8 +36,8 @@ UNIVERSE_PARQUET_WEB_PATH = WEB_EXPORTS_DIR / "cms_0057_payer_universe.parquet"
 SCORECARD_RUBRIC = [
     {"id": "epa_portal", "cat": "CMS-0057-F", "label": "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", "max_pts": 35},
     {"id": "epa_external", "cat": "CMS-0057-F", "label": "Live Hub / EHR / Early Adopter Execution", "max_pts": 25},
-    {"id": "fhir_live", "cat": "FHIR API", "label": "Live Public FHIR API (/metadata & Open Search)", "max_pts": 25},
-    {"id": "dev_smart", "cat": "Dev & Auth", "label": "SMART-on-FHIR & Developer Portal Discovery", "max_pts": 15},
+    {"id": "fhir_live", "cat": "FHIR API", "label": "Live Public FHIR API (/metadata & Open Search)", "max_pts": 30},
+    {"id": "dev_smart", "cat": "Dev & Auth", "label": "Developer Portal & Registration Discovery", "max_pts": 10},
 ]
 
 
@@ -46,7 +46,11 @@ def _score_org(
     deep: dict[str, Any] | None,
     probe: dict[str, Any] | None,
 ) -> dict[str, Any]:
-    """Compute transparent, deterministic 0-100 Open Lantern Readiness Score & 4-criterion 3-state checklist."""
+    """Compute transparent, deterministic 0-100 Open Lantern Readiness Score & 4-criterion 3-state checklist.
+
+    Note: Plan-Net `/.well-known/smart-configuration` is kept as unscored telemetry only (0 pts),
+    because Plan-Net Provider Directory APIs are unauthenticated by CMS rule and do not require OAuth/SMART.
+    """
     checks: list[str] = []  # 'P' (pass), 'H' (partial/half), 'U' (undisclosed/fail)
     score = 0
 
@@ -78,15 +82,20 @@ def _score_org(
         else None
     )
     sw_name = (deep.get("software_name") if deep else None) or (probe.get("software_name") if probe else None)
+    # SMART-on-FHIR discovery is retained as unscored telemetry (0 pts in open_lantern_score)
     smart_valid = bool(probe and probe.get("smart_valid"))
+    sma_smart_valid = bool(probe and probe.get("probe_kind") == "cms_sma_medicaid" and probe.get("smart_valid"))
     qhp_valid = bool(probe and probe.get("qhp_valid_json"))
     posture = deep.get("access_posture") if deep else None
-    portal_url = (
+    dedicated_portal_url = (
         (deep.get("developer_portal_url") if deep else None)
         or o.get("sma_registration_url")
-        or o.get("agency_url")
+    )
+    fallback_portal_url = (
+        o.get("agency_url")
         or ((o.get("qhp_mr_urls") or [None])[0])
     )
+    portal_url = dedicated_portal_url or fallback_portal_url
 
     # 1. epa_portal (35 pts): Public Portal FHIR ePA Specs (CRD / DTR / PAS)
     epa_tier = (deep.get("epa_depth") or {}).get("disclosure_tier") if deep else None
@@ -115,24 +124,22 @@ def _score_org(
     else:
         checks.append("U")
 
-    # 3. fhir_live (25 pts): Live Public FHIR API (/metadata & Open Search)
+    # 3. fhir_live (30 pts): Live Public FHIR API (/metadata & Open Search)
     if valid_cap and (posture in ("A3", "A2") or (probe and probe.get("valid_capability_statement"))):
         checks.append("P")
-        score += 25
+        score += 30
     elif valid_cap or posture == "A2" or qhp_valid or http_status == 200:
         checks.append("H")
-        score += 15
+        score += 20
     else:
         checks.append("U")
 
-    # 4. dev_smart (15 pts): SMART-on-FHIR & Developer Portal Discovery
-    if smart_valid and portal_url:
+    # 4. dev_smart (10 pts): Developer Portal & Registration Discovery
+    # Plan-Net SMART-on-FHIR is intentionally unscored (0 pts) since Plan-Net is unauthenticated by CMS rule.
+    if dedicated_portal_url:
         checks.append("P")
-        score += 15
-    elif smart_valid:
-        checks.append("H")
         score += 10
-    elif portal_url:
+    elif fallback_portal_url:
         checks.append("H")
         score += 5
     else:
@@ -143,7 +150,7 @@ def _score_org(
         status = "verified_fhir"
     elif o.get("live_ehr_signal") or o.get("availity_prior_auth") or o.get("onyx_prior_auth") or o.get("cms_early_adopter"):
         status = "hub_signal"
-    elif posture == "A1" or smart_valid or qhp_valid:
+    elif posture == "A1" or sma_smart_valid or qhp_valid:
         status = "metadata_qhp"
     elif deep is not None or (probe and probe.get("probe_kind") == "cms_sma_medicaid"):
         status = "portal_gated"
@@ -152,6 +159,7 @@ def _score_org(
 
     fhir_url = (
         (deep.get("plannet_base_url") if deep else None)
+        or (probe.get("endpoint_url") if probe and probe.get("probe_kind") == "cms_sma_medicaid" else None)
         or o.get("sma_provider_dir_url")
         or o.get("sma_capability_url")
         or o.get("sma_patient_access_url")
@@ -251,10 +259,14 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
 
     # Load live universe probes (SMART + CMS SMA Medicaid + QHP MR URLs)
     uni_probes_by_org: dict[str, dict[str, Any]] = {}
+    uni_probes_by_pid: dict[str, dict[str, Any]] = {}
     uni_probes_summary: dict[str, Any] = {}
     if UNIVERSE_PROBES_PATH.exists():
         up_doc = json.loads(UNIVERSE_PROBES_PATH.read_text(encoding="utf-8"))
         uni_probes_by_org = up_doc.get("probes_by_org") or {}
+        uni_probes_by_pid = {
+            rec["payer_id"]: rec for rec in uni_probes_by_org.values() if rec.get("payer_id")
+        }
         uni_probes_summary = up_doc.get("summary") or {}
 
     deep_by_pid = {p.get("payer_id"): p for p in dataset.get("payers", [])}
@@ -268,9 +280,9 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         compact_orgs = []
         status_counts: dict[str, int] = {}
         for o in orgs:
-            mpid = o.get("matched_payer_id")
+            mpid = o.get("payer_id") or o.get("matched_payer_id")
             deep = deep_by_pid.get(mpid) if mpid else None
-            probe = uni_probes_by_org.get(o["org_id"])
+            probe = uni_probes_by_org.get(o["org_id"]) or (uni_probes_by_pid.get(mpid) if mpid else None)
             sc = _score_org(o, deep, probe)
             status_counts[sc["status"]] = status_counts.get(sc["status"], 0) + 1
             if mpid:
@@ -326,6 +338,40 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         }
         dataset["payer_universe"] = compact_orgs
 
+    # Build-time join integrity assertions: 116/116 deep-audited payer_id values must join with zero drops
+    expected_pids = {p.get("payer_id") for p in dataset.get("payers", []) if p.get("payer_id")}
+    if UNIVERSE_JSON_PATH.exists():
+        missing_uni = expected_pids - set(universe_by_payer.keys())
+        if missing_uni:
+            raise RuntimeError(
+                f"Join drop between deep-audited payers and cms_0057_payer_universe.json: "
+                f"{len(missing_uni)} missing payer_id(s): {sorted(missing_uni)}"
+            )
+    if UNIVERSE_PROBES_PATH.exists():
+        missing_probes = expected_pids - set(uni_probes_by_pid.keys())
+        if missing_probes:
+            raise RuntimeError(
+                f"Join drop between deep-audited payers and universe_fhir_probes.json: "
+                f"{len(missing_probes)} missing payer_id(s): {sorted(missing_probes)}"
+            )
+    if UNIVERSE_PARQUET_WEB_PATH.exists():
+        import duckdb
+
+        con = duckdb.connect(":memory:")
+        pq_pids = {
+            row[0]
+            for row in con.execute(
+                f"SELECT payer_id FROM read_parquet('{UNIVERSE_PARQUET_WEB_PATH.as_posix()}') WHERE payer_id IS NOT NULL"
+            ).fetchall()
+        }
+        con.close()
+        missing_pq = expected_pids - pq_pids
+        if missing_pq:
+            raise RuntimeError(
+                f"Join drop between deep-audited payers and cms_0057_payer_universe.parquet: "
+                f"{len(missing_pq)} missing payer_id(s): {sorted(missing_pq)}"
+            )
+
     # 3. Enrich every deep-audited payer entry with hubs + enrollment + scorecard + external signals
     for p in dataset.get("payers", []):
         pid = p.get("payer_id")
@@ -338,6 +384,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             p["operational_status"] = sc["status"]
             p["smart_config_valid"] = sc["smart"]
         if u:
+            p["org_id"] = u.get("org_id")
             p["regulated_enrollment"] = u.get("regulated_enrollment", 0)
             p["enrollment_basis"] = u.get("enrollment_basis", "MA + Medicaid MCO")
             p["ma_enrollment"] = u.get("ma_enrollment", 0)
@@ -366,6 +413,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             old_csv.unlink(missing_ok=True)
     csv_cols = [
         "payer_id",
+        "org_id",
         "display_name",
         "parent_org",
         "segment",
@@ -400,6 +448,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             writer.writerow(
                 {
                     "payer_id": p.get("payer_id"),
+                    "org_id": p.get("org_id") or p.get("payer_id"),
                     "display_name": p.get("display_name"),
                     "parent_org": p.get("parent_org"),
                     "segment": p.get("segment"),
@@ -464,7 +513,11 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                 "filename": "universe_fhir_probes.json",
                 "path": "data/exports/universe_fhir_probes.json",
                 "format": "JSON",
-                "rows": int(uni_probes_summary.get("total_orgs_probed") or 0),
+                "rows": int(
+                    uni_probes_summary.get("total_orgs_evaluated")
+                    or uni_probes_summary.get("total_orgs_probed")
+                    or 0
+                ),
                 "size_kb": round(probes_web_path.stat().st_size / 1024.0, 1),
             }
         )
@@ -496,6 +549,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         DATA_DIR / "raw" / "registry" / "cms_ma_enrollment_by_contract.zip.meta.json",
         DATA_DIR / "raw" / "registry" / "medicaid_mco_enrollment_table4.csv.meta.json",
         DATA_DIR / "raw" / "registry" / "cms_py2027_qhp_mr_puf.xlsx.meta.json",
+        DATA_DIR / "raw" / "registry" / "cms_py2027_plan_attributes_puf.zip.meta.json",
         DATA_DIR / "raw" / "registry" / "cms_sma_endpoint_directory.csv.meta.json",
     ]
     prov: list[dict[str, Any]] = []

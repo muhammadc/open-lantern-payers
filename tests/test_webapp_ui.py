@@ -66,11 +66,11 @@ def run_ui_verification() -> None:
             bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert bg_light == "rgb(250, 250, 250)", f"Expected #FAFAFA light canvas, got {bg_light}"
 
-            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (29/100)
+            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (27/116)
             kpi_count = page.locator("#hero-kpi-strip .kpi-card-btn").count()
             assert kpi_count == 4, f"Expected 4 clickable hero KPI cards, got {kpi_count}"
             hub_kpi = page.locator("#hero-kpi-strip [data-kpi-id='hub-announced'] .kpi-value").inner_text()
-            assert hub_kpi == "29/100", f"Expected 29/100 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
+            assert hub_kpi == "27/116", f"Expected 27/116 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
 
             # Assert Market Lookup map sits directly under Regulatory Timeline (and above Telemetry Snapshot)
             section_order = page.evaluate(
@@ -110,7 +110,7 @@ def run_ui_verification() -> None:
             # Assert clickable KPI stat cards drill straight into filtered All Payers view
             page.click("#hero-kpi-strip [data-kpi-id='fhir-docs']")
             page.wait_for_timeout(120)
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 2, "Expected 2 filtered FHIR ePA Docs payers"
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 3, "Expected 3 filtered FHIR ePA Docs payers"
             page.click("#tab-readiness")
             page.wait_for_timeout(100)
             page.click("#hero-kpi-strip [data-kpi-id='open-plannet']")
@@ -227,8 +227,8 @@ def run_ui_verification() -> None:
             assert page.locator("#us-geo-map [data-state='NJ'].selected").count() == 1, "Expected NJ selected by default"
             assert page.locator("#find-state-select").input_value() == "NJ", "Expected state dropdown set to NJ"
             nj_text = page.locator("#state-results-wrap").inner_text()
-            assert "Horizon Blue Cross Blue Shield of New Jersey" in nj_text and "10 Payers in New Jersey (NJ)" in nj_text
-            assert page.locator("#state-results-tbody .score-num").count() == 10, "Expected Score column on Market Lookup state table"
+            assert "Horizon Blue Cross Blue Shield of New Jersey" in nj_text and "9 Payers in New Jersey (NJ)" in nj_text
+            assert page.locator("#state-results-tbody .score-num").count() == 9, "Expected Score column on Market Lookup state table"
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01d_default_nj.png"), full_page=False)
 
             # Clicking Horizon BCBS NJ opens drawer with Live Intermediary Hub card (Availity) & regulated enrollment
@@ -240,7 +240,7 @@ def run_ui_verification() -> None:
             assert page.locator("#drawer-score-card").is_visible(), "Expected score bar card in payer drawer"
             assert page.locator("#payer-drawer .live-hub-card").count() == 1
             drawer_txt = page.locator("#drawer-body").inner_text()
-            assert "https://api.availity.com" in drawer_txt and "908,221" in drawer_txt and "/100" in drawer_txt
+            assert "https://api.availity.com" in drawer_txt and "879,632" in drawer_txt and "/100" in drawer_txt
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01e_horizon_drawer.png"), full_page=False)
             page.click("#drawer-close")
             page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
@@ -299,7 +299,7 @@ def run_ui_verification() -> None:
             page.click("#drawer-explain-score-btn")
             page.wait_for_selector("#drawer-score-breakdown:not([hidden])")
             bd_text = page.locator("#drawer-score-breakdown").inner_text()
-            assert "18/25 pts" in bd_text and "5/15 pts" in bd_text and "23/100" in bd_text, f"Unexpected Horizon breakdown: {bd_text}"
+            assert "18/25 pts" in bd_text and "10/10 pts" in bd_text and "28/100" in bd_text, f"Unexpected Horizon breakdown: {bd_text}"
             page.click("#drawer-score-breakdown [data-explain-score]")
             page.wait_for_selector("#modal-backdrop:not([hidden])")
             page.keyboard.press("Escape")
@@ -351,11 +351,11 @@ def run_ui_verification() -> None:
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02_all_payers.png"), full_page=False)
 
-            # Test View 2B: Full CMS-0057-F Universe (438 orgs + 1,700+ plan aliases), 100-pt scorecard & Report Card drawer
+            # Test View 2B: Full CMS-0057-F Universe (430 orgs + 1,700+ plan aliases), 100-pt scorecard & Report Card drawer
             page.click("#btn-scope-universe")
             page.wait_for_timeout(180)
             assert page.locator("#universe-tbody tr.clickable").count() == 50, "Expected 50 rows on page 1"
-            assert "438" in page.locator("#universe-result-count").inner_text()
+            assert "430" in page.locator("#universe-result-count").inner_text()
             assert page.locator("#btn-export-universe-csv").is_visible(), "Expected Export Filtered CSV button"
             first_score_txt = page.locator("#universe-tbody tr.clickable .score-num").first.inner_text()
             assert int(first_score_txt.split("/")[0]) >= 75, f"Expected highest-scored org first (>=75), got {first_score_txt}"
@@ -424,10 +424,13 @@ def run_ui_verification() -> None:
 
             page.locator("#research-methodology-drawer summary").click()
             assert page.locator("#scorecard-rubric-tbody tr").count() == 5, "Expected 4 criteria + total row"
+            rubric_txt = page.locator("#scorecard-rubric-tbody").inner_text()
+            assert "30 pts" in rubric_txt and "10 pts" in rubric_txt and "unscored telemetry" in rubric_txt.lower()
             assert page.locator("#methodology-pipeline .pipeline-step-card").count() == 5, "Expected 5 automated search pipeline steps"
             assert page.locator("#methodology-pipeline a[href*='confluence.hl7.org/pages/viewpage.action?pageId=161057767']").count() == 1
             meth_txt = page.locator("#methodology-pipeline").inner_text()
             assert "not used" in meth_txt.lower() and "requires a login" in meth_txt.lower()
+            assert "OpenLanternForPayers/0.1" in meth_txt and "DNS failures" in meth_txt
             page.locator("#methodology-pipeline").scroll_into_view_if_needed()
             page.wait_for_timeout(120)
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03c_methodology_pipeline.png"), full_page=False)

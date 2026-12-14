@@ -59,6 +59,7 @@ MEDICAID_MCO_FALLBACK_CSV = (
 )
 
 CMS_QHP_MR_PUF_URL = "https://data.healthcare.gov/datafile/py2027/machine_readable_PUF.xlsx"
+CMS_QHP_PLAN_ATTRS_PUF_URL = "https://download.cms.gov/marketplace-puf/2027/plan-attributes-puf.zip"
 CMS_SMA_DIRECTORY_URL = "https://raw.githubusercontent.com/CMSgov/SMA-Endpoint-Directory/main/SMAEndpointDirectory.csv"
 
 STATE_NAME_TO_ABBR: dict[str, str] = {
@@ -105,7 +106,7 @@ LIVE_EHR_SIGNALS: dict[str, str] = {
 # BCBS Vermont, Blue KC, Independent Health, Geisinger, Fallon) receive their own enrollment without colliding.
 SUBSIDIARY_OVERRIDE_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bhealthspring\b", "healthspring", "HealthSpring (HCSC Medicare)", "healthspring"),
-    (r"\bamerihealth\s+caritas|\bkeystone\s+first|\bperformcare\b|\bfirst\s+choice\s+(?:by\s+select\s+health|vip\s+care)|\bvista\s+health\s+plan", "amerihealth-caritas", "AmeriHealth Caritas", "amerihealth-caritas"),
+    (r"\bamerihealth\s+caritas|\bkeystone\s+first|\bperformcare\b|\bfirst\s+choice\s+(?:by\s+select\s+health|vip\s+care|next)|\bvista\s+health\s+plan", "amerihealth-caritas", "AmeriHealth Caritas", "amerihealth-caritas"),
     (r"\btriple[-\s]*s\b", "triple-s-pr", "Triple-S Salud (BCBS Puerto Rico — GuideWell)", "triple-s-pr"),
     (r"\bwellmark\b", "wellmark-bcbs", "Wellmark Inc. (BCBS IA/SD)", "wellmark-bcbs"),
     (r"\bblue\s+cross.*vermont|\bbcbs\s+vermont|\bvermont\s+blue\s+advantage", "bcbs-vermont", "Blue Cross and Blue Shield of Vermont", None),
@@ -135,18 +136,18 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bguidewell\b|\bflorida\s+blue|\bblue\s+cross.*florida", "guidewell-florida-blue", "GuideWell Mutual Holding Corp. (Florida Blue)", "florida-blue"),
     (r"\bhighmark\b", "highmark-health", "Highmark Health (BCBS PA/DE/WV/NY)", "highmark"),
     (r"\bindependence\s+health\s+group|\bindependence\s+blue\s+cross|\bkeystone\s+health\s+plan\s+east", "independence-health-group", "Independence Health Group (IBX)", "ibx"),
-    (r"\bblue\s+cross.*michigan|\bbcbs\s+michigan|\bbcbsm\b", "bcbs-michigan", "Blue Cross Blue Shield of Michigan", "bcbs-mi"),
+    (r"\bblue\s+cross.*michigan|\bblue\s+care\s+network\s+of\s+michigan|\bbcbs\s+michigan|\bbcbsm\b", "bcbs-michigan", "Blue Cross Blue Shield of Michigan", "bcbs-mi"),
     (r"\bhorizon\s+healthcare|\bhorizon\s+blue|\bbcbs\s+new\s+jersey", "horizon-bcbs-of-new-jersey", "Horizon Blue Cross Blue Shield of New Jersey", "horizon-bcbsnj"),
     (r"\bcalifornia\s+physicians|\bblue\s+shield\s+of\s+california", "blue-shield-of-california", "California Physicians' Service (Blue Shield of CA)", "blue-shield-ca"),
     (r"\bcarefirst\b", "carefirst", "CareFirst Inc. (BCBS MD/DC/VA)", "carefirst"),
     (r"\bcaresource\b", "caresource", "CareSource Management Group", "caresource"),
     (r"\bupmc\b|\buniversity\s+of\s+pittsburgh\s+medical", "upmc-health-plan", "UPMC Health Plan", "upmc-health-plan"),
-    (r"\bblue\s+cross.*north\s+carolina|\bbcbs\s*nc\b|\bblue\s+cross\s+nc", "bcbs-north-carolina", "Blue Cross and Blue Shield of North Carolina", "bcbs-nc"),
+    (r"\bblue\s+cross.*(?:north\s+carolina|\bnc\b)|\bbcbs\s*nc\b|\bblue\s+cross\s+nc", "bcbs-north-carolina", "Blue Cross and Blue Shield of North Carolina", "bcbs-nc"),
     (r"\bblue\s+cross.*minnesota|\bblue\s+cross\s+blue\s+shield\s+mn\b|\bblue\s+plus\b|\bstella\s+health|\bbcbs\s+minnesota|\baware\s+integrated", "bcbs-minnesota", "Blue Cross and Blue Shield of Minnesota (Stella Health)", "bcbs-mn"),
     (r"\bblue\s+cross.*massachusetts|\bbcbs\s+massachusetts", "bcbs-massachusetts", "Blue Cross Blue Shield of Massachusetts", "bcbs-ma"),
     (r"\bblue\s+cross.*alabama|\bbcbs\s+alabama", "bcbs-alabama", "Blue Cross and Blue Shield of Alabama", "bcbs-al"),
     (r"\bblue\s*cross.*tennessee|\bbcbs\s+tennessee|\bbluecare\s+tennessee|\bvolunteer\s+state\s+health\s+plan", "bcbs-tennessee", "BlueCross BlueShield of Tennessee", "bcbs-tn"),
-    (r"\bblue\s*cross.*south\s+carolina|\bbcbs\s+south\s+carolina|\bbluechoice\s+healthplan", "bcbs-south-carolina", "BlueCross BlueShield of South Carolina", "bcbs-sc"),
+    (r"\bblue\s*cross.*south\s+carolina|\bbcbs\s+south\s+carolina|\bbluechoice\s+healthplan|\binstil\s+health\b", "bcbs-south-carolina", "BlueCross BlueShield of South Carolina", "bcbs-sc"),
     (r"\bblue\s+cross.*louisiana|\blouisiana\s+blue|\bhmo\s+louisiana", "bcbs-louisiana", "Blue Cross and Blue Shield of Louisiana (Louisiana Blue)", "bcbs-la"),
     (r"\bblue\s+cross.*arizona|\baz\s+blue|\bbcbs\s+arizona", "bcbs-arizona", "Blue Cross Blue Shield of Arizona (AZ Blue)", "bcbs-az"),
     (r"\bcapital\s+blue\s*cross", "capital-blue-cross", "Capital Blue Cross", "capital-bc"),
@@ -176,7 +177,7 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bhawaii\s+medical\s+service|\bhmsa\b", "hmsa-bcbs-hawaii", "Hawaii Medical Service Association (HMSA)", "hmsa-bcbs-hawaii"),
     # UCare MN Medicaid & ACA books acquired by Medica (Oct 2026 / Jan 2027)
     (r"\bmedica\s+(?:holding|health|insurance)|\bmedica\b(?!\s+healthcare\s+plans)|\bucare\b", "medica-health-plans", "Medica Health Plans", "medica-health-plans"),
-    (r"\bcommunity\s+first\s+health\s+plans", "community-first-health-plans", "Community First Health Plans", "community-first-health-plans"),
+    (r"\bcommunity\s+first\s+health\s+plans|^community\s+first$", "community-first-health-plans", "Community First Health Plans", "community-first-health-plans"),
     (r"\bflorida\s+health\s+care\s+plan", "florida-health-care-plans", "Florida Health Care Plans", None),
     (r"\btrillium\s+health\s+resources", "trillium-health-resources", "Trillium Health Resources", "trillium-health-resources"),
     (r"\balliance\s+(?:health|behavioral\s+healthcare)", "alliance-health", "Alliance Health", "alliance-health"),
@@ -188,7 +189,7 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bclover\s+health", "clover-health", "Clover Health", "clover-health"),
     (r"\bzing\s+health", "zing-health", "Zing Health", None),
     (r"\bmutual\s+of\s+omaha", "mutual-of-omaha", "Mutual of Omaha", None),
-    (r"\bmedical\s+mutual(?:\s+of\s+ohio)?|\bparamount\s+(?:advantage|care|health|insurance)", "medical-mutual-of-ohio", "Medical Mutual of Ohio", "medical-mutual-of-ohio"),
+    (r"\bmedical\s+mutual(?:\s+of\s+ohio)?|\bmedmutual\b|\bparamount\s+(?:advantage|care|health|insurance)", "medical-mutual-of-ohio", "Medical Mutual of Ohio", "medical-mutual-of-ohio"),
     (r"\bsentara\b|\boptima\s+health", "sentara-health-plans", "Sentara Health Plans", "sentara-health-plans"),
     (r"\bsutter\s+health|\bsutter\s+valley\s+hospitals", "sutter-health-plan", "Sutter Health Plan", None),
     (r"\bsharp\s+health", "sharp-health-plan", "Sharp Health Plan", "sharp-health-plan"),
@@ -213,7 +214,7 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bpresbyterian\s+health", "presbyterian-nm", "Presbyterian Healthcare Services", "presbyterian-nm"),
     (r"\bbanner\s+(?:–\s*)?university\s+family\s+care", "banner-university-family-care", "Banner – University Family Care", "banner-university-family-care"),
     (r"\bbanner\s+health", "banner-health", "Banner Health Plans", None),
-    (r"\bquartz\s+health", "quartz-health", "Quartz Health Solutions", "quartz-health"),
+    (r"\bquartz\s+health|^quartz$", "quartz-health", "Quartz Health Solutions", "quartz-health"),
     (r"\bdean\s+health|\bssm\s+health|\bwellfirst", "ssm-dean-health", "SSM Health / Dean Health Plan", None),
     (r"\bmercycare\b", "mercycare-health", "MercyCare Health Plans", None),
     (r"\bsanford\s+health(?:\s+plan)?", "sanford-health-plan", "Sanford Health Plan", "sanford-health-plan"),
@@ -222,7 +223,7 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bwellsense\b|\bboston\s+medical\s+center\s+health", "wellsense-health-plan", "WellSense Health Plan (BMCHP)", "wellsense-health-plan"),
     (r"\bneighborhood\s+health\s+plan\s+of\s+rhode\s+island", "nhpri", "Neighborhood Health Plan of Rhode Island", "nhpri"),
     (r"\bcommonwealth\s+care\s+alliance", "commonwealth-care-alliance", "Commonwealth Care Alliance (CCA)", "commonwealth-care-alliance"),
-    (r"\bhealthfirst\s+health\s+plans|\bhealth\s+first\s+health\s+plans", "health-first-fl", "Health First Health Plans (FL)", None),
+    (r"\bhealthfirst\s+health\s+plans|\bhealth\s+first\s+(?:health|commercial)\s+plans", "health-first-fl", "Health First Health Plans (FL)", None),
     (r"\bcapital\s+health\s+plan", "capital-health-plan-fl", "Capital Health Plan (FL)", None),
     (r"\bavmed\b", "avmed", "AvMed Health Plans", None),
     (r"\bcommunity\s+health\s+plan\s+of\s+washington|\bcommunity\s+health\s+network\s+of\s+washington", "chpw", "Community Health Plan of Washington", "chpw"),
@@ -276,7 +277,7 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bprominence\s+health", "prominence-health", "Prominence Health Plan", None),
     (r"\bmountain\s+health\s+co-?op", "mountain-health-coop", "Mountain Health CO-OP", None),
     (r"\bcommon\s+ground\s+healthcare", "common-ground-hc", "Common Ground Healthcare Cooperative", None),
-    (r"\bgroup\s+health\s+cooperative\s+of\s+south\s+central\s+wisconsin", "ghc-scw", "Group Health Cooperative of South Central Wisconsin", None),
+    (r"\bgroup\s+health\s+cooperative[-\s]+(?:of\s+south\s+central\s+wisconsin|scw)\b", "ghc-scw", "Group Health Cooperative of South Central Wisconsin", None),
     (r"\bchorus\s+community\s+health", "chorus-community-hp", "Chorus Community Health Plans", None),
     (r"\bmhs\s+health\s+wisconsin", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
     (r"\bmy\s+choice\s+wisconsin", "molina-healthcare", "Molina Healthcare Inc.", "molina"),
@@ -286,6 +287,15 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bcobalt\b", "cobalt-health", "Cobalt", None),
     (r"\bemergient\b", "emergient", "Emergient", None),
     (r"\bhealth\s+management\s+administrators", "health-management-administrators", "Health Management Administrators", None),
+    # Regional QHP / MA issuers resolved via legal issuer name (preventing CDN/hostname misnaming)
+    (r"\bimperial\s+(?:health\s+plan|insurance\s+companies|health\s+holdings)\b", "imperial-health-plan", "Imperial Health Plan / Imperial Insurance Companies", None),
+    (r"\bantidote\s+health\b", "antidote-health", "Antidote Health", None),
+    (r"\baspirus\b", "aspirus-health-plan", "Aspirus Health Plan", None),
+    (r"\bpeak\s+health\b|\bwest\s+virginia\s+united\s+health\s+system\b", "peak-health", "Peak Health (WVU Medicine)", None),
+    (r"\bcommunitycare\b|\bst\.?\s*francis\s+health\s+system.*st\.?\s*john", "communitycare-ok", "CommunityCare (OK)", None),
+    (r"\balliant\s+health\s+plans\b", "alliant-health-plans", "Alliant Health Plans", None),
+    (r"^harbor\s+health$", "harbor-health-tx", "Harbor Health", None),
+    (r"^22\s+health$", "22-health", "22 Health (FL)", None),
 ]
 
 COMPILED_SUBSIDIARY_RULES = [
@@ -414,6 +424,7 @@ def _ensure_org(
             "sma_provider_dir_url": None,
             "sma_capability_url": None,
             "sma_patient_access_url": None,
+            "sma_patient_access_capability_url": None,
             "sma_registration_url": None,
             "plan_aliases": set(),
             "availity_hub": None,
@@ -447,11 +458,42 @@ def _extract_first_https(raw: str) -> str | None:
     return u
 
 
+def _load_qhp_plan_attributes_lookup(puf_zip_path: Path) -> dict[tuple[str, str], dict[str, Any]]:
+    """Map (StateCode, IssuerId) -> {issuer_name, dental_only} from CMS PY2027 Plan Attributes PUF."""
+    lookup: dict[tuple[str, str], dict[str, Any]] = {}
+    if not puf_zip_path.exists():
+        return lookup
+    with zipfile.ZipFile(puf_zip_path, "r") as zf:
+        csv_names = [n for n in zf.namelist() if n.lower().endswith(".csv") and not n.startswith("__MACOSX")]
+        if not csv_names:
+            return lookup
+        with zf.open(csv_names[0]) as raw_f:
+            reader = csv.DictReader(io.TextIOWrapper(raw_f, encoding="utf-8-sig", errors="replace"))
+            for row in reader:
+                st = (row.get("StateCode") or "").strip().upper()
+                iid = (row.get("IssuerId") or "").strip()
+                name = (row.get("IssuerMarketPlaceMarketingName") or "").strip()
+                dental = (row.get("DentalOnlyPlan") or "").strip().lower()
+                if not st or not iid:
+                    continue
+                key = (st, iid)
+                cur = lookup.get(key)
+                if cur is None:
+                    lookup[key] = {"issuer_name": name, "dental_vals": {dental}}
+                else:
+                    if not cur["issuer_name"] and name:
+                        cur["issuer_name"] = name
+                    cur["dental_vals"].add(dental)
+    for rec in lookup.values():
+        rec["dental_only"] = rec["dental_vals"] == {"yes"}
+    return lookup
+
+
 def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
     RAW_REGISTRY_DIR.mkdir(parents=True, exist_ok=True)
     REGISTRY_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. Download & SHA-256 cache the 4 federal datasets
+    # 1. Download & SHA-256 cache the federal datasets
     ma_url = discover_cms_ma_zip_url()
     ma_zip_path = RAW_REGISTRY_DIR / "cms_ma_enrollment_by_contract.zip"
     ma_meta = stream_download_with_meta(
@@ -476,6 +518,14 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         qhp_xlsx_path,
         force=force_download,
         notes="CMS PY2027 FFM QHP Machine-Readable URL PUF",
+    )
+
+    qhp_attrs_zip_path = RAW_REGISTRY_DIR / "cms_py2027_plan_attributes_puf.zip"
+    qhp_attrs_meta = stream_download_with_meta(
+        CMS_QHP_PLAN_ATTRS_PUF_URL,
+        qhp_attrs_zip_path,
+        force=force_download,
+        notes="CMS PY2027 QHP Plan Attributes PUF (HIOS Issuer Legal Names & SADP Filter)",
     )
 
     sma_csv_path = RAW_REGISTRY_DIR / "cms_sma_endpoint_directory.csv"
@@ -623,8 +673,10 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         mco_rows_parsed += 1
         mco_total_enrollment += total_enr
 
-    # 4. Parse CMS PY2027 FFM QHP Machine-Readable URL PUF
+    # 4. Parse CMS PY2027 FFM QHP Machine-Readable URL PUF (joined with Plan Attributes PUF by State + HIOS Issuer ID)
     qhp_rows_parsed = 0
+    qhp_sadp_excluded = 0
+    qhp_attrs_lookup = _load_qhp_plan_attributes_lookup(qhp_attrs_zip_path)
     wb = openpyxl.load_workbook(qhp_xlsx_path, read_only=True, data_only=True)
     ws = wb.active
     rows_iter = ws.iter_rows(values_only=True)
@@ -635,16 +687,37 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
     url_i = h_idx.get("url submitted", 2)
     email_i = h_idx.get("tech poc email", 3)
 
-    # Stand-alone dental plan (SADP) domains excluded from CMS-0057-F medical PA mandate
+    # Stand-alone dental plan (SADP) fallback regex (primary filter is DentalOnlyPlan='Yes' in Plan Attributes PUF)
     sadp_rx = re.compile(
-        r"dental|bestlife|dentegra|dominionnational|guardianlife|guardiananytime|metlife|renaissance|"
-        r"solstice|truassure|unitedconcordia|ameritas|altus|dentaquest|emihealth|alpha-?dental|ncd\.com|beam",
+        r"dental|dencap|insuringsmiles|bestlife|dentegra|dominionnational|guardianlife|guardiananytime|metlife|"
+        r"renaissance|solstice|truassure|unitedconcordia|ameritas|altus|dentaquest|emihealth|alpha-?dental|ncd\.com|beam",
         re.I,
     )
 
-    # Map known QHP URL domains & Tech POC email domains to parent orgs cleanly
+    # Known HIOS Issuer ID -> parent org overrides for trade/sub-brand names whose legal name omits parent
+    qhp_hios_overrides: dict[str, str] = {
+        "13262": "Arkansas Blue Cross and Blue Shield",  # Health Advantage (AR)
+        "48772": "Arkansas Blue Cross and Blue Shield",  # Octave (AR)
+        "31274": "Highmark Health",                      # Highmark BCBS West Virginia
+        "76168": "Highmark Health",                      # Highmark BCBS Delaware
+        "37160": "Blue Cross Blue Shield of North Dakota",
+        "11269": "Blue Cross Blue Shield of Wyoming",
+        "63251": "Community First Health Plans",         # Community First (TX)
+        "59025": "Point32Health",                        # Harvard Pilgrim Health Care (NH)
+        "19636": "Blue Cross and Blue Shield of Louisiana",  # HMO Louisiana
+        "97176": "Blue Cross and Blue Shield of Louisiana",  # Louisiana Blue
+        "74917": "McLaren Health Plan",                  # McLaren Health Plan Community (MI)
+        "73107": "AmeriHealth Caritas",                  # First Choice Next (SC)
+        "33863": "BlueCross BlueShield of South Carolina",  # InStil Health (SC)
+        "98185": "Blue Cross Blue Shield of Michigan",   # Blue Care Network of Michigan
+        "85533": "Imperial Insurance Companies",         # Imperial AZ (hosted on info.caremark.com)
+        "34826": "Imperial Insurance Companies",         # Imperial TX (hosted on info.caremark.com)
+        "98113": "Imperial Health Plan of the Southwest",  # Imperial UT (hosted on info.caremark.com)
+    }
+
+    # Secondary domain hints used ONLY when a HIOS Issuer ID is absent from Plan Attributes PUF
     qhp_domain_hints: list[tuple[str, str]] = [
-        (r"uhc|unitedhealth|optum", "UnitedHealth Group"),
+        (r"uhc|unitedhealth", "UnitedHealth Group"),
         (r"aetna|cvs", "CVS Health"),
         (r"anthem|elevance|wellpoint|amerigroup", "Elevance Health"),
         (r"ambetter|centene|wellcare|sunshine|peachstate|superiorhealth|buckeye|silversummit|coordinatedcare|mhsindiana|healthnet", "Centene Corporation"),
@@ -657,7 +730,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         (r"bcbssc|bluechoicesc", "BlueCross BlueShield of South Carolina"),
         (r"bcbsal", "Blue Cross and Blue Shield of Alabama"),
         (r"bcbst\.com|bcbstn", "BlueCross BlueShield of Tennessee"),
-        (r"bcbsla|louisianablue", "Blue Cross and Blue Shield of Louisiana"),
+        (r"bcbsla|louisianablue|lablue", "Blue Cross and Blue Shield of Louisiana"),
         (r"azblue|bcbsaz", "Blue Cross Blue Shield of Arizona"),
         (r"bcbsks\.com", "Blue Cross and Blue Shield of Kansas"),
         (r"bluekc", "Blue Cross and Blue Shield of Kansas City"),
@@ -665,7 +738,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         (r"bcbsnd", "Blue Cross Blue Shield of North Dakota"),
         (r"bcbswy|11269-wy|wy_json_notification", "Blue Cross Blue Shield of Wyoming"),
         (r"wellmark", "Wellmark Inc."),
-        (r"arkansasbluecross|arkansasoctave|arkbluecross", "Arkansas Blue Cross and Blue Shield"),
+        (r"arkansasbluecross|arkansasoctave|arkbluecross|healthadvantage-hmo", "Arkansas Blue Cross and Blue Shield"),
         (r"bcbsms", "Blue Cross & Blue Shield of Mississippi"),
         (r"highmark", "Highmark Health"),
         (r"amerihealthcaritas|firstchoicenext", "AmeriHealth Caritas"),
@@ -680,7 +753,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         (r"medica\.com", "Medica Health Plans"),
         (r"securityhealth|shp-web-public", "Security Health Plan"),
         (r"sanfordhealthplan", "Sanford Health Plan"),
-        (r"averahealthplans", "Avera Health Plans"),
+        (r"averahealthplans|avera\.org", "Avera Health Plans"),
         (r"quartzbenefits", "Quartz Health Solutions"),
         (r"deancare|ssmhealth", "SSM Health / Dean Health Plan"),
         (r"networkhealth", "Network Health"),
@@ -691,6 +764,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         (r"bswhealth|swhp", "Baylor Scott & White Health Plan"),
         (r"uhealthplan|utah\.edu", "University of Utah Health Plans"),
         (r"communityhealthchoice", "Community Health Choice"),
+        (r"communityfirsthealthplans", "Community First Health Plans"),
         (r"senderohealth", "Sendero Health Plans"),
         (r"avmed", "AvMed Health Plans"),
         (r"healthfirst\.org|hf\.org", "Health First Health Plans"),
@@ -699,12 +773,17 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         (r"medmutual", "Medical Mutual of Ohio"),
         (r"summacare", "SummaCare Inc."),
         (r"sentara|optimahealth", "Sentara Health Plans"),
-        (r"mountainhealth", "Mountain Health CO-OP"),
+        (r"mountainhealth|mhc\.coop", "Mountain Health CO-OP"),
         (r"modahealth", "Moda Health"),
         (r"pacificsource", "PacificSource Health Plans"),
         (r"regence|bridgespan|cambia", "Cambia Health Solutions"),
         (r"premera|lifewise", "Premera Blue Cross"),
-        (r"mclarenhealthplan", "McLaren Health Plan"),
+        (r"mclaren", "McLaren Health Plan"),
+        (r"harvardpilgrim|point32health", "Point32Health"),
+        (r"hmsa\.com", "Hawaii Medical Service Association"),
+        (r"wellsense", "WellSense Health Plan"),
+        (r"healthpartners", "HealthPartners Inc."),
+        (r"mercycare", "MercyCare Health Plans"),
         (r"hap\.org", "Henry Ford Health / HAP"),
         (r"healthalliance\.org", "Carle Health / Health Alliance"),
         (r"myiuhealth|iuhealthplans", "Indiana University Health Plans"),
@@ -723,43 +802,60 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         tech_email = str(row[email_i] or "").strip() if len(row) > email_i else ""
         if not issuer_id or not mr_url or not mr_url.lower().startswith("http"):
             continue
-        match_haystack = f"{mr_url} {tech_email}"
+        puf_info = qhp_attrs_lookup.get((st, issuer_id))
+        legal_name = (puf_info or {}).get("issuer_name", "").strip()
+        # Exclude Standalone Dental Plans (SADPs) — exempt from CMS-0057-F
+        if puf_info and puf_info.get("dental_only"):
+            qhp_sadp_excluded += 1
+            continue
+        match_haystack = f"{legal_name} {mr_url} {tech_email}"
         if sadp_rx.search(match_haystack):
+            qhp_sadp_excluded += 1
             continue
         # Skip Cigna and Baylor Scott & White QHP rows — both withdrew from ACA Marketplaces effective Jan 1, 2027
         if re.search(r"\bcigna\b|bswhealth|swhp", match_haystack, re.I):
             continue
-        matched_hint = None
-        for rx, hint in qhp_compiled:
-            if rx.search(match_haystack):
-                matched_hint = hint
-                break
-        if matched_hint:
-            slug, cname, pid = normalize_parent_org(matched_hint)
-            entry = _ensure_org(orgs, slug, cname, pid)
-            entry["programs"].add("FFM QHP")
-            if len(st) == 2:
-                entry["states"].add(st)
-            entry["qhp_issuer_ids"].add(issuer_id)
-            entry["qhp_mr_urls"].add(mr_url)
-            qhp_rows_parsed += 1
+
+        slug = ""
+        cname = ""
+        pid: str | None = None
+
+        # 1. Resolve via explicit HIOS Issuer ID override (handles CDN-hosted & trade-brand QHP issuers)
+        if issuer_id in qhp_hios_overrides:
+            slug, cname, pid = normalize_parent_org(qhp_hios_overrides[issuer_id], legal_name)
+        # 2. Resolve via legal issuer name from CMS PY2027 Plan Attributes PUF
+        elif legal_name:
+            sub_match = match_subsidiary_override(legal_name)
+            if sub_match:
+                slug, cname, pid = sub_match
+            else:
+                slug, cname, pid = normalize_parent_org(legal_name)
+        # 3. Fallback to domain hints only if HIOS Issuer ID was not present in Plan Attributes PUF
         else:
-            # Extract clean domain label as a single cross-state QHP issuer org
-            m_dom = re.search(r"https?://(?:www\.)?([^/]+)", mr_url, re.I)
-            if m_dom:
-                host = m_dom.group(1).lower()
-                if any(g in host for g in ("amazonaws.com", "azureedge", "cloudfront", "windows.net", "storage.googleapis", "softheon", "w3hp", "plan-data", "cms.gov", "healthcare.gov", "github.io")):
-                    continue
-                base_dom = host.split(".")[-2] if host.count(".") >= 1 else host
-                if len(base_dom) >= 4:
-                    slug, cname, pid = normalize_parent_org(f"{base_dom.upper()} (FFM QHP Issuer)")
-                    entry = _ensure_org(orgs, slug, cname, pid)
-                    entry["programs"].add("FFM QHP")
-                    if len(st) == 2:
-                        entry["states"].add(st)
-                    entry["qhp_issuer_ids"].add(issuer_id)
-                    entry["qhp_mr_urls"].add(mr_url)
-                    qhp_rows_parsed += 1
+            matched_hint = None
+            for rx, hint in qhp_compiled:
+                if rx.search(match_haystack):
+                    matched_hint = hint
+                    break
+            if matched_hint:
+                slug, cname, pid = normalize_parent_org(matched_hint)
+            else:
+                # Never fabricate CDN/vendor-named issuer rows; key cleanly by HIOS Issuer ID if truly unknown
+                slug, cname, pid = normalize_parent_org(f"HIOS Issuer {issuer_id} ({st})")
+
+        if not slug:
+            continue
+        entry = _ensure_org(orgs, slug, cname, pid)
+        entry["programs"].add("FFM QHP")
+        if len(st) == 2:
+            entry["states"].add(st)
+        entry["qhp_issuer_ids"].add(issuer_id)
+        entry["qhp_mr_urls"].add(mr_url)
+        if legal_name:
+            ca = _clean_alias(legal_name, entry["parent_org"])
+            if ca:
+                entry["plan_aliases"].add(ca)
+        qhp_rows_parsed += 1
     wb.close()
 
     # 5. Add all 56 State & Territory Medicaid / CHIP FFS Agencies + CMS Official SMA Endpoint Directory
@@ -797,6 +893,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             target["sma_provider_dir_url"] = pd_url
             target["sma_capability_url"] = pd_cap or pa_cap
             target["sma_patient_access_url"] = pa_url
+            target["sma_patient_access_capability_url"] = pa_cap
             target["sma_registration_url"] = reg_url
             if pd_url or pd_cap or pa_url:
                 sma_linked_count += 1
@@ -935,6 +1032,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
 
         rec = {
             "org_id": o["org_id"],
+            "payer_id": o["matched_payer_id"],
             "parent_org": o["parent_org"],
             "audit_tier": o["audit_tier"],
             "matched_payer_id": o["matched_payer_id"],
@@ -956,6 +1054,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             "sma_provider_dir_url": o.get("sma_provider_dir_url"),
             "sma_capability_url": o.get("sma_capability_url"),
             "sma_patient_access_url": o.get("sma_patient_access_url"),
+            "sma_patient_access_capability_url": o.get("sma_patient_access_capability_url"),
             "sma_registration_url": o.get("sma_registration_url"),
             "availity_prior_auth": bool(av and av.get("prior_auth")),
             "availity_provider_access": bool(av and av.get("provider_access")),
@@ -972,6 +1071,19 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
             "compliance_calendar": cal,
         }
         final_records.append(rec)
+
+    # Build-time join integrity assertion: every deep-audited payer_id from config/payers.json must join 1:1 with zero drops
+    expected_deep_pids = {p.payer_id for p in deep_payers}
+    actual_deep_pids = [r["payer_id"] for r in final_records if r["payer_id"] is not None]
+    if len(actual_deep_pids) != len(set(actual_deep_pids)):
+        raise RuntimeError(f"Duplicate payer_id values in universe: {len(actual_deep_pids)} vs {len(set(actual_deep_pids))}")
+    missing_pids = expected_deep_pids - set(actual_deep_pids)
+    extra_pids = set(actual_deep_pids) - expected_deep_pids
+    if missing_pids or extra_pids:
+        raise RuntimeError(
+            f"Deep-audited payer_id join mismatch in cms_0057_payer_universe: "
+            f"missing={sorted(missing_pids)}, extra={sorted(extra_pids)}"
+        )
 
     # Sort: Deep Audited & highest regulated enrollment first, FFS agencies alphabetically at end of equal enrollment
     final_records.sort(
@@ -1022,6 +1134,13 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                 "sha256": qhp_meta.sha256,
                 "fetched_at_utc": qhp_meta.fetched_at_utc,
                 "issuer_urls_parsed": qhp_rows_parsed,
+                "sadp_excluded": qhp_sadp_excluded,
+            },
+            "cms_py2027_plan_attributes_puf": {
+                "url": qhp_attrs_meta.source_url,
+                "sha256": qhp_attrs_meta.sha256,
+                "fetched_at_utc": qhp_attrs_meta.fetched_at_utc,
+                "issuers_indexed": len(qhp_attrs_lookup),
             },
             "cms_sma_endpoint_directory": {
                 "url": sma_meta.source_url,
@@ -1072,6 +1191,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         {
             "universe_rank": r["universe_rank"],
             "org_id": r["org_id"],
+            "payer_id": r["payer_id"],
             "parent_org": r["parent_org"],
             "audit_tier": r["audit_tier"],
             "matched_payer_id": r["matched_payer_id"],
