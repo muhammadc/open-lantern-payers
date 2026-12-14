@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-11",
-  "blindSpotsHeadline": "Why do only 2 of 100 public payer portals show FHIR ePA specs weeks before Jan 1?",
+  "updated_at": "2026-12-13",
+  "blindSpotsHeadline": "Why do only 3 of 116 public payer portals show FHIR ePA specs weeks before Jan 1?",
   "blindSpotsLead": "Public developer portal probes show real industry lag, backed up by WEDI's Oct 2026 survey (10% ready, 52% still using portals) and CAQH's 2025 Index. They also highlight four structural gaps where payer ePA work happens outside public portals.",
   "blindSpots": [
     {
       "id": "intermediary-hubs",
       "kicker": "Visibility Gap 01",
       "title": "Outsourced to clearinghouse & UM hubs",
-      "summary": "Most health plans route CMS-0057-F orchestration through Availity, the BCBSA Interoperability Hub, Optum Real, or partner-gated UM hubs like Cohere Health. Availity is the only major clearinghouse publishing an open CMS-0057-F FHIR roster (24 plans, 21 for Prior Auth, rolling H1 2027); Waystar, Experian Health, TriZetto, SSI, and Inovalon still publish legacy EDI 278 lists without public FHIR PAS matrices."
+      "summary": "Most health plans route CMS-0057-F orchestration through Availity, OnyxOS / Safhir, the BCBSA Interoperability Hub, Optum Real, or partner-gated UM hubs like Cohere Health. Availity (24 plans, 21 for Prior Auth, rolling H1 2027) and OnyxOS / Safhir (61 production-active orgs, 28 active ePA) are the only two multi-payer hubs publishing open CMS-0057-F FHIR rosters; Waystar, Experian Health, TriZetto, SSI, and Inovalon still publish legacy EDI 278 lists without public FHIR PAS matrices."
     },
     {
       "id": "private-ehr-rollouts",
@@ -206,7 +206,7 @@
       "categoryLabel": "Intermediary Hub",
       "source": "Availity · CMS-0057-F Payer List (Live Scraped)",
       "title": "Availity lists 24 health plans (21 for Prior Auth), signaling rolling H1 2027 go-lives and Production IP TBD",
-      "summary": "Availity's public tracker names 10 All-3-API plans (including HCSC, BCBS MI, Cambia), 5 PA+Provider Access plans (including Horizon BCBS NJ), 6 PA-only plans (BCBS MA/MN, Premera, Oscar), and 3 P2P-only plans (Centene, Florida Blue, Humana). Companion Guide v12.03.2026.1 still lists Production IP as 'To be determined'.",
+      "summary": "Availity's public tracker names 10 All-3-API plans (including HCSC, BCBS MI, Cambia), 5 PA+Provider Access plans (including Horizon BCBS NJ), 6 PA-only plans (BCBS MA/MN, Premera, Oscar), and 3 P2P-only plans (Centene, Florida Blue, Humana). Companion Guide v12.08.2026.1 still lists Production IP as 'To be determined'.",
       "url": "https://www.availity.com/cms-0057-f-payer-list/",
       "payerIds": [
         "horizon-bcbsnj",
@@ -254,7 +254,7 @@
       "categoryLabel": "CMS Early Adopters",
       "source": "CMS Health Technology Ecosystem",
       "title": "9 major insurers and 7 EHR vendors join CMS Electronic Prior Authorization Early Adopter cohort",
-      "summary": "UHC, Aetna, Humana, Elevance, Cigna, Highmark, Blue Shield of CA, Horizon BCBS NJ, Cambia/Regence (plus SummaCare) and 7 EHR vendors (Epic, athenahealth, eClinicalWorks, MEDITECH, ModMed, Oracle, TruBridge) pledged end-to-end FHIR ePA deployment beyond minimum compliance.",
+      "summary": "UHC, Aetna, Humana, Elevance, Cigna (commercial-only in 2027; excluded from the 116 regulated CMS-0057-F roster), Highmark, Blue Shield of CA, Horizon BCBS NJ, Cambia/Regence (plus SummaCare, tracked in the 438-org universe) and 7 EHR vendors (Epic, athenahealth, eClinicalWorks, MEDITECH, ModMed, Oracle, TruBridge) pledged end-to-end FHIR ePA deployment beyond minimum compliance.",
       "url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/early-adopters-all-pledgees/additional-use-case/additional-use-case-electronic-prior-authorization",
       "payerIds": ["uhc-optum", "aetna", "humana", "elevance-anthem", "highmark", "blue-shield-ca", "horizon-bcbsnj", "regence"]
     },

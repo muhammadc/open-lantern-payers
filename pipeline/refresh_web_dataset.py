@@ -379,6 +379,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         "pas_submit",
         "pas_updates_push",
         "availity_prior_auth",
+        "onyx_prior_auth",
         "cms_early_adopter",
         "live_ehr_signal",
         "delegated_um_carveouts",
@@ -393,7 +394,9 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         for p in dataset.get("payers", []):
             epa = p.get("epa_depth") or {}
             wf = epa.get("workflows") or {}
-            av_pa = any(h.get("prior_auth") for h in (p.get("intermediary_hubs") or []))
+            hubs = p.get("intermediary_hubs") or []
+            av_pa = any(h.get("hub_id") == "availity" and h.get("prior_auth") for h in hubs)
+            ox_pa = any(h.get("hub_id") == "onyx-safhir" and h.get("prior_auth") for h in hubs)
             writer.writerow(
                 {
                     "payer_id": p.get("payer_id"),
@@ -410,6 +413,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                     "pas_submit": wf.get("pas_submit", ""),
                     "pas_updates_push": wf.get("pas_updates_push", ""),
                     "availity_prior_auth": av_pa,
+                    "onyx_prior_auth": ox_pa,
                     "cms_early_adopter": bool(p.get("cms_early_adopter")),
                     "live_ehr_signal": p.get("live_ehr_signal") or "",
                     "delegated_um_carveouts": epa.get("delegated_um_carveouts") or "",
@@ -473,36 +477,49 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         dataset["headline"].pop("total_county_listings", None)
         dataset["headline"].pop("total_county_unique_npis", None)
 
-    # 5. Keep provenance manifest focused on live ePA / Plan-Net / Hub / Registry artifacts
-    prov = [
-        item
-        for item in (dataset.get("provenance_manifest") or [])
-        if not any(
-            skip in str(item.get("artifact_path") or "").lower()
-            for skip in ("county_testbed", "hendry", "miami", "nppes", "pecos", "leie", "hpsa", "ruca")
-        )
-    ]
-    existing_paths = {item.get("artifact_path") for item in prov}
-    for meta_candidate in [
-        Path(f"{HUBS_SNAPSHOT_PATH}.meta.json"),
+    # 5. Rebuild provenance manifest directly from live ePA / Plan-Net / Hub / Registry .meta.json sidecars
+    friendly_notes = {
+        "CMS MA": "CMS Medicare Advantage Monthly Enrollment by Contract (Nov 2026)",
+        "Medicaid MCO": "Medicaid.gov Managed Care Enrollment by Program and Plan (Table 4)",
+        "QHP MR PUF": "CMS Exchange PY2027 Machine-Readable URL PUF",
+        "CMS SMA": "CMS State Medicaid Agency (SMA) FHIR Endpoint Directory",
+    }
+    meta_candidates = [
+        RAW_PLANNET_DIR / "all_payer_probes.json.meta.json",
+        DATA_DIR / "audits" / "portal_audit_report.json.meta.json",
         Path(f"{UNIVERSE_JSON_PATH}.meta.json"),
         Path(f"{UNIVERSE_PROBES_PATH}.meta.json"),
-    ]:
-        if meta_candidate.exists():
-            m = json.loads(meta_candidate.read_text(encoding="utf-8"))
-            if m.get("artifact_path") not in existing_paths:
-                prov.append(
-                    {
-                        "artifact_path": m.get("artifact_path"),
-                        "source_url": m.get("source_url"),
-                        "fetched_at_utc": m.get("fetched_at_utc"),
-                        "http_status": m.get("http_status"),
-                        "content_length": m.get("content_length"),
-                        "sha256": m.get("sha256"),
-                        "notes": m.get("notes"),
-                    }
-                )
-                existing_paths.add(m.get("artifact_path"))
+        Path(f"{HUBS_SNAPSHOT_PATH}.meta.json"),
+        DATA_DIR / "raw" / "hubs" / "availity_cms_0057_payer_list.html.meta.json",
+        DATA_DIR / "raw" / "hubs" / "availity_companion_guide_env_urls.html.meta.json",
+        DATA_DIR / "raw" / "hubs" / "onyx_safhir_data_providers.html.meta.json",
+        DATA_DIR / "raw" / "registry" / "cms_ma_enrollment_by_contract.zip.meta.json",
+        DATA_DIR / "raw" / "registry" / "medicaid_mco_enrollment_table4.csv.meta.json",
+        DATA_DIR / "raw" / "registry" / "cms_py2027_qhp_mr_puf.xlsx.meta.json",
+        DATA_DIR / "raw" / "registry" / "cms_sma_endpoint_directory.csv.meta.json",
+    ]
+    prov: list[dict[str, Any]] = []
+    seen_paths: set[str] = set()
+    for meta_candidate in meta_candidates:
+        if not meta_candidate.exists():
+            continue
+        m = json.loads(meta_candidate.read_text(encoding="utf-8"))
+        apath = m.get("artifact_path")
+        if not apath or apath in seen_paths:
+            continue
+        raw_notes = m.get("notes") or ""
+        prov.append(
+            {
+                "artifact_path": apath,
+                "source_url": m.get("source_url"),
+                "fetched_at_utc": m.get("fetched_at_utc"),
+                "http_status": m.get("http_status"),
+                "content_length": m.get("content_length"),
+                "sha256": m.get("sha256"),
+                "notes": friendly_notes.get(raw_notes, raw_notes),
+            }
+        )
+        seen_paths.add(apath)
     dataset["provenance_manifest"] = prov
     if "headline" in dataset:
         dataset["headline"]["total_provenance_artifacts"] = len(prov)
