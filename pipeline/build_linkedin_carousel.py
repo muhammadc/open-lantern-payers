@@ -147,6 +147,8 @@ def load_metrics() -> dict:
         ),
     ]
 
+    illustrative.sort(key=lambda row: -row[2])
+
     snapshot_date = str(dataset.get("generated_at_utc", ""))[:10]
     live_probes = uni_summary.get("live_probes", {})
 
@@ -193,6 +195,7 @@ def load_metrics() -> dict:
         "a2_count": int(posture["A2"]),
         "a1_count": int(posture["A1"]),
         "a0_count": int(posture["A0"]),
+        "u_count": int(posture.get("U", 0)),
         "cpt_count": cpt_count,
         "total_hubs": total_hubs,
         "av_total": int(av_sum.get("total_listed_payers", 24)),
@@ -203,7 +206,10 @@ def load_metrics() -> dict:
         "carelon_count": carelon_count,
         "evicore_count": evicore_count,
         "evolent_count": evolent_count,
-        "total_orgs_probed": int(live_probes.get("total_orgs_probed", 170)),
+        "total_orgs_probed": int(
+            live_probes.get("total_orgs_evaluated", live_probes.get("total_orgs_probed", 173))
+        ),
+        "total_orgs_http_probed": int(live_probes.get("total_orgs_http_probed", 92)),
         "medicaid_ffs_count": int(uni_summary.get("medicaid_ffs_agencies_count", 56)),
         "sma_endpoints_linked": int(uni_summary.get("sma_endpoints_linked", 37)),
         "illustrative_scores": illustrative,
@@ -1186,7 +1192,7 @@ def build_html(m: dict) -> str:
         <div class="kpi-card">
           <div class="kpi-label">Open Plan-Net APIs</div>
           <div class="kpi-value">{m['open_plannet']}<span class="denom">/{m['total_audited']}</span></div>
-          <div class="kpi-desc">{m['a3_count']} open anonymous, {m['a2_count']} open w/ quirk; {m['a1_count']} metadata only; {m['a0_count']} gated</div>
+          <div class="kpi-desc">{m['a3_count']} open, {m['a2_count']} quirk; {m['a1_count']} metadata; {m['a0_count']} gated; {m['u_count']} unmapped</div>
         </div>
       </div>
     </div>
@@ -1358,40 +1364,40 @@ def build_html(m: dict) -> str:
     </div>
 
     <div class="eyebrow">Scoring methodology · {_fmt_int(m['total_parent_orgs'])} regulated organizations</div>
-    <h1 class="headline">A 100-point rubric weights ePA readiness at 60% and live FHIR APIs at 40%</h1>
-    <p class="subhead">Deterministic scoring across portal specs, hub &amp; EHR signals, live endpoint probes, and SMART discovery</p>
+    <h1 class="headline">A 100-point rubric weights ePA readiness at 80% and FHIR baseline at 20%</h1>
+    <p class="subhead">Deterministic scoring across portal specs, hub &amp; EHR signals, live endpoint probes, and portal discovery</p>
 
     <div class="body-area">
       <div class="card-light">
-        <div class="card-kicker">Four-criterion weight breakdown (60 pts CMS-0057-F ePA · 40 pts FHIR &amp; SMART)</div>
+        <div class="card-kicker">Four-criterion weight breakdown (80 pts CMS-0057-F ePA · 20 pts FHIR &amp; portal)</div>
         <div class="rubric-bar">
-          <div style="width: 35%; background: #2563EB;"></div>
-          <div style="width: 25%; background: #60A5FA;"></div>
-          <div style="width: 25%; background: #334155;"></div>
-          <div style="width: 15%; background: #94A3B8;"></div>
+          <div style="width: 45%; background: #2563EB;"></div>
+          <div style="width: 35%; background: #60A5FA;"></div>
+          <div style="width: 15%; background: #334155;"></div>
+          <div style="width: 5%; background: #94A3B8;"></div>
         </div>
         <div class="rubric-list">
           <div class="rubric-row">
             <div class="rubric-left"><span class="dot" style="background:#2563EB;"></span>1. Public portal FHIR ePA specs (CRD, DTR, PAS)</div>
-            <div class="rubric-pts">35 pts</div>
+            <div class="rubric-pts">45 pts</div>
           </div>
           <div class="rubric-row">
             <div class="rubric-left"><span class="dot" style="background:#60A5FA;"></span>2. Live hub, EHR, or Early Adopter execution</div>
-            <div class="rubric-pts">25 pts</div>
+            <div class="rubric-pts">35 pts</div>
           </div>
           <div class="rubric-row">
-            <div class="rubric-left"><span class="dot" style="background:#334155;"></span>3. Live public FHIR API (/metadata &amp; open search)</div>
-            <div class="rubric-pts">25 pts</div>
-          </div>
-          <div class="rubric-row">
-            <div class="rubric-left"><span class="dot" style="background:#94A3B8;"></span>4. SMART-on-FHIR &amp; developer portal discovery</div>
+            <div class="rubric-left"><span class="dot" style="background:#334155;"></span>3. Live public FHIR baseline (Plan-Net / SMA / QHP)</div>
             <div class="rubric-pts">15 pts</div>
+          </div>
+          <div class="rubric-row">
+            <div class="rubric-left"><span class="dot" style="background:#94A3B8;"></span>4. Developer portal &amp; SMART discovery</div>
+            <div class="rubric-pts">5 pts</div>
           </div>
         </div>
       </div>
 
       <div class="card-light">
-        <div class="card-kicker">Illustrative health plan scores ({_fmt_int(m['total_orgs_probed'])} organizations probed live)</div>
+        <div class="card-kicker">Illustrative health plan scores ({_fmt_int(m['total_orgs_probed'])} orgs evaluated · {m['total_orgs_http_probed']} probed live)</div>
         <div class="score-list">
           {''.join(score_rows_html)}
         </div>
@@ -1405,7 +1411,7 @@ def build_html(m: dict) -> str:
 
     <div class="slide-footer">
       <div>Includes {m['medicaid_ffs_count']} State Medicaid FFS agencies &amp; {m['sma_endpoints_linked']} live-probed SMA endpoints</div>
-      <div class="mono">{_fmt_int(m['total_orgs_probed'])} orgs probed live</div>
+      <div class="mono">{_fmt_int(m['total_orgs_probed'])} evaluated · {m['total_orgs_http_probed']} live-probed</div>
     </div>
   </section>
 
@@ -1429,7 +1435,7 @@ def build_html(m: dict) -> str:
           <div class="repro-num">01</div>
           <div>
             <div class="repro-title">Weekly schedule (runs on Mondays)</div>
-            <div class="repro-desc">Automated Monday runs (06:00 UTC) probe {m['total_audited']} Plan-Net APIs, {m['sma_endpoints_linked']} State Medicaid endpoints, SMART discovery, and Availity &amp; OnyxOS/Safhir rosters</div>
+            <div class="repro-desc">Automated Monday runs (06:23 UTC) probe {m['total_audited']} audited plans, {m['sma_endpoints_linked']} State Medicaid endpoints, SMART discovery, and Availity &amp; OnyxOS/Safhir rosters</div>
           </div>
         </div>
         <div class="repro-row">
