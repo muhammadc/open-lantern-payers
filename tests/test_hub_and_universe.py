@@ -220,6 +220,43 @@ def test_web_dataset_and_research_feed_integrity() -> None:
         for pid in art.get("payerIds", []):
             assert pid in valid_ids, f"Unknown payer_id '{pid}' in article {art['id']}"
 
+    # Verify CSV export keeps availity_prior_auth and onyx_prior_auth separate & matches universe
+    import csv
+
+    epa_csv_path = REPO_ROOT / "web" / "data" / "exports" / "epa_readiness_116_payers.csv"
+    assert epa_csv_path.exists(), f"Missing {epa_csv_path}"
+    with epa_csv_path.open("r", encoding="utf-8") as f:
+        csv_rows = {r["payer_id"]: r for r in csv.DictReader(f)}
+    assert len(csv_rows) == 116
+    sample_row = next(iter(csv_rows.values()))
+    assert "availity_prior_auth" in sample_row and "onyx_prior_auth" in sample_row
+    uni_by_pid = {o["pid"]: o for o in ds["payer_universe"] if o.get("pid")}
+    for pid, row in csv_rows.items():
+        u = uni_by_pid.get(pid)
+        if u is not None:
+            assert (row["availity_prior_auth"] == "True") == bool(u["av_pa"]), f"availity_prior_auth mismatch on {pid}"
+            assert (row["onyx_prior_auth"] == "True") == bool(u["ox_pa"]), f"onyx_prior_auth mismatch on {pid}"
+    for onyx_only in ("wellmark-bcbs", "scan-group", "point32health", "nhpri", "medstar-family-choice", "community-health-group-ca"):
+        assert csv_rows[onyx_only]["availity_prior_auth"] == "False", f"{onyx_only} should not be flagged as Availity PA"
+        assert csv_rows[onyx_only]["onyx_prior_auth"] == "True", f"{onyx_only} should be flagged as OnyxOS PA"
+    assert csv_rows["bcbs-wyoming"]["availity_prior_auth"] == "True"
+    assert csv_rows["bcbs-wyoming"]["onyx_prior_auth"] == "True"
+
+    # Verify provenance_manifest reflects live .meta.json digests without stale Dec 5-6 counts
+    prov = ds.get("provenance_manifest") or []
+    assert len(prov) >= 8, f"Expected >=8 provenance artifacts, got {len(prov)}"
+    prov_by_path = {p["artifact_path"]: p for p in prov}
+    for rel_path in (
+        "data/raw/plannet/all_payer_probes.json",
+        "data/registry/cms_0057_payer_universe.json",
+        "data/raw/universe_probes/universe_fhir_probes.json",
+        "data/raw/hubs/intermediary_hubs_snapshot.json",
+    ):
+        assert rel_path in prov_by_path, f"Missing {rel_path} from provenance_manifest"
+        meta_disk = json.loads((REPO_ROOT / f"{rel_path}.meta.json").read_text(encoding="utf-8"))
+        assert prov_by_path[rel_path]["sha256"] == meta_disk["sha256"], f"Stale sha256 for {rel_path}"
+        assert prov_by_path[rel_path]["fetched_at_utc"] == meta_disk["fetched_at_utc"], f"Stale timestamp for {rel_path}"
+
 
 def test_universe_fhir_probes_contract() -> None:
     probes_path = REPO_ROOT / "data" / "raw" / "universe_probes" / "universe_fhir_probes.json"
