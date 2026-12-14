@@ -1131,8 +1131,8 @@
     const rubric = (state.data && state.data.scorecard_rubric) || [
       { id: "epa_portal", cat: "CMS-0057-F", label: "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", max_pts: 35 },
       { id: "epa_external", cat: "CMS-0057-F", label: "Live Hub / EHR / Early Adopter Execution", max_pts: 25 },
-      { id: "fhir_live", cat: "FHIR API", label: "Live Public FHIR API (/metadata & Open Search)", max_pts: 25 },
-      { id: "dev_smart", cat: "Dev & Auth", label: "SMART-on-FHIR & Developer Portal Discovery", max_pts: 15 },
+      { id: "fhir_live", cat: "FHIR API", label: "Live Public FHIR API (/metadata & Open Search)", max_pts: 30 },
+      { id: "dev_smart", cat: "Dev & Auth", label: "Developer Portal & Registration Discovery", max_pts: 10 },
     ];
     const ch = String((org && org.checks) || (deep && deep.scorecard_checks) || "UUUU");
 
@@ -1187,37 +1187,35 @@
       reason2 = "Listed on clearinghouse hub for Provider Access or Payer-to-Payer (no Prior Auth yet).";
     }
 
-    // 3. Live Public FHIR API (25 pts)
+    // 3. Live Public FHIR API (30 pts)
     const c3 = ch[2] || "U";
     const posture = deep && deep.access_posture ? deep.access_posture : null;
     const postureSuffix = posture ? ` (Plan-Net posture ${posture})` : "";
     let pts3 = 0;
     let reason3 = `Public FHIR endpoint gated, requires registration/auth, or unreachable${postureSuffix}.`;
     if (c3 === "P") {
-      pts3 = 25;
+      pts3 = 30;
       reason3 = `Live FHIR R4 /metadata and open unauthenticated endpoint verified${postureSuffix}.`;
     } else if (c3 === "H") {
-      pts3 = 15;
+      pts3 = 20;
       reason3 =
         posture === "A2"
           ? `Live unauthenticated FHIR search Bundles returned HTTP 200 with a /metadata quirk${postureSuffix}.`
           : `Public /metadata or QHP machine-readable JSON returned HTTP 200 without open search${postureSuffix}.`;
     }
 
-    // 4. SMART-on-FHIR & Developer Portal Discovery (15 pts)
+    // 4. Developer Portal & Registration Discovery (10 pts; Plan-Net SMART is unscored telemetry only)
+    const c4 = ch[3] || "U";
     const smart = Boolean((org && org.smart) || (deep && deep.smart_config_valid));
-    const portal = Boolean((org && org.portal_url) || (deep && deep.developer_portal_url));
+    const smartNote = smart ? " (SMART-on-FHIR discovery returned HTTP 200 — tracked as unscored telemetry.)" : "";
     let pts4 = 0;
-    let reason4 = "No public SMART-on-FHIR discovery or developer portal URL found.";
-    if (smart && portal) {
-      pts4 = 15;
-      reason4 = "Valid .well-known/smart-configuration + discoverable developer portal URL.";
-    } else if (smart) {
+    let reason4 = "No public developer portal, FHIR registration URL, or agency/QHP URL found.";
+    if (c4 === "P") {
       pts4 = 10;
-      reason4 = "Valid .well-known/smart-configuration discovered.";
-    } else if (portal) {
+      reason4 = `Dedicated public developer portal or FHIR API registration URL discovered.${smartNote}`;
+    } else if (c4 === "H") {
       pts4 = 5;
-      reason4 = "Discoverable developer portal / registration URL (no live SMART config).";
+      reason4 = `General agency homepage or QHP machine-readable index URL discovered (no dedicated developer portal).${smartNote}`;
     }
 
     const earnedArr = [pts1, pts2, pts3, pts4];
@@ -1258,14 +1256,14 @@
 
   function openScoreExplainerModal() {
     const deepCount = (state.data && state.data.payers ? state.data.payers.length : 116);
-    const uniCount = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 438);
+    const uniCount = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 420);
     const html = `
       <div class="about-stack">
         <div class="about-card">
           <h4>Deterministic 100-Point Readiness Rubric</h4>
           <p>
             Every deeply audited payer (${deepCount}) and regulated CMS-0057-F parent organization (${fmtInt(uniCount)}) is scored automatically on the same 4 criteria:
-            <strong>60 points</strong> for CMS-0057-F electronic prior authorization (ePA) readiness plus <strong>40 points</strong> for live public FHIR API &amp; SMART-on-FHIR discovery.
+            <strong>60 points</strong> for CMS-0057-F electronic prior authorization (ePA) readiness plus <strong>40 points</strong> for live public FHIR API &amp; developer portal discovery.
           </p>
           <div class="score-modal-tiers" aria-label="Score color tiers">
             <span class="score-modal-tier-item"><span class="badge badge-a3">60–100</span> Strong public readiness</span>
@@ -1297,13 +1295,13 @@
               </tr>
               <tr>
                 <td><span class="payer-seg-sub">FHIR API</span><div class="payer-name-cell">Live Public FHIR API</div></td>
-                <td class="num mono"><strong>25</strong></td>
-                <td class="payer-seg-sub"><strong>25 pts</strong> valid FHIR R4 <code>/metadata</code> + open unauthenticated search (<code>A3</code> or <code>A2</code>) · <strong>15 pts</strong> live open Bundles with <code>/metadata</code> quirk (<code>A2</code>), or public <code>/metadata</code> / QHP JSON HTTP 200 without open search (<code>A1</code>) · <strong>0 pts</strong> gated, auth-only, or error (<code>A0</code>).</td>
+                <td class="num mono"><strong>30</strong></td>
+                <td class="payer-seg-sub"><strong>30 pts</strong> valid FHIR R4 <code>/metadata</code> + open unauthenticated search (<code>A3</code> or <code>A2</code>, or valid SMA CapabilityStatement) · <strong>20 pts</strong> live open Bundles with <code>/metadata</code> quirk (<code>A2</code>), or public <code>/metadata</code> / QHP JSON HTTP 200 without open search (<code>A1</code>) · <strong>0 pts</strong> gated, auth-only, or error (<code>A0</code>).</td>
               </tr>
               <tr>
-                <td><span class="payer-seg-sub">Dev &amp; Auth</span><div class="payer-name-cell">SMART-on-FHIR &amp; Developer Portal</div></td>
-                <td class="num mono"><strong>15</strong></td>
-                <td class="payer-seg-sub"><strong>15 pts</strong> valid <code>.well-known/smart-configuration</code> + developer portal URL · <strong>10 pts</strong> SMART config only · <strong>5 pts</strong> developer portal URL only · <strong>0 pts</strong> neither found.</td>
+                <td><span class="payer-seg-sub">Dev &amp; Auth</span><div class="payer-name-cell">Developer Portal &amp; Registration Discovery</div></td>
+                <td class="num mono"><strong>10</strong></td>
+                <td class="payer-seg-sub"><strong>10 pts</strong> dedicated developer portal or FHIR API registration URL · <strong>5 pts</strong> general agency homepage or QHP machine-readable index URL only · <strong>0 pts</strong> neither found. <em>Plan-Net <code>/.well-known/smart-configuration</code> is tracked as unscored telemetry only (0 pts) because Plan-Net directories are unauthenticated by CMS rule.</em></td>
               </tr>
             </tbody>
           </table>
@@ -1314,7 +1312,7 @@
           <p>
             <strong>A0–A3</strong> measures public reachability of CMS-9115-F FHIR Plan-Net directories:
             <code>A3</code> (Open Anonymous), <code>A2</code> (Open w/ Quirk), <code>A1</code> (Metadata Only), and <code>A0</code> (Gated / Unavailable).
-            Similarly, <code>operational_status</code> (<em>Verified FHIR</em>, <em>Hub / EHR Signal</em>, <em>Metadata / QHP Live</em>, <em>Portal-Gated</em>, <em>Registry Only</em>) reflects live FHIR endpoint and hub probe reachability <strong>independently of Criterion 1 ePA portal documentation</strong>—so a plan publishing open FHIR ePA specs or previews with an <code>A0</code> gated Plan-Net directory can score 23–40/100 while showing <em>Portal-Gated</em>.
+            Similarly, <code>operational_status</code> (<em>Verified FHIR</em>, <em>Hub / EHR Signal</em>, <em>Metadata / QHP Live</em>, <em>Portal-Gated</em>, <em>Registry Only</em>) reflects live FHIR endpoint and hub probe reachability <strong>independently of Criterion 1 ePA portal documentation</strong>—so a plan publishing open FHIR ePA specs or previews with an <code>A0</code> gated Plan-Net directory can score 28–45/100 while showing <em>Portal-Gated</em>.
           </p>
         </div>
       </div>
@@ -1349,7 +1347,7 @@
             <div class="kv-k">Open Lantern Readiness Score</div>
             <button type="button" class="score-explain-link" data-explain-score>Explain rubric</button>
           </div>
-          <div class="payer-seg-sub">Deterministic 4-criterion rubric (60 pts CMS-0057-F ePA · 40 pts FHIR API &amp; SMART)</div>
+          <div class="payer-seg-sub">Deterministic 4-criterion rubric (60 pts CMS-0057-F ePA · 40 pts FHIR API &amp; Dev Portal)</div>
         </div>
         <div class="scorecard-hero-num">${Number(score) || 0}<span class="scorecard-hero-denom">/100</span></div>
       </div>
@@ -1558,7 +1556,7 @@
       epa_portal: "Portal ePA",
       epa_external: "Hub / EHR",
       fhir_live: "Plan-Net API",
-      dev_smart: "Dev & SMART",
+      dev_smart: "Dev Portal",
     };
     const pills = rubric
       .map((item, idx) => {
@@ -1802,7 +1800,7 @@
             <div class="kv-item"><div class="kv-k">Regulated Lives (MA + MCO)</div><div class="kv-v mono">${org.enr > 0 ? fmtInt(org.enr) : "State FFS / Exchange"}</div></div>
             <div class="kv-item"><div class="kv-k">CMS-0057-F Calendar</div><div class="kv-v">${esc(org.cal || "—")}</div></div>
             <div class="kv-item"><div class="kv-k">Live Probe HTTP / Latency</div><div class="kv-v mono">${org.http != null ? `HTTP ${org.http} (${org.lat != null ? org.lat + " ms" : "—"})` : "Not yet probed"}</div></div>
-            <div class="kv-item"><div class="kv-k">FHIR / SMART Discovery</div><div class="kv-v mono">${esc(org.fver || "—")} · SMART: ${org.smart ? "HTTP 200 ✓" : "—"}</div></div>
+            <div class="kv-item"><div class="kv-k">FHIR / SMART Telemetry</div><div class="kv-v mono">${esc(org.fver || "—")} · SMART: ${org.smart ? "HTTP 200 ✓ (unscored)" : "—"}</div></div>
           </div>
           ${
             org.fhir_url
@@ -3284,17 +3282,22 @@
 
   function openAboutModal() {
     const slug = (state.data && state.data.repo_slug) || "muhammadc/open-lantern-payers";
+    const uniSum = (state.data && state.data.universe_summary && state.data.universe_summary.summary) || {};
+    const deepCount = (state.data && state.data.payers ? state.data.payers.length : 116);
+    const uniTotal = uniSum.total_parent_orgs || (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
+    const aliasRounded = Math.floor((uniSum.total_plan_aliases || 1700) / 100) * 100;
+    const smaListed = (uniSum.live_probes && uniSum.live_probes.sma_agencies_listed) || uniSum.sma_endpoints_linked || 37;
     const rebuildPrompt = `Build "Open Lantern for Payers" — an open-source, zero-PHI tracker for US health plan CMS-0057-F electronic prior authorization (CRD, DTR, PAS) readiness and live FHIR Plan-Net telemetry, inspired by ONC Lantern.
 
 1. Data & Live Probing Pipeline (Python):
-   - Audit 116 major US health plans (92.3% of regulated MA + Medicaid MCO lives) across public developer portals, live FHIR R4 Plan-Net /metadata & search endpoints, SMART-on-FHIR discovery, and delegated UM carve-outs (Carelon, EviCore, Evolent, Cohere).
+   - Audit ${deepCount} major US health plans (${uniSum.deep_audited_enrollment_share_pct || 92.3}% of regulated MA + Medicaid MCO lives) across public developer portals, live FHIR R4 Plan-Net /metadata & search endpoints, unscored SMART-on-FHIR telemetry, and delegated UM carve-outs (Carelon, EviCore, Evolent, Cohere).
    - Scrape Availity's live CMS-0057-F Payer List and OnyxOS / Safhir's Data Providers roster, and track 9 additional clearinghouses & multi-payer hubs (BCBSA Hub, Optum Real, Cohere, Waystar, Experian Health, CoverMyMeds Medical, TriZetto/SSI/Inovalon, Rhyme/1upHealth/Opala/MCG, and Bilateral EHR Networks) without inflating FHIR scores with legacy EDI 278 lists.
-   - Build a 438-parent-org CMS-0057-F registry with 1,700+ plan aliases, 56 Medicaid FFS agencies, 37 CMS SMA endpoints, and PY2027 QHP MR URLs, scored via a deterministic 100-point rubric and archived with SHA-256 .meta.json sidecars + CSV/Parquet/JSON exports.
+   - Build a ${uniTotal}-parent-org CMS-0057-F registry with ${aliasRounded.toLocaleString("en-US")}+ plan aliases, 56 Medicaid FFS agencies, ${smaListed} CMS SMA listed agencies, and PY2027 medical QHP MR URLs (excluding SADPs via Plan Attributes PUF), scored via a deterministic 100-point rubric and archived with SHA-256 .meta.json sidecars + CSV/Parquet/JSON exports.
 
 2. Static Web Explorer (HTML/CSS/JS + GitHub Pages):
    - Use Newsreader + Plus Jakarta Sans + JetBrains Mono, #FAFAFA light default + #0B0F19 dark toggle, and a nautical lantern mark.
    - View 1 (ePA Readiness): Hero + live telemetry beacon SVG, 4 clickable KPI cards, 3-milestone regulatory timeline, interactive Albers USA geographic choropleth Market Lookup map (NJ default, zero hover bounce), 3-mode Telemetry Snapshot (ePA | Intermediary Hubs | Plan-Net), Top Payers table, and Signal Feed.
-   - View 2 (All Payers): Searchable/sortable 116-payer ledger with Watchlist filter chip, inline Watchlist bar + CSV export, plus Full 438-org Universe toggle with 100-point Report Card slide-over drawer.
+   - View 2 (All Payers): Searchable/sortable ${deepCount}-payer ledger with Watchlist filter chip, inline Watchlist bar + CSV export, plus Full ${uniTotal}-org Universe toggle with 100-point Report Card slide-over drawer.
    - View 3 (Research & Data): News & Surveys, Intermediary Hubs & Delegated UM Landscape, 100-point Rubric & SHA-256 Provenance, and CC BY 4.0 Open Exports.`;
 
     openModal(
@@ -3562,7 +3565,7 @@
             (c) => `
           <tr>
             <td><span class="badge badge-a0">${esc(c.cat)}</span></td>
-            <td class="payer-name-cell">${esc(c.label)}</td>
+            <td class="payer-name-cell">${esc(c.label)}${c.id === "dev_smart" ? ` <span class="payer-seg-sub">(Plan-Net SMART discovery is unscored telemetry only — 0 pts)</span>` : ""}</td>
             <td class="num mono">${c.max_pts} pts</td>
           </tr>`
           )
@@ -3578,11 +3581,21 @@
     if (pipeEl) {
       const totalPayers = (state.data.payers || []).length;
       const uniSum = (state.data.universe_summary && state.data.universe_summary.summary) || {};
-      const uniTotal = uniSum.total_parent_orgs || (state.data.payer_universe || []).length || 438;
+      const lp = uniSum.live_probes || {};
+      const uniTotal = uniSum.total_parent_orgs || (state.data.payer_universe || []).length || 430;
       const aliasTotal = uniSum.total_plan_aliases || 1700;
       const aliasRounded = Math.floor(aliasTotal / 100) * 100;
       const aliasDisplay = `${(aliasRounded >= 1000 ? aliasRounded : aliasTotal).toLocaleString("en-US")}+`;
-      const smaLinked = uniSum.sma_endpoints_linked || 37;
+      const smaListed = lp.sma_agencies_listed || uniSum.sma_endpoints_linked || 37;
+      const smaValidCap = lp.sma_valid_capability_statements ?? 0;
+      const smaHttp200 = lp.sma_metadata_http_200 ?? 0;
+      const smaDnsFail = lp.sma_dns_failures ?? 0;
+      const deepSmartProbed = lp.deep_smart_urls_probed ?? 0;
+      const deepSmartSkipped = lp.deep_smart_skipped_no_url ?? 0;
+      const qhpProbed = lp.qhp_mr_urls_probed ?? 0;
+      const qhpValid = lp.qhp_mr_urls_valid_json ?? 0;
+      const totalEvaluated = lp.total_orgs_evaluated || 0;
+      const totalHttpProbed = lp.total_orgs_http_probed || 0;
       const ffsCount = uniSum.medicaid_ffs_agencies_count || 56;
       pipeEl.innerHTML = `
         <h4>How Data Is Collected, Classified &amp; Recorded</h4>
@@ -3594,8 +3607,8 @@
           <div class="methodology-source-box">
             <h5>1. Primary Data Sources Collected</h5>
             <ul class="clean-list">
-              <li><strong>Federal Registries:</strong> CMS Medicare Advantage contract enrollment, Medicaid.gov MCO enrollment, ${ffsCount} State/Territory Medicaid FFS agencies, CMS's State Medicaid Agency (SMA) Endpoint Directory (${smaLinked} live SMA FHIR URLs), and PY2027 FFM QHP machine-readable index files (${uniTotal} regulated parent orgs &amp; ${aliasDisplay} plan aliases).</li>
-              <li><strong>Live Unauthenticated FHIR Probes:</strong> Direct weekly HTTP/FHIR requests (<code>OpenLanternPayers/1.0</code> User-Agent) against ${totalPayers} major health plans' <code>/metadata</code> CapabilityStatements, unauthenticated Plan-Net searches, pagination links, and <code>/.well-known/smart-configuration</code> discovery endpoints.</li>
+              <li><strong>Federal Registries:</strong> CMS Medicare Advantage contract enrollment, Medicaid.gov MCO enrollment, ${ffsCount} State/Territory Medicaid FFS agencies, CMS's State Medicaid Agency (SMA) Endpoint Directory (${smaListed} listed agencies: ${smaValidCap} returning valid FHIR CapabilityStatements, ${smaHttp200} HTTP 200, ${smaDnsFail} DNS failures), and PY2027 FFM QHP machine-readable URLs joined with CMS's PY2027 Plan Attributes PUF by HIOS Issuer ID to resolve legal issuer names and exclude Standalone Dental Plans (${uniTotal} regulated parent orgs &amp; ${aliasDisplay} plan aliases).</li>
+              <li><strong>Live Unauthenticated FHIR Probes:</strong> Direct weekly HTTP/FHIR requests (<code>OpenLanternForPayers/0.1</code> User-Agent) against ${totalPayers} major health plans' <code>/metadata</code> CapabilityStatements, unauthenticated Plan-Net searches, pagination links, and normalized universe probes (${totalEvaluated} evaluated orgs; ${totalHttpProbed} HTTP-probed: ${deepSmartProbed} Plan-Net SMART telemetry checks [${deepSmartSkipped} skipped with no FHIR base URL; unscored 0 pts], ${smaListed} SMA FHIR endpoints, and ${qhpProbed} separate QHP MR JSON checks [${qhpValid}/${qhpProbed} valid JSON]).</li>
               <li><strong>Developer Portals &amp; Intermediary Hubs:</strong> Automated HTML text capture of all ${totalPayers} public developer portals, weekly live scraping of both open CMS-0057-F FHIR hub rosters — Availity's Payer List &amp; Companion Guide (<code>api.availity.com</code>) and OnyxOS / Safhir's Data Providers roster (<code>developer.safhir.io</code>) — plus the CMS Health Tech Ecosystem ePA Early Adopter cohort and verified bilateral EHR launches (including <a href="https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/" target="_blank" rel="noopener">Epic's Aug 2026 CRD launch &nearr;</a>).</li>
               <li><strong>Not Used in Data (External Reference Only):</strong> <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=161057767&amp;spaceKey=DVP&amp;title=Da%2BVinci%2BIn%2BAction%2BInteractive%2B-%2BImplementations%2BTo%2BDate" target="_blank" rel="noopener">HL7 Da Vinci In Action Interactive — Implementations To Date (Confluence) &nearr;</a> — linked for reference only; its content is <strong>not used</strong> in Open Lantern datasets or scores because it requires a login (WAF-gated Confluence) and relies on voluntary self-reported cell shading rather than verifiable public FHIR endpoints.</li>
             </ul>
@@ -3605,7 +3618,7 @@
             <ul class="clean-list">
               <li><strong>Public Portal FHIR ePA Specs (CareSource, Blue Cross NC, BCBS Rhode Island):</strong> Reserved strictly for payers publishing verifiable Da Vinci CRD, DTR, or PAS technical documentation directly on their own public developer portal without requiring partner credentials.</li>
               <li><strong>Hub / EHR / Early Adopter (e.g., Humana, Cambia/Regence, UHC, Aetna, Wellmark, SCAN, Point32Health):</strong> Tracks plans with confirmed live bilateral EHR deployments (such as Humana + athenahealth/Availity, or UHC/Aetna/Network Health on Epic CRD), Availity CMS-0057-F PA Hub listings (such as Cambia/Regence, HCSC, Horizon), OnyxOS / Safhir active ePA hub listings (such as Wellmark, SCAN Health, Point32Health, NHPRI, MedStar), or CMS Early Adopter pledges where standalone open specs are not published on the payer's own portal.</li>
-              <li><strong>Strict Guardrails:</strong> Partner-gated portals behind logins are never crawled with credentials; legacy EDI X12 278 clearinghouse payer lists (Waystar, Experian Health, TriZetto, SSI, Inovalon) are cataloged separately and never counted toward CMS-0057-F FHIR scores; undocumented capabilities remain <em>Undisclosed Publicly</em> until a verifiable public URL is published or submitted via <em>Correct the Record</em>.</li>
+              <li><strong>Strict Guardrails:</strong> Partner-gated portals behind logins are never crawled with credentials; legacy EDI X12 278 clearinghouse payer lists (Waystar, Experian Health, TriZetto, SSI, Inovalon) are cataloged separately and never counted toward CMS-0057-F FHIR scores; Plan-Net <code>/.well-known/smart-configuration</code> is tracked strictly as unscored telemetry (0 pts) since Plan-Net directories are unauthenticated by CMS rule; undocumented capabilities remain <em>Undisclosed Publicly</em> until a verifiable public URL is published or submitted via <em>Correct the Record</em>.</li>
             </ul>
           </div>
         </div>
@@ -3614,13 +3627,13 @@
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 01 · Federal Universe</div>
             <h5>CMS Registry Assembly</h5>
-            <p>Ingests CMS MA enrollment, Medicaid.gov MCO enrollment, ${ffsCount} Medicaid FFS agencies, CMS's SMA Endpoint Directory, and PY2027 QHP machine-readable URLs into ${uniTotal} parent orgs and ${aliasDisplay} plan aliases.</p>
+            <p>Ingests CMS MA enrollment, Medicaid.gov MCO enrollment, ${ffsCount} Medicaid FFS agencies, CMS's SMA Endpoint Directory, and PY2027 medical QHP MR URLs (joined with Plan Attributes PUF to exclude SADPs) into ${uniTotal} parent orgs and ${aliasDisplay} plan aliases.</p>
             <span class="pipeline-step-script">build_payer_universe.py</span>
           </div>
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 02 · Live FHIR Probes</div>
             <h5>Unauthenticated Endpoint Testing</h5>
-            <p>Runs concurrency-bounded async HTTP/FHIR probes against <code>/metadata</code>, live Plan-Net search &amp; pagination, <code>/.well-known/smart-configuration</code>, ${smaLinked} SMA endpoints, and QHP JSON indexes, recording HTTP status, latency (ms), FHIR R4 version, and resource count.</p>
+            <p>Normalizes FHIR base URLs and runs concurrency-bounded async probes against ${totalPayers} Plan-Net directories, ${smaListed} listed CMS SMA Medicaid endpoints (${smaValidCap} valid CapabilityStatements, ${smaDnsFail} DNS failures), ${deepSmartProbed} unscored Plan-Net SMART telemetry checks, and ${qhpProbed} separate QHP JSON indexes (${qhpValid} valid).</p>
             <span class="pipeline-step-script">probe_plannet.py · probe_universe_endpoints.py</span>
           </div>
           <div class="pipeline-step-card">
@@ -3638,7 +3651,7 @@
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 05 · Cryptographic Log</div>
             <h5>SHA-256 Sidecars &amp; History</h5>
-            <p>Writes a <code>.meta.json</code> sidecar (source URL, UTC timestamp, HTTP status, byte size, SHA-256 digest) for every raw probe and export, appends weekly deltas to <code>probe_timeseries.jsonl</code>, and deploys via GitHub Pages.</p>
+            <p>Writes a <code>.meta.json</code> sidecar (source URL, UTC timestamp, HTTP status, byte size, SHA-256 digest) for every raw probe and export, verifies 116/116 canonical <code>payer_id</code> join integrity across exports, and deploys via GitHub Pages.</p>
             <span class="pipeline-step-script">refresh_web_dataset.py · weekly_probe.yml</span>
           </div>
         </div>
@@ -4322,10 +4335,8 @@
       }
 
       const uniStatusSel = $("#universe-status-select");
-      const statusCounts =
-        state.data.universe_summary &&
-        state.data.universe_summary.summary &&
-        state.data.universe_summary.summary.status_counts;
+      const uniSumObj = (state.data.universe_summary && state.data.universe_summary.summary) || {};
+      const statusCounts = uniSumObj.status_counts;
       if (uniStatusSel && statusCounts) {
         const labels = {
           verified_fhir: "Verified FHIR",
@@ -4339,6 +4350,23 @@
           Object.entries(labels)
             .map(([k, lbl]) => `<option value="${k}">${lbl} (${statusCounts[k] || 0})</option>`)
             .join("");
+      }
+
+      const uniTotalCount = uniSumObj.total_parent_orgs || (state.data.payer_universe || []).length;
+      if (uniTotalCount) {
+        const btnAll = $("#universe-tier-filters [data-uni-tier='ALL']");
+        if (btnAll) btnAll.textContent = `All ${fmtInt(uniTotalCount)}`;
+        const btnDeep = $("#universe-tier-filters [data-uni-tier='deep_audited']");
+        if (btnDeep && uniSumObj.deep_audited_count) btnDeep.textContent = `Deep Audited (${uniSumObj.deep_audited_count})`;
+        const btnAv = $("#universe-tier-filters [data-uni-tier='availity_pa']");
+        if (btnAv && uniSumObj.availity_prior_auth_orgs != null) btnAv.textContent = `Availity PA Hub (${uniSumObj.availity_prior_auth_orgs})`;
+        const btnOx = $("#universe-tier-filters [data-uni-tier='onyx_pa']");
+        if (btnOx && uniSumObj.onyx_prior_auth_orgs != null) btnOx.textContent = `OnyxOS ePA Hub (${uniSumObj.onyx_prior_auth_orgs})`;
+        const aliasFloor = Math.floor((uniSumObj.total_plan_aliases || 1700) / 100) * 100;
+        const uniSearchEl = $("#universe-search");
+        if (uniSearchEl) uniSearchEl.placeholder = `Search ${fmtInt(uniTotalCount)} orgs & ${fmtInt(aliasFloor)}+ plan names (e.g. WellCare, Peoples Health)…`;
+        const findInputEl = $("#find-payer-input");
+        if (findInputEl) findInputEl.placeholder = `Search ${fmtInt(uniTotalCount)} orgs or plan names…`;
       }
 
       renderHeroAndKpis();

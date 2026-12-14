@@ -264,9 +264,157 @@ def test_universe_fhir_probes_contract() -> None:
     assert Path(f"{probes_path}.meta.json").exists(), "Missing universe_fhir_probes .meta.json sidecar"
     data = json.loads(probes_path.read_text(encoding="utf-8"))
     summary = data.get("summary") or {}
-    assert summary.get("total_orgs_probed", 0) >= 150, f"Expected >=150 orgs probed, got {summary}"
-    assert summary.get("sma_valid_capability_statements", 0) >= 5
-    assert summary.get("qhp_mr_urls_valid_json", 0) >= 15
+    assert summary.get("total_orgs_evaluated", 0) >= 150, f"Expected >=150 orgs evaluated, got {summary}"
+    assert summary.get("total_orgs_http_probed", 0) < summary.get("total_orgs_evaluated", 0), (
+        f"Expected total_orgs_http_probed < total_orgs_evaluated (excluding smart_url=None): {summary}"
+    )
+    assert summary.get("deep_smart_urls_probed", 0) + summary.get("deep_smart_skipped_no_url", 0) == 116
+    assert summary.get("sma_agencies_listed") == 37
+    assert summary.get("sma_valid_capability_statements", 0) >= 12
+    assert summary.get("sma_metadata_http_200", 0) >= 12
+    assert summary.get("sma_dns_failures", 0) >= 10
+    assert summary.get("qhp_mr_urls_probed", 0) >= 15
+    assert summary.get("qhp_mr_urls_valid_json", 0) >= 12
+
+    probes = data.get("probes_by_org") or {}
+    pa = probes.get("medicaid-ffs-pa")
+    assert pa is not None, "Missing medicaid-ffs-pa probe"
+    assert pa["metadata_url"] == "https://fite.pa-prd.gw03.abacusinsights.ai/provider-directory/metadata"
+    assert pa["smart_url"] == "https://fite.pa-prd.gw03.abacusinsights.ai/carin-bb/.well-known/smart-configuration"
+
+
+def test_normalize_fhir_base_url_and_sma_selection() -> None:
+    from pipeline.probe_universe_endpoints import (
+        _select_sma_metadata_url,
+        _select_sma_smart_candidates,
+        normalize_fhir_base_url,
+    )
+
+    cases = [
+        (
+            "https://fite.ia-prd.gw03.abacusinsights.ai/provider-directory/Organization?_format=json",
+            "https://fite.ia-prd.gw03.abacusinsights.ai/provider-directory",
+        ),
+        (
+            "https://pd.fhir.scdhhs.online/fhir/providerdirectory/Practitioner?name=&_pretty=true#top",
+            "https://pd.fhir.scdhhs.online/fhir/providerdirectory",
+        ),
+        (
+            "https://api.esante.us/provider/fhir/Practitioner/metadata",
+            "https://api.esante.us/provider/fhir",
+        ),
+        (
+            "https://md-medicaid.convergent-pd.com/fhir/{resource}",
+            "https://md-medicaid.convergent-pd.com/fhir",
+        ),
+        (
+            "https://api-crsp-prd.safhir.io/v1/api/carin-bb/openapi.json",
+            "https://api-crsp-prd.safhir.io/v1/api/carin-bb",
+        ),
+        (
+            "https://iox.mohealthnet.conduent.com/providerDirectory/api/R4/[parameters]",
+            "https://iox.mohealthnet.conduent.com/providerDirectory/api/R4",
+        ),
+        (
+            "https://iox.sddss.apps.conduent.com/patientAccess/api/R4/ExplanationOfBenefit?patient=[patientSysID]",
+            "https://iox.sddss.apps.conduent.com/patientAccess/api/R4",
+        ),
+        (
+            "https://dhhs-api.ne.gov/dhhs/trading-partner/api/cmsi/patient-access-api/1.0.0/Patient",
+            "https://dhhs-api.ne.gov/dhhs/trading-partner/api/cmsi/patient-access-api/1.0.0",
+        ),
+        (
+            "https://api.alaskafhir.com/r4/Explanationofbenefits",
+            "https://api.alaskafhir.com/r4",
+        ),
+        (
+            "https://wa.fhir.mhbapp.com/pd/api/v1/metadata?_format=json&_pretty=true",
+            "https://wa.fhir.mhbapp.com/pd/api/v1",
+        ),
+    ]
+    for raw, expected in cases:
+        assert normalize_fhir_base_url(raw) == expected, f"normalize_fhir_base_url({raw!r})"
+
+    pa_org = {
+        "org_id": "medicaid-ffs-pa",
+        "sma_provider_dir_url": "https://fite.pa-prd.gw03.abacusinsights.ai/provider-directory/Organization?_format=json",
+        "sma_capability_url": "https://fite.pa-prd.gw03.abacusinsights.ai/carin-bb/metadata",
+        "sma_patient_access_url": "https://fite.pa-prd.gw03.abacusinsights.ai/",
+        "sma_patient_access_capability_url": "https://fite.pa-prd.gw03.abacusinsights.ai/carin-bb/metadata",
+    }
+    assert _select_sma_metadata_url(pa_org) == "https://fite.pa-prd.gw03.abacusinsights.ai/provider-directory/metadata"
+    assert _select_sma_smart_candidates(pa_org)[0] == "https://fite.pa-prd.gw03.abacusinsights.ai/carin-bb"
+
+
+def test_canonical_payer_id_116_join_and_qhp_cleanup() -> None:
+    import csv
+
+    epa_csv_path = REPO_ROOT / "web" / "data" / "exports" / "epa_readiness_116_payers.csv"
+    with epa_csv_path.open("r", encoding="utf-8") as f:
+        csv_pids = {r["payer_id"] for r in csv.DictReader(f)}
+    assert len(csv_pids) == 116
+
+    uni = json.loads(UNIVERSE_JSON_PATH.read_text(encoding="utf-8"))
+    uni_pids = {o["payer_id"] for o in uni["organizations"] if o.get("payer_id")}
+    assert uni_pids == csv_pids, f"Universe JSON payer_id mismatch: {csv_pids ^ uni_pids}"
+
+    con = duckdb.connect(":memory:")
+    pq_pids = {
+        r[0]
+        for r in con.execute(
+            f"SELECT payer_id FROM read_parquet('{UNIVERSE_PQ_PATH.as_posix()}') WHERE payer_id IS NOT NULL"
+        ).fetchall()
+    }
+    con.close()
+    assert pq_pids == csv_pids, f"Universe Parquet payer_id mismatch: {csv_pids ^ pq_pids}"
+
+    probes = json.loads((REPO_ROOT / "web" / "data" / "exports" / "universe_fhir_probes.json").read_text(encoding="utf-8"))
+    probe_pids = {rec["payer_id"] for rec in probes["probes_by_org"].values() if rec.get("payer_id")}
+    assert probe_pids == csv_pids, f"Probes JSON payer_id mismatch: {csv_pids ^ probe_pids}"
+
+    # Verify QHP cleanup: zero SADPs, zero CDN-misnamed issuers, zero deep-audited duplicates
+    org_ids = {o["org_id"] for o in uni["organizations"]}
+    for forbidden in (
+        "dencap-ffm-qhp-issuer",
+        "insuringsmiles-ffm-qhp-issuer",
+        "caremark-ffm-qhp-issuer",
+        "pfpdata-ffm-qhp-issuer",
+        "communityfirsthealthplans-ffm-qhp-issuer",
+        "harvardpilgrim-ffm-qhp-issuer",
+        "lablue-ffm-qhp-issuer",
+        "mclaren-ffm-qhp-issuer",
+    ):
+        assert forbidden not in org_ids, f"Stale/duplicate/SADP QHP org still present: {forbidden}"
+        assert forbidden not in probes["probes_by_org"], f"Stale QHP probe still present: {forbidden}"
+    assert not [oid for oid in org_ids if "ffm-qhp-issuer" in oid]
+
+
+def test_plannet_smart_is_unscored_telemetry() -> None:
+    from pipeline.refresh_web_dataset import _score_org
+
+    base_org = {
+        "org_id": "test-payer",
+        "live_ehr_signal": None,
+        "availity_prior_auth": False,
+        "onyx_prior_auth": False,
+        "cms_early_adopter": False,
+        "availity_payer_to_payer": False,
+        "onyx_provider_access": False,
+        "onyx_payer_to_payer": False,
+        "sma_registration_url": None,
+        "agency_url": None,
+        "qhp_mr_urls": [],
+    }
+    base_deep = {
+        "access_posture": "A3",
+        "valid_capability_statement": True,
+        "developer_portal_url": "https://developer.example.org",
+        "epa_depth": {"disclosure_tier": "undisclosed"},
+    }
+    sc_no_smart = _score_org(base_org, base_deep, {"probe_kind": "deep_smart", "smart_valid": False})
+    sc_with_smart = _score_org(base_org, base_deep, {"probe_kind": "deep_smart", "smart_valid": True})
+    assert sc_no_smart["score"] == sc_with_smart["score"] == 40
+    assert sc_with_smart["smart"] is True and sc_no_smart["smart"] is False
 
 
 def test_portal_audit_report_contract() -> None:
