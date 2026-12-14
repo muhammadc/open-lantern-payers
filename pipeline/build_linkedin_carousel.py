@@ -1204,7 +1204,7 @@ def build_html(m: dict) -> str:
 
     <div class="slide-footer">
       <div>Source: Automated HTTP/FHIR probes &amp; developer portal audits</div>
-      <div class="mono"><a href="https://payerlantern.org/">payerlantern.org</a></div>
+      <div class="mono"><a href="https://muhammadc.github.io/open-lantern-payers/">muhammadc.github.io/open-lantern-payers</a></div>
     </div>
   </section>
 
@@ -1454,8 +1454,8 @@ def build_html(m: dict) -> str:
         </div>
       </div>
 
-      <a class="cta-pill" href="https://payerlantern.org/">
-        <span>payerlantern.org</span>
+      <a class="cta-pill" href="https://muhammadc.github.io/open-lantern-payers/">
+        <span>muhammadc.github.io/open-lantern-payers</span>
         <span class="cta-arrow">&#8599;</span>
       </a>
     </div>
@@ -1708,7 +1708,7 @@ def build_og_card_html(m: dict) -> str:
 
   <div class="foot">
     <div>Inspired by ONC Lantern · Open Data (CC BY 4.0)</div>
-    <div class="foot-url">payerlantern.org</div>
+    <div class="foot-url">muhammadc.github.io/open-lantern-payers</div>
   </div>
 </body>
 </html>
