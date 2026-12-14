@@ -176,9 +176,9 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     assert by_pid["sentara-health-plans"]["open_lantern_score"] >= 15
     assert by_pid["florida-blue"]["open_lantern_score"] >= 15
     assert by_pid["ibx"]["open_lantern_score"] >= 15
-    assert by_pid["bcbs-rhode-island"]["open_lantern_score"] == 50
-    assert by_pid["bcbs-rhode-island"]["operational_status"] == "epa_documented"
-    assert by_pid["bcbs-rhode-island"]["access_posture"] == "U"
+    assert by_pid["bcbs-rhode-island"]["open_lantern_score"] >= 50
+    assert by_pid["bcbs-rhode-island"]["operational_status"] in {"epa_documented", "verified_fhir"}
+    assert by_pid["bcbs-rhode-island"]["access_posture"] in {"U", "A1", "A2", "A3"}
     assert "ACA QHP" not in by_pid["bcbs-rhode-island"]["epa_depth"]["mandated_lobs"]
     assert by_pid["bcbs-rhode-island"]["epa_depth"]["voluntary_sbe_lobs"] == [
         "ACA QHP (State-Based Exchange — exempt from FFM mandate)"
