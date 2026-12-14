@@ -55,6 +55,24 @@
   --lantern-glow: #f59e0b;
   --lantern-soft: rgba(245, 158, 11, 0.11);
 
+  /* Editorial US Geographic Choropleth Map */
+  --map-ocean: #f7f9fc;
+  --map-stroke: #ffffff;
+  --map-inset-line: #cbd5e1;
+  --map-leader: #94a3b8;
+  --map-tier-1: #d4e4fd;
+  --map-tier-1-ink: #1e3a8a;
+  --map-tier-2: #b4d1fc;
+  --map-tier-2-ink: #1e3a8a;
+  --map-tier-3: #7caff7;
+  --map-tier-3-ink: #0f172a;
+  --map-tier-4: #3b7ef0;
+  --map-tier-4-ink: #ffffff;
+  --map-selected: #d97706;
+  --map-selected-stroke: #92400e;
+  --map-selected-ink: #ffffff;
+  --map-hover-stroke: #0f172a;
+
   /* Radii, Shadows & Motion */
   --radius-sm: 7px;
   --radius-md: 12px;
@@ -115,6 +133,23 @@ body[data-theme="dark"] {
   --chart-muted: #334155;
   --chart-band: rgba(217, 119, 6, 0.16);
   --chart-grid: #1e293b;
+
+  --map-ocean: #0d1424;
+  --map-stroke: #0b0f19;
+  --map-inset-line: #334155;
+  --map-leader: #64748b;
+  --map-tier-1: #172542;
+  --map-tier-1-ink: #bfdbfe;
+  --map-tier-2: #1d3666;
+  --map-tier-2-ink: #dbeafe;
+  --map-tier-3: #264d8f;
+  --map-tier-3-ink: #f8fafc;
+  --map-tier-4: #366cc7;
+  --map-tier-4-ink: #ffffff;
+  --map-selected: #f59e0b;
+  --map-selected-stroke: #fef3c7;
+  --map-selected-ink: #0b0f19;
+  --map-hover-stroke: #f8fafc;
 
   --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.45);
   --shadow-overlay: 0 24px 56px rgba(0, 0, 0, 0.65);
@@ -394,7 +429,8 @@ body[data-theme="dark"] .brand-mark {
 .nav-tab:focus-visible,
 .seg-btn:focus-visible,
 .sort-btn:focus-visible,
-.us-tile:focus-visible,
+.us-state-group:focus-visible,
+.us-compact-pill:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -1656,14 +1692,14 @@ body[data-theme="dark"] .surface-card {
   outline: none;
 }
 
-/* Geometric US Tile Map */
-.us-tile-map-panel {
-  margin-top: 20px;
-  padding-top: 18px;
+/* Editorial Geographic US Choropleth Map (Albers USA) */
+.us-geo-map-panel {
+  margin-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
 }
 
-.us-tile-header {
+.us-map-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1672,13 +1708,61 @@ body[data-theme="dark"] .surface-card {
   margin-bottom: 8px;
 }
 
-.us-tile-legend {
+.us-map-legend {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--ink-secondary);
+}
+
+.legend-scale-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-scale-label {
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.legend-scale {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+}
+
+.legend-step {
+  width: 14px;
+  height: 10px;
+  display: inline-block;
+}
+
+.legend-step.tier-1 {
+  background: var(--map-tier-1);
+}
+
+.legend-step.tier-2 {
+  background: var(--map-tier-2);
+}
+
+.legend-step.tier-3 {
+  background: var(--map-tier-3);
+}
+
+.legend-step.tier-4 {
+  background: var(--map-tier-4);
+}
+
+.legend-scale-range {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-tertiary);
+  font-variant-numeric: tabular-nums;
 }
 
 .legend-item {
@@ -1695,79 +1779,290 @@ body[data-theme="dark"] .surface-card {
   border: 1px solid var(--border-strong);
 }
 
-.swatch-regional {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-}
-
-.swatch-national {
-  background: var(--surface-subtle);
-  border-color: var(--border-strong);
-}
-
 .swatch-selected {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--map-selected);
+  border-color: var(--map-selected-stroke);
 }
 
-.us-tile-callout {
+.us-map-callout {
   font-size: 0.82rem;
   line-height: 1.45;
   color: var(--ink-secondary);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   min-height: 3em;
   height: 3em;
   overflow: hidden;
   font-variant-numeric: tabular-nums;
 }
 
-.us-tile-callout strong {
+.us-map-callout strong {
   color: var(--ink);
 }
 
-.us-tile-map {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 5px;
+.us-geo-map {
+  position: relative;
   width: 100%;
+  padding: 12px 10px 10px;
+  border-radius: var(--radius-md);
+  background: var(--map-ocean);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
-.us-tile {
-  position: relative;
-  appearance: none;
-  aspect-ratio: 1 / 1;
+.us-geo-svg {
+  display: block;
   width: 100%;
-  padding: 0;
-  border-radius: 5px;
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
-  color: var(--ink-secondary);
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.us-map-inset-rule {
+  fill: none;
+  stroke: var(--map-inset-line);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  opacity: 0.85;
+}
+
+.us-map-inset-tag {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--ink-tertiary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.us-state-group,
+.us-state-poly-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.us-hit-pad {
+  fill: transparent;
+  stroke: none;
+}
+
+.us-state-shape {
+  stroke: var(--map-stroke);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: fill 150ms ease, stroke 150ms ease, stroke-width 150ms ease, opacity 150ms ease;
+}
+
+.us-dc-dot {
+  stroke: var(--map-stroke);
+  stroke-width: 1.4;
+  transition: fill 150ms ease, stroke 150ms ease, r 150ms ease;
+}
+
+.us-callout-pill {
+  stroke: var(--map-stroke);
+  stroke-width: 1.2;
+  transition: fill 150ms ease, stroke 150ms ease;
+}
+
+.us-callout-line {
+  fill: none;
+  stroke: var(--map-leader);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: stroke 150ms ease, stroke-width 150ms ease;
+}
+
+.us-state-label,
+.us-callout-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  transition: fill 150ms ease;
+}
+
+.us-state-label {
+  font-size: 15.5px;
+  letter-spacing: 0.01em;
+}
+
+.us-state-label.label-sm {
+  font-size: 13px;
+}
+
+.us-callout-label {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+/* Choropleth Tier Fills & Contrast Labels */
+.tier-1 .us-state-shape,
+.tier-1 .us-dc-dot,
+.tier-1 .us-callout-pill {
+  fill: var(--map-tier-1);
+}
+.tier-1 .us-state-label,
+.tier-1 .us-callout-label {
+  fill: var(--map-tier-1-ink);
+}
+
+.tier-2 .us-state-shape,
+.tier-2 .us-dc-dot,
+.tier-2 .us-callout-pill {
+  fill: var(--map-tier-2);
+}
+.tier-2 .us-state-label,
+.tier-2 .us-callout-label {
+  fill: var(--map-tier-2-ink);
+}
+
+.tier-3 .us-state-shape,
+.tier-3 .us-dc-dot,
+.tier-3 .us-callout-pill {
+  fill: var(--map-tier-3);
+}
+.tier-3 .us-state-label,
+.tier-3 .us-callout-label {
+  fill: var(--map-tier-3-ink);
+}
+
+.tier-4 .us-state-shape,
+.tier-4 .us-dc-dot,
+.tier-4 .us-callout-pill {
+  fill: var(--map-tier-4);
+}
+.tier-4 .us-state-label,
+.tier-4 .us-callout-label {
+  fill: var(--map-tier-4-ink);
+}
+
+/* Hover / Focus Highlight (Synchronized across polygon + callout pill) */
+.us-state-group:hover .us-state-shape,
+.us-state-group.is-hovered .us-state-shape,
+.us-state-poly-group:hover .us-state-shape,
+.us-state-poly-group.is-hovered .us-state-shape,
+.us-state-group:focus-visible .us-state-shape {
+  stroke: var(--map-hover-stroke);
+  stroke-width: 2;
+  filter: brightness(0.95);
+}
+
+.us-state-group:hover .us-callout-pill,
+.us-state-group.is-hovered .us-callout-pill,
+.us-state-group:focus-visible .us-callout-pill {
+  stroke: var(--map-hover-stroke);
+  stroke-width: 1.8;
+  filter: brightness(0.95);
+}
+
+.us-state-group:hover .us-dc-dot,
+.us-state-group.is-hovered .us-dc-dot,
+.us-state-poly-group:hover .us-dc-dot,
+.us-state-poly-group.is-hovered .us-dc-dot {
+  stroke: var(--map-hover-stroke);
+  stroke-width: 2;
+}
+
+.us-callout-line.is-hovered {
+  stroke: var(--map-hover-stroke);
+  stroke-width: 1.75;
+}
+
+/* Selected State Beacon (Warm Lantern Amber) */
+.us-state-group.selected .us-state-shape,
+.us-state-poly-group.selected .us-state-shape,
+.us-state-group.selected .us-dc-dot,
+.us-state-poly-group.selected .us-dc-dot,
+.us-state-group.selected .us-callout-pill {
+  fill: var(--map-selected);
+  stroke: var(--map-selected-stroke);
+  stroke-width: 1.85;
+  filter: none;
+}
+
+.us-state-group.selected .us-state-label,
+.us-state-group.selected .us-callout-label {
+  fill: var(--map-selected-ink);
+}
+
+.us-callout-line.selected {
+  stroke: var(--map-selected);
+  stroke-width: 1.9;
+}
+
+/* Mobile Compact East Coast & Inset Touch Strip (Hidden on Desktop) */
+.us-mobile-compact-strip {
+  display: none;
+  margin-top: 10px;
+}
+
+.us-mobile-compact-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-tertiary);
+  margin-bottom: 6px;
+}
+
+.us-mobile-compact-pills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.us-compact-pill {
+  appearance: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 600;
-  display: flex;
+  line-height: 1;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
   transition: background-color var(--ease), border-color var(--ease), color var(--ease);
 }
 
-.us-tile.has-regional {
-  background: var(--accent-soft);
+.us-compact-pill.tier-1 {
+  background: var(--map-tier-1);
+  color: var(--map-tier-1-ink);
   border-color: var(--accent-border);
-  color: var(--accent-ink);
 }
 
-.us-tile:hover {
-  border-color: var(--accent);
-  color: var(--ink);
-  z-index: 2;
+.us-compact-pill.tier-2 {
+  background: var(--map-tier-2);
+  color: var(--map-tier-2-ink);
+  border-color: var(--accent-border);
 }
 
-.us-tile.selected {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-on);
+.us-compact-pill.tier-3 {
+  background: var(--map-tier-3);
+  color: var(--map-tier-3-ink);
+  border-color: var(--accent-border);
+}
+
+.us-compact-pill.tier-4 {
+  background: var(--map-tier-4);
+  color: var(--map-tier-4-ink);
+  border-color: var(--map-tier-4);
+}
+
+.us-compact-pill.selected {
+  background: var(--map-selected);
+  border-color: var(--map-selected-stroke);
+  color: var(--map-selected-ink);
 }
 
 /* State Results List */
@@ -3355,26 +3650,6 @@ button.th-info-tip.score-info-btn {
   box-shadow: var(--shadow-card-hover);
 }
 
-.us-tile-map {
-  padding: 12px;
-  border-radius: var(--radius-md);
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-}
-
-.us-tile {
-  box-shadow: 0 1px 1px rgba(15, 23, 42, 0.04);
-  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
-}
-
-.us-tile:hover {
-  border-color: var(--accent);
-}
-
-.us-tile.selected {
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
-}
-
 /* Research Drawer 2: Delegated UM Vendor Grid */
 .sub-section-title {
   margin: 0 0 4px 0;
@@ -3582,12 +3857,20 @@ button.th-info-tip.score-info-btn {
   .filter-controls .input-select {
     flex: 1 1 auto;
   }
-  .us-tile-map {
-    gap: 3px;
+  .us-geo-map {
+    padding: 8px 6px 6px;
   }
-  .us-tile {
-    font-size: 0.56rem;
-    border-radius: 3px;
+  .us-state-label {
+    font-size: 16.5px;
+  }
+  .us-state-label.label-sm {
+    font-size: 13.5px;
+  }
+  .us-callout-label {
+    font-size: 16.5px;
+  }
+  .us-mobile-compact-strip {
+    display: block;
   }
   .drawer-header,
   .drawer-body,
