@@ -383,7 +383,8 @@
                   <option value="A3">A3 · Open Anonymous</option>
                   <option value="A2">A2 · Open w/ Quirk</option>
                   <option value="A1">A1 · Metadata Only</option>
-                  <option value="A0">A0 · Gated / Unavail</option>
+                  <option value="A0">A0 · Portal-Gated / Unavail</option>
+                  <option value="U">U · Not Cataloged</option>
                 </select>
                 <input type="search" id="epa-search" class="input-search" placeholder="Filter payer, brand, state, or UM…" aria-label="Filter payers" />
               </div>
@@ -439,11 +440,13 @@
               <div class="filter-controls wide-controls">
                 <select id="universe-status-select" class="input-select" aria-label="Filter by operational status">
                   <option value="ALL">All Statuses</option>
-                  <option value="verified_fhir">Verified FHIR (34)</option>
-                  <option value="hub_signal">Hub / EHR Signal (47)</option>
-                  <option value="metadata_qhp">Metadata / QHP Live (22)</option>
-                  <option value="portal_gated">Portal-Gated (74)</option>
-                  <option value="registry_only">Registry Only (253)</option>
+                  <option value="verified_fhir">Verified FHIR</option>
+                  <option value="epa_documented">FHIR ePA Docs</option>
+                  <option value="hub_signal">Hub / EHR Signal</option>
+                  <option value="metadata_qhp">Metadata / QHP Live</option>
+                  <option value="portal_gated">Portal-Gated</option>
+                  <option value="unmapped">Plan-Net API: Not Cataloged</option>
+                  <option value="registry_only">Registry Only</option>
                 </select>
                 <select id="universe-program-select" class="input-select" aria-label="Filter by CMS-0057-F program">
                   <option value="ALL">All Programs</option>

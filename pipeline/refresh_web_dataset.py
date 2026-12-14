@@ -34,11 +34,47 @@ WEB_EXPORTS_DIR = WEB_DATA_DIR / "exports"
 UNIVERSE_PARQUET_WEB_PATH = WEB_EXPORTS_DIR / "cms_0057_payer_universe.parquet"
 
 SCORECARD_RUBRIC = [
-    {"id": "epa_portal", "cat": "CMS-0057-F", "label": "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", "max_pts": 35},
-    {"id": "epa_external", "cat": "CMS-0057-F", "label": "Live Hub / EHR / Early Adopter Execution", "max_pts": 25},
-    {"id": "fhir_live", "cat": "FHIR API", "label": "Live Public FHIR API (/metadata & Open Search)", "max_pts": 30},
-    {"id": "dev_smart", "cat": "Dev & Auth", "label": "Developer Portal & Registration Discovery", "max_pts": 10},
+    {"id": "epa_portal", "cat": "CMS-0057-F", "label": "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", "max_pts": 45},
+    {"id": "epa_external", "cat": "CMS-0057-F", "label": "Live Hub / EHR / Early Adopter Execution", "max_pts": 35},
+    {"id": "fhir_live", "cat": "FHIR API", "label": "Live Public FHIR Baseline — Plan-Net", "max_pts": 15},
+    {"id": "dev_smart", "cat": "Dev & Auth", "label": "Developer Portal Discovery", "max_pts": 5},
 ]
+
+# CMS-0057-F QHP mandates apply only to FFM (HealthCare.gov) states, not State-Based Exchanges (SBEs).
+SBE_STATES: frozenset[str] = frozenset(
+    {
+        "CA", "CO", "CT", "DC", "GA", "ID", "IL", "KY", "MA", "MD",
+        "ME", "MN", "NJ", "NM", "NV", "NY", "PA", "RI", "VA", "VT", "WA",
+    }
+)
+
+SBE_QHP_VOLUNTARY_LABEL = "ACA QHP (State-Based Exchange — exempt from FFM mandate)"
+
+
+def _normalize_sbe_qhp_lobs(epa_depth: dict[str, Any], states: list[str] | None = None) -> dict[str, Any]:
+    """Ensure SBE-only payers do not list ACA/FFM QHP under CMS-0057-F Mandated LOBs.
+
+    When QHP is documented on FHIR for an SBE-only payer, expose it under voluntary_sbe_lobs instead.
+    """
+    epa = dict(epa_depth)
+    eff_states = [str(s).upper() for s in (epa.get("states") or states or []) if s]
+    is_sbe_only = bool(eff_states) and all(s in SBE_STATES for s in eff_states)
+    voluntary_sbe_lobs = list(epa.get("voluntary_sbe_lobs") or [])
+    mandated_lobs = list(epa.get("mandated_lobs") or [])
+
+    if is_sbe_only:
+        filtered_mandated = [
+            lob for lob in mandated_lobs if not any(k in lob.lower() for k in ("qhp", "ffm", "ffe"))
+        ]
+        lob_disc = str(epa.get("lob_scope_disclosure") or "").lower()
+        qhp_documented_on_fhir = ("qhp" in lob_disc or "exchange" in lob_disc) and ("undisclosed" not in lob_disc)
+        if qhp_documented_on_fhir and SBE_QHP_VOLUNTARY_LABEL not in voluntary_sbe_lobs:
+            voluntary_sbe_lobs.append(SBE_QHP_VOLUNTARY_LABEL)
+        epa["mandated_lobs"] = filtered_mandated
+
+    epa["voluntary_sbe_lobs"] = voluntary_sbe_lobs
+    epa["is_sbe_only"] = is_sbe_only
+    return epa
 
 
 def _score_org(
@@ -46,22 +82,24 @@ def _score_org(
     deep: dict[str, Any] | None,
     probe: dict[str, Any] | None,
 ) -> dict[str, Any]:
-    """Compute transparent, deterministic 0-100 Open Lantern Readiness Score & 4-criterion 3-state checklist.
+    """Compute transparent, deterministic 0-100 Open Lantern Readiness Score (80/20 CMS-0057-F / Baseline).
 
-    Note: Plan-Net `/.well-known/smart-configuration` is kept as unscored telemetry only (0 pts),
-    because Plan-Net Provider Directory APIs are unauthenticated by CMS rule and do not require OAuth/SMART.
+    Sub-scores (sum = open_lantern_score, 0-100):
+      1. score_epa_specs (45 pts): Public Portal FHIR ePA Specs (4/4=45, 3/4=38, 2/4=30, 1/4=20, preview=15-18, else 0)
+      2. score_hub_ehr (35 pts): Live EHR (+25) + Open PA Hub (+20) + CMS Early Adopter (+10), capped at 35
+      3. score_fhir_baseline (15 pts): Plan-Net A3=15, A2=10, A1=8, A0/U=0 (or SMA valid cap=15, QHP/200=8)
+      4. score_dev_portal (5 pts): Verified public developer portal URL=5 (fallback agency/QHP=2); SMART=0 unscored.
     """
     checks: list[str] = []  # 'P' (pass), 'H' (partial/half), 'U' (undisclosed/fail)
-    score = 0
 
     # Derive live telemetry fields from deep Plan-Net probe or universe SMA/QHP probe
-    valid_cap = bool(
-        (deep and deep.get("valid_capability_statement"))
-        or (probe and probe.get("valid_capability_statement"))
-    )
     fhir_ver = (deep.get("fhir_version") if deep else None) or (probe.get("fhir_version") if probe else None)
     plannet_res = int(
-        (deep.get("plannet_resources_declared") or 0) if deep else (probe.get("plannet_resources_declared") or 0) if probe else 0
+        (deep.get("plannet_resources_declared") or 0)
+        if deep
+        else (probe.get("plannet_resources_declared") or 0)
+        if probe
+        else 0
     )
     latency_ms = (
         deep.get("metadata_latency_ms")
@@ -87,6 +125,8 @@ def _score_org(
     sma_smart_valid = bool(probe and probe.get("probe_kind") == "cms_sma_medicaid" and probe.get("smart_valid"))
     qhp_valid = bool(probe and probe.get("qhp_valid_json"))
     posture = deep.get("access_posture") if deep else None
+    if deep is not None and not deep.get("plannet_base_url") and posture in ("A0", None, ""):
+        posture = "U"
     dedicated_portal_url = (
         (deep.get("developer_portal_url") if deep else None)
         or o.get("sma_registration_url")
@@ -97,63 +137,108 @@ def _score_org(
     )
     portal_url = dedicated_portal_url or fallback_portal_url
 
-    # 1. epa_portal (35 pts): Public Portal FHIR ePA Specs (CRD / DTR / PAS)
-    epa_tier = (deep.get("epa_depth") or {}).get("disclosure_tier") if deep else None
-    if epa_tier == "fhir_documented":
-        checks.append("P")
-        score += 35
+    # 1. score_epa_specs (45 pts): Public Portal FHIR ePA Specs (CRD / DTR / PAS)
+    epa_depth = (deep.get("epa_depth") or {}) if deep else {}
+    epa_tier = epa_depth.get("disclosure_tier")
+    wf = epa_depth.get("workflows") or {}
+    wf_vals = [wf.get(k) for k in ("crd", "dtr", "pas_submit", "pas_updates_push")]
+    doc_count = sum(1 for v in wf_vals if v == "documented_ig")
+    has_preview_hub = any(v == "preview_hub" for v in wf_vals)
+
+    if epa_tier == "fhir_documented" or doc_count > 0:
+        if doc_count >= 4:
+            score_epa_specs = 45
+            checks.append("P")
+        elif doc_count == 3:
+            score_epa_specs = 38
+            checks.append("H")
+        elif doc_count == 2:
+            score_epa_specs = 30
+            checks.append("H")
+        else:
+            score_epa_specs = 20
+            checks.append("H")
     elif epa_tier == "preview_documented":
+        score_epa_specs = 18 if has_preview_hub else 15
         checks.append("H")
-        score += 18
     else:
+        score_epa_specs = 0
         checks.append("U")
 
-    # 2. epa_external (25 pts): Live Hub / EHR / Early Adopter Execution
+    # 2. score_hub_ehr (35 pts): Live Hub / EHR / Early Adopter Execution
+    # Non-PA P2P-only / Provider Access-only hub listings earn 0 pts for ePA.
+    hub_ehr_raw = 0
     if o.get("live_ehr_signal"):
+        hub_ehr_raw += 25
+    if o.get("availity_prior_auth") or o.get("onyx_prior_auth"):
+        hub_ehr_raw += 20
+    if o.get("cms_early_adopter"):
+        hub_ehr_raw += 10
+    score_hub_ehr = min(35, hub_ehr_raw)
+    if score_hub_ehr >= 25:
         checks.append("P")
-        score += 25
-    elif o.get("availity_prior_auth") or o.get("onyx_prior_auth"):
+    elif score_hub_ehr > 0:
         checks.append("H")
-        score += 18
-    elif o.get("cms_early_adopter"):
-        checks.append("H")
-        score += 12
-    elif o.get("availity_payer_to_payer") or o.get("onyx_provider_access") or o.get("onyx_payer_to_payer"):
-        checks.append("H")
-        score += 5
     else:
         checks.append("U")
 
-    # 3. fhir_live (30 pts): Live Public FHIR API (/metadata & Open Search)
-    if valid_cap and (posture in ("A3", "A2") or (probe and probe.get("valid_capability_statement"))):
-        checks.append("P")
-        score += 30
-    elif valid_cap or posture == "A2" or qhp_valid or http_status == 200:
-        checks.append("H")
-        score += 20
+    # 3. score_fhir_baseline (15 pts): Live Public FHIR Baseline — Plan-Net
+    if deep is not None:
+        if posture == "A3":
+            score_fhir_baseline = 15
+            checks.append("P")
+        elif posture == "A2":
+            score_fhir_baseline = 10
+            checks.append("H")
+        elif posture == "A1":
+            score_fhir_baseline = 8
+            checks.append("H")
+        else:
+            score_fhir_baseline = 0
+            checks.append("U")
     else:
-        checks.append("U")
+        if probe and probe.get("valid_capability_statement"):
+            score_fhir_baseline = 15
+            checks.append("P")
+        elif qhp_valid or http_status == 200:
+            score_fhir_baseline = 8
+            checks.append("H")
+        else:
+            score_fhir_baseline = 0
+            checks.append("U")
 
-    # 4. dev_smart (10 pts): Developer Portal & Registration Discovery
+    # 4. score_dev_portal (5 pts): Developer Portal Discovery
     # Plan-Net SMART-on-FHIR is intentionally unscored (0 pts) since Plan-Net is unauthenticated by CMS rule.
     if dedicated_portal_url:
+        score_dev_portal = 5
         checks.append("P")
-        score += 10
     elif fallback_portal_url:
+        score_dev_portal = 2
         checks.append("H")
-        score += 5
     else:
+        score_dev_portal = 0
         checks.append("U")
 
-    # Operational Status
+    score = score_epa_specs + score_hub_ehr + score_fhir_baseline + score_dev_portal
+
+    # Operational Status precedence:
+    # A payer with fhir_documented or preview_documented is never downgraded to portal_gated/unmapped
+    # solely because its Plan-Net URL isn't cataloged yet; unmapped (plannet_base_url is None) is kept
+    # distinct from confirmed portal_gated (known URL returning 401/403/5xx/unreachable).
     if posture in ("A3", "A2") or (probe and probe.get("valid_capability_statement")):
         status = "verified_fhir"
+    elif epa_tier == "fhir_documented":
+        status = "epa_documented"
     elif o.get("live_ehr_signal") or o.get("availity_prior_auth") or o.get("onyx_prior_auth") or o.get("cms_early_adopter"):
         status = "hub_signal"
+    elif epa_tier == "preview_documented":
+        status = "epa_documented"
     elif posture == "A1" or sma_smart_valid or qhp_valid:
         status = "metadata_qhp"
-    elif deep is not None or (probe and probe.get("probe_kind") == "cms_sma_medicaid"):
+    elif (deep is not None and deep.get("plannet_base_url")) or (probe and probe.get("probe_kind") == "cms_sma_medicaid"):
         status = "portal_gated"
+    elif deep is not None:
+        status = "unmapped"
     else:
         status = "registry_only"
 
@@ -166,7 +251,11 @@ def _score_org(
     )
 
     return {
-        "score": min(100, score),
+        "score": score,
+        "score_epa_specs": score_epa_specs,
+        "score_hub_ehr": score_hub_ehr,
+        "score_fhir_baseline": score_fhir_baseline,
+        "score_dev_portal": score_dev_portal,
         "status": status,
         "checks": "".join(checks),
         "fhir_url": fhir_url,
@@ -314,6 +403,10 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                     "sig": o["external_signal_label"],
                     "cal": o["compliance_calendar"],
                     "score": sc["score"],
+                    "s_epa": sc["score_epa_specs"],
+                    "s_hub": sc["score_hub_ehr"],
+                    "s_fhir": sc["score_fhir_baseline"],
+                    "s_dev": sc["score_dev_portal"],
                     "status": sc["status"],
                     "checks": sc["checks"],
                     "fhir_url": sc["fhir_url"],
@@ -380,6 +473,10 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         sc = score_by_payer.get(pid)
         if sc:
             p["open_lantern_score"] = sc["score"]
+            p["score_epa_specs"] = sc["score_epa_specs"]
+            p["score_hub_ehr"] = sc["score_hub_ehr"]
+            p["score_fhir_baseline"] = sc["score_fhir_baseline"]
+            p["score_dev_portal"] = sc["score_dev_portal"]
             p["scorecard_checks"] = sc["checks"]
             p["operational_status"] = sc["status"]
             p["smart_config_valid"] = sc["smart"]
@@ -393,6 +490,8 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             p["cms_early_adopter"] = bool(u.get("cms_early_adopter"))
             p["live_ehr_signal"] = u.get("live_ehr_signal")
             p["plan_aliases"] = (u.get("plan_aliases") or [])[:25]
+            if isinstance(p.get("epa_depth"), dict):
+                p["epa_depth"] = _normalize_sbe_qhp_lobs(p["epa_depth"], states=u.get("states"))
         else:
             ea = early_adopter_by_payer.get(pid)
             p.setdefault("regulated_enrollment", 0)
@@ -401,6 +500,8 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             p.setdefault("medicaid_mco_enrollment", 0)
             p["cms_early_adopter"] = bool(ea)
             p["live_ehr_signal"] = ea.get("ehr_live") if ea else None
+            if isinstance(p.get("epa_depth"), dict):
+                p["epa_depth"] = _normalize_sbe_qhp_lobs(p["epa_depth"])
 
     # 4. Build ePA-focused CC BY 4.0 open_exports (dropping legacy Florida directory exports)
     WEB_EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -420,6 +521,10 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         "regulated_enrollment",
         "enrollment_basis",
         "open_lantern_score",
+        "score_epa_specs",
+        "score_hub_ehr",
+        "score_fhir_baseline",
+        "score_dev_portal",
         "operational_status",
         "disclosure_tier",
         "crd",
@@ -445,6 +550,16 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             hubs = p.get("intermediary_hubs") or []
             av_pa = any(h.get("hub_id") == "availity" and h.get("prior_auth") for h in hubs)
             ox_pa = any(h.get("hub_id") == "onyx-safhir" and h.get("prior_auth") for h in hubs)
+            s_total = int(p.get("open_lantern_score", 0))
+            s_epa = int(p.get("score_epa_specs", 0))
+            s_hub = int(p.get("score_hub_ehr", 0))
+            s_fhir = int(p.get("score_fhir_baseline", 0))
+            s_dev = int(p.get("score_dev_portal", 0))
+            if s_total != s_epa + s_hub + s_fhir + s_dev or not (0 <= s_total <= 100):
+                raise RuntimeError(
+                    f"Score decomposition mismatch on {p.get('payer_id')}: "
+                    f"open_lantern_score={s_total} != {s_epa}+{s_hub}+{s_fhir}+{s_dev}"
+                )
             writer.writerow(
                 {
                     "payer_id": p.get("payer_id"),
@@ -454,7 +569,11 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                     "segment": p.get("segment"),
                     "regulated_enrollment": p.get("regulated_enrollment", 0),
                     "enrollment_basis": p.get("enrollment_basis", ""),
-                    "open_lantern_score": p.get("open_lantern_score", 0),
+                    "open_lantern_score": s_total,
+                    "score_epa_specs": s_epa,
+                    "score_hub_ehr": s_hub,
+                    "score_fhir_baseline": s_fhir,
+                    "score_dev_portal": s_dev,
                     "operational_status": p.get("operational_status", ""),
                     "disclosure_tier": epa.get("disclosure_tier", ""),
                     "crd": wf.get("crd", ""),
@@ -594,15 +713,21 @@ def refresh_web_dataset() -> dict[str, Any]:
     probes_path = RAW_PLANNET_DIR / "all_payer_probes.json"
     if probes_path.exists():
         probes = json.loads(probes_path.read_text(encoding="utf-8"))
-        posture_counts = {"A3": 0, "A2": 0, "A1": 0, "A0": 0}
+        posture_counts = {"A3": 0, "A2": 0, "A1": 0, "A0": 0, "U": 0}
         lats: list[int] = []
         merged_payers: list[dict[str, Any]] = []
         for p in probes:
-            posture_counts[p["access_posture"]] = posture_counts.get(p["access_posture"], 0) + 1
-            if p.get("metadata_latency_ms") is not None:
-                lats.append(p["metadata_latency_ms"])
             rec = dict(p)
-            rec["epa_depth"] = epa_by_payer.get(
+            if not rec.get("plannet_base_url"):
+                rec["access_posture"] = "U"
+                rec["access_posture_label"] = "Not Cataloged"
+                rec["posture_reason"] = "Plan-Net FHIR base URL not yet cataloged by Open Lantern."
+            elif rec.get("access_posture") == "A0":
+                rec["access_posture_label"] = "Portal-Gated / Unavailable"
+            posture_counts[rec["access_posture"]] = posture_counts.get(rec["access_posture"], 0) + 1
+            if rec.get("metadata_latency_ms") is not None:
+                lats.append(rec["metadata_latency_ms"])
+            raw_epa = epa_by_payer.get(
                 p["payer_id"],
                 {
                     "disclosure_tier": "undisclosed",
@@ -624,10 +749,11 @@ def refresh_web_dataset() -> dict[str, Any]:
                     "evidence_notes": "No public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
                 },
             )
+            rec["epa_depth"] = _normalize_sbe_qhp_lobs(raw_epa)
             merged_payers.append(rec)
 
         lats.sort()
-        posture_rank = {"A3": 3, "A2": 2, "A1": 1, "A0": 0}
+        posture_rank = {"A3": 4, "A2": 3, "A1": 2, "A0": 1, "U": 0}
         merged_payers.sort(
             key=lambda x: (
                 -posture_rank.get(x["access_posture"], 0),
@@ -661,7 +787,7 @@ def refresh_web_dataset() -> dict[str, Any]:
                     for p in merged_payers
                     if any(
                         k in p["epa_depth"].get("delegated_um_carveouts", "").lower()
-                        for k in ("evicore", "carelon", "evolent", "liberty dental", "ipa")
+                        for k in ("evicore", "carelon", "evolent", "nia", "turningpoint", "cohere", "optum", "liberty dental", "ipa")
                     )
                 ),
                 "machine_readable_cpt_disclosed": 0,
@@ -702,17 +828,17 @@ def refresh_web_dataset() -> dict[str, Any]:
             for (d, ap), vals in sorted(by_dp.items())
         ]
 
-    # Attach intermediary hubs & full CMS-0057-F payer universe
+    # Attach intermediary hubs, full CMS-0057-F payer universe, CSV/Parquet/JSON exports & SHA-256 manifest
     enrich_dataset_with_hubs_and_universe(ds)
-    # Snapshot timestamp reflects the last FULL live probe / hub extract, not a one-off config rebuild
-    full_extract_timestamps = [
-        p["probed_at_utc"] for p in ds.get("payers", []) if p.get("probed_at_utc")
+
+    # Capture Snapshot UTC timestamp AFTER all CSV/Parquet/JSON exports and provenance sidecars finish
+    # so the header/footer Snapshot UTC is always >= every artifact timestamp in the SHA-256 table.
+    prov_timestamps = [
+        p["fetched_at_utc"] for p in ds.get("provenance_manifest", []) if p.get("fetched_at_utc")
     ]
-    hubs_ts = (ds.get("hubs_summary") or {}).get("generated_at_utc")
-    if hubs_ts:
-        full_extract_timestamps.append(hubs_ts)
-    ds["generated_at_utc"] = max(full_extract_timestamps) if full_extract_timestamps else utc_now_iso()
-    ds["dataset_rebuilt_at_utc"] = utc_now_iso()
+    now_utc = utc_now_iso()
+    ds["generated_at_utc"] = max([now_utc] + prov_timestamps)
+    ds["dataset_rebuilt_at_utc"] = ds["generated_at_utc"]
 
     # Build/upsert longitudinal run snapshots & web/data/history.json
     from pipeline.build_change_history import build_change_history

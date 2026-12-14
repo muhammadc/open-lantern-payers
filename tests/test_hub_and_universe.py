@@ -172,10 +172,18 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     assert by_pid["caresource"]["parent_org"] == by_pid["commonwealth-care-alliance"]["parent_org"]
     assert "Braven" not in by_pid["horizon-bcbsnj"]["parent_org"]
 
-    # Verified A2 live-search payers earn Criterion 3 partial credit (>=20 pts total)
-    assert by_pid["sentara-health-plans"]["open_lantern_score"] >= 20
-    assert by_pid["florida-blue"]["open_lantern_score"] >= 25
-    assert by_pid["ibx"]["open_lantern_score"] >= 30
+    # Verified A2 live-search payers earn Criterion 3 credit (A2=10 + Dev=5 => >=15 pts; plus hub signals where applicable)
+    assert by_pid["sentara-health-plans"]["open_lantern_score"] >= 15
+    assert by_pid["florida-blue"]["open_lantern_score"] >= 15
+    assert by_pid["ibx"]["open_lantern_score"] >= 15
+    assert by_pid["bcbs-rhode-island"]["open_lantern_score"] == 50
+    assert by_pid["bcbs-rhode-island"]["operational_status"] == "epa_documented"
+    assert by_pid["bcbs-rhode-island"]["access_posture"] == "U"
+    assert "ACA QHP" not in by_pid["bcbs-rhode-island"]["epa_depth"]["mandated_lobs"]
+    assert by_pid["bcbs-rhode-island"]["epa_depth"]["voluntary_sbe_lobs"] == [
+        "ACA QHP (State-Based Exchange — exempt from FFM mandate)"
+    ]
+    assert "evicore" in by_pid["bcbs-rhode-island"]["epa_depth"]["delegated_um_carveouts"].lower()
 
     # Clean enrollment_basis on 0-enrollment rows
     assert by_pid["premera-bc"]["enrollment_basis"] == "ACA QHP only (FFE)"
@@ -188,6 +196,12 @@ def test_web_dataset_and_research_feed_integrity() -> None:
         assert "intermediary_hubs" in p
         assert p.get("segment") in valid_segments, f"Unexpected segment on {p['payer_id']}: {p.get('segment')}"
         assert p.get("enrollment_basis"), f"Missing enrollment_basis on {p['payer_id']}"
+        assert p["open_lantern_score"] == (
+            p["score_epa_specs"] + p["score_hub_ehr"] + p["score_fhir_baseline"] + p["score_dev_portal"]
+        )
+        if not p.get("plannet_base_url"):
+            assert p["operational_status"] != "portal_gated", f"Null URL payer {p['payer_id']} marked portal_gated"
+            assert p["access_posture"] == "U", f"Null URL payer {p['payer_id']} posture={p['access_posture']}"
 
     assert "hubs_summary" in ds and len(ds["hubs_summary"]["hubs"]) >= 1
     assert "universe_summary" in ds
@@ -199,11 +213,20 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     assert {"epa_readiness_116_payers.csv", "cms_0057_payer_universe.parquet", "intermediary_hubs_snapshot.json"}.issubset(export_names)
     assert "county_audit" not in ds and "explorer_records" not in ds, "Legacy Florida payloads should be excluded from web dataset"
 
-    # Verify deterministic 100-point scorecard rubric & per-org checks
+    # Verify deterministic 100-point scorecard rubric (80/20) & per-org checks
     rubric = ds.get("scorecard_rubric") or []
     assert len(rubric) == 4, f"Expected 4 scorecard criteria, got {len(rubric)}"
     assert sum(c["max_pts"] for c in rubric) == 100, "Scorecard rubric points must sum to 100"
-    valid_statuses = {"verified_fhir", "hub_signal", "metadata_qhp", "portal_gated", "registry_only"}
+    assert [c["max_pts"] for c in rubric] == [45, 35, 15, 5]
+    valid_statuses = {
+        "verified_fhir",
+        "epa_documented",
+        "hub_signal",
+        "metadata_qhp",
+        "portal_gated",
+        "unmapped",
+        "registry_only",
+    }
     for org in ds["payer_universe"]:
         assert 0 <= org["score"] <= 100, f"Invalid score on {org['id']}: {org['score']}"
         assert org["status"] in valid_statuses, f"Invalid status on {org['id']}: {org['status']}"
@@ -407,13 +430,14 @@ def test_plannet_smart_is_unscored_telemetry() -> None:
     }
     base_deep = {
         "access_posture": "A3",
+        "plannet_base_url": "https://fhir.example.org/r4",
         "valid_capability_statement": True,
         "developer_portal_url": "https://developer.example.org",
         "epa_depth": {"disclosure_tier": "undisclosed"},
     }
     sc_no_smart = _score_org(base_org, base_deep, {"probe_kind": "deep_smart", "smart_valid": False})
     sc_with_smart = _score_org(base_org, base_deep, {"probe_kind": "deep_smart", "smart_valid": True})
-    assert sc_no_smart["score"] == sc_with_smart["score"] == 40
+    assert sc_no_smart["score"] == sc_with_smart["score"] == 20
     assert sc_with_smart["smart"] is True and sc_no_smart["smart"] is False
 
 

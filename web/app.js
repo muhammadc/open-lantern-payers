@@ -67,6 +67,9 @@
   }
 
   function postureBadge(code) {
+    if (code === "U") {
+      return `<span class="badge badge-u" title="Plan-Net API: Not Cataloged (base URL not yet indexed by Open Lantern)">Not Cataloged</span>`;
+    }
     const cls = "badge-" + String(code || "a0").toLowerCase();
     return `<span class="badge ${cls}">${esc(code)}</span>`;
   }
@@ -389,7 +392,7 @@
     const cfg = state.config || {};
     const hubCount = getHubAnnouncedPayers().length;
     const uniSum = (state.data.universe_summary && state.data.universe_summary.summary) || {};
-    const universeTotal = uniSum.total_parent_orgs || (state.data.payer_universe || []).length || 438;
+    const universeTotal = uniSum.total_parent_orgs || (state.data.payer_universe || []).length || 430;
     const deepSharePct = uniSum.deep_audited_enrollment_share_pct != null ? uniSum.deep_audited_enrollment_share_pct : 68.7;
 
     const vars = {
@@ -931,7 +934,8 @@
       legendEl.innerHTML = `
         <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-primary)"></span> Open Data (A3 / A2)</span>
         <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-secondary)"></span> Metadata Only (A1)</span>
-        <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-muted)"></span> Gated / Unavailable (A0)</span>
+        <span class="chart-legend-item"><span class="chart-swatch" style="background:var(--chart-muted)"></span> Portal-Gated (A0)</span>
+        <span class="chart-legend-item"><span class="chart-swatch" style="background:#cbd5e1"></span> Not Cataloged (U)</span>
       `;
     }
 
@@ -939,21 +943,25 @@
       { code: "A3", label: "A3 · Open Anonymous", color: "var(--chart-primary)", desc: "Valid FHIR R4 /metadata + live unauthenticated bundles" },
       { code: "A2", label: "A2 · Open Data w/ Quirk", color: "#60a5fa", desc: "Live unauthenticated bundles, while /metadata returns 400/404" },
       { code: "A1", label: "A1 · Metadata Only", color: "var(--chart-secondary)", desc: "Public /metadata HTTP 200, resource search gated or failing" },
-      { code: "A0", label: "A0 · Gated / Unavailable", color: "var(--chart-muted)", desc: "Portal registration, OAuth2/API key required, or 5xx error" },
+      { code: "A0", label: "A0 · Portal-Gated / Unavail", color: "var(--chart-muted)", desc: "Known Plan-Net URL confirmed auth-gated (401/403), 5xx, or unreachable" },
+      { code: "U", label: "U · Not Cataloged", color: "#cbd5e1", desc: "Plan-Net FHIR base URL not yet indexed by Open Lantern" },
     ];
 
-    const plotX = 210;
-    const plotW = 470;
+    const plotX = 215;
+    const plotW = 465;
     const rightLabelX = plotX + plotW + 14;
-    const rowH = 44;
+    const rowH = 42;
     const topPad = 24;
     const svgW = 820;
     const svgH = topPad + postureDefs.length * rowH + 26;
-    const ticks = [0, 5, 10, 15, 20];
+    const maxCnt = Math.max(20, ...postureDefs.map((pd) => payers.filter((p) => p.access_posture === pd.code).length));
+    const axisMax = Math.ceil(maxCnt / 20) * 20;
+    const step = axisMax / 4;
+    const ticks = [0, step, step * 2, step * 3, axisMax];
 
     const gridLines = ticks
       .map((t) => {
-        const x = plotX + (t / 20) * plotW;
+        const x = plotX + (t / axisMax) * plotW;
         return `
           <line x1="${x}" y1="${topPad - 6}" x2="${x}" y2="${svgH - 22}" stroke="var(--chart-grid)" stroke-width="1" />
           <text x="${x}" y="${svgH - 6}" text-anchor="middle" fill="var(--ink-tertiary)" font-size="11" font-family="var(--font-mono)">${t}</text>
@@ -967,7 +975,7 @@
         const matched = payers.filter((p) => p.access_posture === pd.code);
         const count = matched.length;
         const pct = ((100 * count) / total).toFixed(1);
-        const w = Math.max(4, (count / 20) * plotW);
+        const w = Math.max(4, (count / axisMax) * plotW);
         const sampleNames = matched
           .slice(0, 4)
           .map((p) => p.display_name)
@@ -1102,9 +1110,11 @@
   function statusBadgeHtml(status) {
     const map = {
       verified_fhir: ["Verified FHIR", "badge-a3"],
+      epa_documented: ["FHIR ePA Docs", "wf-doc"],
       hub_signal: ["Hub / EHR Signal", "wf-rx"],
       metadata_qhp: ["Metadata / QHP Live", "badge-a2"],
       portal_gated: ["Portal-Gated", "badge-a1"],
+      unmapped: ["Plan-Net API: Not Cataloged", "badge-u"],
       registry_only: ["Registry Only", "badge-a0"],
     };
     const [lbl, cls] = map[status] || ["Registry Only", "badge-a0"];
@@ -1129,37 +1139,47 @@
 
   function computeScoreBreakdown(deep = null, org = null) {
     const rubric = (state.data && state.data.scorecard_rubric) || [
-      { id: "epa_portal", cat: "CMS-0057-F", label: "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", max_pts: 35 },
-      { id: "epa_external", cat: "CMS-0057-F", label: "Live Hub / EHR / Early Adopter Execution", max_pts: 25 },
-      { id: "fhir_live", cat: "FHIR API", label: "Live Public FHIR API (/metadata & Open Search)", max_pts: 30 },
-      { id: "dev_smart", cat: "Dev & Auth", label: "Developer Portal & Registration Discovery", max_pts: 10 },
+      { id: "epa_portal", cat: "CMS-0057-F", label: "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", max_pts: 45 },
+      { id: "epa_external", cat: "CMS-0057-F", label: "Live Hub / EHR / Early Adopter Execution", max_pts: 35 },
+      { id: "fhir_live", cat: "FHIR API", label: "Live Public FHIR Baseline — Plan-Net", max_pts: 15 },
+      { id: "dev_smart", cat: "Dev & Auth", label: "Developer Portal Discovery", max_pts: 5 },
     ];
     const ch = String((org && org.checks) || (deep && deep.scorecard_checks) || "UUUU");
 
-    // 1. Public Portal FHIR ePA Specs (35 pts)
-    const epaTier = deep && deep.epa_depth ? deep.epa_depth.disclosure_tier : null;
+    // 1. Public Portal FHIR ePA Specs (45 pts)
+    const epaDepth = deep && deep.epa_depth ? deep.epa_depth : null;
+    const epaTier = epaDepth ? epaDepth.disclosure_tier : null;
+    const wf = (epaDepth && epaDepth.workflows) || {};
+    const wfKeys = ["crd", "dtr", "pas_submit", "pas_updates_push"];
+    const docCount = wfKeys.filter((k) => wf[k] === "documented_ig").length;
+    const hasPreviewHub = wfKeys.some((k) => wf[k] === "preview_hub");
     let pts1 = 0;
     let reason1 = "No public CRD / DTR / PAS specs found on developer portal.";
-    if (epaTier === "fhir_documented") {
-      pts1 = 35;
-      reason1 = "Public developer portal documents FHIR ePA specs (CRD / DTR / PAS).";
+    if (epaTier === "fhir_documented" || docCount > 0) {
+      pts1 = docCount >= 4 ? 45 : docCount === 3 ? 38 : docCount === 2 ? 30 : 20;
+      reason1 =
+        docCount >= 4
+          ? "Public developer portal documents all 4 FHIR ePA workflows (CRD, DTR, PAS Submit, PAS Push/Inquire)."
+          : `Public developer portal documents ${docCount}/4 FHIR ePA workflows (proportional credit).`;
     } else if (epaTier === "preview_documented") {
-      pts1 = 18;
-      reason1 = "Public developer portal publishes preview / coming-soon ePA docs.";
+      pts1 = hasPreviewHub ? 18 : 15;
+      reason1 = hasPreviewHub
+        ? "Public developer portal publishes interactive / preview hub FHIR ePA docs."
+        : "Public developer portal publishes coming-soon ePA docs.";
     }
+    if (deep && deep.score_epa_specs != null) pts1 = Number(deep.score_epa_specs);
+    else if (org && org.s_epa != null) pts1 = Number(org.s_epa);
 
-    // 2. Live Hub / EHR / Early Adopter Execution (25 pts)
+    // 2. Live Hub / EHR / Early Adopter Execution (35 pts, additive & capped at 35)
     let liveEhr = null;
     let avPa = false;
     let oxPa = false;
     let ea = false;
-    let otherHub = false;
     if (org) {
       liveEhr = org.ehr || null;
       avPa = Boolean(org.av_pa);
       oxPa = Boolean(org.ox_pa);
       ea = Boolean(org.ea);
-      otherHub = Boolean(org.av_p2p || org.ox_prv || org.ox_p2p);
     } else if (deep) {
       liveEhr = deep.live_ehr_signal || null;
       const hubs = Array.isArray(deep.intermediary_hubs) ? deep.intermediary_hubs : [];
@@ -1168,55 +1188,76 @@
       avPa = Boolean(av && av.prior_auth);
       oxPa = Boolean(ox && ox.prior_auth);
       ea = Boolean(deep.cms_early_adopter);
-      otherHub = Boolean((av && av.payer_to_payer) || (ox && (ox.provider_access || ox.payer_to_payer)));
     }
     let pts2 = 0;
-    let reason2 = "No live EHR rollout, PA clearinghouse hub listing, or CMS Early Adopter signal.";
+    const parts2 = [];
     if (liveEhr) {
-      pts2 = 25;
-      reason2 = `Confirmed live EHR rollout (${liveEhr}).`;
-    } else if (avPa || oxPa) {
-      pts2 = 18;
-      const hubNames = [avPa ? "Availity" : null, oxPa ? "OnyxOS / Safhir" : null].filter(Boolean).join(" & ");
-      reason2 = `Listed for Prior Auth on ${hubNames} hub.`;
-    } else if (ea) {
-      pts2 = 12;
-      reason2 = "Named CMS-0057-F Early Adopter.";
-    } else if (otherHub) {
-      pts2 = 5;
-      reason2 = "Listed on clearinghouse hub for Provider Access or Payer-to-Payer (no Prior Auth yet).";
+      pts2 += 25;
+      parts2.push(`Live EHR rollout (${liveEhr}, +25)`);
     }
+    if (avPa || oxPa) {
+      pts2 += 20;
+      const hubNames = [avPa ? "Availity" : null, oxPa ? "OnyxOS / Safhir" : null].filter(Boolean).join(" & ");
+      parts2.push(`Open PA Hub (${hubNames}, +20)`);
+    }
+    if (ea) {
+      pts2 += 10;
+      parts2.push("CMS Early Adopter (+10)");
+    }
+    const rawPts2 = pts2;
+    pts2 = Math.min(35, pts2);
+    if (deep && deep.score_hub_ehr != null) pts2 = Number(deep.score_hub_ehr);
+    else if (org && org.s_hub != null) pts2 = Number(org.s_hub);
+    const reason2 = parts2.length
+      ? `${parts2.join(" · ")}${rawPts2 > 35 ? " — capped at 35 pts" : ""}.`
+      : "No live EHR rollout, open PA hub listing, or CMS Early Adopter signal (non-PA P2P-only hub listings = 0 pts).";
 
-    // 3. Live Public FHIR API (30 pts)
+    // 3. Live Public FHIR Baseline — Plan-Net (15 pts)
     const c3 = ch[2] || "U";
     const posture = deep && deep.access_posture ? deep.access_posture : null;
-    const postureSuffix = posture ? ` (Plan-Net posture ${posture})` : "";
     let pts3 = 0;
-    let reason3 = `Public FHIR endpoint gated, requires registration/auth, or unreachable${postureSuffix}.`;
-    if (c3 === "P") {
-      pts3 = 30;
-      reason3 = `Live FHIR R4 /metadata and open unauthenticated endpoint verified${postureSuffix}.`;
+    let reason3 =
+      posture === "U"
+        ? "Plan-Net API: Not Cataloged (base URL not yet indexed by Open Lantern)."
+        : posture === "A0"
+        ? "Known Plan-Net endpoint confirmed portal-gated (401/403), 5xx, or unreachable (A0)."
+        : "No verified unauthenticated public FHIR baseline endpoint.";
+    if (deep) {
+      if (posture === "A3") {
+        pts3 = 15;
+        reason3 = "Live FHIR R4 /metadata and open unauthenticated Plan-Net search verified (A3).";
+      } else if (posture === "A2") {
+        pts3 = 10;
+        reason3 = "Live unauthenticated FHIR search Bundles returned HTTP 200 with a /metadata quirk (A2).";
+      } else if (posture === "A1") {
+        pts3 = 8;
+        reason3 = "Public /metadata HTTP 200 without open unauthenticated search (A1).";
+      }
+    } else if (c3 === "P") {
+      pts3 = 15;
+      reason3 = "Live FHIR R4 CapabilityStatement verified via CMS SMA directory.";
     } else if (c3 === "H") {
-      pts3 = 20;
-      reason3 =
-        posture === "A2"
-          ? `Live unauthenticated FHIR search Bundles returned HTTP 200 with a /metadata quirk${postureSuffix}.`
-          : `Public /metadata or QHP machine-readable JSON returned HTTP 200 without open search${postureSuffix}.`;
+      pts3 = 8;
+      reason3 = "Public /metadata or QHP machine-readable JSON returned HTTP 200.";
     }
+    if (deep && deep.score_fhir_baseline != null) pts3 = Number(deep.score_fhir_baseline);
+    else if (org && org.s_fhir != null) pts3 = Number(org.s_fhir);
 
-    // 4. Developer Portal & Registration Discovery (10 pts; Plan-Net SMART is unscored telemetry only)
+    // 4. Developer Portal Discovery (5 pts; Plan-Net SMART is unscored telemetry only)
     const c4 = ch[3] || "U";
     const smart = Boolean((org && org.smart) || (deep && deep.smart_config_valid));
     const smartNote = smart ? " (SMART-on-FHIR discovery returned HTTP 200 — tracked as unscored telemetry.)" : "";
     let pts4 = 0;
     let reason4 = "No public developer portal, FHIR registration URL, or agency/QHP URL found.";
     if (c4 === "P") {
-      pts4 = 10;
-      reason4 = `Dedicated public developer portal or FHIR API registration URL discovered.${smartNote}`;
-    } else if (c4 === "H") {
       pts4 = 5;
+      reason4 = `Verified public developer portal or FHIR API registration URL discovered.${smartNote}`;
+    } else if (c4 === "H") {
+      pts4 = 2;
       reason4 = `General agency homepage or QHP machine-readable index URL discovered (no dedicated developer portal).${smartNote}`;
     }
+    if (deep && deep.score_dev_portal != null) pts4 = Number(deep.score_dev_portal);
+    else if (org && org.s_dev != null) pts4 = Number(org.s_dev);
 
     const earnedArr = [pts1, pts2, pts3, pts4];
     const reasonsArr = [reason1, reason2, reason3, reason4];
@@ -1256,19 +1297,19 @@
 
   function openScoreExplainerModal() {
     const deepCount = (state.data && state.data.payers ? state.data.payers.length : 116);
-    const uniCount = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 420);
+    const uniCount = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
     const html = `
       <div class="about-stack">
         <div class="about-card">
-          <h4>Deterministic 100-Point Readiness Rubric</h4>
+          <h4>Deterministic 100-Point Readiness Rubric (80/20 Rebalanced)</h4>
           <p>
             Every deeply audited payer (${deepCount}) and regulated CMS-0057-F parent organization (${fmtInt(uniCount)}) is scored automatically on the same 4 criteria:
-            <strong>60 points</strong> for CMS-0057-F electronic prior authorization (ePA) readiness plus <strong>40 points</strong> for live public FHIR API &amp; developer portal discovery.
+            <strong>80 points</strong> for CMS-0057-F electronic prior authorization (ePA) readiness plus <strong>20 points</strong> for live public FHIR Plan-Net baseline &amp; developer portal discovery—ensuring no zero-ePA plan can outscore a live EHR launch, open PA hub, or documented ePA plan.
           </p>
           <div class="score-modal-tiers" aria-label="Score color tiers">
             <span class="score-modal-tier-item"><span class="badge badge-a3">60–100</span> Strong public readiness</span>
-            <span class="score-modal-tier-item"><span class="badge wf-rx">30–59</span> Partial / active rollout</span>
-            <span class="score-modal-tier-item"><span class="badge badge-a2">1–29</span> Early or portal-only signal</span>
+            <span class="score-modal-tier-item"><span class="badge wf-rx">30–59</span> Active ePA / hub rollout</span>
+            <span class="score-modal-tier-item"><span class="badge badge-a2">1–29</span> Baseline or early signal</span>
             <span class="score-modal-tier-item"><span class="badge badge-a0">0</span> No public signal yet</span>
           </div>
         </div>
@@ -1285,34 +1326,34 @@
             <tbody>
               <tr>
                 <td><span class="payer-seg-sub">CMS-0057-F</span><div class="payer-name-cell">Public Portal FHIR ePA Specs</div></td>
-                <td class="num mono"><strong>35</strong></td>
-                <td class="payer-seg-sub"><strong>35 pts</strong> public CRD/DTR/PAS specs · <strong>18 pts</strong> preview / coming-soon docs · <strong>0 pts</strong> undisclosed.</td>
+                <td class="num mono"><strong>45</strong></td>
+                <td class="payer-seg-sub"><strong>45 pts</strong> full 4/4 documented IGs (CRD, DTR, PAS Submit, PAS Push/Inquire) · <strong>38 pts</strong> (3/4) · <strong>30 pts</strong> (2/4) · <strong>20 pts</strong> (1/4) · <strong>15–18 pts</strong> preview / coming-soon docs · <strong>0 pts</strong> undisclosed or delegated-only.</td>
               </tr>
               <tr>
                 <td><span class="payer-seg-sub">CMS-0057-F</span><div class="payer-name-cell">Live Hub / EHR / Early Adopter</div></td>
-                <td class="num mono"><strong>25</strong></td>
-                <td class="payer-seg-sub"><strong>25 pts</strong> confirmed live EHR rollout (e.g. Epic CRD, athenahealth) · <strong>18 pts</strong> Availity or OnyxOS/Safhir Prior Auth hub · <strong>12 pts</strong> CMS Early Adopter · <strong>5 pts</strong> non-PA hub listing (Provider Access / P2P) · <strong>0 pts</strong> none.</td>
+                <td class="num mono"><strong>35</strong></td>
+                <td class="payer-seg-sub">Additive, capped at 35: <strong>+25 pts</strong> confirmed live EHR production ePA launch · <strong>+20 pts</strong> open CMS-0057-F PA Hub (Availity or OnyxOS/Safhir; non-PA P2P-only = 0) · <strong>+10 pts</strong> CMS Early Adopter cohort.</td>
               </tr>
               <tr>
-                <td><span class="payer-seg-sub">FHIR API</span><div class="payer-name-cell">Live Public FHIR API</div></td>
-                <td class="num mono"><strong>30</strong></td>
-                <td class="payer-seg-sub"><strong>30 pts</strong> valid FHIR R4 <code>/metadata</code> + open unauthenticated search (<code>A3</code> or <code>A2</code>, or valid SMA CapabilityStatement) · <strong>20 pts</strong> live open Bundles with <code>/metadata</code> quirk (<code>A2</code>), or public <code>/metadata</code> / QHP JSON HTTP 200 without open search (<code>A1</code>) · <strong>0 pts</strong> gated, auth-only, or error (<code>A0</code>).</td>
+                <td><span class="payer-seg-sub">FHIR API</span><div class="payer-name-cell">Live Public FHIR Baseline — Plan-Net</div></td>
+                <td class="num mono"><strong>15</strong></td>
+                <td class="payer-seg-sub"><strong>15 pts</strong> <code>A3</code> open anonymous (or verified SMA CapabilityStatement) · <strong>10 pts</strong> <code>A2</code> open w/ quirk · <strong>8 pts</strong> <code>A1</code> metadata-only / QHP JSON · <strong>0 pts</strong> <code>A0</code> confirmed portal-gated or <code>U</code> Not Cataloged.</td>
               </tr>
               <tr>
-                <td><span class="payer-seg-sub">Dev &amp; Auth</span><div class="payer-name-cell">Developer Portal &amp; Registration Discovery</div></td>
-                <td class="num mono"><strong>10</strong></td>
-                <td class="payer-seg-sub"><strong>10 pts</strong> dedicated developer portal or FHIR API registration URL · <strong>5 pts</strong> general agency homepage or QHP machine-readable index URL only · <strong>0 pts</strong> neither found. <em>Plan-Net <code>/.well-known/smart-configuration</code> is tracked as unscored telemetry only (0 pts) because Plan-Net directories are unauthenticated by CMS rule.</em></td>
+                <td><span class="payer-seg-sub">Dev &amp; Auth</span><div class="payer-name-cell">Developer Portal Discovery</div></td>
+                <td class="num mono"><strong>5</strong></td>
+                <td class="payer-seg-sub"><strong>5 pts</strong> verified public developer portal or FHIR API registration URL (<strong>2 pts</strong> general agency/QHP URL only in universe) · <strong>0 pts</strong> none. <em>Plan-Net <code>/.well-known/smart-configuration</code> is tracked as unscored telemetry only (0 pts) because Plan-Net directories are unauthenticated by CMS rule.</em></td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="about-card">
-          <h4>Plan-Net Posture (A0–A3) vs. Operational Status</h4>
+          <h4>Plan-Net Posture (A0–A3 &amp; U) vs. Operational Status</h4>
           <p>
-            <strong>A0–A3</strong> measures public reachability of CMS-9115-F FHIR Plan-Net directories:
-            <code>A3</code> (Open Anonymous), <code>A2</code> (Open w/ Quirk), <code>A1</code> (Metadata Only), and <code>A0</code> (Gated / Unavailable).
-            Similarly, <code>operational_status</code> (<em>Verified FHIR</em>, <em>Hub / EHR Signal</em>, <em>Metadata / QHP Live</em>, <em>Portal-Gated</em>, <em>Registry Only</em>) reflects live FHIR endpoint and hub probe reachability <strong>independently of Criterion 1 ePA portal documentation</strong>—so a plan publishing open FHIR ePA specs or previews with an <code>A0</code> gated Plan-Net directory can score 28–45/100 while showing <em>Portal-Gated</em>.
+            <strong>A0–A3 &amp; U</strong> separate verified Plan-Net behavior from unindexed endpoints:
+            <code>A3</code> (Open Anonymous), <code>A2</code> (Open w/ Quirk), <code>A1</code> (Metadata Only), <code>A0</code> (Confirmed Portal-Gated / Unavailable on a known URL), and <code>U</code> (Not Cataloged — base URL not yet indexed by Open Lantern).
+            Plans publishing open FHIR ePA specs or previews (<code>fhir_documented</code> / <code>preview_documented</code>) are never downgraded to <em>Portal-Gated</em> solely because their Plan-Net URL is not cataloged yet.
           </p>
         </div>
       </div>
@@ -1347,7 +1388,7 @@
             <div class="kv-k">Open Lantern Readiness Score</div>
             <button type="button" class="score-explain-link" data-explain-score>Explain rubric</button>
           </div>
-          <div class="payer-seg-sub">Deterministic 4-criterion rubric (60 pts CMS-0057-F ePA · 40 pts FHIR API &amp; Dev Portal)</div>
+          <div class="payer-seg-sub">Deterministic 4-criterion rubric (80 pts CMS-0057-F ePA · 20 pts FHIR Baseline &amp; Dev Portal)</div>
         </div>
         <div class="scorecard-hero-num">${Number(score) || 0}<span class="scorecard-hero-denom">/100</span></div>
       </div>
@@ -1562,7 +1603,12 @@
       .map((item, idx) => {
         const code = ch[idx] || "U";
         const cls = code === "P" ? "wf-doc" : code === "H" ? "wf-preview" : "wf-none";
-        const stTxt = code === "P" ? "Verified" : code === "H" ? "Partial" : "None";
+        let stTxt = code === "P" ? "Verified" : code === "H" ? "Partial" : "None";
+        if (item.id === "fhir_live" && p.access_posture === "U") {
+          stTxt = "Not Cataloged";
+        } else if (item.id === "fhir_live" && p.access_posture === "A0") {
+          stTxt = "Portal-Gated";
+        }
         const shortName = shortRubricNames[item.id] || item.cat;
         return `<span class="wf-badge ${cls}" title="${esc(item.label)} (${item.max_pts} pts): ${stTxt}">${esc(shortName)}: ${stTxt}</span>`;
       })
@@ -1652,16 +1698,23 @@
             <div class="kv-item"><div class="kv-k">CMS-0057-F Calendar</div><div class="kv-v">${esc(p.compliance_calendar || "Jan 1, 2027 (Mandated Plans)")}</div></div>
           </div>
           <div style="margin-bottom:6px"><strong>CMS-0057-F Mandated LOBs:</strong> ${esc((epa.mandated_lobs || []).join(", ") || "—")}</div>
+          ${
+            (epa.voluntary_sbe_lobs || []).length
+              ? `<div style="margin-bottom:6px"><strong>Voluntary / SBE Scope:</strong> ${esc(epa.voluntary_sbe_lobs.join(", "))}</div>`
+              : ""
+          }
           <div style="margin-bottom:8px"><strong>Exempt / Separate LOBs:</strong> ${esc((epa.exempt_lobs || []).join(", ") || "—")}</div>
           <p class="dossier-notes" style="margin:0"><strong>Delegated UM Carve-Outs:</strong> ${esc(epa.delegated_um_carveouts || "Undisclosed in public FHIR docs.")}</p>
         </div>
       </details>
 
       <details class="drawer-section">
-        <summary><span>Live Public FHIR Plan-Net Telemetry</span><span class="disclosure-hint">${esc(p.access_posture)} · ${p.plannet_resources_declared}/8 Res</span></summary>
+        <summary><span>Live Public FHIR Plan-Net Telemetry</span><span class="disclosure-hint">${esc(
+          p.access_posture === "U" ? "U · Not Cataloged" : `${p.access_posture} · ${p.plannet_resources_declared}/8 Res`
+        )}</span></summary>
         <div class="drawer-section-body">
           <div class="dossier-kv">
-            <div class="kv-item"><div class="kv-k">/metadata HTTP</div><div class="kv-v">${p.metadata_http_status ?? "Portal-Gated"} (${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"})</div></div>
+            <div class="kv-item"><div class="kv-k">/metadata HTTP</div><div class="kv-v">${p.metadata_http_status ?? (p.access_posture === "U" ? "Not Cataloged" : "Portal-Gated")} (${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"})</div></div>
             <div class="kv-item"><div class="kv-k">Live Search / Pagination</div><div class="kv-v">HTTP ${p.smoke_http_status ?? "—"} · ${esc(p.pagination_status)}</div></div>
             <div class="kv-item"><div class="kv-k">FHIR Server</div><div class="kv-v">${esc(p.software_name || "Undisclosed")}</div></div>
             <div class="kv-item"><div class="kv-k">CMS-4208-F2 Bulk</div><div class="kv-v">${esc(p.bulk_publish_evidence)}</div></div>
@@ -1669,7 +1722,7 @@
           <div class="pill-grid">${resPills}</div>
           <div class="dossier-url">
             <div class="url-copy-row">
-              <span><strong>Base URL:</strong> ${esc(p.plannet_base_url || "None published (portal gated)")}</span>
+              <span><strong>Base URL:</strong> ${esc(p.plannet_base_url || "Not yet cataloged — submit via Correct the Record")}</span>
               ${p.plannet_base_url ? `<button type="button" class="btn btn-outline btn-sm" id="btn-copy-url">Copy</button>` : ""}
             </div>
             <div><strong>SHA-256:</strong> ${esc(p.metadata_sha256 ? p.metadata_sha256.slice(0, 24) + "…" : "—")}</div>
@@ -2782,7 +2835,7 @@
       return true;
     });
 
-    const postureRank = { A3: 3, A2: 2, A1: 1, A0: 0 };
+    const postureRank = { A3: 4, A2: 3, A1: 2, A0: 1, U: 0 };
     const tierScore = (p) => {
       const tier = (p.epa_depth || {}).disclosure_tier;
       if (tier === "fhir_documented") return 400 + epaReadinessScore((p.epa_depth || {}).workflows);
@@ -3157,6 +3210,9 @@
     if (av || ox) {
       const avPayers = (av && av.payers) || [];
       const paCnt = avPayers.filter((p) => p.prior_auth).length;
+      const avDeepPaCnt = new Set(
+        avPayers.filter((p) => p.prior_auth && p.matched_payer_id).map((p) => p.matched_payer_id)
+      ).size;
       const prvCnt = avPayers.filter((p) => p.provider_access).length;
       const p2pCnt = avPayers.filter((p) => p.payer_to_payer).length;
       const oxPayers = (ox && ox.payers) || [];
@@ -3165,7 +3221,7 @@
         <div class="hub-meta-strip">
           <div class="hub-meta-cell">
             <div class="hub-meta-label">Availity Gateway (${avPayers.length} Plans)</div>
-            <div class="hub-meta-val">${paCnt} PA · ${prvCnt} Prov · ${p2pCnt} P2P · IP: ${esc((av && av.production_ip_status) || "TBD")}</div>
+            <div class="hub-meta-val">${paCnt} PA · ${avDeepPaCnt} Deep-Audited · ${prvCnt} Prov · ${p2pCnt} P2P · IP: ${esc((av && av.production_ip_status) || "TBD")}</div>
           </div>
           <div class="hub-meta-cell">
             <div class="hub-meta-label">Availity Companion Guide</div>
@@ -3665,7 +3721,7 @@
         .join("");
       methGrid.innerHTML = `
         <div class="methodology-col">
-          <h4>Plan-Net Access Posture (A0–A3)</h4>
+          <h4>Plan-Net Access Posture (A0–A3 &amp; U)</h4>
           <ul class="clean-list">${postureList}</ul>
         </div>
         <div class="methodology-col">
@@ -3673,7 +3729,7 @@
           <ul class="clean-list">
             <li><strong>Public Portal Specs:</strong> Verifiable CRD, DTR, or PAS endpoint docs published directly on the payer's developer portal.</li>
             <li><strong>Hub / EHR / Early Adopter:</strong> Live-scraped Availity or OnyxOS / Safhir CMS-0057-F PA Hub listing, confirmed EHR CRD/PAS rollout, or CMS Early Adopter roster.</li>
-            <li><strong>Delegated UM Carve-Outs:</strong> Documented specialty prior-auth delegation (EviCore, Carelon, Evolent/NIA, TurningPoint).</li>
+            <li><strong>Delegated UM Carve-Outs:</strong> Documented specialty prior-auth delegation (EviCore, Carelon, Evolent/NIA, TurningPoint, Optum Specialty UM, Cohere Health).</li>
           </ul>
         </div>
         <div class="methodology-col">
@@ -3733,6 +3789,10 @@
 
   function renderSignalCard(article, compact = false) {
     const payers = state.data ? state.data.payers : [];
+    const uniSum = (state.data && state.data.universe_summary && state.data.universe_summary.summary) || {};
+    const universeTotal = uniSum.total_parent_orgs || (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
+    const totalPayers = payers.length || 116;
+    const summaryText = tpl(article.summary, { universeTotal, totalPayers });
     const linkedPayers = (article.payerIds || [])
       .map((id) => payers.find((p) => p.payer_id === id))
       .filter(Boolean);
@@ -3761,7 +3821,7 @@
         <h3 class="signal-title">
           <a href="${esc(article.url)}" target="_blank" rel="noopener">${esc(article.title)} &nearr;</a>
         </h3>
-        <p class="signal-summary">${esc(article.summary)}</p>
+        <p class="signal-summary">${esc(summaryText)}</p>
         <div class="signal-footer">
           <div class="signal-payer-chips">${chipsHtml}${extraCount}</div>
           <a class="signal-link" href="${esc(article.url)}" target="_blank" rel="noopener">${linkLabel}</a>
@@ -4340,9 +4400,11 @@
       if (uniStatusSel && statusCounts) {
         const labels = {
           verified_fhir: "Verified FHIR",
+          epa_documented: "FHIR ePA Docs",
           hub_signal: "Hub / EHR Signal",
           metadata_qhp: "Metadata / QHP Live",
           portal_gated: "Portal-Gated",
+          unmapped: "Plan-Net API: Not Cataloged",
           registry_only: "Registry Only",
         };
         uniStatusSel.innerHTML =

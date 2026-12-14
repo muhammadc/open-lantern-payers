@@ -125,7 +125,8 @@
       { "code": "A3", "label": "Open Anonymous", "desc": "Valid FHIR R4 /metadata HTTP 200 plus live unauthenticated FHIR Bundles." },
       { "code": "A2", "label": "Open w/ Quirk", "desc": "Live unauthenticated FHIR Bundles, while /metadata returns HTTP 400/404." },
       { "code": "A1", "label": "Metadata Only", "desc": "Public /metadata HTTP 200, while unauthenticated resource search returns 401/404/5xx." },
-      { "code": "A0", "label": "Gated / Unavail", "desc": "Requires portal registration, OAuth2/API key, or returns HTTP 500/503." }
+      { "code": "A0", "label": "Portal-Gated / Unavail", "desc": "Known Plan-Net base URL confirmed portal/auth-gated (401/403), returning 5xx, or unreachable." },
+      { "code": "U", "label": "Not Cataloged", "desc": "Plan-Net FHIR base URL not yet indexed by Open Lantern — submit via Correct the Record." }
     ]
   },
   "usStates": [
