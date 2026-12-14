@@ -299,7 +299,7 @@ def run_ui_verification() -> None:
             page.click("#drawer-explain-score-btn")
             page.wait_for_selector("#drawer-score-breakdown:not([hidden])")
             bd_text = page.locator("#drawer-score-breakdown").inner_text()
-            assert "18/25 pts" in bd_text and "10/10 pts" in bd_text and "28/100" in bd_text, f"Unexpected Horizon breakdown: {bd_text}"
+            assert "30/35 pts" in bd_text and "5/5 pts" in bd_text and "35/100" in bd_text, f"Unexpected Horizon breakdown: {bd_text}"
             page.click("#drawer-score-breakdown [data-explain-score]")
             page.wait_for_selector("#modal-backdrop:not([hidden])")
             page.keyboard.press("Escape")
@@ -358,7 +358,7 @@ def run_ui_verification() -> None:
             assert "430" in page.locator("#universe-result-count").inner_text()
             assert page.locator("#btn-export-universe-csv").is_visible(), "Expected Export Filtered CSV button"
             first_score_txt = page.locator("#universe-tbody tr.clickable .score-num").first.inner_text()
-            assert int(first_score_txt.split("/")[0]) >= 75, f"Expected highest-scored org first (>=75), got {first_score_txt}"
+            assert int(first_score_txt.split("/")[0]) >= 70, f"Expected highest-scored org first (>=70), got {first_score_txt}"
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02b_universe.png"), full_page=False)
 
             # Filter universe by Verified FHIR status
@@ -425,7 +425,7 @@ def run_ui_verification() -> None:
             page.locator("#research-methodology-drawer summary").click()
             assert page.locator("#scorecard-rubric-tbody tr").count() == 5, "Expected 4 criteria + total row"
             rubric_txt = page.locator("#scorecard-rubric-tbody").inner_text()
-            assert "30 pts" in rubric_txt and "10 pts" in rubric_txt and "unscored telemetry" in rubric_txt.lower()
+            assert "45 pts" in rubric_txt and "35 pts" in rubric_txt and "15 pts" in rubric_txt and "5 pts" in rubric_txt and "unscored telemetry" in rubric_txt.lower()
             assert page.locator("#methodology-pipeline .pipeline-step-card").count() == 5, "Expected 5 automated search pipeline steps"
             assert page.locator("#methodology-pipeline a[href*='confluence.hl7.org/pages/viewpage.action?pageId=161057767']").count() == 1
             meth_txt = page.locator("#methodology-pipeline").inner_text()

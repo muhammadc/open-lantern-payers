@@ -35,7 +35,7 @@ WEB_DATASET_PATH = WEB_DATA_DIR / "dataset.json"
 WEB_HISTORY_PATH = WEB_DATA_DIR / "history.json"
 WEB_EXPORTS_DIR = WEB_DATA_DIR / "exports"
 
-POSTURE_RANK = {"A3": 3, "A2": 2, "A1": 1, "A0": 0}
+POSTURE_RANK = {"A3": 4, "A2": 3, "A1": 2, "A0": 1, "U": 0}
 EPA_TIER_RANK = {
     "fhir_documented": 3,
     "preview_documented": 2,
@@ -140,7 +140,7 @@ def build_current_snapshot(
     universe = dataset.get("payer_universe") or []
     uni_by_pid = {o["pid"]: o for o in universe if o.get("pid")}
 
-    posture_counts = {"A3": 0, "A2": 0, "A1": 0, "A0": 0}
+    posture_counts = {"A3": 0, "A2": 0, "A1": 0, "A0": 0, "U": 0}
     lats: list[int | None] = []
     scores: list[int] = []
     fhir_docs = 0

@@ -3806,16 +3806,18 @@
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
       },
       "mandated_lobs": [
-        "Medicare Advantage",
-        "ACA QHP"
+        "Medicare Advantage"
+      ],
+      "voluntary_sbe_lobs": [
+        "ACA QHP (State-Based Exchange — exempt from FFM mandate)"
       ],
       "exempt_lobs": [
         "Commercial / ERISA",
         "Rx Drugs (NCPDP SCRIPT)"
       ],
-      "lob_scope_disclosure": "Medicare Advantage & QHP (Onboarding Guide)",
+      "lob_scope_disclosure": "Medicare Advantage & HealthSource RI QHP (Onboarding Guide)",
       "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
-      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "delegated_um_carveouts": "EviCore by Evernorth (verified delegated specialty PA per bcbsri.com/providers/preauthorization, incl. Medicare Advantage PT/OT eff. Jan 1, 2026 and Spine Surgery)",
       "evidence_url": "https://interop.bcbsri.com/",
       "evidence_notes": "Publishes public CMS-0057-F Provider & EHR Onboarding Guide and Technical Specifications (interop.bcbsri.com, linked from bcbsri.com/developers) covering Provider Access, Coverage Requirements Discovery (CRD), Documentation Templates and Rules (DTR), Prior Authorization Support (PAS), and Payer-to-Payer APIs.",
       "is_top_payer": false,
@@ -3829,7 +3831,9 @@
         "Blue Cross RI",
         "Blue Cross & Blue Shield of Rhode Island"
       ],
-      "delegated_um_short": []
+      "delegated_um_short": [
+        "EviCore"
+      ]
     },
     "blue-kc": {
       "disclosure_tier": "undisclosed",
