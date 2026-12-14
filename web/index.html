@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=34" />
+  <link rel="stylesheet" href="styles.css?v=35" />
   <script>
     (function () {
       var saved = null;
@@ -162,7 +162,7 @@
           </div>
 
           <div class="finder-split">
-            <!-- LEFT 50%: SEARCH + US TILE MAP -->
+            <!-- LEFT: SEARCH + GEOGRAPHIC US CHOROPLETH MAP -->
             <div class="surface-card finder-map-pane">
               <div class="finder-controls">
                 <div class="typeahead-wrap">
@@ -185,19 +185,28 @@
                 </select>
               </div>
 
-              <div class="us-tile-map-panel" id="us-tile-map-panel">
-                <div class="us-tile-header">
-                  <div class="us-tile-legend" aria-label="Map legend">
-                    <span class="legend-item"><span class="legend-swatch swatch-regional"></span> Regional + National</span>
-                    <span class="legend-item"><span class="legend-swatch swatch-national"></span> National only</span>
+              <div class="us-geo-map-panel" id="us-geo-map-panel">
+                <div class="us-map-header">
+                  <div class="us-map-legend" aria-label="Monitored plans per state legend">
+                    <span class="legend-scale-wrap">
+                      <span class="legend-scale-label">Plans</span>
+                      <span class="legend-scale" aria-hidden="true">
+                        <span class="legend-step tier-1" title="5–7 monitored plans"></span>
+                        <span class="legend-step tier-2" title="8–10 monitored plans"></span>
+                        <span class="legend-step tier-3" title="11–13 monitored plans"></span>
+                        <span class="legend-step tier-4" title="14+ monitored plans"></span>
+                      </span>
+                      <span class="legend-scale-range" id="us-map-scale-range">5–27</span>
+                    </span>
                     <span class="legend-item"><span class="legend-swatch swatch-selected"></span> Selected</span>
                   </div>
                   <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-state">Reset</button>
                 </div>
-                <div class="us-tile-callout" id="us-tile-callout" aria-live="polite">
-                  Select any state square to view every monitored health plan in that market.
+                <div class="us-map-callout" id="us-map-callout" aria-live="polite">
+                  Select any state on the map to view every monitored health plan in that market.
                 </div>
-                <div class="us-tile-map" id="us-tile-map" role="group" aria-label="Geometric US state tile map"></div>
+                <div class="us-geo-map" id="us-geo-map" role="group" aria-label="Interactive US geographic choropleth map"></div>
+                <div class="us-mobile-compact-strip" id="us-mobile-compact-strip" aria-label="Quick select Northeast and small states"></div>
               </div>
             </div>
 
@@ -680,6 +689,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=41" defer></script>
+  <script src="app.js?v=42" defer></script>
 </body>
 </html>

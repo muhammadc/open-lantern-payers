@@ -176,19 +176,30 @@ def run_ui_verification() -> None:
             assert page.locator("#reg-scope-drawer").evaluate("el => el.open") is True
             page.locator("#reg-scope-drawer summary").click()
 
-            # Assert 51 equal-square US map tiles with clean 2-letter labels only
-            tile_check = page.evaluate(
+            # Assert 51 interactive US geographic choropleth states (non-geometric Albers USA SVG paths)
+            map_check = page.evaluate(
                 """() => {
-                    const tiles = Array.from(document.querySelectorAll('#us-tile-map .us-tile'));
-                    const allSquare = tiles.every(t => {
-                        const r = t.getBoundingClientRect();
-                        return r.width > 20 && Math.abs(r.width - r.height) <= 1.5;
-                    });
-                    const cleanLabels = tiles.every(t => /^[A-Z]{2}$/.test(t.textContent.trim()));
-                    return { count: tiles.length, allSquare, cleanLabels };
+                    const svg = document.querySelector('#us-geo-map svg.us-geo-svg');
+                    const states = Array.from(document.querySelectorAll('#us-geo-map .us-state-group[data-state]'));
+                    const paths = Array.from(document.querySelectorAll('#us-geo-map .us-state-shape'));
+                    const cleanLabels = states.every(s => /^[A-Z]{2}$/.test(s.dataset.state || ''));
+                    const distinctShapes = new Set(paths.map(p => (p.getAttribute('d') || '').length)).size;
+                    return {
+                        hasSvg: Boolean(svg),
+                        stateCount: states.length,
+                        pathCount: paths.length,
+                        cleanLabels,
+                        nonGeometric: distinctShapes > 30,
+                    };
                 }"""
             )
-            assert tile_check == {"count": 51, "allSquare": True, "cleanLabels": True}, f"Bad US tile map: {tile_check}"
+            assert map_check == {
+                "hasSvg": True,
+                "stateCount": 51,
+                "pathCount": 51,
+                "cleanLabels": True,
+                "nonGeometric": True,
+            }, f"Bad US geographic map: {map_check}"
 
             # Assert 50/50 split: map on left half, payer list on right half
             split_check = page.evaluate(
@@ -207,13 +218,13 @@ def run_ui_verification() -> None:
             page.locator("#find-my-payer").scroll_into_view_if_needed()
             page.wait_for_timeout(120)
             # Assert zero vertical map bounce when hovering short (OH) vs long (DC) state names
-            top_before = page.evaluate("document.querySelector('#us-tile-map').offsetTop")
-            page.hover("#us-tile-map [data-tile-state='OH']")
-            top_oh = page.evaluate("document.querySelector('#us-tile-map').offsetTop")
-            page.hover("#us-tile-map [data-tile-state='DC']")
-            top_dc = page.evaluate("document.querySelector('#us-tile-map').offsetTop")
+            top_before = page.evaluate("document.querySelector('#us-geo-map').offsetTop")
+            page.hover("#us-geo-map [data-state='OH']")
+            top_oh = page.evaluate("document.querySelector('#us-geo-map').offsetTop")
+            page.hover("#us-geo-map [data-state='DC']")
+            top_dc = page.evaluate("document.querySelector('#us-geo-map').offsetTop")
             assert top_before == top_oh == top_dc, f"Map bounced on hover: {top_before}, {top_oh}, {top_dc}"
-            assert page.locator("#us-tile-map [data-tile-state='NJ'].selected").count() == 1, "Expected NJ selected by default"
+            assert page.locator("#us-geo-map [data-state='NJ'].selected").count() == 1, "Expected NJ selected by default"
             assert page.locator("#find-state-select").input_value() == "NJ", "Expected state dropdown set to NJ"
             nj_text = page.locator("#state-results-wrap").inner_text()
             assert "Horizon Blue Cross Blue Shield of New Jersey" in nj_text and "10 Payers in New Jersey (NJ)" in nj_text
@@ -240,9 +251,9 @@ def run_ui_verification() -> None:
             assert page.locator("#landing-signals-grid .signal-card").count() == 3
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01f_signals_preview.png"), full_page=False)
 
-            # Test clicking another state square (WA) loads FULL table of all WA payers on the right half
+            # Test clicking another state on the geographic map (WA) loads FULL table of all WA payers on the right half
             page.locator("#find-my-payer").scroll_into_view_if_needed()
-            page.click("#us-tile-map [data-tile-state='WA']")
+            page.click("#us-geo-map [data-state='WA']")
             page.wait_for_selector("#state-results-tbody tr.clickable")
             wa_rows = page.locator("#state-results-tbody tr.clickable").count()
             assert wa_rows >= 10, f"Expected full WA payer list (>=10 rows), got {wa_rows}"
@@ -491,6 +502,13 @@ def run_ui_verification() -> None:
             mpage.click("#tab-readiness")
             mpage.wait_for_timeout(220)
             mpage.locator("#find-my-payer").scroll_into_view_if_needed()
+            assert mpage.locator("#us-geo-map svg.us-geo-svg").is_visible(), "Expected geographic US SVG map visible on mobile"
+            assert mpage.locator("#us-mobile-compact-strip").is_visible(), "Expected compact East Coast quick-tap strip visible on mobile"
+            mpage.click("#us-mobile-compact-strip [data-compact-state='DC']")
+            mpage.wait_for_timeout(100)
+            assert mpage.locator("#find-state-select").input_value() == "DC", "Expected compact pill tap to select DC"
+            mpage.click("#us-mobile-compact-strip [data-compact-state='NJ']")
+            mpage.wait_for_timeout(100)
             mpage.fill("#find-payer-input", "horizo")
             mpage.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer='horizon-bcbsnj']")
             mta_metrics = mpage.evaluate("""() => {

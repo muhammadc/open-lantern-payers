@@ -7,6 +7,7 @@
     config: null,
     data: null,
     researchFeed: null,
+    usMapGeo: null,
     activeView: "readiness",
     overviewChartMode: "epa",
     topPayerFilter: "all",
@@ -1959,7 +1960,7 @@
     URL.revokeObjectURL(url);
   }
 
-  /* US State Helpers & Tile Map */
+  /* US State Helpers & Geographic Choropleth Map (Albers USA) */
   function payerStates(p) {
     return p.epa_depth && Array.isArray(p.epa_depth.states) ? p.epa_depth.states : ["NATIONAL"];
   }
@@ -1992,12 +1993,19 @@
     return { total: regional + national, regional, national };
   }
 
-  function updateTileCallout(hoverCode = null) {
-    const el = $("#us-tile-callout");
+  function stateChoroplethTier(total) {
+    if (total >= 14) return "tier-4";
+    if (total >= 11) return "tier-3";
+    if (total >= 8) return "tier-2";
+    return "tier-1";
+  }
+
+  function updateMapCallout(hoverCode = null) {
+    const el = $("#us-map-callout");
     if (!el || !state.data) return;
     const target = hoverCode || (state.selectedState !== "ALL" ? state.selectedState : null);
     if (!target) {
-      el.innerHTML = `Select any state square below to view monitored health plans active in that market.`;
+      el.innerHTML = `Select any state on the map below to view monitored health plans active in that market.`;
       return;
     }
     const counts = statePayerCounts(target);
@@ -2009,37 +2017,168 @@
     el.innerHTML = `${verb} <strong>${esc(stateNameFor(target))} (${esc(target)})</strong>: <strong>${counts.total}</strong> monitored payers (${regionalText}).`;
   }
 
-  function renderUsTileMap() {
-    const mapEl = $("#us-tile-map");
-    if (!mapEl || !state.data) return;
+  const SMALL_LABEL_STATES = new Set(["WV", "SC", "IN", "ME", "LA", "MS", "AL", "KY", "VA", "TN", "AR", "HI"]);
+  const MOBILE_COMPACT_STATES = ["VT", "NH", "MA", "RI", "CT", "NJ", "DE", "MD", "DC", "HI"];
 
-    mapEl.innerHTML = getUsStates()
-      .map(([code, name, col, row]) => {
+  function renderUsGeoMap() {
+    const mapEl = $("#us-geo-map");
+    if (!mapEl || !state.data || !state.usMapGeo) return;
+
+    const geo = state.usMapGeo;
+    const geoStates = geo.states || {};
+    const [pillW, pillH] = geo.calloutSize || [52, 30];
+    const halfW = pillW / 2;
+    const halfH = pillH / 2;
+
+    const entries = getUsStates()
+      .map(([code, name]) => {
+        const g = geoStates[code];
+        if (!g) return null;
         const counts = statePayerCounts(code);
-        const cls = [
-          "us-tile",
-          counts.regional > 0 ? "has-regional" : "national-only",
-          state.selectedState === code ? "selected" : "",
-        ]
-          .filter(Boolean)
-          .join(" ");
+        return {
+          code,
+          name,
+          geo: g,
+          counts,
+          tier: stateChoroplethTier(counts.total),
+          isSelected: state.selectedState === code,
+        };
+      })
+      .filter(Boolean);
+
+    // Update legend range dynamically
+    const rangeEl = $("#us-map-scale-range");
+    if (rangeEl && entries.length) {
+      const totals = entries.map((e) => e.counts.total);
+      rangeEl.textContent = `${Math.min(...totals)}–${Math.max(...totals)}`;
+    }
+
+    // Paint selected state last within polygon layer so its border stays crisp and unclipped
+    const orderedEntries = [...entries].sort((a, b) => Number(a.isSelected) - Number(b.isSelected));
+
+    const polygonMarkup = orderedEntries
+      .map(({ code, name, geo: g, counts, tier, isSelected }) => {
+        const selCls = isSelected ? " selected" : "";
         const tip = `${name} (${code}): ${counts.total} monitored payers (${counts.regional} regional, ${counts.national} national).`;
-        return `<button type="button" class="${cls}" data-tile-state="${code}" style="grid-column:${col};grid-row:${row}" title="${esc(tip)}" aria-label="${esc(tip)}" aria-pressed="${state.selectedState === code}">${code}</button>`;
+        const dcDot = code === "DC" ? `<circle class="us-dc-dot" cx="828" cy="268" r="5" />` : "";
+        const hiPad =
+          code === "HI"
+            ? `<rect class="us-hit-pad" x="212" y="522" width="124" height="82" rx="8" />`
+            : "";
+
+        if (g.callout) {
+          // Compact Northeast / Mid-Atlantic state: geographic shape synced with its callout badge
+          return `<g class="us-state-poly-group ${tier}${selCls}" data-state-poly="${code}" aria-hidden="true">
+            <title>${esc(tip)}</title>
+            <path class="us-state-shape" d="${g.d}" />
+            ${dcDot}
+          </g>`;
+        }
+
+        const smCls = SMALL_LABEL_STATES.has(code) ? " label-sm" : "";
+        return `<g class="us-state-group ${tier}${selCls}" data-state="${code}" role="button" tabindex="0" aria-label="${esc(tip)}" aria-pressed="${isSelected}">
+          <title>${esc(tip)}</title>
+          ${hiPad}
+          <path class="us-state-shape" d="${g.d}" />
+          <text class="us-state-label${smCls}" x="${g.lx}" y="${g.ly}">${code}</text>
+        </g>`;
       })
       .join("");
 
-    mapEl.querySelectorAll("[data-tile-state]").forEach((btn) => {
-      const st = btn.dataset.tileState;
-      btn.addEventListener("mouseenter", () => updateTileCallout(st));
-      btn.addEventListener("focus", () => updateTileCallout(st));
-      btn.addEventListener("mouseleave", () => updateTileCallout(null));
-      btn.addEventListener("blur", () => updateTileCallout(null));
-      btn.addEventListener("click", () => {
+    const calloutEntries = entries.filter((e) => e.geo.callout);
+    const linesMarkup = calloutEntries
+      .map(({ code, geo: g, isSelected }) => {
+        const { px, py, ax, ay } = g.callout;
+        const selCls = isSelected ? " selected" : "";
+        let points;
+        if (code === "VT" || code === "NH") {
+          // Vertical-elbow leader from northern New England pills down to state
+          points = `${px},${py + halfH} ${px},${py + halfH + 10} ${ax},${ay}`;
+        } else {
+          // Clean horizontal-elbow leader from state coast out to Atlantic callout column
+          const elbowX = px - halfW - 14;
+          points = `${ax},${ay} ${elbowX},${py} ${px - halfW},${py}`;
+        }
+        return `<polyline class="us-callout-line${selCls}" data-state-line="${code}" points="${points}" />`;
+      })
+      .join("");
+
+    const calloutPillsMarkup = calloutEntries
+      .map(({ code, name, geo: g, counts, tier, isSelected }) => {
+        const { px, py } = g.callout;
+        const selCls = isSelected ? " selected" : "";
+        const tip = `${name} (${code}): ${counts.total} monitored payers (${counts.regional} regional, ${counts.national} national).`;
+        return `<g class="us-state-group ${tier}${selCls}" data-state="${code}" role="button" tabindex="0" aria-label="${esc(tip)}" aria-pressed="${isSelected}">
+          <title>${esc(tip)}</title>
+          <rect class="us-callout-pill" x="${px - halfW}" y="${py - halfH}" width="${pillW}" height="${pillH}" rx="7" />
+          <text class="us-callout-label" x="${px}" y="${py}">${code}</text>
+        </g>`;
+      })
+      .join("");
+
+    mapEl.innerHTML = `
+      <svg class="us-geo-svg" viewBox="${esc(geo.viewBox || "10 12 1018 598")}" xmlns="http://www.w3.org/2000/svg" aria-hidden="false">
+        <g class="us-map-insets" aria-hidden="true">
+          <path class="us-map-inset-rule" d="M 18 452 L 204 452 L 204 602" />
+          <path class="us-map-inset-rule" d="M 212 518 L 336 518 L 336 602" />
+        </g>
+        <g class="us-states-layer">${polygonMarkup}</g>
+        <g class="us-leaders-layer" aria-hidden="true">${linesMarkup}</g>
+        <g class="us-callouts-layer">${calloutPillsMarkup}</g>
+      </svg>
+    `;
+
+    const setHoverState = (code, active) => {
+      const targets = mapEl.querySelectorAll(
+        `[data-state="${code}"], [data-state-poly="${code}"], [data-state-line="${code}"]`
+      );
+      targets.forEach((el) => el.classList.toggle("is-hovered", active));
+      updateMapCallout(active ? code : null);
+    };
+
+    const bindInteractive = (el, st) => {
+      el.addEventListener("mouseenter", () => setHoverState(st, true));
+      el.addEventListener("mouseleave", () => setHoverState(st, false));
+      el.addEventListener("focus", () => setHoverState(st, true));
+      el.addEventListener("blur", () => setHoverState(st, false));
+      el.addEventListener("click", () => {
         setSelectedState(state.selectedState === st ? "ALL" : st);
       });
-    });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setSelectedState(state.selectedState === st ? "ALL" : st);
+        }
+      });
+    };
 
-    updateTileCallout(null);
+    mapEl.querySelectorAll("[data-state]").forEach((el) => bindInteractive(el, el.dataset.state));
+    mapEl.querySelectorAll("[data-state-poly]").forEach((el) => bindInteractive(el, el.dataset.statePoly));
+
+    // Mobile quick-tap strip for compact Northeast / Mid-Atlantic states & Hawaii
+    const compactEl = $("#us-mobile-compact-strip");
+    if (compactEl) {
+      compactEl.innerHTML = `
+        <div class="us-mobile-compact-label">Quick-tap East Coast &amp; inset markets</div>
+        <div class="us-mobile-compact-pills">
+          ${MOBILE_COMPACT_STATES.map((code) => {
+            const counts = statePayerCounts(code);
+            const tier = stateChoroplethTier(counts.total);
+            const isSel = state.selectedState === code;
+            const tip = `${stateNameFor(code)} (${code}): ${counts.total} monitored payers.`;
+            return `<button type="button" class="us-compact-pill ${tier}${isSel ? " selected" : ""}" data-compact-state="${code}" aria-label="${esc(tip)}" aria-pressed="${isSel}">${code}</button>`;
+          }).join("")}
+        </div>
+      `;
+      compactEl.querySelectorAll("[data-compact-state]").forEach((btn) => {
+        const st = btn.dataset.compactState;
+        btn.addEventListener("click", () => {
+          setSelectedState(state.selectedState === st ? "ALL" : st);
+        });
+      });
+    }
+
+    updateMapCallout(null);
   }
 
   /* Typeahead Search (All 476 CMS-0057-F Orgs + 1,542+ Plan Aliases) */
@@ -2200,7 +2339,7 @@
     }
 
     renderOverviewChart();
-    renderUsTileMap();
+    renderUsGeoMap();
     renderTopPayers();
     renderStateResults();
     renderPayerMix();
@@ -2210,7 +2349,7 @@
     state.selectedState = stCode || "ALL";
     const sel = $("#find-state-select");
     if (sel) sel.value = state.selectedState;
-    renderUsTileMap();
+    renderUsGeoMap();
     renderStateResults();
   }
 
@@ -3154,7 +3293,7 @@
 
 2. Static Web Explorer (HTML/CSS/JS + GitHub Pages):
    - Use Newsreader + Plus Jakarta Sans + JetBrains Mono, #FAFAFA light default + #0B0F19 dark toggle, and a nautical lantern mark.
-   - View 1 (ePA Readiness): Hero + live telemetry beacon SVG, 4 clickable KPI cards, 3-milestone regulatory timeline, interactive 51-tile US Market Lookup map (NJ default, zero hover bounce), 3-mode Telemetry Snapshot (ePA | Intermediary Hubs | Plan-Net), Top Payers table, and Signal Feed.
+   - View 1 (ePA Readiness): Hero + live telemetry beacon SVG, 4 clickable KPI cards, 3-milestone regulatory timeline, interactive Albers USA geographic choropleth Market Lookup map (NJ default, zero hover bounce), 3-mode Telemetry Snapshot (ePA | Intermediary Hubs | Plan-Net), Top Payers table, and Signal Feed.
    - View 2 (All Payers): Searchable/sortable 116-payer ledger with Watchlist filter chip, inline Watchlist bar + CSV export, plus Full 438-org Universe toggle with 100-point Report Card slide-over drawer.
    - View 3 (Research & Data): News & Surveys, Intermediary Hubs & Delegated UM Landscape, 100-point Rubric & SHA-256 Provenance, and CC BY 4.0 Open Exports.`;
 
@@ -4142,17 +4281,20 @@
     bindEvents();
     initParallaxScroll();
     try {
-      const [cfgResp, dataResp, feedResp] = await Promise.all([
+      const [cfgResp, dataResp, feedResp, geoResp] = await Promise.all([
         fetch("site-config.json", { cache: "no-store" }),
         fetch("data/dataset.json", { cache: "no-store" }),
         fetch("research-feed.json", { cache: "no-store" }),
+        fetch("us-states-map.json", { cache: "no-store" }),
       ]);
       if (!cfgResp.ok) throw new Error(`Config HTTP ${cfgResp.status}`);
       if (!dataResp.ok) throw new Error(`Dataset HTTP ${dataResp.status}`);
+      if (!geoResp.ok) throw new Error(`US map geometry HTTP ${geoResp.status}`);
 
       state.config = await cfgResp.json();
       state.data = await dataResp.json();
       state.researchFeed = feedResp.ok ? await feedResp.json() : null;
+      state.usMapGeo = await geoResp.json();
 
       const defaultSt =
         state.config &&
