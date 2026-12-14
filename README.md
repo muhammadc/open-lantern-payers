@@ -2,7 +2,8 @@
 
 **An open, primary-source tracker for US health plan CMS-0057-F electronic prior authorization (ePA) readiness, federal compliance milestones, and local payer lookup for providers and health systems.**
 
-Live Interactive Explorer: **https://muhammadc.github.io/open-lantern-payers/** *(corporate-network / Zscaler friendly)* · Custom domain: **https://payerlantern.org/**
+Live Interactive Explorer: **https://muhammadc.github.io/open-lantern-payers/** 
+Alt domain: **https://payerlantern.org/**
 
 ---
 
