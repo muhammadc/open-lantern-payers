@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T20:19:53Z",
+  "generated_at_utc": "2026-12-14T11:44:35Z",
   "hubs": [
     {
       "hub_id": "availity",
@@ -15,9 +15,9 @@
       "payer_list_url": "https://www.availity.com/cms-0057-f-payer-list/",
       "as_of_label": "November 1st, 2026",
       "go_live_banner": "Expected rolling go-lives throughout H1 2027. A confirmed January 1, 2027 live payer list will be provided as that date approaches.",
-      "scraped_at_utc": "2026-12-08T20:19:51Z",
+      "scraped_at_utc": "2026-12-14T11:44:34Z",
       "payer_list_sha256": "e7f8fe616e430872f1b3f14c0c0904541a1f41d1adf43e5dc631bacf5b96359c",
-      "env_urls_sha256": "4cf9174f73c262778f416e26ee08578d33f2eee42c1b86b1fb9b2e1f84bd47aa",
+      "env_urls_sha256": "4817692600f316e17b0fa1c7eba7514ec005e42a7f49a32a58eac2400000d782",
       "environments": [
         {
           "environment": "Non-Production environment",
@@ -218,22 +218,22 @@
       "hub_name": "OnyxOS / Safhir Registration Portal (Onyx Technology)",
       "hub_type": "Multi-Payer & State Medicaid FHIR API Platform",
       "visibility_posture": "Open Public Data-Providers Roster (OAuth 2.0 / JWKS Onboarding)",
-      "scraped_at_utc": "2026-12-08T20:19:53Z",
+      "scraped_at_utc": "2026-12-14T11:44:35Z",
       "payer_list_url": "https://developer.safhir.io/portal/data-providers/list",
       "portal_url": "https://developer.safhir.io/portal/",
       "docs_url": "https://docs.safhir.io/safhir_api_documentation.html",
       "production_gateway_url": "https://developer.safhir.io/portal/",
       "go_live_banner": "Live production active organizations listed on OnyxOS / Safhir (TEST/STG/Sandbox and inactive rows excluded). Requires OAuth 2.0 / JWKS app registration and per-payer approval.",
-      "payer_list_sha256": "dfb6dd78a2d57d94b0cbd8e683842c0f9384d611727c5f033857e52d5b582116",
+      "payer_list_sha256": "574102a49f158e2e50467d34d5080421bf122424c1cf2f60f8b9c9997db60644",
       "summary": {
         "total_listed_payers": 61,
-        "prior_auth_count": 28,
-        "um_vendor_count": 28,
+        "prior_auth_count": 29,
+        "um_vendor_count": 29,
         "provider_access_count": 42,
         "payer_to_payer_count": 48,
-        "matched_deep_audited_payers": 18,
+        "matched_deep_audited_payers": 16,
         "matched_deep_audited_epa": 7,
-        "matched_medicaid_ffs_epa": 18
+        "matched_medicaid_ffs_epa": 19
       },
       "payers": [
         {
@@ -406,6 +406,17 @@
           "matched_payer_id": null,
           "matched_display_name": null,
           "matched_org_id": "medicaid-ffs-ks",
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "State of Kentucky",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": "medicaid-ffs-ky",
           "prior_auth": true,
           "um_vendor": true,
           "provider_access": true,
@@ -646,7 +657,7 @@
         {
           "raw_payer_name": "BlueCross BlueShield of Vermont",
           "matched_payer_id": null,
-          "matched_display_name": "Blue Cross and Blue Shield of Vermont",
+          "matched_display_name": null,
           "matched_org_id": null,
           "prior_auth": false,
           "um_vendor": false,
@@ -824,17 +835,6 @@
           "matched_payer_id": null,
           "matched_display_name": null,
           "matched_org_id": "medicaid-ffs-ia",
-          "prior_auth": false,
-          "um_vendor": false,
-          "provider_access": true,
-          "payer_to_payer": true,
-          "patient_access": true
-        },
-        {
-          "raw_payer_name": "State of Kentucky",
-          "matched_payer_id": null,
-          "matched_display_name": null,
-          "matched_org_id": "medicaid-ffs-ky",
           "prior_auth": false,
           "um_vendor": false,
           "provider_access": true,
