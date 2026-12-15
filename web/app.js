@@ -34,7 +34,13 @@
     expTier: "ALL",
     expIssue: "ALL",
     expSearch: "",
+    dossierOpen: false,
+    dossierSlug: null,
+    dossierKind: null,
+    dossierReturn: null,
   };
+
+  const DEFAULT_PAGE_TITLE = document.title;
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -231,6 +237,16 @@
     const normalized = aliasMap[viewName] || viewName;
     const valid = ["readiness", "payers", "research"];
     const target = valid.includes(normalized) ? normalized : "readiness";
+
+    const wasDossierOpen = state.dossierOpen;
+    if (wasDossierOpen) {
+      state.dossierOpen = false;
+      state.dossierSlug = null;
+      state.dossierKind = null;
+      state.dossierReturn = null;
+      document.title = DEFAULT_PAGE_TITLE;
+    }
+
     state.activeView = target;
 
     $$(".nav-tab").forEach((btn) => {
@@ -245,8 +261,14 @@
       panel.classList.toggle("active", isMatch);
     });
 
-    if (pushHash && window.location.hash !== `#${target}`) {
-      history.replaceState(null, "", `#${target}`);
+    const url = new URL(window.location.href);
+    const hadPayerParam = url.searchParams.has("payer");
+    if (hadPayerParam) {
+      url.searchParams.delete("payer");
+      const nextHref = url.pathname + (url.search || "") + (pushHash ? `#${target}` : "");
+      history.pushState({ view: target }, "", nextHref);
+    } else if (pushHash && window.location.hash !== `#${target}`) {
+      history.replaceState(null, "", url.pathname + (url.search || "") + `#${target}`);
     }
   }
 
@@ -1445,20 +1467,614 @@
     );
   }
 
-  /* Slide-Over Payer Readiness Drawer (Deep Audited) */
-  function openPayerDrawer(p) {
+  /* Deterministic CMS-0057-F ePA Verdict Helpers */
+  function formatShortList(items = [], maxVisible = 2) {
+    const clean = [...new Set(items.filter(Boolean).map(s => String(s).trim()))];
+    if (clean.length === 0) return "";
+    if (clean.length === 1) return clean[0];
+    if (clean.length === 2) return `${clean[0]} and ${clean[1]}`;
+    if (clean.length <= maxVisible) {
+      return `${clean.slice(0, -1).join(", ")}, and ${clean[clean.length - 1]}`;
+    }
+    const remainder = clean.length - maxVisible;
+    return `${clean.slice(0, maxVisible).join(", ")}, and ${remainder} ${remainder === 1 ? "other" : "others"}`;
+  }
+
+  function buildEpaVerdict({
+    isDeepAudited = true,
+    portalTier = "undisclosed",
+    workflowCount = 0,
+    hubNames = [],
+    ehrSignals = [],
+    umVendors = [],
+    hasCptList = false,
+  }) {
+    if (!isDeepAudited) {
+      return "Listed in the CMS-0057-F regulated directory; public developer portal and FHIR ePA workflows have not been deep-audited.";
+    }
+
+    const hubs = formatShortList(hubNames);
+    const ehrs = formatShortList(ehrSignals);
+    const um = formatShortList(umVendors);
+    const count = Math.max(0, Math.min(4, Number(workflowCount) || 0));
+
+    if (portalTier === "open_specs") {
+      const lead =
+        count === 4
+          ? "Open FHIR ePA specs are published for all 4 Da Vinci workflows"
+          : `Open FHIR ePA specs are published for ${count} of 4 Da Vinci workflows`;
+
+      if (hubs && um) {
+        return `${lead} with ${hubs} hub routing, though ${um} carve-outs still apply.`;
+      }
+      if (!hubs && um) {
+        return `${lead}, but no intermediary hub listing exists and ${um} carve-outs still apply.`;
+      }
+      if (hubs && !hasCptList) {
+        return `${lead} with ${hubs} hub routing, though no machine-readable CPT list is published.`;
+      }
+      if (hubs && hasCptList) {
+        return `${lead} with ${hubs} hub routing and a published machine-readable CPT list.`;
+      }
+      if (!hubs && ehrs) {
+        return `${lead} alongside ${ehrs}, though no open intermediary hub listing was found.`;
+      }
+      return hasCptList
+        ? `${lead}, though no open intermediary hub listing was found.`
+        : `${lead}, but no intermediary hub listing or machine-readable CPT list has been published.`;
+    }
+
+    if (portalTier === "preview") {
+      if (hubs && um) {
+        return `Portal previews upcoming FHIR ePA support alongside ${hubs} hub activity, but full specs are unposted and ${um} carve-outs apply.`;
+      }
+      if (hubs) {
+        return `Portal previews upcoming FHIR ePA support alongside ${hubs} hub activity, though full public specs are not yet published.`;
+      }
+      if (um) {
+        return `Portal previews upcoming FHIR ePA support, but full specs and hub listings are absent and ${um} carve-outs apply.`;
+      }
+      if (ehrs) {
+        return `Portal previews upcoming FHIR ePA support alongside ${ehrs}, though full public specs are not yet published.`;
+      }
+      return "Portal previews upcoming FHIR ePA support, but full public specs and intermediary hub listings are not yet published.";
+    }
+
+    if (hubs || ehrs) {
+      let lead;
+      if (hubs && ehrs) {
+        lead = `No open portal specs yet, though ePA routes via ${hubs} and ${ehrs}`;
+      } else if (hubs) {
+        lead = `No open portal specs yet, though ePA activity appears via ${hubs}`;
+      } else {
+        lead = `No open portal specs yet, though ${ehrs} signals are active`;
+      }
+
+      if (um) {
+        return `${lead}; ${um} carve-outs may still bypass FHIR workflows.`;
+      }
+      return hasCptList
+        ? `${lead}; direct developer portal documentation remains undisclosed.`
+        : `${lead}; direct developer docs and machine-readable CPT lists remain undisclosed.`;
+    }
+
+    if (um) {
+      return `No public FHIR ePA specs, intermediary hub listings, or EHR rollout signals have been disclosed, and specialty PA remains fragmented under ${um}.`;
+    }
+    return "No public FHIR ePA specs, intermediary hub listings, or EHR rollout signals have been disclosed ahead of the CMS-0057-F deadline.";
+  }
+
+  const DA_VINCI_WORKFLOWS = [
+    { key: "crd", title: "1. CRD", subtitle: "Coverage Requirements" },
+    { key: "dtr", title: "2. DTR", subtitle: "Documentation Rules" },
+    { key: "pas_submit", title: "3. PAS Submit", subtitle: "Prior Auth Request" },
+    { key: "pas_updates_push", title: "4. PAS Push", subtitle: "Status Updates" },
+  ];
+
+  const NON_DELEGATED_UM_LABELS = new Set([
+    "undisclosed",
+    "integrated um",
+    "integrated group um",
+    "portal only",
+    "connect portal",
+    "jiva portal",
+    "prism",
+    "availity",
+    "availity / portal",
+    "availity / regional",
+    "availity icr",
+    "dual portal split",
+    "state plan matrices",
+    "state carve-outs",
+    "regional specialty um",
+    "multi-brand state um",
+    "cvs caremark (rx)",
+  ]);
+
+  function extractLivePaHubs(p) {
+    const hubs = Array.isArray(p && p.intermediary_hubs) ? p.intermediary_hubs : [];
+    const paHubs = [];
+    hubs.forEach((h) => {
+      if (!h || !h.prior_auth) return;
+      const name =
+        h.hub_id === "availity"
+          ? "Availity PA"
+          : h.hub_id === "onyx-safhir"
+          ? "OnyxOS / Safhir"
+          : h.hub_name || h.hub_id;
+      paHubs.push({ id: h.hub_id, name, hub: h });
+    });
+    if (!paHubs.length && p && p.payer_id) {
+      const sig = getHubSignal(p.payer_id);
+      if (sig && sig.channel === "intermediary_hub") {
+        paHubs.push({ id: "announced", name: sig.partner || "Intermediary Hub", hub: null });
+      }
+    }
+    return paHubs;
+  }
+
+  function extractEhrSignals(p) {
+    const out = [];
+    if (p && p.live_ehr_signal) {
+      const clean = String(p.live_ehr_signal).replace(/\s*\([^)]*\)\s*$/, "").trim();
+      out.push(clean || String(p.live_ehr_signal).trim());
+    }
+    if (p && p.cms_early_adopter) {
+      out.push("CMS Early Adopter");
+    }
+    return out;
+  }
+
+  function extractUmVendors(epa) {
+    const list = epa && Array.isArray(epa.delegated_um_short) ? epa.delegated_um_short : [];
+    return list.filter((item) => {
+      const norm = String(item || "").trim().toLowerCase();
+      return norm && !NON_DELEGATED_UM_LABELS.has(norm);
+    });
+  }
+
+  function hasMachineReadableCptList(epa) {
+    if (!epa) return false;
+    if (epa.machine_readable_cpt_disclosed === true) return true;
+    const txt = String(epa.specialty_procedure_disclosure || "").trim();
+    if (!txt) return false;
+    if (/undisclosed|no\s+.*fhir|not\s+mapped|only|pdf/i.test(txt)) return false;
+    return /machine-readable|json|csv|fhir/i.test(txt);
+  }
+
+  function mapPayerToVerdictInput(p) {
+    const epa = (p && p.epa_depth) || {};
+    const wf = epa.workflows || {};
+    const tier = epa.disclosure_tier;
+    const portalTier =
+      tier === "fhir_documented"
+        ? "open_specs"
+        : tier === "preview_documented"
+        ? "preview"
+        : "undisclosed";
+    const workflowCount = DA_VINCI_WORKFLOWS.filter((w) => wf[w.key] === "documented_ig").length;
+    const hubNames = extractLivePaHubs(p).map((h) => h.name);
+    const ehrSignals = extractEhrSignals(p);
+    const umVendors = extractUmVendors(epa);
+    const hasCptList = hasMachineReadableCptList(epa);
+    return {
+      isDeepAudited: true,
+      portalTier,
+      workflowCount,
+      hubNames,
+      ehrSignals,
+      umVendors,
+      hasCptList,
+    };
+  }
+
+  function formatAuditDate(isoStr) {
+    if (!isoStr) return "—";
+    const m = String(isoStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return String(isoStr);
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const yr = Number(m[1]);
+    const mo = Number(m[2]) - 1;
+    const dy = Number(m[3]);
+    if (mo < 0 || mo > 11) return String(isoStr).slice(0, 10);
+    return `${months[mo]} ${dy}, ${yr}`;
+  }
+
+  function formatDeadlineShort(calStr) {
+    const s = String(calStr || "").trim();
+    if (!s) return "Jan 1, 2027";
+    if (/^Jan 1, 2027/i.test(s)) return "Jan 1, 2027";
+    if (/^2027 Rating Period/i.test(s)) return "2027 Rating Period";
+    return s;
+  }
+
+  function formatPlanNetStatusShort(p) {
+    const code = p && p.access_posture ? p.access_posture : "U";
+    if (code === "A3") return "Verified (A3)";
+    if (code === "A2") return "Open w/ Quirk (A2)";
+    if (code === "A1") return "Metadata Only (A1)";
+    if (code === "A0") return "Portal-Gated (A0)";
+    return "Not Cataloged (U)";
+  }
+
+  function copyTextWithFeedback(text, btn, defaultLabel, copiedLabel = "Copied ✓") {
+    const applyFeedback = () => {
+      if (!btn) return;
+      btn.textContent = copiedLabel;
+      btn.classList.add("is-copied");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.textContent = defaultLabel;
+        btn.classList.remove("is-copied");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(applyFeedback).catch(() => {
+        fallbackCopyText(text);
+        applyFeedback();
+      });
+    } else {
+      fallbackCopyText(text);
+      applyFeedback();
+    }
+  }
+
+  function fallbackCopyText(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    } catch (_) {}
+  }
+
+  function buildCanonicalPayerUrl(slug) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("correct");
+    url.searchParams.set("payer", slug);
+    url.hash = "";
+    return url.toString();
+  }
+
+  function computeReturnLabel(view, payersScope) {
+    const deepCount = (state.data && state.data.payers ? state.data.payers.length : 116);
+    const uniCount = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
+    if (view === "readiness") return "← Back to ePA Readiness";
+    if (view === "research") return "← Back to Research & Data";
+    if (payersScope === "universe") return `← Back to All ${fmtInt(uniCount)} Organizations`;
+    return `← Back to All ${deepCount} Payers`;
+  }
+
+  function resolvePayerById(rawId) {
+    if (!rawId || !state.data) return null;
+    const id = String(rawId).trim();
+    if (!id) return null;
+    const payers = state.data.payers || [];
+    const universe = state.data.payer_universe || [];
+    const directDeep = payers.find((p) => p.payer_id === id || p.org_id === id);
+    if (directDeep) return { kind: "deep", payer: directDeep };
+    const matchedOrg = universe.find((u) => u.id === id || u.pid === id);
+    if (matchedOrg) {
+      if (matchedOrg.pid) {
+        const linkedDeep = payers.find((p) => p.payer_id === matchedOrg.pid);
+        if (linkedDeep) return { kind: "deep", payer: linkedDeep };
+      }
+      return { kind: "registry", org: matchedOrg };
+    }
+    return null;
+  }
+
+  function enterDossierShell(slug, kind, titleName, opts = {}) {
+    if (!state.dossierOpen) {
+      const returnView = opts.defaultReturnView || state.activeView || "payers";
+      const returnScope = opts.defaultReturnScope || state.payersScope || "audited";
+      const scrollY = opts.initialLoad ? 0 : window.scrollY;
+      state.dossierReturn = {
+        view: returnView,
+        payersScope: returnScope,
+        scrollY,
+        label: computeReturnLabel(returnView, returnScope),
+      };
+    }
+
+    state.dossierOpen = true;
+    state.dossierSlug = slug;
+    state.dossierKind = kind;
+    document.title = `${titleName} | Open Lantern for Payers`;
+
+    if (!opts.fromPopstate && !opts.inPlace) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("payer", slug);
+      url.hash = "";
+      const nextHref = url.pathname + url.search;
+      if (opts.replaceUrl) {
+        history.replaceState({ dossier: slug }, "", nextHref);
+      } else {
+        history.pushState({ dossier: slug }, "", nextHref);
+      }
+    }
+
+    const highlightView = (state.dossierReturn && state.dossierReturn.view) || "payers";
+    $$(".nav-tab").forEach((btn) => {
+      const isMatch = btn.dataset.view === highlightView;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+
+    $$(".view-panel").forEach((panel) => {
+      const isDossier = panel.id === "view-dossier";
+      panel.hidden = !isDossier;
+      panel.classList.toggle("active", isDossier);
+    });
+
+    if (!opts.inPlace) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
+  function renderHeaderAliasesHtml(rawAliases, displayName) {
+    const cleanName = String(displayName || "").trim().toLowerCase();
+    const unique = [...new Set((rawAliases || []).map((a) => String(a || "").trim()).filter(Boolean))].filter(
+      (a) => a.toLowerCase() !== cleanName
+    );
+    if (!unique.length) return "";
+    const maxInline = 4;
+    const visible = unique.slice(0, maxInline).join(" · ");
+    const remaining = unique.length - maxInline;
+    if (remaining <= 0) {
+      return `<div class="dossier-aliases-line" title="${esc(unique.join(", "))}"><span class="dossier-aliases-prefix">Also known as:</span> ${esc(visible)}</div>`;
+    }
+    return `
+      <div class="dossier-aliases-wrap">
+        <div class="dossier-aliases-line" title="${esc(unique.join(", "))}">
+          <span class="dossier-aliases-prefix">Also known as:</span> ${esc(visible)}
+          <button type="button" class="dossier-aliases-more" id="dossier-aliases-toggle" aria-expanded="false" aria-controls="dossier-aliases-full">+${remaining} more</button>
+        </div>
+        <div class="dossier-aliases-full" id="dossier-aliases-full" hidden>
+          ${unique.map((al) => `<span class="dossier-alias-chip">${esc(al)}</span>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  /* Centered Editorial Payer Dossier (Deep Audited) */
+  function openPayerDrawer(p, opts = {}) {
     if (!p) return;
+    const shell = $("#dossier-shell");
+    if (!shell) return;
+
+    enterDossierShell(p.payer_id, "deep", p.display_name, opts);
+
     const epa = p.epa_depth || {};
     const wf = epa.workflows || {};
     const tracked = state.payerMix.includes(p.payer_id);
     const issueUrl = buildCorrectRecordUrl(p);
-    const aliases = (epa.aliases || []).join(", ");
     const matchedUni = ((state.data && state.data.payer_universe) || []).find((u) => u.pid === p.payer_id) || null;
 
-    $("#drawer-kicker").textContent = `${p.segment} · ${epa.footprint_label || "United States"}`;
-    $("#drawer-title").textContent = p.display_name;
-    $("#drawer-subtitle").textContent = `${p.parent_org}${aliases ? " · Also: " + aliases : ""}`;
+    const verdictInput = mapPayerToVerdictInput(p);
+    const verdictText = buildEpaVerdict(verdictInput);
+    const livePaHubs = extractLivePaHubs(p);
+    const allLiveHubs = Array.isArray(p.intermediary_hubs) ? p.intermediary_hubs : [];
+    const nonPaHubs = allLiveHubs.filter((h) => !h.prior_auth);
+    const hubSignal = getHubSignal(p.payer_id);
+    const umVendors = verdictInput.umVendors;
+    const hasCptList = verdictInput.hasCptList;
 
+    const sc = Number(p.open_lantern_score ?? (matchedUni ? matchedUni.score : 0)) || 0;
+    const tierCls = sc >= 60 ? "tier-high" : sc >= 30 ? "tier-mid" : sc > 0 ? "tier-low" : "tier-zero";
+    const scoreBreakdown = computeScoreBreakdown(p, matchedUni);
+
+    // Header subtitle: State(s) · Regulated lives · Segment / Programs
+    const footprintStr =
+      epa.footprint_label ||
+      ((epa.states || []).length ? epa.states.join(", ") : "United States");
+    const livesStr =
+      p.regulated_enrollment > 0
+        ? `${fmtInt(p.regulated_enrollment)} regulated lives`
+        : p.enrollment_basis || "";
+    const mandatedLobs = Array.isArray(epa.mandated_lobs) ? epa.mandated_lobs : [];
+    const programStr = mandatedLobs.length
+      ? mandatedLobs.join(" & ")
+      : p.segment || "";
+    const subtitleParts = [footprintStr, livesStr, programStr].filter(Boolean);
+
+    const aliasesHtml = renderHeaderAliasesHtml(
+      (epa.aliases && epa.aliases.length ? epa.aliases : p.plan_aliases) || [],
+      p.display_name
+    );
+
+    // Section 1 right-column KPI values
+    const deadlineShort = formatDeadlineShort(p.compliance_calendar);
+    const deadlineFull = p.compliance_calendar || "Jan 1, 2027";
+    const publicSpecsVal =
+      verdictInput.portalTier === "open_specs"
+        ? `${verdictInput.workflowCount} / 4 Workflows`
+        : verdictInput.portalTier === "preview"
+        ? "Portal Preview"
+        : "Undisclosed";
+    const hubKpiVal = livePaHubs.length
+      ? livePaHubs.map((h) => h.name).join(" · ")
+      : "None Found";
+
+    // Section 2: Da Vinci FHIR ePA Workflows source pill
+    const wfSourceLabel =
+      verdictInput.portalTier === "open_specs" || verdictInput.portalTier === "preview"
+        ? "Public Developer Portal"
+        : livePaHubs.length || p.live_ehr_signal || p.cms_early_adopter || hubSignal
+        ? "Hub / EHR Signal"
+        : "Undisclosed";
+
+    const workflowBoxesHtml = DA_VINCI_WORKFLOWS.map((item) => {
+      const st = wf[item.key];
+      let pillLabel = "Undisclosed";
+      let pillTone = "tone-neutral";
+      if (st === "documented_ig") {
+        pillLabel = "Open Spec ✓";
+        pillTone = "tone-ok";
+      } else if (st === "preview_hub") {
+        pillLabel = "Preview";
+        pillTone = "tone-warn";
+      } else if (st === "coming_soon") {
+        pillLabel = "Coming Soon";
+        pillTone = "tone-warn";
+      } else if (st === "partial_deferred") {
+        pillLabel = "Partial";
+        pillTone = "tone-warn";
+      }
+      return `
+        <div class="dossier-wf-box">
+          <div class="dossier-wf-name">${esc(item.title)}</div>
+          <div class="dossier-wf-sub">${esc(item.subtitle)}</div>
+          <div class="dossier-wf-foot">
+            <span class="dossier-pill ${pillTone}">${esc(pillLabel)}</span>
+          </div>
+        </div>`;
+    }).join("");
+
+    // Section 3 Left Card — How to Connect
+    const directPortalPill =
+      verdictInput.portalTier === "open_specs"
+        ? { label: "Published", tone: "tone-ok", sub: "Standalone Da Vinci FHIR docs" }
+        : verdictInput.portalTier === "preview"
+        ? { label: "Preview", tone: "tone-warn", sub: "Preview or coming soon on developer portal" }
+        : { label: "Undisclosed", tone: "tone-neutral", sub: "No standalone Da Vinci FHIR docs published" };
+
+    let hubConnect = {
+      label: "No Signal",
+      tone: "tone-neutral",
+      sub: "Not listed on Availity PA or OnyxOS",
+    };
+    if (livePaHubs.length) {
+      const label = livePaHubs.map((h) => h.name).join(" · ");
+      const subParts = livePaHubs.map((h) => {
+        if (h.id === "availity") return "Availity CMS-0057-F PA roster (rolling H1 2027)";
+        if (h.id === "onyx-safhir") return "OnyxOS / Safhir active ePA roster";
+        return h.name;
+      });
+      hubConnect = {
+        label,
+        tone: "tone-ok",
+        sub: subParts.join("; "),
+      };
+    } else if (nonPaHubs.length) {
+      const nonPaNames = [
+        ...new Set(
+          nonPaHubs.map((h) =>
+            h.hub_id === "availity"
+              ? "Availity"
+              : h.hub_id === "onyx-safhir"
+              ? "OnyxOS / Safhir"
+              : h.hub_name || h.hub_id
+          )
+        ),
+      ].join(" & ");
+      hubConnect = {
+        label: "No PA Signal",
+        tone: "tone-neutral",
+        sub: `Listed on ${nonPaNames} for Provider/P2P only (no PA)`,
+      };
+    }
+
+    let ehrConnect = {
+      label: "None Found",
+      tone: "tone-neutral",
+      sub: "No public EHR rollout or early adopter signal",
+    };
+    if (p.live_ehr_signal) {
+      const shortEhr = String(p.live_ehr_signal).replace(/\s*\([^)]*\)\s*$/, "").trim();
+      ehrConnect = {
+        label: shortEhr,
+        tone: "tone-ok",
+        sub: `${p.live_ehr_signal}${p.cms_early_adopter ? " · CMS Early Adopter" : ""}`,
+      };
+    } else if (p.cms_early_adopter) {
+      ehrConnect = {
+        label: "Early Adopter",
+        tone: "tone-warn",
+        sub: "CMS Health Tech Ecosystem ePA Early Adopter",
+      };
+    } else if (hubSignal && hubSignal.channel === "payer_bulletin") {
+      ehrConnect = {
+        label: "Bulletin",
+        tone: "tone-warn",
+        sub: `${hubSignal.partner || "Provider bulletin"} — specs pending`,
+      };
+    }
+
+    // Section 3 Right Card — Where ePA Breaks Down
+    const umRow = umVendors.length
+      ? {
+          label: umVendors.length === 1 ? umVendors[0] : formatShortList(umVendors, 2),
+          tone: "tone-warn",
+          sub: "Specialty PA may bypass payer FHIR API",
+          title: epa.delegated_um_carveouts || umVendors.join(", "),
+        }
+      : {
+          label: "None Disclosed",
+          tone: "tone-neutral",
+          sub:
+            epa.delegated_um_carveouts && !/^undisclosed/i.test(epa.delegated_um_carveouts)
+              ? epa.delegated_um_carveouts
+              : "No delegated specialty UM vendor disclosed",
+          title: epa.delegated_um_carveouts || "",
+        };
+
+    const cptRow = hasCptList
+      ? {
+          label: "Published",
+          tone: "tone-ok",
+          sub: epa.specialty_procedure_disclosure || "Machine-readable FHIR CPT list published",
+          title: epa.specialty_procedure_disclosure || "",
+        }
+      : {
+          label: "Undisclosed",
+          tone: "tone-warn",
+          sub: "No FHIR PA procedure list published",
+          title: epa.specialty_procedure_disclosure || "No machine-readable FHIR CPT list disclosed",
+        };
+
+    // INTENTIONAL OVERRIDE OF MOCKUP: Regulated Plan Scope (moved Plan-Net API to bottom provenance bar)
+    const rawLobScope = String(epa.lob_scope_disclosure || "").trim();
+    const isLobUndisclosed = !rawLobScope || /^undisclosed/i.test(rawLobScope);
+    const isLobGated = /^gated/i.test(rawLobScope);
+    let planScopeRow;
+    if (!isLobUndisclosed && !isLobGated) {
+      planScopeRow = {
+        label: verdictInput.portalTier === "open_specs" ? "Disclosed" : "Preview Scope",
+        tone: verdictInput.portalTier === "open_specs" ? "tone-ok" : "tone-warn",
+        sub: rawLobScope,
+        title: rawLobScope,
+      };
+    } else if (isLobGated) {
+      planScopeRow = {
+        label: "Gated",
+        tone: "tone-warn",
+        sub: rawLobScope,
+        title: rawLobScope,
+      };
+    } else {
+      planScopeRow = {
+        label: "Undisclosed",
+        tone: "tone-neutral",
+        sub: mandatedLobs.length
+          ? `Mandated: ${mandatedLobs.join(", ")} (not scoped in ePA docs)`
+          : "Lines of business not disclosed in public ePA docs",
+        title: rawLobScope || "Undisclosed in public ePA docs",
+      };
+    }
+
+    // Bottom Provenance & Action Bar
+    const auditDateStr = formatAuditDate(p.probed_at_utc || (state.data && state.data.generated_at_utc));
+    const hasShaArchive = Boolean(
+      p.metadata_sha256 ||
+        p.smoke_sha256 ||
+        allLiveHubs.some((h) => h.payer_list_sha256)
+    );
+    const planNetStatusShort = formatPlanNetStatusShort(p);
     const resPills = (state.data.plannet_resources || [])
       .map((r) => {
         const ok = p.resource_matrix && p.resource_matrix[r];
@@ -1466,285 +2082,249 @@
       })
       .join("");
 
-    const hubSignal = getHubSignal(p.payer_id);
-    const hubBadgeHtml = hubSignal
-      ? `<span class="wf-badge wf-rx" title="${esc(hubSignal.note)}">${esc(hubSignal.shortLabel)}</span>`
-      : "";
+    const backLabel = (state.dossierReturn && state.dossierReturn.label) || computeReturnLabel("payers", "audited");
 
-    const liveHubs = Array.isArray(p.intermediary_hubs) ? p.intermediary_hubs : [];
-    const liveHubsHtml = liveHubs
-      .map((lh) => {
-        const apis = [
-          lh.prior_auth ? "Prior Auth (ePA) ✓" : "Prior Auth —",
-          lh.provider_access ? "Provider Access ✓" : "Provider Access —",
-          lh.payer_to_payer ? "Payer-to-Payer ✓" : "Payer-to-Payer —",
-        ].join(" · ");
-        if (lh.hub_id === "onyx-safhir") {
-          return `
-            <div class="live-hub-card">
-              <h5>Live Intermediary Hub: ${esc(lh.hub_name || "OnyxOS / Safhir")}</h5>
-              <div class="dossier-kv" style="margin-top:8px">
-                <div class="kv-item"><div class="kv-k">Listed As (Prod Active)</div><div class="kv-v">${esc(lh.raw_payer_name)}</div></div>
-                <div class="kv-item"><div class="kv-k">Registration Portal</div><div class="kv-v mono">${esc(lh.production_gateway_url || "https://developer.safhir.io/portal/")}</div></div>
-                <div class="kv-item"><div class="kv-k">APIs Listed on Hub</div><div class="kv-v">${esc(apis)}</div></div>
-                <div class="kv-item"><div class="kv-k">UM Vendor Role</div><div class="kv-v">${lh.um_vendor ? "Active (UMV)" : "—"}</div></div>
+    shell.innerHTML = `
+      <div class="dossier-top-nav">
+        <button type="button" class="dossier-back-btn" id="dossier-back-btn">${esc(backLabel)}</button>
+      </div>
+
+      <header class="dossier-header">
+        <div class="dossier-header-main">
+          <h1 class="dossier-title">${esc(p.display_name)}</h1>
+          <p class="dossier-subtitle">${esc(subtitleParts.join(" · "))}</p>
+          ${aliasesHtml}
+        </div>
+        <div class="dossier-header-actions">
+          <button type="button" class="btn btn-outline btn-sm dossier-copy-link-btn" id="dossier-copy-link-btn">Copy Link</button>
+          <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" id="dossier-watchlist-btn" aria-pressed="${tracked}">
+            ${tracked ? "✓ Watching" : "+ Add to Watchlist"}
+          </button>
+        </div>
+      </header>
+
+      <!-- SECTION 1: SINGLE VERDICT CARD -->
+      <section class="surface-card dossier-verdict-card" aria-label="CMS-0057-F ePA Readiness Verdict">
+        <div class="dossier-verdict-left">
+          <div class="dossier-micro-label">CMS-0057-F ePA READINESS</div>
+          <div class="dossier-score-display tabular">
+            <span class="dossier-score-num">${sc}</span><span class="dossier-score-denom"> / 100</span>
+          </div>
+          <div class="dossier-score-bar" role="progressbar" aria-valuenow="${sc}" aria-valuemin="0" aria-valuemax="100" aria-label="Readiness score ${sc} out of 100">
+            <span class="dossier-score-fill ${tierCls}" style="width:${sc}%"></span>
+          </div>
+          <button type="button" class="dossier-score-toggle" id="dossier-score-toggle" aria-expanded="false" aria-controls="dossier-score-breakdown">
+            How is this scored?
+          </button>
+          <p class="dossier-verdict-copy">${esc(verdictText)}</p>
+        </div>
+        <div class="dossier-verdict-right">
+          <div class="dossier-kv-row" title="${esc(deadlineFull)}">
+            <span class="dossier-kv-label">CMS Deadline</span>
+            <span class="dossier-kv-value tabular">${esc(deadlineShort)}</span>
+          </div>
+          <div class="dossier-kv-row">
+            <span class="dossier-kv-label">Public ePA Specs</span>
+            <span class="dossier-kv-value tabular">${esc(publicSpecsVal)}</span>
+          </div>
+          <div class="dossier-kv-row">
+            <span class="dossier-kv-label">Intermediary Hub</span>
+            <span class="dossier-kv-value">${esc(hubKpiVal)}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- INLINE COLLAPSIBLE 100-POINT RUBRIC BREAKDOWN (COLLAPSED BY DEFAULT) -->
+      <section class="surface-card dossier-rubric-card" id="dossier-score-breakdown" hidden aria-label="100-Point Readiness Score Breakdown">
+        <div class="dossier-rubric-head">
+          <span class="dossier-micro-label">DETERMINISTIC 100-POINT RUBRIC BREAKDOWN</span>
+          <span class="muted-caption">80 pts CMS-0057-F ePA · 20 pts FHIR Baseline &amp; Portal</span>
+        </div>
+        ${renderScoreBreakdownHtml(scoreBreakdown)}
+      </section>
+
+      <!-- SECTION 2: DA VINCI FHIR ePA WORKFLOWS CARD -->
+      <section class="surface-card dossier-workflows-card" aria-label="Da Vinci FHIR ePA Workflows">
+        <div class="dossier-card-head">
+          <h2 class="dossier-card-title">Da Vinci FHIR ePA Workflows</h2>
+          <span class="dossier-source-pill">${esc(wfSourceLabel)}</span>
+        </div>
+        <div class="dossier-wf-grid">
+          ${workflowBoxesHtml}
+        </div>
+      </section>
+
+      <!-- SECTION 3: TWO BALANCED SIDE-BY-SIDE CARDS -->
+      <div class="dossier-two-col">
+        <section class="surface-card dossier-detail-card" aria-label="How to Connect">
+          <h2 class="dossier-card-title">How to Connect</h2>
+          <div class="dossier-row-list">
+            <div class="dossier-detail-row">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">Direct Portal Specs</div>
+                <div class="dossier-detail-sub">${esc(directPortalPill.sub)}</div>
               </div>
-              <p>${esc(lh.go_live_banner || "")} Scraped <span class="mono">${esc(String(lh.scraped_at_utc || "").slice(0, 10))}</span> (SHA-256 <span class="mono">${esc(String(lh.payer_list_sha256 || "").slice(0, 12))}…</span>).</p>
-              <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap">
-                ${lh.payer_list_url ? `<a class="signal-link" href="${esc(lh.payer_list_url)}" target="_blank" rel="noopener">OnyxOS Data Providers Roster &nearr;</a>` : ""}
-                ${lh.portal_url ? `<a class="signal-link" href="${esc(lh.portal_url)}" target="_blank" rel="noopener">OnyxOS Registration Portal &nearr;</a>` : ""}
+              <span class="dossier-pill ${directPortalPill.tone}">${esc(directPortalPill.label)}</span>
+            </div>
+            <div class="dossier-detail-row">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">Intermediary Hubs</div>
+                <div class="dossier-detail-sub">${esc(hubConnect.sub)}</div>
               </div>
-            </div>`;
-        }
-        return `
-          <div class="live-hub-card">
-            <h5>Live Intermediary Hub: ${esc(lh.hub_name || "Availity FHIR Gateway")}</h5>
-            <div class="dossier-kv" style="margin-top:8px">
-              <div class="kv-item"><div class="kv-k">Listed As (${esc(lh.as_of_label || "Live")})</div><div class="kv-v">${esc(lh.raw_payer_name)}</div></div>
-              <div class="kv-item"><div class="kv-k">Gateway URLs</div><div class="kv-v mono">${esc(lh.production_gateway_url || "—")} · QA: ${esc(lh.qa_gateway_url || "—")}</div></div>
-              <div class="kv-item"><div class="kv-k">APIs Listed on Hub</div><div class="kv-v">${esc(apis)}</div></div>
-              <div class="kv-item"><div class="kv-k">Guide &amp; Prod IP</div><div class="kv-v mono">v${esc(lh.companion_guide_version || "—")} · IP: ${esc(lh.production_ip_status || "TBD")}</div></div>
+              <span class="dossier-pill ${hubConnect.tone}">${esc(hubConnect.label)}</span>
             </div>
-            <p>${esc(lh.go_live_banner || "")} Routed via shared gateway using Availity Payer ID. Scraped <span class="mono">${esc(String(lh.scraped_at_utc || "").slice(0, 10))}</span> (SHA-256 <span class="mono">${esc(String(lh.payer_list_sha256 || "").slice(0, 12))}…</span>).</p>
-            <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap">
-              ${lh.payer_list_url ? `<a class="signal-link" href="${esc(lh.payer_list_url)}" target="_blank" rel="noopener">Availity Payer List &nearr;</a>` : ""}
-              ${lh.env_urls_page ? `<a class="signal-link" href="${esc(lh.env_urls_page)}" target="_blank" rel="noopener">Companion Guide URLs &nearr;</a>` : ""}
+            <div class="dossier-detail-row">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">EHR Rollouts</div>
+                <div class="dossier-detail-sub">${esc(ehrConnect.sub)}</div>
+              </div>
+              <span class="dossier-pill ${ehrConnect.tone}">${esc(ehrConnect.label)}</span>
             </div>
-          </div>`;
-      })
-      .join("");
-
-    const relatedSignals = ((state.researchFeed && state.researchFeed.articles) || []).filter(
-      (a) => Array.isArray(a.payerIds) && a.payerIds.includes(p.payer_id)
-    );
-    const totalSourcesCount = liveHubs.length + relatedSignals.length;
-    const signalsSectionHtml = totalSourcesCount
-      ? `
-      <details class="drawer-section" open>
-        <summary><span>Live Intermediary Hubs &amp; Supplemental Announcements</span><span class="disclosure-hint">${totalSourcesCount} ${totalSourcesCount === 1 ? "Source" : "Sources"}</span></summary>
-        <div class="drawer-section-body">
-          ${liveHubsHtml}
-          <div class="drawer-signal-list">
-            ${relatedSignals
-              .map(
-                (a) => `
-              <div class="drawer-signal-item">
-                <div class="drawer-signal-head">
-                  <span>${esc(a.source)}</span>
-                  <span class="mono">${esc(a.dateLabel)}</span>
-                </div>
-                <h5>${esc(a.title)}</h5>
-                <p>${esc(a.summary)}</p>
-                <a class="signal-link" href="${esc(a.url)}" target="_blank" rel="noopener">Read primary source &nearr;</a>
-              </div>`
-              )
-              .join("")}
           </div>
-        </div>
-      </details>`
-      : "";
+        </section>
 
-    const enrBasis = p.enrollment_basis || "";
-    const regLivesShort =
-      p.regulated_enrollment > 0
-        ? `${fmtInt(p.regulated_enrollment)} lives`
-        : enrBasis || "Not reported";
-    const regLivesText =
-      p.regulated_enrollment > 0
-        ? `${fmtInt(p.regulated_enrollment)} lives (MA: ${fmtInt(p.ma_enrollment)} · Medicaid MCO: ${fmtInt(p.medicaid_mco_enrollment)}${enrBasis.includes("QHP excl.") ? " · ACA QHP excl." : ""})`
-        : enrBasis || "Not reported in federal MA/MCO files";
-
-    const portalWfItems = [
-      { key: "crd", label: "CRD" },
-      { key: "dtr", label: "DTR" },
-      { key: "pas_submit", label: "PAS" },
-      { key: "pas_updates_push", label: "Push" },
-    ];
-    const portalDocCount = portalWfItems.filter((i) =>
-      ["documented_ig", "preview_hub", "coming_soon", "partial_deferred"].includes(wf[i.key])
-    ).length;
-    const portalMiniChips = portalWfItems
-      .map((i) => {
-        const st = wf[i.key];
-        const cls = st === "documented_ig" ? "ok" : st === "preview_hub" || st === "coming_soon" || st === "partial_deferred" ? "warn" : "";
-        const sym = st === "documented_ig" ? "✓" : cls === "warn" ? "◐" : "–";
-        return `<span class="wf-mini-chip ${cls}" title="${esc(i.label)} on public developer portal: ${esc(st || "undisclosed")}">${sym} ${esc(i.label)}</span>`;
-      })
-      .join("");
-
-    const portalSummaryCopy =
-      epa.disclosure_tier === "fhir_documented"
-        ? "Standalone Da Vinci FHIR ePA technical specs published on public developer portal."
-        : epa.disclosure_tier === "preview_documented"
-        ? "Public portal lists FHIR ePA as Preview / Coming Soon; gated onboarding required."
-        : "No standalone public CRD/DTR/PAS API specs published on their developer portal (0/4).";
-
-    const hasExternalSignal = Boolean(hubSignal || liveHubs.length || p.live_ehr_signal || p.cms_early_adopter);
-    const externalSummaryCopy = hubSignal
-      ? hubSignal.note
-      : p.live_ehr_signal
-      ? `Confirmed live EHR rollout: ${p.live_ehr_signal}.`
-      : liveHubs.length
-      ? `Listed on ${liveHubs.map((h) => h.hub_name).join(" & ")}.`
-      : "No public hub listing, live EHR rollout, or CMS Early Adopter signal found.";
-
-    const sc = Number(p.open_lantern_score ?? (matchedUni ? matchedUni.score : 0)) || 0;
-    const ch = String(p.scorecard_checks || (matchedUni ? matchedUni.checks : "") || "");
-    const rubric = (state.data && state.data.scorecard_rubric) || [];
-    const tierCls = sc >= 60 ? "tier-high" : sc >= 30 ? "tier-mid" : sc > 0 ? "tier-low" : "tier-zero";
-    const scoreBreakdown = computeScoreBreakdown(p, matchedUni);
-    const shortRubricNames = {
-      epa_portal: "Portal ePA",
-      epa_external: "Hub / EHR",
-      fhir_live: "Plan-Net API",
-      dev_smart: "Dev Portal",
-    };
-    const pills = rubric
-      .map((item, idx) => {
-        const code = ch[idx] || "U";
-        const cls = code === "P" ? "wf-doc" : code === "H" ? "wf-preview" : "wf-none";
-        let stTxt = code === "P" ? "Verified" : code === "H" ? "Partial" : "None";
-        if (item.id === "fhir_live" && p.access_posture === "U") {
-          stTxt = "Not Cataloged";
-        } else if (item.id === "fhir_live" && p.access_posture === "A0") {
-          stTxt = "Portal-Gated";
-        }
-        const shortName = shortRubricNames[item.id] || item.cat;
-        return `<span class="wf-badge ${cls}" title="${esc(item.label)} (${item.max_pts} pts): ${stTxt}">${esc(shortName)}: ${stTxt}</span>`;
-      })
-      .join("");
-
-    $("#drawer-body").innerHTML = `
-      <div class="drawer-score-actions">
-        <span class="payer-seg-sub mono">${esc(regLivesShort)}</span>
-        <button type="button" class="btn btn-outline btn-sm track-btn ${tracked ? "tracked" : ""}" id="drawer-track-btn">
-          ${tracked ? "✓ In Watchlist" : "+ Add to Watchlist"}
-        </button>
+        <section class="surface-card dossier-detail-card" aria-label="Where ePA Breaks Down">
+          <h2 class="dossier-card-title">Where ePA Breaks Down</h2>
+          <div class="dossier-row-list">
+            <div class="dossier-detail-row" title="${esc(umRow.title)}">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">Delegated UM Carve-Outs</div>
+                <div class="dossier-detail-sub">${esc(umRow.sub)}</div>
+              </div>
+              <span class="dossier-pill ${umRow.tone}">${esc(umRow.label)}</span>
+            </div>
+            <div class="dossier-detail-row" title="${esc(cptRow.title)}">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">Machine-Readable CPT List</div>
+                <div class="dossier-detail-sub">${esc(cptRow.sub)}</div>
+              </div>
+              <span class="dossier-pill ${cptRow.tone}">${esc(cptRow.label)}</span>
+            </div>
+            <div class="dossier-detail-row" title="${esc(planScopeRow.title)}">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">Regulated Plan Scope</div>
+                <div class="dossier-detail-sub">${esc(planScopeRow.sub)}</div>
+              </div>
+              <span class="dossier-pill ${planScopeRow.tone}">${esc(planScopeRow.label)}</span>
+            </div>
+          </div>
+        </section>
       </div>
 
-      <div class="drawer-score-card" id="drawer-score-card">
-        <div class="drawer-score-top">
+      <!-- BOTTOM PROVENANCE & ACTION BAR -->
+      <footer class="dossier-provenance-bar" aria-label="Audit Provenance and Actions">
+        <div class="dossier-provenance-meta">
+          <span>Audited ${esc(auditDateStr)}</span>
+          ${hasShaArchive ? `<span aria-hidden="true">·</span><span>SHA-256 archived</span>` : ""}
+          <span aria-hidden="true">·</span>
+          <button type="button" class="dossier-plannet-trigger" id="dossier-plannet-toggle" aria-expanded="false" aria-controls="dossier-plannet-panel" title="${esc(p.posture_reason || p.access_posture_label || "")}">
+            Plan-Net API: ${esc(planNetStatusShort)} <span class="dossier-caret" aria-hidden="true">▾</span>
+          </button>
+        </div>
+        <div class="dossier-provenance-actions">
+          ${p.developer_portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(p.developer_portal_url)}" target="_blank" rel="noopener">Developer Portal &nearr;</a>` : ""}
+          ${epa.evidence_url ? `<a class="btn btn-outline btn-sm" href="${esc(epa.evidence_url)}" target="_blank" rel="noopener">Primary Evidence &nearr;</a>` : ""}
+          <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">JSON &darr;</button>
+          <a class="dossier-correct-link" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct the Record &rarr;</a>
+        </div>
+      </footer>
+
+      <!-- LIGHTWEIGHT COLLAPSIBLE PLAN-NET PROBE DETAILS (COLLAPSED BY DEFAULT) -->
+      <section class="surface-card dossier-plannet-panel" id="dossier-plannet-panel" hidden aria-label="Plan-Net Directory API Telemetry">
+        <div class="dossier-plannet-head">
           <div>
-            <div class="drawer-score-head-row">
-              <div class="kv-k">Open Lantern Readiness Score</div>
-              <button type="button" class="score-explain-link" id="drawer-explain-score-btn" aria-expanded="false" aria-controls="drawer-score-breakdown">
-                Explain this score
-              </button>
-            </div>
-            <div class="score-bar-track drawer-score-track"><span class="score-bar-fill ${tierCls}" style="width:${sc}%"></span></div>
+            <div class="dossier-micro-label">PLAN-NET DIRECTORY API TELEMETRY</div>
+            <div class="dossier-detail-sub">${esc(p.posture_reason || p.access_posture_label || "Live FHIR R4 directory probe")}</div>
           </div>
-          <div class="scorecard-hero-num">${sc}<span class="scorecard-hero-denom">/100</span></div>
+          ${postureBadge(p.access_posture)}
         </div>
-        ${pills ? `<div class="drawer-score-pills">${pills}</div>` : ""}
-        <div class="drawer-score-breakdown" id="drawer-score-breakdown" hidden>
-          ${renderScoreBreakdownHtml(scoreBreakdown)}
-        </div>
-      </div>
-
-      <div class="dossier-split-grid">
-        <div class="dossier-col-card">
-          <div class="dossier-col-label">Public Developer Portal</div>
-          <div>
-            <span class="badge ${
-              epa.disclosure_tier === "fhir_documented"
-                ? "badge-a3"
-                : epa.disclosure_tier === "preview_documented"
-                ? "badge-a2"
-                : "badge-a0"
-            }">${esc(epa.disclosure_tier === "fhir_documented" ? `Open Specs (${portalDocCount}/4)` : epa.disclosure_tier === "preview_documented" ? "Preview / Coming Soon" : "No Public ePA Specs (0/4)")}</span>
+        <div class="dossier-plannet-grid">
+          <div class="dossier-plannet-stat">
+            <span class="dossier-kv-label">/metadata HTTP</span>
+            <span class="mono">${p.metadata_http_status ?? (p.access_posture === "U" ? "Not Cataloged" : "Portal-Gated")}${p.metadata_latency_ms != null ? ` (${p.metadata_latency_ms} ms)` : ""}</span>
           </div>
-          <div class="wf-mini-row">${portalMiniChips}</div>
-          <p class="dossier-col-copy">${esc(portalSummaryCopy)}</p>
-        </div>
-        <div class="dossier-col-card ${hasExternalSignal ? "accent" : ""}">
-          <div class="dossier-col-label">Hubs, EHRs &amp; Pilots</div>
-          <div>
-            ${hubBadgeHtml || (p.live_ehr_signal ? `<span class="wf-badge wf-rx">${esc(p.live_ehr_signal)}</span>` : `<span class="wf-badge wf-none">No Hub / EHR Signal</span>`)}
+          <div class="dossier-plannet-stat">
+            <span class="dossier-kv-label">Live Search / Pagination</span>
+            <span class="mono">HTTP ${p.smoke_http_status ?? "—"} · ${esc(p.pagination_status || "—")}</span>
           </div>
-          <p class="dossier-col-copy">${esc(externalSummaryCopy)}</p>
-        </div>
-      </div>
-
-      <div class="dossier-summary-block">
-        <div class="dossier-meta-strip">
-          <div class="kv-item"><div class="kv-k">CMS Regulated Scale</div><div class="kv-v mono">${esc(regLivesShort)}</div></div>
-          <div class="kv-item"><div class="kv-k">CMS-0057-F Deadline</div><div class="kv-v">${esc(p.compliance_calendar || "Jan 1, 2027")}</div></div>
-          <div class="kv-item kv-item-wide"><div class="kv-k">Delegated UM</div><div class="kv-v">${umTagsHtml(epa)}</div></div>
-        </div>
-        <p class="dossier-notes" style="margin:0">${esc(epa.evidence_notes || "")}</p>
-      </div>
-
-      ${signalsSectionHtml}
-
-      <details class="drawer-section">
-        <summary><span>Public Portal ePA Matrix, LOB &amp; UM Details</span><span class="disclosure-hint">${portalDocCount}/4 Public · 6 Workflows</span></summary>
-        <div class="drawer-section-body">
-          <div class="table-wrap" style="margin-bottom:12px">
-            <table class="data-table">
-              <tbody>
-                <tr><td><strong>CRD</strong> <span class="payer-seg-sub">(CDS Hooks)</span></td><td class="num">${wfBadge(wf.crd)}</td></tr>
-                <tr><td><strong>DTR</strong> <span class="payer-seg-sub">(SMART Questionnaires)</span></td><td class="num">${wfBadge(wf.dtr)}</td></tr>
-                <tr><td><strong>PAS Submit</strong> <span class="payer-seg-sub">(Claim/$submit)</span></td><td class="num">${wfBadge(wf.pas_submit)}</td></tr>
-                <tr><td><strong>PAS Push / Upd</strong> <span class="payer-seg-sub">($inquire / Sub)</span></td><td class="num">${wfBadge(wf.pas_updates_push)}</td></tr>
-                <tr><td><strong>Portal / X12 278</strong> <span class="payer-seg-sub">(Fallback)</span></td><td class="num">${wfBadge(wf.portal_x12_fallback)}</td></tr>
-                <tr><td><strong>Pharmacy Rx</strong> <span class="payer-seg-sub">(NCPDP · Exempt)</span></td><td class="num">${wfBadge(wf.pharmacy_rx_epa)}</td></tr>
-              </tbody>
-            </table>
+          <div class="dossier-plannet-stat">
+            <span class="dossier-kv-label">FHIR Server</span>
+            <span class="mono">${esc(p.software_name || "Undisclosed")}${p.fhir_version ? ` (FHIR ${esc(p.fhir_version)})` : ""}</span>
           </div>
-          <div class="dossier-kv" style="margin-bottom:10px">
-            <div class="kv-item"><div class="kv-k">Plan Scope on FHIR</div><div class="kv-v">${esc(epa.lob_scope_disclosure || "Undisclosed")}</div></div>
-            <div class="kv-item"><div class="kv-k">Specialty / CPT List</div><div class="kv-v">${esc(epa.specialty_procedure_disclosure || "Undisclosed")}</div></div>
-            <div class="kv-item"><div class="kv-k">CMS Regulated Enrollment</div><div class="kv-v mono">${esc(regLivesText)}</div></div>
-            <div class="kv-item"><div class="kv-k">CMS-0057-F Calendar</div><div class="kv-v">${esc(p.compliance_calendar || "Jan 1, 2027 (Mandated Plans)")}</div></div>
-          </div>
-          <div style="margin-bottom:6px"><strong>CMS-0057-F Mandated LOBs:</strong> ${esc((epa.mandated_lobs || []).join(", ") || "—")}</div>
-          ${
-            (epa.voluntary_sbe_lobs || []).length
-              ? `<div style="margin-bottom:6px"><strong>Voluntary / SBE Scope:</strong> ${esc(epa.voluntary_sbe_lobs.join(", "))}</div>`
-              : ""
-          }
-          <div style="margin-bottom:8px"><strong>Exempt / Separate LOBs:</strong> ${esc((epa.exempt_lobs || []).join(", ") || "—")}</div>
-          <p class="dossier-notes" style="margin:0"><strong>Delegated UM Carve-Outs:</strong> ${esc(epa.delegated_um_carveouts || "Undisclosed in public FHIR docs.")}</p>
-        </div>
-      </details>
-
-      <details class="drawer-section">
-        <summary><span>Live Public FHIR Plan-Net Telemetry</span><span class="disclosure-hint">${esc(
-          p.access_posture === "U" ? "U · Not Cataloged" : `${p.access_posture} · ${p.plannet_resources_declared}/8 Res`
-        )}</span></summary>
-        <div class="drawer-section-body">
-          <div class="dossier-kv">
-            <div class="kv-item"><div class="kv-k">/metadata HTTP</div><div class="kv-v">${p.metadata_http_status ?? (p.access_posture === "U" ? "Not Cataloged" : "Portal-Gated")} (${p.metadata_latency_ms != null ? p.metadata_latency_ms + " ms" : "—"})</div></div>
-            <div class="kv-item"><div class="kv-k">Live Search / Pagination</div><div class="kv-v">HTTP ${p.smoke_http_status ?? "—"} · ${esc(p.pagination_status)}</div></div>
-            <div class="kv-item"><div class="kv-k">FHIR Server</div><div class="kv-v">${esc(p.software_name || "Undisclosed")}</div></div>
-            <div class="kv-item"><div class="kv-k">CMS-4208-F2 Bulk</div><div class="kv-v">${esc(p.bulk_publish_evidence)}</div></div>
-          </div>
-          <div class="pill-grid">${resPills}</div>
-          <div class="dossier-url">
-            <div class="url-copy-row">
-              <span><strong>Base URL:</strong> ${esc(p.plannet_base_url || "Not yet cataloged — submit via Correct the Record")}</span>
-              ${p.plannet_base_url ? `<button type="button" class="btn btn-outline btn-sm" id="btn-copy-url">Copy</button>` : ""}
-            </div>
-            <div><strong>SHA-256:</strong> ${esc(p.metadata_sha256 ? p.metadata_sha256.slice(0, 24) + "…" : "—")}</div>
+          <div class="dossier-plannet-stat">
+            <span class="dossier-kv-label">SHA-256 Digest</span>
+            <span class="mono">${esc(p.metadata_sha256 ? p.metadata_sha256.slice(0, 20) + "…" : "—")}</span>
           </div>
         </div>
-      </details>
+        ${resPills ? `<div class="pill-grid">${resPills}</div>` : ""}
+        <div class="dossier-url">
+          <div class="url-copy-row">
+            <span><strong>Base URL:</strong> ${esc(p.plannet_base_url || "Not yet cataloged")}</span>
+            ${p.plannet_base_url ? `<button type="button" class="btn btn-outline btn-sm" id="btn-copy-plannet-url">Copy</button>` : ""}
+          </div>
+        </div>
+      </section>
     `;
 
-    $("#drawer-footer").innerHTML = `
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        ${epa.evidence_url ? `<a class="btn btn-primary btn-sm" href="${esc(epa.evidence_url)}" target="_blank" rel="noopener">Primary Evidence &nearr;</a>` : ""}
-        <a class="btn btn-outline btn-sm" href="${esc(p.developer_portal_url)}" target="_blank" rel="noopener">Developer Portal &nearr;</a>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">Report Card JSON &darr;</button>
-      </div>
-      <button type="button" class="btn btn-ghost btn-sm" id="btn-drawer-correct">Correct the Record &rarr;</button>
-    `;
+    const backBtn = $("#dossier-back-btn");
+    if (backBtn) backBtn.addEventListener("click", () => closePayerDrawer());
 
-    const drawerCorrectBtn = $("#btn-drawer-correct");
-    if (drawerCorrectBtn) {
-      drawerCorrectBtn.addEventListener("click", () => {
-        closePayerDrawer();
-        openCorrectRecordModal(p);
+    const copyLinkBtn = $("#dossier-copy-link-btn");
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener("click", () => {
+        copyTextWithFeedback(buildCanonicalPayerUrl(p.payer_id), copyLinkBtn, "Copy Link", "Copied ✓");
+      });
+    }
+
+    const watchlistBtn = $("#dossier-watchlist-btn");
+    if (watchlistBtn) {
+      watchlistBtn.addEventListener("click", () => {
+        togglePayerMix(p.payer_id);
+        const nowTracked = state.payerMix.includes(p.payer_id);
+        watchlistBtn.classList.toggle("tracked", nowTracked);
+        watchlistBtn.setAttribute("aria-pressed", String(nowTracked));
+        watchlistBtn.textContent = nowTracked ? "✓ Watching" : "+ Add to Watchlist";
+      });
+    }
+
+    const scoreToggleBtn = $("#dossier-score-toggle");
+    const scoreBreakdownEl = $("#dossier-score-breakdown");
+    if (scoreToggleBtn && scoreBreakdownEl) {
+      scoreToggleBtn.addEventListener("click", () => {
+        const willShow = scoreBreakdownEl.hidden;
+        scoreBreakdownEl.hidden = !willShow;
+        scoreToggleBtn.setAttribute("aria-expanded", String(willShow));
+        scoreToggleBtn.textContent = willShow ? "Hide score breakdown" : "How is this scored?";
+      });
+    }
+
+    const aliasesToggle = $("#dossier-aliases-toggle");
+    const aliasesFull = $("#dossier-aliases-full");
+    if (aliasesToggle && aliasesFull) {
+      const origLabel = aliasesToggle.textContent;
+      aliasesToggle.addEventListener("click", () => {
+        const willShow = aliasesFull.hidden;
+        aliasesFull.hidden = !willShow;
+        aliasesToggle.setAttribute("aria-expanded", String(willShow));
+        aliasesToggle.textContent = willShow ? "Hide aliases" : origLabel;
+      });
+    }
+
+    const planNetToggle = $("#dossier-plannet-toggle");
+    const planNetPanel = $("#dossier-plannet-panel");
+    if (planNetToggle && planNetPanel) {
+      planNetToggle.addEventListener("click", () => {
+        const willShow = planNetPanel.hidden;
+        planNetPanel.hidden = !willShow;
+        planNetToggle.setAttribute("aria-expanded", String(willShow));
+        planNetToggle.classList.toggle("is-open", willShow);
+      });
+    }
+
+    const copyPlanNetBtn = $("#btn-copy-plannet-url");
+    if (copyPlanNetBtn && p.plannet_base_url) {
+      copyPlanNetBtn.addEventListener("click", () => {
+        copyTextWithFeedback(p.plannet_base_url, copyPlanNetBtn, "Copy", "Copied ✓");
       });
     }
 
@@ -1752,152 +2332,330 @@
     if (dlBtn) {
       dlBtn.addEventListener("click", () => downloadOrgReportCardJson(matchedUni, p));
     }
-
-    const dTrack = $("#drawer-track-btn");
-    if (dTrack) {
-      dTrack.addEventListener("click", () => {
-        togglePayerMix(p.payer_id);
-        openPayerDrawer(p);
-      });
-    }
-
-    const explainScoreBtn = $("#drawer-explain-score-btn");
-    const scoreBreakdownEl = $("#drawer-score-breakdown");
-    if (explainScoreBtn && scoreBreakdownEl) {
-      explainScoreBtn.addEventListener("click", () => {
-        const willShow = scoreBreakdownEl.hidden;
-        scoreBreakdownEl.hidden = !willShow;
-        explainScoreBtn.setAttribute("aria-expanded", String(willShow));
-        explainScoreBtn.textContent = willShow ? "Hide breakdown" : "Explain this score";
-      });
-    }
-
-    const copyBtn = $("#btn-copy-url");
-    if (copyBtn && p.plannet_base_url) {
-      copyBtn.addEventListener("click", () => {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(p.plannet_base_url).catch(() => {});
-        }
-        copyBtn.textContent = "Copied";
-        setTimeout(() => {
-          copyBtn.textContent = "Copy";
-        }, 1600);
-      });
-    }
-
-    $("#payer-drawer-backdrop").hidden = false;
   }
 
-  /* Slide-Over Report Card Drawer for ANY of the 476 CMS-0057-F Universe Organizations */
-  function openUniverseReportCardDrawer(org) {
+  /* Centered Editorial Payer Dossier (Registry-Only Organization from 430-Org Directory) */
+  function openUniverseReportCardDrawer(org, opts = {}) {
     if (!org) return;
     if (org.pid) {
       const deep = (state.data.payers || []).find((x) => x.payer_id === org.pid);
       if (deep) {
-        openPayerDrawer(deep);
+        openPayerDrawer(deep, opts);
         return;
       }
     }
 
-    const slug = (state.data && state.data.repo_slug) || "muhammadc/open-lantern-payers";
-    const params = new URLSearchParams({
-      template: "correct-the-record.yml",
-      labels: "correct-the-record,triage",
-      title: `[Deep Audit / Endpoint]: ${org.name}`,
-      payer_or_npi: org.id,
-      details: `CMS-0057-F Universe Org: ${org.name} (Rank #${org.r}, Score ${org.score}/100)\nPrograms: ${(org.progs || []).join(", ")}\nRegulated MA + Medicaid MCO lives: ${fmtInt(org.enr)}\n\nPlease share the payer's public Plan-Net or CMS-0057-F developer portal URL:`,
-    });
-    const issueUrl = `https://github.com/${slug}/issues/new?${params.toString()}`;
+    const shell = $("#dossier-shell");
+    if (!shell) return;
 
-    const statesLabel = (org.states || []).length ? org.states.join(", ") : org.ffs ? "State Agency" : "Multi-State";
-    $("#drawer-kicker").textContent = `CMS-0057-F Registry #${org.r} · ${(org.progs || []).join(" · ")}`;
-    $("#drawer-title").textContent = org.name;
-    $("#drawer-subtitle").textContent = `Markets: ${statesLabel} · ${org.cal || "Jan 1, 2027"}`;
+    enterDossierShell(org.id, "registry", org.name, opts);
 
-    const aliases = org.aliases || [];
-    const aliasesSection = aliases.length
-      ? `
-      <details class="drawer-section" open>
-        <summary><span>3. Included Plan &amp; Brand Names</span><span class="disclosure-hint">${aliases.length} Plans</span></summary>
-        <div class="drawer-section-body">
-          <div class="alias-pill-list">
-            ${aliases.map((al) => `<span class="um-tag">${esc(al)}</span>`).join("")}
-          </div>
-        </div>
-      </details>`
-      : "";
+    const issueUrl = buildCorrectRecordUrl(org);
+    const verdictText = buildEpaVerdict({ isDeepAudited: false });
+    const statesList = Array.isArray(org.states) ? org.states : [];
+    const statesStr = statesList.length
+      ? statesList.length <= 6
+        ? statesList.join(", ")
+        : `${statesList.slice(0, 5).join(", ")} +${statesList.length - 5} states`
+      : org.ffs
+      ? "State Medicaid Agency"
+      : "United States";
+    const livesStr =
+      org.enr > 0
+        ? `${fmtInt(org.enr)} regulated lives`
+        : org.enr_basis || (org.ffs ? "State Medicaid FFS" : "");
+    const progsList = Array.isArray(org.progs) ? org.progs : [];
+    const subtitleParts = [statesStr, livesStr, progsList.join(" & ")].filter(Boolean);
+    const aliasesHtml = renderHeaderAliasesHtml(org.aliases || [], org.name);
 
-    const avApis = [];
-    if (org.av_pa) avApis.push("Prior Auth ✓");
-    if (org.av_prv) avApis.push("Provider Access ✓");
-    if (org.av_p2p) avApis.push("Payer-to-Payer ✓");
+    const deadlineShort = formatDeadlineShort(org.cal);
+    const uniTotal = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
+    const snapshotDate = formatAuditDate(state.data && state.data.generated_at_utc);
 
-    $("#drawer-body").innerHTML = `
-      <div class="drawer-badges">
-        ${statusBadgeHtml(org.status)}
-        ${scoreBadgeHtml(org.score)}
-        ${org.sig ? `<span class="wf-badge wf-rx">${esc(org.sig)}</span>` : ""}
+    // Enrollment breakdown
+    const enrParts = [];
+    if (org.ma > 0) enrParts.push(`MA: ${fmtInt(org.ma)}`);
+    if (org.mco > 0) enrParts.push(`Medicaid MCO: ${fmtInt(org.mco)}`);
+    const enrSub = enrParts.length
+      ? `${enrParts.join(" · ")}${org.enr_basis && org.enr_basis.includes("QHP excl.") ? " (QHP excl.)" : ""}`
+      : org.enr_basis || (org.ffs ? "State Medicaid FFS agency (not in MA/MCO count)" : "Not reported in MA/MCO enrollment files");
+
+    // SMA & QHP signals
+    let smaQhpPill = { label: "Directory Tracked", tone: "tone-neutral" };
+    const smaQhpNotes = [];
+    if (org.ffs) {
+      smaQhpPill = { label: "SMA Registry", tone: "tone-ok" };
+      smaQhpNotes.push("State Medicaid Agency (CMS FFS directory)");
+    }
+    if (org.qhp_ok) {
+      smaQhpPill = { label: "QHP JSON Live", tone: "tone-ok" };
+      smaQhpNotes.push("PY2027 QHP machine-readable index HTTP 200");
+    } else if (progsList.includes("FFM QHP")) {
+      smaQhpNotes.push("Listed in CMS FFM QHP directory");
+    }
+    if (org.smart) {
+      smaQhpNotes.push("SMART-on-FHIR discovery HTTP 200");
+    }
+    if (!smaQhpNotes.length) {
+      smaQhpNotes.push("Tracked via CMS MA / Medicaid MCO / QHP enrollment registries");
+    }
+
+    // Hub signals for registry org
+    const regPaHubs = [];
+    if (org.av_pa) regPaHubs.push("Availity PA");
+    if (org.ox_pa) regPaHubs.push("OnyxOS / Safhir");
+    const regNonPaHubs = [];
+    if (!org.av_pa && (org.av_prv || org.av_p2p)) regNonPaHubs.push("Availity (Non-PA)");
+    if (!org.ox_pa && (org.ox_prv || org.ox_p2p)) regNonPaHubs.push("OnyxOS (Non-PA)");
+
+    let regHubRow;
+    if (regPaHubs.length) {
+      regHubRow = {
+        label: regPaHubs.join(" · "),
+        tone: "tone-ok",
+        sub: org.sig || `Active PA listing on ${regPaHubs.join(" & ")}`,
+      };
+    } else if (regNonPaHubs.length) {
+      regHubRow = {
+        label: "Non-PA Hub Only",
+        tone: "tone-neutral",
+        sub: `Listed on ${regNonPaHubs.join(" & ")} (no PA API listed)`,
+      };
+    } else {
+      regHubRow = {
+        label: "No Signal",
+        tone: "tone-neutral",
+        sub: "Not listed on Availity PA or OnyxOS rosters",
+      };
+    }
+
+    // Automated FHIR / HTTP probe row
+    let probeRow;
+    if (org.http != null) {
+      const okHttp = org.http >= 200 && org.http < 300;
+      const metaParts = [
+        `HTTP ${org.http}`,
+        org.lat != null ? `${org.lat} ms` : null,
+        org.fver ? `FHIR ${org.fver}` : null,
+        org.sw || null,
+        org.res > 0 ? `${org.res} resources` : null,
+      ].filter(Boolean);
+      probeRow = {
+        label: okHttp ? `HTTP ${org.http}` : `HTTP ${org.http}`,
+        tone: okHttp ? "tone-ok" : "tone-warn",
+        sub: metaParts.join(" · "),
+      };
+    } else if (org.fhir_url) {
+      probeRow = {
+        label: "URL Cataloged",
+        tone: "tone-neutral",
+        sub: org.fhir_url,
+      };
+    } else {
+      probeRow = {
+        label: "Not Probed",
+        tone: "tone-neutral",
+        sub: "No public unauthenticated FHIR endpoint linked yet",
+      };
+    }
+
+    // EHR / Early Adopter row
+    let regEhrRow;
+    if (org.ehr) {
+      regEhrRow = {
+        label: String(org.ehr).replace(/\s*\([^)]*\)\s*$/, "").trim(),
+        tone: "tone-ok",
+        sub: `${org.ehr}${org.ea ? " · CMS Early Adopter" : ""}`,
+      };
+    } else if (org.ea) {
+      regEhrRow = {
+        label: "Early Adopter",
+        tone: "tone-warn",
+        sub: "CMS Health Tech Ecosystem ePA Early Adopter",
+      };
+    } else {
+      regEhrRow = {
+        label: "None Found",
+        tone: "tone-neutral",
+        sub: "No public EHR rollout or early adopter signal",
+      };
+    }
+
+    const backLabel = (state.dossierReturn && state.dossierReturn.label) || computeReturnLabel("payers", "universe");
+
+    shell.innerHTML = `
+      <div class="dossier-top-nav">
+        <button type="button" class="dossier-back-btn" id="dossier-back-btn">${esc(backLabel)}</button>
       </div>
 
-      <details class="drawer-section" open>
-        <summary><span>1. Open Lantern 100-Point Readiness Scorecard</span><span class="disclosure-hint">${org.score}/100</span></summary>
-        <div class="drawer-section-body">
-          ${renderScorecardChecklistHtml(org.checks, org.score, org)}
+      <header class="dossier-header">
+        <div class="dossier-header-main">
+          <h1 class="dossier-title">${esc(org.name)}</h1>
+          <p class="dossier-subtitle">${esc(subtitleParts.join(" · "))}</p>
+          ${aliasesHtml}
         </div>
-      </details>
+        <div class="dossier-header-actions">
+          <button type="button" class="btn btn-outline btn-sm dossier-copy-link-btn" id="dossier-copy-link-btn">Copy Link</button>
+        </div>
+      </header>
 
-      <details class="drawer-section" open>
-        <summary><span>2. Federal Enrollment &amp; Live Endpoint Telemetry</span><span class="disclosure-hint">${org.http ? "HTTP " + org.http : "Registry"}</span></summary>
-        <div class="drawer-section-body">
-          <div class="dossier-kv" style="margin-bottom:10px">
-            <div class="kv-item"><div class="kv-k">Regulated Lives (MA + MCO)</div><div class="kv-v mono">${org.enr > 0 ? fmtInt(org.enr) : "State FFS / Exchange"}</div></div>
-            <div class="kv-item"><div class="kv-k">CMS-0057-F Calendar</div><div class="kv-v">${esc(org.cal || "—")}</div></div>
-            <div class="kv-item"><div class="kv-k">Live Probe HTTP / Latency</div><div class="kv-v mono">${org.http != null ? `HTTP ${org.http} (${org.lat != null ? org.lat + " ms" : "—"})` : "Not yet probed"}</div></div>
-            <div class="kv-item"><div class="kv-k">FHIR / SMART Telemetry</div><div class="kv-v mono">${esc(org.fver || "—")} · SMART: ${org.smart ? "HTTP 200 ✓ (unscored)" : "—"}</div></div>
+      <!-- SECTION 1: REGISTRY VERDICT CARD (NO EMPTY 0/100 SCORECARD) -->
+      <section class="surface-card dossier-verdict-card" aria-label="CMS-0057-F Registry Status">
+        <div class="dossier-verdict-left">
+          <div class="dossier-micro-label">CMS-0057-F DIRECTORY RECORD</div>
+          <div class="dossier-registry-badges">
+            <span class="dossier-pill tone-neutral">Registry Record (Not Deep-Audited)</span>
+            ${org.sig ? `<span class="dossier-pill tone-ok">${esc(org.sig)}</span>` : ""}
           </div>
+          <p class="dossier-verdict-copy">${esc(verdictText)}</p>
+        </div>
+        <div class="dossier-verdict-right">
+          <div class="dossier-kv-row" title="${esc(org.cal || "Jan 1, 2027")}">
+            <span class="dossier-kv-label">CMS Deadline</span>
+            <span class="dossier-kv-value tabular">${esc(deadlineShort)}</span>
+          </div>
+          <div class="dossier-kv-row">
+            <span class="dossier-kv-label">Directory Rank</span>
+            <span class="dossier-kv-value tabular">#${fmtInt(org.r)} of ${fmtInt(uniTotal)}</span>
+          </div>
+          <div class="dossier-kv-row">
+            <span class="dossier-kv-label">Intermediary Hub</span>
+            <span class="dossier-kv-value">${esc(regPaHubs.length ? regPaHubs.join(" · ") : "None Found")}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: TWO BALANCED SIDE-BY-SIDE CARDS (NO EMPTY WORKFLOW GRID) -->
+      <div class="dossier-two-col">
+        <section class="surface-card dossier-detail-card" aria-label="CMS Universe and Program Scope">
+          <h2 class="dossier-card-title">CMS Universe &amp; Program Scope</h2>
+          <div class="dossier-row-list">
+            <div class="dossier-detail-row">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">Regulated Programs</div>
+                <div class="dossier-detail-sub">${esc(progsList.join(" · ") || "—")}</div>
+              </div>
+              <span class="dossier-pill tone-neutral">${esc(progsList.length ? `${progsList.length} ${progsList.length === 1 ? "Program" : "Programs"}` : "Registry")}</span>
+            </div>
+            <div class="dossier-detail-row">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">Federal Enrollment</div>
+                <div class="dossier-detail-sub">${esc(enrSub)}</div>
+              </div>
+              <span class="dossier-pill tone-neutral tabular">${esc(org.enr > 0 ? `${fmtCompactLives(org.enr)} lives` : org.ffs ? "State FFS" : "Exchange")}</span>
+            </div>
+            <div class="dossier-detail-row">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">SMA &amp; QHP Signals</div>
+                <div class="dossier-detail-sub">${esc(smaQhpNotes.join(" · "))}</div>
+              </div>
+              <span class="dossier-pill ${smaQhpPill.tone}">${esc(smaQhpPill.label)}</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="surface-card dossier-detail-card" aria-label="Automated Endpoint and Hub Signals">
+          <h2 class="dossier-card-title">Automated Endpoint &amp; Hub Signals</h2>
+          <div class="dossier-row-list">
+            <div class="dossier-detail-row">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">Intermediary Hubs</div>
+                <div class="dossier-detail-sub">${esc(regHubRow.sub)}</div>
+              </div>
+              <span class="dossier-pill ${regHubRow.tone}">${esc(regHubRow.label)}</span>
+            </div>
+            <div class="dossier-detail-row">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">FHIR / HTTP Probe</div>
+                <div class="dossier-detail-sub">${esc(probeRow.sub)}</div>
+              </div>
+              <span class="dossier-pill ${probeRow.tone}">${esc(probeRow.label)}</span>
+            </div>
+            <div class="dossier-detail-row">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">EHR &amp; Early Adopter</div>
+                <div class="dossier-detail-sub">${esc(regEhrRow.sub)}</div>
+              </div>
+              <span class="dossier-pill ${regEhrRow.tone}">${esc(regEhrRow.label)}</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- BOTTOM PROVENANCE & ACTION BAR -->
+      <footer class="dossier-provenance-bar" aria-label="Registry Provenance and Actions">
+        <div class="dossier-provenance-meta">
+          <span>Registry snapshot ${esc(snapshotDate)}</span>
+          <span aria-hidden="true">·</span>
+          <span>CMS-0057-F Universe #${fmtInt(org.r)}</span>
           ${
             org.fhir_url
-              ? `<div class="dossier-url">
-                  <div class="url-copy-row">
-                    <span><strong>FHIR Endpoint:</strong> ${esc(org.fhir_url)}</span>
-                    <button type="button" class="btn btn-outline btn-sm" id="btn-copy-url">Copy</button>
-                  </div>
-                  ${org.sw ? `<div><strong>FHIR Platform:</strong> ${esc(org.sw)}</div>` : ""}
-                </div>`
-              : `<p class="dossier-notes">No public unauthenticated FHIR base URL linked yet. Use <strong>Submit FHIR Endpoint</strong> below to nominate this organization for live probing.</p>`
-          }
-          ${
-            avApis.length
-              ? `<div class="live-hub-card" style="margin-top:12px"><h5>Live Availity CMS-0057-F Hub Listing</h5><p>${esc(avApis.join(" · "))}. Routed via shared gateway <code>https://api.availity.com</code> (rolling H1 2027 go-lives).</p></div>`
+              ? `<span aria-hidden="true">·</span>
+                 <button type="button" class="dossier-plannet-trigger" id="dossier-plannet-toggle" aria-expanded="false" aria-controls="dossier-plannet-panel">
+                   FHIR Endpoint <span class="dossier-caret" aria-hidden="true">▾</span>
+                 </button>`
               : ""
           }
-          ${(() => {
-            const oxApis = [];
-            if (org.ox_pa) oxApis.push("Electronic Prior Auth (ePA)");
-            if (org.ox_prv) oxApis.push("Provider Access (PVA)");
-            if (org.ox_p2p) oxApis.push("Payer-to-Payer (P2P)");
-            return oxApis.length
-              ? `<div class="live-hub-card" style="margin-top:12px"><h5>Live OnyxOS / Safhir Hub Listing</h5><p>${esc(oxApis.join(" · "))}. Listed as production active on <a href="https://developer.safhir.io/portal/data-providers/list" target="_blank" rel="noopener">developer.safhir.io &nearr;</a> (OAuth 2.0 / JWKS onboarding).</p></div>`
-              : "";
-          })()}
         </div>
-      </details>
-      ${aliasesSection}
+        <div class="dossier-provenance-actions">
+          ${org.portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(org.portal_url)}" target="_blank" rel="noopener">Official Portal &nearr;</a>` : ""}
+          <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">JSON &darr;</button>
+          <a class="dossier-correct-link" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct the Record &rarr;</a>
+        </div>
+      </footer>
+
+      ${
+        org.fhir_url
+          ? `<section class="surface-card dossier-plannet-panel" id="dossier-plannet-panel" hidden aria-label="Cataloged FHIR Endpoint">
+              <div class="dossier-url">
+                <div class="url-copy-row">
+                  <span><strong>FHIR Base URL:</strong> ${esc(org.fhir_url)}</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-copy-plannet-url">Copy</button>
+                </div>
+                ${org.sw ? `<div><strong>FHIR Platform:</strong> ${esc(org.sw)}</div>` : ""}
+              </div>
+            </section>`
+          : ""
+      }
     `;
 
-    $("#drawer-footer").innerHTML = `
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        ${org.portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(org.portal_url)}" target="_blank" rel="noopener">Official Portal / URL &nearr;</a>` : ""}
-        <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">Report Card JSON &darr;</button>
-      </div>
-      <button type="button" class="btn btn-ghost btn-sm" id="btn-drawer-correct">Submit FHIR Endpoint &rarr;</button>
-    `;
+    const backBtn = $("#dossier-back-btn");
+    if (backBtn) backBtn.addEventListener("click", () => closePayerDrawer());
 
-    const drawerCorrectBtn = $("#btn-drawer-correct");
-    if (drawerCorrectBtn) {
-      drawerCorrectBtn.addEventListener("click", () => {
-        closePayerDrawer();
-        openCorrectRecordModal(org);
+    const copyLinkBtn = $("#dossier-copy-link-btn");
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener("click", () => {
+        copyTextWithFeedback(buildCanonicalPayerUrl(org.id), copyLinkBtn, "Copy Link", "Copied ✓");
+      });
+    }
+
+    const aliasesToggle = $("#dossier-aliases-toggle");
+    const aliasesFull = $("#dossier-aliases-full");
+    if (aliasesToggle && aliasesFull) {
+      const origLabel = aliasesToggle.textContent;
+      aliasesToggle.addEventListener("click", () => {
+        const willShow = aliasesFull.hidden;
+        aliasesFull.hidden = !willShow;
+        aliasesToggle.setAttribute("aria-expanded", String(willShow));
+        aliasesToggle.textContent = willShow ? "Hide aliases" : origLabel;
+      });
+    }
+
+    const planNetToggle = $("#dossier-plannet-toggle");
+    const planNetPanel = $("#dossier-plannet-panel");
+    if (planNetToggle && planNetPanel) {
+      planNetToggle.addEventListener("click", () => {
+        const willShow = planNetPanel.hidden;
+        planNetPanel.hidden = !willShow;
+        planNetToggle.setAttribute("aria-expanded", String(willShow));
+        planNetToggle.classList.toggle("is-open", willShow);
+      });
+    }
+
+    const copyPlanNetBtn = $("#btn-copy-plannet-url");
+    if (copyPlanNetBtn && org.fhir_url) {
+      copyPlanNetBtn.addEventListener("click", () => {
+        copyTextWithFeedback(org.fhir_url, copyPlanNetBtn, "Copy", "Copied ✓");
       });
     }
 
@@ -1905,26 +2663,61 @@
     if (dlBtn) {
       dlBtn.addEventListener("click", () => downloadOrgReportCardJson(org, null));
     }
-
-    const copyBtn = $("#btn-copy-url");
-    if (copyBtn && org.fhir_url) {
-      copyBtn.addEventListener("click", () => {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(org.fhir_url).catch(() => {});
-        }
-        copyBtn.textContent = "Copied";
-        setTimeout(() => {
-          copyBtn.textContent = "Copy";
-        }, 1600);
-      });
-    }
-
-    $("#payer-drawer-backdrop").hidden = false;
   }
 
-  function closePayerDrawer() {
-    const bd = $("#payer-drawer-backdrop");
-    if (bd) bd.hidden = true;
+  function closePayerDrawer(opts = {}) {
+    if (!state.dossierOpen) return;
+    const ret = state.dossierReturn || { view: "payers", payersScope: "audited", scrollY: 0 };
+    state.dossierOpen = false;
+    state.dossierSlug = null;
+    state.dossierKind = null;
+    state.dossierReturn = null;
+
+    document.title = DEFAULT_PAGE_TITLE;
+
+    const targetView = ["readiness", "payers", "research"].includes(ret.view) ? ret.view : "payers";
+    state.activeView = targetView;
+
+    if (targetView === "payers" && ret.payersScope) {
+      state.payersScope = ret.payersScope;
+      $$("#payers-scope-tabs .seg-btn").forEach((b) => {
+        const isMatch = b.dataset.payersScope === ret.payersScope;
+        b.classList.toggle("active", isMatch);
+        b.setAttribute("aria-selected", String(isMatch));
+      });
+      const audPanel = $("#payers-audited-panel");
+      const uniPanel = $("#payers-universe-panel");
+      if (audPanel) audPanel.hidden = ret.payersScope !== "audited";
+      if (uniPanel) uniPanel.hidden = ret.payersScope !== "universe";
+    }
+
+    $$(".nav-tab").forEach((btn) => {
+      const isMatch = btn.dataset.view === targetView;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+
+    $$(".view-panel").forEach((panel) => {
+      const isMatch = panel.id === `view-${targetView}`;
+      panel.hidden = !isMatch;
+      panel.classList.toggle("active", isMatch);
+    });
+
+    if (!opts.fromPopstate) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("payer")) {
+        url.searchParams.delete("payer");
+        const nextHref = url.pathname + (url.search || "") + `#${targetView}`;
+        history.pushState({ view: targetView }, "", nextHref);
+      }
+    }
+
+    if (!opts.skipScrollRestore) {
+      const targetY = Number(ret.scrollY) || 0;
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: "instant" });
+      });
+    }
   }
 
   /* Practice Payer Mix Watchlist */
@@ -4267,10 +5060,6 @@
       });
     }
 
-    $("#drawer-close").addEventListener("click", closePayerDrawer);
-    $("#payer-drawer-backdrop").addEventListener("click", (e) => {
-      if (e.target === $("#payer-drawer-backdrop")) closePayerDrawer();
-    });
     $("#modal-close").addEventListener("click", closeModal);
     $("#modal-backdrop").addEventListener("click", (e) => {
       if (e.target === $("#modal-backdrop")) closeModal();
@@ -4288,11 +5077,35 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!$("#modal-backdrop").hidden) closeModal();
-        else if (!$("#payer-drawer-backdrop").hidden) closePayerDrawer();
+        else if (state.dossierOpen) closePayerDrawer();
       }
     });
 
+    window.addEventListener("popstate", () => {
+      if (!state.data) return;
+      const params = new URLSearchParams(window.location.search);
+      const payerParam = params.get("payer");
+      if (payerParam) {
+        const resolved = resolvePayerById(payerParam);
+        if (resolved) {
+          if (resolved.kind === "deep") {
+            openPayerDrawer(resolved.payer, { fromPopstate: true });
+          } else {
+            openUniverseReportCardDrawer(resolved.org, { fromPopstate: true });
+          }
+          return;
+        }
+      }
+      if (state.dossierOpen) {
+        closePayerDrawer({ fromPopstate: true });
+      }
+      const h = window.location.hash.replace("#", "");
+      if (h) switchView(h, false);
+    });
+
     window.addEventListener("hashchange", () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("payer")) return;
       const h = window.location.hash.replace("#", "");
       if (h) switchView(h, false);
     });
@@ -4445,6 +5258,28 @@
       if (initialHash) switchView(initialHash, false);
 
       const urlParams = new URLSearchParams(window.location.search);
+      const initialPayerId = urlParams.get("payer");
+      if (initialPayerId) {
+        const resolved = resolvePayerById(initialPayerId);
+        if (resolved) {
+          if (resolved.kind === "deep") {
+            openPayerDrawer(resolved.payer, {
+              initialLoad: true,
+              replaceUrl: true,
+              defaultReturnView: "payers",
+              defaultReturnScope: "audited",
+            });
+          } else {
+            openUniverseReportCardDrawer(resolved.org, {
+              initialLoad: true,
+              replaceUrl: true,
+              defaultReturnView: "payers",
+              defaultReturnScope: "universe",
+            });
+          }
+        }
+      }
+
       if (urlParams.get("correct") === "1") {
         openCorrectRecordModal(null);
       }

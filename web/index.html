@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=36" />
   <script>
     (function () {
       var saved = null;
@@ -642,6 +642,10 @@
         </div>
       </section>
     </div>
+    <!-- VIEW 4: CENTERED EDITORIAL PAYER DOSSIER -->
+    <div class="view-panel dossier-view" id="view-dossier" role="region" aria-label="Payer Readiness Dossier" hidden>
+      <div class="dossier-shell" id="dossier-shell"></div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -658,22 +662,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- SLIDE-OVER PAYER READINESS DOSSIER DRAWER -->
-  <div class="drawer-backdrop" id="payer-drawer-backdrop" hidden>
-    <aside class="exec-drawer" id="payer-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-      <div class="drawer-header">
-        <div>
-          <div class="section-eyebrow" id="drawer-kicker">Payer Readiness Dossier</div>
-          <h3 id="drawer-title">Health Plan</h3>
-          <div class="payer-seg-sub" id="drawer-subtitle"></div>
-        </div>
-        <button type="button" class="btn btn-ghost btn-sm drawer-close" id="drawer-close" aria-label="Close drawer">Close &times;</button>
-      </div>
-      <div class="drawer-body" id="drawer-body"></div>
-      <div class="drawer-footer" id="drawer-footer"></div>
-    </aside>
-  </div>
 
   <!-- MODAL: About / Correct the Record -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
@@ -692,6 +680,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=43" defer></script>
+  <script src="app.js?v=44" defer></script>
 </body>
 </html>
