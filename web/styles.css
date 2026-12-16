@@ -4469,6 +4469,13 @@ body[data-theme="dark"] .dossier-score-fill.tier-high {
   border-color: var(--neutral-border);
 }
 
+.dossier-pill-compact {
+  white-space: nowrap;
+  max-width: 165px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Section 3: Two Balanced Side-by-Side Cards */
 .dossier-two-col {
   display: grid;
@@ -4496,7 +4503,7 @@ body[data-theme="dark"] .dossier-score-fill.tier-high {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   padding: 13px 0;
   border-bottom: 1px solid var(--border);
 }

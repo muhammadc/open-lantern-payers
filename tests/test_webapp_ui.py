@@ -231,19 +231,23 @@ def run_ui_verification() -> None:
             assert page.locator("#state-results-tbody .score-num").count() == 9, "Expected Score column on Market Lookup state table"
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01d_default_nj.png"), full_page=False)
 
-            # Clicking Horizon BCBS NJ opens drawer with Live Intermediary Hub card (Availity) & regulated enrollment
+            # Clicking Horizon BCBS NJ opens centered editorial dossier with Availity PA, compact UM pill, and regulated lives
             page.locator("#state-results-tbody tr.clickable[data-payer-row='horizon-bcbsnj']").click()
-            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
-            assert "Horizon Blue Cross Blue Shield of New Jersey" in page.locator("#drawer-title").inner_text()
-            assert page.locator("#payer-drawer details.drawer-section").count() == 3
-            assert page.locator("#payer-drawer .dossier-split-grid .dossier-col-card").count() == 2
-            assert page.locator("#drawer-score-card").is_visible(), "Expected score bar card in payer drawer"
-            assert page.locator("#payer-drawer .live-hub-card").count() == 1
-            drawer_txt = page.locator("#drawer-body").inner_text()
-            assert "https://api.availity.com" in drawer_txt and "879,632" in drawer_txt and "/100" in drawer_txt
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01e_horizon_drawer.png"), full_page=False)
-            page.click("#drawer-close")
-            page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
+            page.wait_for_selector("#view-dossier:not([hidden])")
+            assert "Horizon Blue Cross Blue Shield of New Jersey" in page.locator(".dossier-title").inner_text()
+            assert "?payer=horizon-bcbsnj" in page.url
+            assert page.locator(".dossier-verdict-card").is_visible(), "Expected verdict card in editorial dossier"
+            assert page.locator(".dossier-wf-box").count() == 4, "Expected 4 Da Vinci workflow boxes"
+            assert page.locator(".dossier-source-pill").inner_text().strip() == "No Public Portal Specs"
+            assert page.locator(".dossier-two-col .dossier-detail-card").count() == 2
+            dossier_txt = page.locator("#dossier-shell").inner_text()
+            assert "Availity PA" in dossier_txt and "879,632" in dossier_txt and "/ 100" in dossier_txt
+            assert "EHR & CMS Signals" in dossier_txt and "EHR Rollouts" not in dossier_txt
+            assert "EviCore +1" in dossier_txt and "EviCore, TurningPoint — specialty PA" in dossier_txt
+            assert "Correct This Payer" in dossier_txt
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01e_horizon_dossier.png"), full_page=False)
+            page.click("#dossier-back-btn")
+            page.wait_for_selector("#view-dossier[hidden]", state="attached")
 
             # Assert Supplemental Research preview section renders 3 featured cards
             page.locator("#market-signals-preview").scroll_into_view_if_needed()
@@ -291,22 +295,22 @@ def run_ui_verification() -> None:
             page.click("#modal-close")
             page.wait_for_selector("#modal-backdrop[hidden]", state="attached")
 
-            # Test opening Horizon drawer and toggling inline Explain this score breakdown
+            # Test opening Horizon dossier and toggling inline How is this scored? rubric breakdown
             page.fill("#find-payer-input", "horizo")
             page.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer='horizon-bcbsnj']")
             page.click("#find-payer-dropdown [data-ta-payer='horizon-bcbsnj']")
-            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
-            page.click("#drawer-explain-score-btn")
-            page.wait_for_selector("#drawer-score-breakdown:not([hidden])")
-            bd_text = page.locator("#drawer-score-breakdown").inner_text()
+            page.wait_for_selector("#view-dossier:not([hidden])")
+            page.click("#dossier-score-toggle")
+            page.wait_for_selector("#dossier-score-breakdown:not([hidden])")
+            bd_text = page.locator("#dossier-score-breakdown").inner_text()
             assert "30/35 pts" in bd_text and "5/5 pts" in bd_text and "35/100" in bd_text, f"Unexpected Horizon breakdown: {bd_text}"
-            page.click("#drawer-score-breakdown [data-explain-score]")
+            page.click("#dossier-score-breakdown [data-explain-score]")
             page.wait_for_selector("#modal-backdrop:not([hidden])")
             page.keyboard.press("Escape")
             page.wait_for_selector("#modal-backdrop[hidden]", state="attached")
-            assert page.locator("#payer-drawer-backdrop").is_visible(), "Escape should close modal without closing underlying drawer"
-            page.click("#drawer-close")
-            page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
+            assert page.locator("#view-dossier").is_visible(), "Escape should close modal without closing underlying dossier"
+            page.click("#dossier-back-btn")
+            page.wait_for_selector("#view-dossier[hidden]", state="attached")
 
             # Test Score column ? info button opens Scoring Rubric modal
             page.locator("#state-results-table .score-info-btn").click()
@@ -314,13 +318,14 @@ def run_ui_verification() -> None:
             assert "Open Lantern Readiness Score" in page.locator("#modal-title").inner_text()
             page.click("#modal-close")
 
-            # Test typeahead search opens drawer on Enter
+            # Test typeahead search opens editorial dossier on Enter
             page.fill("#find-payer-input", "Premera")
             page.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer]")
             page.press("#find-payer-input", "Enter")
-            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
-            assert "Premera Blue Cross" in page.locator("#drawer-title").inner_text()
-            page.click("#drawer-close")
+            page.wait_for_selector("#view-dossier:not([hidden])")
+            assert "Premera Blue Cross" in page.locator(".dossier-title").inner_text()
+            page.click("#dossier-back-btn")
+            page.wait_for_selector("#view-dossier[hidden]", state="attached")
 
             # Test tracking a payer from the state table auto-opens My Practice Payer Mix drawer + reveals CSV export
             page.locator("#state-results-tbody [data-track-payer]").first.click()
@@ -380,18 +385,20 @@ def run_ui_verification() -> None:
             assert page.locator("#universe-tbody .alias-match-pill").count() >= 1, "Expected matched plan alias pill"
             page.fill("#universe-search", "")
 
-            # Filter by State (WY) and click Wyoming Medicaid FFS to open its 100-pt Report Card slide-over drawer
+            # Filter by State (WY) and click Wyoming Medicaid FFS to open its Registry-Only editorial dossier
             page.select_option("#universe-state-select", "WY")
             page.wait_for_timeout(120)
             page.locator("#universe-tbody tr.clickable[data-uni-org='medicaid-ffs-wy']").click()
-            page.wait_for_selector("#payer-drawer-backdrop:not([hidden])")
-            assert "Wyoming Medicaid" in page.locator("#drawer-title").inner_text()
+            page.wait_for_selector("#view-dossier:not([hidden])")
+            assert "Wyoming" in page.locator(".dossier-title").inner_text()
             assert page.locator("#btn-download-report-card").is_visible(), "Expected Report Card JSON download button"
-            drawer_body_txt = page.locator("#drawer-body").inner_text()
-            assert "/100" in drawer_body_txt and "Open Lantern 100-Point Readiness Scorecard" in drawer_body_txt
-            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02c_report_card_drawer.png"), full_page=False)
-            page.click("#drawer-close")
-            page.wait_for_selector("#payer-drawer-backdrop[hidden]", state="attached")
+            reg_txt = page.locator("#dossier-shell").inner_text()
+            assert "Registry Record (Not Deep-Audited)" in reg_txt
+            assert "Correct This Payer" in reg_txt
+            assert page.locator(".dossier-wf-box").count() == 0, "Registry-only dossier should not render empty workflow grid"
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02c_registry_dossier.png"), full_page=False)
+            page.click("#dossier-back-btn")
+            page.wait_for_selector("#view-dossier[hidden]", state="attached")
             page.select_option("#universe-state-select", "ALL")
 
             # Test pagination Next button
@@ -472,6 +479,45 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(120)
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"
             assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(250, 250, 250)"
+            # Verify all 6 dossier polish fixes on Desktop in Light & Dark modes
+            # 1) BCBSRI: alias dedup, Public Developer Portal pill, EHR & CMS Signals, Correct This Payer
+            page.goto(f"{base_url}/?payer=bcbs-rhode-island", wait_until="networkidle")
+            page.wait_for_selector("#view-dossier:not([hidden])")
+            assert page.locator(".dossier-source-pill").inner_text().strip() == "Public Developer Portal"
+            bcbsri_aliases = page.locator(".dossier-aliases-line").inner_text()
+            assert "Blue Cross RI" in bcbsri_aliases and "BCBSRI" not in bcbsri_aliases, f"Expected BCBSRI alias deduped: {bcbsri_aliases}"
+            assert "EHR & CMS Signals" in page.locator("#dossier-shell").inner_text()
+            assert "Correct This Payer" in page.locator(".dossier-correct-link").inner_text()
+            assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_05_dossier_bcbsri_light.png"), full_page=False)
+            page.click("#btn-theme-toggle")
+            page.wait_for_timeout(140)
+            assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+            page.screenshot(path=str(SCREENSHOT_DIR / "desktop_05b_dossier_bcbsri_dark.png"), full_page=False)
+            page.click("#btn-theme-toggle")
+            page.wait_for_timeout(120)
+
+            # 2) Elevance Health: compact UM pill (Carelon MBM +1) + full vendors in subtext, No Public Portal Specs
+            page.goto(f"{base_url}/?payer=elevance-anthem", wait_until="networkidle")
+            page.wait_for_selector("#view-dossier:not([hidden])")
+            assert page.locator(".dossier-source-pill").inner_text().strip() == "No Public Portal Specs"
+            um_pill_txt = page.locator(".dossier-pill-compact").inner_text().strip()
+            assert um_pill_txt == "Carelon MBM +1", f"Expected compact UM pill 'Carelon MBM +1', got {um_pill_txt!r}"
+            assert "Carelon MBM, Carelon Post-Acute — specialty PA" in page.locator("#dossier-shell").inner_text()
+            assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+
+            # 3) CareSource: multi-program punctuation ('Medicaid MCO, Medicare Advantage & FFM QHP')
+            page.goto(f"{base_url}/?payer=caresource", wait_until="networkidle")
+            page.wait_for_selector("#view-dossier:not([hidden])")
+            cs_sub = page.locator(".dossier-subtitle").inner_text()
+            assert "Medicaid MCO, Medicare Advantage & FFM QHP" in cs_sub, f"Expected comma + final ampersand in subtitle: {cs_sub}"
+            assert "& FFM QHP" in cs_sub and cs_sub.count(" & ") == 1, f"Unexpected multiple ampersands: {cs_sub}"
+
+            # 4) Sharp Health Plan: Portal Preview source pill
+            page.goto(f"{base_url}/?payer=sharp-health-plan", wait_until="networkidle")
+            page.wait_for_selector("#view-dossier:not([hidden])")
+            assert page.locator(".dossier-source-pill").inner_text().strip() == "Portal Preview"
+
             ctx.close()
 
             # --- 2. Mobile 390x844 Zero-Overflow Verification ---
@@ -534,6 +580,19 @@ def run_ui_verification() -> None:
             assert not mta_metrics["pageOverflow"], f"Mobile page overflow with open typeahead: {mta_metrics}"
             mpage.press("#find-payer-input", "Escape")
             mpage.screenshot(path=str(SCREENSHOT_DIR / "mobile_390x844_readiness.png"), full_page=False)
+
+            # Verify Mobile 390x844 Dossier in Light & Dark modes (zero overflow, compact UM pill)
+            mpage.goto(f"{base_url}/?payer=elevance-anthem", wait_until="networkidle")
+            mpage.wait_for_selector("#view-dossier:not([hidden])")
+            sw, iw = mpage.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
+            assert sw <= iw, f"Mobile 390x844 overflow on Elevance dossier (light): {sw} > {iw}"
+            mpage.screenshot(path=str(SCREENSHOT_DIR / "mobile_390x844_dossier_light.png"), full_page=False)
+            mpage.click("#btn-theme-toggle")
+            mpage.wait_for_timeout(120)
+            sw, iw = mpage.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
+            assert sw <= iw, f"Mobile 390x844 overflow on Elevance dossier (dark): {sw} > {iw}"
+            mpage.screenshot(path=str(SCREENSHOT_DIR / "mobile_390x844_dossier_dark.png"), full_page=False)
+            mpage.click("#btn-theme-toggle")
 
             mpage.goto(f"{base_url}/?correct=1", wait_until="networkidle")
             mpage.wait_for_selector("#modal-backdrop:not([hidden])")
