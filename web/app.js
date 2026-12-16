@@ -4517,6 +4517,7 @@
               <li><strong>Live Unauthenticated FHIR Probes:</strong> Direct weekly HTTP/FHIR requests (<code>OpenLanternForPayers/0.1</code> User-Agent) against ${totalPayers} major health plans' <code>/metadata</code> CapabilityStatements, unauthenticated Plan-Net searches, pagination links, and normalized universe probes (${totalEvaluated} evaluated orgs; ${totalHttpProbed} HTTP-probed: ${deepSmartProbed} Plan-Net SMART telemetry checks [${deepSmartSkipped} skipped with no FHIR base URL; unscored 0 pts], ${smaListed} SMA FHIR endpoints, and ${qhpProbed} separate QHP MR JSON checks [${qhpValid}/${qhpProbed} valid JSON]).</li>
               <li><strong>Developer Portals &amp; Intermediary Hubs:</strong> Automated HTML text capture of all ${totalPayers} public developer portals, weekly live scraping of both open CMS-0057-F FHIR hub rosters — Availity's Payer List &amp; Companion Guide (<code>api.availity.com</code>) and OnyxOS / Safhir's Data Providers roster (<code>developer.safhir.io</code>) — plus the CMS Health Tech Ecosystem ePA Early Adopter cohort and verified bilateral EHR launches (including <a href="https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/" target="_blank" rel="noopener">Epic's Aug 2026 CRD launch &nearr;</a>).</li>
               <li><strong>Not Used in Data (External Reference Only):</strong> <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=161057767&amp;spaceKey=DVP&amp;title=Da%2BVinci%2BIn%2BAction%2BInteractive%2B-%2BImplementations%2BTo%2BDate" target="_blank" rel="noopener">HL7 Da Vinci In Action Interactive — Implementations To Date (Confluence) &nearr;</a> — linked for reference only; its content is <strong>not used</strong> in Open Lantern datasets or scores because it requires a login (WAF-gated Confluence) and relies on voluntary self-reported cell shading rather than verifiable public FHIR endpoints.</li>
+              <li><strong>In Progress — Examined, Not Used in Scoring:</strong> <a href="https://directory.cms.gov/downloads" target="_blank" rel="noopener">CMS National Provider Directory (NPD / NDH) Preview &nearr;</a> — audited against the Dec 10, 2026 preview bulk release (<code>93/116</code> deep-audited payers listed, <code>2/116</code> with FHIR ePA endpoints, zero NDH <code>usecase</code>/<code>supportedIG</code> extensions or <code>managingOrganization</code> links on payer-linked endpoints, and centralized payer endpoint reporting under CMS-0062-P still unfinalized).</li>
             </ul>
           </div>
           <div class="methodology-source-box">
@@ -4659,7 +4660,9 @@
     const extraCount = linkedPayers.length > maxChips ? `<span class="muted-caption">+${linkedPayers.length - maxChips} more</span>` : "";
 
     const badgeCls = article.excludedFromData ? "badge-a0" : signalBadgeClass(article.category);
-    const linkLabel = article.excludedFromData ? "External Ref (Login Required) &nearr;" : "Source &nearr;";
+    const linkLabel = article.excludedFromData
+      ? (article.linkLabel ? esc(article.linkLabel) : "External Ref (Login Required) &nearr;")
+      : (article.linkLabel ? esc(article.linkLabel) : "Source &nearr;");
 
     return `
       <article class="signal-card" data-signal-id="${esc(article.id)}">

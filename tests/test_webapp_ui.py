@@ -411,11 +411,15 @@ def run_ui_verification() -> None:
             page.click("#tab-research")
             page.wait_for_timeout(150)
             assert page.locator("#view-research details.disclosure-panel").count() == 4, "Expected 4 focused ePA Research drawers"
-            assert page.locator("#research-signals-list .signal-card").count() == 13
+            assert page.locator("#research-signals-list .signal-card").count() == 14
             assert page.locator("#research-signals-list a[href*='epic.com/epic/post/payers-providers-and-epic-launch']").count() >= 1
             assert page.locator("#research-signals-list [data-signal-id='regence-multicare-davinci-2026']").count() == 1
             hl7_card = page.locator("#research-signals-list [data-signal-id='hl7-davinci-implementations-ref']")
             assert hl7_card.count() == 1 and "Not Used in Data" in hl7_card.inner_text() and "Login Required" in hl7_card.inner_text()
+            cms_npd_card = page.locator("#research-signals-list [data-signal-id='cms-npd-preview-dec-2026']")
+            assert cms_npd_card.count() == 1
+            cms_npd_txt = cms_npd_card.inner_text()
+            assert "In Progress" in cms_npd_txt and "Not Used in Scoring" in cms_npd_txt and "Login Required" not in cms_npd_txt
             page.click("#news-category-filters [data-news-cat='payer']")
             assert page.locator("#research-signals-list .signal-card").count() == 6
             page.click("#news-category-filters [data-news-cat='ALL']")
@@ -435,6 +439,7 @@ def run_ui_verification() -> None:
             assert "45 pts" in rubric_txt and "35 pts" in rubric_txt and "15 pts" in rubric_txt and "5 pts" in rubric_txt and "unscored telemetry" in rubric_txt.lower()
             assert page.locator("#methodology-pipeline .pipeline-step-card").count() == 5, "Expected 5 automated search pipeline steps"
             assert page.locator("#methodology-pipeline a[href*='confluence.hl7.org/pages/viewpage.action?pageId=161057767']").count() == 1
+            assert page.locator("#methodology-pipeline a[href*='directory.cms.gov/downloads']").count() == 1
             meth_txt = page.locator("#methodology-pipeline").inner_text()
             assert "not used" in meth_txt.lower() and "requires a login" in meth_txt.lower()
             assert "OpenLanternForPayers/0.1" in meth_txt and "DNS failures" in meth_txt
