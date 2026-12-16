@@ -59,8 +59,8 @@
   }
 
   function tpl(str, vars) {
-    return String(str || "").replace(/\{(\w+)\}/g, (_, k) =>
-      vars[k] != null ? String(vars[k]) : ""
+    return String(str || "").replace(/\{(\w+)\}/g, (m, k) =>
+      vars[k] != null ? String(vars[k]) : m
     );
   }
 
