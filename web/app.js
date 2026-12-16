@@ -1817,11 +1817,66 @@
     }
   }
 
+  function formatAmpersandList(items = []) {
+    const clean = [...new Set((items || []).map((s) => String(s || "").trim()).filter(Boolean))];
+    if (clean.length === 0) return "";
+    if (clean.length === 1) return clean[0];
+    if (clean.length === 2) return `${clean[0]} & ${clean[1]}`;
+    return `${clean.slice(0, -1).join(", ")} & ${clean[clean.length - 1]}`;
+  }
+
+  function formatCompactUmPill(vendors = []) {
+    if (!vendors || !vendors.length) return { label: "None Disclosed", compacted: false };
+    const stripParens = (s) =>
+      String(s || "")
+        .replace(/\s*\([^)]*\)\s*/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    if (vendors.length === 1) {
+      const raw = String(vendors[0]).trim();
+      if (raw.length <= 18) return { label: raw, compacted: false };
+      const stripped = stripParens(raw);
+      if (stripped && stripped.length <= 18) return { label: stripped, compacted: true };
+      return { label: "1 Vendor", compacted: true };
+    }
+    const firstClean = stripParens(vendors[0]);
+    const extra = vendors.length - 1;
+    const candidate = `${firstClean} +${extra}`;
+    if (firstClean && candidate.length <= 18) {
+      return { label: candidate, compacted: true };
+    }
+    return { label: `${vendors.length} Vendors`, compacted: true };
+  }
+
   function renderHeaderAliasesHtml(rawAliases, displayName) {
-    const cleanName = String(displayName || "").trim().toLowerCase();
-    const unique = [...new Set((rawAliases || []).map((a) => String(a || "").trim()).filter(Boolean))].filter(
-      (a) => a.toLowerCase() !== cleanName
-    );
+    const normStr = (s) =>
+      String(s || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    const dnNorm = normStr(displayName);
+    const dnTokens = new Set(dnNorm.split(" ").filter(Boolean));
+    const dnCompact = dnNorm.replace(/\s+/g, "");
+    const seenCompact = new Set();
+    const unique = [];
+
+    (rawAliases || []).forEach((raw) => {
+      const trimmed = String(raw || "").trim();
+      if (!trimmed) return;
+      const an = normStr(trimmed);
+      if (!an) return;
+      const anCompact = an.replace(/\s+/g, "");
+      if (seenCompact.has(anCompact)) return;
+      const containedInTitle =
+        an === dnNorm ||
+        dnTokens.has(an) ||
+        (an.length >= 3 && ` ${dnNorm} `.includes(` ${an} `)) ||
+        (anCompact.length >= 6 && dnCompact.includes(anCompact));
+      if (containedInTitle) return;
+      seenCompact.add(anCompact);
+      unique.push(trimmed);
+    });
+
     if (!unique.length) return "";
     const maxInline = 4;
     const visible = unique.slice(0, maxInline).join(" · ");
@@ -1878,7 +1933,7 @@
         : p.enrollment_basis || "";
     const mandatedLobs = Array.isArray(epa.mandated_lobs) ? epa.mandated_lobs : [];
     const programStr = mandatedLobs.length
-      ? mandatedLobs.join(" & ")
+      ? formatAmpersandList(mandatedLobs)
       : p.segment || "";
     const subtitleParts = [footprintStr, livesStr, programStr].filter(Boolean);
 
@@ -1900,13 +1955,13 @@
       ? livePaHubs.map((h) => h.name).join(" · ")
       : "None Found";
 
-    // Section 2: Da Vinci FHIR ePA Workflows source pill
+    // Section 2: Da Vinci FHIR ePA Workflows source pill (strictly portal documentation state)
     const wfSourceLabel =
-      verdictInput.portalTier === "open_specs" || verdictInput.portalTier === "preview"
+      verdictInput.portalTier === "open_specs"
         ? "Public Developer Portal"
-        : livePaHubs.length || p.live_ehr_signal || p.cms_early_adopter || hubSignal
-        ? "Hub / EHR Signal"
-        : "Undisclosed";
+        : verdictInput.portalTier === "preview"
+        ? "Portal Preview"
+        : "No Public Portal Specs";
 
     const workflowBoxesHtml = DA_VINCI_WORKFLOWS.map((item) => {
       const st = wf[item.key];
@@ -1961,17 +2016,15 @@
         sub: subParts.join("; "),
       };
     } else if (nonPaHubs.length) {
-      const nonPaNames = [
-        ...new Set(
-          nonPaHubs.map((h) =>
-            h.hub_id === "availity"
-              ? "Availity"
-              : h.hub_id === "onyx-safhir"
-              ? "OnyxOS / Safhir"
-              : h.hub_name || h.hub_id
-          )
-        ),
-      ].join(" & ");
+      const nonPaNames = formatAmpersandList(
+        nonPaHubs.map((h) =>
+          h.hub_id === "availity"
+            ? "Availity"
+            : h.hub_id === "onyx-safhir"
+            ? "OnyxOS / Safhir"
+            : h.hub_name || h.hub_id
+        )
+      );
       hubConnect = {
         label: "No PA Signal",
         tone: "tone-neutral",
@@ -2006,11 +2059,15 @@
     }
 
     // Section 3 Right Card — Where ePA Breaks Down
+    const compactUm = formatCompactUmPill(umVendors);
     const umRow = umVendors.length
       ? {
-          label: umVendors.length === 1 ? umVendors[0] : formatShortList(umVendors, 2),
+          label: compactUm.label,
           tone: "tone-warn",
-          sub: "Specialty PA may bypass payer FHIR API",
+          sub:
+            compactUm.compacted || umVendors.length > 1
+              ? `${umVendors.join(", ")} — specialty PA may bypass payer FHIR API`
+              : "Specialty PA may bypass payer FHIR API",
           title: epa.delegated_um_carveouts || umVendors.join(", "),
         }
       : {
@@ -2175,7 +2232,7 @@
             </div>
             <div class="dossier-detail-row">
               <div class="dossier-detail-text">
-                <div class="dossier-detail-name">EHR Rollouts</div>
+                <div class="dossier-detail-name">EHR &amp; CMS Signals</div>
                 <div class="dossier-detail-sub">${esc(ehrConnect.sub)}</div>
               </div>
               <span class="dossier-pill ${ehrConnect.tone}">${esc(ehrConnect.label)}</span>
@@ -2191,7 +2248,7 @@
                 <div class="dossier-detail-name">Delegated UM Carve-Outs</div>
                 <div class="dossier-detail-sub">${esc(umRow.sub)}</div>
               </div>
-              <span class="dossier-pill ${umRow.tone}">${esc(umRow.label)}</span>
+              <span class="dossier-pill dossier-pill-compact ${umRow.tone}">${esc(umRow.label)}</span>
             </div>
             <div class="dossier-detail-row" title="${esc(cptRow.title)}">
               <div class="dossier-detail-text">
@@ -2225,7 +2282,7 @@
           ${p.developer_portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(p.developer_portal_url)}" target="_blank" rel="noopener">Developer Portal &nearr;</a>` : ""}
           ${epa.evidence_url ? `<a class="btn btn-outline btn-sm" href="${esc(epa.evidence_url)}" target="_blank" rel="noopener">Primary Evidence &nearr;</a>` : ""}
           <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">JSON &darr;</button>
-          <a class="dossier-correct-link" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct the Record &rarr;</a>
+          <a class="dossier-correct-link" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct This Payer &rarr;</a>
         </div>
       </footer>
 
@@ -2365,7 +2422,7 @@
         ? `${fmtInt(org.enr)} regulated lives`
         : org.enr_basis || (org.ffs ? "State Medicaid FFS" : "");
     const progsList = Array.isArray(org.progs) ? org.progs : [];
-    const subtitleParts = [statesStr, livesStr, progsList.join(" & ")].filter(Boolean);
+    const subtitleParts = [statesStr, livesStr, formatAmpersandList(progsList)].filter(Boolean);
     const aliasesHtml = renderHeaderAliasesHtml(org.aliases || [], org.name);
 
     const deadlineShort = formatDeadlineShort(org.cal);
@@ -2600,7 +2657,7 @@
         <div class="dossier-provenance-actions">
           ${org.portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(org.portal_url)}" target="_blank" rel="noopener">Official Portal &nearr;</a>` : ""}
           <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">JSON &darr;</button>
-          <a class="dossier-correct-link" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct the Record &rarr;</a>
+          <a class="dossier-correct-link" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct This Payer &rarr;</a>
         </div>
       </footer>
 
