@@ -420,6 +420,7 @@ def run_ui_verification() -> None:
             assert cms_npd_card.count() == 1
             cms_npd_txt = cms_npd_card.inner_text()
             assert "In Progress" in cms_npd_txt and "Not Used in Scoring" in cms_npd_txt and "Login Required" not in cms_npd_txt
+            assert "(NPD)" in cms_npd_txt and "{payerId}/{lob}" in cms_npd_txt
             page.click("#news-category-filters [data-news-cat='payer']")
             assert page.locator("#research-signals-list .signal-card").count() == 6
             page.click("#news-category-filters [data-news-cat='ALL']")

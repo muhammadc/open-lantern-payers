@@ -328,7 +328,7 @@
       "excludedFromData": true,
       "linkLabel": "CMS Preview Downloads ↗",
       "source": "CMS National Provider Directory (Preview)",
-      "title": "CMS Preview National Provider Directory (NDH) — In Progress, Examined & Not Used in Scoring",
+      "title": "CMS Preview National Provider Directory (NPD) — In Progress, Examined & Not Used in Scoring",
       "summary": "Audited via scripts/inspect_cms_ndh.py against the Dec 10, 2026 preview bulk release (1,280,629 endpoints; 7,338 insurance plans; 776 payer-linked endpoints). 93 of 116 deep-audited payers appear in the directory, but only 2 (UnitedHealthcare/Optum via {payerId}/{lob} URI templates and Aetna/CVS Health via PAS $submit + CDS Hooks) have FHIR ePA endpoints populated. All 776 payer-linked endpoints currently set payloadType to not-applicable, include zero NDH usecase/supportedIG extensions, and leave managingOrganization blank (with static index.json files and HTML portals also tagged hl7-fhir-rest). Status: In progress and excluded from Open Lantern scores until CMS finalizes centralized payer endpoint reporting (CMS-0062-P) and structured IG metadata.",
       "url": "https://directory.cms.gov/downloads",
       "payerIds": ["uhc-optum", "aetna"]
