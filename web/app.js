@@ -91,6 +91,23 @@
       .replace(/'/g, "&#39;");
   }
 
+  function safeHttpUrl(raw) {
+    if (!raw) return "#";
+    try {
+      const u = new URL(String(raw).trim(), window.location.href);
+      if (u.protocol === "https:" || u.protocol === "http:") return u.href;
+    } catch {
+      /* invalid URL */
+    }
+    return "#";
+  }
+
+  function csvCell(v) {
+    let s = String(v == null ? "" : v);
+    if (s && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+
   function fmtInt(n) {
     return n == null ? "—" : Number(n).toLocaleString("en-US");
   }
@@ -348,7 +365,7 @@
         const primaryLink =
           (m.links || []).find((l) => (l.url || "").includes("federalregister.gov")) || (m.links || [])[0];
         const linkHtml = primaryLink
-          ? `<a class="ribbon-link" href="${esc(primaryLink.url)}" target="_blank" rel="noopener">Rule &nearr;</a>`
+          ? `<a class="ribbon-link" href="${esc(safeHttpUrl(primaryLink.url))}" target="_blank" rel="noopener">Rule &nearr;</a>`
           : "";
         const eventTitle = m.clear_event_title || m.title;
         const subText = m.plain_subtitle || m.title;
@@ -439,7 +456,8 @@
     const payers = (state.data && state.data.payers) || [];
     return payers.filter((p) => {
       const tier = (p.epa_depth || {}).disclosure_tier;
-      return tier !== "fhir_documented" && tier !== "preview_documented" && Boolean(getHubSignal(p.payer_id));
+      const sig = getHubSignal(p.payer_id);
+      return tier !== "fhir_documented" && tier !== "preview_documented" && Boolean(sig) && sig.channel !== "payer_bulletin";
     });
   }
 
@@ -657,7 +675,7 @@
 
       const openFilteredPayers = (tier, posture) => {
         state.payersScope = "audited";
-        $$(".scope-btn").forEach((b) => {
+        $$("#payers-scope-tabs .seg-btn").forEach((b) => {
           const isAud = b.dataset.payersScope === "audited";
           b.classList.toggle("active", isAud);
           b.setAttribute("aria-selected", String(isAud));
@@ -776,7 +794,7 @@
           data-tip-body="Published specs on payer's own portal: ${esc(docsPayers.map((p) => p.display_name).join(", "))}" />
         <rect class="chart-bar-hit" tabindex="0" x="${plotX + owDoc}" y="${oBarY}" width="${owPrev}" height="${oBarH}" rx="2" fill="#60a5fa"
           data-tip-title="Public Portal Preview (${prevPayers.length}/${total})"
-          data-tip-body="Listed as Preview / Coming Soon on payer portal (both also Epic CRD Live): ${esc(prevPayers.map((p) => p.display_name).join(", "))}" />
+          data-tip-body="Listed as Preview / Coming Soon on payer portal: ${esc(prevPayers.map((p) => p.display_name).join(", "))}" />
         <rect class="chart-bar-hit" tabindex="0" x="${plotX + owDoc + owPrev}" y="${oBarY}" width="${owHub}" height="${oBarH}" rx="2" fill="#93c5fd"
           data-tip-title="Hub / EHR / Early Adopter (${hubPayers.length}/${total})"
           data-tip-body="Availity Prior Auth Payer List, live EHR rollout, CMS Early Adopter, or Q4 bulletin (no open portal spec): ${esc(hubPayers.map((p) => p.display_name).join(", "))}" />
@@ -892,11 +910,11 @@
           <p class="hub-banner-note">
             <strong>2 Open FHIR Hub Rosters Scraped Live:</strong>
             <strong>Availity</strong> (${avTotal} plans, ${avPayers.filter((p) => p.prior_auth).length} Prior Auth; ${esc(av.go_live_banner || "")})
-            <a href="${esc(av.payer_list_url)}" target="_blank" rel="noopener">Availity List &nearr;</a> ·
-            <a href="${esc(av.env_urls_page)}" target="_blank" rel="noopener">Guide URLs &nearr;</a>
+            <a href="${esc(safeHttpUrl(av.payer_list_url))}" target="_blank" rel="noopener">Availity List &nearr;</a> ·
+            <a href="${esc(safeHttpUrl(av.env_urls_page))}" target="_blank" rel="noopener">Guide URLs &nearr;</a>
             &nbsp;|&nbsp;
             <strong>OnyxOS / Safhir</strong> (${oxTotal} production active orgs, ${oxSum.prior_auth_count || 0} active ePA incl. Wellmark, SCAN, Point32Health, NHPRI, MedStar &amp; ${oxSum.matched_medicaid_ffs_epa || 0} State Medicaid agencies; OAuth 2.0 / JWKS onboarding).
-            ${ox && ox.payer_list_url ? `<a href="${esc(ox.payer_list_url)}" target="_blank" rel="noopener">OnyxOS Roster &nearr;</a>` : ""}
+            ${ox && ox.payer_list_url ? `<a href="${esc(safeHttpUrl(ox.payer_list_url))}" target="_blank" rel="noopener">OnyxOS Roster &nearr;</a>` : ""}
           </p>`;
       }
 
@@ -976,7 +994,7 @@
                 <div class="blindspot-kicker">${esc(pg.visibility_posture)}</div>
                 <h4>${esc(pg.hub_name)}</h4>
                 <p>${esc(pg.summary)}</p>
-                <a class="signal-link" href="${esc(pg.portal_url)}" target="_blank" rel="noopener">Source &nearr;</a>
+                <a class="signal-link" href="${esc(safeHttpUrl(pg.portal_url))}" target="_blank" rel="noopener">Source &nearr;</a>
               </div>`
               )
               .join("")}
@@ -2310,8 +2328,8 @@
           </button>
         </div>
         <div class="dossier-provenance-actions">
-          ${p.developer_portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(p.developer_portal_url)}" target="_blank" rel="noopener">Developer Portal &nearr;</a>` : ""}
-          ${epa.evidence_url ? `<a class="btn btn-outline btn-sm" href="${esc(epa.evidence_url)}" target="_blank" rel="noopener">Primary Evidence &nearr;</a>` : ""}
+          ${p.developer_portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(safeHttpUrl(p.developer_portal_url))}" target="_blank" rel="noopener">Developer Portal &nearr;</a>` : ""}
+          ${epa.evidence_url ? `<a class="btn btn-outline btn-sm" href="${esc(safeHttpUrl(epa.evidence_url))}" target="_blank" rel="noopener">Primary Evidence &nearr;</a>` : ""}
           <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">JSON &darr;</button>
           <a class="dossier-correct-link" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct This Payer &rarr;</a>
         </div>
@@ -2356,6 +2374,15 @@
 
     const backBtn = $("#dossier-back-btn");
     if (backBtn) backBtn.addEventListener("click", () => closePayerDrawer());
+
+    const correctLink = $("#view-dossier .dossier-correct-link");
+    if (correctLink) {
+      correctLink.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openCorrectRecordModal(p);
+      });
+    }
 
     const copyLinkBtn = $("#dossier-copy-link-btn");
     if (copyLinkBtn) {
@@ -2686,7 +2713,7 @@
           }
         </div>
         <div class="dossier-provenance-actions">
-          ${org.portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(org.portal_url)}" target="_blank" rel="noopener">Official Portal &nearr;</a>` : ""}
+          ${org.portal_url ? `<a class="btn btn-primary btn-sm" href="${esc(safeHttpUrl(org.portal_url))}" target="_blank" rel="noopener">Official Portal &nearr;</a>` : ""}
           <button type="button" class="btn btn-outline btn-sm" id="btn-download-report-card">JSON &darr;</button>
           <a class="dossier-correct-link" href="${esc(issueUrl)}" target="_blank" rel="noopener">Correct This Payer &rarr;</a>
         </div>
@@ -2709,6 +2736,15 @@
 
     const backBtn = $("#dossier-back-btn");
     if (backBtn) backBtn.addEventListener("click", () => closePayerDrawer());
+
+    const correctLink = $("#view-dossier .dossier-correct-link");
+    if (correctLink) {
+      correctLink.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openCorrectRecordModal(org);
+      });
+    }
 
     const copyLinkBtn = $("#dossier-copy-link-btn");
     if (copyLinkBtn) {
@@ -2857,7 +2893,7 @@
       "plannet_posture",
       "plannet_base_url",
     ];
-    const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const csvEsc = csvCell;
     const rows = [
       headers.join(","),
       ...tracked.map((p) => {
@@ -3850,7 +3886,7 @@
       "developer_portal_url",
       "plan_aliases_sample",
     ];
-    const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const csvEsc = csvCell;
     const lines = [
       headers.join(","),
       ...rows.map((o) =>
@@ -4106,7 +4142,7 @@
           </div>
           <div class="hub-meta-cell">
             <div class="hub-meta-label">Availity Companion Guide</div>
-            <div class="hub-meta-val">v${esc((av && av.companion_guide_version) || "—")} · <a href="${esc((av && av.payer_list_url) || "#")}" target="_blank" rel="noopener">Payer List &nearr;</a></div>
+            <div class="hub-meta-val">v${esc((av && av.companion_guide_version) || "—")} · <a href="${esc(safeHttpUrl(av && av.payer_list_url))}" target="_blank" rel="noopener">Payer List &nearr;</a></div>
           </div>
           <div class="hub-meta-cell">
             <div class="hub-meta-label">OnyxOS / Safhir (${oxPayers.length} Prod Active)</div>
@@ -4114,7 +4150,7 @@
           </div>
           <div class="hub-meta-cell">
             <div class="hub-meta-label">OnyxOS / Safhir Roster</div>
-            <div class="hub-meta-val">OAuth 2.0 / JWKS · <a href="${esc((ox && ox.payer_list_url) || "https://developer.safhir.io/portal/data-providers/list")}" target="_blank" rel="noopener">Data Providers &nearr;</a></div>
+            <div class="hub-meta-val">OAuth 2.0 / JWKS · <a href="${esc(safeHttpUrl((ox && ox.payer_list_url) || "https://developer.safhir.io/portal/data-providers/list"))}" target="_blank" rel="noopener">Data Providers &nearr;</a></div>
           </div>
         </div>
         <div class="hub-partners-grid spaced-top-sm">
@@ -4125,7 +4161,7 @@
               <div class="blindspot-kicker">${esc(pt.visibility_posture || "Partner-Gated")}</div>
               <h4>${esc(pt.hub_name || pt.name || "")}</h4>
               <p>${esc(pt.summary || pt.notes || "")}</p>
-              ${pt.portal_url ? `<a class="signal-link" href="${esc(pt.portal_url)}" target="_blank" rel="noopener">Source &nearr;</a>` : ""}
+              ${pt.portal_url ? `<a class="signal-link" href="${esc(safeHttpUrl(pt.portal_url))}" target="_blank" rel="noopener">Source &nearr;</a>` : ""}
             </div>`
             )
             .join("")}
@@ -4177,7 +4213,7 @@
       btn.addEventListener("click", () => {
         const q = btn.dataset.umQuery;
         state.payersScope = "audited";
-        $$(".scope-btn").forEach((b) => {
+        $$("#payers-scope-tabs .seg-btn").forEach((b) => {
           const isAud = b.dataset.payersScope === "audited";
           b.classList.toggle("active", isAud);
           b.setAttribute("aria-selected", String(isAud));
@@ -4456,7 +4492,7 @@
           statusEl.hidden = false;
           statusEl.className = "ctr-status is-success";
           statusEl.innerHTML = data.issue_url
-            ? `<strong>Submitted!</strong> Public triage ticket created: <a href="${esc(data.issue_url)}" target="_blank" rel="noopener">Issue #${esc(data.issue_number)} &nearr;</a>`
+            ? `<strong>Submitted!</strong> Public triage ticket created: <a href="${esc(safeHttpUrl(data.issue_url))}" target="_blank" rel="noopener">Issue #${esc(data.issue_number)} &nearr;</a>`
             : `<strong>Submitted!</strong> Thank you — your telemetry correction has been recorded.`;
           submitBtn.textContent = "Submitted";
           return;
@@ -4713,12 +4749,12 @@
         </div>
         <div class="signal-source">${esc(article.source)}</div>
         <h3 class="signal-title">
-          <a href="${esc(article.url)}" target="_blank" rel="noopener">${esc(article.title)} &nearr;</a>
+          <a href="${esc(safeHttpUrl(article.url))}" target="_blank" rel="noopener">${esc(article.title)} &nearr;</a>
         </h3>
         <p class="signal-summary">${esc(summaryText)}</p>
         <div class="signal-footer">
           <div class="signal-payer-chips">${chipsHtml}${extraCount}</div>
-          <a class="signal-link" href="${esc(article.url)}" target="_blank" rel="noopener">${linkLabel}</a>
+          <a class="signal-link" href="${esc(safeHttpUrl(article.url))}" target="_blank" rel="noopener">${linkLabel}</a>
         </div>
       </article>`;
   }

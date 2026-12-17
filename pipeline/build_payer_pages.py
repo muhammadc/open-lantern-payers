@@ -137,7 +137,7 @@ def _extract_hub_labels_deep(p: dict[str, Any]) -> list[str]:
         hid = (h.get("hub_id") or "").lower()
         if hid == "availity" and h.get("prior_auth"):
             labels.append("Availity PA Hub")
-        elif hid in ("onyx", "onyxos", "safhir") and h.get("prior_auth"):
+        elif hid in ("onyx", "onyxos", "safhir", "onyx-safhir") and h.get("prior_auth"):
             labels.append("OnyxOS ePA Hub")
         elif h.get("prior_auth") and h.get("hub_name"):
             labels.append(str(h["hub_name"]).split("(")[0].strip())
@@ -302,8 +302,8 @@ def build_payer_record(
             "top_badge_color": EMERALD if (epa.get("disclosure_tier") == "fhir_documented") else GOLD,
             "score": score,
             "breakdown": [
-                ("ePA Portal Specs", f"{s_epa}/50", EMERALD if s_epa > 0 else TEXT_DIM),
-                ("Hub / EHR / EA", f"{s_hub}/30", BLUE_ACCENT if s_hub > 0 else TEXT_DIM),
+                ("ePA Portal Specs", f"{s_epa}/45", EMERALD if s_epa > 0 else TEXT_DIM),
+                ("Hub / EHR / EA", f"{s_hub}/35", BLUE_ACCENT if s_hub > 0 else TEXT_DIM),
                 ("Plan-Net FHIR", f"{s_fhir}/15", EMERALD if s_fhir >= 10 else (AMBER if s_fhir > 0 else TEXT_DIM)),
                 ("Dev Portal", f"{s_dev}/5", SKY_LINK if s_dev > 0 else TEXT_DIM),
             ],
@@ -386,8 +386,8 @@ def build_payer_record(
         "top_badge_color": SKY_LINK,
         "score": score,
         "breakdown": [
-            ("ePA Portal Specs", f"{s_epa}/50", EMERALD if s_epa > 0 else TEXT_DIM),
-            ("Hub / EHR / EA", f"{s_hub}/30", BLUE_ACCENT if s_hub > 0 else TEXT_DIM),
+            ("ePA Portal Specs", f"{s_epa}/45", EMERALD if s_epa > 0 else TEXT_DIM),
+            ("Hub / EHR / EA", f"{s_hub}/35", BLUE_ACCENT if s_hub > 0 else TEXT_DIM),
             ("Plan-Net FHIR", f"{s_fhir}/15", EMERALD if s_fhir >= 10 else (AMBER if s_fhir > 0 else TEXT_DIM)),
             ("Dev Portal", f"{s_dev}/5", SKY_LINK if s_dev > 0 else TEXT_DIM),
         ],

@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import re
+import socket
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import httpx
 import phonenumbers
@@ -362,8 +365,8 @@ def normalize_phone_e164(raw: str | None) -> str | None:
     s = str(raw).strip()
     if not s:
         return None
-    # Strip extensions like "ext 123" or "x123"
-    s = re.split(r"(?i)\b(?:ext\.?|extension|x)\b", s)[0].strip()
+    # Strip extensions like "ext 123", "ext. 42", "ext123", "x 42", or "x123"
+    s = re.split(r"(?i)(?:\b(?:ext\.?|extension)\s*\d*|\bx\s*\d+|(?<=\d)x\d+)", s)[0].strip()
     digits = re.sub(r"\D+", "", s)
     if len(digits) == 11 and digits.startswith("1"):
         digits10 = digits[1:]
@@ -380,6 +383,48 @@ def normalize_phone_e164(raw: str | None) -> str | None:
         return phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164)
     except Exception:
         return None
+
+
+def is_safe_public_http_url(raw_url: str, *, allow_http: bool = False) -> bool:
+    """Validate that an outbound URL uses a safe scheme and resolves only to global public IPs (SSRF guard)."""
+    try:
+        parsed = urlparse(str(raw_url or "").strip())
+    except Exception:
+        return False
+    allowed_schemes = ("https", "http") if allow_http else ("https",)
+    if parsed.scheme.lower() not in allowed_schemes:
+        return False
+    if parsed.username or parsed.password:
+        return False
+    host = (parsed.hostname or "").strip().lower()
+    if not host or host in ("localhost", "localhost.localdomain") or host.endswith((".local", ".internal")):
+        return False
+    try:
+        ip_obj = ipaddress.ip_address(host)
+        return ip_obj.is_global
+    except ValueError:
+        pass
+    try:
+        infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme.lower() == "https" else 80), type=socket.SOCK_STREAM)
+        if not infos:
+            return False
+        for info in infos:
+            ip_obj = ipaddress.ip_address(info[4][0])
+            if not ip_obj.is_global:
+                return False
+        return True
+    except Exception:
+        # Allow DNS failure to be handled/recorded by httpx as dns_failure, while still blocking literal private hosts
+        return True
+
+
+def sanitize_csv_cell(val: Any) -> Any:
+    """Neutralize spreadsheet formula injection (CWE-1236) on string CSV cells."""
+    if not isinstance(val, str):
+        return val
+    if val and val[0] in ("=", "+", "-", "@", "\t", "\r"):
+        return f"'{val}"
+    return val
 
 
 # --- NUCC / Free-Text Specialty Grouping ---

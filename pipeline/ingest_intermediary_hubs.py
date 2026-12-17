@@ -83,6 +83,8 @@ ONYX_NAME_TO_PAYER_ID: dict[str, str] = {
     "bluecross blueshield of nebraska": "bcbs-nebraska",
     "blue cross idaho": "bcbs-idaho",
     "community first health plan": "community-first-health-plans",
+    "bluekc": "blue-kc",
+    "blue kc": "blue-kc",
 }
 
 # Deterministic map from OnyxOS / Safhir State Medicaid agency rows -> universe org_id
@@ -137,7 +139,7 @@ def _match_payer_id(raw_name: str, known_payers: dict[str, str]) -> str | None:
 
 def _is_checked(cell_text: str) -> bool:
     t = (cell_text or "").strip().lower()
-    return any(sym in t for sym in ("✓", "✔", "yes", "true", "x"))
+    return ("✓" in t) or ("✔" in t) or t in ("yes", "true", "x")
 
 
 def scrape_availity(client: httpx.Client, known_payers: dict[str, str]) -> dict[str, Any]:
@@ -233,6 +235,12 @@ def scrape_availity(client: httpx.Client, known_payers: dict[str, str]) -> dict[
                 elif "non-production environment" in env_name.lower() and url_val.startswith("http"):
                     qa_url = url_val
 
+    if len(payers_parsed) < 10:
+        raise RuntimeError(
+            f"Availity scrape returned unexpectedly few payers ({len(payers_parsed)} < 10); "
+            "aborting to avoid overwriting snapshot with WAF/empty HTML."
+        )
+
     return {
         "hub_id": "availity",
         "hub_name": "Availity FHIR Gateway (CMS-0057-F Connectivity Hub)",
@@ -317,6 +325,12 @@ def scrape_onyx_safhir(client: httpx.Client, known_payers: dict[str, str]) -> di
                 "payer_to_payer": payer_to_payer,
                 "patient_access": patient_access,
             }
+        )
+
+    if len(payers_parsed) < 25:
+        raise RuntimeError(
+            f"OnyxOS/Safhir scrape returned unexpectedly few active orgs ({len(payers_parsed)} < 25); "
+            "aborting to avoid overwriting snapshot with WAF/empty HTML."
         )
 
     payers_parsed.sort(key=lambda x: (0 if x["prior_auth"] else 1, x["raw_payer_name"].lower()))

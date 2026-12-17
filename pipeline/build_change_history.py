@@ -187,6 +187,7 @@ def build_current_snapshot(
         matched_cats = ((pc.get("prescreen") or {}).get("matched_categories")) or []
 
         payers_map[pid] = {
+            "org_id": p.get("org_id"),
             "score": score_int,
             "checks": p.get("scorecard_checks") or (uni_by_pid.get(pid, {}).get("checks")),
             "status": p.get("operational_status") or (uni_by_pid.get(pid, {}).get("status")),
@@ -213,7 +214,10 @@ def build_current_snapshot(
     hubs_list = (dataset.get("hubs_summary") or {}).get("hubs") or []
     av_hub = next((h for h in hubs_list if h.get("hub_id") == "availity"), {})
     ox_hub = next((h for h in hubs_list if h.get("hub_id") == "onyx-safhir"), {})
-    uni_sum = dataset.get("universe_summary") or {}
+    av_sum = av_hub.get("summary") or {}
+    ox_sum = ox_hub.get("summary") or {}
+    uni_outer = dataset.get("universe_summary") or {}
+    uni_sum = uni_outer.get("summary") or uni_outer
     uni_probes = uni_sum.get("live_probes") or {}
 
     mean_score = round(sum(scores) / len(scores), 1) if scores else 0.0
@@ -234,10 +238,18 @@ def build_current_snapshot(
             "posture": posture_counts,
             "open_plannet": posture_counts["A3"] + posture_counts["A2"],
             "median_latency_ms": _median_int(lats),
-            "availity_pa": int(av_hub.get("prior_auth_count") or len(availity_pa_orgs)),
-            "onyx_epa": int(ox_hub.get("prior_auth_count") or len(onyx_epa_orgs)),
-            "sma_valid_fhir": int(uni_probes.get("sma_valid_fhir_count") or 0),
-            "qhp_valid_json": int(uni_probes.get("qhp_valid_json_count") or 0),
+            "availity_pa": int(av_sum.get("prior_auth_count") or av_hub.get("prior_auth_count") or len(availity_pa_orgs)),
+            "onyx_epa": int(ox_sum.get("prior_auth_count") or ox_hub.get("prior_auth_count") or len(onyx_epa_orgs)),
+            "sma_valid_fhir": int(
+                uni_probes.get("sma_valid_capability_statements")
+                or uni_probes.get("sma_valid_fhir_count")
+                or 0
+            ),
+            "qhp_valid_json": int(
+                uni_probes.get("qhp_mr_urls_valid_json")
+                or uni_probes.get("qhp_valid_json_count")
+                or 0
+            ),
             "lives_with_active_signal": lives_active,
         },
         "hub_rosters": {
@@ -389,12 +401,22 @@ def compute_run_diff(
         if "plannet" in shared_dims:
             pa, pb = str(a.get("posture") or "A0"), str(b.get("posture") or "A0")
             if pa != pb:
+                is_uncataloged_reclass = (
+                    {pa, pb} == {"A0", "U"}
+                    and a.get("http") is None
+                    and b.get("http") is None
+                )
+                direction = (
+                    "neutral"
+                    if is_uncataloged_reclass
+                    else ("up" if POSTURE_RANK.get(pb, 0) > POSTURE_RANK.get(pa, 0) else "down")
+                )
                 events.append(
                     {
                         "payer_id": pid,
                         "category": "endpoint",
                         "kind": "posture",
-                        "direction": "up" if POSTURE_RANK.get(pb, 0) > POSTURE_RANK.get(pa, 0) else "down",
+                        "direction": direction,
                         "before": pa,
                         "after": pb,
                         "http_before": a.get("http"),
@@ -436,11 +458,17 @@ def compute_run_diff(
 
     # Universe-level hub roster adds/removes (for non-deep-audited orgs too)
     if "hubs" in shared_dims and run_a.get("hub_rosters") and run_b.get("hub_rosters"):
+        deep_oids_a = set(payers_a.keys()) | {
+            str(r["org_id"]) for r in payers_a.values() if r.get("org_id")
+        }
+        deep_oids_b = set(payers_b.keys()) | {
+            str(r["org_id"]) for r in payers_b.values() if r.get("org_id")
+        }
         for hub_key in ("availity_pa", "onyx_epa"):
             set_a = set(run_a["hub_rosters"].get(hub_key) or [])
             set_b = set(run_b["hub_rosters"].get(hub_key) or [])
             for oid in sorted(set_b - set_a):
-                if oid not in payers_b:
+                if oid not in deep_oids_b:
                     events.append(
                         {
                             "org_id": oid,
@@ -453,7 +481,7 @@ def compute_run_diff(
                         }
                     )
             for oid in sorted(set_a - set_b):
-                if oid not in payers_a:
+                if oid not in deep_oids_a:
                     events.append(
                         {
                             "org_id": oid,

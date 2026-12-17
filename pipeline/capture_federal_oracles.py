@@ -271,19 +271,29 @@ def run_capture(force_download: bool = False) -> dict[str, Any]:
                 "Entity Type Code" AS entity_type,
                 "NPI Deactivation Date" AS deact_dt,
                 "NPI Reactivation Date" AS react_dt,
+                (
+                    "NPI Deactivation Date" IS NULL
+                    OR trim("NPI Deactivation Date") = ''
+                    OR (
+                        "NPI Reactivation Date" IS NOT NULL
+                        AND trim("NPI Reactivation Date") <> ''
+                        AND try_strptime(trim("NPI Reactivation Date"), '%m/%d/%Y')
+                            >= try_strptime(trim("NPI Deactivation Date"), '%m/%d/%Y')
+                    )
+                ) AS is_active,
                 "Provider Business Practice Location Address State Name" AS prac_state
             FROM read_csv_auto('{npidata_csv}', all_varchar=true, header=true)
         )
         SELECT
             COUNT(*) AS total_npis,
-            COUNT(*) FILTER (WHERE deact_dt IS NULL OR trim(deact_dt) = '' OR (react_dt IS NOT NULL AND trim(react_dt) <> '')) AS active_npis,
-            COUNT(*) FILTER (WHERE deact_dt IS NOT NULL AND trim(deact_dt) <> '' AND (react_dt IS NULL OR trim(react_dt) = '')) AS deactivated_npis,
-            COUNT(*) FILTER (WHERE entity_type = '1' AND (deact_dt IS NULL OR trim(deact_dt) = '')) AS active_type1_individuals,
-            COUNT(*) FILTER (WHERE entity_type = '2' AND (deact_dt IS NULL OR trim(deact_dt) = '')) AS active_type2_orgs,
-            COUNT(*) FILTER (WHERE (deact_dt IS NULL OR trim(deact_dt) = '') AND npi IN (SELECT npi FROM ep_npis)) AS active_with_endpoint,
-            COUNT(*) FILTER (WHERE (deact_dt IS NULL OR trim(deact_dt) = '') AND npi NOT IN (SELECT npi FROM ep_npis)) AS active_without_endpoint,
+            COUNT(*) FILTER (WHERE is_active) AS active_npis,
+            COUNT(*) FILTER (WHERE NOT is_active) AS deactivated_npis,
+            COUNT(*) FILTER (WHERE entity_type = '1' AND is_active) AS active_type1_individuals,
+            COUNT(*) FILTER (WHERE entity_type = '2' AND is_active) AS active_type2_orgs,
+            COUNT(*) FILTER (WHERE is_active AND npi IN (SELECT npi FROM ep_npis)) AS active_with_endpoint,
+            COUNT(*) FILTER (WHERE is_active AND npi NOT IN (SELECT npi FROM ep_npis)) AS active_without_endpoint,
             COUNT(*) FILTER (WHERE prac_state = '{state_code}') AS state_total_npis,
-            COUNT(*) FILTER (WHERE prac_state = '{state_code}' AND (deact_dt IS NULL OR trim(deact_dt) = '')) AS state_active_npis
+            COUNT(*) FILTER (WHERE prac_state = '{state_code}' AND is_active) AS state_active_npis
         FROM base
         """
     ).fetchone()

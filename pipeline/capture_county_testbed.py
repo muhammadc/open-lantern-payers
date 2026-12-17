@@ -8,6 +8,7 @@ import re
 import time
 from pathlib import Path
 from typing import Any
+from urllib.parse import urljoin
 
 import httpx
 
@@ -16,6 +17,7 @@ from pipeline.common import (
     USER_AGENT,
     PayerConfig,
     canonicalize_address,
+    is_safe_public_http_url,
     load_counties,
     load_payers,
     normalize_phone_e164,
@@ -137,12 +139,18 @@ async def _get_json(
     payer: PayerConfig,
     telemetry: dict[str, Any],
 ) -> dict[str, Any] | None:
+    if not is_safe_public_http_url(url, allow_http=True):
+        telemetry["http_errors"] += 1
+        return None
     headers = {"Accept": f"{payer.accept_header}, application/json;q=0.9"}
     for attempt in range(3):
         await asyncio.sleep(payer.pause_ms / 1000.0)
         telemetry["requests_made"] += 1
         try:
             resp = await client.get(url, headers=headers)
+            if not is_safe_public_http_url(str(resp.url), allow_http=True):
+                telemetry["http_errors"] += 1
+                return None
             if resp.status_code in (429, 502, 503, 504):
                 telemetry["retries"] += 1
                 await asyncio.sleep(1.5 * (attempt + 1))
@@ -187,7 +195,7 @@ async def _paginate_bundle(
         next_url = None
         for lk in bjson.get("link") or []:
             if lk.get("relation") == "next" and lk.get("url"):
-                next_url = lk["url"]
+                next_url = urljoin(url, str(lk["url"]))
                 break
         if not entries or not next_url:
             break

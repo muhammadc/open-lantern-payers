@@ -9,6 +9,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
+from urllib.parse import urljoin, urlparse
 
 import httpx
 
@@ -19,10 +20,18 @@ from pipeline.common import (
     RAW_PLANNET_DIR,
     USER_AGENT,
     PayerConfig,
+    is_safe_public_http_url,
     load_payers,
     utc_now_iso,
     write_artifact_with_meta,
 )
+
+MAX_PROBE_RESPONSE_BYTES = 5 * 1024 * 1024
+
+
+def _is_bulk_publish_op(name: str) -> bool:
+    low = (name or "").strip().lower()
+    return "bulk-publish" in low or "bulk_publish" in low or "bulkpublish" in low
 
 
 def _extract_ig_versions(instantiates: list[str], profiles: list[str], raw_text: str) -> list[str]:
@@ -54,7 +63,7 @@ def _parse_capability_json(data: dict[str, Any], raw_text: str) -> dict[str, Any
 
     for op in server_rest.get("operation") or []:
         name = str(op.get("name", ""))
-        if any(k in name.lower() for k in ("bulk", "export")):
+        if _is_bulk_publish_op(name):
             bulk_ops.append(name)
 
     for res in resources_raw:
@@ -74,7 +83,7 @@ def _parse_capability_json(data: dict[str, Any], raw_text: str) -> dict[str, Any
             search_param_matrix["_include"] = True
         for op in res.get("operation") or []:
             name = str(op.get("name", ""))
-            if any(k in name.lower() for k in ("bulk", "export")):
+            if _is_bulk_publish_op(name):
                 bulk_ops.append(f"{rtype}/${name}")
 
     instantiates = [str(x) for x in (data.get("instantiates") or [])]
@@ -179,18 +188,51 @@ def _parse_capability_xml(raw_text: str) -> dict[str, Any]:
 
 async def _fetch_once(client: httpx.AsyncClient, url: str, accept: str) -> dict[str, Any]:
     t0 = time.monotonic()
-    try:
-        resp = await client.get(url, headers={"Accept": f"{accept}, application/json;q=0.9"})
-        ms = int((time.monotonic() - t0) * 1000)
+    if not is_safe_public_http_url(url, allow_http=True):
         return {
-            "ok": True,
-            "url": str(resp.url),
-            "status": resp.status_code,
-            "latency_ms": ms,
-            "content_type": resp.headers.get("content-type", ""),
-            "body": resp.content,
-            "error": None,
+            "ok": False,
+            "url": url,
+            "status": None,
+            "latency_ms": 0,
+            "content_type": None,
+            "body": b"",
+            "error": "Blocked unsafe or non-public outbound URL",
         }
+    try:
+        async with client.stream("GET", url, headers={"Accept": f"{accept}, application/json;q=0.9"}) as resp:
+            final_url = str(resp.url)
+            if not is_safe_public_http_url(final_url, allow_http=True):
+                ms = int((time.monotonic() - t0) * 1000)
+                return {
+                    "ok": False,
+                    "url": final_url,
+                    "status": None,
+                    "latency_ms": ms,
+                    "content_type": None,
+                    "body": b"",
+                    "error": "Blocked unsafe redirect target",
+                }
+            chunks: list[bytes] = []
+            total = 0
+            async for chunk in resp.aiter_bytes(chunk_size=65536):
+                if not chunk:
+                    continue
+                remaining = MAX_PROBE_RESPONSE_BYTES - total
+                if remaining <= 0:
+                    break
+                chunks.append(chunk[:remaining])
+                total += min(len(chunk), remaining)
+            body = b"".join(chunks)
+            ms = int((time.monotonic() - t0) * 1000)
+            return {
+                "ok": True,
+                "url": final_url,
+                "status": resp.status_code,
+                "latency_ms": ms,
+                "content_type": resp.headers.get("content-type", ""),
+                "body": body,
+                "error": None,
+            }
     except Exception as exc:
         ms = int((time.monotonic() - t0) * 1000)
         return {
@@ -347,7 +389,7 @@ async def probe_single_payer(client: httpx.AsyncClient, payer: PayerConfig) -> d
                     smoke_total = bjson.get("total")
                     for lk in bjson.get("link") or []:
                         if lk.get("relation") == "next" and lk.get("url"):
-                            next_link = lk["url"]
+                            next_link = urljoin(smoke_res["url"], str(lk["url"]))
                             break
                     if next_link:
                         await asyncio.sleep(payer.pause_ms / 1000.0)
@@ -356,10 +398,11 @@ async def probe_single_payer(client: httpx.AsyncClient, payer: PayerConfig) -> d
                         if page2["ok"] and page2["status"] in (200, 206) and p2_clean.startswith(b"{"):
                             p2json = json.loads(p2_clean.decode("utf-8", errors="replace"))
                             if p2json.get("resourceType") == "Bundle":
-                                p2_next = next(
+                                raw_p2_next = next(
                                     (lk.get("url") for lk in (p2json.get("link") or []) if lk.get("relation") == "next"),
                                     None,
                                 )
+                                p2_next = urljoin(page2["url"], str(raw_p2_next)) if raw_p2_next else None
                                 if p2_next and p2_next == next_link:
                                     pagination_status = "loop_detected"
                                 else:
@@ -388,8 +431,13 @@ async def probe_single_payer(client: httpx.AsyncClient, payer: PayerConfig) -> d
             await asyncio.sleep(payer.pause_ms / 1000.0)
             rres = await _fetch_once(client, base + rpath, payer.accept_header)
             live_resource_checks[rname] = rres["status"]
-            if rres["status"] in (200, 206):
-                parsed_cap["resource_matrix"][rname] = True
+            rclean = _strip_bom(rres["body"]) if rres["ok"] and rres["body"] else b""
+            if rres["status"] in (200, 206) and rclean.startswith(b"{"):
+                try:
+                    if json.loads(rclean.decode("utf-8", errors="replace")).get("resourceType") == "Bundle":
+                        parsed_cap["resource_matrix"][rname] = True
+                except Exception:
+                    pass
         parsed_cap["plannet_resources_declared"] = sum(1 for v in parsed_cap["resource_matrix"].values() if v)
 
     # CMS-4208-F2 Bulk FHIR Publish check
@@ -403,9 +451,17 @@ async def probe_single_payer(client: httpx.AsyncClient, payer: PayerConfig) -> d
     )
     if not bulk_supported and meta_res["status"] == 200:
         bp_res = await _fetch_once(client, base + "/$bulk-publish", payer.accept_header)
-        if bp_res["ok"] and bp_res["status"] == 200 and _strip_bom(bp_res["body"]).startswith(b"{"):
-            bulk_supported = True
-            bulk_evidence = "Live HTTP 200 on /$bulk-publish manifest"
+        bp_clean = _strip_bom(bp_res["body"]) if bp_res["ok"] and bp_res["body"] else b""
+        if bp_res["ok"] and bp_res["status"] == 200 and bp_clean.startswith(b"{"):
+            try:
+                bp_json = json.loads(bp_clean.decode("utf-8", errors="replace"))
+                if isinstance(bp_json, dict) and bp_json.get("resourceType") != "OperationOutcome" and (
+                    "output" in bp_json or "transactionTime" in bp_json or bp_json.get("resourceType") == "Parameters"
+                ):
+                    bulk_supported = True
+                    bulk_evidence = "Live HTTP 200 on /$bulk-publish manifest"
+            except Exception:
+                pass
 
     # Deterministic Access Posture Classification (A3 -> A0)
     m_status = meta_res["status"]
@@ -514,23 +570,20 @@ async def run_all_probes(concurrency: int = 20) -> list[dict[str, Any]]:
         notes=f"Combined Plan-Net conformance snapshot across {len(results)} health plans",
     )
 
-    # Append longitudinal timeseries (idempotent per UTC date + payer_id)
+    # Upsert longitudinal timeseries (idempotent per UTC date + payer_id)
     HISTORY_DIR.mkdir(parents=True, exist_ok=True)
     ts_path = HISTORY_DIR / "probe_timeseries.jsonl"
-    existing_keys: set[tuple[str, str]] = set()
-    existing_lines: list[str] = []
+    existing_by_key: dict[tuple[str, str], str] = {}
     if ts_path.exists():
         for line in ts_path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             try:
                 obj = json.loads(line)
-                existing_keys.add((str(obj.get("probe_date")), str(obj.get("payer_id"))))
-                existing_lines.append(line)
+                existing_by_key[(str(obj.get("probe_date")), str(obj.get("payer_id")))] = line
             except Exception:
                 pass
 
-    new_lines: list[str] = []
     for r in results:
         pdate = r["probed_at_utc"][:10]
         key = (pdate, r["payer_id"])
@@ -547,14 +600,10 @@ async def run_all_probes(concurrency: int = 20) -> list[dict[str, Any]]:
             "pagination_status": r["pagination_status"],
             "bulk_publish_supported": r["bulk_publish_supported"],
         }
-        if key not in existing_keys:
-            new_lines.append(json.dumps(row))
-            existing_keys.add(key)
+        existing_by_key[key] = json.dumps(row)
 
-    if new_lines:
-        with ts_path.open("a", encoding="utf-8") as f:
-            for nl in new_lines:
-                f.write(nl + "\n")
+    ordered_lines = [existing_by_key[k] for k in sorted(existing_by_key.keys())]
+    ts_path.write_text("\n".join(ordered_lines) + ("\n" if ordered_lines else ""), encoding="utf-8")
 
     return results
 

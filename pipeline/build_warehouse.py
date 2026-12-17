@@ -429,13 +429,14 @@ def build_warehouse() -> dict[str, Any]:
                 payer_id,
                 any_value(provider_name) AS provider_name,
                 list(DISTINCT address_key ORDER BY address_key) AS addr_keys,
+                list(DISTINCT street_core_norm ORDER BY street_core_norm) FILTER (WHERE street_core_norm IS NOT NULL AND street_core_norm <> '') AS streets,
                 list(DISTINCT phone_e164 ORDER BY phone_e164) FILTER (WHERE phone_e164 IS NOT NULL) AS phones,
                 list(DISTINCT specialty_group ORDER BY specialty_group) FILTER (WHERE specialty_group <> 'Other / Unclassified') AS spec_groups,
-                any_value(street_core_norm) AS sample_street,
-                any_value(zip5) AS sample_zip5,
-                any_value(phone_e164) AS sample_phone,
-                any_value(specialty_display) AS sample_specialty,
-                any_value(artifact_sha256) AS artifact_sha256
+                min(street_core_norm) FILTER (WHERE street_core_norm IS NOT NULL AND street_core_norm <> '') AS sample_street,
+                min(zip5) FILTER (WHERE zip5 IS NOT NULL AND zip5 <> '') AS sample_zip5,
+                min(phone_e164) FILTER (WHERE phone_e164 IS NOT NULL) AS sample_phone,
+                min(specialty_display) FILTER (WHERE specialty_display IS NOT NULL AND specialty_display <> '') AS sample_specialty,
+                min(artifact_sha256) AS artifact_sha256
             FROM county_directory_listings
             WHERE npi IS NOT NULL AND trim(npi) <> ''
             GROUP BY county_id, county_name, fips, npi, payer_id
@@ -449,8 +450,8 @@ def build_warehouse() -> dict[str, Any]:
                 any_value(provider_name) AS payer_provider_name,
                 COUNT(DISTINCT payer_id) AS payer_count,
                 list(DISTINCT payer_id ORDER BY payer_id) AS payers_listing,
-                COUNT(DISTINCT sample_street) FILTER (WHERE sample_street IS NOT NULL AND sample_street <> '') AS distinct_streets_across_payers,
-                COUNT(DISTINCT sample_phone) FILTER (WHERE sample_phone IS NOT NULL) AS distinct_phones_across_payers,
+                COUNT(DISTINCT streets) FILTER (WHERE len(streets) > 0) AS distinct_streets_across_payers,
+                COUNT(DISTINCT phones) FILTER (WHERE len(phones) > 0) AS distinct_phones_across_payers,
                 COUNT(DISTINCT spec_groups[1]) FILTER (WHERE len(spec_groups) > 0) AS distinct_primary_specialties,
                 to_json(list({
                     'payer_id': payer_id,
@@ -463,17 +464,36 @@ def build_warehouse() -> dict[str, Any]:
             FROM per_npi_payer
             GROUP BY county_id, county_name, fips, npi
         ),
-        nppes_match AS (
+        nppes_addr_match AS (
             SELECT
                 l.county_id,
                 l.npi,
-                bool_or(nl.address_key IS NOT NULL) AS any_address_matches_nppes,
-                bool_or(l.phone_e164 IS NOT NULL AND l.phone_e164 = nl.phone_e164) AS any_phone_matches_nppes
+                bool_or(nl.address_key IS NOT NULL) AS any_address_matches_nppes
             FROM county_directory_listings l
             LEFT JOIN nppes_listed_locations nl
               ON l.npi = nl.npi AND l.address_key = nl.address_key
             WHERE l.npi IS NOT NULL
             GROUP BY l.county_id, l.npi
+        ),
+        nppes_phone_match AS (
+            SELECT
+                l.county_id,
+                l.npi,
+                bool_or(nl.phone_e164 IS NOT NULL) AS any_phone_matches_nppes
+            FROM county_directory_listings l
+            LEFT JOIN nppes_listed_locations nl
+              ON l.npi = nl.npi AND l.phone_e164 IS NOT NULL AND l.phone_e164 = nl.phone_e164
+            WHERE l.npi IS NOT NULL
+            GROUP BY l.county_id, l.npi
+        ),
+        nppes_match AS (
+            SELECT
+                a.county_id,
+                a.npi,
+                coalesce(a.any_address_matches_nppes, false) AS any_address_matches_nppes,
+                coalesce(p.any_phone_matches_nppes, false) AS any_phone_matches_nppes
+            FROM nppes_addr_match a
+            LEFT JOIN nppes_phone_match p ON a.county_id = p.county_id AND a.npi = p.npi
         )
         SELECT
             a.county_id || '|' || a.npi AS record_key,

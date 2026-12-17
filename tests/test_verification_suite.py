@@ -26,7 +26,8 @@ from pipeline.common import (
 
 @pytest.fixture(scope="module")
 def db() -> duckdb.DuckDBPyConnection:
-    assert DB_PATH.exists(), f"DuckDB warehouse missing at {DB_PATH}"
+    if not DB_PATH.exists():
+        pytest.skip(f"Local gitignored DuckDB warehouse not built at {DB_PATH}")
     con = duckdb.connect(str(DB_PATH), read_only=True)
     yield con
     con.close()
@@ -183,8 +184,8 @@ def test_gate5_stratified_audit_csv_and_exports() -> None:
     ds_path = WEB_DATA_DIR / "dataset.json"
     assert ds_path.exists() and ds_path.stat().st_size > 10_000
     ds = json.loads(ds_path.read_text(encoding="utf-8"))
-    assert ds["headline"]["total_payers_audited"] >= 20
-    assert len(ds["explorer_records"]) >= 50
+    assert ds["headline"]["total_payers_audited"] >= 100
+    assert len(ds["payer_universe"]) >= 300
     assert len(ds["regulatory_deadlines"]["milestones"]) >= 3
     assert len(ds["epa_audit"]["workflows_catalog"]) == 6
     assert all("epa_depth" in p and len(p["epa_depth"]["workflows"]) == 6 for p in ds["payers"])

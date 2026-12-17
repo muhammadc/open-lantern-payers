@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import shutil
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,7 @@ from pipeline.common import (
     HISTORY_DIR,
     RAW_PLANNET_DIR,
     WEB_DATA_DIR,
+    sanitize_csv_cell,
     utc_now_iso,
     write_artifact_with_meta,
 )
@@ -52,7 +54,7 @@ SBE_QHP_VOLUNTARY_LABEL = "ACA QHP (State-Based Exchange — exempt from FFM man
 
 
 def _normalize_sbe_qhp_lobs(epa_depth: dict[str, Any], states: list[str] | None = None) -> dict[str, Any]:
-    """Ensure SBE-only payers do not list ACA/FFM QHP under CMS-0057-F Mandated LOBs.
+    """Ensure SBE-only payers (and SBE-state-tagged LOBs) do not list ACA/FFM QHP under CMS-0057-F Mandated LOBs.
 
     When QHP is documented on FHIR for an SBE-only payer, expose it under voluntary_sbe_lobs instead.
     """
@@ -71,6 +73,16 @@ def _normalize_sbe_qhp_lobs(epa_depth: dict[str, Any], states: list[str] | None 
         if qhp_documented_on_fhir and SBE_QHP_VOLUNTARY_LABEL not in voluntary_sbe_lobs:
             voluntary_sbe_lobs.append(SBE_QHP_VOLUNTARY_LABEL)
         epa["mandated_lobs"] = filtered_mandated
+    else:
+        # Also guard against explicit SBE-state-tagged FFM QHP labels on multi-state payers (e.g. "FFM QHP (PA)")
+        cleaned_mandated = []
+        for lob in mandated_lobs:
+            low = lob.lower()
+            m_st = re.search(r"\(([A-Z]{2})\)", lob)
+            if m_st and m_st.group(1) in SBE_STATES and any(k in low for k in ("qhp", "ffm", "ffe")):
+                continue
+            cleaned_mandated.append(lob)
+        epa["mandated_lobs"] = cleaned_mandated
 
     epa["voluntary_sbe_lobs"] = voluntary_sbe_lobs
     epa["is_sbe_only"] = is_sbe_only
@@ -560,37 +572,36 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                     f"Score decomposition mismatch on {p.get('payer_id')}: "
                     f"open_lantern_score={s_total} != {s_epa}+{s_hub}+{s_fhir}+{s_dev}"
                 )
-            writer.writerow(
-                {
-                    "payer_id": p.get("payer_id"),
-                    "org_id": p.get("org_id") or p.get("payer_id"),
-                    "display_name": p.get("display_name"),
-                    "parent_org": p.get("parent_org"),
-                    "segment": p.get("segment"),
-                    "regulated_enrollment": p.get("regulated_enrollment", 0),
-                    "enrollment_basis": p.get("enrollment_basis", ""),
-                    "open_lantern_score": s_total,
-                    "score_epa_specs": s_epa,
-                    "score_hub_ehr": s_hub,
-                    "score_fhir_baseline": s_fhir,
-                    "score_dev_portal": s_dev,
-                    "operational_status": p.get("operational_status", ""),
-                    "disclosure_tier": epa.get("disclosure_tier", ""),
-                    "crd": wf.get("crd", ""),
-                    "dtr": wf.get("dtr", ""),
-                    "pas_submit": wf.get("pas_submit", ""),
-                    "pas_updates_push": wf.get("pas_updates_push", ""),
-                    "availity_prior_auth": av_pa,
-                    "onyx_prior_auth": ox_pa,
-                    "cms_early_adopter": bool(p.get("cms_early_adopter")),
-                    "live_ehr_signal": p.get("live_ehr_signal") or "",
-                    "delegated_um_carveouts": epa.get("delegated_um_carveouts") or "",
-                    "access_posture": p.get("access_posture", ""),
-                    "metadata_latency_ms": p.get("metadata_latency_ms") if p.get("metadata_latency_ms") is not None else "",
-                    "developer_portal_url": p.get("developer_portal_url") or "",
-                    "plannet_base_url": p.get("plannet_base_url") or "",
-                }
-            )
+            row_dict = {
+                "payer_id": p.get("payer_id"),
+                "org_id": p.get("org_id") or p.get("payer_id"),
+                "display_name": p.get("display_name"),
+                "parent_org": p.get("parent_org"),
+                "segment": p.get("segment"),
+                "regulated_enrollment": p.get("regulated_enrollment", 0),
+                "enrollment_basis": p.get("enrollment_basis", ""),
+                "open_lantern_score": s_total,
+                "score_epa_specs": s_epa,
+                "score_hub_ehr": s_hub,
+                "score_fhir_baseline": s_fhir,
+                "score_dev_portal": s_dev,
+                "operational_status": p.get("operational_status", ""),
+                "disclosure_tier": epa.get("disclosure_tier", ""),
+                "crd": wf.get("crd", ""),
+                "dtr": wf.get("dtr", ""),
+                "pas_submit": wf.get("pas_submit", ""),
+                "pas_updates_push": wf.get("pas_updates_push", ""),
+                "availity_prior_auth": av_pa,
+                "onyx_prior_auth": ox_pa,
+                "cms_early_adopter": bool(p.get("cms_early_adopter")),
+                "live_ehr_signal": p.get("live_ehr_signal") or "",
+                "delegated_um_carveouts": epa.get("delegated_um_carveouts") or "",
+                "access_posture": p.get("access_posture", ""),
+                "metadata_latency_ms": p.get("metadata_latency_ms") if p.get("metadata_latency_ms") is not None else "",
+                "developer_portal_url": p.get("developer_portal_url") or "",
+                "plannet_base_url": p.get("plannet_base_url") or "",
+            }
+            writer.writerow({k: sanitize_csv_cell(v) for k, v in row_dict.items()})
 
     exports: list[dict[str, Any]] = [
         {
