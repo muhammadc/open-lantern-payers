@@ -20,12 +20,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow for OG preview cards
+        run: python -m pip install --no-cache-dir pillow
+      - name: Generate per-payer share pages, OG cards, and sitemap
+        run: |
+          PYTHONPATH=. python -m pipeline.build_payer_pages \
+            --web-dir web \
+            --output-dir _site \
+            --base-url https://muhammadc.github.io/open-lantern-payers
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload web artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "web"
+          path: "_site"
 
   deploy:
     environment:

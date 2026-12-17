@@ -235,7 +235,7 @@ def run_ui_verification() -> None:
             page.locator("#state-results-tbody tr.clickable[data-payer-row='horizon-bcbsnj']").click()
             page.wait_for_selector("#view-dossier:not([hidden])")
             assert "Horizon Blue Cross Blue Shield of New Jersey" in page.locator(".dossier-title").inner_text()
-            assert "?payer=horizon-bcbsnj" in page.url
+            assert "/payer/horizon-bcbsnj/" in page.url
             assert page.locator(".dossier-verdict-card").is_visible(), "Expected verdict card in editorial dossier"
             assert page.locator(".dossier-wf-box").count() == 4, "Expected 4 Da Vinci workflow boxes"
             assert page.locator(".dossier-source-pill").inner_text().strip() == "No Public Portal Specs"
