@@ -40,7 +40,44 @@
     dossierReturn: null,
   };
 
-  const DEFAULT_PAGE_TITLE = document.title;
+  const DEFAULT_PAGE_TITLE = "Open Lantern for Payers | CMS-0057-F ePA Readiness & FHIR Telemetry";
+
+  function detectSiteRootPath(pathname) {
+    const raw = String(pathname || "/");
+    const payerMatch = raw.match(/^(.*?)\/payer\/[^/]+\/?$/);
+    if (payerMatch) {
+      return `${payerMatch[1]}/`;
+    }
+    if (raw.endsWith("/index.html")) {
+      return raw.slice(0, -"index.html".length);
+    }
+    return raw.endsWith("/") ? raw : `${raw}/`;
+  }
+
+  const SITE_ROOT = detectSiteRootPath(window.location.pathname);
+
+  function siteAssetUrl(relPath) {
+    const clean = String(relPath || "").replace(/^\/+/, "");
+    return `${SITE_ROOT}${clean}`;
+  }
+
+  function extractPayerSlugFromLocation(loc = window.location) {
+    const pathname = String((loc && loc.pathname) || "/");
+    const match = pathname.match(/\/payer\/([^/]+)\/?$/);
+    if (match && match[1]) {
+      try {
+        return decodeURIComponent(match[1]);
+      } catch (_) {
+        return match[1];
+      }
+    }
+    const params = new URLSearchParams((loc && loc.search) || "");
+    return params.get("payer");
+  }
+
+  function buildPayerRelativePath(slug) {
+    return `${SITE_ROOT}payer/${encodeURIComponent(slug)}/`;
+  }
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -262,10 +299,10 @@
     });
 
     const url = new URL(window.location.href);
-    const hadPayerParam = url.searchParams.has("payer");
-    if (hadPayerParam) {
+    const hadPayerRoute = Boolean(extractPayerSlugFromLocation(url));
+    if (hadPayerRoute) {
       url.searchParams.delete("payer");
-      const nextHref = url.pathname + (url.search || "") + (pushHash ? `#${target}` : "");
+      const nextHref = SITE_ROOT + (url.search || "") + (pushHash ? `#${target}` : "");
       history.pushState({ view: target }, "", nextHref);
     } else if (pushHash && window.location.hash !== `#${target}`) {
       history.replaceState(null, "", url.pathname + (url.search || "") + `#${target}`);
@@ -1734,10 +1771,7 @@
   }
 
   function buildCanonicalPayerUrl(slug) {
-    const url = new URL(window.location.href);
-    url.searchParams.delete("correct");
-    url.searchParams.set("payer", slug);
-    url.hash = "";
+    const url = new URL(buildPayerRelativePath(slug), window.location.origin);
     return url.toString();
   }
 
@@ -1788,10 +1822,7 @@
     document.title = `${titleName} | Open Lantern for Payers`;
 
     if (!opts.fromPopstate && !opts.inPlace) {
-      const url = new URL(window.location.href);
-      url.searchParams.set("payer", slug);
-      url.hash = "";
-      const nextHref = url.pathname + url.search;
+      const nextHref = buildPayerRelativePath(slug);
       if (opts.replaceUrl) {
         history.replaceState({ dossier: slug }, "", nextHref);
       } else {
@@ -2762,9 +2793,9 @@
 
     if (!opts.fromPopstate) {
       const url = new URL(window.location.href);
-      if (url.searchParams.has("payer")) {
+      if (extractPayerSlugFromLocation(url)) {
         url.searchParams.delete("payer");
-        const nextHref = url.pathname + (url.search || "") + `#${targetView}`;
+        const nextHref = SITE_ROOT + (url.search || "") + `#${targetView}`;
         history.pushState({ view: targetView }, "", nextHref);
       }
     }
@@ -3880,7 +3911,7 @@
         </div>
         <div class="universe-export-actions">
           <button type="button" class="btn btn-outline btn-sm" id="btn-export-universe-csv">Export Filtered CSV (${fmtInt(filtered.length)})</button>
-          <a class="btn btn-outline btn-sm" href="data/exports/cms_0057_payer_universe.parquet" download>Parquet &darr;</a>
+          <a class="btn btn-outline btn-sm" href="${esc(siteAssetUrl("data/exports/cms_0057_payer_universe.parquet"))}" download>Parquet &darr;</a>
         </div>
       `;
       const expBtn = $("#btn-export-universe-csv");
@@ -4598,7 +4629,7 @@
       .map(
         (e) => `
       <tr>
-        <td class="mono"><a href="${esc(e.path)}" download>${esc(e.filename)}</a></td>
+        <td class="mono"><a href="${esc(siteAssetUrl(e.path))}" download>${esc(e.filename)}</a></td>
         <td>${esc(e.format)}</td>
         <td class="num mono">${fmtInt(e.rows)}</td>
         <td class="num mono">${e.size_kb} KB</td>
@@ -5143,10 +5174,9 @@
 
     window.addEventListener("popstate", () => {
       if (!state.data) return;
-      const params = new URLSearchParams(window.location.search);
-      const payerParam = params.get("payer");
-      if (payerParam) {
-        const resolved = resolvePayerById(payerParam);
+      const payerSlug = extractPayerSlugFromLocation();
+      if (payerSlug) {
+        const resolved = resolvePayerById(payerSlug);
         if (resolved) {
           if (resolved.kind === "deep") {
             openPayerDrawer(resolved.payer, { fromPopstate: true });
@@ -5164,8 +5194,7 @@
     });
 
     window.addEventListener("hashchange", () => {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("payer")) return;
+      if (extractPayerSlugFromLocation()) return;
       const h = window.location.hash.replace("#", "");
       if (h) switchView(h, false);
     });
@@ -5228,10 +5257,10 @@
     initParallaxScroll();
     try {
       const [cfgResp, dataResp, feedResp, geoResp] = await Promise.all([
-        fetch("site-config.json", { cache: "no-store" }),
-        fetch("data/dataset.json", { cache: "no-store" }),
-        fetch("research-feed.json", { cache: "no-store" }),
-        fetch("us-states-map.json", { cache: "no-store" }),
+        fetch(siteAssetUrl("site-config.json"), { cache: "no-store" }),
+        fetch(siteAssetUrl("data/dataset.json"), { cache: "no-store" }),
+        fetch(siteAssetUrl("research-feed.json"), { cache: "no-store" }),
+        fetch(siteAssetUrl("us-states-map.json"), { cache: "no-store" }),
       ]);
       if (!cfgResp.ok) throw new Error(`Config HTTP ${cfgResp.status}`);
       if (!dataResp.ok) throw new Error(`Dataset HTTP ${dataResp.status}`);
@@ -5318,7 +5347,7 @@
       if (initialHash) switchView(initialHash, false);
 
       const urlParams = new URLSearchParams(window.location.search);
-      const initialPayerId = urlParams.get("payer");
+      const initialPayerId = extractPayerSlugFromLocation();
       if (initialPayerId) {
         const resolved = resolvePayerById(initialPayerId);
         if (resolved) {
