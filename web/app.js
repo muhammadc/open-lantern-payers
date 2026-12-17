@@ -4219,6 +4219,9 @@
 
   function openAboutModal() {
     const slug = (state.data && state.data.repo_slug) || "muhammadc/open-lantern-payers";
+    const contactEmail =
+      (state.config && state.config.brand && state.config.brand.contactEmail) ||
+      "info@payerlantern.org";
     const uniSum = (state.data && state.data.universe_summary && state.data.universe_summary.summary) || {};
     const deepCount = (state.data && state.data.payers ? state.data.payers.length : 116);
     const uniTotal = uniSum.total_parent_orgs || (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
@@ -4245,6 +4248,13 @@
             <div class="about-card-label">Author</div>
             <div class="about-card-value">
               Made by Muhammad C &middot; <a href="https://x.com/muhammadc" target="_blank" rel="noopener">x.com/muhammadc &nearr;</a>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-label">Contact Us</div>
+            <div class="about-card-value">
+              <a href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a>
             </div>
           </div>
 

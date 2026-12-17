@@ -450,13 +450,14 @@ def run_ui_verification() -> None:
             page.locator("#research-exports-drawer summary").click()
             assert "epa_readiness_116_payers.csv" in page.locator("#exports-tbody").inner_text()
 
-            # Verify About modal in footer opens with Author, Source Code, License, Built With, References & Prompt
+            # Verify About modal in footer opens with Author, Contact Us, Source Code, License, Built With, References & Prompt
             page.locator("#footer-about-btn").click()
             page.wait_for_selector("#modal-backdrop:not([hidden])")
             assert "Open Lantern for Payers" in page.locator("#modal-title").inner_text()
             about_txt = page.locator("#modal-body").inner_text()
-            for expected in ("Author", "Source Code", "License", "Built With", "References", "Google Antigravity"):
+            for expected in ("Author", "Contact Us", "info@payerlantern.org", "Source Code", "License", "Built With", "References", "Google Antigravity"):
                 assert expected in about_txt, f"Missing {expected} in About modal"
+            assert page.locator('#modal-body a[href="mailto:info@payerlantern.org"]').is_visible()
             page.locator("#about-prompt-details summary").click()
             assert page.locator("#about-rebuild-prompt").is_visible()
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03b_about_modal.png"), full_page=False)
