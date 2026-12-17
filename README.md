@@ -17,13 +17,13 @@ Open Lantern for Payers brings ONC Lantern's public telemetry model to US health
 
 1. **Local Market & Plan-Level Lookup (`430` Regulated Parent Orgs · `1,700+` Plan / Brand Aliases):** Search by insurance card brand name (e.g., *WellCare*, *Ambetter*, *Peoples Health*), filter by US state or program, and inspect local payer ePA status, delegated UM carve-outs (EviCore, Carelon, Evolent), and a deterministic **100-point Open Lantern Readiness Scorecard**.
 2. **Deep Primary-Source Audits (`116` Major US Health Plans, `92.3%` of Regulated Lives):** Weekly automated probing of public developer portals, live FHIR R4 Plan-Net `/metadata` & search endpoints, unscored SMART-on-FHIR telemetry, and **CMS-0057-F ePA workflow disclosure** across CRD, DTR, PAS Submit, and PAS Push.
-3. **Live Intermediary Hub & Clearinghouse Telemetry:** Automated weekly scraping of **both open CMS-0057-F FHIR hub rosters** — **Availity's CMS-0057-F Payer List** (`24` listed payers, `21` Prior Auth API) and **OnyxOS / Safhir's Data Providers Roster** (`61` production active orgs, `28` active ePA incl. `18` State Medicaid FFS agencies and `7` deep-audited health plans) — alongside structured tracking of **9 partner-gated hubs & legacy EDI clearinghouses** (**BCBSA Interoperability Hub**, **Optum Real / Change Healthcare**, **Cohere Health**, **Waystar**, **Experian Health**, **CoverMyMeds Medical PA**, **Cognizant TriZetto / SSI / Inovalon**, **Rhyme / 1upHealth / Opala / MCG**, and **Bilateral EHR Networks**), plus CMS's official **State Medicaid Agency (SMA) Endpoint Directory** (`37` listed agencies), **PY2027 FFM QHP** medical machine-readable URLs (joined with CMS Plan Attributes PUF to exclude SADPs), and **CMS MA / Medicaid.gov** enrollment registries.
+3. **Live Intermediary Hub & Clearinghouse Telemetry:** Automated weekly scraping of **both open CMS-0057-F FHIR hub rosters** — **Availity's CMS-0057-F Payer List** (`24` listed payers, `21` Prior Auth API) and **OnyxOS / Safhir's Data Providers Roster** (`61` production active orgs, `29` active ePA incl. `19` State Medicaid FFS agencies and `8` deep-audited health plans) — alongside structured tracking of **9 partner-gated hubs & legacy EDI clearinghouses** (**BCBSA Interoperability Hub**, **Optum Real / Change Healthcare**, **Cohere Health**, **Waystar**, **Experian Health**, **CoverMyMeds Medical PA**, **Cognizant TriZetto / SSI / Inovalon**, **Rhyme / 1upHealth / Opala / MCG**, and **Bilateral EHR Networks**), plus CMS's official **State Medicaid Agency (SMA) Endpoint Directory** (`37` listed agencies), **PY2027 FFM QHP** medical machine-readable URLs (joined with CMS Plan Attributes PUF to exclude SADPs), and **CMS MA / Medicaid.gov** enrollment registries.
 
-> **Transparency & Provenance:** Zero PHI. Every live probe and federal registry download is archived with a cryptographic **SHA-256 `.meta.json` sidecar**. Every health-plan dossier includes a one-click **"Correct the Record"** GitHub Issue link so payer engineering teams can submit updated public FHIR endpoints or documentation directly. Note that `operational_status` (`verified_fhir`, `hub_signal`, `metadata_qhp`, `portal_gated`, `registry_only`) measures live FHIR Plan-Net and hub probe reachability independently of Criterion 1 ePA portal documentation—so plans with open FHIR ePA specs or previews (`28–45/100`) still show `portal_gated` when their Plan-Net API is `A0`.
+> **Transparency & Provenance:** Zero PHI. Every live probe and federal registry download is archived with a cryptographic **SHA-256 `.meta.json` sidecar**. Every health-plan dossier includes a one-click **"Correct the Record"** GitHub Issue link so payer engineering teams can submit updated public FHIR endpoints or documentation directly. `operational_status` (`verified_fhir`, `hub_signal`, `epa_documented`, `metadata_qhp`, `portal_gated`, `registry_only`) reflects the highest live verification signal across FHIR Plan-Net reachability, intermediary hub listings, and public ePA developer-portal disclosures.
 
 ---
 
-## Live Telemetry Snapshot (`2026-12-14 UTC`)
+## Live Telemetry Snapshot (`2026-12-17 UTC`)
 
 ### CMS-0057-F ePA Readiness & Live FHIR Telemetry (`116` Deep-Audited Health Plans)
 
@@ -33,9 +33,9 @@ Open Lantern for Payers brings ONC Lantern's public telemetry model to US health
 | **Full CMS-0057-F Regulated Universe** | **430** parent organizations · **1,755** plan/brand aliases · **56** State Medicaid FFS agencies |
 | **Public Developer Portal FHIR ePA Specs (CRD/DTR/PAS)** | **3 / 116** (`CareSource`, `Blue Cross NC`, `BCBS Rhode Island`) · **7 / 116** Portal Preview (`UHC`, `Aetna`, `Wellmark`, `HealthSpring`, `Sharp`, `Alliance Health`, `CCA`) |
 | **Hub / EHR / CMS Early Adopter Signals (No Open Portal Spec)** | **27 / 116** (Availity PA Hub, OnyxOS / Safhir active ePA hub, live EHR rollouts, CMS Early Adopters) |
-| **Tracked Clearinghouses & Multi-Payer Hubs** | **11** (`2` open FHIR PA rosters: **Availity** `24` plans / `21` PA & **OnyxOS / Safhir** `61` active / `28` ePA + `9` partner-gated & legacy EDI 278 hubs) |
+| **Tracked Clearinghouses & Multi-Payer Hubs** | **11** (`2` open FHIR PA rosters: **Availity** `24` plans / `21` PA & **OnyxOS / Safhir** `61` active / `29` ePA + `9` partner-gated & legacy EDI 278 hubs) |
 | **Machine-Readable FHIR CPT / Prior-Auth Procedure Lists** | **0 / 116** |
-| **Open Unauthenticated FHIR Plan-Net APIs (`A3` + `A2`)** | **20 / 116** (`15` A3 Open Anonymous · `5` A2 Open w/ Quirk · `8` A1 Metadata Only · `88` A0 Gated/Unavail) |
+| **Open Unauthenticated FHIR Plan-Net APIs (`A3` + `A2`)** | **19 / 116** (`14` A3 Open Anonymous · `5` A2 Open w/ Quirk · `9` A1 Metadata Only · `7` A0 Gated/Unavail · `81` U No Public Endpoint) |
 | **Live Universe Probes (Evaluated vs. HTTP-Probed)** | **173** orgs evaluated / **91** HTTP-probed (`71` FHIR: `34` Plan-Net SMART telemetry [`82` skipped no URL] + `14/37` SMA valid CapabilityStatements [`17` DNS failures, `6` SMART valid] · `20` separate QHP MR JSON checks [`17/20` valid]) |
 
 ---
@@ -53,7 +53,7 @@ open-lantern-payers/
 ├── pipeline/
 │   ├── probe_plannet.py            # Async live /metadata + search + pagination prober (116 payers)
 │   ├── ingest_intermediary_hubs.py # Live Availity & OnyxOS/Safhir CMS-0057-F hub roster harvester
-│   ├── build_payer_universe.py     # 438-org CMS-0057-F registry + 1,701 plan aliases + CMS SMA directory
+│   ├── build_payer_universe.py     # 430-org CMS-0057-F registry + 1,755 plan aliases + CMS SMA directory
 │   ├── probe_universe_endpoints.py # Live SMART-on-FHIR, 37 SMA Medicaid & PY2027 QHP MR prober
 │   ├── audit_payer_portals.py      # SHA-256 diff-cached developer portal ePA keyword auditor
 │   ├── refresh_web_dataset.py      # Deterministic 100-pt scorecard & web/data/dataset.json builder
@@ -64,7 +64,7 @@ open-lantern-payers/
 │   ├── raw/plannet/                # Live raw /metadata & smoke responses + .meta.json
 │   ├── raw/hubs/                   # Live Availity & OnyxOS/Safhir hub snapshots + .meta.json
 │   ├── raw/universe_probes/        # Live SMART, SMA Medicaid & QHP MR probe results
-│   ├── registry/                   # 438-org CMS-0057-F payer universe JSON & Parquet
+│   ├── registry/                   # 430-org CMS-0057-F payer universe JSON & Parquet
 │   └── history/                    # probe_timeseries.jsonl + run_snapshots.jsonl (one full snapshot per run)
 ├── web/                            # Zero-dependency static explorer (GitHub Pages); data/history.json is collected for a future Changes view (archived on branch archive/changes-tab)
 ├── tests/
@@ -93,7 +93,7 @@ PYTHONPATH=. python3 -m pipeline.probe_plannet
 # 2. Scrape live Availity & OnyxOS/Safhir CMS-0057-F intermediary hub rosters
 PYTHONPATH=. python3 -m pipeline.ingest_intermediary_hubs
 
-# 3. Build 438-org CMS-0057-F regulated payer universe & 1,700+ plan aliases
+# 3. Build 430-org CMS-0057-F regulated payer universe & 1,755 plan aliases
 PYTHONPATH=. python3 -m pipeline.build_payer_universe
 
 # 4. Run live SMART-on-FHIR, CMS SMA Medicaid & QHP MR endpoint probes

@@ -20,11 +20,13 @@ body:
     attributes:
       label: Type of Update / Correction
       options:
+        - CMS-0057-F ePA Portal / Hub Update
         - Updated public Plan-Net FHIR Base URL
         - New CMS-4208-F2 Bulk FHIR Publish URL
         - Authentication / Access Posture Change
-        - County Testbed / NPI Reconciliation Question
         - Add New Health Plan to Cohort
+        - County Testbed / NPI Reconciliation Question
+        - Deep Audit / Public Portal URL
     validations:
       required: true
   - type: input

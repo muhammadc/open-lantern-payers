@@ -11,6 +11,7 @@ permissions:
 jobs:
   weekly-probe:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,13 +24,13 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install duckdb pyarrow httpx beautifulsoup4 usaddress phonenumbers pydantic openpyxl pytest
+          pip install -e ".[dev]"
 
       - name: Scrape live intermediary hub rosters (Availity & OnyxOS/Safhir CMS-0057-F)
         run: |
           PYTHONPATH=. python -m pipeline.ingest_intermediary_hubs
 
-      - name: Run live 100-payer Plan-Net conformance probe
+      - name: Run live 116-payer Plan-Net conformance probe
         run: |
           PYTHONPATH=. python -m pipeline.probe_plannet
 
@@ -37,7 +38,7 @@ jobs:
         run: |
           PYTHONPATH=. python -m pipeline.build_payer_universe
 
-      - name: Run live universe FHIR, SMART & QHP probes (172 orgs)
+      - name: Run live universe FHIR, SMART & QHP probes (173 orgs)
         run: |
           PYTHONPATH=. python -m pipeline.probe_universe_endpoints
 
@@ -48,6 +49,10 @@ jobs:
       - name: Safely refresh web dataset & longitudinal change history
         run: |
           PYTHONPATH=. python -m pipeline.refresh_web_dataset
+
+      - name: Verify data contracts before committing
+        run: |
+          pytest -v tests/test_hub_and_universe.py tests/test_change_history.py
 
       - name: Commit updated telemetry snapshot
         run: |

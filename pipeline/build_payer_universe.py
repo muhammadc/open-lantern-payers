@@ -109,8 +109,8 @@ SUBSIDIARY_OVERRIDE_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bamerihealth\s+caritas|\bkeystone\s+first|\bperformcare\b|\bfirst\s+choice\s+(?:by\s+select\s+health|vip\s+care|next)|\bvista\s+health\s+plan", "amerihealth-caritas", "AmeriHealth Caritas", "amerihealth-caritas"),
     (r"\btriple[-\s]*s\b", "triple-s-pr", "Triple-S Salud (BCBS Puerto Rico — GuideWell)", "triple-s-pr"),
     (r"\bwellmark\b", "wellmark-bcbs", "Wellmark Inc. (BCBS IA/SD)", "wellmark-bcbs"),
-    (r"\bblue\s+cross.*vermont|\bbcbs\s+vermont|\bvermont\s+blue\s+advantage", "bcbs-vermont", "Blue Cross and Blue Shield of Vermont", None),
-    (r"\bblue\s+cross.*kansas\s+city|\bblue\s+kc\b", "blue-kc", "Blue Cross and Blue Shield of Kansas City (Blue KC)", "blue-kc"),
+    (r"\bblue\s*cross.*vermont|\bbcbs\s+vermont|\bvermont\s+blue\s+advantage", "bcbs-vermont", "Blue Cross and Blue Shield of Vermont", None),
+    (r"\bblue\s*cross.*kansas\s+city|\bblue\s*kc\b", "blue-kc", "Blue Cross and Blue Shield of Kansas City (Blue KC)", "blue-kc"),
     (r"\bindependent\s+health\b", "independent-health-ny", "Independent Health (NY)", "independent-health-ny"),
     (r"\bgeisinger\b|\brisant\s+health", "geisinger-risant-health", "Geisinger / Risant Health", "geisinger"),
     (r"\bfallon\s+(?:community\s+)?health", "fallon-health", "Fallon Health", "fallon-health"),
@@ -232,7 +232,7 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     # CareOregon D-SNP + wholly-operated Oregon CCOs (Jackson Care Connect & Columbia Pacific CCO; Health Share of Oregon tracked separately)
     (r"\bcareoregon\b|\bjackson\s+care\s+connect|\bcolumbia\s+pacific", "careoregon", "CareOregon", "careoregon"),
     (r"\bmoda\s+(?:health|partners)", "moda-health", "Moda Health", None),
-    (r"\bprovidence\s+health\s+plan", "providence-health-plan", "Providence Health Plan", None),
+    (r"\bprovidence\s+(?:health(?:\s+(?:plan|&\s*services))?|st\.?\s*joseph\s+health)\b|^providence$", "providence-health-plan", "Providence Health Plan", None),
     (r"\bscott\s+(?:and|&)\s+white|\bbaylor\s+scott|\bfirstcare\s+health\s+plans", "baylor-scott-white-hp", "Baylor Scott & White Health Plan", "baylor-scott-white-hp"),
     (r"\bcolorado\s+access\b", "colorado-access", "Colorado Access", "colorado-access"),
     (r"\buniversity\s+of\s+utah\s+health\s+plans|\bhealthy\s+u\b", "university-of-utah-health-plans", "University of Utah Health Plans", "university-of-utah-health-plans"),
@@ -261,7 +261,7 @@ CANONICAL_PARENT_RULES: list[tuple[str, str, str, str | None]] = [
     (r"\bmagellan\b", "centene", "Centene Corporation (WellCare / Ambetter / Health Net)", "centene"),
     (r"\bcarelon\b", "elevance-health", "Elevance Health (Anthem / Wellpoint)", "elevance-anthem"),
     (r"\bamerihealth\b", "independence-health-group", "Independence Health Group (IBX)", "ibx"),
-    (r"\bjohns\s+hopkins\s+health\s+plans|\bpriority\s+partners", "johns-hopkins-hp", "Johns Hopkins Health Plans", "johns-hopkins-hp"),
+    (r"\bjohns\s+hopkins\s+health(?:care|\s+plans)|\bpriority\s+partners", "johns-hopkins-hp", "Johns Hopkins Health Plans", "johns-hopkins-hp"),
     (r"\bmedstar\s+family\s+choice", "medstar-family-choice", "MedStar Family Choice", "medstar-family-choice"),
     (r"\bhealth\s+partners\s+plan|\bjefferson\s+health\s+plans", "health-partners-plan", "Jefferson Health Plans (Health Partners)", "health-partners-plan"),
     (r"\bmaryland\s+physicians\s+care|\bmaryland\s+care\b", "maryland-care", "Maryland Physicians Care", "maryland-care"),
@@ -354,8 +354,14 @@ def match_subsidiary_override(*candidates: str) -> tuple[str, str, str | None] |
 def _parse_int(val: Any) -> int:
     if val is None:
         return 0
-    s = re.sub(r"[^\d]", "", str(val).strip())
-    return int(s) if s else 0
+    s = str(val).strip().replace(",", "")
+    if not s or s.startswith("<") or s == "*":
+        return 0
+    try:
+        return max(0, int(round(float(s))))
+    except ValueError:
+        digits = re.sub(r"[^\d]", "", s)
+        return int(digits) if digits else 0
 
 
 def discover_cms_ma_zip_url() -> str:
@@ -570,8 +576,18 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                 org_type = (row.get("Organization Type") or "").strip()
                 plan_type = (row.get("Plan Type") or "").strip()
                 contract_no = (row.get("Contract Number") or "").strip()
-                # Skip pure standalone PDP (Part D prescription drugs are excluded from CMS-0057-F)
-                if "pdp" in org_type.lower() or plan_type.lower() == "medicare prescription drug plan" or contract_no.startswith("S"):
+                # Skip pure standalone PDP, PACE, and 1876 Cost plans (excluded from CMS-0057-F)
+                org_type_l = org_type.lower()
+                plan_type_l = plan_type.lower()
+                if (
+                    "pdp" in org_type_l
+                    or plan_type_l == "medicare prescription drug plan"
+                    or contract_no.startswith("S")
+                    or "pace" in org_type_l
+                    or "pace" in plan_type_l
+                    or "1876 cost" in org_type_l
+                    or "1833 cost" in org_type_l
+                ):
                     continue
                 # Skip confirmed Dec 31, 2026 Medicare Advantage exits ahead of Jan 1, 2027 CMS-0057-F mandate:
                 # H1189 (CHRISTUS TX/NM), H8298 & H0885 (Horizon/Braven Health NJ), H6202 (NextBlue ND), H1347 (Patrius/BCBS MS)
@@ -964,9 +980,10 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
         is_deep = o["audit_tier"] == "deep_audited"
         is_ffs = o["medicaid_ffs_agency"]
         has_availity = o["availity_hub"] is not None
+        has_onyx = o["onyx_hub"] is not None
         has_qhp = "FFM QHP" in o["programs"]
-        # Keep if deep-audited, FFS agency, Availity-listed, QHP issuer, or >= 500 regulated MA/Medicaid lives
-        if not (is_deep or is_ffs or has_availity or has_qhp or total_enr >= 500):
+        # Keep if deep-audited, FFS agency, Availity/Onyx-listed, QHP issuer, or >= 500 regulated MA/Medicaid lives
+        if not (is_deep or is_ffs or has_availity or has_onyx or has_qhp or total_enr >= 500):
             continue
 
         progs = sorted(o["programs"])
