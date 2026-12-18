@@ -88,6 +88,7 @@ class DelegatedUmSpec(BaseModel):
 
 class DomainSchema(BaseModel):
     project: ProjectMeta
+    live_telemetry_artifacts: list[str] = Field(min_length=1)
     postures: dict[str, PostureSpec]
     epa_tiers: dict[str, EpaTierSpec]
     operational_statuses: dict[str, OperationalStatusSpec]
@@ -111,6 +112,7 @@ _SCHEMA = load_domain_schema()
 REPO_SLUG: str = _SCHEMA.project.repo_slug
 DEFAULT_BASE_URL: str = _SCHEMA.project.canonical_base_url
 CONTACT_EMAIL: str = _SCHEMA.project.contact_email
+LIVE_TELEMETRY_ARTIFACTS: tuple[str, ...] = tuple(_SCHEMA.live_telemetry_artifacts)
 
 POSTURE_RANK: dict[str, int] = {k: v.rank for k, v in _SCHEMA.postures.items()}
 EPA_TIER_RANK: dict[str, int] = {k: v.rank for k, v in _SCHEMA.epa_tiers.items()}
@@ -423,6 +425,32 @@ def status_badge_spec(status: str | None, hub_labels: list[str]) -> tuple[str, t
         return spec.og_label, spec.og_color
     spec = _SCHEMA.operational_statuses.get(st) or _SCHEMA.operational_statuses["registry_only"]
     return spec.og_label, spec.og_color
+
+
+def resolve_live_telemetry_snapshot_utc(
+    provenance_manifest: list[dict[str, Any]] | None,
+    payers: list[dict[str, Any]] | None = None,
+) -> str | None:
+    """Return the latest UTC timestamp among full live HTTP telemetry probe artifacts.
+
+    Code/config rebuilds, registry updates, or single-hub refreshes must not advance
+    the reported telemetry snapshot date unless the full (or nearly full) live probe
+    artifacts (`LIVE_TELEMETRY_ARTIFACTS`) were actually re-run.
+    """
+    live_paths = set(LIVE_TELEMETRY_ARTIFACTS)
+    probe_ts = [
+        str(item["fetched_at_utc"])
+        for item in (provenance_manifest or [])
+        if item.get("artifact_path") in live_paths and item.get("fetched_at_utc")
+    ]
+    if probe_ts:
+        return max(probe_ts)
+    payer_ts = [
+        str(p["probed_at_utc"])
+        for p in (payers or [])
+        if p.get("probed_at_utc")
+    ]
+    return max(payer_ts) if payer_ts else None
 
 
 def export_client_domain_schema() -> dict[str, Any]:

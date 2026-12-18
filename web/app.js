@@ -27,6 +27,8 @@
     uniSortDir: "desc",
     uniPage: 1,
     selectedState: "NJ",
+    stateSortCol: "default",
+    stateSortDir: "desc",
     typeaheadQuery: "",
     typeaheadIndex: -1,
     payerMix: [],
@@ -516,8 +518,14 @@
     if (chipHub) chipHub.textContent = `Hub / EHR Signal (${hubCount})`;
 
     const snapLabel = $("#header-snapshot-label");
-    if (snapLabel && state.data.generated_at_utc) {
-      snapLabel.textContent = `Snapshot ${state.data.generated_at_utc.slice(0, 10)}`;
+    const snapUtc = (state.data.telemetry_snapshot_utc || state.data.generated_at_utc || "");
+    if (snapLabel && snapUtc) {
+      snapLabel.textContent = `Snapshot ${snapUtc.slice(0, 10)}`;
+      const rebuiltUtc = state.data.dataset_rebuilt_at_utc;
+      snapLabel.title =
+        rebuiltUtc && rebuiltUtc !== snapUtc
+          ? `Live telemetry snapshot: ${snapUtc.replace("T", " ").replace("Z", " UTC")} (dataset rebuilt ${rebuiltUtc.slice(0, 10)})`
+          : `Live telemetry snapshot: ${snapUtc.replace("T", " ").replace("Z", " UTC")}`;
     }
 
     const beaconEl = $("#hero-beacon-visual");
@@ -3438,6 +3446,47 @@
     bindPayerTableEvents(tbody);
   }
 
+  function comparePayers(a, b, sortCol, sortDir, defaultCompare = null) {
+    if (sortCol === "default" && typeof defaultCompare === "function") {
+      return defaultCompare(a, b);
+    }
+    const postureSpecs = (state.data && state.data.domain_schema && state.data.domain_schema.postures) || {};
+    const postureRank = (code) => {
+      if (postureSpecs[code] && postureSpecs[code].rank != null) return postureSpecs[code].rank;
+      return ({ A3: 4, A2: 3, A1: 2, A0: 1, U: 0 })[code] ?? 0;
+    };
+    const tierScore = (p) => {
+      const tier = (p.epa_depth || {}).disclosure_tier;
+      if (tier === "fhir_documented") return 400 + epaReadinessScore((p.epa_depth || {}).workflows);
+      if (tier === "preview_documented") return 300 + epaReadinessScore((p.epa_depth || {}).workflows);
+      if (getHubSignal(p.payer_id)) return 200;
+      if (tier === "delegated_only") return 100;
+      return 0;
+    };
+    const dir = sortDir === "asc" ? 1 : -1;
+
+    if (sortCol === "name") {
+      return dir * a.display_name.localeCompare(b.display_name);
+    }
+    if (sortCol === "posture") {
+      const diff = postureRank(a.access_posture) - postureRank(b.access_posture);
+      return diff !== 0 ? dir * diff : a.display_name.localeCompare(b.display_name);
+    }
+    if (sortCol === "score") {
+      const sa = Number(a.open_lantern_score) || 0;
+      const sb = Number(b.open_lantern_score) || 0;
+      return sa !== sb ? dir * (sa - sb) : a.display_name.localeCompare(b.display_name);
+    }
+    if (sortCol === "latency") {
+      const la = a.metadata_latency_ms != null ? a.metadata_latency_ms : 999999;
+      const lb = b.metadata_latency_ms != null ? b.metadata_latency_ms : 999999;
+      return dir * (la - lb) || a.display_name.localeCompare(b.display_name);
+    }
+    const ta = tierScore(a);
+    const tb = tierScore(b);
+    return ta !== tb ? dir * (ta - tb) : a.display_name.localeCompare(b.display_name);
+  }
+
   function renderStateResults() {
     const wrap = $("#state-results-wrap");
     if (!wrap || !state.data) return;
@@ -3461,18 +3510,23 @@
       return;
     }
 
+    const defaultStateOrder = (a, b) =>
+      (isRegionalMatch(b, st) ? 1 : 0) - (isRegionalMatch(a, st) ? 1 : 0) ||
+      ((a.epa_depth || {}).top_rank || 99) - ((b.epa_depth || {}).top_rank || 99);
+
     const matching = state.data.payers
       .filter((p) => payerMatchesState(p, st))
-      .sort(
-        (a, b) =>
-          (isRegionalMatch(b, st) ? 1 : 0) - (isRegionalMatch(a, st) ? 1 : 0) ||
-          ((a.epa_depth || {}).top_rank || 99) - ((b.epa_depth || {}).top_rank || 99)
-      );
+      .sort((a, b) => comparePayers(a, b, state.stateSortCol, state.stateSortDir, defaultStateOrder));
 
     const regionalCount = matching.filter((p) => isRegionalMatch(p, st)).length;
     const nationalCount = matching.length - regionalCount;
     const qhpRow = ((state.data.federal_context || {}).qhp_mr_puf_by_state || []).find((r) => r.state === st);
     const qhpNote = qhpRow ? ` · ${fmtInt(qhpRow.unique_issuers)} ACA QHP issuers` : "";
+
+    const sortIndFor = (col) =>
+      state.stateSortCol === col ? (state.stateSortDir === "asc" ? "↑" : "↓") : "";
+    const ariaSortFor = (col) =>
+      state.stateSortCol === col ? (state.stateSortDir === "asc" ? "ascending" : "descending") : "none";
 
     wrap.innerHTML = `
       <div class="state-results-head">
@@ -3482,12 +3536,18 @@
         </div>
       </div>
       <div class="state-list-scroll">
-        <table class="data-table" id="state-results-table">
+        <table class="data-table sortable-table" id="state-results-table">
           <thead>
             <tr>
-              <th>Health Plan</th>
-              <th>Portal ePA</th>
-              <th class="num">Score <button type="button" class="th-info-tip score-info-btn" data-explain-score title="Explain Open Lantern Readiness Score (0–100)" aria-label="Explain Open Lantern Readiness Score">?</button></th>
+              <th aria-sort="${ariaSortFor("name")}">
+                <button type="button" class="sort-btn ${state.stateSortCol === "name" ? "is-sorted" : ""}" data-state-sort-col="name">Health Plan <span class="sort-ind">${sortIndFor("name")}</span></button>
+              </th>
+              <th aria-sort="${ariaSortFor("epa")}">
+                <button type="button" class="sort-btn ${state.stateSortCol === "epa" ? "is-sorted" : ""}" data-state-sort-col="epa">Portal ePA <span class="sort-ind">${sortIndFor("epa")}</span></button>
+              </th>
+              <th class="num" aria-sort="${ariaSortFor("score")}">
+                <button type="button" class="sort-btn sort-num ${state.stateSortCol === "score" ? "is-sorted" : ""}" data-state-sort-col="score">Score <span class="sort-ind">${sortIndFor("score")}</span></button><button type="button" class="th-info-tip score-info-btn" data-explain-score title="Explain Open Lantern Readiness Score (0–100)" aria-label="Explain Open Lantern Readiness Score">?</button>
+              </th>
               <th class="num">Watchlist</th>
             </tr>
           </thead>
@@ -3527,6 +3587,19 @@
         </table>
       </div>
     `;
+
+    wrap.querySelectorAll("[data-state-sort-col]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const col = btn.dataset.stateSortCol;
+        if (state.stateSortCol === col) {
+          state.stateSortDir = state.stateSortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.stateSortCol = col;
+          state.stateSortDir = col === "name" ? "asc" : "desc";
+        }
+        renderStateResults();
+      });
+    });
 
     bindPayerTableEvents(wrap);
   }
@@ -3790,39 +3863,7 @@
       return true;
     });
 
-    const postureRank = { A3: 4, A2: 3, A1: 2, A0: 1, U: 0 };
-    const tierScore = (p) => {
-      const tier = (p.epa_depth || {}).disclosure_tier;
-      if (tier === "fhir_documented") return 400 + epaReadinessScore((p.epa_depth || {}).workflows);
-      if (tier === "preview_documented") return 300 + epaReadinessScore((p.epa_depth || {}).workflows);
-      if (getHubSignal(p.payer_id)) return 200;
-      if (tier === "delegated_only") return 100;
-      return 0;
-    };
-    const dir = state.epaSortDir === "asc" ? 1 : -1;
-
-    filtered.sort((a, b) => {
-      if (state.epaSortCol === "name") {
-        return dir * a.display_name.localeCompare(b.display_name);
-      }
-      if (state.epaSortCol === "posture") {
-        const diff = (postureRank[a.access_posture] ?? 0) - (postureRank[b.access_posture] ?? 0);
-        return diff !== 0 ? dir * diff : a.display_name.localeCompare(b.display_name);
-      }
-      if (state.epaSortCol === "score") {
-        const sa = Number(a.open_lantern_score) || 0;
-        const sb = Number(b.open_lantern_score) || 0;
-        return sa !== sb ? dir * (sa - sb) : a.display_name.localeCompare(b.display_name);
-      }
-      if (state.epaSortCol === "latency") {
-        const la = a.metadata_latency_ms != null ? a.metadata_latency_ms : 999999;
-        const lb = b.metadata_latency_ms != null ? b.metadata_latency_ms : 999999;
-        return dir * (la - lb) || a.display_name.localeCompare(b.display_name);
-      }
-      const ta = tierScore(a);
-      const tb = tierScore(b);
-      return ta !== tb ? dir * (ta - tb) : a.display_name.localeCompare(b.display_name);
-    });
+    filtered.sort((a, b) => comparePayers(a, b, state.epaSortCol, state.epaSortDir));
 
     const cntEl = $("#epa-result-count");
     if (cntEl) {
@@ -4741,9 +4782,8 @@
       )
       .join("");
 
-    const dt = state.data.generated_at_utc
-      ? state.data.generated_at_utc.replace("T", " ").replace("Z", " UTC")
-      : "—";
+    const snapIso = state.data.telemetry_snapshot_utc || state.data.generated_at_utc;
+    const dt = snapIso ? snapIso.replace("T", " ").replace("Z", " UTC") : "—";
     const footerMeta = $("#footer-meta");
     if (footerMeta) {
       footerMeta.innerHTML = `<strong>Open Lantern for Payers</strong> · Snapshot ${esc(dt)} · ${h.total_payers_audited} US Health Plans · ${h.total_provenance_artifacts} SHA-256 Artifacts · CC BY 4.0`;

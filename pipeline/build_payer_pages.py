@@ -884,7 +884,7 @@ def build_all(
 
     dataset_path = output_dir / "data" / "dataset.json"
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
-    gen_ts = str(dataset.get("generated_at_utc") or "")
+    gen_ts = str(dataset.get("telemetry_snapshot_utc") or dataset.get("generated_at_utc") or "")
     snapshot_date = gen_ts[:10] if len(gen_ts) >= 10 else datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     template_html = (output_dir / "index.html").read_text(encoding="utf-8")

@@ -165,3 +165,21 @@ def test_ssrf_guard_blocks_private_and_unsafe_urls_without_network() -> None:
         for bad_url in unsafe_urls:
             with pytest.raises(ValueError, match="Blocked unsafe"):
                 fetch_public_url_sync(sync_client, bad_url, allow_http=True)
+
+
+def test_snapshot_timestamp_tracks_only_live_probe_artifacts() -> None:
+    from pipeline.domain import resolve_live_telemetry_snapshot_utc
+
+    fake_manifest = [
+        {"artifact_path": "data/raw/plannet/all_payer_probes.json", "fetched_at_utc": "2026-12-14T11:45:04Z"},
+        {"artifact_path": "data/audits/portal_audit_report.json", "fetched_at_utc": "2026-12-14T11:45:52Z"},
+        {"artifact_path": "data/raw/hubs/intermediary_hubs_snapshot.json", "fetched_at_utc": "2026-12-18T09:00:00Z"},
+        {"artifact_path": "data/registry/cms_0057_payer_universe.json", "fetched_at_utc": "2026-12-18T09:05:00Z"},
+    ]
+    assert resolve_live_telemetry_snapshot_utc(fake_manifest, []) == "2026-12-14T11:45:52Z"
+
+    ds = json.loads((WEB_DATA_DIR / "dataset.json").read_text(encoding="utf-8"))
+    expected = resolve_live_telemetry_snapshot_utc(ds.get("provenance_manifest"), ds.get("payers"))
+    assert expected is not None
+    assert ds.get("telemetry_snapshot_utc") == expected
+    assert ds.get("generated_at_utc") == expected
