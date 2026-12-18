@@ -1,0 +1,283 @@
+{
+  "project": {
+    "repo_slug": "muhammadc/open-lantern-payers",
+    "canonical_base_url": "https://muhammadc.github.io/open-lantern-payers",
+    "contact_email": "info@payerlantern.org"
+  },
+  "postures": {
+    "A3": {
+      "rank": 4,
+      "label": "Open Anonymous",
+      "badge_label": "Plan-Net A3 · Open FHIR",
+      "badge_class": "badge-a3",
+      "og_color": [52, 211, 153],
+      "points": 15,
+      "desc": "Valid FHIR R4 /metadata HTTP 200 plus live unauthenticated FHIR Bundles."
+    },
+    "A2": {
+      "rank": 3,
+      "label": "Open w/ Quirk",
+      "badge_label": "Plan-Net A2 · Open w/ Quirk",
+      "badge_class": "badge-a2",
+      "og_color": [52, 211, 153],
+      "points": 10,
+      "desc": "Live unauthenticated FHIR Bundles, while /metadata returns HTTP 400/404."
+    },
+    "A1": {
+      "rank": 2,
+      "label": "Metadata Only",
+      "badge_label": "Plan-Net A1 · Metadata Only",
+      "badge_class": "badge-a1",
+      "og_color": [251, 191, 36],
+      "points": 8,
+      "desc": "Public /metadata HTTP 200, while unauthenticated resource search returns 401/404/5xx."
+    },
+    "A0": {
+      "rank": 1,
+      "label": "Portal-Gated / Unavail",
+      "badge_label": "Plan-Net A0 · Portal-Gated",
+      "badge_class": "badge-a0",
+      "og_color": [148, 163, 184],
+      "points": 0,
+      "desc": "Known Plan-Net base URL confirmed portal/auth-gated (401/403), returning 5xx, or unreachable."
+    },
+    "U": {
+      "rank": 0,
+      "label": "Not Cataloged",
+      "badge_label": "Plan-Net · Not Cataloged",
+      "badge_class": "badge-u",
+      "og_color": [148, 163, 184],
+      "points": 0,
+      "desc": "Plan-Net FHIR base URL not yet indexed by Open Lantern — submit via Correct the Record."
+    }
+  },
+  "epa_tiers": {
+    "fhir_documented": {
+      "rank": 3,
+      "label": "Public FHIR ePA Specs",
+      "og_color": [52, 211, 153]
+    },
+    "preview_documented": {
+      "rank": 2,
+      "label": "Portal FHIR ePA Preview",
+      "og_color": [251, 191, 36]
+    },
+    "hub_announced": {
+      "rank": 1,
+      "label": "Hub / EHR / Early Adopter",
+      "og_color": [96, 165, 250]
+    },
+    "delegated_only": {
+      "rank": 0,
+      "label": "Delegated UM Only",
+      "og_color": [251, 191, 36]
+    },
+    "undisclosed": {
+      "rank": 0,
+      "label": "ePA Specs Undisclosed",
+      "og_color": [148, 163, 184]
+    }
+  },
+  "operational_statuses": {
+    "verified_fhir": {
+      "label": "Verified FHIR",
+      "badge_class": "badge-a3",
+      "og_label": "Verified Plan-Net FHIR",
+      "og_color": [52, 211, 153]
+    },
+    "epa_documented": {
+      "label": "FHIR ePA Docs",
+      "badge_class": "wf-doc",
+      "og_label": "Public FHIR ePA Specs",
+      "og_color": [52, 211, 153]
+    },
+    "hub_signal": {
+      "label": "Hub / EHR Signal",
+      "badge_class": "wf-rx",
+      "og_label": "Hub / EHR / Early Adopter",
+      "og_color": [96, 165, 250]
+    },
+    "metadata_qhp": {
+      "label": "Metadata / QHP Live",
+      "badge_class": "badge-a2",
+      "og_label": "Metadata / QHP Live",
+      "og_color": [251, 191, 36]
+    },
+    "portal_gated": {
+      "label": "Portal-Gated",
+      "badge_class": "badge-a1",
+      "og_label": "Portal-Gated FHIR",
+      "og_color": [148, 163, 184]
+    },
+    "unmapped": {
+      "label": "Plan-Net API: Not Cataloged",
+      "badge_class": "badge-u",
+      "og_label": "Plan-Net Not Cataloged",
+      "og_color": [148, 163, 184]
+    },
+    "registry_only": {
+      "label": "Registry Only",
+      "badge_class": "badge-a0",
+      "og_label": "CMS-0057-F Registry Tracked",
+      "og_color": [148, 163, 184]
+    }
+  },
+  "scorecard": {
+    "rubric": [
+      {
+        "id": "epa_portal",
+        "cat": "CMS-0057-F",
+        "label": "Public Portal FHIR ePA Specs (CRD / DTR / PAS)",
+        "max_pts": 45
+      },
+      {
+        "id": "epa_external",
+        "cat": "CMS-0057-F",
+        "label": "Live Hub / EHR / Early Adopter Execution",
+        "max_pts": 35
+      },
+      {
+        "id": "fhir_live",
+        "cat": "FHIR API",
+        "label": "Live Public FHIR Baseline — Plan-Net",
+        "max_pts": 15
+      },
+      {
+        "id": "dev_smart",
+        "cat": "Dev & Auth",
+        "label": "Developer Portal Discovery",
+        "max_pts": 5
+      }
+    ],
+    "weights": {
+      "epa_workflow_keys": ["crd", "dtr", "pas_submit", "pas_updates_push"],
+      "epa_specs_by_doc_count": {
+        "4": 45,
+        "3": 38,
+        "2": 30,
+        "1": 20
+      },
+      "epa_preview_with_hub": 18,
+      "epa_preview_basic": 15,
+      "live_ehr_signal": 25,
+      "open_pa_hub": 20,
+      "cms_early_adopter": 10,
+      "hub_ehr_cap": 35,
+      "hub_ehr_pass_threshold": 25,
+      "sma_valid_capability": 15,
+      "qhp_or_http_200": 8,
+      "dedicated_portal": 5,
+      "fallback_portal": 2,
+      "tier_high": 60,
+      "tier_mid": 30
+    }
+  },
+  "sbe_states": [
+    "CA", "CO", "CT", "DC", "GA", "ID", "IL", "KY", "MA", "MD",
+    "ME", "MN", "NJ", "NM", "NV", "NY", "PA", "RI", "VA", "VT", "WA"
+  ],
+  "sbe_qhp_voluntary_label": "ACA QHP (State-Based Exchange — exempt from FFM mandate)",
+  "state_name_to_abbr": {
+    "alabama": "AL",
+    "alaska": "AK",
+    "arizona": "AZ",
+    "arkansas": "AR",
+    "california": "CA",
+    "colorado": "CO",
+    "connecticut": "CT",
+    "delaware": "DE",
+    "district of columbia": "DC",
+    "florida": "FL",
+    "georgia": "GA",
+    "hawaii": "HI",
+    "idaho": "ID",
+    "illinois": "IL",
+    "indiana": "IN",
+    "iowa": "IA",
+    "kansas": "KS",
+    "kentucky": "KY",
+    "louisiana": "LA",
+    "maine": "ME",
+    "maryland": "MD",
+    "massachusetts": "MA",
+    "michigan": "MI",
+    "minnesota": "MN",
+    "mississippi": "MS",
+    "missouri": "MO",
+    "montana": "MT",
+    "nebraska": "NE",
+    "nevada": "NV",
+    "new hampshire": "NH",
+    "new jersey": "NJ",
+    "new mexico": "NM",
+    "new york": "NY",
+    "north carolina": "NC",
+    "north dakota": "ND",
+    "ohio": "OH",
+    "oklahoma": "OK",
+    "oregon": "OR",
+    "pennsylvania": "PA",
+    "rhode island": "RI",
+    "south carolina": "SC",
+    "south dakota": "SD",
+    "tennessee": "TN",
+    "texas": "TX",
+    "utah": "UT",
+    "vermont": "VT",
+    "virginia": "VA",
+    "washington": "WA",
+    "west virginia": "WV",
+    "wisconsin": "WI",
+    "wyoming": "WY",
+    "puerto rico": "PR",
+    "guam": "GU",
+    "american samoa": "AS",
+    "u.s. virgin islands": "VI",
+    "virgin islands": "VI",
+    "northern mariana islands": "MP"
+  },
+  "delegated_um_vendors": {
+    "summary_keywords": [
+      "evicore",
+      "carelon",
+      "evolent",
+      "nia",
+      "turningpoint",
+      "cohere",
+      "optum",
+      "liberty dental",
+      "ipa"
+    ],
+    "portal_prescreen_regex": "\\b(?:evicore|carelon|evolent|aim\\s+specialty|magellan|turningpoint)\\b"
+  },
+  "correction_types": [
+    "CMS-0057-F ePA Portal / Hub Update",
+    "Updated public Plan-Net FHIR Base URL",
+    "New CMS-4208-F2 Bulk FHIR Publish URL",
+    "Authentication / Access Posture Change",
+    "Add New Health Plan to Cohort",
+    "County Testbed / NPI Reconciliation Question",
+    "Deep Audit / Public Portal URL"
+  ],
+  "default_epa_depth": {
+    "disclosure_tier": "undisclosed",
+    "disclosure_tier_label": "Undisclosed Publicly",
+    "workflows": {
+      "crd": "undisclosed",
+      "dtr": "undisclosed",
+      "pas_submit": "undisclosed",
+      "pas_updates_push": "undisclosed",
+      "portal_x12_fallback": "active_portal",
+      "pharmacy_rx_epa": "separate_pbm_ncpdp"
+    },
+    "mandated_lobs": [],
+    "exempt_lobs": [
+      "Commercial / ERISA",
+      "Rx Drugs (NCPDP SCRIPT)"
+    ],
+    "lob_scope_disclosure": "Undisclosed Publicly",
+    "specialty_procedure_disclosure": "Undisclosed Publicly",
+    "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+    "evidence_notes": "No public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly."
+  }
+}

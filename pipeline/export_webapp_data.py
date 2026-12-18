@@ -22,6 +22,7 @@ from pipeline.common import (
     utc_now_iso,
     write_artifact_with_meta,
 )
+from pipeline.domain import REPO_SLUG, build_epa_audit_summary, default_epa_depth
 
 
 def export_all() -> dict[str, Any]:
@@ -117,28 +118,7 @@ def export_all() -> dict[str, Any]:
         posture_counts[r[8]] = posture_counts.get(r[8], 0) + 1
         if r[14] is not None:
             latencies.append(r[14])
-        epa_rec = epa_by_payer.get(
-            r[0],
-            {
-                "disclosure_tier": "undisclosed",
-                "disclosure_tier_label": "Undisclosed Publicly",
-                "workflows": {
-                    "crd": "undisclosed",
-                    "dtr": "undisclosed",
-                    "pas_submit": "undisclosed",
-                    "pas_updates_push": "undisclosed",
-                    "portal_x12_fallback": "active_portal",
-                    "pharmacy_rx_epa": "separate_pbm_ncpdp",
-                },
-                "mandated_lobs": [],
-                "exempt_lobs": ["Commercial / ERISA", "Rx Drugs (NCPDP SCRIPT)"],
-                "lob_scope_disclosure": "Undisclosed Publicly",
-                "specialty_procedure_disclosure": "Undisclosed Publicly",
-                "delegated_um_carveouts": "Undisclosed in public FHIR docs",
-                "evidence_url": r[5],
-                "evidence_notes": "No public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
-            },
-        )
+        epa_rec = epa_by_payer.get(r[0]) or default_epa_depth(r[5])
         payers_data.append(
             {
                 "payer_id": r[0],
@@ -317,28 +297,11 @@ def export_all() -> dict[str, Any]:
         ).fetchall()
     ]
 
-    epa_summary = {
-        "total_payers": len(payers_data),
-        "fhir_docs_published": sum(1 for p in payers_data if p["epa_depth"]["disclosure_tier"] == "fhir_documented"),
-        "preview_coming_soon": sum(1 for p in payers_data if p["epa_depth"]["disclosure_tier"] == "preview_documented"),
-        "delegated_um_documented": sum(
-            1
-            for p in payers_data
-            if any(
-                k in p["epa_depth"].get("delegated_um_carveouts", "").lower()
-                for k in ("evicore", "carelon", "evolent", "liberty dental", "ipa")
-            )
-        ),
-        "machine_readable_cpt_disclosed": 0,
-        "lob_scope_disclosed_on_fhir": 0,
-        "undisclosed_publicly": sum(
-            1 for p in payers_data if p["epa_depth"]["disclosure_tier"] in ("undisclosed", "delegated_only")
-        ),
-    }
+    epa_summary = build_epa_audit_summary(payers_data)
 
     dataset = {
         "generated_at_utc": utc_now_iso(),
-        "repo_slug": "muhammadc/open-lantern-payers",
+        "repo_slug": REPO_SLUG,
         "regulatory_deadlines": reg_deadlines,
         "epa_audit": {
             "audit_date_utc": epa_cfg["audit_date_utc"],

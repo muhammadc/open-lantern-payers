@@ -52,7 +52,7 @@ jobs:
 
       - name: Verify data contracts before committing
         run: |
-          pytest -v tests/test_hub_and_universe.py tests/test_change_history.py
+          pytest -v tests/test_architecture_contracts.py tests/test_hub_and_universe.py tests/test_change_history.py
 
       - name: Commit updated telemetry snapshot
         run: |

@@ -16,17 +16,18 @@ import httpx
 from pipeline.common import (
     HISTORY_DIR,
     KEY_SEARCH_PARAMS,
+    MAX_HTTP_RESPONSE_BYTES,
     PLANNET_RESOURCES,
     RAW_PLANNET_DIR,
     USER_AGENT,
     PayerConfig,
-    is_safe_public_http_url,
+    fetch_public_url_async,
     load_payers,
     utc_now_iso,
     write_artifact_with_meta,
 )
 
-MAX_PROBE_RESPONSE_BYTES = 5 * 1024 * 1024
+MAX_PROBE_RESPONSE_BYTES = MAX_HTTP_RESPONSE_BYTES
 
 
 def _is_bulk_publish_op(name: str) -> bool:
@@ -187,63 +188,13 @@ def _parse_capability_xml(raw_text: str) -> dict[str, Any]:
 
 
 async def _fetch_once(client: httpx.AsyncClient, url: str, accept: str) -> dict[str, Any]:
-    t0 = time.monotonic()
-    if not is_safe_public_http_url(url, allow_http=True):
-        return {
-            "ok": False,
-            "url": url,
-            "status": None,
-            "latency_ms": 0,
-            "content_type": None,
-            "body": b"",
-            "error": "Blocked unsafe or non-public outbound URL",
-        }
-    try:
-        async with client.stream("GET", url, headers={"Accept": f"{accept}, application/json;q=0.9"}) as resp:
-            final_url = str(resp.url)
-            if not is_safe_public_http_url(final_url, allow_http=True):
-                ms = int((time.monotonic() - t0) * 1000)
-                return {
-                    "ok": False,
-                    "url": final_url,
-                    "status": None,
-                    "latency_ms": ms,
-                    "content_type": None,
-                    "body": b"",
-                    "error": "Blocked unsafe redirect target",
-                }
-            chunks: list[bytes] = []
-            total = 0
-            async for chunk in resp.aiter_bytes(chunk_size=65536):
-                if not chunk:
-                    continue
-                remaining = MAX_PROBE_RESPONSE_BYTES - total
-                if remaining <= 0:
-                    break
-                chunks.append(chunk[:remaining])
-                total += min(len(chunk), remaining)
-            body = b"".join(chunks)
-            ms = int((time.monotonic() - t0) * 1000)
-            return {
-                "ok": True,
-                "url": final_url,
-                "status": resp.status_code,
-                "latency_ms": ms,
-                "content_type": resp.headers.get("content-type", ""),
-                "body": body,
-                "error": None,
-            }
-    except Exception as exc:
-        ms = int((time.monotonic() - t0) * 1000)
-        return {
-            "ok": False,
-            "url": url,
-            "status": None,
-            "latency_ms": ms,
-            "content_type": None,
-            "body": b"",
-            "error": f"{type(exc).__name__}: {str(exc)[:160]}",
-        }
+    return await fetch_public_url_async(
+        client,
+        url,
+        accept=f"{accept}, application/json;q=0.9",
+        allow_http=True,
+        max_bytes=MAX_PROBE_RESPONSE_BYTES,
+    )
 
 
 def _strip_bom(raw: bytes) -> bytes:

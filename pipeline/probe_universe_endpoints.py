@@ -19,7 +19,7 @@ import httpx
 from pipeline.common import (
     DATA_DIR,
     USER_AGENT,
-    is_safe_public_http_url,
+    fetch_public_url_async,
     load_payers,
     sha256_bytes,
     utc_now_iso,
@@ -111,59 +111,7 @@ async def _get_safe(
     url: str,
     accept: str = "application/fhir+json, application/json;q=0.9",
 ) -> dict[str, Any]:
-    t0 = time.monotonic()
-    if not is_safe_public_http_url(url, allow_http=True):
-        return {
-            "ok": False,
-            "url": url,
-            "status": None,
-            "latency_ms": 0,
-            "body": b"",
-            "error": "Blocked unsafe or non-public outbound URL",
-        }
-    try:
-        async with client.stream("GET", url, headers={"Accept": accept}) as r:
-            final_url = str(r.url)
-            if not is_safe_public_http_url(final_url, allow_http=True):
-                ms = int((time.monotonic() - t0) * 1000)
-                return {
-                    "ok": False,
-                    "url": final_url,
-                    "status": None,
-                    "latency_ms": ms,
-                    "body": b"",
-                    "error": "Blocked unsafe redirect target",
-                }
-            max_bytes = 5 * 1024 * 1024
-            chunks: list[bytes] = []
-            total = 0
-            async for chunk in r.aiter_bytes(chunk_size=65536):
-                if not chunk:
-                    continue
-                rem = max_bytes - total
-                if rem <= 0:
-                    break
-                chunks.append(chunk[:rem])
-                total += min(len(chunk), rem)
-            ms = int((time.monotonic() - t0) * 1000)
-            return {
-                "ok": True,
-                "url": final_url,
-                "status": r.status_code,
-                "latency_ms": ms,
-                "body": b"".join(chunks),
-                "error": None,
-            }
-    except Exception as exc:
-        ms = int((time.monotonic() - t0) * 1000)
-        return {
-            "ok": False,
-            "url": url,
-            "status": None,
-            "latency_ms": ms,
-            "body": b"",
-            "error": f"{type(exc).__name__}: {str(exc)[:160]}",
-        }
+    return await fetch_public_url_async(client, url, accept=accept, allow_http=True)
 
 
 async def _probe_smart(client: httpx.AsyncClient, base_url: str | None) -> dict[str, Any]:
