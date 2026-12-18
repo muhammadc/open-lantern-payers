@@ -29,8 +29,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Pillow for OG preview cards
-        run: python -m pip install --no-cache-dir pillow
+      - name: Install Pillow & Pydantic for OG preview cards and domain schema
+        run: python -m pip install --no-cache-dir pillow pydantic
       - name: Generate per-payer share pages, OG cards, and sitemap
         run: |
           PYTHONPATH=. python -m pipeline.build_payer_pages \

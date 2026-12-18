@@ -13,12 +13,12 @@ import copy
 import functools
 import json
 import re
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, Field
 
-from pipeline.common import CONFIG_DIR
-
+CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
 DOMAIN_SCHEMA_PATH = CONFIG_DIR / "domain_schema.json"
 
 
