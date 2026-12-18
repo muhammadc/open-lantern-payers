@@ -39,6 +39,7 @@ from pipeline.domain import (
     export_client_domain_schema,
     load_external_signals,
     normalize_sbe_qhp_lobs,
+    resolve_live_telemetry_snapshot_utc,
     score_org,
 )
 
@@ -575,14 +576,15 @@ def refresh_web_dataset() -> dict[str, Any]:
     # Attach intermediary hubs, full CMS-0057-F payer universe, CSV/Parquet/JSON exports & SHA-256 manifest
     enrich_dataset_with_hubs_and_universe(ds)
 
-    # Capture Snapshot UTC timestamp AFTER all CSV/Parquet/JSON exports and provenance sidecars finish
-    # so the header/footer Snapshot UTC is always >= every artifact timestamp in the SHA-256 table.
-    prov_timestamps = [
-        p["fetched_at_utc"] for p in ds.get("provenance_manifest", []) if p.get("fetched_at_utc")
-    ]
-    now_utc = utc_now_iso()
-    ds["generated_at_utc"] = max([now_utc] + prov_timestamps)
-    ds["dataset_rebuilt_at_utc"] = ds["generated_at_utc"]
+    # Snapshot UTC strictly reflects the latest full/near-full live HTTP telemetry probe run
+    # (Plan-Net, universe FHIR/SMA/QHP, and portal audit), never code/config/registry-only rebuilds.
+    live_snap_utc = (
+        resolve_live_telemetry_snapshot_utc(ds.get("provenance_manifest"), ds.get("payers"))
+        or utc_now_iso()
+    )
+    ds["telemetry_snapshot_utc"] = live_snap_utc
+    ds["generated_at_utc"] = live_snap_utc
+    ds["dataset_rebuilt_at_utc"] = utc_now_iso()
 
     # Build/upsert longitudinal run snapshots & web/data/history.json
     from pipeline.build_change_history import build_change_history

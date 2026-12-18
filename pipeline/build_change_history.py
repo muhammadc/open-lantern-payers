@@ -125,7 +125,9 @@ def build_current_snapshot(
     portal_cache: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Extract a compact schema_version=2 snapshot from the current web/data/dataset.json."""
-    snapshot_utc = str(dataset.get("generated_at_utc") or utc_now_iso())
+    snapshot_utc = str(
+        dataset.get("telemetry_snapshot_utc") or dataset.get("generated_at_utc") or utc_now_iso()
+    )
     run_id = snapshot_utc[:10]
     portal_cache = portal_cache or {}
 

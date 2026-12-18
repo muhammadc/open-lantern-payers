@@ -318,6 +318,29 @@ def run_ui_verification() -> None:
             assert "Open Lantern Readiness Score" in page.locator("#modal-title").inner_text()
             page.click("#modal-close")
 
+            # Test sortable columns on state-level table (Health Plan name, Portal ePA, Score)
+            page.click("#state-results-table [data-state-sort-col='name']")
+            page.wait_for_timeout(80)
+            names_asc = [t.strip() for t in page.locator("#state-results-tbody .payer-name-cell").all_inner_texts()]
+            assert names_asc == sorted(names_asc, key=lambda s: s.lower()), f"State table name asc sort failed: {names_asc}"
+            page.click("#state-results-table [data-state-sort-col='name']")
+            page.wait_for_timeout(80)
+            names_desc = [t.strip() for t in page.locator("#state-results-tbody .payer-name-cell").all_inner_texts()]
+            assert names_desc == sorted(names_desc, key=lambda s: s.lower(), reverse=True), f"State table name desc sort failed: {names_desc}"
+
+            page.click("#state-results-table [data-state-sort-col='score']")
+            page.wait_for_timeout(80)
+            scores_desc = [int(t.split("/")[0].strip()) for t in page.locator("#state-results-tbody .score-num").all_inner_texts()]
+            assert scores_desc == sorted(scores_desc, reverse=True), f"State table score desc sort failed: {scores_desc}"
+            page.click("#state-results-table [data-state-sort-col='score']")
+            page.wait_for_timeout(80)
+            scores_asc = [int(t.split("/")[0].strip()) for t in page.locator("#state-results-tbody .score-num").all_inner_texts()]
+            assert scores_asc == sorted(scores_asc), f"State table score asc sort failed: {scores_asc}"
+
+            page.click("#state-results-table [data-state-sort-col='epa']")
+            page.wait_for_timeout(80)
+            assert page.locator("#state-results-table [data-state-sort-col='epa']").evaluate("el => el.classList.contains('is-sorted')")
+
             # Test typeahead search opens editorial dossier on Enter
             page.fill("#find-payer-input", "Premera")
             page.wait_for_selector("#find-payer-dropdown:not([hidden]) [data-ta-payer]")
