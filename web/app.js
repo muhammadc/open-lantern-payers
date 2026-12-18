@@ -1184,29 +1184,64 @@
     return `<span class="wf-badge wf-none">Undisclosed</span>`;
   }
 
+  const FALLBACK_OPERATIONAL_STATUSES = {
+    verified_fhir: { label: "Verified FHIR", badge_class: "badge-a3" },
+    epa_documented: { label: "FHIR ePA Docs", badge_class: "wf-doc" },
+    hub_signal: { label: "Hub / EHR Signal", badge_class: "wf-rx" },
+    metadata_qhp: { label: "Metadata / QHP Live", badge_class: "badge-a2" },
+    portal_gated: { label: "Portal-Gated", badge_class: "badge-a1" },
+    unmapped: { label: "Plan-Net API: Not Cataloged", badge_class: "badge-u" },
+    registry_only: { label: "Registry Only", badge_class: "badge-a0" },
+  };
+
+  const FALLBACK_SCORE_WEIGHTS = {
+    epa_workflow_keys: ["crd", "dtr", "pas_submit", "pas_updates_push"],
+    epa_specs_by_doc_count: { "4": 45, "3": 38, "2": 30, "1": 20 },
+    epa_preview_with_hub: 18,
+    epa_preview_basic: 15,
+    live_ehr_signal: 25,
+    open_pa_hub: 20,
+    cms_early_adopter: 10,
+    hub_ehr_cap: 35,
+    sma_valid_capability: 15,
+    qhp_or_http_200: 8,
+    dedicated_portal: 5,
+    fallback_portal: 2,
+    tier_high: 60,
+    tier_mid: 30,
+  };
+
+  function getOperationalStatusMap() {
+    return (
+      (state.data && state.data.domain_schema && state.data.domain_schema.operational_statuses) ||
+      FALLBACK_OPERATIONAL_STATUSES
+    );
+  }
+
+  function getScoreWeights() {
+    return (
+      (state.data && state.data.domain_schema && state.data.domain_schema.score_weights) ||
+      FALLBACK_SCORE_WEIGHTS
+    );
+  }
+
   function statusBadgeHtml(status) {
-    const map = {
-      verified_fhir: ["Verified FHIR", "badge-a3"],
-      epa_documented: ["FHIR ePA Docs", "wf-doc"],
-      hub_signal: ["Hub / EHR Signal", "wf-rx"],
-      metadata_qhp: ["Metadata / QHP Live", "badge-a2"],
-      portal_gated: ["Portal-Gated", "badge-a1"],
-      unmapped: ["Plan-Net API: Not Cataloged", "badge-u"],
-      registry_only: ["Registry Only", "badge-a0"],
-    };
-    const [lbl, cls] = map[status] || ["Registry Only", "badge-a0"];
-    return `<span class="badge ${cls}">${esc(lbl)}</span>`;
+    const map = getOperationalStatusMap();
+    const spec = map[status] || map.registry_only || FALLBACK_OPERATIONAL_STATUSES.registry_only;
+    return `<span class="badge ${esc(spec.badge_class)}">${esc(spec.label)}</span>`;
   }
 
   function scoreBadgeHtml(score) {
     const s = Math.max(0, Math.min(100, Number(score) || 0));
-    const cls = s >= 60 ? "badge-a3" : s >= 30 ? "wf-rx" : s > 0 ? "badge-a2" : "badge-a0";
+    const w = getScoreWeights();
+    const cls = s >= w.tier_high ? "badge-a3" : s >= w.tier_mid ? "wf-rx" : s > 0 ? "badge-a2" : "badge-a0";
     return `<span class="badge ${cls}" title="Open Lantern Readiness Score: ${s}/100">${s}/100</span>`;
   }
 
   function scoreCellHtml(score) {
     const s = Math.max(0, Math.min(100, Number(score) || 0));
-    const tierCls = s >= 60 ? "tier-high" : s >= 30 ? "tier-mid" : s > 0 ? "tier-low" : "tier-zero";
+    const w = getScoreWeights();
+    const tierCls = s >= w.tier_high ? "tier-high" : s >= w.tier_mid ? "tier-mid" : s > 0 ? "tier-low" : "tier-zero";
     return `
       <span class="score-cell" title="Open Lantern 100-point Readiness Score: ${s}/100">
         <span class="score-num">${s}<span style="color:var(--ink-tertiary);font-weight:400">/100</span></span>
@@ -1215,6 +1250,8 @@
   }
 
   function computeScoreBreakdown(deep = null, org = null) {
+    const w = getScoreWeights();
+    const postureSpecs = (state.data && state.data.domain_schema && state.data.domain_schema.postures) || {};
     const rubric = (state.data && state.data.scorecard_rubric) || [
       { id: "epa_portal", cat: "CMS-0057-F", label: "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", max_pts: 45 },
       { id: "epa_external", cat: "CMS-0057-F", label: "Live Hub / EHR / Early Adopter Execution", max_pts: 35 },
@@ -1227,19 +1264,20 @@
     const epaDepth = deep && deep.epa_depth ? deep.epa_depth : null;
     const epaTier = epaDepth ? epaDepth.disclosure_tier : null;
     const wf = (epaDepth && epaDepth.workflows) || {};
-    const wfKeys = ["crd", "dtr", "pas_submit", "pas_updates_push"];
+    const wfKeys = w.epa_workflow_keys || ["crd", "dtr", "pas_submit", "pas_updates_push"];
     const docCount = wfKeys.filter((k) => wf[k] === "documented_ig").length;
     const hasPreviewHub = wfKeys.some((k) => wf[k] === "preview_hub");
     let pts1 = 0;
     let reason1 = "No public CRD / DTR / PAS specs found on developer portal.";
     if (epaTier === "fhir_documented" || docCount > 0) {
-      pts1 = docCount >= 4 ? 45 : docCount === 3 ? 38 : docCount === 2 ? 30 : 20;
+      const cappedDocs = String(Math.min(4, Math.max(1, docCount)));
+      pts1 = Number((w.epa_specs_by_doc_count && w.epa_specs_by_doc_count[cappedDocs]) || 20);
       reason1 =
         docCount >= 4
           ? "Public developer portal documents all 4 FHIR ePA workflows (CRD, DTR, PAS Submit, PAS Push/Inquire)."
           : `Public developer portal documents ${docCount}/4 FHIR ePA workflows (proportional credit).`;
     } else if (epaTier === "preview_documented") {
-      pts1 = hasPreviewHub ? 18 : 15;
+      pts1 = hasPreviewHub ? w.epa_preview_with_hub : w.epa_preview_basic;
       reason1 = hasPreviewHub
         ? "Public developer portal publishes interactive / preview hub FHIR ePA docs."
         : "Public developer portal publishes coming-soon ePA docs.";
@@ -1247,7 +1285,7 @@
     if (deep && deep.score_epa_specs != null) pts1 = Number(deep.score_epa_specs);
     else if (org && org.s_epa != null) pts1 = Number(org.s_epa);
 
-    // 2. Live Hub / EHR / Early Adopter Execution (35 pts, additive & capped at 35)
+    // 2. Live Hub / EHR / Early Adopter Execution (additive & capped at hub_ehr_cap)
     let liveEhr = null;
     let avPa = false;
     let oxPa = false;
@@ -1269,24 +1307,24 @@
     let pts2 = 0;
     const parts2 = [];
     if (liveEhr) {
-      pts2 += 25;
-      parts2.push(`Live EHR rollout (${liveEhr}, +25)`);
+      pts2 += w.live_ehr_signal;
+      parts2.push(`Live EHR rollout (${liveEhr}, +${w.live_ehr_signal})`);
     }
     if (avPa || oxPa) {
-      pts2 += 20;
+      pts2 += w.open_pa_hub;
       const hubNames = [avPa ? "Availity" : null, oxPa ? "OnyxOS / Safhir" : null].filter(Boolean).join(" & ");
-      parts2.push(`Open PA Hub (${hubNames}, +20)`);
+      parts2.push(`Open PA Hub (${hubNames}, +${w.open_pa_hub})`);
     }
     if (ea) {
-      pts2 += 10;
-      parts2.push("CMS Early Adopter (+10)");
+      pts2 += w.cms_early_adopter;
+      parts2.push(`CMS Early Adopter (+${w.cms_early_adopter})`);
     }
     const rawPts2 = pts2;
-    pts2 = Math.min(35, pts2);
+    pts2 = Math.min(w.hub_ehr_cap, pts2);
     if (deep && deep.score_hub_ehr != null) pts2 = Number(deep.score_hub_ehr);
     else if (org && org.s_hub != null) pts2 = Number(org.s_hub);
     const reason2 = parts2.length
-      ? `${parts2.join(" · ")}${rawPts2 > 35 ? " — capped at 35 pts" : ""}.`
+      ? `${parts2.join(" · ")}${rawPts2 > w.hub_ehr_cap ? ` — capped at ${w.hub_ehr_cap} pts` : ""}.`
       : "No live EHR rollout, open PA hub listing, or CMS Early Adopter signal (non-PA P2P-only hub listings = 0 pts).";
 
     // 3. Live Public FHIR Baseline — Plan-Net (15 pts)
@@ -1301,20 +1339,20 @@
         : "No verified unauthenticated public FHIR baseline endpoint.";
     if (deep) {
       if (posture === "A3") {
-        pts3 = 15;
+        pts3 = (postureSpecs.A3 && postureSpecs.A3.points) ?? 15;
         reason3 = "Live FHIR R4 /metadata and open unauthenticated Plan-Net search verified (A3).";
       } else if (posture === "A2") {
-        pts3 = 10;
+        pts3 = (postureSpecs.A2 && postureSpecs.A2.points) ?? 10;
         reason3 = "Live unauthenticated FHIR search Bundles returned HTTP 200 with a /metadata quirk (A2).";
       } else if (posture === "A1") {
-        pts3 = 8;
+        pts3 = (postureSpecs.A1 && postureSpecs.A1.points) ?? 8;
         reason3 = "Public /metadata HTTP 200 without open unauthenticated search (A1).";
       }
     } else if (c3 === "P") {
-      pts3 = 15;
+      pts3 = w.sma_valid_capability;
       reason3 = "Live FHIR R4 CapabilityStatement verified via CMS SMA directory.";
     } else if (c3 === "H") {
-      pts3 = 8;
+      pts3 = w.qhp_or_http_200;
       reason3 = "Public /metadata or QHP machine-readable JSON returned HTTP 200.";
     }
     if (deep && deep.score_fhir_baseline != null) pts3 = Number(deep.score_fhir_baseline);
@@ -1327,10 +1365,10 @@
     let pts4 = 0;
     let reason4 = "No public developer portal, FHIR registration URL, or agency/QHP URL found.";
     if (c4 === "P") {
-      pts4 = 5;
+      pts4 = w.dedicated_portal;
       reason4 = `Verified public developer portal or FHIR API registration URL discovered.${smartNote}`;
     } else if (c4 === "H") {
-      pts4 = 2;
+      pts4 = w.fallback_portal;
       reason4 = `General agency homepage or QHP machine-readable index URL discovered (no dedicated developer portal).${smartNote}`;
     }
     if (deep && deep.score_dev_portal != null) pts4 = Number(deep.score_dev_portal);
@@ -3826,15 +3864,10 @@
   /* View 2B: Full CMS-0057-F Regulated US Payer Universe */
   function openRegistryOrgModal(org) {
     if (!org) return;
-    const slug = (state.data && state.data.repo_slug) || "muhammadc/open-lantern-payers";
-    const params = new URLSearchParams({
-      template: "correct-the-record.yml",
-      labels: "correct-the-record,triage",
-      title: `[Deep Audit / Endpoint]: ${org.name}`,
-      payer_or_npi: org.id,
+    const issueUrl = buildCorrectRecordUrl(org, {
+      correction_type: "Deep Audit / Public Portal URL",
       details: `CMS-0057-F Universe Org: ${org.name} (Rank #${org.r})\nPrograms: ${(org.progs || []).join(", ")}\nRegulated MA + Medicaid MCO lives: ${fmtInt(org.enr)}\n\nPlease share the payer's public Plan-Net or CMS-0057-F developer portal URL:`,
     });
-    const issueUrl = `https://github.com/${slug}/issues/new?${params.toString()}`;
     const avApis = [];
     if (org.av_pa) avApis.push("Prior Auth");
     if (org.av_prv) avApis.push("Provider Access");
@@ -4393,6 +4426,21 @@
     const fallbackUrl = buildCorrectRecordUrl(target);
     const subject = prefillName ? esc(prefillName) : "any health plan or NPI record";
 
+    const correctionTypes =
+      (state.data && state.data.domain_schema && state.data.domain_schema.correction_types) ||
+      (state.config && state.config.correctionTypes) || [
+        "CMS-0057-F ePA Portal / Hub Update",
+        "Updated public Plan-Net FHIR Base URL",
+        "New CMS-4208-F2 Bulk FHIR Publish URL",
+        "Authentication / Access Posture Change",
+        "Add New Health Plan to Cohort",
+        "County Testbed / NPI Reconciliation Question",
+        "Deep Audit / Public Portal URL",
+      ];
+    const correctionTypeOptionsHtml = correctionTypes
+      .map((ct) => `<option value="${esc(ct)}">${esc(ct)}</option>`)
+      .join("");
+
     openModal(
       "Correct the Record — Telemetry Triage",
       `
@@ -4407,12 +4455,7 @@
           <div class="ctr-field">
             <label class="ctr-label" for="ctr-type">Type of Update / Correction</label>
             <select id="ctr-type" class="input-select" required>
-              <option value="CMS-0057-F ePA Portal / Hub Update">CMS-0057-F ePA Portal / Hub Update</option>
-              <option value="Updated public Plan-Net FHIR Base URL">Updated public Plan-Net FHIR Base URL</option>
-              <option value="New CMS-4208-F2 Bulk FHIR Publish URL">New CMS-4208-F2 Bulk FHIR Publish URL</option>
-              <option value="Authentication / Access Posture Change">Authentication / Access Posture Change</option>
-              <option value="Add New Health Plan to Cohort">Add New Health Plan to Cohort</option>
-              <option value="County Testbed / NPI Reconciliation Question">County Testbed / NPI Reconciliation Question</option>
+              ${correctionTypeOptionsHtml}
             </select>
           </div>
           <div class="ctr-field">
@@ -5346,19 +5389,11 @@
       const uniSumObj = (state.data.universe_summary && state.data.universe_summary.summary) || {};
       const statusCounts = uniSumObj.status_counts;
       if (uniStatusSel && statusCounts) {
-        const labels = {
-          verified_fhir: "Verified FHIR",
-          epa_documented: "FHIR ePA Docs",
-          hub_signal: "Hub / EHR Signal",
-          metadata_qhp: "Metadata / QHP Live",
-          portal_gated: "Portal-Gated",
-          unmapped: "Plan-Net API: Not Cataloged",
-          registry_only: "Registry Only",
-        };
+        const statusMap = getOperationalStatusMap();
         uniStatusSel.innerHTML =
           `<option value="ALL">All Statuses (${(state.data.payer_universe || []).length})</option>` +
-          Object.entries(labels)
-            .map(([k, lbl]) => `<option value="${k}">${lbl} (${statusCounts[k] || 0})</option>`)
+          Object.entries(statusMap)
+            .map(([k, spec]) => `<option value="${esc(k)}">${esc(spec.label)} (${statusCounts[k] || 0})</option>`)
             .join("");
       }
 

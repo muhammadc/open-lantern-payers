@@ -28,9 +28,15 @@ from urllib.parse import urlparse
 
 from PIL import Image, ImageDraw, ImageFont
 
+from pipeline.domain import (
+    DEFAULT_BASE_URL,
+    disclosure_badge_spec,
+    plannet_badge_spec,
+    status_badge_spec,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_WEB_DIR = ROOT / "web"
-DEFAULT_BASE_URL = "https://muhammadc.github.io/open-lantern-payers"
 
 CARD_W = 1200
 CARD_H = 630
@@ -179,46 +185,15 @@ def _extract_hub_labels_org(u: dict[str, Any]) -> list[str]:
 
 
 def _plannet_badge(posture: str | None) -> tuple[str, tuple[int, int, int]]:
-    code = (posture or "U").upper()
-    if code == "A3":
-        return "Plan-Net A3 · Open FHIR", EMERALD
-    if code == "A2":
-        return "Plan-Net A2 · Open w/ Quirk", EMERALD
-    if code == "A1":
-        return "Plan-Net A1 · Metadata Only", AMBER
-    if code == "A0":
-        return "Plan-Net A0 · Portal-Gated", TEXT_MUTED
-    return "Plan-Net · Not Cataloged", TEXT_MUTED
+    return plannet_badge_spec(posture)
 
 
 def _disclosure_badge(tier: str | None, hub_labels: list[str]) -> tuple[str, tuple[int, int, int]]:
-    t = (tier or "undisclosed").lower()
-    if t == "fhir_documented":
-        return "Public FHIR ePA Specs", EMERALD
-    if t == "preview_documented":
-        return "Portal FHIR ePA Preview", AMBER
-    if hub_labels:
-        return "Hub / EHR / Early Adopter", BLUE_ACCENT
-    if t == "delegated_only":
-        return "Delegated UM Only", AMBER
-    return "ePA Specs Undisclosed", TEXT_MUTED
+    return disclosure_badge_spec(tier, hub_labels)
 
 
 def _status_badge_org(u: dict[str, Any], hub_labels: list[str]) -> tuple[str, tuple[int, int, int]]:
-    st = (u.get("status") or "registry_only").lower()
-    if st == "epa_documented":
-        return "Public FHIR ePA Specs", EMERALD
-    if st == "verified_fhir":
-        return "Verified Plan-Net FHIR", EMERALD
-    if st == "hub_signal" or hub_labels:
-        return "Hub / EHR / Early Adopter", BLUE_ACCENT
-    if st == "metadata_qhp":
-        return "Metadata / QHP Live", AMBER
-    if st == "portal_gated":
-        return "Portal-Gated FHIR", TEXT_MUTED
-    if st == "unmapped":
-        return "Plan-Net Not Cataloged", TEXT_MUTED
-    return "CMS-0057-F Registry Tracked", TEXT_MUTED
+    return status_badge_spec(u.get("status"), hub_labels)
 
 
 def build_payer_record(

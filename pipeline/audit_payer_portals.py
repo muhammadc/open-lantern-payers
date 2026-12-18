@@ -31,6 +31,7 @@ from bs4 import BeautifulSoup
 from pipeline.common import (
     AUDITS_DIR,
     USER_AGENT,
+    fetch_public_url_async,
     load_payers,
     sha256_bytes,
     utc_now_iso,
@@ -44,6 +45,8 @@ GEMINI_ENDPOINT = (
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
 )
 
+from pipeline.domain import DELEGATED_UM_PRESCREEN_REGEX
+
 EPA_KEYWORD_PATTERNS: dict[str, re.Pattern[str]] = {
     "cms_0057": re.compile(r"\bCMS[- ]?0057(?:-?F)?\b", re.I),
     "prior_auth_api": re.compile(r"prior\s+authori[sz]ation\s+(?:api|fhir|support|interoperability)", re.I),
@@ -56,7 +59,7 @@ EPA_KEYWORD_PATTERNS: dict[str, re.Pattern[str]] = {
     "availity": re.compile(r"\bavaility\b", re.I),
     "optum": re.compile(r"\boptum(?:\s+real|\s+flex)?\b", re.I),
     "cohere": re.compile(r"\bcohere\s+health\b", re.I),
-    "delegated_um": re.compile(r"\b(?:evicore|carelon|evolent|aim\s+specialty|magellan|turningpoint)\b", re.I),
+    "delegated_um": re.compile(DELEGATED_UM_PRESCREEN_REGEX, re.I),
     "fhir_vendors": re.compile(r"\b(?:1uphealth|onyx|intersystems|smile\s+digital|redox|edifecs|health\s*gorilla)\b", re.I),
 }
 
@@ -156,69 +159,19 @@ async def audit_single_portal(
     use_gemini: bool = False,
     force: bool = False,
 ) -> dict[str, Any]:
-    t0 = time.monotonic()
-    try:
-        resp = await client.get(portal_url)
-        ms = int((time.monotonic() - t0) * 1000)
-        status = resp.status_code
-        title, text = _extract_visible_text(resp.content)
-        content_hash = sha256_bytes(text.encode("utf-8"))
-        prev = cache.get(payer_id) or {}
-        changed = force or (prev.get("text_sha256") != content_hash)
-
-        if not changed and prev.get("prescreen"):
-            prescreen = prev["prescreen"]
-            gemini_result = prev.get("gemini_extraction")
-            if use_gemini and status == 200 and prescreen.get("epa_signal_detected") and gemini_result is None:
-                gemini_result = await _extract_with_gemini(client, display_name, portal_url, text)
-                cache_status = "cached_text_gemini_extracted"
-            else:
-                cache_status = "unchanged_cached"
-        else:
-            prescreen = deterministic_prescreen(text) if status == 200 else {
-                "epa_signal_detected": False,
-                "matched_categories": [],
-                "snippets": {},
-            }
-            gemini_result = None
-            if use_gemini and status == 200 and prescreen["epa_signal_detected"]:
-                gemini_result = await _extract_with_gemini(client, display_name, portal_url, text)
-            cache_status = "fetched_and_scanned" if status == 200 else f"http_{status}"
-
-        rec = {
-            "payer_id": payer_id,
-            "display_name": display_name,
-            "developer_portal_url": portal_url,
-            "final_url": str(resp.url),
-            "http_status": status,
-            "latency_ms": ms,
-            "page_title": title,
-            "visible_text_chars": len(text),
-            "text_sha256": content_hash,
-            "content_changed": changed,
-            "cache_status": cache_status,
-            "epa_signal_detected": prescreen["epa_signal_detected"],
-            "matched_categories": prescreen["matched_categories"],
-            "snippets": prescreen["snippets"],
-            "gemini_extraction": gemini_result,
-            "audited_at_utc": utc_now_iso(),
-            "error": None,
-        }
-        if status == 200:
-            cache[payer_id] = {
-                "text_sha256": content_hash,
-                "audited_at_utc": rec["audited_at_utc"],
-                "prescreen": prescreen,
-                "gemini_extraction": gemini_result,
-            }
-        return rec
-    except Exception as exc:
-        ms = int((time.monotonic() - t0) * 1000)
+    res = await fetch_public_url_async(
+        client,
+        portal_url,
+        accept="text/html,application/xhtml+xml,application/json;q=0.9",
+        allow_http=True,
+    )
+    ms = int(res.get("latency_ms") or 0)
+    if not res["ok"]:
         return {
             "payer_id": payer_id,
             "display_name": display_name,
             "developer_portal_url": portal_url,
-            "final_url": portal_url,
+            "final_url": res.get("url") or portal_url,
             "http_status": None,
             "latency_ms": ms,
             "page_title": "",
@@ -231,8 +184,61 @@ async def audit_single_portal(
             "snippets": {},
             "gemini_extraction": None,
             "audited_at_utc": utc_now_iso(),
-            "error": f"{type(exc).__name__}: {str(exc)[:180]}",
+            "error": res.get("error"),
         }
+
+    status = res["status"]
+    title, text = _extract_visible_text(res["body"])
+    content_hash = sha256_bytes(text.encode("utf-8"))
+    prev = cache.get(payer_id) or {}
+    changed = force or (prev.get("text_sha256") != content_hash)
+
+    if not changed and prev.get("prescreen"):
+        prescreen = prev["prescreen"]
+        gemini_result = prev.get("gemini_extraction")
+        if use_gemini and status == 200 and prescreen.get("epa_signal_detected") and gemini_result is None:
+            gemini_result = await _extract_with_gemini(client, display_name, portal_url, text)
+            cache_status = "cached_text_gemini_extracted"
+        else:
+            cache_status = "unchanged_cached"
+    else:
+        prescreen = deterministic_prescreen(text) if status == 200 else {
+            "epa_signal_detected": False,
+            "matched_categories": [],
+            "snippets": {},
+        }
+        gemini_result = None
+        if use_gemini and status == 200 and prescreen["epa_signal_detected"]:
+            gemini_result = await _extract_with_gemini(client, display_name, portal_url, text)
+        cache_status = "fetched_and_scanned" if status == 200 else f"http_{status}"
+
+    rec = {
+        "payer_id": payer_id,
+        "display_name": display_name,
+        "developer_portal_url": portal_url,
+        "final_url": str(res["url"]),
+        "http_status": status,
+        "latency_ms": ms,
+        "page_title": title,
+        "visible_text_chars": len(text),
+        "text_sha256": content_hash,
+        "content_changed": changed,
+        "cache_status": cache_status,
+        "epa_signal_detected": prescreen["epa_signal_detected"],
+        "matched_categories": prescreen["matched_categories"],
+        "snippets": prescreen["snippets"],
+        "gemini_extraction": gemini_result,
+        "audited_at_utc": utc_now_iso(),
+        "error": None,
+    }
+    if status == 200:
+        cache[payer_id] = {
+            "text_sha256": content_hash,
+            "audited_at_utc": rec["audited_at_utc"],
+            "prescreen": prescreen,
+            "gemini_extraction": gemini_result,
+        }
+    return rec
 
 
 async def run_portal_audit(

@@ -29,257 +29,28 @@ from pipeline.common import (
     write_artifact_with_meta,
 )
 
+from pipeline.domain import (
+    POSTURE_RANK,
+    SBE_QHP_VOLUNTARY_LABEL,
+    SBE_STATES,
+    SCORECARD_RUBRIC,
+    build_epa_audit_summary,
+    default_epa_depth,
+    export_client_domain_schema,
+    load_external_signals,
+    normalize_sbe_qhp_lobs,
+    score_org,
+)
+
 HUBS_SNAPSHOT_PATH = DATA_DIR / "raw" / "hubs" / "intermediary_hubs_snapshot.json"
 UNIVERSE_JSON_PATH = DATA_DIR / "registry" / "cms_0057_payer_universe.json"
 UNIVERSE_PROBES_PATH = DATA_DIR / "raw" / "universe_probes" / "universe_fhir_probes.json"
 WEB_EXPORTS_DIR = WEB_DATA_DIR / "exports"
 UNIVERSE_PARQUET_WEB_PATH = WEB_EXPORTS_DIR / "cms_0057_payer_universe.parquet"
 
-SCORECARD_RUBRIC = [
-    {"id": "epa_portal", "cat": "CMS-0057-F", "label": "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", "max_pts": 45},
-    {"id": "epa_external", "cat": "CMS-0057-F", "label": "Live Hub / EHR / Early Adopter Execution", "max_pts": 35},
-    {"id": "fhir_live", "cat": "FHIR API", "label": "Live Public FHIR Baseline — Plan-Net", "max_pts": 15},
-    {"id": "dev_smart", "cat": "Dev & Auth", "label": "Developer Portal Discovery", "max_pts": 5},
-]
-
-# CMS-0057-F QHP mandates apply only to FFM (HealthCare.gov) states, not State-Based Exchanges (SBEs).
-SBE_STATES: frozenset[str] = frozenset(
-    {
-        "CA", "CO", "CT", "DC", "GA", "ID", "IL", "KY", "MA", "MD",
-        "ME", "MN", "NJ", "NM", "NV", "NY", "PA", "RI", "VA", "VT", "WA",
-    }
-)
-
-SBE_QHP_VOLUNTARY_LABEL = "ACA QHP (State-Based Exchange — exempt from FFM mandate)"
-
-
-def _normalize_sbe_qhp_lobs(epa_depth: dict[str, Any], states: list[str] | None = None) -> dict[str, Any]:
-    """Ensure SBE-only payers (and SBE-state-tagged LOBs) do not list ACA/FFM QHP under CMS-0057-F Mandated LOBs.
-
-    When QHP is documented on FHIR for an SBE-only payer, expose it under voluntary_sbe_lobs instead.
-    """
-    epa = dict(epa_depth)
-    eff_states = [str(s).upper() for s in (epa.get("states") or states or []) if s]
-    is_sbe_only = bool(eff_states) and all(s in SBE_STATES for s in eff_states)
-    voluntary_sbe_lobs = list(epa.get("voluntary_sbe_lobs") or [])
-    mandated_lobs = list(epa.get("mandated_lobs") or [])
-
-    if is_sbe_only:
-        filtered_mandated = [
-            lob for lob in mandated_lobs if not any(k in lob.lower() for k in ("qhp", "ffm", "ffe"))
-        ]
-        lob_disc = str(epa.get("lob_scope_disclosure") or "").lower()
-        qhp_documented_on_fhir = ("qhp" in lob_disc or "exchange" in lob_disc) and ("undisclosed" not in lob_disc)
-        if qhp_documented_on_fhir and SBE_QHP_VOLUNTARY_LABEL not in voluntary_sbe_lobs:
-            voluntary_sbe_lobs.append(SBE_QHP_VOLUNTARY_LABEL)
-        epa["mandated_lobs"] = filtered_mandated
-    else:
-        # Also guard against explicit SBE-state-tagged FFM QHP labels on multi-state payers (e.g. "FFM QHP (PA)")
-        cleaned_mandated = []
-        for lob in mandated_lobs:
-            low = lob.lower()
-            m_st = re.search(r"\(([A-Z]{2})\)", lob)
-            if m_st and m_st.group(1) in SBE_STATES and any(k in low for k in ("qhp", "ffm", "ffe")):
-                continue
-            cleaned_mandated.append(lob)
-        epa["mandated_lobs"] = cleaned_mandated
-
-    epa["voluntary_sbe_lobs"] = voluntary_sbe_lobs
-    epa["is_sbe_only"] = is_sbe_only
-    return epa
-
-
-def _score_org(
-    o: dict[str, Any],
-    deep: dict[str, Any] | None,
-    probe: dict[str, Any] | None,
-) -> dict[str, Any]:
-    """Compute transparent, deterministic 0-100 Open Lantern Readiness Score (80/20 CMS-0057-F / Baseline).
-
-    Sub-scores (sum = open_lantern_score, 0-100):
-      1. score_epa_specs (45 pts): Public Portal FHIR ePA Specs (4/4=45, 3/4=38, 2/4=30, 1/4=20, preview=15-18, else 0)
-      2. score_hub_ehr (35 pts): Live EHR (+25) + Open PA Hub (+20) + CMS Early Adopter (+10), capped at 35
-      3. score_fhir_baseline (15 pts): Plan-Net A3=15, A2=10, A1=8, A0/U=0 (or SMA valid cap=15, QHP/200=8)
-      4. score_dev_portal (5 pts): Verified public developer portal URL=5 (fallback agency/QHP=2); SMART=0 unscored.
-    """
-    checks: list[str] = []  # 'P' (pass), 'H' (partial/half), 'U' (undisclosed/fail)
-
-    # Derive live telemetry fields from deep Plan-Net probe or universe SMA/QHP probe
-    fhir_ver = (deep.get("fhir_version") if deep else None) or (probe.get("fhir_version") if probe else None)
-    plannet_res = int(
-        (deep.get("plannet_resources_declared") or 0)
-        if deep
-        else (probe.get("plannet_resources_declared") or 0)
-        if probe
-        else 0
-    )
-    latency_ms = (
-        deep.get("metadata_latency_ms")
-        if (deep and deep.get("metadata_latency_ms") is not None)
-        else probe.get("metadata_latency_ms")
-        if (probe and probe.get("metadata_latency_ms") is not None)
-        else probe.get("qhp_latency_ms")
-        if (probe and probe.get("qhp_latency_ms") is not None)
-        else None
-    )
-    http_status = (
-        deep.get("metadata_http_status")
-        if (deep and deep.get("metadata_http_status") is not None)
-        else probe.get("metadata_http_status")
-        if (probe and probe.get("metadata_http_status") is not None)
-        else probe.get("qhp_http_status")
-        if (probe and probe.get("qhp_http_status") is not None)
-        else None
-    )
-    sw_name = (deep.get("software_name") if deep else None) or (probe.get("software_name") if probe else None)
-    # SMART-on-FHIR discovery is retained as unscored telemetry (0 pts in open_lantern_score)
-    smart_valid = bool(probe and probe.get("smart_valid"))
-    sma_smart_valid = bool(probe and probe.get("probe_kind") == "cms_sma_medicaid" and probe.get("smart_valid"))
-    qhp_valid = bool(probe and probe.get("qhp_valid_json"))
-    posture = deep.get("access_posture") if deep else None
-    if deep is not None and not deep.get("plannet_base_url") and posture in ("A0", None, ""):
-        posture = "U"
-    dedicated_portal_url = (
-        (deep.get("developer_portal_url") if deep else None)
-        or o.get("sma_registration_url")
-    )
-    fallback_portal_url = (
-        o.get("agency_url")
-        or ((o.get("qhp_mr_urls") or [None])[0])
-    )
-    portal_url = dedicated_portal_url or fallback_portal_url
-
-    # 1. score_epa_specs (45 pts): Public Portal FHIR ePA Specs (CRD / DTR / PAS)
-    epa_depth = (deep.get("epa_depth") or {}) if deep else {}
-    epa_tier = epa_depth.get("disclosure_tier")
-    wf = epa_depth.get("workflows") or {}
-    wf_vals = [wf.get(k) for k in ("crd", "dtr", "pas_submit", "pas_updates_push")]
-    doc_count = sum(1 for v in wf_vals if v == "documented_ig")
-    has_preview_hub = any(v == "preview_hub" for v in wf_vals)
-
-    if epa_tier == "fhir_documented" or doc_count > 0:
-        if doc_count >= 4:
-            score_epa_specs = 45
-            checks.append("P")
-        elif doc_count == 3:
-            score_epa_specs = 38
-            checks.append("H")
-        elif doc_count == 2:
-            score_epa_specs = 30
-            checks.append("H")
-        else:
-            score_epa_specs = 20
-            checks.append("H")
-    elif epa_tier == "preview_documented":
-        score_epa_specs = 18 if has_preview_hub else 15
-        checks.append("H")
-    else:
-        score_epa_specs = 0
-        checks.append("U")
-
-    # 2. score_hub_ehr (35 pts): Live Hub / EHR / Early Adopter Execution
-    # Non-PA P2P-only / Provider Access-only hub listings earn 0 pts for ePA.
-    hub_ehr_raw = 0
-    if o.get("live_ehr_signal"):
-        hub_ehr_raw += 25
-    if o.get("availity_prior_auth") or o.get("onyx_prior_auth"):
-        hub_ehr_raw += 20
-    if o.get("cms_early_adopter"):
-        hub_ehr_raw += 10
-    score_hub_ehr = min(35, hub_ehr_raw)
-    if score_hub_ehr >= 25:
-        checks.append("P")
-    elif score_hub_ehr > 0:
-        checks.append("H")
-    else:
-        checks.append("U")
-
-    # 3. score_fhir_baseline (15 pts): Live Public FHIR Baseline — Plan-Net
-    if deep is not None:
-        if posture == "A3":
-            score_fhir_baseline = 15
-            checks.append("P")
-        elif posture == "A2":
-            score_fhir_baseline = 10
-            checks.append("H")
-        elif posture == "A1":
-            score_fhir_baseline = 8
-            checks.append("H")
-        else:
-            score_fhir_baseline = 0
-            checks.append("U")
-    else:
-        if probe and probe.get("valid_capability_statement"):
-            score_fhir_baseline = 15
-            checks.append("P")
-        elif qhp_valid or http_status == 200:
-            score_fhir_baseline = 8
-            checks.append("H")
-        else:
-            score_fhir_baseline = 0
-            checks.append("U")
-
-    # 4. score_dev_portal (5 pts): Developer Portal Discovery
-    # Plan-Net SMART-on-FHIR is intentionally unscored (0 pts) since Plan-Net is unauthenticated by CMS rule.
-    if dedicated_portal_url:
-        score_dev_portal = 5
-        checks.append("P")
-    elif fallback_portal_url:
-        score_dev_portal = 2
-        checks.append("H")
-    else:
-        score_dev_portal = 0
-        checks.append("U")
-
-    score = score_epa_specs + score_hub_ehr + score_fhir_baseline + score_dev_portal
-
-    # Operational Status precedence:
-    # A payer with fhir_documented or preview_documented is never downgraded to portal_gated/unmapped
-    # solely because its Plan-Net URL isn't cataloged yet; unmapped (plannet_base_url is None) is kept
-    # distinct from confirmed portal_gated (known URL returning 401/403/5xx/unreachable).
-    if posture in ("A3", "A2") or (probe and probe.get("valid_capability_statement")):
-        status = "verified_fhir"
-    elif epa_tier == "fhir_documented":
-        status = "epa_documented"
-    elif o.get("live_ehr_signal") or o.get("availity_prior_auth") or o.get("onyx_prior_auth") or o.get("cms_early_adopter"):
-        status = "hub_signal"
-    elif epa_tier == "preview_documented":
-        status = "epa_documented"
-    elif posture == "A1" or sma_smart_valid or qhp_valid:
-        status = "metadata_qhp"
-    elif (deep is not None and deep.get("plannet_base_url")) or (probe and probe.get("probe_kind") == "cms_sma_medicaid"):
-        status = "portal_gated"
-    elif deep is not None:
-        status = "unmapped"
-    else:
-        status = "registry_only"
-
-    fhir_url = (
-        (deep.get("plannet_base_url") if deep else None)
-        or (probe.get("endpoint_url") if probe and probe.get("probe_kind") == "cms_sma_medicaid" else None)
-        or o.get("sma_provider_dir_url")
-        or o.get("sma_capability_url")
-        or o.get("sma_patient_access_url")
-    )
-
-    return {
-        "score": score,
-        "score_epa_specs": score_epa_specs,
-        "score_hub_ehr": score_hub_ehr,
-        "score_fhir_baseline": score_fhir_baseline,
-        "score_dev_portal": score_dev_portal,
-        "status": status,
-        "checks": "".join(checks),
-        "fhir_url": fhir_url,
-        "portal_url": portal_url,
-        "http": http_status,
-        "lat": latency_ms,
-        "fver": fhir_ver,
-        "sw": sw_name,
-        "res": plannet_res,
-        "smart": smart_valid,
-        "qhp_ok": qhp_valid,
-    }
+# Backward-compatible aliases for callers/tests importing private helpers
+_normalize_sbe_qhp_lobs = normalize_sbe_qhp_lobs
+_score_org = score_org
 
 
 def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, Any]:
@@ -436,6 +207,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
         summary_merged["status_counts"] = status_counts
         summary_merged["live_probes"] = uni_probes_summary
         dataset["scorecard_rubric"] = SCORECARD_RUBRIC
+        dataset["domain_schema"] = export_client_domain_schema()
         dataset["universe_summary"] = {
             "generated_at_utc": uni_doc.get("generated_at_utc"),
             "sources": uni_doc.get("sources", {}),
@@ -477,6 +249,12 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
                 f"{len(missing_pq)} missing payer_id(s): {sorted(missing_pq)}"
             )
 
+    live_ehr_by_pid = {
+        sig.payer_id: sig.label
+        for sig in load_external_signals().live_ehr_signals.values()
+        if sig.payer_id
+    }
+
     # 3. Enrich every deep-audited payer entry with hubs + enrollment + scorecard + external signals
     for p in dataset.get("payers", []):
         pid = p.get("payer_id")
@@ -511,7 +289,7 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
             p.setdefault("ma_enrollment", 0)
             p.setdefault("medicaid_mco_enrollment", 0)
             p["cms_early_adopter"] = bool(ea)
-            p["live_ehr_signal"] = ea.get("ehr_live") if ea else None
+            p["live_ehr_signal"] = live_ehr_by_pid.get(pid) or (ea.get("ehr_live") if ea else None)
             if isinstance(p.get("epa_depth"), dict):
                 p["epa_depth"] = _normalize_sbe_qhp_lobs(p["epa_depth"])
 
@@ -738,36 +516,14 @@ def refresh_web_dataset() -> dict[str, Any]:
             posture_counts[rec["access_posture"]] = posture_counts.get(rec["access_posture"], 0) + 1
             if rec.get("metadata_latency_ms") is not None:
                 lats.append(rec["metadata_latency_ms"])
-            raw_epa = epa_by_payer.get(
-                p["payer_id"],
-                {
-                    "disclosure_tier": "undisclosed",
-                    "disclosure_tier_label": "Undisclosed Publicly",
-                    "workflows": {
-                        "crd": "undisclosed",
-                        "dtr": "undisclosed",
-                        "pas_submit": "undisclosed",
-                        "pas_updates_push": "undisclosed",
-                        "portal_x12_fallback": "active_portal",
-                        "pharmacy_rx_epa": "separate_pbm_ncpdp",
-                    },
-                    "mandated_lobs": [],
-                    "exempt_lobs": ["Commercial / ERISA", "Rx Drugs (NCPDP SCRIPT)"],
-                    "lob_scope_disclosure": "Undisclosed Publicly",
-                    "specialty_procedure_disclosure": "Undisclosed Publicly",
-                    "delegated_um_carveouts": "Undisclosed in public FHIR docs",
-                    "evidence_url": p.get("developer_portal_url"),
-                    "evidence_notes": "No public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
-                },
-            )
+            raw_epa = epa_by_payer.get(p["payer_id"]) or default_epa_depth(p.get("developer_portal_url"))
             rec["epa_depth"] = _normalize_sbe_qhp_lobs(raw_epa)
             merged_payers.append(rec)
 
         lats.sort()
-        posture_rank = {"A3": 4, "A2": 3, "A1": 2, "A0": 1, "U": 0}
         merged_payers.sort(
             key=lambda x: (
-                -posture_rank.get(x["access_posture"], 0),
+                -POSTURE_RANK.get(x["access_posture"], 0),
                 -int(x.get("plannet_resources_declared") or 0),
                 x.get("metadata_latency_ms") if x.get("metadata_latency_ms") is not None else 999999,
                 x["display_name"],
@@ -785,30 +541,7 @@ def refresh_web_dataset() -> dict[str, Any]:
             "audit_date_utc": epa_cfg["audit_date_utc"],
             "methodology_statement": epa_cfg["methodology_statement"],
             "workflows_catalog": epa_cfg["workflows_catalog"],
-            "summary": {
-                "total_payers": len(merged_payers),
-                "fhir_docs_published": sum(
-                    1 for p in merged_payers if p["epa_depth"]["disclosure_tier"] == "fhir_documented"
-                ),
-                "preview_coming_soon": sum(
-                    1 for p in merged_payers if p["epa_depth"]["disclosure_tier"] == "preview_documented"
-                ),
-                "delegated_um_documented": sum(
-                    1
-                    for p in merged_payers
-                    if any(
-                        k in p["epa_depth"].get("delegated_um_carveouts", "").lower()
-                        for k in ("evicore", "carelon", "evolent", "nia", "turningpoint", "cohere", "optum", "liberty dental", "ipa")
-                    )
-                ),
-                "machine_readable_cpt_disclosed": 0,
-                "lob_scope_disclosed_on_fhir": 0,
-                "undisclosed_publicly": sum(
-                    1
-                    for p in merged_payers
-                    if p["epa_depth"]["disclosure_tier"] in ("undisclosed", "delegated_only")
-                ),
-            },
+            "summary": build_epa_audit_summary(merged_payers),
         }
 
     # Refresh longitudinal timeseries if present

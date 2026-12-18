@@ -35,14 +35,7 @@ WEB_DATASET_PATH = WEB_DATA_DIR / "dataset.json"
 WEB_HISTORY_PATH = WEB_DATA_DIR / "history.json"
 WEB_EXPORTS_DIR = WEB_DATA_DIR / "exports"
 
-POSTURE_RANK = {"A3": 4, "A2": 3, "A1": 2, "A0": 1, "U": 0}
-EPA_TIER_RANK = {
-    "fhir_documented": 3,
-    "preview_documented": 2,
-    "hub_announced": 1,
-    "delegated_only": 0,
-    "undisclosed": 0,
-}
+from pipeline.domain import EPA_TIER_RANK, POSTURE_RANK
 
 
 def _median_int(values: list[int | None]) -> int | None:

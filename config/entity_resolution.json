@@ -1,0 +1,1601 @@
+{
+  "availity_aliases": {
+    "bcbs idaho": "bcbs-idaho",
+    "blue cross of idaho": "bcbs-idaho",
+    "bcbs kansas": "bcbs-kansas",
+    "bcbs massachusetts": "bcbs-ma",
+    "bcbs michigan": "bcbs-mi",
+    "bcbs minnesota": "bcbs-mn",
+    "bcbs nebraska": "bcbs-nebraska",
+    "bcbs new jersey / horizon": "horizon-bcbsnj",
+    "bcbs north dakota": "bcbs-north-dakota",
+    "bcbs wyoming": "bcbs-wyoming",
+    "horizon": "horizon-bcbsnj",
+    "cambia": "regence",
+    "centene": "centene",
+    "community first": "community-first-health-plans",
+    "florida blue": "florida-blue",
+    "hcsc / hmoredirect": "hcsc",
+    "hcsc": "hcsc",
+    "humana": "humana",
+    "medica": "medica-health-plans",
+    "oscar": "oscar-health",
+    "premera": "premera-bc",
+    "trillium": "trillium-health-resources"
+  },
+  "onyx_aliases": {
+    "wellmark": "wellmark-bcbs",
+    "emergient wyoming blue": "bcbs-wyoming",
+    "emergient north dakota": "bcbs-north-dakota",
+    "harvard pilgrim health care": "point32health",
+    "tufts health plan": "point32health",
+    "chgsd": "community-health-group-ca",
+    "neighborhood health plan of rhode island": "nhpri",
+    "scan health": "scan-group",
+    "medstar": "medstar-family-choice",
+    "cambia health solutions": "regence",
+    "blue cross blue shield of michigan": "bcbs-mi",
+    "bcbsma": "bcbs-ma",
+    "blue cross blue shield alabama": "bcbs-al",
+    "bluecross blueshield of louisiana": "bcbs-la",
+    "bluecross blueshield of louisiana medicare advantage": "bcbs-la",
+    "bluecross blueshield of nebraska": "bcbs-nebraska",
+    "blue cross idaho": "bcbs-idaho",
+    "community first health plan": "community-first-health-plans",
+    "bluekc": "blue-kc",
+    "blue kc": "blue-kc"
+  },
+  "onyx_ffs_state_aliases": {
+    "state of alaska": "medicaid-ffs-ak",
+    "state of arkansas": "medicaid-ffs-ar",
+    "state of colorado": "medicaid-ffs-co",
+    "connecticut": "medicaid-ffs-ct",
+    "ct dss": "medicaid-ffs-ct",
+    "state of delaware": "medicaid-ffs-de",
+    "state of georgia": "medicaid-ffs-ga",
+    "idaho": "medicaid-ffs-id",
+    "state of indiana": "medicaid-ffs-in",
+    "state of iowa": "medicaid-ffs-ia",
+    "state of kansas": "medicaid-ffs-ks",
+    "state of kentucky": "medicaid-ffs-ky",
+    "state of louisiana": "medicaid-ffs-la",
+    "state of maine": "medicaid-ffs-me",
+    "maryland medicaid": "medicaid-ffs-md",
+    "state of massachusetts": "medicaid-ffs-ma",
+    "mississippi division of medicaid": "medicaid-ffs-ms",
+    "state of nevada": "medicaid-ffs-nv",
+    "state of new york": "medicaid-ffs-ny",
+    "state of ohio": "medicaid-ffs-oh",
+    "state of oklahoma": "medicaid-ffs-ok",
+    "state of oregon": "medicaid-ffs-or",
+    "state of pennsylvania": "medicaid-ffs-pa",
+    "state of rhode island": "medicaid-ffs-ri",
+    "state of vermont": "medicaid-ffs-vt",
+    "state of west virginia": "medicaid-ffs-wv",
+    "state of wisconsin": "medicaid-ffs-wi"
+  },
+  "subsidiary_override_rules": [
+    {
+      "pattern": "\\bhealthspring\\b",
+      "slug": "healthspring",
+      "name": "HealthSpring (HCSC Medicare)",
+      "payer_id": "healthspring"
+    },
+    {
+      "pattern": "\\bamerihealth\\s+caritas|\\bkeystone\\s+first|\\bperformcare\\b|\\bfirst\\s+choice\\s+(?:by\\s+select\\s+health|vip\\s+care|next)|\\bvista\\s+health\\s+plan",
+      "slug": "amerihealth-caritas",
+      "name": "AmeriHealth Caritas",
+      "payer_id": "amerihealth-caritas"
+    },
+    {
+      "pattern": "\\btriple[-\\s]*s\\b",
+      "slug": "triple-s-pr",
+      "name": "Triple-S Salud (BCBS Puerto Rico \u2014 GuideWell)",
+      "payer_id": "triple-s-pr"
+    },
+    {
+      "pattern": "\\bwellmark\\b",
+      "slug": "wellmark-bcbs",
+      "name": "Wellmark Inc. (BCBS IA/SD)",
+      "payer_id": "wellmark-bcbs"
+    },
+    {
+      "pattern": "\\bblue\\s*cross.*vermont|\\bbcbs\\s+vermont|\\bvermont\\s+blue\\s+advantage",
+      "slug": "bcbs-vermont",
+      "name": "Blue Cross and Blue Shield of Vermont",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bblue\\s*cross.*kansas\\s+city|\\bblue\\s*kc\\b",
+      "slug": "blue-kc",
+      "name": "Blue Cross and Blue Shield of Kansas City (Blue KC)",
+      "payer_id": "blue-kc"
+    },
+    {
+      "pattern": "\\bindependent\\s+health\\b",
+      "slug": "independent-health-ny",
+      "name": "Independent Health (NY)",
+      "payer_id": "independent-health-ny"
+    },
+    {
+      "pattern": "\\bgeisinger\\b|\\brisant\\s+health",
+      "slug": "geisinger-risant-health",
+      "name": "Geisinger / Risant Health",
+      "payer_id": "geisinger"
+    },
+    {
+      "pattern": "\\bfallon\\s+(?:community\\s+)?health",
+      "slug": "fallon-health",
+      "name": "Fallon Health",
+      "payer_id": "fallon-health"
+    },
+    {
+      "pattern": "\\barkansas\\s+blue\\s+(?:cross|medicare)|\\busable\\s+(?:mutual|hmo)",
+      "slug": "arkansas-bcbs",
+      "name": "Arkansas Blue Cross and Blue Shield",
+      "payer_id": "arkansas-bcbs"
+    },
+    {
+      "pattern": "\\bcapital\\s+district\\s+physician'?s?\\s+health\\s+plan|\\bcdphp\\b",
+      "slug": "cdphp",
+      "name": "CDPHP",
+      "payer_id": "cdphp"
+    },
+    {
+      "pattern": "\\bsecurity\\s+health\\s+plan|\\bmarshfield\\s+clinic",
+      "slug": "security-health-plan",
+      "name": "Security Health Plan",
+      "payer_id": "security-health-plan"
+    },
+    {
+      "pattern": "\\bcommonwealth\\s+care\\s+alliance\\b",
+      "slug": "commonwealth-care-alliance",
+      "name": "Commonwealth Care Alliance (CCA)",
+      "payer_id": "commonwealth-care-alliance"
+    }
+  ],
+  "canonical_parent_rules": [
+    {
+      "pattern": "\\bunitedhealth|\\bunited\\s*health\\s*care|\\buhc\\b|\\boptum\\b|\\boxford\\s+health|\\bpreferred\\s+care\\s+partners|\\bmedica\\s+healthcare\\s+plans.*florida",
+      "slug": "unitedhealth-group",
+      "name": "UnitedHealth Group (UnitedHealthcare)",
+      "payer_id": "uhc-optum"
+    },
+    {
+      "pattern": "\\bhumana\\b",
+      "slug": "humana",
+      "name": "Humana Inc.",
+      "payer_id": "humana"
+    },
+    {
+      "pattern": "\\bcvs\\s+health|\\baetna\\b|\\bmeritain|\\bsilver\\s*script",
+      "slug": "cvs-health-aetna",
+      "name": "CVS Health (Aetna)",
+      "payer_id": "aetna"
+    },
+    {
+      "pattern": "\\belevance\\b|\\banthem\\b|\\bamerigroup|\\bwellpoint|\\bsimply\\s+healthcare|\\bblue\\s*cross\\s+of\\s+california|\\bempire\\s+healthchoice|\\bhealthy\\s+blue.*(?:louisiana|missouri|nebraska|north\\s+carolina|south\\s+carolina)",
+      "slug": "elevance-health",
+      "name": "Elevance Health (Anthem / Wellpoint)",
+      "payer_id": "elevance-anthem"
+    },
+    {
+      "pattern": "\\bcentene\\b|\\bwellcare\\b|\\bambetter\\b|\\bhealth\\s+net\\b|\\bsunshine\\s+state\\s+health|\\bpeach\\s+state|\\bsuperior\\s+healthplan|\\bbuckeye\\s+community|\\bfidelis\\s+care|\\bcalviva\\b|\\bcarolina\\s+complete\\s+health|\\boklahoma\\s+complete\\s+health",
+      "slug": "centene",
+      "name": "Centene Corporation (WellCare / Ambetter / Health Net)",
+      "payer_id": "centene"
+    },
+    {
+      "pattern": "\\bkaiser\\s+foundation|\\bkaiser\\s+permanente",
+      "slug": "kaiser-permanente",
+      "name": "Kaiser Foundation Health Plan (Kaiser Permanente)",
+      "payer_id": "kaiser-permanente"
+    },
+    {
+      "pattern": "\\bmolina\\b",
+      "slug": "molina-healthcare",
+      "name": "Molina Healthcare Inc.",
+      "payer_id": "molina"
+    },
+    {
+      "pattern": "\\bhealth\\s*care\\s+service\\s+corp|\\bhcsc\\b|\\bbcbs\\s+(?:il|tx|ok|nm|mt)\\b|\\bblue\\s+cross.*(?:illinois|texas|oklahoma|new\\s+mexico|montana)",
+      "slug": "hcsc",
+      "name": "Health Care Service Corporation (HCSC \u2014 BCBS IL/TX/OK/NM/MT)",
+      "payer_id": "hcsc"
+    },
+    {
+      "pattern": "\\bcigna\\b",
+      "slug": "the-cigna-group",
+      "name": "The Cigna Group (Commercial-Only in 2027)",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bguidewell\\b|\\bflorida\\s+blue|\\bblue\\s+cross.*florida",
+      "slug": "guidewell-florida-blue",
+      "name": "GuideWell Mutual Holding Corp. (Florida Blue)",
+      "payer_id": "florida-blue"
+    },
+    {
+      "pattern": "\\bhighmark\\b",
+      "slug": "highmark-health",
+      "name": "Highmark Health (BCBS PA/DE/WV/NY)",
+      "payer_id": "highmark"
+    },
+    {
+      "pattern": "\\bindependence\\s+health\\s+group|\\bindependence\\s+blue\\s+cross|\\bkeystone\\s+health\\s+plan\\s+east",
+      "slug": "independence-health-group",
+      "name": "Independence Health Group (IBX)",
+      "payer_id": "ibx"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*michigan|\\bblue\\s+care\\s+network\\s+of\\s+michigan|\\bbcbs\\s+michigan|\\bbcbsm\\b",
+      "slug": "bcbs-michigan",
+      "name": "Blue Cross Blue Shield of Michigan",
+      "payer_id": "bcbs-mi"
+    },
+    {
+      "pattern": "\\bhorizon\\s+healthcare|\\bhorizon\\s+blue|\\bbcbs\\s+new\\s+jersey",
+      "slug": "horizon-bcbs-of-new-jersey",
+      "name": "Horizon Blue Cross Blue Shield of New Jersey",
+      "payer_id": "horizon-bcbsnj"
+    },
+    {
+      "pattern": "\\bcalifornia\\s+physicians|\\bblue\\s+shield\\s+of\\s+california",
+      "slug": "blue-shield-of-california",
+      "name": "California Physicians' Service (Blue Shield of CA)",
+      "payer_id": "blue-shield-ca"
+    },
+    {
+      "pattern": "\\bcarefirst\\b",
+      "slug": "carefirst",
+      "name": "CareFirst Inc. (BCBS MD/DC/VA)",
+      "payer_id": "carefirst"
+    },
+    {
+      "pattern": "\\bcaresource\\b",
+      "slug": "caresource",
+      "name": "CareSource Management Group",
+      "payer_id": "caresource"
+    },
+    {
+      "pattern": "\\bupmc\\b|\\buniversity\\s+of\\s+pittsburgh\\s+medical",
+      "slug": "upmc-health-plan",
+      "name": "UPMC Health Plan",
+      "payer_id": "upmc-health-plan"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*(?:north\\s+carolina|\\bnc\\b)|\\bbcbs\\s*nc\\b|\\bblue\\s+cross\\s+nc",
+      "slug": "bcbs-north-carolina",
+      "name": "Blue Cross and Blue Shield of North Carolina",
+      "payer_id": "bcbs-nc"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*minnesota|\\bblue\\s+cross\\s+blue\\s+shield\\s+mn\\b|\\bblue\\s+plus\\b|\\bstella\\s+health|\\bbcbs\\s+minnesota|\\baware\\s+integrated",
+      "slug": "bcbs-minnesota",
+      "name": "Blue Cross and Blue Shield of Minnesota (Stella Health)",
+      "payer_id": "bcbs-mn"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*massachusetts|\\bbcbs\\s+massachusetts",
+      "slug": "bcbs-massachusetts",
+      "name": "Blue Cross Blue Shield of Massachusetts",
+      "payer_id": "bcbs-ma"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*alabama|\\bbcbs\\s+alabama",
+      "slug": "bcbs-alabama",
+      "name": "Blue Cross and Blue Shield of Alabama",
+      "payer_id": "bcbs-al"
+    },
+    {
+      "pattern": "\\bblue\\s*cross.*tennessee|\\bbcbs\\s+tennessee|\\bbluecare\\s+tennessee|\\bvolunteer\\s+state\\s+health\\s+plan",
+      "slug": "bcbs-tennessee",
+      "name": "BlueCross BlueShield of Tennessee",
+      "payer_id": "bcbs-tn"
+    },
+    {
+      "pattern": "\\bblue\\s*cross.*south\\s+carolina|\\bbcbs\\s+south\\s+carolina|\\bbluechoice\\s+healthplan|\\binstil\\s+health\\b",
+      "slug": "bcbs-south-carolina",
+      "name": "BlueCross BlueShield of South Carolina",
+      "payer_id": "bcbs-sc"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*louisiana|\\blouisiana\\s+blue|\\bhmo\\s+louisiana",
+      "slug": "bcbs-louisiana",
+      "name": "Blue Cross and Blue Shield of Louisiana (Louisiana Blue)",
+      "payer_id": "bcbs-la"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*arizona|\\baz\\s+blue|\\bbcbs\\s+arizona",
+      "slug": "bcbs-arizona",
+      "name": "Blue Cross Blue Shield of Arizona (AZ Blue)",
+      "payer_id": "bcbs-az"
+    },
+    {
+      "pattern": "\\bcapital\\s+blue\\s*cross",
+      "slug": "capital-blue-cross",
+      "name": "Capital Blue Cross",
+      "payer_id": "capital-bc"
+    },
+    {
+      "pattern": "\\bcambia\\b|\\bregence\\b|\\basuris\\b|\\bbridgespan\\b",
+      "slug": "cambia-health-solutions",
+      "name": "Cambia Health Solutions (Regence BCBS)",
+      "payer_id": "regence"
+    },
+    {
+      "pattern": "\\bpremera\\b|\\blifewise\\b",
+      "slug": "premera-blue-cross",
+      "name": "Premera Blue Cross",
+      "payer_id": "premera-bc"
+    },
+    {
+      "pattern": "\\bdevoted\\s+health",
+      "slug": "devoted-health",
+      "name": "Devoted Health Inc.",
+      "payer_id": "devoted-health"
+    },
+    {
+      "pattern": "\\bchristus\\s+health",
+      "slug": "christus-health-plan",
+      "name": "CHRISTUS Health Plan",
+      "payer_id": "christus-health-plan"
+    },
+    {
+      "pattern": "\\bst\\.?\\s*luke'?s\\s+health\\s+(?:plan|system)",
+      "slug": "st-lukes-health-plan",
+      "name": "St. Luke's Health Plan",
+      "payer_id": "st-lukes-health-plan"
+    },
+    {
+      "pattern": "\\boscar\\b",
+      "slug": "oscar-health",
+      "name": "Oscar Health Inc.",
+      "payer_id": "oscar-health"
+    },
+    {
+      "pattern": "\\bexcellus\\b|\\blifetime\\s+healthcare",
+      "slug": "lifetime-healthcare-excellus",
+      "name": "The Lifetime Healthcare Companies (Excellus BCBS)",
+      "payer_id": "excellus-bcbs"
+    },
+    {
+      "pattern": "\\bhealth\\s*partners\\b(?!\\s+plan)",
+      "slug": "healthpartners",
+      "name": "HealthPartners Inc.",
+      "payer_id": "healthpartners"
+    },
+    {
+      "pattern": "\\bintermountain\\b|\\bselect\\s*health\\b",
+      "slug": "intermountain-selecthealth",
+      "name": "Intermountain Health (Select Health)",
+      "payer_id": "selecthealth"
+    },
+    {
+      "pattern": "\\bcorewell\\b|\\bpriority\\s+health|\\bspectrum\\s+health",
+      "slug": "corewell-priority-health",
+      "name": "Corewell Health (Priority Health)",
+      "payer_id": "priority-health"
+    },
+    {
+      "pattern": "\\bemblemhealth\\b|\\bhealth\\s+insurance\\s+plan\\s+of\\s+greater\\s+new\\s+york|\\bhip\\s+combined\\b|\\bconnecticare\\b",
+      "slug": "emblemhealth",
+      "name": "EmblemHealth (HIP / GHI / ConnectiCare)",
+      "payer_id": "emblemhealth"
+    },
+    {
+      "pattern": "\\bpoint32health\\b|\\bharvard\\s+pilgrim|\\btufts\\s+(?:health|associated)",
+      "slug": "point32health",
+      "name": "Point32Health (Harvard Pilgrim / Tufts)",
+      "payer_id": "point32health"
+    },
+    {
+      "pattern": "\\bl\\.?a\\.?\\s*care\\b|\\blocal\\s+initiative\\s+health\\s+authority",
+      "slug": "la-care-health-plan",
+      "name": "L.A. Care Health Plan",
+      "payer_id": "la-care-health-plan"
+    },
+    {
+      "pattern": "\\bnetwork\\s+health\\b",
+      "slug": "network-health",
+      "name": "Network Health",
+      "payer_id": "network-health"
+    },
+    {
+      "pattern": "\\bsummacare\\b",
+      "slug": "summacare",
+      "name": "SummaCare Inc.",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bblue\\s+cross\\s+of\\s+idaho|\\bbcbs\\s+idaho",
+      "slug": "bcbs-idaho",
+      "name": "Blue Cross of Idaho",
+      "payer_id": "bcbs-idaho"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*kansas\\b(?!\\s+city)|\\bbcbs\\s+kansas\\b(?!\\s+city)",
+      "slug": "bcbs-kansas",
+      "name": "Blue Cross and Blue Shield of Kansas",
+      "payer_id": "bcbs-kansas"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*nebraska|\\bbcbs\\s+nebraska",
+      "slug": "bcbs-nebraska",
+      "name": "Blue Cross and Blue Shield of Nebraska",
+      "payer_id": "bcbs-nebraska"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*north\\s+dakota|\\bnoridian\\s+mutual|\\bbcbs\\s+north\\s+dakota",
+      "slug": "bcbs-north-dakota",
+      "name": "Blue Cross Blue Shield of North Dakota",
+      "payer_id": "bcbs-north-dakota"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*wyoming|\\bbcbs\\s+wyoming",
+      "slug": "bcbs-wyoming",
+      "name": "Blue Cross Blue Shield of Wyoming",
+      "payer_id": "bcbs-wyoming"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*rhode\\s+island|\\bbcbs\\s*(?:ri|rhode\\s+island)",
+      "slug": "bcbs-rhode-island",
+      "name": "Blue Cross & Blue Shield of Rhode Island (BCBSRI)",
+      "payer_id": "bcbs-rhode-island"
+    },
+    {
+      "pattern": "\\bblue\\s+cross.*mississippi|\\bbcbs\\s*ms\\b|\\bshared\\s+health\\s+mississippi|\\bmississippi\\s+true",
+      "slug": "bcbs-mississippi",
+      "name": "Blue Cross & Blue Shield of Mississippi",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bhawaii\\s+medical\\s+service|\\bhmsa\\b",
+      "slug": "hmsa-bcbs-hawaii",
+      "name": "Hawaii Medical Service Association (HMSA)",
+      "payer_id": "hmsa-bcbs-hawaii"
+    },
+    {
+      "pattern": "\\bmedica\\s+(?:holding|health|insurance)|\\bmedica\\b(?!\\s+healthcare\\s+plans)|\\bucare\\b",
+      "slug": "medica-health-plans",
+      "name": "Medica Health Plans",
+      "payer_id": "medica-health-plans"
+    },
+    {
+      "pattern": "\\bcommunity\\s+first\\s+health\\s+plans|^community\\s+first$",
+      "slug": "community-first-health-plans",
+      "name": "Community First Health Plans",
+      "payer_id": "community-first-health-plans"
+    },
+    {
+      "pattern": "\\bflorida\\s+health\\s+care\\s+plan",
+      "slug": "florida-health-care-plans",
+      "name": "Florida Health Care Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\btrillium\\s+health\\s+resources",
+      "slug": "trillium-health-resources",
+      "name": "Trillium Health Resources",
+      "payer_id": "trillium-health-resources"
+    },
+    {
+      "pattern": "\\balliance\\s+(?:health|behavioral\\s+healthcare)",
+      "slug": "alliance-health",
+      "name": "Alliance Health",
+      "payer_id": "alliance-health"
+    },
+    {
+      "pattern": "\\bvaya\\s+(?:health|partners)|\\bpartners\\s+(?:behavioral\\s+)?health\\s+management",
+      "slug": "vaya-partners",
+      "name": "Vaya Partners",
+      "payer_id": "vaya-partners"
+    },
+    {
+      "pattern": "\\bhealthfirst\\b",
+      "slug": "healthfirst-ny",
+      "name": "Healthfirst (NY)",
+      "payer_id": "healthfirst-ny"
+    },
+    {
+      "pattern": "\\bmetroplus",
+      "slug": "metroplus-health",
+      "name": "MetroPlus Health Plan",
+      "payer_id": "metroplus-health"
+    },
+    {
+      "pattern": "\\bscan\\s+group|\\bscan\\s+health",
+      "slug": "scan-group",
+      "name": "SCAN Group (SCAN Health Plan)",
+      "payer_id": "scan-group"
+    },
+    {
+      "pattern": "\\balignment\\s+health",
+      "slug": "alignment-healthcare",
+      "name": "Alignment Healthcare",
+      "payer_id": "alignment-healthcare"
+    },
+    {
+      "pattern": "\\bclover\\s+health",
+      "slug": "clover-health",
+      "name": "Clover Health",
+      "payer_id": "clover-health"
+    },
+    {
+      "pattern": "\\bzing\\s+health",
+      "slug": "zing-health",
+      "name": "Zing Health",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bmutual\\s+of\\s+omaha",
+      "slug": "mutual-of-omaha",
+      "name": "Mutual of Omaha",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bmedical\\s+mutual(?:\\s+of\\s+ohio)?|\\bmedmutual\\b|\\bparamount\\s+(?:advantage|care|health|insurance)",
+      "slug": "medical-mutual-of-ohio",
+      "name": "Medical Mutual of Ohio",
+      "payer_id": "medical-mutual-of-ohio"
+    },
+    {
+      "pattern": "\\bsentara\\b|\\boptima\\s+health",
+      "slug": "sentara-health-plans",
+      "name": "Sentara Health Plans",
+      "payer_id": "sentara-health-plans"
+    },
+    {
+      "pattern": "\\bsutter\\s+health|\\bsutter\\s+valley\\s+hospitals",
+      "slug": "sutter-health-plan",
+      "name": "Sutter Health Plan",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bsharp\\s+health",
+      "slug": "sharp-health-plan",
+      "name": "Sharp Health Plan",
+      "payer_id": "sharp-health-plan"
+    },
+    {
+      "pattern": "\\bscripps\\b",
+      "slug": "scripps-health-plan",
+      "name": "Scripps Health Plan",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bcaloptima\\b",
+      "slug": "caloptima-health",
+      "name": "CalOptima Health",
+      "payer_id": "caloptima-health"
+    },
+    {
+      "pattern": "\\binland\\s+empire\\s+health\\s+plan|\\biehp\\b",
+      "slug": "iehp",
+      "name": "Inland Empire Health Plan (IEHP)",
+      "payer_id": "iehp"
+    },
+    {
+      "pattern": "\\bsan\\s+francisco\\s+health\\s+plan",
+      "slug": "sfhp",
+      "name": "San Francisco Health Plan",
+      "payer_id": "sfhp"
+    },
+    {
+      "pattern": "\\bcentral\\s+california\\s+alliance",
+      "slug": "ccah",
+      "name": "Central California Alliance for Health",
+      "payer_id": "ccah"
+    },
+    {
+      "pattern": "\\bhealth\\s+plan\\s+of\\s+san\\s+mateo",
+      "slug": "hpsm",
+      "name": "Health Plan of San Mateo",
+      "payer_id": "hpsm"
+    },
+    {
+      "pattern": "\\balameda\\s+alliance",
+      "slug": "alameda-alliance",
+      "name": "Alameda Alliance for Health",
+      "payer_id": "alameda-alliance"
+    },
+    {
+      "pattern": "\\bpartnership\\s+healthplan",
+      "slug": "partnership-healthplan-ca",
+      "name": "Partnership HealthPlan of California",
+      "payer_id": "partnership-healthplan-ca"
+    },
+    {
+      "pattern": "\\bsanta\\s+clara\\s+family\\s+health",
+      "slug": "scfhp",
+      "name": "Santa Clara Family Health Plan",
+      "payer_id": "scfhp"
+    },
+    {
+      "pattern": "\\bcommunity\\s+health\\s+group",
+      "slug": "community-health-group-ca",
+      "name": "Community Health Group",
+      "payer_id": "community-health-group-ca"
+    },
+    {
+      "pattern": "\\bhealth\\s+plan\\s+of\\s+san\\s+joaquin",
+      "slug": "hpsj",
+      "name": "Health Plan of San Joaquin",
+      "payer_id": "hpsj"
+    },
+    {
+      "pattern": "\\bkern\\s+health\\s+systems|\\bkern\\s+family\\s+health",
+      "slug": "kern-health-systems",
+      "name": "Kern Health Systems",
+      "payer_id": "kern-health-systems"
+    },
+    {
+      "pattern": "\\bgold\\s+coast\\s+health\\s+plan",
+      "slug": "gold-coast-health-plan",
+      "name": "Gold Coast Health Plan",
+      "payer_id": "gold-coast-health-plan"
+    },
+    {
+      "pattern": "\\bcontra\\s+costa\\s+health\\s+plan",
+      "slug": "contra-costa-health-plan",
+      "name": "Contra Costa Health Plan",
+      "payer_id": "contra-costa-health-plan"
+    },
+    {
+      "pattern": "\\bcencal\\b",
+      "slug": "cencal-health",
+      "name": "CenCal Health",
+      "payer_id": "cencal-health"
+    },
+    {
+      "pattern": "\\bmmm\\s+holdings|\\bmmm\\s+healthcare|\\bmmm\\s+multi\\s+health",
+      "slug": "mmm-holdings-pr",
+      "name": "MMM Holdings (Puerto Rico)",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bmcs\\s+(?:life|advantage|healthcare)|medical\\s+card\\s+system",
+      "slug": "mcs-puerto-rico",
+      "name": "Medical Card System (MCS Puerto Rico)",
+      "payer_id": "mcs-puerto-rico"
+    },
+    {
+      "pattern": "\\bplan\\s+de\\s+salud\\s+menonita",
+      "slug": "menonita-pr",
+      "name": "Plan de Salud Menonita",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bpresbyterian\\s+health",
+      "slug": "presbyterian-nm",
+      "name": "Presbyterian Healthcare Services",
+      "payer_id": "presbyterian-nm"
+    },
+    {
+      "pattern": "\\bbanner\\s+(?:\u2013\\s*)?university\\s+family\\s+care",
+      "slug": "banner-university-family-care",
+      "name": "Banner \u2013 University Family Care",
+      "payer_id": "banner-university-family-care"
+    },
+    {
+      "pattern": "\\bbanner\\s+health",
+      "slug": "banner-health",
+      "name": "Banner Health Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bquartz\\s+health|^quartz$",
+      "slug": "quartz-health",
+      "name": "Quartz Health Solutions",
+      "payer_id": "quartz-health"
+    },
+    {
+      "pattern": "\\bdean\\s+health|\\bssm\\s+health|\\bwellfirst",
+      "slug": "ssm-dean-health",
+      "name": "SSM Health / Dean Health Plan",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bmercycare\\b",
+      "slug": "mercycare-health",
+      "name": "MercyCare Health Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bsanford\\s+health(?:\\s+plan)?",
+      "slug": "sanford-health-plan",
+      "name": "Sanford Health Plan",
+      "payer_id": "sanford-health-plan"
+    },
+    {
+      "pattern": "\\bavera\\s+health\\s+plans",
+      "slug": "avera-health-plans",
+      "name": "Avera Health Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bmass\\s+general\\s+brigham\\s+health|\\ballways\\s+health",
+      "slug": "mgb-health-plan",
+      "name": "Mass General Brigham Health Plan",
+      "payer_id": "mgb-health-plan"
+    },
+    {
+      "pattern": "\\bwellsense\\b|\\bboston\\s+medical\\s+center\\s+health",
+      "slug": "wellsense-health-plan",
+      "name": "WellSense Health Plan (BMCHP)",
+      "payer_id": "wellsense-health-plan"
+    },
+    {
+      "pattern": "\\bneighborhood\\s+health\\s+plan\\s+of\\s+rhode\\s+island",
+      "slug": "nhpri",
+      "name": "Neighborhood Health Plan of Rhode Island",
+      "payer_id": "nhpri"
+    },
+    {
+      "pattern": "\\bcommonwealth\\s+care\\s+alliance",
+      "slug": "commonwealth-care-alliance",
+      "name": "Commonwealth Care Alliance (CCA)",
+      "payer_id": "commonwealth-care-alliance"
+    },
+    {
+      "pattern": "\\bhealthfirst\\s+health\\s+plans|\\bhealth\\s+first\\s+(?:health|commercial)\\s+plans",
+      "slug": "health-first-fl",
+      "name": "Health First Health Plans (FL)",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bcapital\\s+health\\s+plan",
+      "slug": "capital-health-plan-fl",
+      "name": "Capital Health Plan (FL)",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bavmed\\b",
+      "slug": "avmed",
+      "name": "AvMed Health Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bcommunity\\s+health\\s+plan\\s+of\\s+washington|\\bcommunity\\s+health\\s+network\\s+of\\s+washington",
+      "slug": "chpw",
+      "name": "Community Health Plan of Washington",
+      "payer_id": "chpw"
+    },
+    {
+      "pattern": "\\bcoordinated\\s+care\\b",
+      "slug": "centene",
+      "name": "Centene Corporation (WellCare / Ambetter / Health Net)",
+      "payer_id": "centene"
+    },
+    {
+      "pattern": "\\bpacificsource\\b",
+      "slug": "pacificsource",
+      "name": "PacificSource Health Plans",
+      "payer_id": "pacificsource"
+    },
+    {
+      "pattern": "\\bcareoregon\\b|\\bjackson\\s+care\\s+connect|\\bcolumbia\\s+pacific",
+      "slug": "careoregon",
+      "name": "CareOregon",
+      "payer_id": "careoregon"
+    },
+    {
+      "pattern": "\\bmoda\\s+(?:health|partners)",
+      "slug": "moda-health",
+      "name": "Moda Health",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bprovidence\\s+(?:health(?:\\s+(?:plan|&\\s*services))?|st\\.?\\s*joseph\\s+health)\\b|^providence$",
+      "slug": "providence-health-plan",
+      "name": "Providence Health Plan",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bscott\\s+(?:and|&)\\s+white|\\bbaylor\\s+scott|\\bfirstcare\\s+health\\s+plans",
+      "slug": "baylor-scott-white-hp",
+      "name": "Baylor Scott & White Health Plan",
+      "payer_id": "baylor-scott-white-hp"
+    },
+    {
+      "pattern": "\\bcolorado\\s+access\\b",
+      "slug": "colorado-access",
+      "name": "Colorado Access",
+      "payer_id": "colorado-access"
+    },
+    {
+      "pattern": "\\buniversity\\s+of\\s+utah\\s+health\\s+plans|\\bhealthy\\s+u\\b",
+      "slug": "university-of-utah-health-plans",
+      "name": "University of Utah Health Plans",
+      "payer_id": "university-of-utah-health-plans"
+    },
+    {
+      "pattern": "\\bcommunity\\s+health\\s+choice",
+      "slug": "community-health-choice-tx",
+      "name": "Community Health Choice (TX)",
+      "payer_id": "community-health-choice-tx"
+    },
+    {
+      "pattern": "\\bparkland\\s+community\\s+health",
+      "slug": "parkland-community-hp",
+      "name": "Parkland Community Health Plan",
+      "payer_id": "parkland-community-hp"
+    },
+    {
+      "pattern": "\\bdriscoll\\b",
+      "slug": "driscoll-health-plan",
+      "name": "Driscoll Health Plan",
+      "payer_id": "driscoll-health-plan"
+    },
+    {
+      "pattern": "\\btexas\\s+children'?s\\s+health\\s+plan",
+      "slug": "texas-childrens-hp",
+      "name": "Texas Children's Health Plan",
+      "payer_id": "texas-childrens-hp"
+    },
+    {
+      "pattern": "\\bcook\\s+children'?s\\s+health\\s+(?:plan|care\\s+system|system)",
+      "slug": "cook-childrens-hp",
+      "name": "Cook Children's Health Plan",
+      "payer_id": "cook-childrens-hp"
+    },
+    {
+      "pattern": "\\bel\\s+paso\\s+first\\s+health",
+      "slug": "el-paso-first-hp",
+      "name": "El Paso First Health Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bmemorial\\s+hermann\\s+health\\s+plan",
+      "slug": "memorial-hermann-hp",
+      "name": "Memorial Hermann Health Plan",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bsendero\\s+health\\s+plans",
+      "slug": "sendero-health-plans",
+      "name": "Sendero Health Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bfriday\\s+health",
+      "slug": "friday-health-plans",
+      "name": "Friday Health Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bdenver\\s+health\\s+medical\\s+plan",
+      "slug": "denver-health-mp",
+      "name": "Denver Health Medical Plan",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\brockymountain|\\brocky\\s+mountain\\s+health",
+      "slug": "unitedhealth-group",
+      "name": "UnitedHealth Group (UnitedHealthcare)",
+      "payer_id": "uhc-optum"
+    },
+    {
+      "pattern": "\\bmclaren\\s+health\\s+plan",
+      "slug": "mclaren-health-plan",
+      "name": "McLaren Health Plan",
+      "payer_id": "mclaren-health-plan"
+    },
+    {
+      "pattern": "\\bhap\\b|\\bhealth\\s+alliance\\s+plan\\s+of\\s+michigan|\\bhenry\\s+ford\\s+health",
+      "slug": "hap-henry-ford",
+      "name": "Henry Ford Health / HAP",
+      "payer_id": "hap-henry-ford"
+    },
+    {
+      "pattern": "\\bmeridian\\s+health\\s+plan",
+      "slug": "centene",
+      "name": "Centene Corporation (WellCare / Ambetter / Health Net)",
+      "payer_id": "centene"
+    },
+    {
+      "pattern": "\\bcountycare\\b|\\bcook\\s+county\\s+health",
+      "slug": "countycare-il",
+      "name": "CountyCare (Cook County Health)",
+      "payer_id": "countycare-il"
+    },
+    {
+      "pattern": "\\bhealth\\s+alliance\\s+medical\\s+plans|\\bcarle\\s+health",
+      "slug": "carle-health-alliance",
+      "name": "Carle Health / Health Alliance",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\biu\\s+health\\s+plans|\\bindiana\\s+university\\s+health",
+      "slug": "iu-health-plans",
+      "name": "Indiana University Health Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bpassport\\s+health\\s+plan",
+      "slug": "molina-healthcare",
+      "name": "Molina Healthcare Inc.",
+      "payer_id": "molina"
+    },
+    {
+      "pattern": "\\bmvp\\s+health",
+      "slug": "mvp-health-care",
+      "name": "MVP Health Care",
+      "payer_id": "mvp-health-care"
+    },
+    {
+      "pattern": "\\bvns\\s+(?:health|choice)|\\bvnsny\\b|\\bvisiting\\s+nurse\\s+service",
+      "slug": "vns-health",
+      "name": "VNS Health",
+      "payer_id": "vns-health"
+    },
+    {
+      "pattern": "\\belderplan\\b|\\bmjhs\\b",
+      "slug": "elderplan-mjhs",
+      "name": "Elderplan / MJHS",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bvillagecare\\b",
+      "slug": "villagecaremax",
+      "name": "VillageCareMAX",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bmagellan\\b",
+      "slug": "centene",
+      "name": "Centene Corporation (WellCare / Ambetter / Health Net)",
+      "payer_id": "centene"
+    },
+    {
+      "pattern": "\\bcarelon\\b",
+      "slug": "elevance-health",
+      "name": "Elevance Health (Anthem / Wellpoint)",
+      "payer_id": "elevance-anthem"
+    },
+    {
+      "pattern": "\\bamerihealth\\b",
+      "slug": "independence-health-group",
+      "name": "Independence Health Group (IBX)",
+      "payer_id": "ibx"
+    },
+    {
+      "pattern": "\\bjohns\\s+hopkins\\s+health(?:care|\\s+plans)|\\bpriority\\s+partners",
+      "slug": "johns-hopkins-hp",
+      "name": "Johns Hopkins Health Plans",
+      "payer_id": "johns-hopkins-hp"
+    },
+    {
+      "pattern": "\\bmedstar\\s+family\\s+choice",
+      "slug": "medstar-family-choice",
+      "name": "MedStar Family Choice",
+      "payer_id": "medstar-family-choice"
+    },
+    {
+      "pattern": "\\bhealth\\s+partners\\s+plan|\\bjefferson\\s+health\\s+plans",
+      "slug": "health-partners-plan",
+      "name": "Jefferson Health Plans (Health Partners)",
+      "payer_id": "health-partners-plan"
+    },
+    {
+      "pattern": "\\bmaryland\\s+physicians\\s+care|\\bmaryland\\s+care\\b",
+      "slug": "maryland-care",
+      "name": "Maryland Physicians Care",
+      "payer_id": "maryland-care"
+    },
+    {
+      "pattern": "\\bcommunity\\s+behavioral\\s+health\\b",
+      "slug": "community-behavioral-health",
+      "name": "Community Behavioral Health (CBH Philly)",
+      "payer_id": "community-behavioral-health"
+    },
+    {
+      "pattern": "\\bhealth\\s*share\\s+of\\s+oregon",
+      "slug": "healthshare-of-oregon",
+      "name": "Health Share of Oregon",
+      "payer_id": "healthshare-of-oregon"
+    },
+    {
+      "pattern": "\\bvirginia\\s+premier",
+      "slug": "sentara-health-plans",
+      "name": "Sentara Health Plans",
+      "payer_id": "sentara-health-plans"
+    },
+    {
+      "pattern": "\\bmartin'?s\\s+point\\s+health",
+      "slug": "martins-point-hc",
+      "name": "Martin's Point Health Care",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\btufts\\s+health",
+      "slug": "point32health",
+      "name": "Point32Health (Harvard Pilgrim / Tufts)",
+      "payer_id": "point32health"
+    },
+    {
+      "pattern": "\\bnhp\\b|\\bneighborhood\\s+health\\s+plan\\s+of\\s+ri",
+      "slug": "nhpri",
+      "name": "Neighborhood Health Plan of Rhode Island",
+      "payer_id": "nhpri"
+    },
+    {
+      "pattern": "\\baloha\\s*care\\b",
+      "slug": "alohacare",
+      "name": "AlohaCare",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bohana\\s+health",
+      "slug": "centene",
+      "name": "Centene Corporation (WellCare / Ambetter / Health Net)",
+      "payer_id": "centene"
+    },
+    {
+      "pattern": "\\bhealth\\s+plan\\s+of\\s+nevada",
+      "slug": "unitedhealth-group",
+      "name": "UnitedHealth Group (UnitedHealthcare)",
+      "payer_id": "uhc-optum"
+    },
+    {
+      "pattern": "\\bprominence\\s+health",
+      "slug": "prominence-health",
+      "name": "Prominence Health Plan",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bmountain\\s+health\\s+co-?op",
+      "slug": "mountain-health-coop",
+      "name": "Mountain Health CO-OP",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bcommon\\s+ground\\s+healthcare",
+      "slug": "common-ground-hc",
+      "name": "Common Ground Healthcare Cooperative",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bgroup\\s+health\\s+cooperative[-\\s]+(?:of\\s+south\\s+central\\s+wisconsin|scw)\\b",
+      "slug": "ghc-scw",
+      "name": "Group Health Cooperative of South Central Wisconsin",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bchorus\\s+community\\s+health",
+      "slug": "chorus-community-hp",
+      "name": "Chorus Community Health Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bmhs\\s+health\\s+wisconsin",
+      "slug": "centene",
+      "name": "Centene Corporation (WellCare / Ambetter / Health Net)",
+      "payer_id": "centene"
+    },
+    {
+      "pattern": "\\bmy\\s+choice\\s+wisconsin",
+      "slug": "molina-healthcare",
+      "name": "Molina Healthcare Inc.",
+      "payer_id": "molina"
+    },
+    {
+      "pattern": "\\bcommunity\\s+care\\s+inc",
+      "slug": "community-care-wi",
+      "name": "Community Care Inc. (WI)",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\binclusa\\b|\\blakeland\\s+care",
+      "slug": "inclusa-wi",
+      "name": "Inclusa / My Choice Family Care",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bcare\\s+wisconsin",
+      "slug": "molina-healthcare",
+      "name": "Molina Healthcare Inc.",
+      "payer_id": "molina"
+    },
+    {
+      "pattern": "\\bcobalt\\b",
+      "slug": "cobalt-health",
+      "name": "Cobalt",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bemergient\\b",
+      "slug": "emergient",
+      "name": "Emergient",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bhealth\\s+management\\s+administrators",
+      "slug": "health-management-administrators",
+      "name": "Health Management Administrators",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bimperial\\s+(?:health\\s+plan|insurance\\s+companies|health\\s+holdings)\\b",
+      "slug": "imperial-health-plan",
+      "name": "Imperial Health Plan / Imperial Insurance Companies",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bantidote\\s+health\\b",
+      "slug": "antidote-health",
+      "name": "Antidote Health",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\baspirus\\b",
+      "slug": "aspirus-health-plan",
+      "name": "Aspirus Health Plan",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bpeak\\s+health\\b|\\bwest\\s+virginia\\s+united\\s+health\\s+system\\b",
+      "slug": "peak-health",
+      "name": "Peak Health (WVU Medicine)",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\bcommunitycare\\b|\\bst\\.?\\s*francis\\s+health\\s+system.*st\\.?\\s*john",
+      "slug": "communitycare-ok",
+      "name": "CommunityCare (OK)",
+      "payer_id": null
+    },
+    {
+      "pattern": "\\balliant\\s+health\\s+plans\\b",
+      "slug": "alliant-health-plans",
+      "name": "Alliant Health Plans",
+      "payer_id": null
+    },
+    {
+      "pattern": "^harbor\\s+health$",
+      "slug": "harbor-health-tx",
+      "name": "Harbor Health",
+      "payer_id": null
+    },
+    {
+      "pattern": "^22\\s+health$",
+      "slug": "22-health",
+      "name": "22 Health (FL)",
+      "payer_id": null
+    }
+  ],
+  "ma_excluded_contracts": [
+    {
+      "contract_no": "H1189",
+      "payer": "CHRISTUS Health Plan (TX/NM)",
+      "effective_date": "2026-12-31",
+      "reason": "Confirmed MA exit ahead of Jan 1, 2027 CMS-0057-F mandate"
+    },
+    {
+      "contract_no": "H8298",
+      "payer": "Horizon / Braven Health (NJ)",
+      "effective_date": "2026-12-31",
+      "reason": "Confirmed MA exit ahead of Jan 1, 2027 CMS-0057-F mandate"
+    },
+    {
+      "contract_no": "H0885",
+      "payer": "Horizon / Braven Health (NJ)",
+      "effective_date": "2026-12-31",
+      "reason": "Confirmed MA exit ahead of Jan 1, 2027 CMS-0057-F mandate"
+    },
+    {
+      "contract_no": "H6202",
+      "payer": "NextBlue of North Dakota",
+      "effective_date": "2026-12-31",
+      "reason": "Confirmed MA exit ahead of Jan 1, 2027 CMS-0057-F mandate"
+    },
+    {
+      "contract_no": "H1347",
+      "payer": "Patrius / BCBS Mississippi",
+      "effective_date": "2026-12-31",
+      "reason": "Confirmed MA exit ahead of Jan 1, 2027 CMS-0057-F mandate"
+    }
+  ],
+  "mco_exclusions": {
+    "program_substrings": [
+      "dental",
+      "transport",
+      "non-emergency",
+      "pharmacy",
+      "pbm"
+    ],
+    "pccm_exception_substrings": [
+      "colorado access"
+    ],
+    "plan_substrings": [
+      "dentaquest",
+      "mcna dental",
+      "liberty dental",
+      "delta dental",
+      "mtm ",
+      "modivcare",
+      "logisticare",
+      "optumrx",
+      "magellan rx",
+      "express scripts",
+      "caremark",
+      "mdwise",
+      "scott & white",
+      "firstcare health plans"
+    ],
+    "parent_substrings": [
+      "optumrx",
+      "dentaquest",
+      "delta dental",
+      "modivcare",
+      "oklahoma health care authority",
+      "mdwise",
+      "baylor scott & white",
+      "scott & white health plan"
+    ]
+  },
+  "mco_routing_overrides": {
+    "state_plan_exact": [
+      {
+        "state": "WA",
+        "plan_lower": "community health plan",
+        "slug": "chpw",
+        "name": "Community Health Plan of Washington",
+        "payer_id": "chpw"
+      }
+    ],
+    "keyword_routes": [
+      {
+        "match_fields": [
+          "plan",
+          "parent"
+        ],
+        "substrings": [
+          "amerihealth",
+          "performcare"
+        ],
+        "slug": "amerihealth-caritas",
+        "name": "AmeriHealth Caritas",
+        "payer_id": "amerihealth-caritas"
+      },
+      {
+        "match_fields": [
+          "plan"
+        ],
+        "substrings": [
+          "keystone first"
+        ],
+        "slug": "amerihealth-caritas",
+        "name": "AmeriHealth Caritas",
+        "payer_id": "amerihealth-caritas"
+      }
+    ],
+    "clear_parent_substrings": [
+      "blue cross blue shield association",
+      "vista"
+    ]
+  },
+  "qhp_sadp_regex": "dental|dencap|insuringsmiles|bestlife|dentegra|dominionnational|guardianlife|guardiananytime|metlife|renaissance|solstice|truassure|unitedconcordia|ameritas|altus|dentaquest|emihealth|alpha-?dental|ncd\\.com|beam",
+  "qhp_excluded_regex": "\\bcigna\\b|bswhealth|swhp",
+  "qhp_hios_overrides": {
+    "13262": "Arkansas Blue Cross and Blue Shield",
+    "48772": "Arkansas Blue Cross and Blue Shield",
+    "31274": "Highmark Health",
+    "76168": "Highmark Health",
+    "37160": "Blue Cross Blue Shield of North Dakota",
+    "11269": "Blue Cross Blue Shield of Wyoming",
+    "63251": "Community First Health Plans",
+    "59025": "Point32Health",
+    "19636": "Blue Cross and Blue Shield of Louisiana",
+    "97176": "Blue Cross and Blue Shield of Louisiana",
+    "74917": "McLaren Health Plan",
+    "73107": "AmeriHealth Caritas",
+    "33863": "BlueCross BlueShield of South Carolina",
+    "98185": "Blue Cross Blue Shield of Michigan",
+    "85533": "Imperial Insurance Companies",
+    "34826": "Imperial Insurance Companies",
+    "98113": "Imperial Health Plan of the Southwest"
+  },
+  "qhp_domain_hints": [
+    {
+      "pattern": "uhc|unitedhealth",
+      "parent_name": "UnitedHealth Group"
+    },
+    {
+      "pattern": "aetna|cvs",
+      "parent_name": "CVS Health"
+    },
+    {
+      "pattern": "anthem|elevance|wellpoint|amerigroup",
+      "parent_name": "Elevance Health"
+    },
+    {
+      "pattern": "ambetter|centene|wellcare|sunshine|peachstate|superiorhealth|buckeye|silversummit|coordinatedcare|mhsindiana|healthnet",
+      "parent_name": "Centene Corporation"
+    },
+    {
+      "pattern": "molina",
+      "parent_name": "Molina Healthcare"
+    },
+    {
+      "pattern": "humana",
+      "parent_name": "Humana Inc."
+    },
+    {
+      "pattern": "hcsc|bcbsil|bcbstx|bcbsok|bcbsnm|bcbsmt",
+      "parent_name": "Health Care Service Corporation"
+    },
+    {
+      "pattern": "floridablue|bcbsfl|guidewell",
+      "parent_name": "GuideWell Mutual Holding Corporation"
+    },
+    {
+      "pattern": "bcbsnc",
+      "parent_name": "Blue Cross and Blue Shield of North Carolina"
+    },
+    {
+      "pattern": "bcbsmi|bcbsm",
+      "parent_name": "Blue Cross Blue Shield of Michigan"
+    },
+    {
+      "pattern": "bcbssc|bluechoicesc",
+      "parent_name": "BlueCross BlueShield of South Carolina"
+    },
+    {
+      "pattern": "bcbsal",
+      "parent_name": "Blue Cross and Blue Shield of Alabama"
+    },
+    {
+      "pattern": "bcbst\\.com|bcbstn",
+      "parent_name": "BlueCross BlueShield of Tennessee"
+    },
+    {
+      "pattern": "bcbsla|louisianablue|lablue",
+      "parent_name": "Blue Cross and Blue Shield of Louisiana"
+    },
+    {
+      "pattern": "azblue|bcbsaz",
+      "parent_name": "Blue Cross Blue Shield of Arizona"
+    },
+    {
+      "pattern": "bcbsks\\.com",
+      "parent_name": "Blue Cross and Blue Shield of Kansas"
+    },
+    {
+      "pattern": "bluekc",
+      "parent_name": "Blue Cross and Blue Shield of Kansas City"
+    },
+    {
+      "pattern": "nebraskablue|bcbsne",
+      "parent_name": "Blue Cross and Blue Shield of Nebraska"
+    },
+    {
+      "pattern": "bcbsnd",
+      "parent_name": "Blue Cross Blue Shield of North Dakota"
+    },
+    {
+      "pattern": "bcbswy|11269-wy|wy_json_notification",
+      "parent_name": "Blue Cross Blue Shield of Wyoming"
+    },
+    {
+      "pattern": "wellmark",
+      "parent_name": "Wellmark Inc."
+    },
+    {
+      "pattern": "arkansasbluecross|arkansasoctave|arkbluecross|healthadvantage-hmo",
+      "parent_name": "Arkansas Blue Cross and Blue Shield"
+    },
+    {
+      "pattern": "bcbsms",
+      "parent_name": "Blue Cross & Blue Shield of Mississippi"
+    },
+    {
+      "pattern": "highmark",
+      "parent_name": "Highmark Health"
+    },
+    {
+      "pattern": "amerihealthcaritas|firstchoicenext",
+      "parent_name": "AmeriHealth Caritas"
+    },
+    {
+      "pattern": "ibx\\.com|amerihealth",
+      "parent_name": "Independence Health Group"
+    },
+    {
+      "pattern": "carefirst",
+      "parent_name": "CareFirst Inc."
+    },
+    {
+      "pattern": "horizonblue",
+      "parent_name": "Horizon BCBS of New Jersey"
+    },
+    {
+      "pattern": "caresource",
+      "parent_name": "CareSource Management Group"
+    },
+    {
+      "pattern": "oscar|hioscar",
+      "parent_name": "Oscar Health Inc."
+    },
+    {
+      "pattern": "kaiser",
+      "parent_name": "Kaiser Permanente"
+    },
+    {
+      "pattern": "selecthealth",
+      "parent_name": "Intermountain Health"
+    },
+    {
+      "pattern": "priorityhealth",
+      "parent_name": "Corewell Health"
+    },
+    {
+      "pattern": "medica\\.com",
+      "parent_name": "Medica Health Plans"
+    },
+    {
+      "pattern": "securityhealth|shp-web-public",
+      "parent_name": "Security Health Plan"
+    },
+    {
+      "pattern": "sanfordhealthplan",
+      "parent_name": "Sanford Health Plan"
+    },
+    {
+      "pattern": "averahealthplans|avera\\.org",
+      "parent_name": "Avera Health Plans"
+    },
+    {
+      "pattern": "quartzbenefits",
+      "parent_name": "Quartz Health Solutions"
+    },
+    {
+      "pattern": "deancare|ssmhealth",
+      "parent_name": "SSM Health / Dean Health Plan"
+    },
+    {
+      "pattern": "networkhealth",
+      "parent_name": "Network Health"
+    },
+    {
+      "pattern": "commongroundhealthcare",
+      "parent_name": "Common Ground Healthcare Cooperative"
+    },
+    {
+      "pattern": "ghcscw",
+      "parent_name": "Group Health Cooperative of South Central Wisconsin"
+    },
+    {
+      "pattern": "chorushealthplans",
+      "parent_name": "Chorus Community Health Plans"
+    },
+    {
+      "pattern": "christushealth",
+      "parent_name": "CHRISTUS Health Plan"
+    },
+    {
+      "pattern": "bswhealth|swhp",
+      "parent_name": "Baylor Scott & White Health Plan"
+    },
+    {
+      "pattern": "uhealthplan|utah\\.edu",
+      "parent_name": "University of Utah Health Plans"
+    },
+    {
+      "pattern": "communityhealthchoice",
+      "parent_name": "Community Health Choice"
+    },
+    {
+      "pattern": "communityfirsthealthplans",
+      "parent_name": "Community First Health Plans"
+    },
+    {
+      "pattern": "senderohealth",
+      "parent_name": "Sendero Health Plans"
+    },
+    {
+      "pattern": "avmed",
+      "parent_name": "AvMed Health Plans"
+    },
+    {
+      "pattern": "healthfirst\\.org|hf\\.org",
+      "parent_name": "Health First Health Plans"
+    },
+    {
+      "pattern": "fhcp\\.com",
+      "parent_name": "Florida Health Care Plans"
+    },
+    {
+      "pattern": "capitalhealth",
+      "parent_name": "Capital Health Plan"
+    },
+    {
+      "pattern": "medmutual",
+      "parent_name": "Medical Mutual of Ohio"
+    },
+    {
+      "pattern": "summacare",
+      "parent_name": "SummaCare Inc."
+    },
+    {
+      "pattern": "sentara|optimahealth",
+      "parent_name": "Sentara Health Plans"
+    },
+    {
+      "pattern": "mountainhealth|mhc\\.coop",
+      "parent_name": "Mountain Health CO-OP"
+    },
+    {
+      "pattern": "modahealth",
+      "parent_name": "Moda Health"
+    },
+    {
+      "pattern": "pacificsource",
+      "parent_name": "PacificSource Health Plans"
+    },
+    {
+      "pattern": "regence|bridgespan|cambia",
+      "parent_name": "Cambia Health Solutions"
+    },
+    {
+      "pattern": "premera|lifewise",
+      "parent_name": "Premera Blue Cross"
+    },
+    {
+      "pattern": "mclaren",
+      "parent_name": "McLaren Health Plan"
+    },
+    {
+      "pattern": "harvardpilgrim|point32health",
+      "parent_name": "Point32Health"
+    },
+    {
+      "pattern": "hmsa\\.com",
+      "parent_name": "Hawaii Medical Service Association"
+    },
+    {
+      "pattern": "wellsense",
+      "parent_name": "WellSense Health Plan"
+    },
+    {
+      "pattern": "healthpartners",
+      "parent_name": "HealthPartners Inc."
+    },
+    {
+      "pattern": "mercycare",
+      "parent_name": "MercyCare Health Plans"
+    },
+    {
+      "pattern": "hap\\.org",
+      "parent_name": "Henry Ford Health / HAP"
+    },
+    {
+      "pattern": "healthalliance\\.org",
+      "parent_name": "Carle Health / Health Alliance"
+    },
+    {
+      "pattern": "myiuhealth|iuhealthplans",
+      "parent_name": "Indiana University Health Plans"
+    },
+    {
+      "pattern": "bannerhealth",
+      "parent_name": "Banner Health Plans"
+    },
+    {
+      "pattern": "phs\\.org|presbyterian",
+      "parent_name": "Presbyterian Healthcare Services"
+    },
+    {
+      "pattern": "upmchealthplan",
+      "parent_name": "UPMC Health Plan"
+    },
+    {
+      "pattern": "geisinger",
+      "parent_name": "Geisinger / Risant Health"
+    },
+    {
+      "pattern": "capbluecross",
+      "parent_name": "Capital Blue Cross"
+    }
+  ]
+}
