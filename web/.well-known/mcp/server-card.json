@@ -1,0 +1,82 @@
+{
+  "serverInfo": {
+    "name": "open-lantern-payers-mcp",
+    "version": "1.0.0",
+    "title": "Open Lantern for Payers MCP Server",
+    "description": "Read-only CMS-0057-F electronic prior authorization (ePA) readiness telemetry across 116 major US health plans and 430 regulated parent organizations (CC BY 4.0)."
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://payerlantern.org/mcp"
+  },
+  "protocolVersion": "2025-03-26",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "search_payers",
+      "description": "Search CMS-0057-F ePA readiness records across 116 deep-audited US health plans and optionally all 430 regulated parent organizations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "Payer name, alias, or UM vendor keyword" },
+          "state": { "type": "string", "description": "Two-letter US state or territory code (e.g. CA, TX)" },
+          "disclosure_tier": { "type": "string", "description": "Filter deep payers by disclosure tier (fhir_documented, preview_documented, delegated_only, undisclosed)" },
+          "program": { "type": "string", "description": "Filter by regulated program (e.g. Medicare Advantage, Medicaid MCO, Medicaid FFS, FFM QHP)" },
+          "um_vendor": { "type": "string", "description": "Filter deep payers by delegated UM vendor keyword (e.g. evicore, carelon, evolent)" },
+          "min_score": { "type": "number", "description": "Minimum Open Lantern readiness score (0-100)" },
+          "include_universe": { "type": "boolean", "description": "When true, search all 430 regulated universe organizations instead of only the 116 deep-audited payers" },
+          "limit": { "type": "number", "description": "Maximum number of results to return (1-100, default 20)" }
+        }
+      }
+    },
+    {
+      "name": "get_payer_dossier",
+      "description": "Return the full payer readiness dossier and deterministic 4-part score breakdown (45/25/15/15) by payer_id, org_id, name, or alias.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payer_id": { "type": "string", "description": "Canonical payer_id, org_id, display name, or plan alias" }
+        },
+        "required": ["payer_id"]
+      }
+    },
+    {
+      "name": "get_epa_market_summary",
+      "description": "Return aggregate CMS-0057-F market summary including snapshot date, disclosure tier counts, workflow counts, regulated lives share, and Availity & OnyxOS hub counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://payerlantern.org/data/dataset.json",
+      "name": "dataset.json",
+      "mimeType": "application/json",
+      "description": "Full live telemetry dataset for Open Lantern for Payers"
+    },
+    {
+      "uri": "https://payerlantern.org/llms.txt",
+      "name": "llms.txt",
+      "mimeType": "text/markdown",
+      "description": "Concise llmstxt.org index and top payer dossiers"
+    },
+    {
+      "uri": "https://payerlantern.org/llms-full.txt",
+      "name": "llms-full.txt",
+      "mimeType": "text/markdown",
+      "description": "Single-fetch Markdown reference with rubric and 116-payer table"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "documentationUrl": "https://payerlantern.org/llms.txt"
+}

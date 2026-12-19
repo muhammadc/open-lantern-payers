@@ -87,7 +87,7 @@ jobs:
         run: |
           git config user.name "open-lantern-bot"
           git config user.email "open-lantern-bot@users.noreply.github.com"
-          git add data/raw/plannet data/raw/hubs data/raw/universe_probes data/raw/portals data/registry data/audits/portal_hash_cache.json data/audits/portal_audit_report.json data/audits/portal_audit_report.json.meta.json data/history/probe_timeseries.jsonl data/history/run_snapshots.jsonl web/data/dataset.json web/data/dataset.json.meta.json web/data/history.json web/data/history.json.meta.json web/data/exports
+          git add data/raw/plannet data/raw/hubs data/raw/universe_probes data/raw/portals data/registry data/audits/portal_hash_cache.json data/audits/portal_audit_report.json data/audits/portal_audit_report.json.meta.json data/history/probe_timeseries.jsonl data/history/run_snapshots.jsonl web/data/dataset.json web/data/dataset.json.meta.json web/data/history.json web/data/history.json.meta.json web/data/exports web/data/dataset.schema.json web/llms.txt web/llms-full.txt
           if ! git diff --cached --quiet; then
             git commit -m "chore(telemetry): weekly Plan-Net & hub conformance snapshot $(date -u +%Y-%m-%d)"
             git push

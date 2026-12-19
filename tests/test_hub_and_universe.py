@@ -172,8 +172,8 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     assert by_pid["caresource"]["parent_org"] == by_pid["commonwealth-care-alliance"]["parent_org"]
     assert "Braven" not in by_pid["horizon-bcbsnj"]["parent_org"]
 
-    # Verified A2 live-search payers earn Criterion 3 credit (A2=10 + Dev=5 => >=15 pts; plus hub signals where applicable)
-    assert by_pid["sentara-health-plans"]["open_lantern_score"] >= 15
+    # Verified A2 live-search payers earn Criterion 3 credit (A2=10 + subpage portal=3 => >=13 pts; plus hub/scope signals where applicable)
+    assert by_pid["sentara-health-plans"]["open_lantern_score"] >= 13
     assert by_pid["florida-blue"]["open_lantern_score"] >= 15
     assert by_pid["ibx"]["open_lantern_score"] >= 15
     assert by_pid["bcbs-rhode-island"]["open_lantern_score"] >= 50
@@ -213,11 +213,11 @@ def test_web_dataset_and_research_feed_integrity() -> None:
     assert {"epa_readiness_116_payers.csv", "cms_0057_payer_universe.parquet", "intermediary_hubs_snapshot.json"}.issubset(export_names)
     assert "county_audit" not in ds and "explorer_records" not in ds, "Legacy Florida payloads should be excluded from web dataset"
 
-    # Verify deterministic 100-point scorecard rubric (80/20) & per-org checks
+    # Verify deterministic 100-point scorecard rubric (45/25/15/15) & per-org checks
     rubric = ds.get("scorecard_rubric") or []
     assert len(rubric) == 4, f"Expected 4 scorecard criteria, got {len(rubric)}"
     assert sum(c["max_pts"] for c in rubric) == 100, "Scorecard rubric points must sum to 100"
-    assert [c["max_pts"] for c in rubric] == [45, 35, 15, 5]
+    assert [c["max_pts"] for c in rubric] == [45, 25, 15, 15]
     valid_statuses = {
         "verified_fhir",
         "epa_documented",

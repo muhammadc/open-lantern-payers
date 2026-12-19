@@ -15,6 +15,7 @@ import json
 import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 from pydantic import BaseModel, Field
 
@@ -60,12 +61,10 @@ class RubricCriterion(BaseModel):
 
 class ScorecardWeights(BaseModel):
     epa_workflow_keys: list[str]
-    epa_specs_by_doc_count: dict[str, int]
-    epa_auth_gated_deduction: int = 8
+    epa_workflow_points: dict[str, dict[str, int]]
+    epa_auth_gated_deduction: int = 0
     epa_unscoped_caveat_deduction: int = 4
     epa_documented_floor: int = 10
-    epa_preview_with_hub: int
-    epa_preview_basic: int
     live_ehr_signal: int
     open_pa_hub: int
     cms_early_adopter: int
@@ -74,7 +73,9 @@ class ScorecardWeights(BaseModel):
     sma_valid_capability: int
     qhp_or_http_200: int
     dedicated_portal: int
+    subpage_portal: int = 3
     fallback_portal: int
+    legal_fallback_portal: int = 1
     tier_high: int
     tier_mid: int
 
@@ -232,10 +233,10 @@ def score_org(
     """Compute transparent, deterministic 0-100 Open Lantern Readiness Score from config/domain_schema.json.
 
     Sub-scores (sum = open_lantern_score, 0-100):
-      1. score_epa_specs (45 pts): Public Portal FHIR ePA Specs (CRD / DTR / PAS)
-      2. score_hub_ehr (35 pts): Live EHR + Open PA Hub + CMS Early Adopter (capped at 35)
+      1. score_epa_specs (45 pts): Da Vinci FHIR ePA Workflow Specs (CRD / DTR / PAS)
+      2. score_hub_ehr (25 pts): Live EHR & Open PA Hub Execution (capped at 25)
       3. score_fhir_baseline (15 pts): Live Public FHIR Baseline — Plan-Net / SMA / QHP
-      4. score_dev_portal (5 pts): Developer Portal Discovery (Plan-Net SMART is unscored telemetry)
+      4. score_dev_portal (15 pts): Portal Quality & Scope Transparency (Plan-Net SMART is unscored telemetry)
     """
     schema = load_domain_schema()
     w = schema.scorecard.weights
@@ -285,7 +286,7 @@ def score_org(
     )
     portal_url = dedicated_portal_url or fallback_portal_url
 
-    # 1. score_epa_specs (45 pts)
+    # 1. score_epa_specs (45 pts) — per-workflow Da Vinci IG points
     epa_depth = (deep.get("epa_depth") or {}) if deep else {}
     epa_tier = epa_depth.get("disclosure_tier")
     wf = epa_depth.get("workflows") or {}
@@ -298,27 +299,26 @@ def score_org(
             {"commercial_bundle_unscoped_lob", "x12_wrapper_ambiguity", "lob_scope_exclusion"}
         )
     )
-    has_preview_hub = any(v == "preview_hub" for v in wf_vals)
 
-    if epa_tier == "fhir_documented" or doc_count > 0:
-        capped_docs = min(4, max(1, doc_count))
-        base_pts = int(w.epa_specs_by_doc_count.get(str(capped_docs), 20))
-        if has_auth_gated:
-            base_pts -= int(w.epa_auth_gated_deduction)
-            if has_unscoped_caveat:
-                base_pts -= int(w.epa_unscoped_caveat_deduction)
-            score_epa_specs = max(int(w.epa_documented_floor), base_pts)
-        else:
-            score_epa_specs = base_pts
+    epa_raw = 0
+    for wf_key in w.epa_workflow_keys:
+        val = str(wf.get(wf_key) or "")
+        wf_map = w.epa_workflow_points.get(wf_key) or {}
+        epa_raw += int(wf_map.get(val, 0))
+
+    if doc_count > 0:
+        if has_unscoped_caveat:
+            epa_raw -= int(w.epa_unscoped_caveat_deduction)
+        score_epa_specs = min(45, max(int(w.epa_documented_floor), epa_raw))
         checks.append("P" if (doc_count >= 4 and not has_auth_gated) else "H")
-    elif epa_tier == "preview_documented":
-        score_epa_specs = w.epa_preview_with_hub if has_preview_hub else w.epa_preview_basic
+    elif epa_raw > 0:
+        score_epa_specs = min(45, epa_raw)
         checks.append("H")
     else:
         score_epa_specs = 0
         checks.append("U")
 
-    # 2. score_hub_ehr (35 pts)
+    # 2. score_hub_ehr (25 pts)
     hub_ehr_raw = 0
     if o.get("live_ehr_signal"):
         hub_ehr_raw += w.live_ehr_signal
@@ -355,15 +355,76 @@ def score_org(
             score_fhir_baseline = 0
             checks.append("U")
 
-    # 4. score_dev_portal (5 pts)
-    if dedicated_portal_url:
-        score_dev_portal = w.dedicated_portal
+    # 4. score_dev_portal (15 pts = Portal Discovery 0..5 + Delegated UM Clarity 0..5 + LOB/CPT Scope 0..5)
+    dev_portal_pts = 0
+    if portal_url:
+        parsed_portal = urlparse(str(portal_url))
+        p_host = (parsed_portal.hostname or "").lower()
+        p_path = (parsed_portal.path or "").lower()
+        dedicated_subdomains = (
+            "developer.",
+            "developers.",
+            "developerportal.",
+            "devportal.",
+            "devportal-",
+            "cmsapiportal.",
+            "developermarketplace.",
+            "fhir-developer.",
+            "data.",
+            "public-api.",
+            "interoperability.",
+            "interop.",
+        )
+        is_dedicated_host = (
+            any(p_host.startswith(sd) or f".{sd}" in p_host for sd in dedicated_subdomains)
+            or p_host.endswith(".apigee.io")
+        )
+        if is_dedicated_host or epa_tier == "fhir_documented" or bool(o.get("sma_registration_url")):
+            dev_portal_pts = int(w.dedicated_portal)
+        elif p_path in ("", "/"):
+            dev_portal_pts = 0
+        elif any(seg in p_path for seg in ("/legal/", "/privacy", "/for-members/", "/footer/", "patient-access-api-usage")):
+            dev_portal_pts = int(w.legal_fallback_portal)
+        elif any(seg in p_path for seg in ("/interoperability", "/developers", "/api", "/provider-tools")):
+            dev_portal_pts = int(w.subpage_portal)
+        elif fallback_portal_url and not dedicated_portal_url:
+            dev_portal_pts = int(w.fallback_portal)
+        elif dedicated_portal_url:
+            dev_portal_pts = int(w.subpage_portal)
+
+    um_clarity_pts = 0
+    scope_pts = 0
+    if deep is not None:
+        um_txt = str(epa_depth.get("delegated_um_carveouts") or "").strip()
+        um_low = um_txt.lower()
+        if epa_depth.get("delegated_um_mapped_on_fhir") is True:
+            um_clarity_pts = 5
+        elif um_txt and not re.search(
+            r"undisclosed in public fhir docs|not mapped in public fhir docs|not enumerated",
+            um_low,
+        ):
+            um_clarity_pts = 3
+        elif um_txt and re.search(r"not mapped in public fhir docs|not enumerated", um_low):
+            um_clarity_pts = 2
+        else:
+            um_clarity_pts = 0
+
+        if has_machine_readable_cpt_list(epa_depth):
+            scope_pts += 2
+        lob_disc = str(epa_depth.get("lob_scope_disclosure") or "").strip()
+        lob_low = lob_disc.lower()
+        if lob_disc and not lob_low.startswith("undisclosed") and not lob_low.startswith("gated"):
+            if not has_unscoped_caveat:
+                scope_pts += 3
+            else:
+                scope_pts += 1
+
+    score_dev_portal = min(15, dev_portal_pts + um_clarity_pts + scope_pts)
+    if score_dev_portal >= 10:
         checks.append("P")
-    elif fallback_portal_url:
-        score_dev_portal = w.fallback_portal
+    elif score_dev_portal > 0:
         checks.append("H")
     else:
-        score_dev_portal = 0
         checks.append("U")
 
     score = score_epa_specs + score_hub_ehr + score_fhir_baseline + score_dev_portal

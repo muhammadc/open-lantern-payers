@@ -277,10 +277,10 @@ def build_payer_record(
             "top_badge_color": EMERALD if (epa.get("disclosure_tier") == "fhir_documented") else GOLD,
             "score": score,
             "breakdown": [
-                ("ePA Portal Specs", f"{s_epa}/45", EMERALD if s_epa > 0 else TEXT_DIM),
-                ("Hub / EHR / EA", f"{s_hub}/35", BLUE_ACCENT if s_hub > 0 else TEXT_DIM),
+                ("ePA Workflow Specs", f"{s_epa}/45", EMERALD if s_epa > 0 else TEXT_DIM),
+                ("Live EHR & PA Hubs", f"{s_hub}/25", BLUE_ACCENT if s_hub > 0 else TEXT_DIM),
                 ("Plan-Net FHIR", f"{s_fhir}/15", EMERALD if s_fhir >= 10 else (AMBER if s_fhir > 0 else TEXT_DIM)),
-                ("Dev Portal", f"{s_dev}/5", SKY_LINK if s_dev > 0 else TEXT_DIM),
+                ("Portal & Scope", f"{s_dev}/15", SKY_LINK if s_dev > 0 else TEXT_DIM),
             ],
             "lives": lives,
             "secondary_label": "Delegated UM" if um_short else "Programs",
@@ -296,6 +296,16 @@ def build_payer_record(
             "display_url": display_url,
             "image_url": image_url,
             "snapshot_date": snapshot_date,
+            "ssr": {
+                "disclosure_tier": str(epa.get("disclosure_tier") or "undisclosed"),
+                "disclosure_label": disc_label,
+                "access_posture": str(raw.get("access_posture") or "U"),
+                "programs": lobs,
+                "workflows": dict(epa.get("workflows") or {}),
+                "delegated_um": str(epa.get("delegated_um_carveouts") or "Undisclosed in public FHIR docs"),
+                "portal_url": raw.get("developer_portal_url") or epa.get("evidence_url") or "",
+                "fhir_url": raw.get("plannet_base_url") or "",
+            },
         }
 
     # Registry-tracked universe org (unlinked)
@@ -361,10 +371,10 @@ def build_payer_record(
         "top_badge_color": SKY_LINK,
         "score": score,
         "breakdown": [
-            ("ePA Portal Specs", f"{s_epa}/45", EMERALD if s_epa > 0 else TEXT_DIM),
-            ("Hub / EHR / EA", f"{s_hub}/35", BLUE_ACCENT if s_hub > 0 else TEXT_DIM),
+            ("ePA Workflow Specs", f"{s_epa}/45", EMERALD if s_epa > 0 else TEXT_DIM),
+            ("Live EHR & PA Hubs", f"{s_hub}/25", BLUE_ACCENT if s_hub > 0 else TEXT_DIM),
             ("Plan-Net FHIR", f"{s_fhir}/15", EMERALD if s_fhir >= 10 else (AMBER if s_fhir > 0 else TEXT_DIM)),
-            ("Dev Portal", f"{s_dev}/5", SKY_LINK if s_dev > 0 else TEXT_DIM),
+            ("Portal & Scope", f"{s_dev}/15", SKY_LINK if s_dev > 0 else TEXT_DIM),
         ],
         "lives": lives,
         "secondary_label": "Programs",
@@ -380,6 +390,16 @@ def build_payer_record(
         "display_url": display_url,
         "image_url": image_url,
         "snapshot_date": snapshot_date,
+        "ssr": {
+            "disclosure_tier": "registry_only",
+            "disclosure_label": st_label,
+            "access_posture": "U",
+            "programs": progs,
+            "workflows": {},
+            "delegated_um": "Not deep-audited (registry-tracked organization)",
+            "portal_url": str(raw.get("portal_url") or ""),
+            "fhir_url": str(raw.get("fhir_url") or ""),
+        },
     }
 
 
@@ -776,6 +796,76 @@ def build_payer_html(template_html: str, record: dict[str, Any]) -> str:
         doc,
         r'<meta\s+name="twitter:image"\s+content="[^"]*"\s*/?>',
         f'<meta name="twitter:image" content="{e_image_url}" />',
+    )
+
+    # Per-payer schema.org JSON-LD for non-JS AI and search crawlers
+    ssr = record.get("ssr") or {}
+    ld_obj = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": record["name"],
+        "url": record["page_url"],
+        "description": record["meta_desc"],
+        "dateModified": f"{record['snapshot_date']}T00:00:00Z",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "about": {
+            "@type": "Organization",
+            "name": record["name"],
+        },
+        "additionalProperty": [
+            {"@type": "PropertyValue", "name": "open_lantern_score", "value": record["score"], "maxValue": 100},
+            {"@type": "PropertyValue", "name": "regulated_lives", "value": record["lives"]},
+            {"@type": "PropertyValue", "name": "disclosure_tier", "value": ssr.get("disclosure_tier", "")},
+            {"@type": "PropertyValue", "name": "access_posture", "value": ssr.get("access_posture", "")},
+        ],
+    }
+    ld_script = f'<script type="application/ld+json">{json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")}</script>\n</head>'
+    doc = re.sub(r"</head>", lambda _: ld_script, doc, count=1, flags=re.IGNORECASE)
+
+    # Static crawlable semantic dossier fallback inside #dossier-shell (overwritten when app.js boots)
+    bk_items = "".join(
+        f"<li><strong>{html.escape(lbl)}:</strong> {html.escape(val)}</li>"
+        for lbl, val, _ in record["breakdown"]
+    )
+    progs_txt = ", ".join(str(x) for x in (ssr.get("programs") or [])) or "Not enumerated"
+    wf_map = ssr.get("workflows") or {}
+    if wf_map:
+        wf_items = "".join(
+            f"<li><strong>{html.escape(k)}:</strong> {html.escape(str(wf_map.get(k) or 'undisclosed'))}</li>"
+            for k in ("crd", "dtr", "pas_submit", "pas_updates_push")
+        )
+        wf_block = f"<h2>Da Vinci FHIR ePA Workflows</h2><ul>{wf_items}</ul>"
+    else:
+        wf_block = ""
+    links_html = []
+    if ssr.get("portal_url"):
+        u = html.escape(str(ssr["portal_url"]), quote=True)
+        links_html.append(f'<li><strong>Developer / Portal URL:</strong> <a href="{u}" rel="noopener">{u}</a></li>')
+    if ssr.get("fhir_url"):
+        u = html.escape(str(ssr["fhir_url"]), quote=True)
+        links_html.append(f'<li><strong>Plan-Net FHIR Base URL:</strong> <a href="{u}" rel="noopener">{u}</a></li>')
+    links_block = f"<h2>Endpoints &amp; References</h2><ul>{''.join(links_html)}</ul>" if links_html else ""
+    ssr_html = (
+        f'<div class="dossier-shell" id="dossier-shell">'
+        f'<article class="ssr-dossier-fallback" data-payer-slug="{html.escape(record["slug"], quote=True)}">'
+        f'<h1>{html.escape(record["name"])}</h1>'
+        f'<p><strong>Open Lantern Readiness Score:</strong> {record["score"]}/100 ({html.escape(ssr.get("disclosure_label", ""))}) &middot; '
+        f'<strong>Regulated Lives:</strong> {html.escape(record["lives"])} &middot; '
+        f'<strong>Snapshot:</strong> {html.escape(record["snapshot_date"])}</p>'
+        f'<p><strong>Programs:</strong> {html.escape(progs_txt)}</p>'
+        f'<h2>4-Part Score Breakdown</h2><ul>{bk_items}</ul>'
+        f'{wf_block}'
+        f'<h2>Delegated UM Carve-Outs</h2><p>{html.escape(str(ssr.get("delegated_um") or ""))}</p>'
+        f'{links_block}'
+        f'</article>'
+        f'</div>'
+    )
+    doc = re.sub(
+        r'<div\s+class="dossier-shell"\s+id="dossier-shell">\s*</div>',
+        lambda _: ssr_html,
+        doc,
+        count=1,
+        flags=re.IGNORECASE,
     )
 
     # Rewrite relative root assets in <head>/<body> so /payer/<slug>/ loads them cleanly

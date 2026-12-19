@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://payerlantern.org/data/dataset.schema.json",
+  "title": "Open Lantern for Payers Dataset",
+  "description": "Schema for web/data/dataset.json containing CMS-0057-F ePA readiness telemetry, Plan-Net FHIR probes, intermediary hub snapshots, and the regulated US payer universe.",
+  "type": "object",
+  "required": [
+    "payers",
+    "payer_universe",
+    "scorecard_rubric",
+    "epa_audit",
+    "telemetry_snapshot_utc"
+  ],
+  "properties": {
+    "telemetry_snapshot_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dataset_rebuilt_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "headline": {
+      "type": "object"
+    },
+    "epa_audit": {
+      "type": "object",
+      "properties": {
+        "audit_date_utc": {
+          "type": "string"
+        },
+        "methodology_statement": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "object"
+        }
+      }
+    },
+    "scorecard_rubric": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "cat",
+          "label",
+          "max_pts"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "cat": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "max_pts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    },
+    "payers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "payer_id",
+          "display_name",
+          "open_lantern_score",
+          "score_epa_specs",
+          "score_hub_ehr",
+          "score_fhir_baseline",
+          "score_dev_portal"
+        ],
+        "properties": {
+          "payer_id": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "parent_org": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "segment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "regulated_enrollment": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "open_lantern_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "score_epa_specs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45
+          },
+          "score_hub_ehr": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "score_fhir_baseline": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "score_dev_portal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "scorecard_checks": {
+            "type": "string"
+          },
+          "operational_status": {
+            "type": "string"
+          },
+          "access_posture": {
+            "type": "string"
+          },
+          "developer_portal_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "plannet_base_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "epa_depth": {
+            "type": "object"
+          },
+          "intermediary_hubs": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "payer_universe": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "score",
+          "s_epa",
+          "s_hub",
+          "s_fhir",
+          "s_dev",
+          "status",
+          "checks"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "s_epa": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45
+          },
+          "s_hub": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "s_fhir": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "s_dev": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "status": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "hubs_summary": {
+      "type": "object"
+    },
+    "universe_summary": {
+      "type": "object"
+    },
+    "open_exports": {
+      "type": "array"
+    },
+    "provenance_manifest": {
+      "type": "array"
+    },
+    "domain_schema": {
+      "type": "object"
+    },
+    "latest_changes": {
+      "type": "object"
+    }
+  }
+}

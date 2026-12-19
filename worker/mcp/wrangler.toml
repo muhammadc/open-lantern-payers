@@ -1,0 +1,15 @@
+name = "open-lantern-payers-mcp"
+main = "worker.js"
+compatibility_date = "2026-12-17"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1

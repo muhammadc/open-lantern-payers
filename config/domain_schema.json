@@ -1,7 +1,7 @@
 {
   "project": {
     "repo_slug": "muhammadc/open-lantern-payers",
-    "canonical_base_url": "https://muhammadc.github.io/open-lantern-payers",
+    "canonical_base_url": "https://payerlantern.org",
     "contact_email": "info@payerlantern.org"
   },
   "live_telemetry_artifacts": [
@@ -34,7 +34,7 @@
       "badge_label": "Plan-Net A1 · Metadata Only",
       "badge_class": "badge-a1",
       "og_color": [251, 191, 36],
-      "points": 8,
+      "points": 6,
       "desc": "Public /metadata HTTP 200, while unauthenticated resource search returns 401/404/5xx."
     },
     "A0": {
@@ -132,14 +132,14 @@
       {
         "id": "epa_portal",
         "cat": "CMS-0057-F",
-        "label": "Public Portal FHIR ePA Specs (CRD / DTR / PAS)",
+        "label": "Da Vinci FHIR ePA Workflow Specs (CRD / DTR / PAS)",
         "max_pts": 45
       },
       {
         "id": "epa_external",
         "cat": "CMS-0057-F",
-        "label": "Live Hub / EHR / Early Adopter Execution",
-        "max_pts": 35
+        "label": "Live EHR & Open PA Hub Execution",
+        "max_pts": 25
       },
       {
         "id": "fhir_live",
@@ -149,33 +149,58 @@
       },
       {
         "id": "dev_smart",
-        "cat": "Dev & Auth",
-        "label": "Developer Portal Discovery",
-        "max_pts": 5
+        "cat": "Portal & Scope",
+        "label": "Portal Quality & Scope Transparency",
+        "max_pts": 15
       }
     ],
     "weights": {
       "epa_workflow_keys": ["crd", "dtr", "pas_submit", "pas_updates_push"],
-      "epa_specs_by_doc_count": {
-        "4": 45,
-        "3": 38,
-        "2": 30,
-        "1": 20
+      "epa_workflow_points": {
+        "crd": {
+          "documented_ig": 12,
+          "documented_auth_gated": 8,
+          "preview_hub": 3,
+          "coming_soon": 1,
+          "partial_deferred": 1
+        },
+        "dtr": {
+          "documented_ig": 12,
+          "documented_auth_gated": 8,
+          "preview_hub": 3,
+          "coming_soon": 1,
+          "partial_deferred": 1
+        },
+        "pas_submit": {
+          "documented_ig": 14,
+          "documented_auth_gated": 10,
+          "preview_hub": 4,
+          "coming_soon": 1,
+          "partial_deferred": 1
+        },
+        "pas_updates_push": {
+          "documented_ig": 7,
+          "documented_auth_gated": 5,
+          "inquire_only": 4,
+          "preview_hub": 2,
+          "coming_soon": 1,
+          "partial_deferred": 1
+        }
       },
-      "epa_auth_gated_deduction": 8,
+      "epa_auth_gated_deduction": 0,
       "epa_unscoped_caveat_deduction": 4,
       "epa_documented_floor": 10,
-      "epa_preview_with_hub": 18,
-      "epa_preview_basic": 15,
-      "live_ehr_signal": 25,
-      "open_pa_hub": 20,
-      "cms_early_adopter": 10,
-      "hub_ehr_cap": 35,
-      "hub_ehr_pass_threshold": 25,
+      "live_ehr_signal": 18,
+      "open_pa_hub": 12,
+      "cms_early_adopter": 3,
+      "hub_ehr_cap": 25,
+      "hub_ehr_pass_threshold": 18,
       "sma_valid_capability": 15,
-      "qhp_or_http_200": 8,
+      "qhp_or_http_200": 6,
       "dedicated_portal": 5,
+      "subpage_portal": 3,
       "fallback_portal": 2,
+      "legal_fallback_portal": 1,
       "tier_high": 60,
       "tier_mid": 30
     }

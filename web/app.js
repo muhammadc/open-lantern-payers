@@ -1213,20 +1213,26 @@
 
   const FALLBACK_SCORE_WEIGHTS = {
     epa_workflow_keys: ["crd", "dtr", "pas_submit", "pas_updates_push"],
-    epa_specs_by_doc_count: { "4": 45, "3": 38, "2": 30, "1": 20 },
-    epa_auth_gated_deduction: 8,
+    epa_workflow_points: {
+      crd: { documented_ig: 12, documented_auth_gated: 8, preview_hub: 3, coming_soon: 1, partial_deferred: 1 },
+      dtr: { documented_ig: 12, documented_auth_gated: 8, preview_hub: 3, coming_soon: 1, partial_deferred: 1 },
+      pas_submit: { documented_ig: 14, documented_auth_gated: 10, preview_hub: 4, coming_soon: 1, partial_deferred: 1 },
+      pas_updates_push: { documented_ig: 7, documented_auth_gated: 5, inquire_only: 4, preview_hub: 2, coming_soon: 1, partial_deferred: 1 },
+    },
+    epa_auth_gated_deduction: 0,
     epa_unscoped_caveat_deduction: 4,
     epa_documented_floor: 10,
-    epa_preview_with_hub: 18,
-    epa_preview_basic: 15,
-    live_ehr_signal: 25,
-    open_pa_hub: 20,
-    cms_early_adopter: 10,
-    hub_ehr_cap: 35,
+    live_ehr_signal: 18,
+    open_pa_hub: 12,
+    cms_early_adopter: 3,
+    hub_ehr_cap: 25,
+    hub_ehr_pass_threshold: 18,
     sma_valid_capability: 15,
-    qhp_or_http_200: 8,
+    qhp_or_http_200: 6,
     dedicated_portal: 5,
+    subpage_portal: 3,
     fallback_portal: 2,
+    legal_fallback_portal: 1,
     tier_high: 60,
     tier_mid: 30,
   };
@@ -1273,18 +1279,18 @@
     const w = getScoreWeights();
     const postureSpecs = (state.data && state.data.domain_schema && state.data.domain_schema.postures) || {};
     const rubric = (state.data && state.data.scorecard_rubric) || [
-      { id: "epa_portal", cat: "CMS-0057-F", label: "Public Portal FHIR ePA Specs (CRD / DTR / PAS)", max_pts: 45 },
-      { id: "epa_external", cat: "CMS-0057-F", label: "Live Hub / EHR / Early Adopter Execution", max_pts: 35 },
+      { id: "epa_portal", cat: "CMS-0057-F", label: "Da Vinci FHIR ePA Workflow Specs (CRD / DTR / PAS)", max_pts: 45 },
+      { id: "epa_external", cat: "CMS-0057-F", label: "Live EHR & Open PA Hub Execution", max_pts: 25 },
       { id: "fhir_live", cat: "FHIR API", label: "Live Public FHIR Baseline — Plan-Net", max_pts: 15 },
-      { id: "dev_smart", cat: "Dev & Auth", label: "Developer Portal Discovery", max_pts: 5 },
+      { id: "dev_smart", cat: "Portal & Scope", label: "Portal Quality & Scope Transparency", max_pts: 15 },
     ];
     const ch = String((org && org.checks) || (deep && deep.scorecard_checks) || "UUUU");
 
-    // 1. Public Portal FHIR ePA Specs (45 pts)
+    // 1. Da Vinci FHIR ePA Workflow Specs (45 pts)
     const epaDepth = deep && deep.epa_depth ? deep.epa_depth : null;
-    const epaTier = epaDepth ? epaDepth.disclosure_tier : null;
     const wf = (epaDepth && epaDepth.workflows) || {};
     const wfKeys = w.epa_workflow_keys || ["crd", "dtr", "pas_submit", "pas_updates_push"];
+    const wfPtsMap = w.epa_workflow_points || FALLBACK_SCORE_WEIGHTS.epa_workflow_points;
     const docCount = wfKeys.filter((k) => wf[k] === "documented_ig" || wf[k] === "documented_auth_gated").length;
     const hasAuthGated = wfKeys.some((k) => wf[k] === "documented_auth_gated");
     const specCaveats = new Set((epaDepth && epaDepth.spec_caveats) || []);
@@ -1292,36 +1298,35 @@
       specCaveats.has("commercial_bundle_unscoped_lob") ||
       specCaveats.has("x12_wrapper_ambiguity") ||
       specCaveats.has("lob_scope_exclusion");
-    const authDed = Number(w.epa_auth_gated_deduction ?? 8);
     const caveatDed = Number(w.epa_unscoped_caveat_deduction ?? 4);
     const docFloor = Number(w.epa_documented_floor ?? 10);
-    const hasPreviewHub = wfKeys.some((k) => wf[k] === "preview_hub");
-    let pts1 = 0;
-    let reason1 = "No public CRD / DTR / PAS specs found on developer portal.";
-    if (epaTier === "fhir_documented" || docCount > 0) {
-      const cappedDocs = String(Math.min(4, Math.max(1, docCount)));
-      let basePts1 = Number((w.epa_specs_by_doc_count && w.epa_specs_by_doc_count[cappedDocs]) || 20);
-      if (hasAuthGated) {
-        const appliedDed = authDed + (hasUnscopedCaveat ? caveatDed : 0);
-        pts1 = Math.max(docFloor, basePts1 - appliedDed);
-        reason1 = `Parent/clearinghouse portal documents ${docCount}/4 FHIR ePA workflows behind an OAuth2 auth-gated gateway (${basePts1} base − ${authDed} auth-gated${hasUnscopedCaveat ? ` − ${caveatDed} LOB/X12 caveat` : ""} = ${pts1}/45 vs. open IG docs).`;
-      } else {
-        pts1 = basePts1;
-        reason1 =
-          docCount >= 4
-            ? "Public developer portal documents all 4 open FHIR ePA workflows (CRD, DTR, PAS Submit, PAS Subscription/Inquire)."
-            : `Public developer portal documents ${docCount}/4 open FHIR ePA workflows (proportional credit: 4=45, 3=38, 2=30, 1=20).`;
+
+    let rawPts1 = 0;
+    const wfParts = [];
+    wfKeys.forEach((k) => {
+      const val = String(wf[k] || "");
+      const m = wfPtsMap[k] || {};
+      const pVal = Number(m[val] || 0);
+      if (pVal > 0) {
+        rawPts1 += pVal;
+        const shortName = k === "pas_submit" ? "PAS Submit" : k === "pas_updates_push" ? "PAS Updates" : k.toUpperCase();
+        wfParts.push(`${shortName} +${pVal}`);
       }
-    } else if (epaTier === "preview_documented") {
-      pts1 = hasPreviewHub ? w.epa_preview_with_hub : w.epa_preview_basic;
-      reason1 = hasPreviewHub
-        ? "Public developer portal publishes interactive / preview hub FHIR ePA docs."
-        : "Public developer portal publishes coming-soon ePA docs.";
+    });
+    let pts1 = rawPts1;
+    let reason1 = "No public CRD / DTR / PAS specs found on developer portal.";
+    if (docCount > 0) {
+      if (hasUnscopedCaveat) rawPts1 -= caveatDed;
+      pts1 = Math.min(45, Math.max(docFloor, rawPts1));
+      reason1 = `Per-workflow Da Vinci IG points (${wfParts.join(", ")})${hasAuthGated ? " — auth-gated weights applied" : ""}${hasUnscopedCaveat ? ` − ${caveatDed} LOB/X12 caveat` : ""} = ${pts1}/45.`;
+    } else if (rawPts1 > 0) {
+      pts1 = Math.min(45, rawPts1);
+      reason1 = `Preview / coming-soon / partial ePA workflow docs (${wfParts.join(", ")}) = ${pts1}/45.`;
     }
     if (deep && deep.score_epa_specs != null) pts1 = Number(deep.score_epa_specs);
     else if (org && org.s_epa != null) pts1 = Number(org.s_epa);
 
-    // 2. Live Hub / EHR / Early Adopter Execution (additive & capped at hub_ehr_cap)
+    // 2. Live EHR & Open PA Hub Execution (additive & capped at hub_ehr_cap = 25)
     let liveEhr = null;
     let avPa = false;
     let oxPa = false;
@@ -1381,7 +1386,7 @@
         pts3 = (postureSpecs.A2 && postureSpecs.A2.points) ?? 10;
         reason3 = "Live unauthenticated FHIR search Bundles returned HTTP 200 with a /metadata quirk (A2).";
       } else if (posture === "A1") {
-        pts3 = (postureSpecs.A1 && postureSpecs.A1.points) ?? 8;
+        pts3 = (postureSpecs.A1 && postureSpecs.A1.points) ?? 6;
         reason3 = "Public /metadata HTTP 200 without open unauthenticated search (A1).";
       }
     } else if (c3 === "P") {
@@ -1394,21 +1399,15 @@
     if (deep && deep.score_fhir_baseline != null) pts3 = Number(deep.score_fhir_baseline);
     else if (org && org.s_fhir != null) pts3 = Number(org.s_fhir);
 
-    // 4. Developer Portal Discovery (5 pts; Plan-Net SMART is unscored telemetry only)
-    const c4 = ch[3] || "U";
+    // 4. Portal Quality & Scope Transparency (15 pts = Portal 0..5 + UM Carve-Outs 0..5 + LOB/CPT Scope 0..5)
     const smart = Boolean((org && org.smart) || (deep && deep.smart_config_valid));
-    const smartNote = smart ? " (SMART-on-FHIR discovery returned HTTP 200 — tracked as unscored telemetry.)" : "";
+    const smartNote = smart ? " (SMART-on-FHIR discovery HTTP 200 — unscored telemetry.)" : "";
     let pts4 = 0;
-    let reason4 = "No public developer portal, FHIR registration URL, or agency/QHP URL found.";
-    if (c4 === "P") {
-      pts4 = w.dedicated_portal;
-      reason4 = `Verified public developer portal or FHIR API registration URL discovered.${smartNote}`;
-    } else if (c4 === "H") {
-      pts4 = w.fallback_portal;
-      reason4 = `General agency homepage or QHP machine-readable index URL discovered (no dedicated developer portal).${smartNote}`;
-    }
     if (deep && deep.score_dev_portal != null) pts4 = Number(deep.score_dev_portal);
     else if (org && org.s_dev != null) pts4 = Number(org.s_dev);
+    const reason4 = deep
+      ? `Portal discovery (0–5) + delegated UM carve-out clarity (0–5) + LOB & machine-readable CPT scope (0–5) = ${pts4}/15.${smartNote}`
+      : `Portal discovery URL quality (0–5) for registry-tracked organization = ${pts4}/15.${smartNote}`;
 
     const earnedArr = [pts1, pts2, pts3, pts4];
     const reasonsArr = [reason1, reason2, reason3, reason4];
@@ -1452,10 +1451,10 @@
     const html = `
       <div class="about-stack">
         <div class="about-card">
-          <h4>Deterministic 100-Point Readiness Rubric (80/20 Rebalanced)</h4>
+          <h4>Deterministic 100-Point Readiness Rubric (45 / 25 / 15 / 15)</h4>
           <p>
             Every deeply audited payer (${deepCount}) and regulated CMS-0057-F parent organization (${fmtInt(uniCount)}) is scored automatically on the same 4 criteria:
-            <strong>80 points</strong> for CMS-0057-F electronic prior authorization (ePA) readiness plus <strong>20 points</strong> for live public FHIR Plan-Net baseline &amp; developer portal discovery—ensuring no zero-ePA plan can outscore a live EHR launch, open PA hub, or documented ePA plan.
+            <strong>70 points</strong> for CMS-0057-F Da Vinci ePA specs &amp; live EHR/hub execution plus <strong>30 points</strong> for live public FHIR baseline, portal quality, delegated UM clarity, and LOB/CPT scope transparency.
           </p>
           <div class="score-modal-tiers" aria-label="Score color tiers">
             <span class="score-modal-tier-item"><span class="badge badge-a3">60–100</span> Strong public readiness</span>
@@ -1476,24 +1475,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="payer-seg-sub">CMS-0057-F</span><div class="payer-name-cell">Public Portal FHIR ePA Specs</div></td>
+                <td><span class="payer-seg-sub">CMS-0057-F</span><div class="payer-name-cell">Da Vinci FHIR ePA Workflow Specs</div></td>
                 <td class="num mono"><strong>45</strong></td>
-                <td class="payer-seg-sub"><strong>45 pts</strong> full 4/4 documented IGs (CRD, DTR, PAS Submit, PAS Subscription/Inquire) · <strong>38 pts</strong> (3/4) · <strong>30 pts</strong> (2/4) · <strong>20 pts</strong> (1/4) · <strong>15–18 pts</strong> preview / coming-soon docs · <strong>0 pts</strong> undisclosed or delegated-only.</td>
+                <td class="payer-seg-sub">Per-workflow IG points: <strong>CRD</strong> 12 (auth-gated 8, preview 3, soon/partial 1) · <strong>DTR</strong> 12 (8, 3, 1) · <strong>PAS Submit</strong> 14 (10, 4, 1) · <strong>PAS Updates/Push</strong> 7 (5, inquire-only 4, preview 2, soon/partial 1). Unscoped LOB/X12 caveat subtracts 4 (floored at 10 when documented).</td>
               </tr>
               <tr>
-                <td><span class="payer-seg-sub">CMS-0057-F</span><div class="payer-name-cell">Live Hub / EHR / Early Adopter</div></td>
-                <td class="num mono"><strong>35</strong></td>
-                <td class="payer-seg-sub">Additive, capped at 35: <strong>+25 pts</strong> confirmed live EHR production ePA launch · <strong>+20 pts</strong> open CMS-0057-F PA Hub (Availity or OnyxOS/Safhir; non-PA P2P-only = 0) · <strong>+10 pts</strong> CMS Early Adopter cohort.</td>
+                <td><span class="payer-seg-sub">CMS-0057-F</span><div class="payer-name-cell">Live EHR &amp; Open PA Hub Execution</div></td>
+                <td class="num mono"><strong>25</strong></td>
+                <td class="payer-seg-sub">Additive, capped at 25: <strong>+18 pts</strong> confirmed live EHR production ePA launch · <strong>+12 pts</strong> open CMS-0057-F PA Hub (Availity or OnyxOS/Safhir; non-PA P2P-only = 0) · <strong>+3 pts</strong> CMS Early Adopter cohort.</td>
               </tr>
               <tr>
                 <td><span class="payer-seg-sub">FHIR API</span><div class="payer-name-cell">Live Public FHIR Baseline — Plan-Net</div></td>
                 <td class="num mono"><strong>15</strong></td>
-                <td class="payer-seg-sub"><strong>15 pts</strong> <code>A3</code> open anonymous (or verified SMA CapabilityStatement) · <strong>10 pts</strong> <code>A2</code> open w/ quirk · <strong>8 pts</strong> <code>A1</code> metadata-only / QHP JSON · <strong>0 pts</strong> <code>A0</code> confirmed portal-gated or <code>U</code> Not Cataloged.</td>
+                <td class="payer-seg-sub"><strong>15 pts</strong> <code>A3</code> open anonymous (or verified SMA CapabilityStatement) · <strong>10 pts</strong> <code>A2</code> open w/ quirk · <strong>6 pts</strong> <code>A1</code> metadata-only / QHP JSON · <strong>0 pts</strong> <code>A0</code> confirmed portal-gated or <code>U</code> Not Cataloged.</td>
               </tr>
               <tr>
-                <td><span class="payer-seg-sub">Dev &amp; Auth</span><div class="payer-name-cell">Developer Portal Discovery</div></td>
-                <td class="num mono"><strong>5</strong></td>
-                <td class="payer-seg-sub"><strong>5 pts</strong> verified public developer portal or FHIR API registration URL (<strong>2 pts</strong> general agency/QHP URL only in universe) · <strong>0 pts</strong> none. <em>Plan-Net <code>/.well-known/smart-configuration</code> is tracked as unscored telemetry only (0 pts) because Plan-Net directories are unauthenticated by CMS rule.</em></td>
+                <td><span class="payer-seg-sub">Portal &amp; Scope</span><div class="payer-name-cell">Portal Quality &amp; Scope Transparency</div></td>
+                <td class="num mono"><strong>15</strong></td>
+                <td class="payer-seg-sub"><strong>Portal Discovery (0–5):</strong> 5 dedicated dev/API host · 3 interoperability/api subpage · 2 registry fallback · 1 legal/privacy page · 0 bare homepage. <strong>Delegated UM Clarity (0–5):</strong> 5 FHIR-mapped · 3 named/clear · 2 noted but unmapped · 0 undisclosed. <strong>LOB &amp; CPT Scope (0–5):</strong> +2 machine-readable CPT list · +3 clear LOB scope (+1 if caveated). <em>Plan-Net SMART discovery is unscored telemetry (0 pts).</em></td>
               </tr>
             </tbody>
           </table>
@@ -1539,7 +1538,7 @@
             <div class="kv-k">Open Lantern Readiness Score</div>
             <button type="button" class="score-explain-link" data-explain-score>Explain rubric</button>
           </div>
-          <div class="payer-seg-sub">Deterministic 4-criterion rubric (80 pts CMS-0057-F ePA · 20 pts FHIR Baseline &amp; Dev Portal)</div>
+          <div class="payer-seg-sub">75 pts CMS-0057-F ePA &amp; Scope · 25 pts FHIR Baseline &amp; Portal (45/25/15/15 rubric)</div>
         </div>
         <div class="scorecard-hero-num">${Number(score) || 0}<span class="scorecard-hero-denom">/100</span></div>
       </div>
@@ -5523,6 +5522,98 @@
       state.data = await dataResp.json();
       state.researchFeed = feedResp.ok ? await feedResp.json() : null;
       state.usMapGeo = await geoResp.json();
+
+      if (
+        typeof navigator !== "undefined" &&
+        navigator.modelContext &&
+        typeof navigator.modelContext.registerTool === "function"
+      ) {
+        try {
+          navigator.modelContext.registerTool({
+            name: "search_payers",
+            description: "Search Open Lantern for Payers CMS-0057-F ePA readiness records across 116 deep-audited payers and 430 regulated organizations.",
+            inputSchema: {
+              type: "object",
+              properties: {
+                query: { type: "string", description: "Payer name, alias, or UM vendor keyword" },
+                state: { type: "string", description: "Two-letter US state code" },
+                disclosure_tier: { type: "string", description: "ePA disclosure tier (fhir_documented, preview_documented, delegated_only, undisclosed)" },
+                min_score: { type: "number", description: "Minimum Open Lantern score (0-100)" },
+                limit: { type: "number", description: "Maximum results to return (default 20)" },
+              },
+            },
+            execute: async (args = {}) => {
+              const q = String(args.query || "").trim().toLowerCase();
+              const st = String(args.state || "").trim().toUpperCase();
+              const tier = String(args.disclosure_tier || "").trim().toLowerCase();
+              const minScore = Number(args.min_score || 0);
+              const limit = Math.max(1, Math.min(100, Number(args.limit || 20)));
+              const rows = (state.data.payers || [])
+                .filter((p) => {
+                  const epa = p.epa_depth || {};
+                  if (tier && String(epa.disclosure_tier || "").toLowerCase() !== tier) return false;
+                  if (Number(p.open_lantern_score || 0) < minScore) return false;
+                  if (st) {
+                    const pStates = (epa.states || []).map((s) => String(s).toUpperCase());
+                    if (!pStates.includes(st) && !pStates.includes("NATIONAL")) return false;
+                  }
+                  if (q) {
+                    const hay = [
+                      p.payer_id,
+                      p.display_name,
+                      p.parent_org,
+                      epa.delegated_um_carveouts,
+                      ...(p.plan_aliases || []),
+                    ]
+                      .filter(Boolean)
+                      .join(" ")
+                      .toLowerCase();
+                    if (!hay.includes(q)) return false;
+                  }
+                  return true;
+                })
+                .slice(0, limit)
+                .map((p) => ({
+                  payer_id: p.payer_id,
+                  display_name: p.display_name,
+                  score: p.open_lantern_score,
+                  score_epa_specs: p.score_epa_specs,
+                  score_hub_ehr: p.score_hub_ehr,
+                  score_fhir_baseline: p.score_fhir_baseline,
+                  score_dev_portal: p.score_dev_portal,
+                  disclosure_tier: (p.epa_depth || {}).disclosure_tier || null,
+                  regulated_enrollment: p.regulated_enrollment || 0,
+                }));
+              return { content: [{ type: "text", text: JSON.stringify({ count: rows.length, payers: rows }) }] };
+            },
+          });
+          navigator.modelContext.registerTool({
+            name: "get_payer_dossier",
+            description: "Retrieve the full CMS-0057-F ePA readiness dossier and 4-part score breakdown for a payer by payer_id, org_id, or name.",
+            inputSchema: {
+              type: "object",
+              properties: {
+                payer_id: { type: "string", description: "Canonical payer_id, org_id, or display name" },
+              },
+              required: ["payer_id"],
+            },
+            execute: async (args = {}) => {
+              const target = String(args.payer_id || "").trim();
+              const resolved = target ? resolvePayerById(target) : null;
+              if (!resolved) {
+                return { content: [{ type: "text", text: JSON.stringify({ error: `Payer not found: ${target}` }) }], isError: true };
+              }
+              const payload =
+                resolved.kind === "deep"
+                  ? { kind: "deep", payer: resolved.payer, breakdown: computeScoreBreakdown(resolved.payer, null) }
+                  : { kind: "universe", org: resolved.org, breakdown: computeScoreBreakdown(null, resolved.org) };
+              return { content: [{ type: "text", text: JSON.stringify(payload) }] };
+            },
+          });
+        } catch (err) {
+          // Progressive enhancement: ignore unsupported browser registration errors
+        }
+      }
 
       const defaultSt =
         state.config &&

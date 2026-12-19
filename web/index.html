@@ -4,28 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Lantern for Payers | CMS-0057-F ePA Readiness &amp; FHIR Telemetry</title>
-  <meta name="description" content="Live CMS-0057-F electronic prior authorization readiness audits for 116 major US health plans (92.3% of regulated lives), 11 clearinghouses &amp; hubs, and a searchable 430-org directory." />
+  <meta name="description" content="Live CMS-0057-F electronic prior authorization readiness audits for 116 major US health plans (4 of 116 publish public FHIR ePA specs), 11 clearinghouses &amp; hubs, and a searchable 430-org directory." />
   <meta name="author" content="Muhammad Chebli" />
-  <link rel="canonical" href="https://muhammadc.github.io/open-lantern-payers/" />
+  <link rel="canonical" href="https://payerlantern.org/" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs.txt" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Open Lantern for Payers" />
-  <meta property="og:url" content="https://muhammadc.github.io/open-lantern-payers/" />
+  <meta property="og:url" content="https://payerlantern.org/" />
   <meta property="og:title" content="Open Lantern for Payers · Live CMS-0057-F ePA Readiness Telemetry" />
-  <meta property="og:description" content="Only 3 of 116 US health plans publish open FHIR ePA specs; 27 more rely on hubs or direct EHR rollouts. Check local payer status across 430 regulated organizations." />
-  <meta property="og:image" content="https://muhammadc.github.io/open-lantern-payers/og-card.png" />
-  <meta property="og:image:secure_url" content="https://muhammadc.github.io/open-lantern-payers/og-card.png" />
+  <meta property="og:description" content="4 of 116 US health plans publish public FHIR ePA specs; dozens more rely on hubs or direct EHR rollouts. Check local payer status across 430 regulated organizations." />
+  <meta property="og:image" content="https://payerlantern.org/og-card.png" />
+  <meta property="og:image:secure_url" content="https://payerlantern.org/og-card.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Open Lantern for Payers — Payer ePA Readiness Beacon: Only 3 of 116 US health plans publish open FHIR ePA specs; 27 more rely on hubs or direct EHR rollouts." />
+  <meta property="og:image:alt" content="Open Lantern for Payers — Payer ePA Readiness Beacon: 4 of 116 US health plans publish public FHIR ePA specs." />
   <meta property="article:author" content="Muhammad Chebli" />
   <meta property="article:published_time" content="2026-12-08T00:00:00Z" />
-  <meta property="article:modified_time" content="2026-12-14T00:00:00Z" />
+  <meta property="article:modified_time" content="2026-12-19T00:00:00Z" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="@muhammadc" />
   <meta name="twitter:title" content="Open Lantern for Payers · Live CMS-0057-F ePA Readiness Telemetry" />
-  <meta name="twitter:description" content="Only 3 of 116 US health plans publish open FHIR ePA specs; 27 more rely on hubs or direct EHR rollouts. Check local payer status across 430 regulated organizations." />
-  <meta name="twitter:image" content="https://muhammadc.github.io/open-lantern-payers/og-card.png" />
+  <meta name="twitter:description" content="4 of 116 US health plans publish public FHIR ePA specs; dozens more rely on hubs or direct EHR rollouts. Check local payer status across 430 regulated organizations." />
+  <meta name="twitter:image" content="https://payerlantern.org/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Open Lantern for Payers — CMS-0057-F ePA Readiness Telemetry",
+    "description": "Independent weekly CMS-0057-F electronic prior authorization (ePA) readiness audits for 116 major US health plans and 430 regulated parent organizations.",
+    "url": "https://payerlantern.org/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "creator": {
+      "@type": "Person",
+      "name": "Muhammad Chebli"
+    },
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://payerlantern.org/data/dataset.json"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://payerlantern.org/data/exports/epa_readiness_116_payers.csv"
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="favicon.ico?v=5" sizes="any" />
   <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -110,7 +137,7 @@
               <p class="hero-attribution">
                 Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a> &middot; Open FHIR telemetry for US health plans
               </p>
-              <h1 id="hero-heading">Only 3 of 116 US health plans publish open FHIR ePA specs; 27 more rely on hubs or direct EHR rollouts.</h1>
+              <h1 id="hero-heading">4 of 116 US health plans publish public FHIR ePA specs; dozens more rely on hubs or direct EHR rollouts.</h1>
               <p class="hero-lead" id="hero-lead">
                 Weekly ePA readiness audits for <strong id="hero-payer-count">116</strong> major US health plans (92.3% of regulated MA and Medicaid MCO lives), plus a searchable directory of 430 regulated parent organizations to check local payer status.
               </p>

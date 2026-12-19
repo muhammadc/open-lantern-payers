@@ -490,6 +490,244 @@ def enrich_dataset_with_hubs_and_universe(dataset: dict[str, Any]) -> dict[str, 
     return dataset
 
 
+def write_ai_discovery_artifacts(ds: dict[str, Any]) -> None:
+    """Deterministically generate web/llms.txt, web/llms-full.txt, and web/data/dataset.schema.json."""
+    web_root = WEB_DATA_DIR.parent
+    base = "https://payerlantern.org"
+    snap_utc = str(ds.get("telemetry_snapshot_utc") or ds.get("generated_at_utc") or "")
+    snap_date = snap_utc[:10] if len(snap_utc) >= 10 else "unknown"
+    payers = list(ds.get("payers") or [])
+    universe = list(ds.get("payer_universe") or [])
+    epa_sum = (ds.get("epa_audit") or {}).get("summary") or {}
+    rubric = list(ds.get("scorecard_rubric") or SCORECARD_RUBRIC)
+    hubs = list((ds.get("hubs_summary") or {}).get("hubs") or [])
+
+    n_payers = len(payers)
+    n_uni = len(universe)
+    n_docs = int(epa_sum.get("fhir_docs_published") or 0)
+    n_preview = int(epa_sum.get("preview_coming_soon") or 0)
+    n_um = int(epa_sum.get("delegated_um_documented") or 0)
+    n_undisclosed = int(epa_sum.get("undisclosed_publicly") or 0)
+
+    top_payers = sorted(
+        payers,
+        key=lambda p: (-int(p.get("open_lantern_score") or 0), -int(p.get("regulated_enrollment") or 0), str(p.get("display_name") or "")),
+    )[:15]
+
+    # 1. web/llms.txt (llmstxt.org format)
+    llms_lines = [
+        "# Open Lantern for Payers",
+        "",
+        f"> Independent CMS-0057-F electronic prior authorization (ePA) readiness telemetry for {n_payers} major US health plans and {n_uni} regulated parent organizations (snapshot {snap_date}, CC BY 4.0).",
+        "",
+        f"As of {snap_date}, **{n_docs} of {n_payers}** deep-audited US health plans publish public FHIR ePA specifications, **{n_preview}** publish preview/coming-soon docs, **{n_um}** document delegated specialty UM carve-outs, and **{n_undisclosed}** remain undisclosed publicly. Every organization is scored on a deterministic 100-point rubric (`45` ePA workflow specs / `25` live EHR & open PA hub execution / `15` live public Plan-Net FHIR baseline / `15` portal quality & scope transparency).",
+        "",
+        "## Datasets & Schemas",
+        "",
+        f"- [Live Telemetry Dataset (JSON)]({base}/data/dataset.json): Full structured dataset covering {n_payers} deep-audited payers, {n_uni} universe organizations, hubs summary, and SHA-256 provenance manifest.",
+        f"- [Dataset JSON Schema (Draft 2020-12)]({base}/data/dataset.schema.json): Machine-readable schema documenting `dataset.json`.",
+        f"- [116-Payer ePA Readiness Table (CSV)]({base}/data/exports/epa_readiness_{n_payers}_payers.csv): Flat UTF-8 CSV export with 4-part scores, workflow statuses, hub flags, and delegated UM carve-outs.",
+        f"- [CMS-0057-F Payer Universe (Parquet)]({base}/data/exports/cms_0057_payer_universe.parquet): ZSTD Parquet table of all {n_uni} regulated parent organizations.",
+        f"- [Intermediary Hubs Snapshot (JSON)]({base}/data/exports/intermediary_hubs_snapshot.json): Live-scraped Availity and OnyxOS/Safhir rosters plus partner-gated intermediary metadata.",
+        f"- [Full Single-Fetch Reference (llms-full.txt)]({base}/llms-full.txt): Complete Markdown reference containing the rubric table, hub summary, and all {n_payers} deep-audited payers.",
+        "",
+        "## Agent & MCP Endpoints",
+        "",
+        f"- [MCP Server Card]({base}/.well-known/mcp/server-card.json): Discovery metadata and tool schemas for the stateless Streamable HTTP MCP endpoint.",
+        f"- [MCP Endpoint]({base}/mcp): Stateless JSON-RPC 2.0 MCP server exposing `search_payers`, `get_payer_dossier`, and `get_epa_market_summary`.",
+        "",
+        "## Top Readiness Payer Dossiers",
+        "",
+    ]
+    for p in top_payers:
+        pid = p.get("payer_id")
+        name = p.get("display_name") or pid
+        sc = int(p.get("open_lantern_score") or 0)
+        tier = ((p.get("epa_depth") or {}).get("disclosure_tier") or "undisclosed")
+        llms_lines.append(
+            f"- [{name}]({base}/payer/{pid}/): Score {sc}/100 (ePA {p.get('score_epa_specs', 0)}/45, Hub/EHR {p.get('score_hub_ehr', 0)}/25, Plan-Net {p.get('score_fhir_baseline', 0)}/15, Portal/Scope {p.get('score_dev_portal', 0)}/15) · tier `{tier}`."
+        )
+    (web_root / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
+
+    # 2. web/llms-full.txt (complete single-fetch reference)
+    def _md_cell(val: Any) -> str:
+        return str(val if val is not None else "").replace("|", "\\|").replace("\n", " ").strip()
+
+    full_lines = [
+        "# Open Lantern for Payers — Full Telemetry Reference",
+        "",
+        f"- **Canonical URL:** {base}/",
+        f"- **Telemetry Snapshot (UTC):** {snap_utc}",
+        "- **License:** CC BY 4.0",
+        f"- **Scope:** {n_payers} deep-audited US health plans · {n_uni} regulated CMS-0057-F parent organizations",
+        "",
+        "## 100-Point Scoring Rubric (45 / 25 / 15 / 15)",
+        "",
+        "| ID | Category | Criterion | Max Points |",
+        "| --- | --- | --- | ---: |",
+    ]
+    for r in rubric:
+        full_lines.append(f"| `{r['id']}` | {_md_cell(r['cat'])} | {_md_cell(r['label'])} | {r['max_pts']} |")
+
+    full_lines.extend([
+        "",
+        "## Key Field Definitions",
+        "",
+        "- `open_lantern_score`: Sum of `score_epa_specs` (0–45) + `score_hub_ehr` (0–25) + `score_fhir_baseline` (0–15) + `score_dev_portal` (0–15).",
+        "- `disclosure_tier`: `fhir_documented`, `preview_documented`, `delegated_only`, or `undisclosed`.",
+        "- `workflows`: Da Vinci Burden Reduction statuses for `crd`, `dtr`, `pas_submit`, and `pas_updates_push`.",
+        "- `access_posture`: Live Plan-Net FHIR R4 probe posture (`A3` open anonymous, `A2` open w/ quirk, `A1` metadata only, `A0` portal-gated/unavailable, `U` not cataloged).",
+        "",
+        "## Intermediary Hubs Summary",
+        "",
+        "| Hub | Listed Payers | Prior Auth Count | Production Gateway |",
+        "| --- | ---: | ---: | --- |",
+    ])
+    for h in hubs:
+        h_sum = h.get("summary") or {}
+        full_lines.append(
+            f"| {_md_cell(h.get('hub_name') or h.get('hub_id'))} | {h_sum.get('total_listed_payers', len(h.get('payers') or []))} | "
+            f"{h_sum.get('prior_auth_count', 0)} | {_md_cell(h.get('production_gateway_url') or '')} |"
+        )
+
+    full_lines.extend([
+        "",
+        f"## All {n_payers} Deep-Audited Payers",
+        "",
+        "| ID | Name | Regulated Lives | Score | s_epa/45 | s_hub/25 | s_fhir/15 | s_dev/15 | Tier | CRD | DTR | PAS | Push | Hub/EHR Signals | Delegated UM | Plan-Net Posture | Portal URL |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ])
+    for p in sorted(payers, key=lambda x: (-int(x.get("open_lantern_score") or 0), -int(x.get("regulated_enrollment") or 0), str(x.get("payer_id") or ""))):
+        epa = p.get("epa_depth") or {}
+        wf = epa.get("workflows") or {}
+        sigs: list[str] = []
+        for h in p.get("intermediary_hubs") or []:
+            if h.get("prior_auth"):
+                sigs.append(str(h.get("hub_id") or h.get("hub_name")))
+        if p.get("live_ehr_signal"):
+            sigs.append(str(p.get("live_ehr_signal")))
+        if p.get("cms_early_adopter"):
+            sigs.append("CMS Early Adopter")
+        full_lines.append(
+            "| "
+            + " | ".join(
+                [
+                    _md_cell(p.get("payer_id")),
+                    _md_cell(p.get("display_name")),
+                    str(int(p.get("regulated_enrollment") or 0)),
+                    str(int(p.get("open_lantern_score") or 0)),
+                    str(int(p.get("score_epa_specs") or 0)),
+                    str(int(p.get("score_hub_ehr") or 0)),
+                    str(int(p.get("score_fhir_baseline") or 0)),
+                    str(int(p.get("score_dev_portal") or 0)),
+                    _md_cell(epa.get("disclosure_tier") or ""),
+                    _md_cell(wf.get("crd") or ""),
+                    _md_cell(wf.get("dtr") or ""),
+                    _md_cell(wf.get("pas_submit") or ""),
+                    _md_cell(wf.get("pas_updates_push") or ""),
+                    _md_cell("; ".join(sigs)),
+                    _md_cell(epa.get("delegated_um_carveouts") or ""),
+                    _md_cell(p.get("access_posture") or ""),
+                    _md_cell(p.get("developer_portal_url") or ""),
+                ]
+            )
+            + " |"
+        )
+    (web_root / "llms-full.txt").write_text("\n".join(full_lines) + "\n", encoding="utf-8")
+
+    # 3. web/data/dataset.schema.json (JSON Schema Draft 2020-12)
+    schema_doc = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": f"{base}/data/dataset.schema.json",
+        "title": "Open Lantern for Payers Dataset",
+        "description": "Schema for web/data/dataset.json containing CMS-0057-F ePA readiness telemetry, Plan-Net FHIR probes, intermediary hub snapshots, and the regulated US payer universe.",
+        "type": "object",
+        "required": ["payers", "payer_universe", "scorecard_rubric", "epa_audit", "telemetry_snapshot_utc"],
+        "properties": {
+            "telemetry_snapshot_utc": {"type": "string", "format": "date-time"},
+            "generated_at_utc": {"type": "string", "format": "date-time"},
+            "dataset_rebuilt_at_utc": {"type": "string", "format": "date-time"},
+            "headline": {"type": "object"},
+            "epa_audit": {
+                "type": "object",
+                "properties": {
+                    "audit_date_utc": {"type": "string"},
+                    "methodology_statement": {"type": "string"},
+                    "summary": {"type": "object"},
+                },
+            },
+            "scorecard_rubric": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "required": ["id", "cat", "label", "max_pts"],
+                    "properties": {
+                        "id": {"type": "string"},
+                        "cat": {"type": "string"},
+                        "label": {"type": "string"},
+                        "max_pts": {"type": "integer", "minimum": 0, "maximum": 100},
+                    },
+                },
+            },
+            "payers": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "required": ["payer_id", "display_name", "open_lantern_score", "score_epa_specs", "score_hub_ehr", "score_fhir_baseline", "score_dev_portal"],
+                    "properties": {
+                        "payer_id": {"type": "string"},
+                        "org_id": {"type": ["string", "null"]},
+                        "display_name": {"type": "string"},
+                        "parent_org": {"type": ["string", "null"]},
+                        "segment": {"type": ["string", "null"]},
+                        "regulated_enrollment": {"type": "integer", "minimum": 0},
+                        "open_lantern_score": {"type": "integer", "minimum": 0, "maximum": 100},
+                        "score_epa_specs": {"type": "integer", "minimum": 0, "maximum": 45},
+                        "score_hub_ehr": {"type": "integer", "minimum": 0, "maximum": 25},
+                        "score_fhir_baseline": {"type": "integer", "minimum": 0, "maximum": 15},
+                        "score_dev_portal": {"type": "integer", "minimum": 0, "maximum": 15},
+                        "scorecard_checks": {"type": "string"},
+                        "operational_status": {"type": "string"},
+                        "access_posture": {"type": "string"},
+                        "developer_portal_url": {"type": ["string", "null"]},
+                        "plannet_base_url": {"type": ["string", "null"]},
+                        "epa_depth": {"type": "object"},
+                        "intermediary_hubs": {"type": "array"},
+                    },
+                },
+            },
+            "payer_universe": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "required": ["id", "name", "score", "s_epa", "s_hub", "s_fhir", "s_dev", "status", "checks"],
+                    "properties": {
+                        "id": {"type": "string"},
+                        "pid": {"type": ["string", "null"]},
+                        "name": {"type": "string"},
+                        "score": {"type": "integer", "minimum": 0, "maximum": 100},
+                        "s_epa": {"type": "integer", "minimum": 0, "maximum": 45},
+                        "s_hub": {"type": "integer", "minimum": 0, "maximum": 25},
+                        "s_fhir": {"type": "integer", "minimum": 0, "maximum": 15},
+                        "s_dev": {"type": "integer", "minimum": 0, "maximum": 15},
+                        "status": {"type": "string"},
+                        "checks": {"type": "string"},
+                    },
+                },
+            },
+            "hubs_summary": {"type": "object"},
+            "universe_summary": {"type": "object"},
+            "open_exports": {"type": "array"},
+            "provenance_manifest": {"type": "array"},
+            "domain_schema": {"type": "object"},
+            "latest_changes": {"type": "object"},
+        },
+    }
+    (WEB_DATA_DIR / "dataset.schema.json").write_text(
+        json.dumps(schema_doc, indent=2) + "\n", encoding="utf-8"
+    )
+
+
 def refresh_web_dataset() -> dict[str, Any]:
     ds_path = WEB_DATA_DIR / "dataset.json"
     if not ds_path.exists():
@@ -609,6 +847,7 @@ def refresh_web_dataset() -> dict[str, Any]:
         content_type="application/json",
         notes="Compact static web explorer dataset (with live hubs & CMS-0057-F payer universe)",
     )
+    write_ai_discovery_artifacts(ds)
     print(
         f"[refresh] Updated {ds_path} ({ds_path.stat().st_size / 1024:.1f} KB) · "
         f"{len(ds['payers'])} deep audited · {len(ds.get('payer_universe', []))} universe orgs · "

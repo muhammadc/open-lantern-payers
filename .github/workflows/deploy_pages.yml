@@ -36,7 +36,8 @@ jobs:
           PYTHONPATH=. python -m pipeline.build_payer_pages \
             --web-dir web \
             --output-dir _site \
-            --base-url https://muhammadc.github.io/open-lantern-payers
+            --base-url https://payerlantern.org \
+            --rewrite-root-urls
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload web artifact
