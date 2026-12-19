@@ -66,11 +66,29 @@ def run_ui_verification() -> None:
             bg_light = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert bg_light == "rgb(250, 250, 250)", f"Expected #FAFAFA light canvas, got {bg_light}"
 
-            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI (27/116)
+            # Assert 4-metric Hero KPI strip including distinct Hub / EHR / Early Adopter KPI
+            import json
+            ds_json = json.loads((WEB_DIR / "data" / "dataset.json").read_text(encoding="utf-8"))
+            rf_json = json.loads((WEB_DIR / "research-feed.json").read_text(encoding="utf-8"))
+            sig_map = rf_json.get("announcedPriorAuthSignals", {})
+            expected_hub_count = 0
+            for payer in ds_json.get("payers", []):
+                tier = (payer.get("epa_depth") or {}).get("disclosure_tier")
+                sig = sig_map.get(payer["payer_id"])
+                if not sig:
+                    hubs = payer.get("intermediary_hubs") or []
+                    av = next((h for h in hubs if h.get("hub_id") == "availity"), None)
+                    ox = next((h for h in hubs if h.get("hub_id") == "onyx-safhir"), None)
+                    if (av and av.get("prior_auth")) or (ox and ox.get("prior_auth")):
+                        sig = {"channel": "intermediary_hub"}
+                if tier not in ("fhir_documented", "preview_documented") and sig and sig.get("channel") != "payer_bulletin":
+                    expected_hub_count += 1
+            expected_total = ds_json["headline"]["total_payers_audited"]
+            expected_hub_kpi = f"{expected_hub_count}/{expected_total}"
             kpi_count = page.locator("#hero-kpi-strip .kpi-card-btn").count()
             assert kpi_count == 4, f"Expected 4 clickable hero KPI cards, got {kpi_count}"
             hub_kpi = page.locator("#hero-kpi-strip [data-kpi-id='hub-announced'] .kpi-value").inner_text()
-            assert hub_kpi == "27/116", f"Expected 27/116 Hub / EHR / Early Adopter KPI, got {hub_kpi}"
+            assert hub_kpi == expected_hub_kpi, f"Expected {expected_hub_kpi} Hub / EHR / Early Adopter KPI, got {hub_kpi}"
 
             # Assert Market Lookup map sits directly under Regulatory Timeline (and above Telemetry Snapshot)
             section_order = page.evaluate(

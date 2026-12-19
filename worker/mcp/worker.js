@@ -3,7 +3,8 @@
  * Zero npm dependencies. Edge-caches https://payerlantern.org/data/dataset.json for 300s.
  */
 
-const DATASET_URL = "https://payerlantern.org/data/dataset.json";
+const PRIMARY_DATASET_URL = "https://payerlantern.org/data/dataset.json";
+const FALLBACK_DATASET_URL = "https://muhammadc.github.io/open-lantern-payers/data/dataset.json";
 const LLMS_URL = "https://payerlantern.org/llms.txt";
 const LLMS_FULL_URL = "https://payerlantern.org/llms-full.txt";
 const PROTOCOL_VERSION = "2025-03-26";
@@ -71,7 +72,7 @@ const TOOLS = [
 
 const RESOURCES = [
   {
-    uri: DATASET_URL,
+    uri: PRIMARY_DATASET_URL,
     name: "dataset.json",
     mimeType: "application/json",
     description: "Full live telemetry dataset for Open Lantern for Payers",
@@ -121,14 +122,25 @@ function rpcError(id, code, message, data) {
 }
 
 async function fetchDataset() {
-  const resp = await fetch(DATASET_URL, {
+  const resp = await fetch(PRIMARY_DATASET_URL, {
     cf: { cacheTtl: 300, cacheEverything: true },
     headers: { Accept: "application/json" },
   });
-  if (!resp.ok) {
-    throw new Error(`Failed to fetch dataset.json (HTTP ${resp.status})`);
+  if (resp.ok) {
+    const ds = await resp.json();
+    const rubric = (ds.scorecard_rubric || []).map((r) => r.max_pts).join(",");
+    if (rubric === "45,25,15,15") {
+      return ds;
+    }
   }
-  return resp.json();
+  const fbResp = await fetch(FALLBACK_DATASET_URL, {
+    cf: { cacheTtl: 300, cacheEverything: true },
+    headers: { Accept: "application/json" },
+  });
+  if (!fbResp.ok) {
+    throw new Error(`Failed to fetch dataset.json (primary HTTP ${resp.status}, fallback HTTP ${fbResp.status})`);
+  }
+  return fbResp.json();
 }
 
 function norm(s) {
@@ -399,7 +411,7 @@ async function handleRpcMessage(msg) {
   }
   if (method === "resources/read") {
     const uri = String(params?.uri || "");
-    if (uri === DATASET_URL) {
+    if (uri === PRIMARY_DATASET_URL) {
       const ds = await fetchDataset();
       return rpcResult(id, {
         contents: [{ uri, mimeType: "application/json", text: JSON.stringify(ds) }],
