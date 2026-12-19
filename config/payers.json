@@ -7,6 +7,7 @@
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
+      "FFM QHP",
       "Commercial"
     ],
     "developer_portal_url": "https://www.uhc.com/legal/interoperability-apis",
@@ -21,7 +22,30 @@
     "pause_ms": 150,
     "page_size": 50,
     "serves_florida_testbed": true,
-    "access_notes": "Public unauthenticated FHIR R4 Plan-Net endpoint operated via Optum Flex gateway."
+    "access_notes": "Public unauthenticated FHIR R4 Plan-Net endpoint operated via Optum Flex gateway.",
+    "secondary_spec_domains": [
+      "https://developer.optum.com"
+    ],
+    "known_spec_urls": [
+      "https://developer.optum.com/eligibilityandclaims/docs/inter-op-prior-auth-getting-started",
+      "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "https://developer.optum.com/guides/optumreal-medical/overview-interoperability",
+      "https://developer.optum.com/guides/eligibilityandclaims/coverage-requirement-discovery-api-getting-started",
+      "https://developer.optum.com/guides/eligibilityandclaims/documentation-templates-and-rules-getting-started",
+      "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-support-api-getting-started",
+      "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-fhir-hub-getting-started",
+      "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-fhir-technical-information",
+      "https://developer.optum.com/apis/eligibilityandclaims/coverage-requirement-discovery/reference",
+      "https://developer.optum.com/apis/eligibilityandclaims/documentation-templates-and-rules/reference",
+      "https://developer.optum.com/apis/eligibilityandclaims/prior-authorization-support/reference",
+      "https://developer.optum.com/apis/optumreal-medical/real-prior-authorization/reference"
+    ],
+    "regulated_lobs": [
+      "Medicare Advantage",
+      "Medicaid MCO",
+      "FFM QHP"
+    ],
+    "catalog_root_url": "https://developer.optum.com/"
   },
   {
     "payer_id": "humana",
@@ -45,7 +69,15 @@
     "pause_ms": 150,
     "page_size": 50,
     "serves_florida_testbed": true,
-    "access_notes": "Public unauthenticated FHIR R4 server; PractitionerRole references use absolute Location URLs so Location?_revinclude=PractitionerRole:location is used for bounded ZIP pulls."
+    "access_notes": "Public unauthenticated FHIR R4 server; PractitionerRole references use absolute Location URLs so Location?_revinclude=PractitionerRole:location is used for bounded ZIP pulls.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://developers.humana.com/",
+    "known_spec_urls": [
+      "https://developers.humana.com/"
+    ]
   },
   {
     "payer_id": "centene",
@@ -55,7 +87,8 @@
     "lines_of_business": [
       "Medicare Advantage",
       "Medicaid",
-      "ACA QHP"
+      "ACA QHP",
+      "FFM QHP"
     ],
     "developer_portal_url": "https://partners.centene.com/",
     "plannet_base_url": "https://iopc-pd.api.centene.com/iopc/pd/fhir/providerdirectory",
@@ -69,7 +102,20 @@
     "pause_ms": 150,
     "page_size": 200,
     "serves_florida_testbed": true,
-    "access_notes": "Public unauthenticated FHIR R4 Plan-Net API; unfiltered resource searches return HTTP 400 (at least 1 search parameter required)."
+    "access_notes": "Public unauthenticated FHIR R4 Plan-Net API; unfiltered resource searches return HTTP 400 (at least 1 search parameter required).",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://developermarketplace.centene.com/",
+    "secondary_spec_domains": [
+      "https://developermarketplace.centene.com"
+    ],
+    "known_spec_urls": [
+      "https://www.centene.com/developer-fhir-apis.html",
+      "https://developermarketplace.centene.com/"
+    ]
   },
   {
     "payer_id": "aetna",
@@ -80,7 +126,8 @@
       "Medicare Advantage",
       "Medicaid",
       "ACA QHP",
-      "Commercial"
+      "Commercial",
+      "FFM QHP"
     ],
     "developer_portal_url": "https://developerportal.aetna.com/gettingstarted",
     "plannet_base_url": "https://apif1.aetna.com/fhir/v1/providerdirectorydata",
@@ -94,7 +141,19 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Public /metadata returns HTTP 200 FHIR R4 CapabilityStatement; unauthenticated resource searches return HTTP 401 (OAuth2 client credentials required per Aetna developer portal docs)."
+    "access_notes": "Public /metadata returns HTTP 200 FHIR R4 CapabilityStatement; unauthenticated resource searches return HTTP 401 (OAuth2 client credentials required per Aetna developer portal docs).",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://developerportal.aetna.com/",
+    "secondary_spec_domains": [
+      "https://apix.cvshealth.com"
+    ],
+    "known_spec_urls": [
+      "https://developerportal.aetna.com/fhirapiasegregation",
+      "https://developerportal.aetna.com/gettingstarted"
+    ]
   },
   {
     "payer_id": "elevance-anthem",
@@ -119,7 +178,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Public /metadata returns HTTP 200 FHIR R4 CapabilityStatement; unauthenticated resource searches return HTTP 500 without token/registration."
+    "access_notes": "Public /metadata returns HTTP 200 FHIR R4 CapabilityStatement; unauthenticated resource searches return HTTP 500 without token/registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "hcsc",
@@ -144,7 +208,13 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Developer portal describes Plan-Net Provider Directory API behind portal registration; no direct unauthenticated production base URL published on public portal page."
+    "access_notes": "Developer portal describes Plan-Net Provider Directory API behind portal registration; no direct unauthenticated production base URL published on public portal page.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://interoperability.hcsc.com/"
   },
   {
     "payer_id": "florida-blue",
@@ -168,7 +238,13 @@
     "pause_ms": 250,
     "page_size": 100,
     "serves_florida_testbed": true,
-    "access_notes": "Open unauthenticated Plan-Net data API supporting chained PractitionerRole?location.address-postalcode + _include; /metadata returns HTTP 404 at the public gateway path."
+    "access_notes": "Open unauthenticated Plan-Net data API supporting chained PractitionerRole?location.address-postalcode + _include; /metadata returns HTTP 404 at the public gateway path.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://developer.bcbsfl.com/"
   },
   {
     "payer_id": "bcbs-nc",
@@ -193,7 +269,13 @@
     "pause_ms": 150,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Open unauthenticated FHIR R4 Plan-Net API; search bundles return HTTP 206 Partial Content with valid FHIR searchset JSON."
+    "access_notes": "Open unauthenticated FHIR R4 Plan-Net API; search bundles return HTTP 206 Partial Content with valid FHIR searchset JSON.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://developer.bcbsnc.com/"
   },
   {
     "payer_id": "bcbs-mn",
@@ -217,7 +299,12 @@
     "pause_ms": 150,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Open unauthenticated FHIR R4 Plan-Net API; /metadata defaults to XML unless _format=json or Accept header is parsed; portal notes Endpoint resource is omitted."
+    "access_notes": "Open unauthenticated FHIR R4 Plan-Net API; /metadata defaults to XML unless _format=json or Accept header is parsed; portal notes Endpoint resource is omitted.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://fhir-developer.bluecrossmn.com/"
   },
   {
     "payer_id": "bcbs-mi",
@@ -242,7 +329,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Open unauthenticated FHIR R4 Plan-Net API hosted on MiHIN InterOp Station exposing all 8 Plan-Net resources."
+    "access_notes": "Open unauthenticated FHIR R4 Plan-Net API hosted on MiHIN InterOp Station exposing all 8 Plan-Net resources.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "ibx",
@@ -267,7 +359,10 @@
     "pause_ms": 150,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Open unauthenticated resource endpoints (/Location returns HTTP 200 Bundles); /metadata returns HTTP 400 OperationOutcome on unparameterized GET."
+    "access_notes": "Open unauthenticated resource endpoints (/Location returns HTTP 200 Bundles); /metadata returns HTTP 400 OperationOutcome on unparameterized GET.",
+    "regulated_lobs": [
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "capital-bc",
@@ -291,7 +386,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Published FHIR R4 base URL currently returning HTTP 503 Service Unavailable during documented October 2026 platform transition to 1upHealth."
+    "access_notes": "Published FHIR R4 base URL currently returning HTTP 503 Service Unavailable during documented October 2026 platform transition to 1upHealth.",
+    "regulated_lobs": [
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://www.capbluecross.com/wps/portal/cap/about/developer"
   },
   {
     "payer_id": "highmark",
@@ -316,7 +415,17 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Multi-tenant Plan-Net STU 1.2 API portal explicitly requires developer app creation and API subscription key to invoke directory methods."
+    "access_notes": "Multi-tenant Plan-Net STU 1.2 API portal explicitly requires developer app creation and API subscription key to invoke directory methods.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://cmsapiportal.hmhs.com/",
+    "known_spec_urls": [
+      "https://cmsapiportal.hmhs.com/apis?tag=Clinical",
+      "https://cmsapiportal.hmhs.com/apis"
+    ]
   },
   {
     "payer_id": "carefirst",
@@ -341,7 +450,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "CareFirst API Marketplace requires company registration, approval, OAuth2 client credentials, and outbound IP allowlisting before production FHIR directory access."
+    "access_notes": "CareFirst API Marketplace requires company registration, approval, OAuth2 client credentials, and outbound IP allowlisting before production FHIR directory access.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://developer.carefirst.com/"
   },
   {
     "payer_id": "blue-shield-ca",
@@ -366,7 +480,15 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Unauthenticated requests to documented provider-directory gateway return HTTP 500 without portal client credentials."
+    "access_notes": "Unauthenticated requests to documented provider-directory gateway return HTTP 500 without portal client credentials.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://developer.blueshieldca.com/",
+    "known_spec_urls": [
+      "https://devportal-dev.blueshieldca.com/"
+    ]
   },
   {
     "payer_id": "kaiser-permanente",
@@ -391,7 +513,12 @@
     "pause_ms": 150,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Open unauthenticated FHIR R4 Plan-Net server publishing ~339K Locations and ~556K PractitionerRoles across KP regions."
+    "access_notes": "Open unauthenticated FHIR R4 Plan-Net server publishing ~339K Locations and ~556K PractitionerRoles across KP regions.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "molina",
@@ -415,7 +542,12 @@
     "pause_ms": 300,
     "page_size": 100,
     "serves_florida_testbed": true,
-    "access_notes": "Open unauthenticated FHIR R4 Plan-Net API; requires polite pacing (300ms) and bare Location IDs for PractitionerRole?location=<id>."
+    "access_notes": "Open unauthenticated FHIR R4 Plan-Net API; requires polite pacing (300ms) and bare Location IDs for PractitionerRole?location=<id>.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "caresource",
@@ -439,7 +571,13 @@
     "pause_ms": 150,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Open unauthenticated FHIR R4 Plan-Net server hosted on CareEvolution Orchestrate; explicitly documents CMS-9115-F, CMS-4208-F2, and CMS-0057-F support."
+    "access_notes": "Open unauthenticated FHIR R4 Plan-Net server hosted on CareEvolution Orchestrate; explicitly documents CMS-9115-F, CMS-4208-F2, and CMS-0057-F support.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://www.caresource.com/about-us/legal/interoperability-apis/"
   },
   {
     "payer_id": "devoted-health",
@@ -461,7 +599,11 @@
     "pause_ms": 150,
     "page_size": 50,
     "serves_florida_testbed": true,
-    "access_notes": "Open unauthenticated HAPI FHIR R4 Plan-Net server (requires ?_format=json on /metadata); live Medicare Advantage coverage in Miami-Dade & Hendry County, FL."
+    "access_notes": "Open unauthenticated HAPI FHIR R4 Plan-Net server (requires ?_format=json on /metadata); live Medicare Advantage coverage in Miami-Dade & Hendry County, FL.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "christus-health-plan",
@@ -484,7 +626,11 @@
     "pause_ms": 150,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Ending all Medicare Advantage HMO plans in TX/NM effective Dec 31, 2026; remains CMS-0057-F impacted via HealthCare.gov FFE QHP plans in Texas and Louisiana."
+    "access_notes": "Ending all Medicare Advantage HMO plans in TX/NM effective Dec 31, 2026; remains CMS-0057-F impacted via HealthCare.gov FFE QHP plans in Texas and Louisiana.",
+    "regulated_lobs": [
+      "FFM QHP"
+    ],
+    "catalog_root_url": "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/"
   },
   {
     "payer_id": "st-lukes-health-plan",
@@ -532,7 +678,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Public /metadata returns HTTP 200 FHIR R4 CapabilityStatement (7 resources); unauthenticated /Location and /PractitionerRole return HTTP 404 (portal requires Subscription Key)."
+    "access_notes": "Public /metadata returns HTTP 200 FHIR R4 CapabilityStatement (7 resources); unauthenticated /Location and /PractitionerRole return HTTP 404 (portal requires Subscription Key).",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "oscar-health",
@@ -555,7 +705,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Primarily ACA QHP issuer (exempt from CMS-9115-F Plan-Net Provider Directory API mandate; publishes QHP machine-readable directory files via PY2027 MR-PUF and delegates FHIR Patient Access to 1upHealth)."
+    "access_notes": "Primarily ACA QHP issuer (exempt from CMS-9115-F Plan-Net Provider Directory API mandate; publishes QHP machine-readable directory files via PY2027 MR-PUF and delegates FHIR Patient Access to 1upHealth).",
+    "regulated_lobs": [
+      "FFM QHP"
+    ]
   },
   {
     "payer_id": "premera-bc",
@@ -571,7 +724,10 @@
     "bulk_publish_url": null,
     "smoke_query": "/Location?_count=2",
     "county_adapter": null,
-    "access_notes": "Public unauthenticated Plan-Net R4 endpoint hosted via Opala (WA / AK). Exited Medicare Advantage Jan 1, 2025; CMS-0057-F scope is Alaska FFE QHP (WA is an SBE)."
+    "access_notes": "Public unauthenticated Plan-Net R4 endpoint hosted via Opala (WA / AK). Exited Medicare Advantage Jan 1, 2025; CMS-0057-F scope is Alaska FFE QHP (WA is an SBE).",
+    "regulated_lobs": [
+      "FFM QHP"
+    ]
   },
   {
     "payer_id": "bcbs-al",
@@ -588,7 +744,11 @@
     "bulk_publish_url": null,
     "smoke_query": "/Location?_count=2",
     "county_adapter": null,
-    "access_notes": "Public unauthenticated Plan-Net R4 endpoint hosted on safhir.io (AL)."
+    "access_notes": "Public unauthenticated Plan-Net R4 endpoint hosted on safhir.io (AL).",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "excellus-bcbs",
@@ -606,7 +766,12 @@
     "bulk_publish_url": null,
     "smoke_query": "/Location?address-postalcode=14604&_count=2",
     "county_adapter": null,
-    "access_notes": "Public Plan-Net R4 endpoint serving Upstate NY; requires a search parameter on /Location. Lifetime Healthcare Companies also affiliated with CDPHP (separate HealthSparq FHIR endpoint)."
+    "access_notes": "Public Plan-Net R4 endpoint serving Upstate NY; requires a search parameter on /Location. Lifetime Healthcare Companies also affiliated with CDPHP (separate HealthSparq FHIR endpoint).",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://news.excellusbcbs.com/developer-info/"
   },
   {
     "payer_id": "healthpartners",
@@ -624,7 +789,13 @@
     "bulk_publish_url": null,
     "smoke_query": "/Location?_count=2",
     "county_adapter": null,
-    "access_notes": "Public /metadata CapabilityStatement (HTTP 200); resource search requires OAuth2 Client Credentials token (HTTP 401)."
+    "access_notes": "Public /metadata CapabilityStatement (HTTP 200); resource search requires OAuth2 Client Credentials token (HTTP 401).",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://developerportal.healthpartners.com/"
   },
   {
     "payer_id": "bcbs-sc",
@@ -642,7 +813,13 @@
     "bulk_publish_url": null,
     "smoke_query": "/Location?_count=2",
     "county_adapter": null,
-    "access_notes": "Documented Da Vinci Plan-Net endpoint requires developer onboarding and X-IBM-Client-id header (HTTP 401 unauthenticated)."
+    "access_notes": "Documented Da Vinci Plan-Net endpoint requires developer onboarding and X-IBM-Client-id header (HTTP 401 unauthenticated).",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/"
   },
   {
     "payer_id": "bcbs-la",
@@ -659,7 +836,11 @@
     "bulk_publish_url": null,
     "smoke_query": "/Location?_count=2",
     "county_adapter": null,
-    "access_notes": "Publicly documented gateway.api.lablue.com/ProviderDirectory endpoint returns HTTP 403 unauthenticated."
+    "access_notes": "Publicly documented gateway.api.lablue.com/ProviderDirectory endpoint returns HTTP 403 unauthenticated.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "bcbs-ma",
@@ -676,7 +857,10 @@
     "bulk_publish_url": null,
     "smoke_query": null,
     "county_adapter": null,
-    "access_notes": "Developer portal registration required; public unauthenticated Plan-Net base URL not exposed on open developer page."
+    "access_notes": "Developer portal registration required; public unauthenticated Plan-Net base URL not exposed on open developer page.",
+    "regulated_lobs": [
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "horizon-bcbsnj",
@@ -692,7 +876,10 @@
     "bulk_publish_url": null,
     "smoke_query": null,
     "county_adapter": null,
-    "access_notes": "NJ FamilyCare Medicaid MCO remains CMS-0057-F impacted; Braven Health Medicare Advantage plans end Dec 31, 2026 (retired MA enrollment excluded). Listed on Availity CMS-0057-F PA Hub (H1 2027 rolling) and CMS ePA Early Adopter cohort."
+    "access_notes": "NJ FamilyCare Medicaid MCO remains CMS-0057-F impacted; Braven Health Medicare Advantage plans end Dec 31, 2026 (retired MA enrollment excluded). Listed on Availity CMS-0057-F PA Hub (H1 2027 rolling) and CMS ePA Early Adopter cohort.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "bcbs-tn",
@@ -710,7 +897,12 @@
     "bulk_publish_url": null,
     "smoke_query": null,
     "county_adapter": null,
-    "access_notes": "Interoperability APIs hosted via 1upHealth; developer onboarding required via BCBST eBusiness Service."
+    "access_notes": "Interoperability APIs hosted via 1upHealth; developer onboarding required via BCBST eBusiness Service.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "regence",
@@ -727,7 +919,11 @@
     "bulk_publish_url": null,
     "smoke_query": "Practitioner?_count=2",
     "county_adapter": null,
-    "access_notes": "Cambia Health Solutions regional BCBS plans (OR, WA, ID, UT). /metadata is open HTTP 200 (Healthsparq HAPI FHIR); live Plan-Net search returns 1.57M+ Practitioners using a free unauthenticated 15-min Subject-Token from providers.regence.com/api/healthsparq-public-login-service/v1/token. Patient/Provider/P2P APIs run on OnyxOS/Safhir (developer.safhir.io); ePA is listed via Availity All-3 Hub."
+    "access_notes": "Cambia Health Solutions regional BCBS plans (OR, WA, ID, UT). /metadata is open HTTP 200 (Healthsparq HAPI FHIR); live Plan-Net search returns 1.57M+ Practitioners using a free unauthenticated 15-min Subject-Token from providers.regence.com/api/healthsparq-public-login-service/v1/token. Patient/Provider/P2P APIs run on OnyxOS/Safhir (developer.safhir.io); ePA is listed via Availity All-3 Hub.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "bcbs-az",
@@ -745,7 +941,12 @@
     "bulk_publish_url": null,
     "smoke_query": null,
     "county_adapter": null,
-    "access_notes": "Arizona dominant BCBS licensee; public Plan-Net base URL gated behind developer registration."
+    "access_notes": "Arizona dominant BCBS licensee; public Plan-Net base URL gated behind developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "selecthealth",
@@ -763,7 +964,12 @@
     "bulk_publish_url": null,
     "smoke_query": null,
     "county_adapter": null,
-    "access_notes": "Intermountain Health integrated payer (UT, ID, NV, CO); developer registration required."
+    "access_notes": "Intermountain Health integrated payer (UT, ID, NV, CO); developer registration required.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "priority-health",
@@ -781,7 +987,12 @@
     "bulk_publish_url": null,
     "smoke_query": null,
     "county_adapter": null,
-    "access_notes": "Corewell Health integrated payer in Michigan; public FHIR Plan-Net base URL gated behind portal registration."
+    "access_notes": "Corewell Health integrated payer in Michigan; public FHIR Plan-Net base URL gated behind portal registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "geisinger",
@@ -799,7 +1010,11 @@
     "bulk_publish_url": null,
     "smoke_query": null,
     "county_adapter": null,
-    "access_notes": "Integrated delivery health plan in Pennsylvania; developer portal registration required."
+    "access_notes": "Integrated delivery health plan in Pennsylvania; developer portal registration required.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "emblemhealth",
@@ -817,7 +1032,11 @@
     "bulk_publish_url": null,
     "smoke_query": null,
     "county_adapter": null,
-    "access_notes": "Major New York metro payer (HIP / GHI / ConnectiCare); developer portal registration required."
+    "access_notes": "Major New York metro payer (HIP / GHI / ConnectiCare); developer portal registration required.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "point32health",
@@ -835,7 +1054,12 @@
     "bulk_publish_url": null,
     "smoke_query": null,
     "county_adapter": null,
-    "access_notes": "New England regional payer combining Harvard Pilgrim Health Care and Tufts Health Plan; developer portal gated."
+    "access_notes": "New England regional payer combining Harvard Pilgrim Health Care and Tufts Health Plan; developer portal gated.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "hmsa-bcbs-hawaii",
@@ -860,7 +1084,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "triple-s-pr",
@@ -884,7 +1113,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Subsidiary of GuideWell Mutual Holding Corporation (acquired Feb 2022); tracked separately for Puerto Rico Triple-S Salud FHIR/interoperability endpoints."
+    "access_notes": "Subsidiary of GuideWell Mutual Holding Corporation (acquired Feb 2022); tracked separately for Puerto Rico Triple-S Salud FHIR/interoperability endpoints.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "wellmark-bcbs",
@@ -908,7 +1141,16 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://developer.wellmark.com/",
+    "known_spec_urls": [
+      "https://developer.wellmark.com/apilibrary",
+      "https://developer.wellmark.com/"
+    ]
   },
   {
     "payer_id": "arkansas-bcbs",
@@ -932,7 +1174,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Affiliated with Cambia Health Solutions effective Oct 1, 2026 (retains local Arkansas Blue Cross and Blue Shield brand and foundation); active MA and AR FFE QHP issuer."
+    "access_notes": "Affiliated with Cambia Health Solutions effective Oct 1, 2026 (retains local Arkansas Blue Cross and Blue Shield brand and foundation); active MA and AR FFE QHP issuer.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "bcbs-idaho",
@@ -956,7 +1202,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "bcbs-nebraska",
@@ -980,7 +1230,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "bcbs-north-dakota",
@@ -1004,7 +1258,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Affiliated with Cambia Health Solutions effective Feb 1, 2026; NextBlue Medicare Advantage ends Dec 31, 2026 while ND Medicaid Expansion and ND FFE QHP remain CMS-0057-F impacted. Listed on Availity PA Hub and OnyxOS/Safhir."
+    "access_notes": "Affiliated with Cambia Health Solutions effective Feb 1, 2026; NextBlue Medicare Advantage ends Dec 31, 2026 while ND Medicaid Expansion and ND FFE QHP remain CMS-0057-F impacted. Listed on Availity PA Hub and OnyxOS/Safhir.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "bcbs-kansas",
@@ -1028,7 +1286,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "bcbs-wyoming",
@@ -1051,7 +1313,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP"
+    ]
   },
   {
     "payer_id": "la-care-health-plan",
@@ -1074,7 +1339,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "iehp",
@@ -1097,7 +1366,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "partnership-healthplan-ca",
@@ -1119,7 +1392,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "caloptima-health",
@@ -1141,7 +1417,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "scan-group",
@@ -1164,7 +1443,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "community-health-group-ca",
@@ -1187,7 +1470,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "hpsj",
@@ -1209,7 +1496,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "kern-health-systems",
@@ -1232,7 +1522,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "alameda-alliance",
@@ -1255,7 +1549,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "ccah",
@@ -1277,7 +1575,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "scfhp",
@@ -1299,7 +1600,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "contra-costa-health-plan",
@@ -1322,7 +1626,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "gold-coast-health-plan",
@@ -1344,7 +1652,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "sfhp",
@@ -1367,7 +1678,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "cencal-health",
@@ -1389,7 +1704,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "hpsm",
@@ -1412,7 +1731,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "healthfirst-ny",
@@ -1435,7 +1758,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "sentara-health-plans",
@@ -1458,7 +1785,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Public FHIR R4 Plan-Net endpoint discovered on official interoperability page (https://shpp.interop.sentara.com/shpp/api/plannet)."
+    "access_notes": "Public FHIR R4 Plan-Net endpoint discovered on official interoperability page (https://shpp.interop.sentara.com/shpp/api/plannet).",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "wellsense-health-plan",
@@ -1482,7 +1813,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "mcs-puerto-rico",
@@ -1505,7 +1841,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "metroplus-health",
@@ -1528,7 +1868,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "healthshare-of-oregon",
@@ -1550,7 +1894,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Portland tri-county Oregon Health Plan Medicaid CCO (CareOregon is a primary plan partner and hosts Health Share's Edifecs FHIR portal; tracked separately from CareOregon's wholly-operated Jackson Care Connect / Columbia Pacific CCOs with zero enrollment overlap)."
+    "access_notes": "Portland tri-county Oregon Health Plan Medicaid CCO (CareOregon is a primary plan partner and hosts Health Share's Edifecs FHIR portal; tracked separately from CareOregon's wholly-operated Jackson Care Connect / Columbia Pacific CCOs with zero enrollment overlap).",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "presbyterian-nm",
@@ -1573,7 +1920,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "countycare-il",
@@ -1595,7 +1946,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "texas-childrens-hp",
@@ -1617,7 +1971,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "johns-hopkins-hp",
@@ -1639,7 +1996,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ],
+    "catalog_root_url": "https://www.ppmco.org/interoperability/"
   },
   {
     "payer_id": "pacificsource",
@@ -1662,7 +2023,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "health-partners-plan",
@@ -1685,7 +2050,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "medica-health-plans",
@@ -1709,7 +2078,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "alignment-healthcare",
@@ -1731,7 +2105,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://www.alignmenthealth.com/interoperability-apis"
   },
   {
     "payer_id": "mclaren-health-plan",
@@ -1754,7 +2132,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "banner-university-family-care",
@@ -1776,7 +2159,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "maryland-care",
@@ -1798,7 +2184,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "community-health-choice-tx",
@@ -1822,7 +2211,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "chpw",
@@ -1844,7 +2238,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "mvp-health-care",
@@ -1867,7 +2265,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "trillium-health-resources",
@@ -1889,7 +2291,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "driscoll-health-plan",
@@ -1911,7 +2316,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "network-health",
@@ -1935,7 +2343,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "nhpri",
@@ -1958,7 +2371,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "medstar-family-choice",
@@ -1980,7 +2397,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "hap-henry-ford",
@@ -2003,7 +2423,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "clover-health",
@@ -2025,7 +2449,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "community-first-health-plans",
@@ -2048,7 +2475,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "independent-health-ny",
@@ -2071,7 +2503,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Affiliation with MVP Health Care closed Dec 8, 2026; tracked separately for distinct Independent Health developer portal & FHIR endpoints."
+    "access_notes": "Affiliation with MVP Health Care closed Dec 8, 2026; tracked separately for distinct Independent Health developer portal & FHIR endpoints.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "quartz-health",
@@ -2095,7 +2531,13 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Public FHIR R4 Plan-Net endpoint discovered on official interoperability page (https://quartzfhir.healthsparq.com/api/provider-fhir-service/v1/fhir)."
+    "access_notes": "Public FHIR R4 Plan-Net endpoint discovered on official interoperability page (https://quartzfhir.healthsparq.com/api/provider-fhir-service/v1/fhir).",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ],
+    "catalog_root_url": "https://quartzbenefits.com/contact-quartz/interoperability-apis/"
   },
   {
     "payer_id": "sanford-health-plan",
@@ -2118,7 +2560,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "community-behavioral-health",
@@ -2140,7 +2586,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration."
+    "access_notes": "Interoperability developer portal verified; public unauthenticated FHIR Plan-Net base URL not disclosed without developer registration.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "amerihealth-caritas",
@@ -2164,7 +2613,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Public unauthenticated HealthSparq FHIR R4 Plan-Net API; separate developer portal and Medicaid/D-SNP/ACA tech stack from Independence Blue Cross (IBX)."
+    "access_notes": "Public unauthenticated HealthSparq FHIR R4 Plan-Net API; separate developer portal and Medicaid/D-SNP/ACA tech stack from Independence Blue Cross (IBX).",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "healthspring",
@@ -2186,7 +2640,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Former Cigna Medicare Advantage business acquired by HCSC (Mar 2025). Operates dedicated developer portal (interoperability.healthspring.com) announcing Jan 1, 2027 Prior Auth, Provider Access, and P2P APIs; MA enrollment is consolidated under HCSC parent org in CMS Monthly Enrollment."
+    "access_notes": "Former Cigna Medicare Advantage business acquired by HCSC (Mar 2025). Operates dedicated developer portal (interoperability.healthspring.com) announcing Jan 1, 2027 Prior Auth, Provider Access, and P2P APIs; MA enrollment is consolidated under HCSC parent org in CMS Monthly Enrollment.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "bcbs-rhode-island",
@@ -2210,7 +2668,10 @@
     "pause_ms": 200,
     "page_size": 25,
     "serves_florida_testbed": false,
-    "access_notes": "Public Da Vinci PDex Plan-Net STU 1.2 provider directory hosted via Perspecta (https://transmitapi.goperspecta.com/v2/bcbsri, per BCBSRI_FHIR_Technical_Documentation_v2.2.pdf). Separate OAuth 2.0 CMS-0057-F Provider Access & ePA FHIR API documented at interop.bcbsri.com (production https://apix.bcbsri.com/providers/fhir; sandbox https://uat.apix.bcbsri.com/providers/fhir)."
+    "access_notes": "Public Da Vinci PDex Plan-Net STU 1.2 provider directory hosted via Perspecta (https://transmitapi.goperspecta.com/v2/bcbsri, per BCBSRI_FHIR_Technical_Documentation_v2.2.pdf). Separate OAuth 2.0 CMS-0057-F Provider Access & ePA FHIR API documented at interop.bcbsri.com (production https://apix.bcbsri.com/providers/fhir; sandbox https://uat.apix.bcbsri.com/providers/fhir).",
+    "regulated_lobs": [
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "blue-kc",
@@ -2233,7 +2694,17 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Public unauthenticated Zelis/Sapphire FHIR R4 Plan-Net endpoint. Affiliated with Highmark Inc. (closed Mar 31, 2026) while maintaining local Blue KC brand and separate developer portal. Exited Medicare Advantage in 2025; CMS-0057-F scope is MO/KS FFE QHP (Highmark Inc. affiliation)."
+    "access_notes": "Public unauthenticated Zelis/Sapphire FHIR R4 Plan-Net endpoint. Affiliated with Highmark Inc. (closed Mar 31, 2026) while maintaining local Blue KC brand and separate developer portal. Exited Medicare Advantage in 2025; CMS-0057-F scope is MO/KS FFE QHP (Highmark Inc. affiliation).",
+    "regulated_lobs": [
+      "FFM QHP"
+    ],
+    "catalog_root_url": "https://data.bluekc.com/",
+    "secondary_spec_domains": [
+      "https://cmsapiportal.hmhs.com"
+    ],
+    "known_spec_urls": [
+      "https://data.bluekc.com/"
+    ]
   },
   {
     "payer_id": "parkland-community-hp",
@@ -2256,7 +2727,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Dallas-area Texas Medicaid STAR/CHIP MCO using HealthTranzform developer portal and Availity Essentials/ICR for provider portal prior authorizations."
+    "access_notes": "Dallas-area Texas Medicaid STAR/CHIP MCO using HealthTranzform developer portal and Availity Essentials/ICR for provider portal prior authorizations.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "mgb-health-plan",
@@ -2281,7 +2755,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "MassHealth ACO, Medicare Advantage, One Care/SCO, and Massachusetts Health Connector QHP plan; uses 1upHealth for patient access APIs."
+    "access_notes": "MassHealth ACO, Medicare Advantage, One Care/SCO, and Massachusetts Health Connector QHP plan; uses 1upHealth for patient access APIs.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "fallon-health",
@@ -2305,7 +2783,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Public unauthenticated 1upHealth FHIR R4 Plan-Net API; announced acquisition by Mass General Brigham (Jan 2026) while operating separate Fallon Health endpoints."
+    "access_notes": "Public unauthenticated 1upHealth FHIR R4 Plan-Net API; announced acquisition by Mass General Brigham (Jan 2026) while operating separate Fallon Health endpoints.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "cook-childrens-hp",
@@ -2328,7 +2810,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Tarrant/Fort Worth Texas Medicaid STAR, STAR Kids, and CHIP MCO; no public unauthenticated FHIR Plan-Net base URL or CMS-0057-F ePA specification disclosed publicly."
+    "access_notes": "Tarrant/Fort Worth Texas Medicaid STAR, STAR Kids, and CHIP MCO; no public unauthenticated FHIR Plan-Net base URL or CMS-0057-F ePA specification disclosed publicly.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "vns-health",
@@ -2352,7 +2837,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "New York MLTC, Medicaid, and D-SNP/Medicare Advantage plan (formerly VNSNY CHOICE); no public unauthenticated FHIR Plan-Net base URL or CMS-0057-F ePA specification disclosed publicly."
+    "access_notes": "New York MLTC, Medicaid, and D-SNP/Medicare Advantage plan (formerly VNSNY CHOICE); no public unauthenticated FHIR Plan-Net base URL or CMS-0057-F ePA specification disclosed publicly.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "sharp-health-plan",
@@ -2376,7 +2865,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "San Diego IDN health plan exiting individual Medicare Advantage in San Diego County for 2027 while retaining employer-group MA (EGWP) and Covered California QHP (2026 CMS MA count of 19,957 reflects pre-exit book); publishes CMS-0057-F CRD/DTR/PAS, Provider Access, and Payer-to-Payer Epic onboarding guide and MuleSoft Provider Directory API."
+    "access_notes": "San Diego IDN health plan exiting individual Medicare Advantage in San Diego County for 2027 while retaining employer-group MA (EGWP) and Covered California QHP (2026 CMS MA count of 19,957 reflects pre-exit book); publishes CMS-0057-F CRD/DTR/PAS, Provider Access, and Payer-to-Payer Epic onboarding guide and MuleSoft Provider Directory API.",
+    "regulated_lobs": [
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "medical-mutual-of-ohio",
@@ -2400,7 +2892,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Major Ohio mutual insurer (1.2M+ members including acquired Paramount Health MA/ACA book); hosts developer portal via Edifecs (fdp.edifecsfedcloud.com) and announced Provider Access API coming soon (Nov 2026) and transition to Cohere Health for inpatient PA (Sep 2026)."
+    "access_notes": "Major Ohio mutual insurer (1.2M+ members including acquired Paramount Health MA/ACA book); hosts developer portal via Edifecs (fdp.edifecsfedcloud.com) and announced Provider Access API coming soon (Nov 2026) and transition to Cohere Health for inpatient PA (Sep 2026).",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "careoregon",
@@ -2423,7 +2919,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Major Oregon Medicaid CCO administrator (wholly-operated Jackson Care Connect & Columbia Pacific CCO) and CareOregon Advantage D-SNP; enrollment excludes Health Share of Oregon (tracked separately under healthshare-of-oregon to prevent overlap) and absorbs transitioning Providence Oregon Medicaid members Jan 1, 2027. Hosts FHIR portal via Edifecs (fdp.edifecsfedcloud.com/#/portal/careoregon)."
+    "access_notes": "Major Oregon Medicaid CCO administrator (wholly-operated Jackson Care Connect & Columbia Pacific CCO) and CareOregon Advantage D-SNP; enrollment excludes Health Share of Oregon (tracked separately under healthshare-of-oregon to prevent overlap) and absorbs transitioning Providence Oregon Medicaid members Jan 1, 2027. Hosts FHIR portal via Edifecs (fdp.edifecsfedcloud.com/#/portal/careoregon).",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "baylor-scott-white-hp",
@@ -2446,7 +2946,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Texas IDN health plan retaining Medicare Advantage for 2027 (exited Texas Medicaid STAR / FirstCare effective Aug 31, 2026 and exiting Texas ACA Marketplace Dec 31, 2026); uses Inovalon ONE Developer Portal for Patient Access API and publishes CMS-0057-F PA metrics."
+    "access_notes": "Texas IDN health plan retaining Medicare Advantage for 2027 (exited Texas Medicaid STAR / FirstCare effective Aug 31, 2026 and exiting Texas ACA Marketplace Dec 31, 2026); uses Inovalon ONE Developer Portal for Patient Access API and publishes CMS-0057-F PA metrics.",
+    "regulated_lobs": [
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "colorado-access",
@@ -2468,7 +2971,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Largest Colorado Medicaid/CHP+ regional entity (Health First Colorado RAE 3 & RAE 5 Behavioral Health PIHP and CHP+ HMO); publishes CMS-0057-F prior authorization metrics on coaccess.com with no public FHIR ePA developer portal discovered."
+    "access_notes": "Largest Colorado Medicaid/CHP+ regional entity (Health First Colorado RAE 3 & RAE 5 Behavioral Health PIHP and CHP+ HMO); publishes CMS-0057-F prior authorization metrics on coaccess.com with no public FHIR ePA developer portal discovered.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "university-of-utah-health-plans",
@@ -2493,7 +2999,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Utah academic IDN health plan (Healthy U Medicaid MCO, Utah FFE QHP, and Medicare Advantage); uses Epic on FHIR for Patient Access and publishes Plan-Net Provider Directory endpoint at hearth.med.utah.edu:8446/uuhp (missing intermediate TLS chain on direct probe)."
+    "access_notes": "Utah academic IDN health plan (Healthy U Medicaid MCO, Utah FFE QHP, and Medicare Advantage); uses Epic on FHIR for Patient Access and publishes Plan-Net Provider Directory endpoint at hearth.med.utah.edu:8446/uuhp (missing intermediate TLS chain on direct probe).",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "cdphp",
@@ -2517,7 +3027,11 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Capital District Physicians' Health Plan (NY; affiliated with The Lifetime Healthcare Companies / Excellus BCBS in late 2024 but operates a separate FHIR stack via HealthSparq Plan-Net public subject-token endpoint and 1upHealth formulary API)."
+    "access_notes": "Capital District Physicians' Health Plan (NY; affiliated with The Lifetime Healthcare Companies / Excellus BCBS in late 2024 but operates a separate FHIR stack via HealthSparq Plan-Net public subject-token endpoint and 1upHealth formulary API).",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "security-health-plan",
@@ -2542,7 +3056,12 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Wisconsin IDN health plan (Marshfield Clinic Health System, merged into Sanford Health in Jan 2025; operates a separate InterSystems FHIR R4 Plan-Net endpoint at fhir.securityhealth.org/hspd/r4 requiring a filter param on search)."
+    "access_notes": "Wisconsin IDN health plan (Marshfield Clinic Health System, merged into Sanford Health in Jan 2025; operates a separate InterSystems FHIR R4 Plan-Net endpoint at fhir.securityhealth.org/hspd/r4 requiring a filter param on search).",
+    "regulated_lobs": [
+      "FFM QHP",
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   },
   {
     "payer_id": "alliance-health",
@@ -2564,7 +3083,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "North Carolina Medicaid Tailored Plan & PIHP LME-MCO (148k+ members); published June 2026 CMS-0057-F provider notice announcing electronic PA APIs for Jiva and HealthUnity SMART-on-FHIR Payer-to-Payer API catalog."
+    "access_notes": "North Carolina Medicaid Tailored Plan & PIHP LME-MCO (148k+ members); published June 2026 CMS-0057-F provider notice announcing electronic PA APIs for Jiva and HealthUnity SMART-on-FHIR Payer-to-Payer API catalog.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "vaya-partners",
@@ -2586,7 +3108,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "North Carolina's largest Medicaid Tailored Plan & PIHP LME-MCO formed by the Oct 1, 2026 merger of Vaya Health and Partners Health Management (47 NC counties, 228k+ members); completes NC's 3 Tailored Plan LME-MCOs alongside Alliance Health and Trillium Health Resources."
+    "access_notes": "North Carolina's largest Medicaid Tailored Plan & PIHP LME-MCO formed by the Oct 1, 2026 merger of Vaya Health and Partners Health Management (47 NC counties, 228k+ members); completes NC's 3 Tailored Plan LME-MCOs alongside Alliance Health and Trillium Health Resources.",
+    "regulated_lobs": [
+      "Medicaid MCO"
+    ]
   },
   {
     "payer_id": "commonwealth-care-alliance",
@@ -2609,6 +3134,10 @@
     "pause_ms": 200,
     "page_size": 50,
     "serves_florida_testbed": false,
-    "access_notes": "Massachusetts dual-eligible health plan operating One Care (transitioned to FIDE SNP in 2026) and Senior Care Options (D-SNP) under CareSource; Dec 2026 CMS-0057-F provider notice directs onboarding through CareSource Interoperability APIs (Interoperability@CareSource.com) effective Jan 1, 2027."
+    "access_notes": "Massachusetts dual-eligible health plan operating One Care (transitioned to FIDE SNP in 2026) and Senior Care Options (D-SNP) under CareSource; Dec 2026 CMS-0057-F provider notice directs onboarding through CareSource Interoperability APIs (Interoperability@CareSource.com) effective Jan 1, 2027.",
+    "regulated_lobs": [
+      "Medicaid MCO",
+      "Medicare Advantage"
+    ]
   }
 ]

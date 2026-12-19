@@ -1,0 +1,2244 @@
+
+
+<!DOCTYPE HTML>
+<html lang="en-US">
+      <head>
+    <!--Disables the link on phone numbers-->
+    <meta name="format-detection" content="telephone=no"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    
+        <meta name="content-page-ref" content="1jJf7pzp9FmD39LdaE-fdVZu3w_H45JzWAZ-fEYRaayLWYbRyFHkxez-C50L6ajg2KGPs15dz5AsD6pYy3qyaVCzNJqsY28udqv3rax5N8M">
+<script defer="defer" type="text/javascript" src="/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js"></script>
+<script type="text/javascript" src="https://js-cdn.dynatrace.com/jstag/188d956ec0f/bf58323luk/f2b1107adc5ed2d_complete.js" crossorigin="anonymous"></script>
+    
+    <script type="text/javascript" src="/etc.clientlibs/centene/clientlibs/clientlibs-main/resources/js/functions.js"></script>
+    
+
+
+
+
+
+
+<script type="text/javascript">
+    window.currentLang = "english";
+</script>
+    <!-- Adobe Analytics Data Layer -->
+    
+
+
+
+
+
+
+
+
+	<script type="text/javascript">
+		// New Adobe Analytics implementation
+		let pageLanguage = "en_us";
+		let covertedPageLanguage;
+		switch (pageLanguage) {
+		case 'en_us':
+			covertedPageLanguage = 'english';
+			break;
+		case 'es':
+			covertedPageLanguage = 'spanish';
+			break;
+		case 'es_us':
+			covertedPageLanguage = 'spanish';
+			break;
+		default:
+			covertedPageLanguage = 'unknown';
+		}
+
+		let siteDomain = window.location.hostname;
+		let siteDomainParts = siteDomain.split('.');
+		let siteName = siteDomainParts.length === 3 ? siteDomainParts[1] : siteDomainParts[0];
+		const hostPrefix = siteDomainParts[0];
+		let analyticsEnvironment = 'prod';
+
+		if (/localhost|dev|qa|author-|publish-/.test(hostPrefix)) {
+			analyticsEnvironment = 'dev';
+		} else if (hostPrefix.includes('stage')) {
+			analyticsEnvironment = 'test';
+		}
+		let brandKey = "";
+		let brandSiteType = "";
+		switch (siteName) {
+			case 'wellcare':
+				brandKey = 'wellcare';
+				brandSiteType = 'public:wellcare';
+				break;
+			case 'fideliscare':
+				brandKey = 'fidelis';
+				brandSiteType = 'public:fidelis';
+				break;
+			default:
+				brandKey = 'public';
+				brandSiteType = 'public';
+		}
+
+		var stateParse = "National:US";
+		var productParse = "commercial:commercial";
+		var stateSplit = stateParse.split(':');
+		var productSplit = productParse.split(':');
+		let planPageTitle = "Centenedotcom";
+
+		window.centeneAnalyticsQueue = window.centeneAnalyticsQueue || [];
+		let adobePageViewData = {
+			event: {
+				type: "page view",
+				time: Number(new Date()),
+				url: window.location.href
+			},
+			environment: {
+				language: covertedPageLanguage,
+				siteType: "public",
+				product: productSplit[0],
+				planname: "n/a"
+			},
+			user: {
+				state: stateSplit[1]
+			}
+		};
+		var isAlgoliaSearchPage = /\/search1(?:\/|\.html|$)/.test(window.location.pathname);
+		if (isAlgoliaSearchPage) {
+			window.algoliaAdobeQueue = window.algoliaAdobeQueue || [];
+			window.algoliaAdobeQueue.push(adobePageViewData);
+		} else {
+			window.centeneAnalyticsQueue.push(adobePageViewData);
+		}
+	</script>
+
+    <meta name="keywords"/>
+    <meta name="description" content="Explore Centene FHIR APIs for Patient Access and Provider Directory data. Access developer resources and API documentation to support integration."/>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://www.centene.com/developer-fhir-apis.html"/>
+    
+        <meta property="og:image" content="https://www.centene.com/content/dam/centenedotcom/logos/centene_logo_2023.jpg"/>
+    
+
+
+    <link rel="icon" type="image/x-icon" href="/content/dam/centenedotcom/logos/centene-favicon.ico"/>
+    <link rel="canonical" href="https://www.centene.com/developer-fhir-apis.html"/>
+    
+
+    
+        
+        
+        
+            
+                
+                
+                    <link rel="alternate" hreflang="en-us" href="/developer-fhir-apis.html"/>
+                
+            
+            
+            
+            
+            
+            
+            
+        
+    
+    
+    
+    
+    
+
+
+    
+    
+        
+        
+            
+                
+                
+                    <link rel="alternate" hreflang="x-default" href="/developer-fhir-apis.html"/>
+                
+            
+            
+            
+            
+            
+            
+            
+        
+    
+
+    <title>
+        Centene FHIR APIs for Healthcare Developers | Centene
+    </title>
+    <script type="text/javascript">
+        var switchTo5x = true;
+    </script>
+    
+
+
+<link rel="preload" as="style" href="/etc.clientlibs/centene/clientlibs/clientlibs-main.lc-161c525fa79eb4e49ad6487accb6e550-lc.min.css">
+<link rel="preload" as="style" href="/etc.clientlibs/centene/clientlibs/clientlibs-site.lc-d386f4d0f2867cc54e65048a7f45ef92-lc.min.css">
+
+<meta name="author" content="Centenedotcom"/>
+<meta name="title" content="Developer FHIR APIs"/>
+
+
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+
+
+
+
+
+    <link rel="stylesheet" href="/etc.clientlibs/centene/clientlibs/clientlibs-main.lc-161c525fa79eb4e49ad6487accb6e550-lc.min.css" type="text/css"/>
+
+
+
+
+    <link rel="stylesheet" href="/etc.clientlibs/centene/clientlibs/clientlibs-site.lc-d386f4d0f2867cc54e65048a7f45ef92-lc.min.css" type="text/css"/>
+
+
+
+
+<!--Performance Optimization:-->
+<!--re arranged google font api CDN URL -->
+<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:300|Roboto&display=swap" rel="stylesheet"/>
+
+<!--Performance Optimization:-->
+
+    
+<script src="/etc.clientlibs/clientlibs/granite/jquery.lc-7842899024219bcbdb5e72c946870b79-lc.min.js"></script>
+<script src="/etc.clientlibs/clientlibs/granite/utils.lc-e7bf340a353e643d198b25d0c8ccce47-lc.min.js"></script>
+<script src="/etc.clientlibs/clientlibs/granite/jquery/granite.lc-543d214c88dfa6f4a3233b630c82d875-lc.min.js"></script>
+<script src="/etc.clientlibs/foundation/clientlibs/jquery.lc-dd9b395c741ce2784096e26619e14910-lc.min.js"></script>
+<script src="/etc.clientlibs/foundation/clientlibs/shared.lc-41f79c8a45bb1766981ec4ca82d7e0e6-lc.min.js"></script>
+<script src="/etc.clientlibs/centene/clientlibs/clientlibs-main.lc-a4af18948326b945afb532a087cf2325-lc.min.js"></script>
+
+
+
+
+	
+	
+
+
+
+
+
+
+
+
+
+
+<script>
+	var googleanalytics = true;
+	var adobeanalytics = false;
+	var cncleavingalert = false;
+</script>
+
+
+    
+<script id="recaptchaRender" data-site-key="6Lf0M08pAAAAAMiwtg31cvwyLTNHQenGLwr-93Rx" src="https://www.google.com/recaptcha/api.js?render=6Lf0M08pAAAAAMiwtg31cvwyLTNHQenGLwr-93Rx" async defer></script>
+    
+
+<link rel="stylesheet" href="https://interceptor.cnc-interceptor.com/static/css/main.css"/>
+
+
+    
+<link rel="stylesheet" href="/etc.clientlibs/core/wcm/components/accordion/v1/accordion/clientlibs/site.lc-44a1783be8e88dc73188908af6c38c01-lc.min.css" type="text/css"/>
+<link rel="stylesheet" href="/etc.clientlibs/core/wcm/components/tabs/v1/tabs/clientlibs/site.lc-d54c23ba76bd8648119795790ae83779-lc.min.css" type="text/css"/>
+<link rel="stylesheet" href="/etc.clientlibs/core/fd/af-clientlibs/core-forms-components-runtime-all.lc-c6766ad8af3d75676ef0ed177dc8182a-lc.min.css" type="text/css"/>
+
+
+
+
+    
+<link rel="stylesheet" href="/etc.clientlibs/centene/clientlibs/adaptiveform-theme-centene.lc-27b59fa1fc476b844a4ef320ec771db7-lc.min.css" type="text/css"/>
+
+
+
+
+    
+    
+        <!--BEGIN SECURITI AI SCRIPT -->
+            
+             
+    
+<script src="/etc.clientlibs/shared/clientlibs/clientlibs-securitiai.lc-cb1a468c87611a9b1e46f30f670b30ac-lc.min.js"></script>
+
+
+
+             <div securitiai-domainid='ad1512b4-3f2f-41bc-9d03-99f514a33bc4' env="prod">
+         <!--END SECURITI AI SCRIPT-->
+    
+    
+
+    
+
+<!-- Google Tag Manager -->
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WG2D9PB');
+</script>
+<!-- End Google Tag Manager -->
+
+
+</head>
+
+      
+<body data-theme="centene-corporate-color-palette">
+
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WG2D9PB" sandbox="allow-same-origin allow-scripts" height="0" width="0" title="GTM" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+
+<main>
+    
+    
+    
+	
+    
+	
+	
+
+    
+    
+
+    
+
+    
+    
+    
+    
+    
+        <span class="skip-content"><a href="#main">Skip to Main Content</a></span>
+<header>
+    <nav id="centene-nav-main-wrapper" class="clearfix">
+        <div>
+            <div class="container-fluid">
+                <div class="row">
+                    
+
+    
+<link rel="stylesheet" href="/etc.clientlibs/centene/components/content/topcookiebanner/topcookiebanner-libs.lc-f692ef399b454cc223bcca7825cc5f06-lc.min.css" type="text/css"/>
+<script src="/etc.clientlibs/centene/components/content/topcookiebanner/topcookiebanner-libs.lc-a0961d85eb5846071ef0742cc7a1e5dd-lc.min.js"></script>
+
+
+
+
+<div class="clearfix"></div>
+
+
+
+<div class="clearfix"></div>
+                </div>
+            </div>
+            <div class="universal-banner">
+                
+
+    
+<link rel="stylesheet" href="/etc.clientlibs/shared/components/content/universal-banner/clientlibs-universal-banner.lc-cb165bff7606799918efa65f374f220e-lc.min.css" type="text/css"/>
+<script src="/etc.clientlibs/shared/components/content/universal-banner/clientlibs-universal-banner.lc-b72ddbc3d769f6b9f92d2db5e06bc07d-lc.min.js"></script>
+
+
+
+
+<div id="universalBanner"></div>
+            </div>
+            <div id="centene-nav-main" class="clearfix">
+                <div class="navbar-header clearfix">
+                    <div class="container-fluid navbar-brand-wrapper">
+                        <button class="navbarToggle-centeneDotCom navbar-toggle" type="button"><span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span></button>
+                        
+
+
+	<a class="abr-logo" href="/">
+
+	<img class="xs-hide" height="55" width="222" src="/content/dam/centenedotcom/logos/centene_logo_2023.jpg" alt="Logo: go to Centene homepage"/>
+	<img class="xs-only" height="55" width="222" src="/content/dam/centenedotcom/logos/centene_logo_2023.jpg" alt="Logo: go to Centene homepage"/>
+
+	</a>
+
+                    </div>
+                    <div class="container-fluid navbar-search-wrapper">
+                        <form action="" class="search-form">
+                            <input id="search-box-top" class="form-control search-box-top-centeneDotCom" placeholder="Search" type="search" aria-label="search"/> <button class="button-search-centeneDotCom btn" type="submit">Search</button>
+                        </form>
+                        <button aria-expanded="false" class="navbarToggle-centeneDotCom navbar-toggle" type="button"><span class="sr-only">Toggle navigation</span> <span class="x-bar"></span> <span class="x-bar"></span></button>
+                    </div>
+                    <div class="link-wrapper upper">
+                        
+
+<div class="topmenu">
+    <ul>
+        <li class="hidden-xs">
+            <a href="/contact.html">Contact</a>
+        </li>
+    </ul>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix">
+            <div id="navbar" class="navbar-open clearfix">
+                
+
+    
+<link rel="stylesheet" href="/etc.clientlibs/centene/components/structure/product/centenedotcom/mainnavigation/mainnavigation-libs.lc-a34a006bfe831c5f2129618d14213b4c-lc.min.css" type="text/css"/>
+<script src="/etc.clientlibs/centene/components/structure/product/centenedotcom/mainnavigation/mainnavigation-libs.lc-b7c51736dd5e1316777d8e525c118b4b-lc.min.js"></script>
+
+
+
+<ul class="nav-layer-first list-unstyled">
+    
+    
+
+    
+    
+
+    
+    <li>
+        <div class="control-wrapper">
+            <a class="first-lvl-link has-children sub-item" href="/who-we-are.html">Who We Are</a>
+            <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-3" aria-expanded="false" aria-controls="nav-target-3" aria-label="button">
+            </button>
+            <ul id="nav-target-3" class="nav-layer-second list-unstyled collapse">
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/who-we-are/our-mission.html">Our Mission</a>
+                        
+                        
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/who-we-are/history.html">History</a>
+                        
+                        
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/who-we-are/board-of-directors.html">Board of Directors</a>
+                        
+                        
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/who-we-are/capabilities.html">Capabilities</a>
+                        
+                        
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/who-we-are/subsidiaries.html">Subsidiaries</a>
+                        
+                        
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/who-we-are/corporate-facts-reports.html">Corporate Facts &amp; Reports</a>
+                        
+                        
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/who-we-are/ethics-and-integrity.html">Ethics &amp; Integrity</a>
+                        
+                        
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class="has-children sub-item" href="/who-we-are/one-centeam.html">One CenTeam</a>
+                        <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-3-8" aria-expanded="false" aria-controls="nav-target-3-8" aria-label="button">
+                        </button>
+                        <ul id="nav-target-3-8" class="nav-layer-third list-unstyled collapse">
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/who-we-are/one-centeam/people-with-disabilities.html">People with Disabilities</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/who-we-are/one-centeam/serving-the-military-community.html">Serving the Military Community</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/who-we-are/one-centeam/employee-networks.html">Employee Networks</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/who-we-are/one-centeam/attracting-top-talent.html">Attracting Top Talent</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/who-we-are/accreditations.html">Accreditations</a>
+                        
+                        
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/who-we-are/awards.html">Awards</a>
+                        
+                        
+                    </div>
+                </li>
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class="has-children sub-item" href="/who-we-are/centene-foundation.html">Centene Foundation</a>
+                        <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-3-14" aria-expanded="false" aria-controls="nav-target-3-14" aria-label="button">
+                        </button>
+                        <ul id="nav-target-3-14" class="nav-layer-third list-unstyled collapse">
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/who-we-are/centene-foundation/impact.html">Impact</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/who-we-are/centene-foundation/becoming-a-partner.html">Becoming a Partner</a>
+                                </div>
+                            </li>
+                        
+                            
+                            
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/who-we-are/centene-foundation/featured-partnerships.html">Foundation Partnerships</a>
+                                </div>
+                            </li>
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        </ul>
+                    </div>
+                </li>
+            
+                
+                
+            
+                
+                
+            </ul>
+        </div>
+    </li>
+
+    
+    <li>
+        <div class="control-wrapper">
+            <a class="first-lvl-link has-children sub-item" href="/why-were-different.html">Why We&#39;re Different</a>
+            <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-4" aria-expanded="false" aria-controls="nav-target-4" aria-label="button">
+            </button>
+            <ul id="nav-target-4" class="nav-layer-second list-unstyled collapse">
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class="has-children sub-item" href="/why-were-different/corporate-sustainability.html">Corporate Sustainability</a>
+                        <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-4-1" aria-expanded="false" aria-controls="nav-target-4-1" aria-label="button">
+                        </button>
+                        <ul id="nav-target-4-1" class="nav-layer-third list-unstyled collapse">
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/why-were-different/corporate-sustainability/empowering-health.html">Empowering Health</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/why-were-different/corporate-sustainability/healthier-communities.html">Healthier Communities</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/why-were-different/corporate-sustainability/healthy-environment.html">Healthy Environment</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/why-were-different/corporate-sustainability/business-accountability.html">Business Accountability</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class="has-children sub-item" href="/why-were-different/strategic-partnerships.html">Strategic Partnerships</a>
+                        <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-4-2" aria-expanded="false" aria-controls="nav-target-4-2" aria-label="button">
+                        </button>
+                        <ul id="nav-target-4-2" class="nav-layer-third list-unstyled collapse">
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/why-were-different/strategic-partnerships/healthcare-providers-partners.html">Providers &amp; Healthcare Partners</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/why-were-different/strategic-partnerships/impacting-lives.html">Impacting Lives</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/why-were-different/strategic-partnerships/centene-suppliers.html">Our Suppliers</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/why-were-different/strategic-partnerships/economic-impact.html">Economic Impact</a>
+                                </div>
+                            </li>
+                        
+                            
+                            
+                        </ul>
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class="has-children sub-item" href="/why-were-different/improving-outcomes.html">Improving Outcomes </a>
+                        <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-4-3" aria-expanded="false" aria-controls="nav-target-4-3" aria-label="button">
+                        </button>
+                        <ul id="nav-target-4-3" class="nav-layer-third list-unstyled collapse">
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/why-were-different/improving-outcomes/maternal-and-child-health.html">Maternal &amp; Child Health</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/why-were-different/healthcare-fraud-waste-abuse-oversight.html">Combating Fraud, Waste and Abuse</a>
+                        
+                        <ul id="nav-target-4-4" class="nav-layer-third list-unstyled collapse">
+                            
+                            
+                        
+                            
+                            
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+    
+    <li>
+        <div class="control-wrapper">
+            <a class="first-lvl-link has-children sub-item" href="/products-and-services.html">Products &amp; Services</a>
+            <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-5" aria-expanded="false" aria-controls="nav-target-5" aria-label="button">
+            </button>
+            <ul id="nav-target-5" class="nav-layer-second list-unstyled collapse">
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class="has-children sub-item" href="/products-and-services/medicaid.html">Medicaid</a>
+                        <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-5-1" aria-expanded="false" aria-controls="nav-target-5-1" aria-label="button">
+                        </button>
+                        <ul id="nav-target-5-1" class="nav-layer-third list-unstyled collapse">
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/products-and-services/medicaid/long-term-services-and-supports.html">Long-Term Services &amp; Supports</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/products-and-services/medicaid/foster-care.html">Foster Care</a>
+                                </div>
+                            </li>
+                        
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/products-and-services/medicare/dual-beneficiaries.html">Dual Eligibility</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class="has-children sub-item" href="/products-and-services/medicare.html">Medicare</a>
+                        <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-5-2" aria-expanded="false" aria-controls="nav-target-5-2" aria-label="button">
+                        </button>
+                        <ul id="nav-target-5-2" class="nav-layer-third list-unstyled collapse">
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/products-and-services/medicare/dual-beneficiaries.html">Dual Eligibility</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class="has-children sub-item" href="/products-and-services/marketplace.html">Health Insurance Marketplace</a>
+                        <button class="btn nav-dropdown-btn collapsed" type="button" data-toggle="collapse" data-target="#nav-target-5-3" aria-expanded="false" aria-controls="nav-target-5-3" aria-label="button">
+                        </button>
+                        <ul id="nav-target-5-3" class="nav-layer-third list-unstyled collapse">
+                            
+                            <li>
+                                <div class="control-wrapper">
+                                    <a class="sub-item" href="/products-and-services/marketplace/ichra-ambetter-health-solutions.html">ICHRA</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/products-and-services/whole-health-solutions.html">Whole Health Solutions</a>
+                        
+                        
+                    </div>
+                </li>
+            
+                
+                <li>
+                    <div class="control-wrapper">
+                        <a class=" sub-item" href="/products-and-services/browse-by-state.html">Browse by State</a>
+                        
+                        <ul id="nav-target-5-5" class="nav-layer-third list-unstyled collapse">
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        
+                            
+                            
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+    
+    <li>
+        <div class="control-wrapper">
+            <a class="first-lvl-link  sub-item" href="https://jobs.centene.com/us/en">Careers</a>
+            
+            
+        </div>
+    </li>
+
+    
+    <li>
+        <div class="control-wrapper">
+            <a class="first-lvl-link  sub-item" href="https://investors.centene.com/?_gl=1*gstf37*_ga*MTE4ODk5OTYwOS4xNjc1NjkyODkx*_ga_HQB3VPSXQE*MTY5NDIwMTQxNC45OC4xLjE2OTQyMDM1MzguMC4wLjA.">Investors</a>
+            
+            
+        </div>
+    </li>
+
+    
+    
+
+    
+    <li>
+        <div class="control-wrapper">
+            <a class="first-lvl-link  sub-item" href="/news.html">News</a>
+            
+            <ul id="nav-target-9" class="nav-layer-second list-unstyled collapse">
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            
+                
+                
+            </ul>
+        </div>
+    </li>
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+</ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+    
+    
+    
+    
+    
+    
+        <div class="no-gutter rd-ambetter-content">
+    <section id="main" role="main">
+        <div class="rd-content">
+            
+
+
+
+    
+
+
+        </div>
+        <div class="rd-content">
+            
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="backgroundcolorbox aem-GridColumn aem-GridColumn--default--12">
+
+
+
+    <div class="background-color-box brand-background" style="background-image:url(/content/dam/centenedotcom/images/Rectangle-85.jpg);background-repeat-y:no-repeat;background-size:cover;">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="richtext aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--8 aem-GridColumn--offset--default--0">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <h1> </h1>
+<h1><span class="centene-h1">Third-Party API Connections for Health Data Sharing</span></h1>
+<h1> </h1>
+
+    
+</div></div>
+
+    
+</div>
+
+    </div>
+
+
+
+
+</div>
+<div class="backgroundcolorbox aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="background-color-box white-background">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="richtext aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p>                                      </p>
+
+    
+</div></div>
+<div class="richtext aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--10 aem-GridColumn--offset--default--2">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><b><span class="rd-t-20-standard">Centene provides the following list of third parties currently connected to our Patient Access, Provider Access and FHIR Prior Authorization APIs in accordance with CMS-9115 and CMS-0057 requirements.</span></b></p>
+
+    
+</div></div>
+<div class="richtext aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p>                                      </p>
+
+    
+</div></div>
+<div class="columncontrol aem-GridColumn aem-GridColumn--default--12">
+
+<div class="row shared-column-control">
+    <div style="width:%">
+        
+
+        
+
+        
+            <div class="colctrl-16  ">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--8 aem-GridColumn--offset--default--1">
+<div data-cmp-is="image" data-cmp-src="/developer-fhir-apis/_jcr_content/maincontentpar/backgroundcolorbox_1335926142/backgroundcolorparsys/columncontrol/parcol1/image.coreimg{.width}.png/1793825917986/heads-2.png" data-asset-id="9872e78b-bd93-4ae5-9e96-4c8c3e0807a0" data-cmp-filereference="/content/dam/centenedotcom/images/fostercare_logos/additional/heads-2.png" id="image-b05e9588f0" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="/content/dam/centenedotcom/images/fostercare_logos/additional/heads-2.png" loading="lazy" itemprop="contentUrl" width="617" height="613" alt="Icon illustrating two people"/>
+    
+    
+    
+</div>
+</div>
+
+    
+</div>
+
+            </div>
+            <div class="colctrl-83  ">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="richtext aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <h2><span class="rd-t-29"><span class="brand-color">Patient Access API</span></span></h2>
+
+    
+</div></div>
+<div class="richtext aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--11 aem-GridColumn--offset--default--0">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><b>Health Data Sharing with Health Apps</b></p>
+<p>The Patient Access API enables members to securely access and share their health information with third-party applications of their choice. This section identifies the third parties that connect to our Patient Access API to facilitate member-directed access to health data.</p>
+
+    
+</div></div>
+<div class="columncontrol aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--12 aem-GridColumn--offset--default--0">
+
+<div class=" shared-column-control">
+    <div class="equalHeight" style="width:%">
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+            <div class="colctrl-40 light-gray-background whiteSpace">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--10 aem-GridColumn--offset--default--1">
+<div data-cmp-is="image" data-cmp-src="/developer-fhir-apis/_jcr_content/maincontentpar/backgroundcolorbox_1335926142/backgroundcolorparsys/columncontrol/parcol2/columncontrol_175436/parcol1/image.coreimg{.width}.png/1793825917408/onerecordlogo.png" data-asset-id="1f384cd6-b514-4899-88ff-6362d2bc6e8e" data-cmp-filereference="/content/dam/centenedotcom/logos/onerecordlogo.png" id="image-2bc2c10718" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="/content/dam/centenedotcom/logos/onerecordlogo.png" loading="lazy" itemprop="contentUrl" width="300" height="169" alt="One Record logo"/>
+    
+    
+    
+</div>
+</div>
+<div class="richtext aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--11 aem-GridColumn--offset--default--1">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><b><span class="rd-t-20-standard">OneRecord</span></b></p>
+<p><a href="https://onerecord.com/" target="_blank" rel="noopener noreferrer">OneRecord&#39;s Website</a></p>
+<p><a href="https://onerecord.com/policies/privacy" target="_blank" rel="noopener noreferrer">OneRecord&#39;s Privacy Policy</a></p>
+
+    
+</div></div>
+
+    
+</div>
+
+            </div>
+            <div class="colctrl-40 light-gray-background whiteSpace">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--10 aem-GridColumn--offset--default--1">
+<div data-cmp-is="image" data-cmp-src="/developer-fhir-apis/_jcr_content/maincontentpar/backgroundcolorbox_1335926142/backgroundcolorparsys/columncontrol/parcol2/columncontrol_175436/parcol2/image.coreimg{.width}.png/1793825917496/flexpalogo.png" data-asset-id="f5c1d646-0b8f-4b46-9f61-666880ed7e7c" data-cmp-filereference="/content/dam/centenedotcom/logos/flexpalogo.png" id="image-d24c403c04" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="/content/dam/centenedotcom/logos/flexpalogo.png" loading="lazy" itemprop="contentUrl" width="300" height="169" alt="Flexpa logo"/>
+    
+    
+    
+</div>
+</div>
+<div class="richtext aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--11 aem-GridColumn--offset--default--1">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><span class="rd-t-20-standard"><b>Flexpa</b></span></p>
+<p><a href="https://www.flexpa.com/" target="_blank" rel="noopener noreferrer">Flexpa&#39;s Website</a></p>
+<p><a href="https://www.flexpa.com/docs/privacy" target="_blank" rel="noopener noreferrer">Flexpa&#39;s Privacy Policy</a></p>
+
+    
+</div></div>
+
+    
+</div>
+
+            </div>
+            <div class="colctrl-40 light-gray-background whiteSpace">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--10 aem-GridColumn--offset--default--1">
+<div data-cmp-is="image" data-cmp-src="/developer-fhir-apis/_jcr_content/maincontentpar/backgroundcolorbox_1335926142/backgroundcolorparsys/columncontrol/parcol2/columncontrol_175436/parcol3/image.coreimg{.width}.png/1793825917580/b-well-logo.png" data-asset-id="a2ba0cdd-ee6a-45d7-833a-99a566f1ffb0" data-cmp-filereference="/content/dam/centenedotcom/logos/b.well.logo.png" id="image-01df83d1a3" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="/content/dam/centenedotcom/logos/b.well.logo.png" loading="lazy" itemprop="contentUrl" width="275" height="110" alt="B.well logo"/>
+    
+    
+    
+</div>
+</div>
+<div class="richtext aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--11 aem-GridColumn--offset--default--1">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><span class="rd-t-20-standard"><b>B.Well</b></span></p>
+<p><a href="https://www.icanbwell.com/" target="_blank" rel="noopener noreferrer">B.Well&#39;s Website</a></p>
+<p><a href="https://www.icanbwell.com/legal/privacy-policy/#privacy-policy" target="_blank" rel="noopener noreferrer">B.Well&#39;s Privacy Policy</a></p>
+
+    
+</div></div>
+
+    
+</div>
+
+            </div>
+        
+        
+    </div>
+</div>
+
+
+</div>
+<div class="columncontrol aem-GridColumn aem-GridColumn--default--12">
+
+<div class=" shared-column-control">
+    <div class="equalHeight" style="width:%">
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+            <div class="colctrl-40 light-gray-background whiteSpace">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--10 aem-GridColumn--offset--default--1">
+<div data-cmp-is="image" data-cmp-src="/developer-fhir-apis/_jcr_content/maincontentpar/backgroundcolorbox_1335926142/backgroundcolorparsys/columncontrol/parcol2/columncontrol_175436_2040302905/parcol1/image.coreimg{.width}.png/1793825917712/logo---graici-slogan-large-32.png" data-asset-id="854f61e2-59cc-4c88-92b5-fad37a26fdfd" data-cmp-filereference="/content/dam/centenedotcom/logos/Logo - Graici-slogan-large-32.png" id="image-94c094431e" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="/content/dam/centenedotcom/logos/Logo%20-%20Graici-slogan-large-32.png" loading="lazy" itemprop="contentUrl" width="14996" height="9023" alt="Graici logo"/>
+    
+    
+    
+</div>
+</div>
+<div class="richtext aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--11 aem-GridColumn--offset--default--1">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><b>Graici</b></p>
+<p><a target="_blank" href="https://graici.com/" rel="noopener noreferrer">Graici&#39;s Website</a></p>
+<p><a href="https://graici.com/privacy-policy" target="_blank" rel="noopener noreferrer">Graici&#39;s Privacy Policy</a> </p>
+
+    
+</div></div>
+
+    
+</div>
+
+            </div>
+            <div class="colctrl-40 light-gray-background whiteSpace">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--10 aem-GridColumn--offset--default--1">
+<div data-cmp-is="image" data-cmp-src="/developer-fhir-apis/_jcr_content/maincontentpar/backgroundcolorbox_1335926142/backgroundcolorparsys/columncontrol/parcol2/columncontrol_175436_2040302905/parcol2/image.coreimg{.width}.png/1793825917802/mybenniai-logo.png" data-asset-id="68e28e2b-0f23-4076-912d-3e1c1b61b143" data-cmp-filereference="/content/dam/centenedotcom/logos/MyBenniAI logo.png" id="image-ef04fd3b13" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="/content/dam/centenedotcom/logos/MyBenniAI%20logo.png" loading="lazy" itemprop="contentUrl" width="494" height="144" alt="Mybenni AI logo"/>
+    
+    
+    
+</div>
+</div>
+<div class="richtext aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--11 aem-GridColumn--offset--default--1">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><span class="rd-t-20-standard"><b>My Benni AI</b></span></p>
+<p><a href="https://mybenni.ai/" target="_blank" rel="noopener noreferrer">My Benni AI&#39;s Website</a></p>
+<p><a href="https://mybenni.ai/privacy" target="_blank" rel="noopener noreferrer">My Benni AI&#39;s Privacy Policy</a></p>
+<p> </p>
+
+    
+</div></div>
+
+    
+</div>
+
+            </div>
+            <div class="colctrl-40 light-gray-background whiteSpace">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--10 aem-GridColumn--offset--default--1">
+<div data-cmp-is="image" data-cmp-src="/developer-fhir-apis/_jcr_content/maincontentpar/backgroundcolorbox_1335926142/backgroundcolorparsys/columncontrol/parcol2/columncontrol_175436_2040302905/parcol3/image.coreimg{.width}.png/1793825917903/myplaintiff-logo.png" data-asset-id="12ffe6ec-4c17-43c4-bcd1-3d1d7df1d6f6" data-cmp-filereference="/content/dam/centenedotcom/logos/jcr:content/cq:discarded/6e99bd86-5dbe-41cb-9d14-4392493f3d56/myplaintiff logo.png" id="image-0c43c5abf1" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="/content/dam/centenedotcom/logos/_jcr_content/_cq_discarded/6e99bd86-5dbe-41cb-9d14-4392493f3d56/myplaintiff%20logo.png" loading="lazy" itemprop="contentUrl" width="2167" height="726" alt="My plaintiff logo"/>
+    
+    
+    
+</div>
+</div>
+<div class="richtext aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--11 aem-GridColumn--offset--default--1">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><span class="rd-t-20-standard"><b>MyPlaintiff</b></span></p>
+<p><a href="https://myplaintiff.com/" target="_blank" rel="noopener noreferrer">MyPlaintiff&#39;s Website</a></p>
+<p><a href="https://myplaintiff.ai/privacy-policy" target="_blank" rel="noopener noreferrer">MyPlaintiff&#39;s Privacy Policy</a></p>
+
+    
+</div></div>
+
+    
+</div>
+
+            </div>
+        
+        
+    </div>
+</div>
+
+
+</div>
+
+    
+</div>
+
+            </div>
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+        
+    </div>
+</div>
+
+
+</div>
+<div class="richtext aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p>                                      </p>
+
+    
+</div></div>
+<div class="columncontrol aem-GridColumn aem-GridColumn--default--12">
+
+<div class="row shared-column-control">
+    <div style="width:%">
+        
+
+        
+
+        
+            <div class="colctrl-16  ">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--8 aem-GridColumn--offset--default--1">
+<div data-cmp-is="image" data-cmp-src="/developer-fhir-apis/_jcr_content/maincontentpar/backgroundcolorbox_1335926142/backgroundcolorparsys/columncontrol_copy/parcol1/image.coreimg{.width}.png/1793825918187/computer.png" data-asset-id="ebe2edbc-9d7a-46ca-85f8-450d57ff3b47" data-cmp-filereference="/content/dam/centenedotcom/images/fostercare_logos/additional/computer.png" id="image-830bf8fcbb" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="/content/dam/centenedotcom/images/fostercare_logos/additional/computer.png" loading="lazy" itemprop="contentUrl" width="617" height="613" alt="Icon illustrating two people"/>
+    
+    
+    
+</div>
+</div>
+
+    
+</div>
+
+            </div>
+            <div class="colctrl-83  ">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="richtext aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <h2><span class="rd-t-29"><span class="brand-color">FHIR Prior Authorization API</span></span></h2>
+
+    
+</div></div>
+<div class="richtext aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><b>Electronic Prior Authorization</b> </p>
+<p>The FHIR Prior Authorization API supports standards-based electronic exchange of information needed for the prior authorization process between providers and health plans.  </p>
+
+    
+</div></div>
+<div class="columncontrol aem-GridColumn aem-GridColumn--default--12">
+
+<div class=" shared-column-control">
+    <div class="equalHeight" style="width:%">
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+            <div class="colctrl-40 light-gray-background whiteSpace">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--10 aem-GridColumn--offset--default--1">
+<div data-cmp-is="image" data-cmp-src="/developer-fhir-apis/_jcr_content/maincontentpar/backgroundcolorbox_1335926142/backgroundcolorparsys/columncontrol_copy/parcol2/columncontrol_175436/parcol1/image.coreimg{.width}.webp/1793825918113/athena-health-logo.webp" data-asset-id="c246d9e7-f116-40e1-9a7b-7898f04c0fc8" data-cmp-filereference="/content/dam/centenedotcom/logos/athena.health.logo.webp" id="image-466ae9c125" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="/content/dam/centenedotcom/logos/athena.health.logo.webp" loading="lazy" itemprop="contentUrl" width="1200" height="627" alt="AthenaOne logo"/>
+    
+    
+    
+</div>
+</div>
+<div class="richtext aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--11 aem-GridColumn--offset--default--1">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><b><span class="rd-t-20-standard">AthenaOne</span></b></p>
+<p><a href="https://www.athenahealth.com/solutions/athenaone" target="_blank" rel="noopener noreferrer">AthenaOne&#39;s Website</a></p>
+<p><a href="https://www.athenahealth.com/privacy-rights" target="_blank" rel="noopener noreferrer">AthenaOne&#39;s Privacy Policy</a></p>
+
+    
+</div></div>
+
+    
+</div>
+
+            </div>
+            <div class="colctrl-40  whiteSpace">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    
+    
+</div>
+
+            </div>
+            <div class="colctrl-40  whiteSpace">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    
+    
+</div>
+
+            </div>
+        
+        
+    </div>
+</div>
+
+
+</div>
+
+    
+</div>
+
+            </div>
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+        
+    </div>
+</div>
+
+
+</div>
+<div class="richtext aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p>                                      </p>
+
+    
+</div></div>
+<div class="columncontrol aem-GridColumn aem-GridColumn--default--12">
+
+<div class="row shared-column-control">
+    <div style="width:%">
+        
+
+        
+
+        
+            <div class="colctrl-16  ">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--8 aem-GridColumn--offset--default--1">
+<div data-cmp-is="image" data-cmp-src="/developer-fhir-apis/_jcr_content/maincontentpar/backgroundcolorbox_1335926142/backgroundcolorparsys/columncontrol_copy_c/parcol1/image.coreimg{.width}.png/1793825918296/calendar.png" data-asset-id="d6c01300-a564-4739-b1b1-bb8821776d72" data-cmp-filereference="/content/dam/centenedotcom/images/fostercare_logos/additional/calendar.png" id="image-3fe894efbb" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="/content/dam/centenedotcom/images/fostercare_logos/additional/calendar.png" loading="lazy" itemprop="contentUrl" width="617" height="613" alt="Icon illustrating two people"/>
+    
+    
+    
+</div>
+</div>
+
+    
+</div>
+
+            </div>
+            <div class="colctrl-83  ">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="richtext aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <h2><span class="rd-t-29"><span class="brand-color">Provider Access API</span></span></h2>
+
+    
+</div></div>
+<div class="richtext aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p><b>Health Data Sharing with Providers</b></p>
+<p>The Provider Access API supports secure exchange of member health information with authorized healthcare providers to help improve care coordination and continuity of care. This section identifies the third parties that connect to our Provider Access API to support provider access to applicable member health data.</p>
+<p><b><i>Connections will be added as they become available.</i></b></p>
+
+    
+</div></div>
+
+    
+</div>
+
+            </div>
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+        
+    </div>
+</div>
+
+
+</div>
+<div class="richtext aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+	<div class="clearfix ">
+
+    
+    <div class="clearfix"></div>
+    
+        <p>                                      </p>
+
+    
+</div></div>
+
+    
+</div>
+
+    </div>
+
+
+
+</div>
+
+    
+</div>
+
+        </div>
+    </section>
+</div>
+<div>
+    
+    
+
+</div>
+
+    
+	
+    
+        <footer id="centene-footer">
+    <div class="container">
+        <div class="row">
+            <div id="footer-left" class="col-xs-24 col-sm-12">
+                <div class="row">
+                    <div class="col-xs-12">
+                        
+
+
+	<a class="abr-logo" href="/">
+
+	<img class="xs-hide" src="/content/dam/centenedotcom/images/Centene%20Corp%20Reverse-small.png" alt="Logo: go to Centene homepage"/>
+	<img class="xs-only" src="/content/dam/centenedotcom/images/Centene%20Corp%20Reverse-small.png" alt="Logo: go to Centene homepage"/>
+
+	</a>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-24">
+                        
+
+<div class="row">
+    <div lang="en" xml:lang="en" class="col-xs-24">
+        <div class="rd-footerrichtext">
+            <p><span class="centene-h4"><i>Transforming the health of the communities we serve, one person at a time.<br />
+</i>  </span></p>
+<p><span class="centene-h5"><a href="/who-we-are.html" data-event-location="footer" data-event-description="cnc-footer-who_we_are" data-event-category="rich text" data-event-action="click_thru">HEALTHCARE IS BEST DELIVERED LOCALLY</a></span></p>
+<p>Our uniquely local approach allows us to help members access quality-focused, culturally sensitive healthcare services.</p>
+<p> </p>
+<p><span class="centene-h5"><a href="/why-were-different/corporate-sustainability.html" data-event-location="footer" data-event-description="cnc-footer-corporate_sustainability" data-event-category="rich text" data-event-action="click_thru">CENTENE IS COMMITTED TO CORPORATE SUSTAINABILITY</a></span></p>
+<p>The health of individuals drives our focus on the environment, removing social barriers to health and prioritizing responsible corporate governance.</p>
+
+        </div>
+    </div>
+</div>
+
+
+                    </div>
+                </div>
+            </div>
+            <div id="footer-right" class="col-xs-24 col-sm-10 col-sm-offset-2">
+                <div class="row">
+                    <div class="left-border col-xs-24">
+                        
+
+<nav class="footer-nav footer-link-information">
+    <a href="/who-we-are.html">Who We Are</a>
+
+    <a href="/why-were-different.html">Why We&#39;re Different</a>
+
+    <a href="/products-and-services.html">Products &amp; Services</a>
+
+    <a href="/news.html">News</a>
+
+    <a href="https://jobs.centene.com/us/en/">Careers</a>
+
+    <a href="https://investors.centene.com">Investors</a>
+
+    <a href="https://providers.centene.com/">Providers</a>
+</nav>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-24">
+                        
+
+<nav class="footer-nav footer-link-information">
+    <a href="/contact.html">Contact</a>
+
+    <a href="https://jobs.centene.com/us/en/life-at-centene/applicant-resources">Equal Opportunity Employer</a>
+
+    <a href="/privacy-policy.html">Privacy Policy</a>
+
+    <a href="/terms-conditions.html">Terms &amp; Conditions</a>
+
+    <a href="/purchase-order-terms-conditions.html">Purchase Order Terms &amp; Conditions</a>
+
+    <a href="/accessibility.html">Accessibility</a>
+
+    <a href="https://developermarketplace.centene.com">Developer Portal</a>
+
+    <a href="/site-map.html">Site Map</a>
+</nav>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-24">
+                        
+<div class="ambettersocial white">
+	 
+	<div class="topFooterBold"></div>
+    <div class="socialWrap">
+        
+            
+				<a rel="noopener" href="https://www.linkedin.com/company/centene-corporation" target="_blank" aria-label="Go to Centene&#39;s LinkedIn channel">
+					<em class="fa-brands fa-linkedin"></em>
+				</a>
+             
+         
+            
+				<a rel="noopener" href="https://www.facebook.com/CenteneCorporation" target="_blank" aria-label="Go to Centene&#39;s Facebook page">
+					<em class="fa-brands fa-facebook-square"></em>
+				</a>
+             
+         
+            
+				<a rel="noopener" href="https://x.com/Centene" target="_blank" aria-label="Go to Centene&#39;s X account">
+					<em class="fa-brands fa-square-x-twitter"></em>
+				</a>
+             
+         
+            
+				<a rel="noopener" href="https://www.youtube.com/user/CenteneCorp" target="_blank" aria-label="Go to Centene&#39;s YouTube channel">
+					<em class="fa-brands fa-youtube-square"></em>
+				</a>
+             
+         
+    </div>
+</div>
+
+
+
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-24">
+                        
+
+
+    <div class="copyright">
+        <p>&copy; Copyright 2026 Centene Corporation</p>
+    </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+    
+<script src="/etc.clientlibs/centene/components/content/ambetter/searchbox/clientlib.lc-e9e37f7d2080063e841ecb8f8427cbf0-lc.min.js"></script>
+
+
+
+
+
+    
+<script src="/etc.clientlibs/centene/components/aemformscontainer/clientlibs/runtime/authorhelpers.lc-688711b7de92755653bac3363c8b3938-lc.min.js"></script>
+<script src="/etc.clientlibs/centene/components/aemformscontainer/clientlibs/runtime/contentpath.lc-441654e3709db5b7e559931877350fdb-lc.min.js"></script>
+
+
+
+
+    
+<script src="/etc.clientlibs/centene/components/aemformscontainer/clientlibs/runtime/idproofinghandler.lc-af8809f03cb71ff2ef57d9f0fc957f5a-lc.min.js"></script>
+
+
+
+
+    
+<script src="/etc.clientlibs/core/fd/af-clientlibs/core-forms-components-runtime-all.lc-b76ff1d5ced5ddf4ecdb62450affe653-lc.min.js"></script>
+<script src="/etc.clientlibs/centene/clientlibs/clientlibs-frontend.lc-cc9d86ef2ba46341536cdbe67f50e353-lc.min.js"></script>
+<script src="/etc.clientlibs/centene/components/aemformscontainer/clientlibs/runtime/fonduebridge.lc-5e2bb2cea1cf7630dd942784c9d8548c-lc.min.js"></script>
+
+
+
+
+    
+<script src="/etc.clientlibs/clientlibs/granite/jquery/granite/csrf.lc-652a558c3774088b61b0530c184710d1-lc.min.js"></script>
+<script src="/etc.clientlibs/fd/af/runtime/clientlibs/toggles.lc-c44fcb35e33d5f46761f21aa3ddeca79-lc.min.js"></script>
+<script src="/etc.clientlibs/fd/af/runtime/clientlibs/rum.lc-6bba82b7c7f2f7d12a7ba805e47fc796-lc.min.js"></script>
+<script src="/etc.clientlibs/clientlibs/granite/dompurify.lc-d365f95660191aaa4f0daa10525e70e8-lc.min.js"></script>
+<script src="/etc.clientlibs/core/wcm/components/commons/site/clientlibs/container.lc-0a6aff292f5cc42142779cde92054524-lc.min.js"></script>
+<script src="/etc.clientlibs/core/wcm/components/accordion/v1/accordion/clientlibs/site.lc-743203754cdc204878a47e10ad2a28d5-lc.min.js"></script>
+<script src="/etc.clientlibs/core/fd/components/form/accordion/v1/accordion/clientlibs/commons.lc-36c4c664a1a91c14b422ab6c2da38f12-lc.min.js"></script>
+<script src="/etc.clientlibs/core/wcm/components/tabs/v1/tabs/clientlibs/site.lc-c53b992b35f5ca98e25330a02d295299-lc.min.js"></script>
+<script src="/etc.clientlibs/core/fd/components/form/wizard/v1/wizard/clientlibs/commons.lc-c7e841c5a51ff873393964cc79e86c34-lc.min.js"></script>
+
+
+
+
+<div>
+    
+
+
+
+
+
+</div>
+    
+    
+    
+
+    
+	
+	
+
+ 	
+        
+            <!--New Implementation - Adobe Analytics -->
+            <script src="https://assets.adobedtm.com/00cab49b6cae/a93df325419a/launch-ba08883a75e9.min.js" async></script>
+            <!--END New Implementation - Adobe Analytics -->
+        
+
+    
+</main>
+<script src="https://interceptor.cnc-interceptor.com/static/js/main.js"></script>
+<!-- This is for the monitoring team, DO NOT REMOVE -->
+<!-- AerialHateRam -->
+</body>
+</html>
+ 

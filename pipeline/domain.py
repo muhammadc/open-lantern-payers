@@ -287,7 +287,7 @@ def score_org(
     epa_tier = epa_depth.get("disclosure_tier")
     wf = epa_depth.get("workflows") or {}
     wf_vals = [wf.get(k) for k in w.epa_workflow_keys]
-    doc_count = sum(1 for v in wf_vals if v == "documented_ig")
+    doc_count = sum(1 for v in wf_vals if v in ("documented_ig", "documented_auth_gated"))
     has_preview_hub = any(v == "preview_hub" for v in wf_vals)
 
     if epa_tier == "fhir_documented" or doc_count > 0:

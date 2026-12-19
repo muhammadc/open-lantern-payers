@@ -6,7 +6,7 @@
       "id": "crd",
       "short": "CRD",
       "name": "Da Vinci CRD (Coverage Requirements Discovery)",
-      "standard": "CDS Hooks (order-select, order-sign, appointment-book) · coverage-information · STU 2.0.1 / 2.2.1",
+      "standard": "CDS Hooks (order-select, order-sign, appointment-book) \u00b7 coverage-information \u00b7 STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Real-time EHR check asking whether a specific member's plan requires prior authorization for a specific CPT/HCPCS code."
     },
@@ -14,15 +14,15 @@
       "id": "dtr",
       "short": "DTR",
       "name": "Da Vinci DTR (Documentation Templates & Rules)",
-      "standard": "$questionnaire-package + SMART on FHIR / Questionnaire / CQL · STU 2.0.1 / 2.2.0",
+      "standard": "$questionnaire-package + SMART on FHIR / Questionnaire / CQL \u00b7 STU 2.0.1 / 2.2.0",
       "cms_0057_mandated": true,
       "role": "Fetches payer- and procedure-specific clinical documentation questionnaires and auto-populates answers from the EHR."
     },
     {
       "id": "pas_submit",
       "short": "PAS Submit",
-      "name": "Da Vinci PAS (Prior Authorization Support — Submit)",
-      "standard": "FHIR R4 Claim/$submit -> ClaimResponse (Bundle mapped to X12 278) · STU 2.0.1 / 2.2.1",
+      "name": "Da Vinci PAS (Prior Authorization Support \u2014 Submit)",
+      "standard": "FHIR R4 Claim/$submit -> ClaimResponse (Bundle mapped to X12 278) \u00b7 STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Submits the medical prior authorization request + clinical attachments electronically via FHIR R4."
     },
@@ -30,7 +30,7 @@
       "id": "pas_updates_push",
       "short": "PAS Subscription",
       "name": "Da Vinci PAS (Subscriptions, $inquire & Updates)",
-      "standard": "FHIR R5 Backport Subscriptions + $inquire + Update/Cancel · STU 2.0.1 / 2.2.1",
+      "standard": "FHIR R5 Backport Subscriptions + $inquire + Update/Cancel \u00b7 STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Delivers pended RFI notices, real-time determination notifications via FHIR Subscriptions, $inquire polling, and authorization modification/cancel flows."
     },
@@ -53,29 +53,38 @@
   ],
   "payers": {
     "uhc-optum": {
-      "disclosure_tier": "preview_documented",
-      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon",
+      "disclosure_tier": "fhir_documented",
+      "disclosure_tier_label": "Docs Live (Auth-Gated / Commercial)",
       "workflows": {
-        "crd": "coming_soon",
-        "dtr": "coming_soon",
-        "pas_submit": "preview_hub",
-        "pas_updates_push": "coming_soon",
+        "crd": "documented_auth_gated",
+        "dtr": "documented_auth_gated",
+        "pas_submit": "documented_auth_gated",
+        "pas_updates_push": "inquire_only",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
       },
       "mandated_lobs": [
         "Medicare Advantage",
-        "Medicaid MCO"
+        "Medicaid MCO",
+        "FFM QHP"
       ],
       "exempt_lobs": [
         "Commercial / ERISA (Exempt from CMS-0057-F)",
         "Part D Rx (NCPDP SCRIPT)"
       ],
-      "lob_scope_disclosure": "Undisclosed on FHIR API",
+      "lob_scope_disclosure": "Commercial v1 / Medical Network bundle \u2014 no contract-by-contract CMS-0057-F LOB matrix (MA, Medicaid MCO, FFM QHP)",
       "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
       "delegated_um_carveouts": "Optum / UHC specialty UM & Evicore/delegated sub-networks vary by state/plan (not mapped in public FHIR docs)",
-      "evidence_url": "https://developer.optum.com/optumreal-medical/reference/overview-prior-authorization",
-      "evidence_notes": "Optum Developer Portal lists 'Optum Real Prior Authorization API (coming soon)' spanning CRD, DTR, and PAS alongside existing OAuth2 Prior Auth V1 / Attachments FHIR Hub docs. Does not publicly enumerate which UHC MA/Medicaid plans, specialties, or CPT codes route live through FHIR vs. UHCprovider portal.",
+      "secondary_spec_domain": "developer.optum.com",
+      "spec_caveats": [
+        "auth_gated_gateway",
+        "commercial_bundle_unscoped_lob",
+        "x12_wrapper_ambiguity",
+        "polling_only_no_subscription_push"
+      ],
+      "spec_caveat_notes": "Specs live on developer.optum.com (OAuth2 Bearer auth-gated gateway; /apip/auth/v2/token) rather than developer.uhc.com. Commercial v1 / Medical Network bundles lack a contract-by-contract CMS-0057-F regulated LOB matrix (MA, Medicaid MCO, FFM QHP), and Optum's PAS V1 getting-started guide contradicts the FHIR Bundle reference by describing /pas/submit as a JSON-wrapped X12 278 EDI string returning X12 217.",
+      "evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "evidence_notes": "Verified & SHA-256 archived from developer.optum.com (Medical Network Prior Authorization FHIR Hub & Optum Real for Medical): CRD (CDS Services discovery + PA check), DTR ($questionnaire-package, $next-question, DocumentReference), PAS ($submit / Case Search $inquire), and CDex ($submit-attachment). PAS Subscription push notifications are absent. Anonymous /metadata returns 401/403 (OAuth2 Bearer token required). Note: PAS V1 getting-started guide describes JSON-wrapped X12 278/217 strings alongside native FHIR Bundle reference, and commercial v1 labels omit a contract-level MA/Medicaid MCO/FFM QHP matrix.",
       "is_top_payer": true,
       "top_rank": 1,
       "footprint_label": "National (50 states + DC)",
@@ -140,15 +149,21 @@
       "delegated_um_short": [
         "EviCore",
         "CVS Caremark (Rx)"
-      ]
+      ],
+      "secondary_spec_domain": "apix.cvshealth.com",
+      "spec_caveats": [
+        "lob_scope_exclusion",
+        "auth_gated_gateway"
+      ],
+      "spec_caveat_notes": "Developer portal (developerportal.aetna.com) is a client-rendered SPA leaf (/gettingstarted); ePA gateway specs are hosted via apix.cvshealth.com with explicit Medicaid and Meritain exclusions."
     },
     "caresource": {
-      "disclosure_tier": "fhir_documented",
-      "disclosure_tier_label": "FHIR ePA Docs Published (Reg. Required)",
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "CMS-0057-F Overview / Coming Soon",
       "workflows": {
         "crd": "undisclosed",
-        "dtr": "documented_ig",
-        "pas_submit": "documented_ig",
+        "dtr": "coming_soon",
+        "pas_submit": "coming_soon",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
@@ -165,7 +180,7 @@
       "specialty_procedure_disclosure": "Undisclosed on public web (Onboarding Guide / registration required)",
       "delegated_um_carveouts": "State-specific Medicaid/MA benefit carve-outs vary by market (not enumerated on public API page)",
       "evidence_url": "https://www.caresource.com/about-us/legal/interoperability-apis/",
-      "evidence_notes": "CareSource Interoperability Overview explicitly documents CMS-0057-F Prior Authorization APIs referencing Da Vinci DTR (2.1.0) and PAS (2.1.0), with registration via interoperability@caresource.com. Public page does not disclose CRD hooks, plan-by-plan rollout, or CPT/specialty scope.",
+      "evidence_notes": "CareSource Interoperability Overview describes CMS-0057-F goals and marks Member/Provider Data Sharing pages as \"Coming soon\"; no downloadable OpenAPI specification, DTR/PAS endpoint path, or CapabilityStatement is published on the public page.",
       "epa_ig_versions": {
         "dtr": "2.1.0",
         "pas_submit": "2.1.0"
@@ -189,7 +204,11 @@
       ],
       "delegated_um_short": [
         "State Carve-Outs"
-      ]
+      ],
+      "spec_caveats": [
+        "coming_soon_no_spec_artifact"
+      ],
+      "spec_caveat_notes": "Downgraded from fhir_documented: archived CareSource interoperability overview references CMS-0057-F and \"Coming soon\" pages without any published OpenAPI/Swagger spec, Da Vinci IG artifact, or endpoint path."
     },
     "bcbs-nc": {
       "disclosure_tier": "fhir_documented",
@@ -584,7 +603,12 @@
       ],
       "delegated_um_short": [
         "Availity / Regional"
-      ]
+      ],
+      "spec_caveats": [
+        "auth_gated_gateway",
+        "non_standard_payload_or_path"
+      ],
+      "spec_caveat_notes": "Highmark portal (cmsapiportal.hmhs.com) is an auth-gated/503-filtered catalog; prior auth extensions use custom REST routes rather than unauthenticated Da Vinci FHIR /metadata."
     },
     "centene": {
       "disclosure_tier": "undisclosed",
@@ -608,8 +632,8 @@
       "lob_scope_disclosure": "Undisclosed Publicly",
       "specialty_procedure_disclosure": "State-by-State Subsidiary Portals / PDFs Only",
       "delegated_um_carveouts": "Multi-brand subsidiary UM (Sunshine Health, WellCare, Ambetter) + delegated specialty vendors vary by state",
-      "evidence_url": "https://developer.centene.com/",
-      "evidence_notes": "Centene runs an open 8/8 Plan-Net server, but its public developer portal does not disclose CMS-0057-F CRD/DTR/PAS endpoints, state-subsidiary rollout, or machine-readable CPT scope.",
+      "evidence_url": "https://www.centene.com/developer-fhir-apis.html",
+      "evidence_notes": "Centene FHIR APIs page (centene.com/developer-fhir-apis.html) lists AthenaOne under \"FHIR Prior Authorization API \u2014 Electronic Prior Authorization\" in accordance with CMS-0057. Developer Marketplace catalog is CSR/auth-gated.",
       "is_top_payer": true,
       "top_rank": 6,
       "footprint_label": "National (30+ States \u00b7 Medicaid, MA, ACA)",
@@ -629,7 +653,12 @@
       ],
       "delegated_um_short": [
         "Multi-Brand State UM"
-      ]
+      ],
+      "secondary_spec_domain": "developermarketplace.centene.com",
+      "spec_caveats": [
+        "auth_gated_gateway"
+      ],
+      "spec_caveat_notes": "Marketplace portal (developermarketplace.centene.com) is a client-rendered SPA; Centene public FHIR API connections page (centene.com/developer-fhir-apis.html) confirms athenaOne is connected in production to the FHIR Prior Authorization API."
     },
     "molina": {
       "disclosure_tier": "undisclosed",
@@ -1255,7 +1284,8 @@
       },
       "mandated_lobs": [
         "Medicare Advantage",
-        "Medicaid MCO (MN)"
+        "Medicaid MCO (MN)",
+        "FFM QHP"
       ],
       "exempt_lobs": [
         "MNsure (SBM)",
@@ -1756,7 +1786,8 @@
       },
       "mandated_lobs": [
         "Medicare Advantage",
-        "Medicaid MCO (Tufts Health Together)"
+        "Medicaid MCO (Tufts Health Together)",
+        "FFM QHP"
       ],
       "exempt_lobs": [
         "New England SBM Exchanges",
@@ -3110,7 +3141,8 @@
       },
       "mandated_lobs": [
         "Medicaid MCO",
-        "Medicare Advantage"
+        "Medicare Advantage",
+        "FFM QHP"
       ],
       "exempt_lobs": [
         "Commercial / ERISA (Exempt from CMS-0057-F)",
@@ -3390,7 +3422,11 @@
       "footprint_label": "WI",
       "aliases": [
         "Network Health Wisconsin"
-      ]
+      ],
+      "spec_caveats": [
+        "bilateral_ehr_only"
+      ],
+      "spec_caveat_notes": "Epic CRD is reported live via bilateral EHR rollout (Aug 2026), while no public CRD/DTR/PAS developer portal specification is disclosed."
     },
     "nhpri": {
       "disclosure_tier": "undisclosed",
@@ -3541,7 +3577,8 @@
       },
       "mandated_lobs": [
         "Medicaid MCO",
-        "Medicare Advantage"
+        "Medicare Advantage",
+        "FFM QHP"
       ],
       "exempt_lobs": [
         "Commercial / ERISA (Exempt from CMS-0057-F)",
