@@ -131,3 +131,9 @@ If you reference Open Lantern for Payers, its readiness scorecard, or its open d
 ## License
 
 This project (source code, configuration, telemetry snapshots, and open Parquet/JSON/CSV datasets) is licensed under **Creative Commons Attribution 4.0 International ([CC BY 4.0](LICENSE))**.
+
+---
+
+## Data & Trademarks Notice
+
+Data was accessed exclusively from publicly available sources, regulatory registries, and vendor websites for independent research and informational comparison. All product names, company names, logos, trademarks, service marks, and copyrights are the property of their respective owners; their inclusion does not imply endorsement, affiliation, or sponsorship.
