@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-19",
   "blindSpotsHeadline": "Why do only 3 of 116 public payer portals show FHIR ePA specs weeks before Jan 1?",
   "blindSpotsLead": "Public developer portal probes show real industry lag, backed up by WEDI's Oct 2026 survey (10% ready, 52% still using portals) and CAQH's 2025 Index. They also highlight four structural gaps where payer ePA work happens outside public portals.",
   "blindSpots": [
@@ -257,6 +257,19 @@
       "summary": "UHC, Aetna, Humana, Elevance, Cigna (commercial-only in 2027; excluded from the {totalPayers} regulated CMS-0057-F roster), Highmark, Blue Shield of CA, Horizon BCBS NJ, Cambia/Regence (plus SummaCare, tracked in the {universeTotal}-org universe) and 7 EHR vendors (Epic, athenahealth, eClinicalWorks, MEDITECH, ModMed, Oracle, TruBridge) pledged end-to-end FHIR ePA deployment beyond minimum compliance.",
       "url": "https://www.cms.gov/initiatives/health-technology-ecosystem/overview/early-adopters-all-pledgees/additional-use-case/additional-use-case-electronic-prior-authorization",
       "payerIds": ["uhc-optum", "aetna", "humana", "elevance-anthem", "highmark", "blue-shield-ca", "horizon-bcbsnj", "regence"]
+    },
+    {
+      "id": "ama-pa-survey-2025",
+      "date": "2026-05-06",
+      "dateLabel": "May 2026 (Fielded Dec 2025)",
+      "category": "survey",
+      "categoryLabel": "Physician Survey",
+      "source": "American Medical Association (AMA) · 2025 Survey (26-1649700:4/26)",
+      "title": "2025 AMA PA physician survey (n=1,000): 95% report care delays, 26% serious adverse events, and highest burden at UHC (75%)",
+      "summary": "AMA's 44-question Medscape-panel survey of 1,000 practicing US physicians (400 primary care / 600 specialists; fielded Dec 2025, PDF dated May 6, 2026, doc code 4/26) finds 95% report care delays, 79% treatment abandonment, 92% negative clinical outcomes, and 26% serious adverse events (20% hospitalization, 22% life-threatening/preventive intervention, 8% disability, birth defect, or death). Practices average 40 PAs/physician/wk and 13 staff hrs/wk; 94% report increased burnout, 32% often/always denied (74% say denials rose over 5 yrs), 21% always appeal, 60% cite AI denial concerns, and 88% report higher overall utilization (75% ineffective initial therapy, 73% extra visits, 47% ER/urgent care, 32% hospitalizations). Just 33% expect meaningful impact from the June 2025 insurer pledge (vs. 39% in a July 2025 KFF poll), 24% agree qualified clinicians review denials, 16% report qualified peer-to-peer reviewers, 5% report gold-card exemptions, phone remains most common for medical PAs, and only 24% have EHR ePA for Rx. High/extremely high PA burden: UHC 75%, Humana 65%, Anthem/Elevance 61%, Aetna 61%, Cigna 59%, BCBS 56% (MA 69%, commercial 63%, Medicaid 62%, Medicare FFS 47%).",
+      "url": "https://www.ama-assn.org/system/files/prior-authorization-survey.pdf",
+      "linkLabel": "AMA Survey PDF ↗",
+      "payerIds": ["uhc-optum", "humana", "elevance-anthem", "aetna"]
     },
     {
       "id": "cohere-cms-0062p-2026",
