@@ -2400,15 +2400,9 @@ body[data-theme="dark"] .surface-card {
 
 .methodology-sources-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 14px;
   margin-top: 14px;
-}
-
-@media (max-width: 900px) {
-  .methodology-sources-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .methodology-source-box {
@@ -3197,6 +3191,16 @@ button.th-info-tip.score-info-btn {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.signals-toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.signals-toggle-wrap[hidden] {
+  display: none;
 }
 
 .signal-card {

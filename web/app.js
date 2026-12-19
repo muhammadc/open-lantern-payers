@@ -12,6 +12,7 @@
     overviewChartMode: "epa",
     topPayerFilter: "all",
     newsCategory: "ALL",
+    showAllSignals: false,
     payersScope: "audited",
     postureFilter: "ALL",
     epaTierFilter: "ALL",
@@ -4797,19 +4798,11 @@
           <div class="methodology-source-box">
             <h5>1. Primary Data Sources Collected</h5>
             <ul class="clean-list">
-              <li><strong>Federal Registries:</strong> CMS Medicare Advantage contract enrollment, Medicaid.gov MCO enrollment, ${ffsCount} State/Territory Medicaid FFS agencies, CMS's State Medicaid Agency (SMA) Endpoint Directory (${smaListed} listed agencies: ${smaValidCap} returning valid FHIR CapabilityStatements, ${smaHttp200} HTTP 200, ${smaDnsFail} DNS failures), and PY2027 FFM QHP machine-readable URLs joined with CMS's PY2027 Plan Attributes PUF by HIOS Issuer ID to resolve legal issuer names and exclude Standalone Dental Plans (${uniTotal} regulated parent orgs &amp; ${aliasDisplay} plan aliases).</li>
-              <li><strong>Live Unauthenticated FHIR Probes:</strong> Direct weekly HTTP/FHIR requests (<code>OpenLanternForPayers/0.1</code> User-Agent) against ${totalPayers} major health plans' <code>/metadata</code> CapabilityStatements, unauthenticated Plan-Net searches, pagination links, and normalized universe probes (${totalEvaluated} evaluated orgs; ${totalHttpProbed} HTTP-probed: ${deepSmartProbed} Plan-Net SMART telemetry checks [${deepSmartSkipped} skipped with no FHIR base URL; unscored 0 pts], ${smaListed} SMA FHIR endpoints, and ${qhpProbed} separate QHP MR JSON checks [${qhpValid}/${qhpProbed} valid JSON]).</li>
-              <li><strong>Developer Portals &amp; Intermediary Hubs:</strong> Automated HTML text capture of all ${totalPayers} public developer portals, weekly live scraping of both open CMS-0057-F FHIR hub rosters — Availity's Payer List &amp; Companion Guide (<code>api.availity.com</code>) and OnyxOS / Safhir's Data Providers roster (<code>developer.safhir.io</code>) — plus the CMS Health Tech Ecosystem ePA Early Adopter cohort and verified bilateral EHR launches (including <a href="https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/" target="_blank" rel="noopener">Epic's Aug 2026 CRD launch &nearr;</a>).</li>
-              <li><strong>Not Used in Data (External Reference Only):</strong> <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=161057767&amp;spaceKey=DVP&amp;title=Da%2BVinci%2BIn%2BAction%2BInteractive%2B-%2BImplementations%2BTo%2BDate" target="_blank" rel="noopener">HL7 Da Vinci In Action Interactive — Implementations To Date (Confluence) &nearr;</a> — linked for reference only; its content is <strong>not used</strong> in Open Lantern datasets or scores because it requires a login (WAF-gated Confluence) and relies on voluntary self-reported cell shading rather than verifiable public FHIR endpoints.</li>
-              <li><strong>In Progress — Examined, Not Used in Scoring:</strong> <a href="https://directory.cms.gov/downloads" target="_blank" rel="noopener">CMS National Provider Directory (NPD / NDH) Preview &nearr;</a> — audited against the Dec 10, 2026 preview bulk release (<code>93/116</code> deep-audited payers listed, <code>2/116</code> with FHIR ePA endpoints, zero NDH <code>usecase</code>/<code>supportedIG</code> extensions or <code>managingOrganization</code> links on payer-linked endpoints, and centralized payer endpoint reporting under CMS-0062-P still unfinalized).</li>
-            </ul>
-          </div>
-          <div class="methodology-source-box">
-            <h5>2. Why a "Live" Payer May Not Count Under "Open Portal Specs"</h5>
-            <ul class="clean-list">
-              <li><strong>Public Portal FHIR ePA Specs (CareSource, Blue Cross NC, BCBS Rhode Island):</strong> Reserved strictly for payers publishing verifiable Da Vinci CRD, DTR, or PAS technical documentation directly on their own public developer portal without requiring partner credentials.</li>
-              <li><strong>Hub / EHR / Early Adopter (e.g., Humana, Cambia/Regence, UHC, Aetna, Wellmark, SCAN, Point32Health):</strong> Tracks plans with confirmed live bilateral EHR deployments (such as Humana + athenahealth/Availity, or UHC/Aetna/Network Health on Epic CRD), Availity CMS-0057-F PA Hub listings (such as Cambia/Regence, HCSC, Horizon), OnyxOS / Safhir active ePA hub listings (such as Wellmark, SCAN Health, Point32Health, NHPRI, MedStar), or CMS Early Adopter pledges where standalone open specs are not published on the payer's own portal.</li>
-              <li><strong>Strict Guardrails:</strong> Partner-gated portals behind logins are never crawled with credentials; legacy EDI X12 278 clearinghouse payer lists (Waystar, Experian Health, TriZetto, SSI, Inovalon) are cataloged separately and never counted toward CMS-0057-F FHIR scores; Plan-Net <code>/.well-known/smart-configuration</code> is tracked strictly as unscored telemetry (0 pts) since Plan-Net directories are unauthenticated by CMS rule; undocumented capabilities remain <em>Undisclosed Publicly</em> until a verifiable public URL is published or submitted via <em>Correct the Record</em>.</li>
+              <li><strong>Federal Registries:</strong> Assembles CMS MA/MCO enrollment, ${ffsCount} Medicaid FFS agencies, CMS's SMA Endpoint Directory (${smaListed} listed: ${smaValidCap} valid CapabilityStatements, ${smaHttp200} HTTP 200, ${smaDnsFail} DNS failures), and PY2027 QHP medical URLs into ${uniTotal} parent orgs (${aliasDisplay} aliases).</li>
+              <li><strong>Live FHIR Probes:</strong> Weekly unauthenticated HTTP probes (<code>OpenLanternForPayers/0.1</code>) test ${totalPayers} Plan-Net <code>/metadata</code> and search endpoints plus ${totalHttpProbed} universe checks (${deepSmartProbed} unscored SMART checks, ${smaListed} SMA endpoints, and ${qhpValid}/${qhpProbed} valid QHP JSONs).</li>
+              <li><strong>Portals &amp; Open Hubs:</strong> Weekly text audits cover all ${totalPayers} developer portals, open Availity (<code>api.availity.com</code>) and OnyxOS/Safhir (<code>developer.safhir.io</code>) FHIR rosters, CMS Early Adopters, and confirmed <a href="https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/" target="_blank" rel="noopener">Epic CRD launches &nearr;</a>.</li>
+              <li><strong>Excluded Reference (HL7 Confluence):</strong> <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=161057767&amp;spaceKey=DVP&amp;title=Da%2BVinci%2BIn%2BAction%2BInteractive%2B-%2BImplementations%2BTo%2BDate" target="_blank" rel="noopener">Da Vinci Implementations Wiki &nearr;</a> is linked for transparency only and <strong>not used</strong> in data or scores because it requires a login and relies on voluntary self-reporting.</li>
+              <li><strong>In Progress (CMS Preview NPD):</strong> <a href="https://directory.cms.gov/downloads" target="_blank" rel="noopener">CMS National Provider Directory Preview &nearr;</a> (Dec 10, 2026: <code>93/116</code> audited payers listed, <code>2/116</code> with ePA endpoints, zero NDH IG extensions) is examined but not used in scoring pending CMS-0062-P.</li>
             </ul>
           </div>
         </div>
@@ -4818,31 +4811,31 @@
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 01 · Federal Universe</div>
             <h5>CMS Registry Assembly</h5>
-            <p>Ingests CMS MA enrollment, Medicaid.gov MCO enrollment, ${ffsCount} Medicaid FFS agencies, CMS's SMA Endpoint Directory, and PY2027 medical QHP MR URLs (joined with Plan Attributes PUF to exclude SADPs) into ${uniTotal} parent orgs and ${aliasDisplay} plan aliases.</p>
+            <p>Assembles CMS MA, Medicaid MCO/FFS, SMA endpoints, and PY2027 medical QHP registries into ${uniTotal} orgs (${aliasDisplay} aliases).</p>
             <span class="pipeline-step-script">build_payer_universe.py</span>
           </div>
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 02 · Live FHIR Probes</div>
             <h5>Unauthenticated Endpoint Testing</h5>
-            <p>Normalizes FHIR base URLs and runs concurrency-bounded async probes against ${totalPayers} Plan-Net directories, ${smaListed} listed CMS SMA Medicaid endpoints (${smaValidCap} valid CapabilityStatements, ${smaDnsFail} DNS failures), ${deepSmartProbed} unscored Plan-Net SMART telemetry checks, and ${qhpProbed} separate QHP JSON indexes (${qhpValid} valid).</p>
+            <p>Runs unauthenticated async FHIR probes across ${totalPayers} Plan-Net APIs, ${smaListed} SMA endpoints, and ${qhpProbed} QHP JSON indexes.</p>
             <span class="pipeline-step-script">probe_plannet.py · probe_universe_endpoints.py</span>
           </div>
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 03 · Clearinghouse Hubs</div>
             <h5>Intermediary &amp; Hub Scraping</h5>
-            <p>Scrapes both open CMS-0057-F hub rosters — Availity's Payer List &amp; Companion Guide and OnyxOS / Safhir's production-active Data Providers directory — links listed plans to the ${uniTotal}-org registry, and catalogs 9 partner-gated hubs and legacy EDI 278 clearinghouses separately.</p>
+            <p>Scrapes open Availity and OnyxOS/Safhir FHIR rosters, links plans to the registry, and catalogs nine gated hubs.</p>
             <span class="pipeline-step-script">ingest_intermediary_hubs.py</span>
           </div>
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 04 · Portal Audits</div>
             <h5>SHA-256 Diff-Cached Text Scan</h5>
-            <p>Fetches all ${totalPayers} developer portals, strips HTML to visible text, hashes normalized content into <code>portal_hash_cache.json</code> to skip unchanged pages, and runs deterministic regex screening for CRD, DTR, PAS, <code>Claim/$submit</code>, hubs, and delegated UM vendors.</p>
+            <p>Diff-hashes ${totalPayers} developer portals and screens visible text for CRD, DTR, PAS, hubs, and delegated UM vendors.</p>
             <span class="pipeline-step-script">audit_payer_portals.py</span>
           </div>
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 05 · Cryptographic Log</div>
             <h5>SHA-256 Sidecars &amp; History</h5>
-            <p>Writes a <code>.meta.json</code> sidecar (source URL, UTC timestamp, HTTP status, byte size, SHA-256 digest) for every raw probe and export, verifies 116/116 canonical <code>payer_id</code> join integrity across exports, and deploys via GitHub Pages.</p>
+            <p>Writes SHA-256 <code>.meta.json</code> sidecars for every probe and export, verifies canonical IDs, and deploys weekly.</p>
             <span class="pipeline-step-script">refresh_web_dataset.py · weekly_probe.yml</span>
           </div>
         </div>
@@ -4862,17 +4855,17 @@
         <div class="methodology-col">
           <h4>CMS-0057-F Workflow &amp; Hub Verification</h4>
           <ul class="clean-list">
-            <li><strong>Public Portal Specs:</strong> Verifiable CRD, DTR, or PAS endpoint docs published directly on the payer's developer portal.</li>
-            <li><strong>Hub / EHR / Early Adopter:</strong> Live-scraped Availity or OnyxOS / Safhir CMS-0057-F PA Hub listing, confirmed EHR CRD/PAS rollout, or CMS Early Adopter roster.</li>
-            <li><strong>Delegated UM Carve-Outs:</strong> Documented specialty prior-auth delegation (EviCore, Carelon, Evolent/NIA, TurningPoint, Optum Specialty UM, Cohere Health).</li>
+            <li><strong>Public Portal Specs:</strong> Verifiable CRD, DTR, or PAS docs published on the payer's open portal.</li>
+            <li><strong>Hub / EHR / Early Adopter:</strong> Open Availity or OnyxOS/Safhir PA listing, live EHR rollout, or CMS Early Adopter pledge.</li>
+            <li><strong>Delegated UM Carve-Outs:</strong> Third-party specialty PA vendors (EviCore, Carelon, Evolent, TurningPoint, Optum, Cohere).</li>
           </ul>
         </div>
         <div class="methodology-col">
           <h4>Scope &amp; Provenance</h4>
           <ul class="clean-list">
-            <li>Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a>, bringing open, primary-source FHIR telemetry to US health plans.</li>
-            <li>Zero PHI; every weekly endpoint probe, hub scrape, and CMS registry snapshot carries a SHA-256 provenance manifest.</li>
-            <li>Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).</li>
+            <li>Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a>, bringing open FHIR telemetry to US health plans.</li>
+            <li>Zero PHI; every weekly probe, hub scrape, and registry snapshot carries a SHA-256 manifest.</li>
+            <li>Published under Creative Commons Attribution 4.0 International (CC BY 4.0).</li>
           </ul>
         </div>
       `;
@@ -5049,16 +5042,46 @@
     const listEl = $("#research-signals-list");
     if (!rf || !listEl) return;
 
-    const all = [...(rf.articles || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    const filtered = state.newsCategory === "ALL" ? all : all.filter((a) => a.category === state.newsCategory);
+    const all = [...(rf.articles || [])].sort((a, b) => {
+      const exDiff = (a.excludedFromData ? 1 : 0) - (b.excludedFromData ? 1 : 0);
+      if (exDiff !== 0) return exDiff;
+      return String(b.date).localeCompare(String(a.date));
+    });
+    const isAll = state.newsCategory === "ALL";
+    const filtered = isAll ? all : all.filter((a) => a.category === state.newsCategory);
+    const shouldTruncate = isAll && !state.showAllSignals && filtered.length > 6;
+    const visible = shouldTruncate ? filtered.slice(0, 6) : filtered;
 
     const cntEl = $("#news-result-count");
     if (cntEl) {
-      cntEl.textContent = `Showing ${filtered.length} of ${all.length} primary-source items`;
+      cntEl.textContent = `Showing ${visible.length} of ${all.length} primary-source items`;
     }
 
-    listEl.innerHTML = filtered.map((a) => renderSignalCard(a, false)).join("");
+    listEl.innerHTML = visible.map((a) => renderSignalCard(a, false)).join("");
     bindSignalPayerChips(listEl);
+
+    let toggleWrap = $("#research-signals-toggle-wrap");
+    if (!toggleWrap) {
+      toggleWrap = document.createElement("div");
+      toggleWrap.id = "research-signals-toggle-wrap";
+      toggleWrap.className = "signals-toggle-wrap";
+      listEl.insertAdjacentElement("afterend", toggleWrap);
+    }
+    if (isAll && all.length > 6) {
+      toggleWrap.hidden = false;
+      const label = state.showAllSignals ? "Show fewer sources" : `Show all ${all.length} sources`;
+      toggleWrap.innerHTML = `<button type="button" class="btn btn-outline btn-sm" id="btn-toggle-all-signals">${esc(label)}</button>`;
+      const btn = $("#btn-toggle-all-signals");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          state.showAllSignals = !state.showAllSignals;
+          renderResearchSignalsList();
+        });
+      }
+    } else {
+      toggleWrap.innerHTML = "";
+      toggleWrap.hidden = true;
+    }
   }
 
   /* Event Bindings */

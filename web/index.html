@@ -58,7 +58,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <link rel="stylesheet" href="styles.css?v=39" />
   <script>
     (function () {
       var saved = null;
@@ -560,9 +560,9 @@
         <div class="container">
           <div class="section-header">
             <p class="section-eyebrow">CMS-0057-F Research &amp; Open Data</p>
-            <h1 class="view-h1" id="research-heading">What live probes miss: intermediary hubs, EHR rollouts, and delegated UM</h1>
+            <h1 class="view-h1" id="research-heading">Why public portal probes miss active payer ePA work</h1>
             <p class="section-lead" id="research-lead">
-              Primary-source market intelligence, intermediary hub architecture, 100-point scoring methodology, and CC BY 4.0 ePA datasets behind Open Lantern for Payers. Zero PHI.
+              Market signals, clearinghouse hubs, scoring rules, and CC BY 4.0 datasets. Zero PHI.
             </p>
           </div>
 
@@ -570,7 +570,7 @@
             <!-- DRAWER 1: NEWS, INDUSTRY SURVEYS & COMPANY ANNOUNCEMENTS -->
             <details class="disclosure-panel" id="research-news-drawer" open>
               <summary>
-                <span class="disclosure-title">News, Industry Surveys &amp; Company Announcements</span>
+                <span class="disclosure-title">Market Signals &amp; Visibility Gaps</span>
                 <span class="disclosure-hint" id="news-count-hint">12 Primary Sources · 1 Excluded Ref</span>
               </summary>
               <div class="disclosure-body">
@@ -580,18 +580,19 @@
                   <span class="result-count" id="news-result-count"></span>
                 </div>
                 <div class="signals-list" id="research-signals-list"></div>
+                <div class="signals-toggle-wrap" id="research-signals-toggle-wrap" hidden></div>
               </div>
             </details>
 
             <!-- DRAWER 2: INTERMEDIARY HUBS & DELEGATED UM LANDSCAPE -->
-            <details class="disclosure-panel" id="research-hubs-um-drawer" open>
+            <details class="disclosure-panel" id="research-hubs-um-drawer">
               <summary>
-                <span class="disclosure-title">Intermediary Hubs &amp; Delegated UM (Specialty PA Vendors)</span>
+                <span class="disclosure-title">Clearinghouse Hubs &amp; Specialty PA Vendors</span>
                 <span class="disclosure-hint" id="hubs-um-hint">Availity · Partner Hubs · Specialty PA Vendors</span>
               </summary>
               <div class="disclosure-body">
                 <p class="disclosure-lead">
-                  Most US health plans do not publish standalone FHIR ePA specs on open developer portals. Availity and OnyxOS / Safhir are the two multi-payer hubs publishing open CMS-0057-F FHIR rosters; the other 9 tracked clearinghouses, association hubs, and UM networks either gate FHIR endpoints by contract or publish legacy EDI X12 278 lists (kept separate from FHIR CMS-0057-F readiness scores).
+                  Availity and OnyxOS/Safhir publish the only open CMS-0057-F FHIR payer rosters. Nine other tracked hubs gate FHIR endpoints by contract or publish unscored X12 278 lists.
                 </p>
                 <div id="research-hubs-landscape"></div>
                 <div class="spaced-top-md">
@@ -605,7 +606,7 @@
             <!-- DRAWER 3: DATA SOURCES, COLLECTION METHODOLOGY, 100-POINT RUBRIC & SHA-256 PROVENANCE -->
             <details class="disclosure-panel" id="research-methodology-drawer">
               <summary>
-                <span class="disclosure-title">Data Sources, Collection Methodology &amp; 100-Point Rubric</span>
+                <span class="disclosure-title">Methodology, 100-Point Rubric &amp; Provenance</span>
                 <span class="disclosure-hint" id="prov-count-hint">SHA-256 Verified</span>
               </summary>
               <div class="disclosure-body">
@@ -646,7 +647,7 @@
             <!-- DRAWER 4: OPEN ePA DATASETS (CC BY 4.0) -->
             <details class="disclosure-panel" id="research-exports-drawer">
               <summary>
-                <span class="disclosure-title">Open ePA Datasets (CC BY 4.0)</span>
+                <span class="disclosure-title">Download Open Datasets (CC BY 4.0)</span>
                 <span class="disclosure-hint">CC BY 4.0</span>
               </summary>
               <div class="disclosure-body">
@@ -710,6 +711,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=50" defer></script>
+  <script src="app.js?v=51" defer></script>
 </body>
 </html>

@@ -128,7 +128,12 @@ def run_ui_verification() -> None:
             # Assert clickable KPI stat cards drill straight into filtered All Payers view
             page.click("#hero-kpi-strip [data-kpi-id='fhir-docs']")
             page.wait_for_timeout(120)
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == 3, "Expected 3 filtered FHIR ePA Docs payers"
+            expected_fhir_docs = sum(
+                1 for payer in ds_json.get("payers", []) if (payer.get("epa_depth") or {}).get("disclosure_tier") == "fhir_documented"
+            )
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == expected_fhir_docs, (
+                f"Expected {expected_fhir_docs} filtered FHIR ePA Docs payers"
+            )
             page.click("#tab-readiness")
             page.wait_for_timeout(100)
             page.click("#hero-kpi-strip [data-kpi-id='open-plannet']")
@@ -321,7 +326,7 @@ def run_ui_verification() -> None:
             page.click("#dossier-score-toggle")
             page.wait_for_selector("#dossier-score-breakdown:not([hidden])")
             bd_text = page.locator("#dossier-score-breakdown").inner_text()
-            assert "30/35 pts" in bd_text and "5/5 pts" in bd_text and "35/100" in bd_text, f"Unexpected Horizon breakdown: {bd_text}"
+            assert "15/25 pts" in bd_text and "8/15 pts" in bd_text and "23/100" in bd_text, f"Unexpected Horizon breakdown: {bd_text}"
             page.click("#dossier-score-breakdown [data-explain-score]")
             page.wait_for_selector("#modal-backdrop:not([hidden])")
             page.keyboard.press("Escape")
@@ -452,7 +457,16 @@ def run_ui_verification() -> None:
             page.click("#tab-research")
             page.wait_for_timeout(150)
             assert page.locator("#view-research details.disclosure-panel").count() == 4, "Expected 4 focused ePA Research drawers"
-            assert page.locator("#research-signals-list .signal-card").count() == 14
+            assert page.locator("#research-news-drawer").evaluate("el => el.open") is True, "Expected #research-news-drawer open on load"
+            assert page.locator("#research-hubs-um-drawer").evaluate("el => el.open") is False, "Expected #research-hubs-um-drawer collapsed on load"
+            total_signals = len(rf_json.get("articles", []))
+            assert page.locator("#research-signals-list .signal-card").count() == 6, "Expected 6 initial signal cards in ALL"
+            assert f"Showing 6 of {total_signals}" in page.locator("#news-result-count").inner_text()
+            assert page.locator("#btn-toggle-all-signals").is_visible(), "Expected Show all sources toggle button"
+            page.click("#btn-toggle-all-signals")
+            page.wait_for_timeout(100)
+            assert page.locator("#research-signals-list .signal-card").count() == total_signals, f"Expected all {total_signals} signal cards after expanding"
+            assert f"Showing {total_signals} of {total_signals}" in page.locator("#news-result-count").inner_text()
             assert page.locator("#research-signals-list a[href*='epic.com/epic/post/payers-providers-and-epic-launch']").count() >= 1
             assert page.locator("#research-signals-list [data-signal-id='regence-multicare-davinci-2026']").count() == 1
             hl7_card = page.locator("#research-signals-list [data-signal-id='hl7-davinci-implementations-ref']")
@@ -465,6 +479,9 @@ def run_ui_verification() -> None:
             page.click("#news-category-filters [data-news-cat='payer']")
             assert page.locator("#research-signals-list .signal-card").count() == 6
             page.click("#news-category-filters [data-news-cat='ALL']")
+            page.locator("#research-hubs-um-drawer summary").click()
+            page.wait_for_timeout(100)
+            assert page.locator("#research-hubs-um-drawer").evaluate("el => el.open") is True, "Expected #research-hubs-um-drawer to open on click"
             assert page.locator("#research-hubs-landscape .hub-partner-card").count() == 9, "Expected 9 clearinghouse & hub cards in Research"
             assert page.locator("#research-um-grid .um-vendor-card").count() >= 4, "Expected clickable Delegated UM vendor cards"
             research_txt = page.locator("#view-research").inner_text()
@@ -478,7 +495,7 @@ def run_ui_verification() -> None:
             page.locator("#research-methodology-drawer summary").click()
             assert page.locator("#scorecard-rubric-tbody tr").count() == 5, "Expected 4 criteria + total row"
             rubric_txt = page.locator("#scorecard-rubric-tbody").inner_text()
-            assert "45 pts" in rubric_txt and "35 pts" in rubric_txt and "15 pts" in rubric_txt and "5 pts" in rubric_txt and "unscored telemetry" in rubric_txt.lower()
+            assert "45 pts" in rubric_txt and "25 pts" in rubric_txt and "15 pts" in rubric_txt and "unscored telemetry" in rubric_txt.lower()
             assert page.locator("#methodology-pipeline .pipeline-step-card").count() == 5, "Expected 5 automated search pipeline steps"
             assert page.locator("#methodology-pipeline a[href*='confluence.hl7.org/pages/viewpage.action?pageId=161057767']").count() == 1
             assert page.locator("#methodology-pipeline a[href*='directory.cms.gov/downloads']").count() == 1
