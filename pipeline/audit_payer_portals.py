@@ -1191,7 +1191,23 @@ async def audit_single_portal(
         }
     else:
         status = res["status"]
-        title, text = _extract_visible_text(res["body"])
+        body = res["body"]
+        final_url = str(res["url"])
+        title, text = _extract_visible_text(body)
+        spa_fallback_used = False
+        xhr_catalog_count = 0
+
+        # Run conditional Playwright SPA fallback on thin dedicated developer portals
+        if status == 200 and _should_trigger_spa_fallback(final_url, status, body, text):
+            payer_raw_dir = RAW_PORTALS_DIR / payer_id
+            spa_res = await _fetch_with_playwright_spa_fallback(final_url, payer_id, payer_raw_dir)
+            if spa_res.get("ok"):
+                spa_fallback_used = True
+                body = spa_res["html_bytes"]
+                title = spa_res["page_title"] or title
+                text = (spa_res["visible_text"] + " " + spa_res.get("xhr_combined_text", "")).strip()
+                xhr_catalog_count = int(spa_res.get("xhr_catalog_count") or 0)
+
         content_hash = sha256_bytes(text.encode("utf-8"))
         prev = cache.get(payer_id) or {}
         changed = force or (prev.get("text_sha256") != content_hash)
@@ -1215,11 +1231,61 @@ async def audit_single_portal(
                 gemini_result = await _extract_with_gemini(client, display_name, portal_url, text)
             cache_status = "fetched_and_scanned" if status == 200 else f"http_{status}"
 
+        # Gated developer-PDF inspection on primary portal page when content changed
+        # (for payers without secondary_spec_audit; secondary-spec payers scan PDFs below).
+        primary_pdf_audit: dict[str, Any] | None = prev.get("primary_pdf_audit") if not changed else None
+        if status == 200 and changed and not (sec_domains or known_urls):
+            pdf_candidates = _extract_gated_pdf_links(final_url, body, max_pdfs=5)
+            if pdf_candidates:
+                payer_raw_dir = RAW_PORTALS_DIR / payer_id
+                payer_raw_dir.mkdir(parents=True, exist_ok=True)
+                pdf_pages: list[dict[str, Any]] = []
+                for pdf_info in pdf_candidates:
+                    pdf_pages.append(
+                        await _fetch_and_extract_pdf(
+                            client,
+                            payer_id,
+                            pdf_info["url"],
+                            pdf_info["anchor_text"],
+                            pdf_info["origin_url"],
+                            payer_raw_dir,
+                        )
+                    )
+                pdf_signals = extract_deep_spec_signals(pdf_pages)
+                compact_pdfs = [
+                    {k: v for k, v in p.items() if k not in ("visible_text", "sections")}
+                    for p in pdf_pages
+                ]
+                primary_pdf_audit = {
+                    "pdfs_fetched_count": len(compact_pdfs),
+                    "workflows_detected": pdf_signals["workflows_detected"],
+                    "workflow_environments": pdf_signals["workflow_environments"],
+                    "pdf_release_summaries": pdf_signals["pdf_release_summaries"],
+                    "caveats": pdf_signals["caveats"],
+                    "evidence": pdf_signals["evidence"],
+                    "archived_pdfs": compact_pdfs,
+                }
+                if any((pdf_signals.get("workflows_detected") or {}).values()):
+                    prescreen = dict(prescreen)
+                    prescreen["epa_signal_detected"] = True
+                    tags = set(prescreen.get("matched_categories") or [])
+                    wf_p = pdf_signals["workflows_detected"]
+                    if wf_p.get("crd"):
+                        tags.add("crd")
+                    if wf_p.get("dtr"):
+                        tags.add("dtr")
+                    if wf_p.get("pas_submit") or wf_p.get("pas_inquire"):
+                        tags.add("pas")
+                    if wf_p.get("cdex_submit_attachment"):
+                        tags.add("cdex")
+                    tags.add("primary_pdf_verified")
+                    prescreen["matched_categories"] = sorted(tags)
+
         rec = {
             "payer_id": payer_id,
             "display_name": display_name,
             "developer_portal_url": portal_url,
-            "final_url": str(res["url"]),
+            "final_url": final_url,
             "http_status": status,
             "latency_ms": ms,
             "page_title": title,
@@ -1227,9 +1293,12 @@ async def audit_single_portal(
             "text_sha256": content_hash,
             "content_changed": changed,
             "cache_status": cache_status,
+            "spa_fallback_used": spa_fallback_used,
+            "xhr_catalog_count": xhr_catalog_count,
             "epa_signal_detected": prescreen["epa_signal_detected"],
             "matched_categories": prescreen["matched_categories"],
             "snippets": prescreen["snippets"],
+            "primary_pdf_audit": primary_pdf_audit,
             "gemini_extraction": gemini_result,
             "audited_at_utc": utc_now_iso(),
             "error": None,
@@ -1239,6 +1308,7 @@ async def audit_single_portal(
                 "text_sha256": content_hash,
                 "audited_at_utc": rec["audited_at_utc"],
                 "prescreen": prescreen,
+                "primary_pdf_audit": primary_pdf_audit,
                 "gemini_extraction": gemini_result,
             }
 
