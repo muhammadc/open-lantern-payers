@@ -107,13 +107,13 @@
       ]
     },
     "aetna": {
-      "disclosure_tier": "preview_documented",
-      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon",
+      "disclosure_tier": "fhir_documented",
+      "disclosure_tier_label": "Docs Live (Auth-Gated / LOB Exclusions)",
       "workflows": {
-        "crd": "coming_soon",
+        "crd": "documented_auth_gated",
         "dtr": "coming_soon",
-        "pas_submit": "coming_soon",
-        "pas_updates_push": "partial_deferred",
+        "pas_submit": "documented_auth_gated",
+        "pas_updates_push": "inquire_only",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
       },
@@ -126,11 +126,11 @@
         "Commercial / ERISA",
         "Part D Rx (CVS Caremark / NCPDP)"
       ],
-      "lob_scope_disclosure": "Undisclosed on FHIR API",
+      "lob_scope_disclosure": "CRD & PAS release notes explicitly exclude Medicaid and Meritain members (CPT/HCPCS only; no SNOMED)",
       "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
       "delegated_um_carveouts": "EviCore by Evernorth (verified delegated specialty PA portal for Aetna plans); CVS Caremark (Rx)",
-      "evidence_url": "https://developerportal.aetna.com/gettingstarted",
-      "evidence_notes": "Aetna Developer Portal publicly lists 'Prior Authorization API \u2014 Coming Soon' covering CRD, DTR, PAS, and PAS subscription push notifications, explicitly noting PAS update transactions are planned for a later release. Sandbox requires registered approval (2\u20134 business days); plan/specialty/CPT coverage on FHIR is not publicly enumerated.",
+      "evidence_url": "https://developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf",
+      "evidence_notes": "Verified & SHA-256 archived from Aetna Developer Portal release notes (developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf): Coverage Requirement Discovery (CRD) available in Production (4/4/2025), Prior Authorization Support (PAS) /priorauthorizationsupport/v1/Claim/$submit and $inquire available in Production, and CDex /clinicaldataexchange/v1/$submit-attachment in Sandbox. Swagger downloads on /fhirapiasegregation remain login-gated. Release notes explicitly exclude Medicaid and Meritain members, Pharmacy Prior Auth, and SNOMED procedure codes (CPT/HCPCS only). PAS Subscription push is absent.",
       "is_top_payer": true,
       "top_rank": 3,
       "footprint_label": "National (50 states + DC)",
@@ -152,10 +152,11 @@
       ],
       "secondary_spec_domain": "apix.cvshealth.com",
       "spec_caveats": [
+        "auth_gated_gateway",
         "lob_scope_exclusion",
-        "auth_gated_gateway"
+        "polling_only_no_subscription_push"
       ],
-      "spec_caveat_notes": "Developer portal (developerportal.aetna.com) is a client-rendered SPA leaf (/gettingstarted); ePA gateway specs are hosted via apix.cvshealth.com with explicit Medicaid and Meritain exclusions."
+      "spec_caveat_notes": "Developer portal (developerportal.aetna.com) is a client-rendered SPA with login-gated Swagger downloads on /fhirapiasegregation; Previous_Releases.pdf documents production CRD and PAS $submit/$inquire with explicit Medicaid and Meritain exclusions."
     },
     "caresource": {
       "disclosure_tier": "preview_documented",
@@ -253,12 +254,12 @@
       ]
     },
     "humana": {
-      "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "Partner-Gated Portal \u00b7 Delegated UM",
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "Portal Tile Verified \u00b7 CMS-0057-F Preview",
       "workflows": {
-        "crd": "undisclosed",
+        "crd": "preview_hub",
         "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
+        "pas_submit": "preview_hub",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
@@ -273,8 +274,8 @@
       "lob_scope_disclosure": "Undisclosed Publicly (Partner SSO Required)",
       "specialty_procedure_disclosure": "Public PA Lists on Provider Site (Not mapped to FHIR API)",
       "delegated_um_carveouts": "Evolent / formerly New Century Health (verified delegation for Radiation Oncology 2D/3D, IMRT, Brachytherapy, Proton, SRS/SBRT & Medical Oncology for MA HMO/PPO/IL Dual)",
-      "evidence_url": "https://provider.humana.com/coverage-claims/prior-authorizations",
-      "evidence_notes": "Humana Developer Exchange publicly lists Patient Access, Provider Access, Drug Formulary, and Provider Directory APIs; Prior Authorization FHIR API specs are not publicly visible without Partner/Vendor SSO. Provider PA portal documents Evolent delegation for oncology and Availity submission paths.",
+      "evidence_url": "https://developers.humana.com/",
+      "evidence_notes": "Verified via Playwright SPA-rendered capture of Humana Developer Exchange (developers.humana.com): publishes a CMS-0057-F \"Prior Authorization\" API catalog tile describing electronic prior authorization workflows including coverage requirements discovery, request submission, and supporting documentation exchange. Detailed endpoint specifications require OAuth2 / Partner SSO authentication. Provider PA portal documents Evolent delegation for oncology and Availity submission paths.",
       "is_top_payer": true,
       "top_rank": 5,
       "footprint_label": "National (Medicare Advantage & Medicaid MCO)",
@@ -291,6 +292,9 @@
       ],
       "delegated_um_short": [
         "Evolent (Onc/RadOnc)"
+      ],
+      "spec_caveats": [
+        "auth_gated_gateway"
       ]
     },
     "elevance-anthem": {

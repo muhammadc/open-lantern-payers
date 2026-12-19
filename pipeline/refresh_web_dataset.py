@@ -500,14 +500,23 @@ def refresh_web_dataset() -> dict[str, Any]:
     epa_by_payer = epa_cfg.get("payers", {})
 
     # Refresh payers from latest Plan-Net probes if available, always preserving epa_depth
+    # and syncing canonical developer_portal_url from config/payers.json
     probes_path = RAW_PLANNET_DIR / "all_payer_probes.json"
     if probes_path.exists():
         probes = json.loads(probes_path.read_text(encoding="utf-8"))
+        payers_cfg_path = CONFIG_DIR / "payers.json"
+        portal_url_by_pid: dict[str, str] = {}
+        if payers_cfg_path.exists():
+            for cp in json.loads(payers_cfg_path.read_text(encoding="utf-8")):
+                if cp.get("payer_id") and cp.get("developer_portal_url"):
+                    portal_url_by_pid[cp["payer_id"]] = cp["developer_portal_url"]
         posture_counts = {"A3": 0, "A2": 0, "A1": 0, "A0": 0, "U": 0}
         lats: list[int] = []
         merged_payers: list[dict[str, Any]] = []
         for p in probes:
             rec = dict(p)
+            if p.get("payer_id") in portal_url_by_pid:
+                rec["developer_portal_url"] = portal_url_by_pid[p["payer_id"]]
             if not rec.get("plannet_base_url"):
                 rec["access_posture"] = "U"
                 rec["access_posture_label"] = "Not Cataloged"
@@ -517,7 +526,7 @@ def refresh_web_dataset() -> dict[str, Any]:
             posture_counts[rec["access_posture"]] = posture_counts.get(rec["access_posture"], 0) + 1
             if rec.get("metadata_latency_ms") is not None:
                 lats.append(rec["metadata_latency_ms"])
-            raw_epa = epa_by_payer.get(p["payer_id"]) or default_epa_depth(p.get("developer_portal_url"))
+            raw_epa = epa_by_payer.get(p["payer_id"]) or default_epa_depth(rec.get("developer_portal_url"))
             rec["epa_depth"] = _normalize_sbe_qhp_lobs(raw_epa)
             merged_payers.append(rec)
 

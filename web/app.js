@@ -1214,6 +1214,9 @@
   const FALLBACK_SCORE_WEIGHTS = {
     epa_workflow_keys: ["crd", "dtr", "pas_submit", "pas_updates_push"],
     epa_specs_by_doc_count: { "4": 45, "3": 38, "2": 30, "1": 20 },
+    epa_auth_gated_deduction: 8,
+    epa_unscoped_caveat_deduction: 4,
+    epa_documented_floor: 10,
     epa_preview_with_hub: 18,
     epa_preview_basic: 15,
     live_ehr_signal: 25,
@@ -1284,19 +1287,30 @@
     const wfKeys = w.epa_workflow_keys || ["crd", "dtr", "pas_submit", "pas_updates_push"];
     const docCount = wfKeys.filter((k) => wf[k] === "documented_ig" || wf[k] === "documented_auth_gated").length;
     const hasAuthGated = wfKeys.some((k) => wf[k] === "documented_auth_gated");
+    const specCaveats = new Set((epaDepth && epaDepth.spec_caveats) || []);
+    const hasUnscopedCaveat =
+      specCaveats.has("commercial_bundle_unscoped_lob") ||
+      specCaveats.has("x12_wrapper_ambiguity") ||
+      specCaveats.has("lob_scope_exclusion");
+    const authDed = Number(w.epa_auth_gated_deduction ?? 8);
+    const caveatDed = Number(w.epa_unscoped_caveat_deduction ?? 4);
+    const docFloor = Number(w.epa_documented_floor ?? 10);
     const hasPreviewHub = wfKeys.some((k) => wf[k] === "preview_hub");
     let pts1 = 0;
     let reason1 = "No public CRD / DTR / PAS specs found on developer portal.";
     if (epaTier === "fhir_documented" || docCount > 0) {
       const cappedDocs = String(Math.min(4, Math.max(1, docCount)));
-      pts1 = Number((w.epa_specs_by_doc_count && w.epa_specs_by_doc_count[cappedDocs]) || 20);
+      let basePts1 = Number((w.epa_specs_by_doc_count && w.epa_specs_by_doc_count[cappedDocs]) || 20);
       if (hasAuthGated) {
-        reason1 = `Parent/clearinghouse portal documents ${docCount}/4 FHIR ePA workflows behind an OAuth2 auth-gated gateway (commercial/LOB and PAS Subscription caveats apply).`;
+        const appliedDed = authDed + (hasUnscopedCaveat ? caveatDed : 0);
+        pts1 = Math.max(docFloor, basePts1 - appliedDed);
+        reason1 = `Parent/clearinghouse portal documents ${docCount}/4 FHIR ePA workflows behind an OAuth2 auth-gated gateway (${basePts1} base − ${authDed} auth-gated${hasUnscopedCaveat ? ` − ${caveatDed} LOB/X12 caveat` : ""} = ${pts1}/45 vs. open IG docs).`;
       } else {
+        pts1 = basePts1;
         reason1 =
           docCount >= 4
-            ? "Public developer portal documents all 4 FHIR ePA workflows (CRD, DTR, PAS Submit, PAS Subscription/Inquire)."
-            : `Public developer portal documents ${docCount}/4 FHIR ePA workflows (proportional credit).`;
+            ? "Public developer portal documents all 4 open FHIR ePA workflows (CRD, DTR, PAS Submit, PAS Subscription/Inquire)."
+            : `Public developer portal documents ${docCount}/4 open FHIR ePA workflows (proportional credit: 4=45, 3=38, 2=30, 1=20).`;
       }
     } else if (epaTier === "preview_documented") {
       pts1 = hasPreviewHub ? w.epa_preview_with_hub : w.epa_preview_basic;

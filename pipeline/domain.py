@@ -61,6 +61,9 @@ class RubricCriterion(BaseModel):
 class ScorecardWeights(BaseModel):
     epa_workflow_keys: list[str]
     epa_specs_by_doc_count: dict[str, int]
+    epa_auth_gated_deduction: int = 8
+    epa_unscoped_caveat_deduction: int = 4
+    epa_documented_floor: int = 10
     epa_preview_with_hub: int
     epa_preview_basic: int
     live_ehr_signal: int
@@ -288,12 +291,26 @@ def score_org(
     wf = epa_depth.get("workflows") or {}
     wf_vals = [wf.get(k) for k in w.epa_workflow_keys]
     doc_count = sum(1 for v in wf_vals if v in ("documented_ig", "documented_auth_gated"))
+    has_auth_gated = any(v == "documented_auth_gated" for v in wf_vals)
+    spec_caveats = set(epa_depth.get("spec_caveats") or [])
+    has_unscoped_caveat = bool(
+        spec_caveats.intersection(
+            {"commercial_bundle_unscoped_lob", "x12_wrapper_ambiguity", "lob_scope_exclusion"}
+        )
+    )
     has_preview_hub = any(v == "preview_hub" for v in wf_vals)
 
     if epa_tier == "fhir_documented" or doc_count > 0:
         capped_docs = min(4, max(1, doc_count))
-        score_epa_specs = int(w.epa_specs_by_doc_count.get(str(capped_docs), 20))
-        checks.append("P" if doc_count >= 4 else "H")
+        base_pts = int(w.epa_specs_by_doc_count.get(str(capped_docs), 20))
+        if has_auth_gated:
+            base_pts -= int(w.epa_auth_gated_deduction)
+            if has_unscoped_caveat:
+                base_pts -= int(w.epa_unscoped_caveat_deduction)
+            score_epa_specs = max(int(w.epa_documented_floor), base_pts)
+        else:
+            score_epa_specs = base_pts
+        checks.append("P" if (doc_count >= 4 and not has_auth_gated) else "H")
     elif epa_tier == "preview_documented":
         score_epa_specs = w.epa_preview_with_hub if has_preview_hub else w.epa_preview_basic
         checks.append("H")
