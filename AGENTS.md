@@ -1,0 +1,7 @@
+# Open Lantern for Payers — Agent Guardrails & Architecture
+
+- **Git Sync First:** Always check `git status` and `git pull --rebase origin main` before editing, as `.github/workflows/weekly_probe.yml` pushes weekly telemetry snapshots directly to `main`.
+- **Quota & Network Discipline:** Never run external network probes (`probe_plannet.py`, `ingest_intermediary_hubs.py`, `build_payer_universe.py`, `probe_universe_endpoints.py`, `audit_payer_portals.py`) and never read `data/raw/` unless explicitly asked. Rebuild derived outputs locally via `PYTHONPATH=. python3 -m pipeline.refresh_web_dataset`.
+- **Single-Source v2 Rubric (`45/25/15/15`):** Scoring weights and taxonomy live in `config/domain_schema.json` and `pipeline/domain.py` (`45` ePA workflow specs, `25` live EHR & open PA hubs, `15` Plan-Net FHIR baseline, `15` portal quality & scope). Zero-signal bare homepages must score `0`.
+- **Deployment Topology:** Pushing to `main` auto-deploys both GitHub Pages (`deploy_pages.yml`) and Cloudflare Pages (`payerlantern.org`, using root `requirements.txt` + `pipeline.build_payer_pages`). The remote MCP server (`worker/mcp/worker.js` -> `https://payerlantern.org/mcp`) is a separate Cloudflare Worker (`open-lantern-mcp`) that must be redeployed in Cloudflare if `worker/mcp/worker.js` changes.
+- **Known Pending Test Update:** `tests/test_webapp_ui.py` lines ~324 and ~481 still contain legacy v1 Horizon (`35/100`) rubric assertions; update them to v2 (`45/25/15/15`) before running full Playwright UI checks.
