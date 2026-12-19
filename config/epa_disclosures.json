@@ -6,7 +6,7 @@
       "id": "crd",
       "short": "CRD",
       "name": "Da Vinci CRD (Coverage Requirements Discovery)",
-      "standard": "CDS Hooks (order-select, order-sign, appointment-book) \u00b7 STU 2.0.1 / 2.2.1",
+      "standard": "CDS Hooks (order-select, order-sign, appointment-book) · coverage-information · STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Real-time EHR check asking whether a specific member's plan requires prior authorization for a specific CPT/HCPCS code."
     },
@@ -14,25 +14,25 @@
       "id": "dtr",
       "short": "DTR",
       "name": "Da Vinci DTR (Documentation Templates & Rules)",
-      "standard": "SMART on FHIR + FHIR Questionnaire / CQL \u00b7 STU 2.0.1 / 2.2.0",
+      "standard": "$questionnaire-package + SMART on FHIR / Questionnaire / CQL · STU 2.0.1 / 2.2.0",
       "cms_0057_mandated": true,
       "role": "Fetches payer- and procedure-specific clinical documentation questionnaires and auto-populates answers from the EHR."
     },
     {
       "id": "pas_submit",
       "short": "PAS Submit",
-      "name": "Da Vinci PAS (Prior Authorization Support \u2014 Submit)",
-      "standard": "FHIR R4 Claim/$submit -> ClaimResponse (X12 278 envelope) \u00b7 STU 2.0.1 / 2.2.1",
+      "name": "Da Vinci PAS (Prior Authorization Support — Submit)",
+      "standard": "FHIR R4 Claim/$submit -> ClaimResponse (Bundle mapped to X12 278) · STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Submits the medical prior authorization request + clinical attachments electronically via FHIR R4."
     },
     {
       "id": "pas_updates_push",
-      "short": "PAS Push/Upd",
-      "name": "Da Vinci PAS ($inquire, Updates & Subscription Push)",
-      "standard": "FHIR $inquire + R4B/Backport Subscriptions + Update/Cancel",
+      "short": "PAS Subscription",
+      "name": "Da Vinci PAS (Subscriptions, $inquire & Updates)",
+      "standard": "FHIR R5 Backport Subscriptions + $inquire + Update/Cancel · STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
-      "role": "Delivers pended RFI notices, real-time determination push notifications, and authorization modification/cancel flows."
+      "role": "Delivers pended RFI notices, real-time determination notifications via FHIR Subscriptions, $inquire polling, and authorization modification/cancel flows."
     },
     {
       "id": "portal_x12_fallback",
@@ -166,6 +166,10 @@
       "delegated_um_carveouts": "State-specific Medicaid/MA benefit carve-outs vary by market (not enumerated on public API page)",
       "evidence_url": "https://www.caresource.com/about-us/legal/interoperability-apis/",
       "evidence_notes": "CareSource Interoperability Overview explicitly documents CMS-0057-F Prior Authorization APIs referencing Da Vinci DTR (2.1.0) and PAS (2.1.0), with registration via interoperability@caresource.com. Public page does not disclose CRD hooks, plan-by-plan rollout, or CPT/specialty scope.",
+      "epa_ig_versions": {
+        "dtr": "2.1.0",
+        "pas_submit": "2.1.0"
+      },
       "is_top_payer": true,
       "top_rank": 10,
       "footprint_label": "Multi-State Regional (OH, IN, KY, GA, WV, MI, NC)",

@@ -760,14 +760,14 @@
       const darkCount = Math.max(0, total - docsPayers.length - prevPayers.length - hubPayers.length);
 
       const workflows = [
-        { key: "crd", label: "CRD (Coverage Discovery)" },
-        { key: "dtr", label: "DTR (Templates & Rules)" },
+        { key: "crd", label: "CRD (CDS Hooks)" },
+        { key: "dtr", label: "DTR ($questionnaire-package)" },
         { key: "pas_submit", label: "PAS Submit (Claim/$submit)" },
-        { key: "pas_updates_push", label: "PAS Push & Updates" },
+        { key: "pas_updates_push", label: "PAS Subscription ($inquire)" },
       ];
 
-      const plotX = 210;
-      const plotW = 450;
+      const plotX = 228;
+      const plotW = 432;
       const rightLabelX = plotX + plotW + 16;
       const rowH = 42;
       const topPad = 24;
@@ -1167,7 +1167,7 @@
         : s === "partial_deferred"
         ? "Deferred"
         : "Undisclosed";
-    const tip = `CRD: ${fmtOne(w.crd)} · DTR: ${fmtOne(w.dtr)} · PAS Submit: ${fmtOne(w.pas_submit)} · PAS Push: ${fmtOne(w.pas_updates_push)}`;
+    const tip = `CRD: ${fmtOne(w.crd)} · DTR: ${fmtOne(w.dtr)} · PAS Submit: ${fmtOne(w.pas_submit)} · PAS Subscription: ${fmtOne(w.pas_updates_push)}`;
     return `<span class="harvey-single ${cls}" title="${esc(tip)}">${harveyBallSvg(level)}<span class="harvey-lbl">${label}</span></span>`;
   }
 
@@ -1282,7 +1282,7 @@
       pts1 = Number((w.epa_specs_by_doc_count && w.epa_specs_by_doc_count[cappedDocs]) || 20);
       reason1 =
         docCount >= 4
-          ? "Public developer portal documents all 4 FHIR ePA workflows (CRD, DTR, PAS Submit, PAS Push/Inquire)."
+          ? "Public developer portal documents all 4 FHIR ePA workflows (CRD, DTR, PAS Submit, PAS Subscription/Inquire)."
           : `Public developer portal documents ${docCount}/4 FHIR ePA workflows (proportional credit).`;
     } else if (epaTier === "preview_documented") {
       pts1 = hasPreviewHub ? w.epa_preview_with_hub : w.epa_preview_basic;
@@ -1450,7 +1450,7 @@
               <tr>
                 <td><span class="payer-seg-sub">CMS-0057-F</span><div class="payer-name-cell">Public Portal FHIR ePA Specs</div></td>
                 <td class="num mono"><strong>45</strong></td>
-                <td class="payer-seg-sub"><strong>45 pts</strong> full 4/4 documented IGs (CRD, DTR, PAS Submit, PAS Push/Inquire) · <strong>38 pts</strong> (3/4) · <strong>30 pts</strong> (2/4) · <strong>20 pts</strong> (1/4) · <strong>15–18 pts</strong> preview / coming-soon docs · <strong>0 pts</strong> undisclosed or delegated-only.</td>
+                <td class="payer-seg-sub"><strong>45 pts</strong> full 4/4 documented IGs (CRD, DTR, PAS Submit, PAS Subscription/Inquire) · <strong>38 pts</strong> (3/4) · <strong>30 pts</strong> (2/4) · <strong>20 pts</strong> (1/4) · <strong>15–18 pts</strong> preview / coming-soon docs · <strong>0 pts</strong> undisclosed or delegated-only.</td>
               </tr>
               <tr>
                 <td><span class="payer-seg-sub">CMS-0057-F</span><div class="payer-name-cell">Live Hub / EHR / Early Adopter</div></td>
@@ -1669,7 +1669,7 @@
     { key: "crd", title: "1. CRD", subtitle: "Coverage Requirements" },
     { key: "dtr", title: "2. DTR", subtitle: "Documentation Rules" },
     { key: "pas_submit", title: "3. PAS Submit", subtitle: "Prior Auth Request" },
-    { key: "pas_updates_push", title: "4. PAS Push", subtitle: "Status Updates" },
+    { key: "pas_updates_push", title: "4. PAS Subscription", subtitle: "Status Updates & $inquire" },
   ];
 
   const NON_DELEGATED_UM_LABELS = new Set([
@@ -2058,8 +2058,22 @@
         ? "Portal Preview"
         : "No Public Portal Specs";
 
+    const epaIgVersions = (epa && typeof epa.epa_ig_versions === "object" && epa.epa_ig_versions) || {};
+    const wfShortLabels = {
+      crd: "CRD",
+      dtr: "DTR",
+      pas_submit: "PAS",
+      pas_updates_push: "PAS Sub",
+    };
+    const disclosedIgParts = Object.entries(epaIgVersions)
+      .filter(([, ver]) => ver)
+      .map(([k, ver]) => `${wfShortLabels[k] || k} ${ver}`);
+    const disclosedIgSummary = disclosedIgParts.length ? disclosedIgParts.join(" · ") : "";
+
     const workflowBoxesHtml = DA_VINCI_WORKFLOWS.map((item) => {
       const st = wf[item.key];
+      const igVer = epaIgVersions[item.key];
+      const boxTitle = igVer ? ` title="Disclosed IG version: ${esc(igVer)}"` : "";
       let pillLabel = "Undisclosed";
       let pillTone = "tone-neutral";
       if (st === "documented_ig") {
@@ -2076,7 +2090,7 @@
         pillTone = "tone-warn";
       }
       return `
-        <div class="dossier-wf-box">
+        <div class="dossier-wf-box"${boxTitle}>
           <div class="dossier-wf-name">${esc(item.title)}</div>
           <div class="dossier-wf-sub">${esc(item.subtitle)}</div>
           <div class="dossier-wf-foot">
@@ -2088,9 +2102,21 @@
     // Section 3 Left Card — How to Connect
     const directPortalPill =
       verdictInput.portalTier === "open_specs"
-        ? { label: "Published", tone: "tone-ok", sub: "Standalone Da Vinci FHIR docs" }
+        ? {
+            label: "Published",
+            tone: "tone-ok",
+            sub: disclosedIgSummary
+              ? `Standalone Da Vinci FHIR docs · ${disclosedIgSummary}`
+              : "Standalone Da Vinci FHIR docs",
+          }
         : verdictInput.portalTier === "preview"
-        ? { label: "Preview", tone: "tone-warn", sub: "Preview or coming soon on developer portal" }
+        ? {
+            label: "Preview",
+            tone: "tone-warn",
+            sub: disclosedIgSummary
+              ? `Preview or coming soon on developer portal · ${disclosedIgSummary}`
+              : "Preview or coming soon on developer portal",
+          }
         : { label: "Undisclosed", tone: "tone-neutral", sub: "No standalone Da Vinci FHIR docs published" };
 
     let hubConnect = {
@@ -2385,7 +2411,7 @@
       <section class="surface-card dossier-plannet-panel" id="dossier-plannet-panel" hidden aria-label="Plan-Net Directory API Telemetry">
         <div class="dossier-plannet-head">
           <div>
-            <div class="dossier-micro-label">PLAN-NET DIRECTORY API TELEMETRY</div>
+            <div class="dossier-micro-label">DA VINCI PDEX PLAN-NET DIRECTORY TELEMETRY</div>
             <div class="dossier-detail-sub">${esc(p.posture_reason || p.access_posture_label || "Live FHIR R4 directory probe")}</div>
           </div>
           ${postureBadge(p.access_posture)}

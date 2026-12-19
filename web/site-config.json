@@ -59,7 +59,7 @@
     "topPayers": {
       "headline": "Major national payers rely on portals, hubs, and delegated UM vendors today",
       "subTemplate": "{fhirDocs} of {totalPayers} plans publish public FHIR ePA specs, {hubCount} have external hub, EHR, or CMS Early Adopter signals, {cptCount} publish FHIR CPT lists, and {openApi} run open Plan-Net APIs. Select any row for the full dossier.",
-      "explainerTitle": "How the 4 mandated CMS-0057-F workflows fit together (CRD · DTR · PAS · Push)",
+      "explainerTitle": "How the 4 Da Vinci Burden Reduction workflows fit together (CRD · DTR · PAS Submit · PAS Subscription)",
       "explainerHint": "Workflow guide"
     },
     "findPayer": {
@@ -72,7 +72,7 @@
       "headlineTemplate": "US Health Plans: {totalPayers} Deep-Audited Payers & {universeTotal} Regulated Organizations",
       "workflowDrawerTitle": "Reference: The 6 distinct ePA workflows & CMS-0057-F scope",
       "workflowDrawerHint": "Framework",
-      "matrixDrawerTitle": "Plan-Net 8-resource & search-parameter conformance matrix",
+      "matrixDrawerTitle": "Da Vinci PDex Plan-Net 8-resource & search-parameter conformance matrix",
       "matrixDrawerHint": "FHIR R4"
     },
     "research": {
@@ -89,25 +89,25 @@
         "code": "CRD",
         "step": "Step 1",
         "title": "Coverage Requirements Discovery",
-        "summary": "Real-time CDS Hooks check at order entry: asks the payer whether prior authorization is required for this patient, plan, and CPT/HCPCS code."
+        "summary": "Real-time CDS Hooks check at order entry returning coverage-information: asks the payer whether prior authorization is required for this patient, plan, and CPT/HCPCS code."
       },
       {
         "code": "DTR",
         "step": "Step 2",
         "title": "Documentation Templates & Rules",
-        "summary": "Pulls payer-specific FHIR Questionnaires and CQL rules so clinical evidence can be auto-populated from the chart before submission."
+        "summary": "Calls $questionnaire-package (or SMART on FHIR launch) to pull payer-specific FHIR Questionnaires and CQL rules so clinical evidence can be auto-populated from the chart before submission."
       },
       {
         "code": "PAS Submit",
         "step": "Step 3",
         "title": "Prior Authorization Support",
-        "summary": "Submits the structured medical prior authorization request via FHIR Claim/$submit (mapped to X12 278) for near-real-time or pended determination."
+        "summary": "Submits the structured medical prior authorization request via a FHIR Claim/$submit Bundle (mapped to X12 278) for near-real-time or pended determination."
       },
       {
-        "code": "PAS Push",
+        "code": "PAS Subscription",
         "step": "Step 4",
         "title": "Status, Inquiries & Updates",
-        "summary": "Delivers pended determinations via FHIR Subscriptions (push notifications), $inquire status polling, and authorization updates or cancellations."
+        "summary": "Delivers pended determinations via FHIR R5 Backport Subscriptions (rest-hook notifications), $inquire status polling, and authorization updates or cancellations."
       }
     ],
     "notes": [
