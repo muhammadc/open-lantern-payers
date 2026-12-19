@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import io
 import json
 import os
 import re
@@ -25,10 +26,10 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 
 import httpx
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 from pipeline.common import (
     AUDITS_DIR,
@@ -66,24 +67,90 @@ SITEMAP_EXCLUDE_SLUG_RE = re.compile(
     re.I,
 )
 
+# Step 2: DOM section scoping helpers
+DRUG_FORMULARY_HEADING_RE = re.compile(
+    r"(?:drug\s+formulary|formulary\s+api|rx\s+formulary|pharmacy\s+(?:benefit|formulary)|part\s+d\s+formulary)",
+    re.I,
+)
+MEDICAL_EPA_OVERRIDE_RE = re.compile(
+    r"(?:cms[- ]?0057|(?<![a-z])crd(?![a-z])|(?<![a-z])dtr(?![a-z])|(?<![a-z])pas(?![a-z])|"
+    r"coverage\s+requirements?\s+discovery|documentation\s+templates?\s+and\s+rules|"
+    r"prior\s+authori[sz]ation\s+support|medical\s+prior\s+auth|electronic\s+prior\s+auth)",
+    re.I,
+)
+
+# Step 3: 1-hop same-host catalog crawling (preserving query strings)
+CATALOG_LINK_RE = re.compile(
+    r"(?:apis?|api[-_]?details|apilibrary|catalog|fhir|prior[-_ ]?auth|(?<![a-z])epa(?![a-z])|"
+    r"(?<![a-z])crd(?![a-z])|(?<![a-z])dtr(?![a-z])|(?<![a-z])pas(?![a-z])|clinical|"
+    r"0057|fhirapiasegregation|documentation)",
+    re.I,
+)
+CATALOG_PRIORITY_RE = re.compile(
+    r"(?:prior[-_ ]?auth|clinical|api[-_]?details|0057|crd|dtr|pas|fhirapiasegregation|apilibrary|tag=clinical)",
+    re.I,
+)
+NON_HTML_ASSET_EXT_RE = re.compile(
+    r"\.(?:png|jpe?g|gif|svg|webp|ico|css|js|woff2?|ttf|eot|zip|tar|gz|mp4|mp3|xlsx?|docx?|pptx?)(?:$|\?)",
+    re.I,
+)
+
+# Step 4: Gated developer-PDF inspection
+PDF_MAX_BYTES = 12 * 1024 * 1024
+PDF_MAX_PAGES = 25
+PDF_POSITIVE_RE = re.compile(
+    r"(?:release|changelog|previous[-_ ]?releases?|api|fhir|swagger|openapi|"
+    r"implementation|\big\b|onboarding|0057|prior[-_ ]?auth|(?<![a-z])epa(?![a-z]))",
+    re.I,
+)
+PDF_NEGATIVE_RE = re.compile(
+    r"(?:member[-_ ]?handbook|provider[-_ ]?manual|formulary|drug[-_ ]?list|\beoc\b|"
+    r"evidence[-_ ]?of[-_ ]?coverage|benefit|privacy[-_ ]?notice|annual[-_ ]?notice)",
+    re.I,
+)
+PDF_ALLOWED_ORIGIN_RE = re.compile(
+    r"(?:developer|developers|cmsapiportal|developermarketplace|apix\.|interop|interoperability)",
+    re.I,
+)
+RELEASE_DATE_RE = re.compile(
+    r"(?:\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|"
+    r"Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+202\d\b|"
+    r"\b\d{1,2}/\d{1,2}/202\d\b|\b202\d-\d{2}-\d{2}\b)",
+    re.I,
+)
+PRODUCTION_PROXIMITY_RE = re.compile(r"\b(?:production|prod\b|live\s+in\s+production|ga\b|generally\s+available)\b", re.I)
+SANDBOX_PROXIMITY_RE = re.compile(r"\b(?:sandbox|non[- ]?prod|uat|test\s+environment|preview)\b", re.I)
+
+# Step 5: Conditional thin-SPA Playwright fallback
+DEDICATED_DEV_PORTAL_HOST_RE = re.compile(
+    r"^(?:developer|developers|developerportal|cmsapiportal|developermarketplace)\.",
+    re.I,
+)
+SPA_ROOT_MARKER_RE = re.compile(
+    r"(?:id=[\"']root[\"']|<app-root|__NEXT_DATA__|auraConfig|/lwr/|data-reactroot|id=[\"']app[\"'])",
+    re.I,
+)
+
 COMING_SOON_PROXIMITY_RE = re.compile(r"coming\s+soon|future\s+release|planned\s+for|target\s+date", re.I)
 CONCRETE_ENDPOINT_RE = re.compile(
     r"(?:\$submit|\$inquire|\$questionnaire[- ]?package|\$next[- ]?question|\$submit[- ]?attachment|"
-    r"cds[- ]?services|order[- ]?sign|order[- ]?select|/pas/submit|/pas/inquire|/clinical/v\d+/prior)",
+    r"cds[- ]?services|order[- ]?sign|order[- ]?select|/pas/submit|/pas/inquire|/clinical/v\d+/prior|"
+    r"ClinicalPriorAuthSubmissionExt)",
     re.I,
 )
 
 DEEP_SPEC_PATTERNS: dict[str, re.Pattern[str]] = {
     "crd_cds_hooks": re.compile(
-        r"(?:cds[- ]?services|cds\s+hooks|order[- ]?sign|order[- ]?select|coverage\s+requirements?\s+discovery)",
+        r"(?:cds[- ]?services|cds\s+hooks|order[- ]?sign|order[- ]?select|coverage\s+requirements?\s+discovery|\bCRD\b)",
         re.I,
     ),
     "dtr_questionnaire": re.compile(
-        r"(?:\$questionnaire[- ]?package|\$next[- ]?question|documentation\s+templates?\s+and\s+rules|\bQuestionnaire\b|\bDocumentReference\b)",
+        r"(?:\$questionnaire[- ]?package|\$next[- ]?question|documentation\s+templates?\s+and\s+rules|\bDTR\b|QuestionnaireResponse|\bDocumentReference\b)",
         re.I,
     ),
     "pas_submit": re.compile(
-        r"(?:Claim/\$submit|/pas/submit|\$submit\b|prior\s+authorization\s+support.*submit)",
+        r"(?:Claim/\$submit|/pas/submit|\$submit\b|prior\s+authorization\s+support.*submit|"
+        r"ClinicalPriorAuthSubmissionExt|/clinical/v\d+/prior[- ]?authorization(?:/ext)?)",
         re.I,
     ),
     "pas_inquire": re.compile(
@@ -91,7 +158,7 @@ DEEP_SPEC_PATTERNS: dict[str, re.Pattern[str]] = {
         re.I,
     ),
     "pas_subscription_push": re.compile(
-        r"(?:FHIR\s+(?:R4|R5)\s+Subscription|Subscription\s+push|rest-hook|subscription/\$|\$events\b|pas[- ]?subscription|push\s+notification)",
+        r"(?:FHIR\s+(?:R4|R5)\s+Subscription|PAS\s+Subscription|Subscription\s+push|rest-hook|subscription/\$|\$events\b|pas[- ]?subscription|push\s+notification)",
         re.I,
     ),
     "cdex_attachment": re.compile(
@@ -99,7 +166,7 @@ DEEP_SPEC_PATTERNS: dict[str, re.Pattern[str]] = {
         re.I,
     ),
     "auth_gated_oauth": re.compile(
-        r"(?:/apip/auth/v2/token|oauth\s*2?(?:\.0)?\s+bearer|bearer\s+token|client_credentials|access\s+token)",
+        r"(?:/apip/auth/v2/token|oauth\s*2?(?:\.0)?\s+bearer|bearer\s+token|client_credentials|access\s+token|subscription[- ]?key)",
         re.I,
     ),
     "commercial_bundle_label": re.compile(
@@ -107,7 +174,8 @@ DEEP_SPEC_PATTERNS: dict[str, re.Pattern[str]] = {
         re.I,
     ),
     "lob_scope_exclusion": re.compile(
-        r"(?:exclud\w*.{0,40}(?:medicaid|meritain)|not\s+applicable\s+to\s+(?:medicaid|meritain))",
+        r"(?:exclud\w*.{0,50}(?:medicaid|meritain)|(?:medicaid|meritain).{0,40}exclud\w*|"
+        r"not\s+(?:applicable\s+to|supported\s+by).{0,80}(?:medicaid|meritain))",
         re.I,
     ),
     "regulated_lob_matrix": re.compile(
@@ -119,7 +187,7 @@ DEEP_SPEC_PATTERNS: dict[str, re.Pattern[str]] = {
         re.I,
     ),
     "non_standard_path": re.compile(
-        r"(?:/clinical/v\d+/prior[- ]?authorization|ClinicalPriorAuthSubmissionExt)",
+        r"(?:/clinical/v\d+/prior[- ]?authorization(?:/ext)?|ClinicalPriorAuthSubmissionExt)",
         re.I,
     ),
     "athenaone_fhir_pa": re.compile(
@@ -155,6 +223,479 @@ def _extract_visible_text(html_bytes: bytes) -> tuple[str, str]:
     return title[:180], text
 
 
+def _is_drug_formulary_section(heading: str, text: str) -> bool:
+    """Return True when a DOM block is strictly a Drug Formulary / Rx card (not CMS-0057-F medical ePA)."""
+    probe = heading or text[:120]
+    if not DRUG_FORMULARY_HEADING_RE.search(probe):
+        return False
+    # If the heading/text explicitly names CMS-0057-F / CRD / DTR / PAS / medical PA, keep it
+    if MEDICAL_EPA_OVERRIDE_RE.search(heading or ""):
+        return False
+    if MEDICAL_EPA_OVERRIDE_RE.search(text[:400]):
+        return False
+    return True
+
+
+def _extract_dom_sections(html_bytes: bytes) -> list[dict[str, Any]]:
+    """Segment HTML into logical heading/card blocks so drug formulary PA mentions don't pollute ePA scoring."""
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    for tag in soup(["script", "style", "noscript", "svg", "iframe"]):
+        tag.decompose()
+
+    sections: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+
+    # 1. Explicit semantic containers & card-like elements
+    for el in soup.find_all(["section", "article", "div", "li"]):
+        if not isinstance(el, Tag):
+            continue
+        is_semantic = el.name in ("section", "article")
+        cls_attr = " ".join(el.get("class") or [])
+        role_attr = str(el.get("role") or "")
+        is_card = bool(re.search(r"(?:^|\b)(?:card|tile|api[-_]?item|api[-_]?card|panel|module)(?:\b|$)", cls_attr, re.I)) or role_attr == "region"
+        if not (is_semantic or is_card):
+            continue
+        # Skip overly large wrapper containers that contain nested semantic cards/sections
+        if el.find(["section", "article"], recursive=True) and not is_card:
+            continue
+        heading_el = el.find(["h1", "h2", "h3", "h4"])
+        heading = re.sub(r"\s+", " ", heading_el.get_text(" ", strip=True)).strip() if heading_el else ""
+        text = re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
+        if len(text) < 20:
+            continue
+        sig = text[:200]
+        if sig in seen_texts:
+            continue
+        seen_texts.add(sig)
+        sections.append(
+            {
+                "heading": heading[:180],
+                "text": text,
+                "is_drug_formulary": _is_drug_formulary_section(heading, text),
+            }
+        )
+
+    # 2. Fallback: heading-delimited chunks if no semantic cards found
+    if not sections:
+        body = soup.body or soup
+        current_heading = ""
+        current_parts: list[str] = []
+        for node in body.descendants:
+            if isinstance(node, Tag) and node.name in ("h1", "h2", "h3", "h4"):
+                if current_parts:
+                    blk = re.sub(r"\s+", " ", " ".join(current_parts)).strip()
+                    if len(blk) >= 20:
+                        sections.append(
+                            {
+                                "heading": current_heading[:180],
+                                "text": blk,
+                                "is_drug_formulary": _is_drug_formulary_section(current_heading, blk),
+                            }
+                        )
+                current_heading = node.get_text(" ", strip=True)
+                current_parts = [current_heading]
+            elif getattr(node, "parent", None) and isinstance(node.parent, Tag) and node.parent.name not in ("h1", "h2", "h3", "h4"):
+                if isinstance(node, str):
+                    t = node.strip()
+                    if t:
+                        current_parts.append(t)
+        if current_parts:
+            blk = re.sub(r"\s+", " ", " ".join(current_parts)).strip()
+            if len(blk) >= 20:
+                sections.append(
+                    {
+                        "heading": current_heading[:180],
+                        "text": blk,
+                        "is_drug_formulary": _is_drug_formulary_section(current_heading, blk),
+                    }
+                )
+
+    return sections
+
+
+def _extract_same_host_catalog_links(
+    base_url: str,
+    html_bytes: bytes,
+    *,
+    max_links: int = 10,
+) -> list[str]:
+    """Extract up to max_links same-host catalog/API links, strictly preserving query strings."""
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    base_parsed = urlparse(base_url)
+    base_host = base_parsed.netloc.lower()
+    if not base_host:
+        return []
+
+    scored: list[tuple[int, str]] = []
+    seen: set[str] = set()
+    base_clean = urldefrag(base_url)[0]
+
+    for a in soup.find_all("a", href=True):
+        raw_href = (a.get("href") or "").strip()
+        if not raw_href or raw_href.startswith(("javascript:", "mailto:", "tel:", "#")):
+            continue
+        joined = urljoin(base_url, raw_href)
+        clean_url, _ = urldefrag(joined)
+        if clean_url == base_clean or clean_url in seen:
+            continue
+        parsed = urlparse(clean_url)
+        if parsed.scheme.lower() not in ("https", "http"):
+            continue
+        if parsed.netloc.lower() != base_host:
+            continue
+        if parsed.path.lower().endswith(".pdf") or NON_HTML_ASSET_EXT_RE.search(parsed.path):
+            continue
+        anchor_text = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
+        target_str = f"{parsed.path}?{parsed.query} {anchor_text}"
+        if not CATALOG_LINK_RE.search(target_str):
+            continue
+        if SITEMAP_EXCLUDE_SLUG_RE.search(parsed.path):
+            continue
+        if not is_safe_public_http_url(clean_url, allow_http=False):
+            continue
+        seen.add(clean_url)
+        priority = 2 if CATALOG_PRIORITY_RE.search(target_str) else 1
+        # Bonus for query-string catalog routes (e.g. ?tag=Clinical, ?apiId=...)
+        if parsed.query and re.search(r"(?:tag|apiid|id|category|filter)=", parsed.query, re.I):
+            priority += 1
+        scored.append((priority, clean_url))
+
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return [u for _, u in scored[:max_links]]
+
+
+def _is_gated_pdf_candidate(pdf_url: str, anchor_text: str) -> bool:
+    """Apply positive slug/anchor gate and negative blocklist to a candidate .pdf link."""
+    parsed = urlparse(pdf_url)
+    slug = f"{parsed.path} {anchor_text}".lower()
+    if PDF_NEGATIVE_RE.search(slug):
+        return False
+    return bool(PDF_POSITIVE_RE.search(slug))
+
+
+def _extract_gated_pdf_links(
+    base_url: str,
+    html_bytes: bytes,
+    *,
+    max_pdfs: int = 5,
+) -> list[dict[str, str]]:
+    """Extract gated developer/release-note PDF links from verified developer/interoperability pages."""
+    if not PDF_ALLOWED_ORIGIN_RE.search(base_url):
+        return []
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    results: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for a in soup.find_all("a", href=True):
+        raw_href = (a.get("href") or "").strip()
+        if not raw_href:
+            continue
+        clean_url, _ = urldefrag(urljoin(base_url, raw_href))
+        if clean_url in seen:
+            continue
+        parsed = urlparse(clean_url)
+        if not parsed.path.lower().endswith(".pdf"):
+            continue
+        anchor_text = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
+        if not _is_gated_pdf_candidate(clean_url, anchor_text):
+            continue
+        if not is_safe_public_http_url(clean_url, allow_http=False):
+            continue
+        seen.add(clean_url)
+        results.append({"url": clean_url, "anchor_text": anchor_text[:160], "origin_url": base_url})
+        if len(results) >= max_pdfs:
+            break
+    return results
+
+
+def _extract_pdf_text_capped(pdf_bytes: bytes, *, max_pages: int = PDF_MAX_PAGES) -> tuple[str, int, int]:
+    """Extract normalized text from at most the first max_pages pages of a PDF using pypdf."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return "", 0, 0
+    try:
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        total_pages = len(reader.pages)
+        read_pages = min(total_pages, max_pages)
+        parts: list[str] = []
+        for idx in range(read_pages):
+            page_txt = reader.pages[idx].extract_text() or ""
+            if page_txt:
+                parts.append(page_txt)
+        normalized = re.sub(r"\s+", " ", " ".join(parts)).strip()
+        return normalized, total_pages, read_pages
+    except Exception:
+        return "", 0, 0
+
+
+def _extract_pdf_release_notes(text: str, pdf_url: str) -> dict[str, Any]:
+    """Deterministically extract dates, prod vs sandbox workflow availability, and LOB exclusions from PDF text."""
+    dates = list(dict.fromkeys(m.group(0) for m in RELEASE_DATE_RE.finditer(text)))[:12]
+    workflow_envs: dict[str, set[str]] = {
+        "crd": set(),
+        "dtr": set(),
+        "pas_submit": set(),
+        "pas_inquire": set(),
+        "pas_subscription_push": set(),
+        "cdex_submit_attachment": set(),
+    }
+    wf_map = {
+        "crd": DEEP_SPEC_PATTERNS["crd_cds_hooks"],
+        "dtr": DEEP_SPEC_PATTERNS["dtr_questionnaire"],
+        "pas_submit": DEEP_SPEC_PATTERNS["pas_submit"],
+        "pas_inquire": DEEP_SPEC_PATTERNS["pas_inquire"],
+        "pas_subscription_push": DEEP_SPEC_PATTERNS["pas_subscription_push"],
+        "cdex_submit_attachment": DEEP_SPEC_PATTERNS["cdex_attachment"],
+    }
+    for wf_key, rx in wf_map.items():
+        for m in rx.finditer(text):
+            win = text[max(0, m.start() - 120): min(len(text), m.end() + 140)]
+            if PRODUCTION_PROXIMITY_RE.search(win):
+                workflow_envs[wf_key].add("production")
+            if SANDBOX_PROXIMITY_RE.search(win):
+                workflow_envs[wf_key].add("sandbox")
+
+    lob_excl = [
+        m.group(0).strip()
+        for m in DEEP_SPEC_PATTERNS["lob_scope_exclusion"].finditer(text)
+    ][:3]
+
+    return {
+        "pdf_url": pdf_url,
+        "dates_mentioned": dates,
+        "workflow_environments": {k: sorted(v) for k, v in workflow_envs.items() if v},
+        "lob_exclusions": lob_excl,
+    }
+
+
+async def _fetch_and_extract_pdf(
+    client: httpx.AsyncClient,
+    payer_id: str,
+    pdf_url: str,
+    anchor_text: str,
+    origin_url: str,
+    payer_raw_dir: Path,
+) -> dict[str, Any]:
+    """Stream-download a gated developer PDF (12 MB cap), archive SHA-256, and parse up to 25 pages."""
+    if not is_safe_public_http_url(pdf_url, allow_http=False):
+        return {"url": pdf_url, "http_status": None, "error": "Blocked unsafe PDF URL", "source_kind": "gated_pdf"}
+
+    t0 = time.monotonic()
+    try:
+        async with client.stream("GET", pdf_url, headers={"Accept": "application/pdf,*/*;q=0.8"}) as resp:
+            final_url = str(resp.url)
+            if not is_safe_public_http_url(final_url, allow_http=False):
+                return {"url": pdf_url, "final_url": final_url, "http_status": None, "error": "Blocked unsafe PDF redirect", "source_kind": "gated_pdf"}
+            cl_header = resp.headers.get("content-length")
+            if cl_header and cl_header.isdigit() and int(cl_header) > PDF_MAX_BYTES:
+                return {
+                    "url": pdf_url,
+                    "final_url": final_url,
+                    "http_status": resp.status_code,
+                    "error": f"PDF exceeds 12 MB Content-Length cap ({int(cl_header)} bytes)",
+                    "source_kind": "gated_pdf",
+                }
+            chunks: list[bytes] = []
+            total = 0
+            truncated = False
+            async for chunk in resp.aiter_bytes(chunk_size=65536):
+                if not chunk:
+                    continue
+                if total + len(chunk) > PDF_MAX_BYTES:
+                    chunks.append(chunk[: PDF_MAX_BYTES - total])
+                    total = PDF_MAX_BYTES
+                    truncated = True
+                    break
+                chunks.append(chunk)
+                total += len(chunk)
+            body = b"".join(chunks)
+            status = resp.status_code
+            ctype = resp.headers.get("content-type", "application/pdf")
+            latency_ms = int((time.monotonic() - t0) * 1000)
+    except Exception as exc:
+        return {
+            "url": pdf_url,
+            "http_status": None,
+            "error": f"{type(exc).__name__}: {str(exc)[:160]}",
+            "source_kind": "gated_pdf",
+        }
+
+    artifact_path: str | None = None
+    sha256_hex: str | None = None
+    text = ""
+    total_pages = 0
+    read_pages = 0
+    release_notes: dict[str, Any] = {}
+
+    if body and status == 200:
+        slug = _slugify_url_for_artifact(pdf_url).replace(".html", ".pdf")
+        dest = payer_raw_dir / slug
+        meta = write_artifact_with_meta(
+            dest,
+            body,
+            source_url=final_url,
+            http_status=status,
+            latency_ms=latency_ms,
+            content_type=ctype,
+            notes=f"Gated developer PDF archive for {payer_id} (origin: {origin_url}, truncated={truncated})",
+        )
+        artifact_path = meta.artifact_path
+        sha256_hex = meta.sha256
+        text, total_pages, read_pages = _extract_pdf_text_capped(body, max_pages=PDF_MAX_PAGES)
+        if text:
+            release_notes = _extract_pdf_release_notes(text, final_url)
+
+    return {
+        "url": pdf_url,
+        "final_url": final_url,
+        "http_status": status,
+        "page_title": anchor_text or Path(urlparse(pdf_url).path).name,
+        "visible_text_chars": len(text),
+        "visible_text": text,
+        "sections": [{"heading": anchor_text or "PDF Release Notes", "text": text, "is_drug_formulary": False}] if text else [],
+        "pdf_total_pages": total_pages,
+        "pdf_pages_read": read_pages,
+        "pdf_bytes": len(body),
+        "pdf_truncated": truncated,
+        "pdf_release_notes": release_notes,
+        "origin_url": origin_url,
+        "artifact_path": artifact_path,
+        "sha256": sha256_hex,
+        "source_kind": "gated_pdf",
+        "error": None if not truncated else "truncated_at_12mb",
+    }
+
+
+def _should_trigger_spa_fallback(
+    url: str,
+    http_status: int | None,
+    html_bytes: bytes,
+    visible_text: str,
+) -> bool:
+    """Trigger Playwright fallback ONLY on dedicated developer portals with thin JS shells."""
+    if http_status != 200:
+        return False
+    host = (urlparse(url).hostname or "").lower()
+    if not DEDICATED_DEV_PORTAL_HOST_RE.match(host):
+        return False
+    if len(visible_text) < 1500:
+        return True
+    raw_html_head = html_bytes[:30000].decode("utf-8", errors="ignore")
+    if SPA_ROOT_MARKER_RE.search(raw_html_head):
+        links = _extract_same_host_catalog_links(url, html_bytes, max_links=3)
+        if not links:
+            return True
+    return False
+
+
+async def _fetch_with_playwright_spa_fallback(
+    url: str,
+    payer_id: str,
+    payer_raw_dir: Path,
+    *,
+    timeout_ms: int = 18000,
+) -> dict[str, Any]:
+    """Conditionally render a thin developer-portal SPA via Playwright, capturing DOM and catalog XHR JSON."""
+    if not is_safe_public_http_url(url, allow_http=False):
+        return {"ok": False, "url": url, "error": "Blocked unsafe URL for SPA fallback"}
+    try:
+        from playwright.async_api import async_playwright
+    except ImportError:
+        return {"ok": False, "url": url, "error": "playwright not installed"}
+
+    t0 = time.monotonic()
+    xhr_catalog_payloads: list[dict[str, Any]] = []
+    rendered_html = ""
+    final_url = url
+    try:
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(headless=True)
+            context = await browser.new_context(user_agent=USER_AGENT, ignore_https_errors=False)
+            page = await context.new_page()
+
+            async def _on_response(resp: Any) -> None:
+                try:
+                    ctype = (resp.headers or {}).get("content-type", "")
+                    if "application/json" not in ctype.lower():
+                        return
+                    r_url = str(resp.url)
+                    if not is_safe_public_http_url(r_url, allow_http=False):
+                        return
+                    if resp.status != 200:
+                        return
+                    body = await resp.body()
+                    if len(body) > 2 * 1024 * 1024:
+                        return
+                    parsed_json = json.loads(body.decode("utf-8", errors="ignore"))
+                    raw_str = json.dumps(parsed_json)
+                    if re.search(r"(?:prior\s*auth|cms[- ]?0057|fhir|crd|dtr|pas|api[-_ ]?name|endpoints?)", raw_str, re.I):
+                        xhr_catalog_payloads.append({"url": r_url, "payload_chars": len(raw_str), "snippet": raw_str[:8000]})
+                except Exception:
+                    return
+
+            page.on("response", _on_response)
+            await page.goto(url, wait_until="networkidle", timeout=timeout_ms)
+            # Brief settle for client-rendered tiles
+            await page.wait_for_timeout(1200)
+            final_url = page.url
+            rendered_html = await page.content()
+            await browser.close()
+    except Exception as exc:
+        return {
+            "ok": False,
+            "url": url,
+            "latency_ms": int((time.monotonic() - t0) * 1000),
+            "error": f"{type(exc).__name__}: {str(exc)[:180]}",
+        }
+
+    latency_ms = int((time.monotonic() - t0) * 1000)
+    html_bytes = rendered_html.encode("utf-8", errors="replace")
+    title, visible_text = _extract_visible_text(html_bytes)
+
+    payer_raw_dir.mkdir(parents=True, exist_ok=True)
+    snap_slug = _slugify_url_for_artifact(url).replace(".html", "_spa_rendered.html")
+    snap_meta = write_artifact_with_meta(
+        payer_raw_dir / snap_slug,
+        html_bytes,
+        source_url=final_url,
+        http_status=200,
+        latency_ms=latency_ms,
+        content_type="text/html; charset=utf-8",
+        notes=f"Playwright SPA-rendered snapshot for {payer_id}",
+    )
+
+    xhr_artifact_path: str | None = None
+    if xhr_catalog_payloads:
+        xhr_slug = _slugify_url_for_artifact(url).replace(".html", "_spa_xhr.json")
+        xhr_bytes = json.dumps(xhr_catalog_payloads, indent=2).encode("utf-8")
+        xhr_meta = write_artifact_with_meta(
+            payer_raw_dir / xhr_slug,
+            xhr_bytes,
+            source_url=final_url,
+            http_status=200,
+            latency_ms=latency_ms,
+            content_type="application/json",
+            notes=f"Playwright captured JSON catalog XHR payloads for {payer_id}",
+        )
+        xhr_artifact_path = xhr_meta.artifact_path
+
+    return {
+        "ok": True,
+        "url": url,
+        "final_url": final_url,
+        "latency_ms": latency_ms,
+        "page_title": title,
+        "html_bytes": html_bytes,
+        "visible_text": visible_text,
+        "visible_text_chars": len(visible_text),
+        "artifact_path": snap_meta.artifact_path,
+        "sha256": snap_meta.sha256,
+        "xhr_catalog_count": len(xhr_catalog_payloads),
+        "xhr_artifact_path": xhr_artifact_path,
+        "xhr_combined_text": " ".join(p["snippet"] for p in xhr_catalog_payloads),
+    }
+
+
 def deterministic_prescreen(text: str) -> dict[str, Any]:
     """Run deterministic regex scan over visible portal text and capture snippet evidence."""
     hits: dict[str, list[str]] = {}
@@ -178,7 +719,8 @@ def deterministic_prescreen(text: str) -> dict[str, Any]:
 
 def _slugify_url_for_artifact(url: str) -> str:
     parsed = urlparse(url)
-    raw = f"{parsed.netloc}{parsed.path}".strip("/").lower()
+    q_part = f"_{parsed.query}" if parsed.query else ""
+    raw = f"{parsed.netloc}{parsed.path}{q_part}".strip("/").lower()
     slug = re.sub(r"[^a-z0-9]+", "_", raw).strip("_")
     digest = sha256_bytes(url.encode("utf-8"))[:10]
     return f"{slug[:80]}_{digest}.html"
@@ -259,29 +801,66 @@ async def discover_sitemap_spec_urls(
 
 
 def extract_deep_spec_signals(pages: list[dict[str, Any]]) -> dict[str, Any]:
-    """Deterministically synthesize Da Vinci ePA workflow signals and architectural caveats from archived pages."""
+    """Deterministically synthesize Da Vinci ePA workflow signals with DOM section scoping & caveats."""
     hits: dict[str, list[dict[str, str]]] = {k: [] for k in DEEP_SPEC_PATTERNS}
+    workflow_keys = ("crd_cds_hooks", "dtr_questionnaire", "pas_submit", "pas_inquire", "pas_subscription_push", "cdex_attachment")
+    workflow_envs: dict[str, set[str]] = {k: set() for k in workflow_keys}
+    pdf_release_summaries: list[dict[str, Any]] = []
+
     for page in pages:
         if page.get("http_status") != 200:
             continue
-        text = page.get("visible_text") or ""
         url = page.get("url") or ""
         title = page.get("page_title") or ""
-        # Check for X12 278 + 217 specifically on the same page
-        for key, rx in DEEP_SPEC_PATTERNS.items():
-            m = rx.search(text)
-            if m:
+        sections = page.get("sections") or []
+        if not sections:
+            raw_text = page.get("visible_text") or ""
+            sections = [{"heading": title, "text": raw_text, "is_drug_formulary": False}] if raw_text else []
+
+        if page.get("pdf_release_notes"):
+            pdf_release_summaries.append(page["pdf_release_notes"])
+            for wf_k, envs in (page["pdf_release_notes"].get("workflow_environments") or {}).items():
+                mapped_k = {
+                    "crd": "crd_cds_hooks",
+                    "dtr": "dtr_questionnaire",
+                    "pas_submit": "pas_submit",
+                    "pas_inquire": "pas_inquire",
+                    "pas_subscription_push": "pas_subscription_push",
+                    "cdex_submit_attachment": "cdex_attachment",
+                }.get(wf_k)
+                if mapped_k:
+                    workflow_envs[mapped_k].update(envs)
+
+        for sec in sections:
+            sec_text = sec.get("text") or ""
+            sec_heading = sec.get("heading") or ""
+            is_formulary = bool(sec.get("is_drug_formulary"))
+            for key, rx in DEEP_SPEC_PATTERNS.items():
+                # Step 2: Ignore PA/workflow hits inside isolated Drug Formulary cards
+                if is_formulary and key in workflow_keys:
+                    continue
+                m = rx.search(sec_text)
+                if not m:
+                    continue
                 start = max(0, m.start() - 60)
-                end = min(len(text), m.end() + 100)
-                snippet = text[start:end].strip()
-                # False-positive guardrail: ignore workflow hits solely inside "Coming soon" prose without a concrete endpoint
+                end = min(len(sec_text), m.end() + 100)
+                snippet = sec_text[start:end].strip()
+                # Evaluate "Coming soon" strictly inside the scoped block
                 if key in ("crd_cds_hooks", "dtr_questionnaire", "pas_submit", "pas_inquire", "pas_subscription_push"):
                     if COMING_SOON_PROXIMITY_RE.search(snippet) and not CONCRETE_ENDPOINT_RE.search(snippet):
-                        continue
+                        # Only skip if the block doesn't also declare production/sandbox concrete endpoints
+                        if not (PRODUCTION_PROXIMITY_RE.search(sec_text[:300]) and CONCRETE_ENDPOINT_RE.search(sec_text)):
+                            continue
+                if key in workflow_keys:
+                    if PRODUCTION_PROXIMITY_RE.search(snippet):
+                        workflow_envs[key].add("production")
+                    if SANDBOX_PROXIMITY_RE.search(snippet):
+                        workflow_envs[key].add("sandbox")
                 hits[key].append(
                     {
                         "url": url,
                         "title": title,
+                        "section_heading": sec_heading,
                         "snippet": snippet,
                     }
                 )
@@ -311,6 +890,7 @@ def extract_deep_spec_signals(pages: list[dict[str, Any]]) -> dict[str, Any]:
         caveats.append("x12_wrapper_ambiguity")
     if has_non_standard_path:
         caveats.append("non_standard_payload_or_path")
+        caveats.append("custom_rest_fhir_path")
     if has_pas_inquire and not has_pas_subscription_push:
         caveats.append("polling_only_no_subscription_push")
 
@@ -324,6 +904,15 @@ def extract_deep_spec_signals(pages: list[dict[str, Any]]) -> dict[str, Any]:
             "cdex_submit_attachment": has_cdex,
             "athenaone_fhir_pa": has_athenaone_pa,
         },
+        "workflow_environments": {
+            "crd": sorted(workflow_envs["crd_cds_hooks"]),
+            "dtr": sorted(workflow_envs["dtr_questionnaire"]),
+            "pas_submit": sorted(workflow_envs["pas_submit"]),
+            "pas_inquire": sorted(workflow_envs["pas_inquire"]),
+            "pas_subscription_push": sorted(workflow_envs["pas_subscription_push"]),
+            "cdex_submit_attachment": sorted(workflow_envs["cdex_attachment"]),
+        },
+        "pdf_release_summaries": pdf_release_summaries,
         "caveats": caveats,
         "evidence": {k: v[:2] for k, v in hits.items() if v},
     }
@@ -335,9 +924,11 @@ async def audit_secondary_spec_sources(
     secondary_domains: list[str],
     known_spec_urls: list[str],
     *,
-    max_fetch_urls: int = 20,
+    max_fetch_urls: int = 24,
+    max_catalog_links_per_hop: int = 10,
+    max_pdfs: int = 5,
 ) -> dict[str, Any]:
-    """Discover and archive secondary/parent portal Da Vinci ePA specs with SHA-256 provenance."""
+    """Discover and archive secondary/parent portal Da Vinci ePA specs with 1-hop catalog crawl, PDFs & SPA fallback."""
     sitemap_urls_all: list[str] = []
     sitemap_records: list[dict[str, Any]] = []
 
@@ -348,18 +939,36 @@ async def audit_secondary_spec_sources(
             if u not in sitemap_urls_all:
                 sitemap_urls_all.append(u)
 
-    # Prioritize explicit known_spec_urls first, then sitemap-discovered reference/guide URLs
-    ordered_urls: list[str] = []
-    for u in list(known_spec_urls) + sitemap_urls_all:
-        if u and u not in ordered_urls and is_safe_public_http_url(u, allow_http=False):
-            ordered_urls.append(u)
-    targets = ordered_urls[:max_fetch_urls]
+    # Queue of (url, source_kind, hop_depth)
+    seen_urls: set[str] = set()
+    queue: list[tuple[str, str, int]] = []
+    for u in list(known_spec_urls):
+        if u and u not in seen_urls and is_safe_public_http_url(u, allow_http=False):
+            seen_urls.add(u)
+            queue.append((u, "known_spec_url", 0))
+    for u in sitemap_urls_all:
+        if u and u not in seen_urls and is_safe_public_http_url(u, allow_http=False):
+            seen_urls.add(u)
+            queue.append((u, "sitemap_discovered", 0))
 
     payer_raw_dir = RAW_PORTALS_DIR / payer_id
     payer_raw_dir.mkdir(parents=True, exist_ok=True)
 
     archived_pages: list[dict[str, Any]] = []
-    for u in targets:
+    pdf_candidates: list[dict[str, str]] = []
+    seen_pdfs: set[str] = set()
+    catalog_hops_added = 0
+    spa_fallback_count = 0
+
+    while queue and len(archived_pages) < max_fetch_urls:
+        u, source_kind, depth = queue.pop(0)
+        if urlparse(u).path.lower().endswith(".pdf"):
+            if u not in seen_pdfs and _is_gated_pdf_candidate(u, Path(urlparse(u).path).name):
+                seen_pdfs.add(u)
+                pdf_candidates.append(
+                    {"url": u, "anchor_text": Path(urlparse(u).path).name, "origin_url": source_kind}
+                )
+            continue
         res = await fetch_public_url_async(
             client,
             u,
@@ -368,53 +977,116 @@ async def audit_secondary_spec_sources(
         )
         body = res.get("body") or b""
         status = res.get("status")
+        final_url = str(res.get("url") or u)
         title, text = _extract_visible_text(body) if body else ("", "")
+        sections = _extract_dom_sections(body) if body and status == 200 else []
         artifact_path: str | None = None
         sha256_hex: str | None = None
+        used_spa = False
+        xhr_count = 0
+
         if res.get("ok") and body:
             fname = _slugify_url_for_artifact(u)
             dest = payer_raw_dir / fname
             meta = write_artifact_with_meta(
                 dest,
                 body,
-                source_url=str(res.get("url") or u),
+                source_url=final_url,
                 http_status=status,
                 latency_ms=int(res.get("latency_ms") or 0),
                 content_type=res.get("content_type") or "text/html",
-                notes=f"Secondary portal Da Vinci ePA spec archive for {payer_id}",
+                notes=f"Secondary portal Da Vinci ePA spec archive for {payer_id} ({source_kind})",
             )
             artifact_path = meta.artifact_path
             sha256_hex = meta.sha256
+
+        # Step 5: Conditional Playwright SPA fallback on thin JS developer portals
+        if status == 200 and _should_trigger_spa_fallback(final_url, status, body, text):
+            spa_res = await _fetch_with_playwright_spa_fallback(final_url, payer_id, payer_raw_dir)
+            if spa_res.get("ok"):
+                used_spa = True
+                spa_fallback_count += 1
+                body = spa_res["html_bytes"]
+                title = spa_res["page_title"] or title
+                text = (spa_res["visible_text"] + " " + spa_res.get("xhr_combined_text", "")).strip()
+                sections = _extract_dom_sections(body)
+                xhr_count = int(spa_res.get("xhr_catalog_count") or 0)
+                artifact_path = spa_res["artifact_path"]
+                sha256_hex = spa_res["sha256"]
+
+        # Step 3: 1-hop (up to 2-hop) same-host catalog following preserving query strings
+        if status == 200 and body and depth < 2 and catalog_hops_added < max_catalog_links_per_hop:
+            discovered = _extract_same_host_catalog_links(
+                final_url,
+                body,
+                max_links=max_catalog_links_per_hop - catalog_hops_added,
+            )
+            for link_u in discovered:
+                if link_u not in seen_urls and catalog_hops_added < max_catalog_links_per_hop:
+                    seen_urls.add(link_u)
+                    queue.append((link_u, "catalog_hop", depth + 1))
+                    catalog_hops_added += 1
+
+        # Step 4: Collect gated developer-PDF candidates from verified origin pages
+        if status == 200 and body and len(pdf_candidates) < max_pdfs:
+            for pdf_info in _extract_gated_pdf_links(final_url, body, max_pdfs=max_pdfs - len(pdf_candidates)):
+                if pdf_info["url"] not in seen_pdfs:
+                    seen_pdfs.add(pdf_info["url"])
+                    pdf_candidates.append(pdf_info)
+
         archived_pages.append(
             {
                 "url": u,
-                "final_url": str(res.get("url") or u),
+                "final_url": final_url,
                 "http_status": status,
                 "page_title": title,
                 "visible_text_chars": len(text),
                 "visible_text": text,
+                "sections": sections,
+                "spa_fallback_used": used_spa,
+                "xhr_catalog_count": xhr_count,
                 "artifact_path": artifact_path,
                 "sha256": sha256_hex,
-                "source_kind": "known_spec_url" if u in known_spec_urls else "sitemap_discovered",
+                "source_kind": source_kind,
+                "hop_depth": depth,
                 "error": res.get("error"),
             }
         )
 
-    signals = extract_deep_spec_signals(archived_pages)
+    # Fetch and extract gated developer PDFs (up to max_pdfs)
+    pdf_pages: list[dict[str, Any]] = []
+    for pdf_info in pdf_candidates[:max_pdfs]:
+        pdf_rec = await _fetch_and_extract_pdf(
+            client,
+            payer_id,
+            pdf_info["url"],
+            pdf_info["anchor_text"],
+            pdf_info["origin_url"],
+            payer_raw_dir,
+        )
+        pdf_pages.append(pdf_rec)
 
-    # Strip raw visible_text before persisting into portal_audit_report.json
+    all_pages_for_signals = archived_pages + pdf_pages
+    signals = extract_deep_spec_signals(all_pages_for_signals)
+
+    # Strip raw visible_text and sections before persisting into portal_audit_report.json
     compact_pages = [
-        {k: v for k, v in p.items() if k != "visible_text"}
-        for p in archived_pages
+        {k: v for k, v in p.items() if k not in ("visible_text", "sections")}
+        for p in all_pages_for_signals
     ]
 
     return {
         "secondary_spec_domains": list(secondary_domains),
         "sitemap_fetches": sitemap_records,
         "sitemap_matched_url_count": len(sitemap_urls_all),
+        "catalog_hops_discovered": catalog_hops_added,
+        "pdfs_fetched_count": len(pdf_pages),
+        "spa_fallback_count": spa_fallback_count,
         "fetched_page_count": len(compact_pages),
-        "http_200_page_count": sum(1 for p in compact_pages if p["http_status"] == 200),
+        "http_200_page_count": sum(1 for p in compact_pages if p.get("http_status") == 200),
         "workflows_detected": signals["workflows_detected"],
+        "workflow_environments": signals["workflow_environments"],
+        "pdf_release_summaries": signals["pdf_release_summaries"],
         "caveats": signals["caveats"],
         "evidence": signals["evidence"],
         "archived_pages": compact_pages,

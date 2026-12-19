@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="Interoperability, interop, Patient Access API, Developer Portal, CMS, Provider Directory, Payer to Payer">
+    <meta name="description" content="Developer Portal for Patient Access API to support Interoperability">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="/css/main.css">
+    <title>Blue KC Interoperability Developer Portal</title>
+    </style>
+</head>
+
+<body>
+    <header>
+        <div><img src="/images/Logo-BlueKC.svg" alt="Blue KC"></div>
+        <h1>Blue KC Patient Access API Developer Guide</h1>
+    </header>
+    <div class="mat-tab-label-container">
+        <div class="mat-tab-label">
+            <a class="none" href="/">INTEROPERABILITY</a>
+        </div>
+        <div class="mat-tab-label mat-tab-label-focus">
+            <a class="none" href="./patient_access_api.html">PATIENT ACCESS</a>
+        </div>
+        <div class="mat-tab-label">
+            <a class="none" href="./provider_directory_api.html">PROVIDER DIRECTORY</a>
+        </div>
+        <div class="mat-tab-label">
+            <a class="none" href="./payer_to_payer.html">PAYER TO PAYER</a>
+        </div>
+    </div>
+
+    <h2>Overview</h2>
+    <p>The Patient Access API provides 3rd party applications with the ability to retrieve various member information from Blue KC, upon granted
+        consent via the member. 3rd Parties can access our Patient Access API once they have completed the onboarding process, successfully connect
+        with our Sandbox for data, then progressing to the production stage.
+    </p>
+
+    <h2>Patient Access API Endpoints</h2>
+    <ul>
+        <li>AllergyIntolerance</li>
+        <li>Coverage</li>
+        <li>DiagnosticReport</li>
+        <li>ExplanationOfBenefits</li>
+        <li>Immunization</li>
+        <li>List</li>
+        <li>MedicationKnowledge</li>
+        <li>Observation</li>
+        <li>Organization</li>
+        <li>Practitioner</li>
+        <li>Patient</li>
+    </ul>
+
+    <h2>Technical Overview</h2>
+    <p>The Patient Access API is required to be protected by the OpenID Connect flow of the OAuth 2.0 specification. This makes it harder for
+        developers to access and test the API as they must present in the HEADER of the HTTP GET request the JWT.
+        Prior to performing any development to access the Patient Access API the developer needs several things to help set up the project.
+    </p>
+    <ol>
+        <li>Application Registration key/secret</li>
+        <li>URL to initiate the authorization workflow (which includes the user authentication step)
+        </li>
+        <li>A list of return URLs that the identity provider will accept (which one is desired is
+            passed in as part of the URL to start the flow to perform OIDC authorization)</li>
+    </ol>
+
+    <h3>Sandbox Access</h3>
+    <p>Sandbox access is provided initially upon request and allows a developer to get started quickly. Sandbox access includes a member account with
+        a specific set of data that can be validated against and provides complete functionality.
+        Initial sandbox access includes an application key (unique GUID) and a return URL that can be localhost on any port.
+    </p>
+    <a href="./pa_quickstart.html">Sandbox quick start</a>
+
+    <h3>Production Access</h3>
+    <p>Production access is requested after validating that access to the Patient Access API Sandbox environment is set and functioning well. Once set
+        up and ready to move to production, contact the Blue KC representative who provided your development/sandbox access flow. A new URL containing
+        the production authorization flow will be provided. Once those elements are provided and incorporated into the app the app should be fully
+        capable of querying production data.
+    </p>
+
+
+    <h2>Additional Resources</h2>
+    <h4>Blue KC Documents</h4>
+    <p><a rel="noopener noreferrer" href="https://data.bluekc.com/ihubfhirdragon/api/v1/FHIR/R4/metadata">Capabilities Statement</a></p>
+    <h4>Interoperability Resource Documents</h4>
+    <p><a rel="noopener noreferrer" href="https://www.hl7.org/fhir/resourcelist.html">HL7 FHIR Resource List</a></p>
+    <p><a rel="noopener noreferrer" href="http://build.fhir.org/ig/HL7/carin-bb/toc.html">CARIN Implementation Guide</a></p>
+
+
+    <!-- <h3>Sandbox Access</h3>
+                <p>Sandbox access is provided initially upon request and allows a developer to get started quickly. Sandbox access includes a user account with a specific set of data that can be validated against and provides complete functionality.</p>
+                <p>Initial sandbox access includes a application key (unique GUID) and a return URL that can be localhost on any port. </p>
+            <h3>Production Access</h3>
+                <p>Production access is requested after validating that access to the Patient Access API is functioning well.
+                    There is no form for this and should be requested by responding to the original email sent in response to the request for sandbox access.
+                    A new app GUID will be issued and a new authorization flow URI. The return URL for production must also be provided. 
+                    Once those elements are provided and incorporated into the app the app should be fully capable of querying production data.</p>
+        <h2>Quick Start Guide</h2>
+            <ul>
+                <li>Request <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=OKTxazrvWkeeUW_255rzBeM1f6c-5-RAtCw2EbsiMKJUQTBPVllFUUk2MFVSSFVOTjZPREtHVlBHUi4u">sandbox access</a></li>
+                <li>After getting your sandbox account follow this <a href="/pa_quickstart.html">quick start guide</a></li>
+            </ul>
+        <h2>OpenID Connect Configuration Parameters</h2>
+            <p>The interoperability rules for the patient access API require that your application use an OAuth2.0 flow called OpendID Connect (OIDC).</p>
+            <a href="/pa_oidc.html">OIDC Configuration</a>
+        <h2>Endpoints</h2>
+            <ul>
+                <li>AllergyIntolerance</li>
+                <li>Coverage</li>
+                <li>DiagnosticReport</li>
+                <li>ExplanationOfBenefits</li>
+                <li>Immunization</li>
+                <li>List</li>
+                <li>MedicationKnowledge</li>
+                <li>Observation</li>
+                <li>Organization</li>
+                <li>Practitioner</li>
+                <li>Patient</li>
+            </ul>
+            <p> All endpoints are protected by 3 access layer checks. The first is the JWT. A 401 will returned if the JWT invalid or the JWT check fails. The claims on the JWT are also 
+                controlled for endpoints that are specific to members and will be validated for searches using the member key and for specific resources the patient will be 
+                allowed on the JWT, otherwise a 403 will return. Some are non-specific to a member (e.g. List, MedicationKnowledge, Organization, Practitioner) and can be called as long as a valid JWT is available. 
+                The second level of protection is the HIPAA/Part 2 consent. Members may revoke this consent at any time and this will terminate access and cause a 401 to be returned.
+                The final layer of control is a Confidentail Communication which stops all outbound data on a member through all avenues and will cause a 403.
+            </p>
+        <h2>Examples</h2>
+            <p><a href="/pa_formulary.html">Formulary</a> guide.</p>
+            <p><a href="/pa_eob.html">ExplanationOfBenefit</a> guide.</p>
+        <h2>Additional Documentation</h2>
+            <p>Swagger documentation</p>
+            <p><a rel="noopener noreferrer" href="https://data.bluekc.com/api/v1/fhir/swagger/index.html">Swagger</a></p>
+            <p>Capabilities Statement</p>
+            <p><a  rel="noopener noreferrer" href="https://data.bluekc.com/ihubfhirdragon/api/v1/FHIR/R4/metadata">Capabilities</a></p> -->
+
+    <h2>Getting Additional Help</h2>
+    <p>Please respond to the email that was used to send your credentials and application id for sandbox access.</p>
+    <footer>
+        <ul>
+            <li class="one"><a href="/tos.html" title="Terms of Service" target="_blank">Terms
+                    of
+                    Service</a></li>
+            <li class="two"><a rel="noopener noreferrer" href="http://www.bluekc.com/consumer/privacy-security.html" title="Privacy &amp; Security"
+                    target="_blank">Privacy &amp;
+                    Security</a>
+            </li>
+        </ul>
+        <img src="/images/Logo-BlueKC.svg" alt="Blue KC">
+        <div class="clear"></div>
+        <p class="copyright">An independent licensee of the Blue Cross and Blue Shield Association </p>
+        <p class="copyright">© 2020 Blue Cross and Blue Shield of Kansas City. All rights reserved. </p>
+    </footer>
+</body>
+
+</html>

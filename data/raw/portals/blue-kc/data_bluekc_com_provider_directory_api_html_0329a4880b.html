@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="keywords" content="Interoperability, interop, Patient Access API, Developer Portal, CMS, Provider Directory, Payer to Payer">
+        <meta name="description" content="Developer Portal for Patient Access API to support Interoperability">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" type="image/png" href="data:image/png;base64,">
+        <link rel="icon" type="image/x-icon" href="favicon.ico">
+        <link rel="stylesheet" href="/css/main.css">
+        <title>Blue KC Interoperability Developer Portal</title>
+    </head>
+    <body>
+        <header>
+            <div><img src="/images/Logo-BlueKC.svg" alt="Blue KC"></div>
+            <h1>Blue KC Provider Directory API Guide</h1>
+          </header>
+          <div class="mat-tab-label-container">
+            <div class="mat-tab-label">
+                <a class="none" href="/">INTEROPERABILITY</a>
+            </div><div class="mat-tab-label">
+                <a class="none" href="/patient_access_api.html">PATIENT ACCESS</a>
+            </div><div class="mat-tab-label mat-tab-label-focus">
+                <a class="none" href="/provider_directory_api.html">PROVIDER DIRECTORY</a>
+            </div><div class="mat-tab-label">
+                <a class="none" href="/payer_to_payer.html">PAYER TO PAYER</a>
+            </div>
+          </div>
+        <h2>Overview</h2>
+            <p>The provider directory is an open access API that does not require a user authentication to use.</p>
+            <p>This documentation presumes that the developer is familiar with the <a href="https://build.fhir.org/ig/HL7/davinci-pdex-plan-net/index.html">implementation guide</a> for provider directory works as the process for extracting useful information is not intuitive.</p>
+            <p>In the insurance world providers sign contracts to participate in certain networks. These networks are then assigned to insurance policies that are sold to customers. To find the providers that will accept a given insurance policy requires traversing multiple FHIR elements.</p>
+            <p>The insurance plan to provider relations is as follows: Insurance Plan -&gt; Network (represented by FHIR Organization resource) -&gt; PractionerRole -&gt; Practioner </p>
+        <h2>Security</h2>
+            <p>The provider directory API has not authentication on it, but usage is tracked and logged per IP address and normal rate limits and 
+                other protections to BlueKC systems applies. Application access to the Patient Access API may be terminated for violations of the Terms of Service 
+                of the Provider Directory API. 
+            </p>
+            
+        <h2>Endpoint Examples</h2>
+            <p>
+                <ul>
+                    <li><a href="/pd_example_find_practitioner.html">Practitioner</a></li>
+                    <li><a href="/pd_example_find_practitioner_role.html">PractitionerRole</a></li>
+                    <li><a href="/pd_example_find_organization.html">Organization</a></li>
+                </ul>
+            </p>
+        <h3>Additional Examples, Search Parameters, and Information</h3>
+            <p>Swagger documentation for specific parameters and search capabilities and for pagination of search results is available</p>
+            <p><a  rel="noopener noreferrer" href="https://bluekc.sapphirethreesixtyfive.com/fhir/api-docs/index.html">Swagger Documentation</a></p>
+            <p>The capabilities statment can be found here as well.</p>
+            <p><a  rel="noopener noreferrer" href="https://data.bluekc.com/api/provider-directory/metadata">Capabilities Statement</a></p>
+        <footer>
+            <ul>
+                <li class="one"><a href="/tos.html" title="Terms of Service" target="_blank">Terms of Service</a></li>
+                <li class="two"><a rel="noopener noreferrer" href="http://www.bluekc.com/consumer/privacy-security.html" title="Privacy &amp; Security" target="_blank">Privacy &amp; Security</a></li>
+            </ul>
+            <img src="/images/Logo-BlueKC.svg" alt="Blue KC">
+            <div class="clear"></div>
+            <p class="copyright">An independent licensee of the Blue Cross and Blue Shield Association</p>
+            <p class="copyright">© 2020 Blue Cross and Blue Shield of Kansas City. All rights reserved.</p>
+        </footer>
+    </body>
+</html>
