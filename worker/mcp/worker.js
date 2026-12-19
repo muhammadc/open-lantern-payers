@@ -7,6 +7,7 @@ const DATASET_URL = "https://payerlantern.org/data/dataset.json";
 const LLMS_URL = "https://payerlantern.org/llms.txt";
 const LLMS_FULL_URL = "https://payerlantern.org/llms-full.txt";
 const PROTOCOL_VERSION = "2025-03-26";
+const SUPPORTED_PROTOCOL_VERSIONS = ["2026-07-28", "2025-03-26"];
 
 const SERVER_INFO = {
   name: "open-lantern-payers-mcp",
@@ -93,7 +94,8 @@ function corsHeaders() {
   return {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id",
+    "Access-Control-Allow-Headers":
+      "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, Mcp-Name",
     "Access-Control-Max-Age": "86400",
   };
 }
@@ -362,9 +364,23 @@ async function handleRpcMessage(msg) {
   if (method === "notifications/initialized") {
     return null;
   }
-  if (method === "initialize") {
+  if (method === "server/discover") {
     return rpcResult(id, {
-      protocolVersion: PROTOCOL_VERSION,
+      protocolVersions: SUPPORTED_PROTOCOL_VERSIONS,
+      capabilities: {
+        tools: { listChanged: false },
+        resources: { subscribe: false, listChanged: false },
+      },
+      serverInfo: SERVER_INFO,
+    });
+  }
+  if (method === "initialize") {
+    const requestedVersion = String(params?.protocolVersion || "");
+    const negotiatedVersion = SUPPORTED_PROTOCOL_VERSIONS.includes(requestedVersion)
+      ? requestedVersion
+      : PROTOCOL_VERSION;
+    return rpcResult(id, {
+      protocolVersion: negotiatedVersion,
       capabilities: {
         tools: { listChanged: false },
         resources: { subscribe: false, listChanged: false },
@@ -436,11 +452,14 @@ export default {
     }
 
     const url = new URL(request.url);
-    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/mcp" || url.pathname === "/health")) {
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+
+    if (request.method === "GET" && (path === "/" || path === "/mcp" || path === "/health")) {
       return jsonResponse({
         ok: true,
         serverInfo: SERVER_INFO,
         protocolVersion: PROTOCOL_VERSION,
+        protocolVersions: SUPPORTED_PROTOCOL_VERSIONS,
         endpoint: "https://payerlantern.org/mcp",
         transport: "streamable-http",
         tools: TOOLS.map((t) => t.name),
@@ -448,7 +467,7 @@ export default {
       });
     }
 
-    if (request.method !== "POST" || (url.pathname !== "/" && url.pathname !== "/mcp")) {
+    if (request.method !== "POST" || (path !== "/" && path !== "/mcp")) {
       return jsonResponse({ ok: false, error: "Method or path not allowed. POST JSON-RPC 2.0 to /mcp." }, 405);
     }
 
