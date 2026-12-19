@@ -86,6 +86,10 @@ class PayerConfig(BaseModel):
     page_size: int = 50
     serves_florida_testbed: bool = False
     access_notes: str = ""
+    secondary_spec_domains: list[str] = Field(default_factory=list)
+    known_spec_urls: list[str] = Field(default_factory=list)
+    catalog_root_url: str | None = None
+    regulated_lobs: list[str] = Field(default_factory=list)
 
 
 class NormalizedAddress(BaseModel):

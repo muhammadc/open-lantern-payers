@@ -816,10 +816,13 @@
       const rowsSvg = workflows
         .map((wf, idx) => {
           const y = wfStartY + idx * rowH;
-          const docs = payers.filter((p) => ((p.epa_depth || {}).workflows || {})[wf.key] === "documented_ig");
+          const docs = payers.filter((p) => {
+            const s = ((p.epa_depth || {}).workflows || {})[wf.key];
+            return s === "documented_ig" || s === "documented_auth_gated";
+          });
           const prev = payers.filter((p) => {
             const s = ((p.epa_depth || {}).workflows || {})[wf.key];
-            return s === "preview_hub" || s === "coming_soon" || s === "partial_deferred";
+            return s === "inquire_only" || s === "preview_hub" || s === "coming_soon" || s === "partial_deferred";
           });
           const undisc = total - docs.length - prev.length;
 
@@ -1091,6 +1094,8 @@
   function wfBadge(status) {
     const map = {
       documented_ig: ["Docs Pub.", "wf-doc", "Explicitly documented in public developer portal (registration required for tokens)"],
+      documented_auth_gated: ["Auth-Gated Docs", "wf-doc", "Official specs verified on parent/clearinghouse portal; gateway requires OAuth2 Bearer token before /metadata"],
+      inquire_only: ["Polling Only", "wf-preview", "$inquire / Case Search polling documented; FHIR Subscription push notifications absent"],
       preview_hub: ["Preview", "wf-preview", "Preview / FHIR Hub documented; production plan/CPT scope undisclosed"],
       coming_soon: ["Coming Soon", "wf-preview", "Listed as Coming Soon on public developer portal"],
       partial_deferred: ["Deferred", "wf-partial", "Explicitly deferred or partial in public developer portal"],
@@ -1121,16 +1126,16 @@
   function epaReadinessScore(wf) {
     const w = wf || {};
     const vals = [w.crd, w.dtr, w.pas_submit, w.pas_updates_push];
-    const docsCount = vals.filter((s) => s === "documented_ig").length;
-    const previewCount = vals.filter((s) => s === "preview_hub" || s === "coming_soon" || s === "partial_deferred").length;
+    const docsCount = vals.filter((s) => s === "documented_ig" || s === "documented_auth_gated").length;
+    const previewCount = vals.filter((s) => s === "inquire_only" || s === "preview_hub" || s === "coming_soon" || s === "partial_deferred").length;
     return docsCount * 10 + previewCount;
   }
 
   function wfMiniStrip(wf) {
     const w = wf || {};
     const vals = [w.crd, w.dtr, w.pas_submit, w.pas_updates_push];
-    const docsCount = vals.filter((s) => s === "documented_ig").length;
-    const previewCount = vals.filter((s) => s === "preview_hub" || s === "coming_soon" || s === "partial_deferred").length;
+    const docsCount = vals.filter((s) => s === "documented_ig" || s === "documented_auth_gated").length;
+    const previewCount = vals.filter((s) => s === "inquire_only" || s === "preview_hub" || s === "coming_soon" || s === "partial_deferred").length;
 
     let level = 0;
     let cls = "is-empty";
@@ -1160,6 +1165,10 @@
     const fmtOne = (s) =>
       s === "documented_ig"
         ? "Docs Pub."
+        : s === "documented_auth_gated"
+        ? "Published (Auth-Gated)"
+        : s === "inquire_only"
+        ? "Polling Only ($inquire)"
         : s === "preview_hub"
         ? "Preview"
         : s === "coming_soon"
@@ -1273,17 +1282,22 @@
     const epaTier = epaDepth ? epaDepth.disclosure_tier : null;
     const wf = (epaDepth && epaDepth.workflows) || {};
     const wfKeys = w.epa_workflow_keys || ["crd", "dtr", "pas_submit", "pas_updates_push"];
-    const docCount = wfKeys.filter((k) => wf[k] === "documented_ig").length;
+    const docCount = wfKeys.filter((k) => wf[k] === "documented_ig" || wf[k] === "documented_auth_gated").length;
+    const hasAuthGated = wfKeys.some((k) => wf[k] === "documented_auth_gated");
     const hasPreviewHub = wfKeys.some((k) => wf[k] === "preview_hub");
     let pts1 = 0;
     let reason1 = "No public CRD / DTR / PAS specs found on developer portal.";
     if (epaTier === "fhir_documented" || docCount > 0) {
       const cappedDocs = String(Math.min(4, Math.max(1, docCount)));
       pts1 = Number((w.epa_specs_by_doc_count && w.epa_specs_by_doc_count[cappedDocs]) || 20);
-      reason1 =
-        docCount >= 4
-          ? "Public developer portal documents all 4 FHIR ePA workflows (CRD, DTR, PAS Submit, PAS Subscription/Inquire)."
-          : `Public developer portal documents ${docCount}/4 FHIR ePA workflows (proportional credit).`;
+      if (hasAuthGated) {
+        reason1 = `Parent/clearinghouse portal documents ${docCount}/4 FHIR ePA workflows behind an OAuth2 auth-gated gateway (commercial/LOB and PAS Subscription caveats apply).`;
+      } else {
+        reason1 =
+          docCount >= 4
+            ? "Public developer portal documents all 4 FHIR ePA workflows (CRD, DTR, PAS Submit, PAS Subscription/Inquire)."
+            : `Public developer portal documents ${docCount}/4 FHIR ePA workflows (proportional credit).`;
+      }
     } else if (epaTier === "preview_documented") {
       pts1 = hasPreviewHub ? w.epa_preview_with_hub : w.epa_preview_basic;
       reason1 = hasPreviewHub
@@ -1589,6 +1603,10 @@
     ehrSignals = [],
     umVendors = [],
     hasCptList = false,
+    secondaryDomain = null,
+    hasAuthGated = false,
+    hasInquireOnly = false,
+    specCaveats = [],
   }) {
     if (!isDeepAudited) {
       return "Listed in the CMS-0057-F regulated directory; public developer portal and FHIR ePA workflows have not been deep-audited.";
@@ -1598,8 +1616,33 @@
     const ehrs = formatShortList(ehrSignals);
     const um = formatShortList(umVendors);
     const count = Math.max(0, Math.min(4, Number(workflowCount) || 0));
+    const caveats = new Set(Array.isArray(specCaveats) ? specCaveats : []);
 
     if (portalTier === "open_specs") {
+      if (hasAuthGated || secondaryDomain) {
+        const portalLoc = secondaryDomain ? ` on ${secondaryDomain} (auth-gated gateway)` : " (auth-gated gateway)";
+        const subNote = hasInquireOnly
+          ? "polling-only $inquire (no push Subscription)"
+          : null;
+        const caveatParts = [];
+        if (subNote) caveatParts.push(subNote);
+        if (caveats.has("commercial_bundle_unscoped_lob")) {
+          caveatParts.push("commercial v1 bundles lack a contract-level regulated LOB matrix");
+        }
+        if (caveats.has("lob_scope_exclusion")) {
+          caveatParts.push("explicit LOB exclusions apply");
+        }
+        if (caveats.has("x12_wrapper_ambiguity")) {
+          caveatParts.push("PAS V1 docs conflict with FHIR Bundle specs over X12 278/217 wrappers");
+        }
+        if (caveats.has("non_standard_payload_or_path")) {
+          caveatParts.push("custom non-Da-Vinci REST paths are used");
+        }
+        if (um) caveatParts.push(`${um} carve-outs apply`);
+        const suffix = caveatParts.length ? `, though ${caveatParts.join(", ")}` : "";
+        return `Verified FHIR ePA specs cover ${count} of 4 Da Vinci workflows${portalLoc}${ehrs ? ` alongside ${ehrs}` : ""}${suffix}.`;
+      }
+
       const lead =
         count === 4
           ? "Open FHIR ePA specs are published for all 4 Da Vinci workflows"
@@ -1644,19 +1687,19 @@
     if (hubs || ehrs) {
       let lead;
       if (hubs && ehrs) {
-        lead = `No open portal specs yet, though ePA routes via ${hubs} and ${ehrs}`;
+        lead = `Bilateral EHR / hub signals are active via ${ehrs} and ${hubs}, while public portal specs remain undisclosed`;
       } else if (hubs) {
         lead = `No open portal specs yet, though ePA activity appears via ${hubs}`;
       } else {
-        lead = `No open portal specs yet, though ${ehrs} signals are active`;
+        lead = `Bilateral EHR Only — ${ehrs} is active, while public developer portal specs remain undisclosed`;
       }
 
       if (um) {
         return `${lead}; ${um} carve-outs may still bypass FHIR workflows.`;
       }
       return hasCptList
-        ? `${lead}; direct developer portal documentation remains undisclosed.`
-        : `${lead}; direct developer docs and machine-readable CPT lists remain undisclosed.`;
+        ? `${lead}.`
+        : `${lead}; machine-readable CPT lists also remain undisclosed.`;
     }
 
     if (um) {
@@ -1753,7 +1796,13 @@
         : tier === "preview_documented"
         ? "preview"
         : "undisclosed";
-    const workflowCount = DA_VINCI_WORKFLOWS.filter((w) => wf[w.key] === "documented_ig").length;
+    const workflowCount = DA_VINCI_WORKFLOWS.filter(
+      (w) => wf[w.key] === "documented_ig" || wf[w.key] === "documented_auth_gated"
+    ).length;
+    const hasAuthGated = DA_VINCI_WORKFLOWS.some((w) => wf[w.key] === "documented_auth_gated");
+    const hasInquireOnly = wf.pas_updates_push === "inquire_only";
+    const secondaryDomain = epa.secondary_spec_domain || null;
+    const specCaveats = Array.isArray(epa.spec_caveats) ? epa.spec_caveats : [];
     const hubNames = extractLivePaHubs(p).map((h) => h.name);
     const ehrSignals = extractEhrSignals(p);
     const umVendors = extractUmVendors(epa);
@@ -1766,6 +1815,10 @@
       ehrSignals,
       umVendors,
       hasCptList,
+      secondaryDomain,
+      hasAuthGated,
+      hasInquireOnly,
+      specCaveats,
     };
   }
 
@@ -2053,7 +2106,9 @@
     // Section 2: Da Vinci FHIR ePA Workflows source pill (strictly portal documentation state)
     const wfSourceLabel =
       verdictInput.portalTier === "open_specs"
-        ? "Public Developer Portal"
+        ? verdictInput.secondaryDomain
+          ? `Parent Portal (${verdictInput.secondaryDomain})`
+          : "Public Developer Portal"
         : verdictInput.portalTier === "preview"
         ? "Portal Preview"
         : "No Public Portal Specs";
@@ -2079,6 +2134,12 @@
       if (st === "documented_ig") {
         pillLabel = "Open Spec ✓";
         pillTone = "tone-ok";
+      } else if (st === "documented_auth_gated") {
+        pillLabel = "Published (Auth-Gated)";
+        pillTone = "tone-ok";
+      } else if (st === "inquire_only") {
+        pillLabel = "Polling Only ($inquire)";
+        pillTone = "tone-warn";
       } else if (st === "preview_hub") {
         pillLabel = "Preview";
         pillTone = "tone-warn";
@@ -2102,13 +2163,21 @@
     // Section 3 Left Card — How to Connect
     const directPortalPill =
       verdictInput.portalTier === "open_specs"
-        ? {
-            label: "Published",
-            tone: "tone-ok",
-            sub: disclosedIgSummary
-              ? `Standalone Da Vinci FHIR docs · ${disclosedIgSummary}`
-              : "Standalone Da Vinci FHIR docs",
-          }
+        ? verdictInput.hasAuthGated || verdictInput.secondaryDomain
+          ? {
+              label: "Auth-Gated",
+              tone: "tone-warn",
+              sub: verdictInput.secondaryDomain
+                ? `Published on ${verdictInput.secondaryDomain} (OAuth2 Bearer required before /metadata)`
+                : "Da Vinci FHIR docs published behind OAuth2 Bearer gateway",
+            }
+          : {
+              label: "Published",
+              tone: "tone-ok",
+              sub: disclosedIgSummary
+                ? `Standalone Da Vinci FHIR docs · ${disclosedIgSummary}`
+                : "Standalone Da Vinci FHIR docs",
+            }
         : verdictInput.portalTier === "preview"
         ? {
             label: "Preview",
@@ -2243,6 +2312,10 @@
           : "Lines of business not disclosed in public ePA docs",
         title: rawLobScope || "Undisclosed in public ePA docs",
       };
+    }
+    const hasFfmQhpLob = mandatedLobs.some((l) => /ffm|qhp/i.test(l));
+    if (hasFfmQhpLob && /QHP excl\./i.test(String(p.enrollment_basis || ""))) {
+      planScopeRow.sub += " · Enrollment count reflects MA + Medicaid MCO; FFM QHP also in CMS-0057-F scope.";
     }
 
     // Bottom Provenance & Action Bar
@@ -2385,6 +2458,17 @@
               </div>
               <span class="dossier-pill ${planScopeRow.tone}">${esc(planScopeRow.label)}</span>
             </div>
+            ${
+              verdictInput.specCaveats && verdictInput.specCaveats.length
+                ? `<div class="dossier-detail-row" title="${esc(epa.spec_caveat_notes || verdictInput.specCaveats.join(", "))}">
+              <div class="dossier-detail-text">
+                <div class="dossier-detail-name">Spec &amp; Gateway Caveats</div>
+                <div class="dossier-detail-sub">${esc(epa.spec_caveat_notes || verdictInput.specCaveats.join(" · "))}</div>
+              </div>
+              <span class="dossier-pill tone-warn">Caveats (${verdictInput.specCaveats.length})</span>
+            </div>`
+                : ""
+            }
           </div>
         </section>
       </div>

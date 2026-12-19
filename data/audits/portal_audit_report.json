@@ -1,10 +1,35 @@
 {
-  "generated_at_utc": "2026-12-14T11:45:52Z",
+  "generated_at_utc": "2026-12-19T04:53:02Z",
   "total_portals": 116,
-  "http_200_count": 96,
-  "epa_keyword_hits": 6,
-  "unchanged_cached_count": 90,
+  "http_200_count": 94,
+  "epa_keyword_hits": 8,
+  "unchanged_cached_count": 71,
   "gemini_invoked_count": 0,
+  "secondary_spec_verified_count": 15,
+  "targeted_payer_filter": [
+    "aetna",
+    "alignment-healthcare",
+    "bcbs-mn",
+    "bcbs-nc",
+    "bcbs-sc",
+    "blue-kc",
+    "blue-shield-ca",
+    "capital-bc",
+    "carefirst",
+    "caresource",
+    "centene",
+    "christus-health-plan",
+    "excellus-bcbs",
+    "florida-blue",
+    "hcsc",
+    "healthpartners",
+    "highmark",
+    "humana",
+    "johns-hopkins-hp",
+    "quartz-health",
+    "uhc-optum",
+    "wellmark-bcbs"
+  ],
   "use_gemini": false,
   "portals": [
     {
@@ -13,18 +38,376 @@
       "developer_portal_url": "https://www.uhc.com/legal/interoperability-apis",
       "final_url": "https://www.uhc.com/legal/interoperability-apis",
       "http_status": 403,
-      "latency_ms": 85,
+      "latency_ms": 553,
       "page_title": "ERROR: The request could not be satisfied",
       "visible_text_chars": 553,
-      "text_sha256": "43a11991a43e0c4925bd52e45160dea42e95cef4b87e4c629df25f80dedfe27b",
+      "text_sha256": "4a9bfda0af56c337d12cf34bc5b9ef475f896dac4b3a46af43a0a8747505bec0",
       "content_changed": true,
-      "cache_status": "fetched_and_scanned",
-      "epa_signal_detected": false,
-      "matched_categories": [],
+      "cache_status": "http_403",
+      "epa_signal_detected": true,
+      "matched_categories": [
+        "cdex",
+        "crd",
+        "dtr",
+        "pas",
+        "secondary_spec_verified"
+      ],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:44Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://developer.optum.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://developer.optum.com/sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 85752,
+            "sha256": "90ab7a47b2a7de352c794fabac25c1c68ae8448778e74c1afd073e5b58b71e17"
+          }
+        ],
+        "sitemap_matched_url_count": 40,
+        "fetched_page_count": 20,
+        "http_200_page_count": 20,
+        "workflows_detected": {
+          "crd": true,
+          "dtr": true,
+          "pas_submit": true,
+          "pas_inquire": true,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": true,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [
+          "auth_gated_gateway",
+          "commercial_bundle_unscoped_lob",
+          "x12_wrapper_ambiguity",
+          "polling_only_no_subscription_push"
+        ],
+        "evidence": {
+          "crd_cds_hooks": [
+            {
+              "url": "https://developer.optum.com/eligibilityandclaims/docs/inter-op-prior-auth-getting-started",
+              "title": "Prior Authorization APIs FHIR Hub Getting Started | Optum Developer",
+              "snippet": "tting Started V1 Clinical Data Exchange API Getting Started Coverage Requirements Discovery API Getting Started Documentation Templates and Rules FAQs Medical Network Claim Status Guides Read"
+            },
+            {
+              "url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+              "title": "Technical Reference Guide | Optum Developer",
+              "snippet": "on of approval, denial, or pending decisions. Get available CDS Services (FHIR) Retrieves the list of available CDS Services from the discovery endpoint following the CDS H"
+            }
+          ],
+          "dtr_questionnaire": [
+            {
+              "url": "https://developer.optum.com/eligibilityandclaims/docs/inter-op-prior-auth-getting-started",
+              "title": "Prior Authorization APIs FHIR Hub Getting Started | Optum Developer",
+              "snippet": "Started Coverage Requirements Discovery API Getting Started Documentation Templates and Rules FAQs Medical Network Claim Status Guides Readme Optum Real for Dental 16 Optum Real for Medical 20"
+            },
+            {
+              "url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+              "title": "Technical Reference Guide | Optum Developer",
+              "snippet": "thorization (PA) requirement checks DTR link generation for questionnaire completion Documentation Templates and Rules (DTR) This API gives the EHR the exact forms/questions"
+            }
+          ],
+          "pas_submit": [
+            {
+              "url": "https://developer.optum.com/eligibilityandclaims/docs/inter-op-prior-auth-getting-started",
+              "title": "Prior Authorization APIs FHIR Hub Getting Started | Optum Developer",
+              "snippet": "mportant References Test/Try Our APIs Technical Information Prior Authorization Support API Getting Started V1 Clinical Data Exchange API Getting Started Coverage Requirements Discovery API Getting Started Documentation Templates and Rules FAQs Medical Network Claim Status Guides Readme Optum Real for Dental 16 Optum Real for Medical 20 Payment and Reimbursement 9 Pharmacy Solutions 8 Loading page \u00a9 2026 Optum, Inc. All rights reserved. Privacy Policy Terms of Use Guides / Eligibility and Claims / Prior Authorization APIs FHIR Hub Getting Started Our Prior Authorization APIs built on Fast Healthcare Interoperability Resources (FHIR\u00ae) offer providers access to prior authorization requirements, documentation workflows, and patient clinical data across multiple payers in real time. Built on FHIR and aligned with CMS-0057 (Advancing Interoperability and Improving Prior Authorization Processes) and applicable state regulations. These APIs reduce administrative burden, support continuity of care as members change plans, and improve coordination across the healthcare ecosystem. \ud83d\udcd8 NOTE Our APIs are private and secure, and require unique credentials to generate a Bearer token and gain access. See Generate a bearer token to obtain access to our APIs. Workflow Documentation Templates and Rules (DTR) API \u2192 collects required information via forms and tells your system what form-related features (questions, flows, formats) are supported before you start using other FHIR APIs. Prior Authorization Support (PAS) API \u2192 submits request for decision and shows features supported before you start submitting requests. Clinical Data Exchange (CDEx) API \u2192 enables submission of supporting clinical and adm"
+            },
+            {
+              "url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+              "title": "Technical Reference Guide | Optum Developer",
+              "snippet": "t), but rather describes the document and how to access it. Prior Authorization Support (PAS) Prior Authorization Support (PAS) is a healthcare authorization solution that streamlines the submission, review, tracking, and management of prior authorization requests between healthcare providers and payers. It helps ensure that requested treatments, medications, procedures, or services meet clinical and coverage requirements before approval is granted. PAS Capability Statement (FHIR) Shows how you can use PAS APIs and what features are supported before you start submitting requests. Case Search (FHIR) Enables retrieval of previously submitted prior authorization cases using a FHIR-based inquiry aligned with X12 278 standards. The API returns case details based on a reference number and only when the requesting provider is associated with the case (e.g., submitting, ordering, admitting, or servicing provider). This operation enables a query for a previously submitted Pre-Authorization using the FHIR $inquire operation, aligned with X12 278 Inquiry standards. Input A single FHIR Bundle containing: A PASClaimInquiry resource All related referenced resources (e.g., Organization, Practitioner) Output A Bundle containing: Zero or more PASClaimInquiryResponse resources Or an OperationOutcome resource if no match or error occurs How It Works The system searches for a case using the Claim/Case Reference Number Case details are returned only if the care provider is listed as: Submitting/requesting provider Ordering provider Admitting/attending provider Servicing provider Standard Case/Submit (FHIR) Enables electronic submission of prior authorization requests using the FHIR Prior Authorization Support (PAS) $submit operation, aligned with CMS Burden Reduction requirements. The API accepts a structured request with supporting documentation, validates it against FHIR and payer-specific rules, and returns adjudication results including status (approved, pended, or denied) along with any errors or informational messages. The $submit operation is defined in the HL7 FHIR Prior Authorization Support (PAS) Implementation Guide . It allows providers to electronically submit prior authorization requests to payers in a standardised format, meeting CMS Burden Reduction requirements. This API accepts a FHIR Bundle containing the prior authorization request and supporting documentation, validates the request for compliance and business rules, and returns adjudication results and any error or informational messages. What Does $submit Perform? Receives a prior authorization request from the provider. Validates: FHIR structure and required elements. Payer-specific business rules. Processes the request and returns: ClaimResponse: Indicates status (approved, pended, denied). OperationOutcome: Provides errors, warnings, or guidance (optional). Submit Attachment -CDEX (FHIR) Enables submission of supporting clinical and administrative documentation to an existing prior authorization request using the FHIR $submit-attachment operation. The API accepts structured attachment data (e.g., PDF, image, or document) and associates it to the correct authorization case, validating required identifiers and linkage details. A response is returned confirming successful processing and association, along with tracking metadata and any informational or error messages. This API enables the operation to submit solicited and unsolicited attachments or additional clinical/administrative information to a prior authorization request. The $submit-attachment operation accepts clinical and administrative attachments along with the information required to associate them with the correct prior authorization and returns an appropriate HTTP response. Accepts a FHIR Parameters payload that carries a DocumentReference containing an Attachment (e.g., DOC, PDF, image). The attachment is associated with the business object identified by the reference-srn header. Required Fields TrackingId \u2013 Identifier (system, value) AttachTo \u2013 Must be preauthorization MemberId \u2013 Identifier for the member Attachment \u2013 part \u2192 DocumentReference \u2192 Attachment Operation Definition for Capability Statement (FHIR) The OperationDefinition resource provides a formal, computable definition of a FHIR operation or named query, enabling systems to understand how specific operations (such as submit or inquire) are invoked and processed. It serves two primary purposes: to support automatic system compatibility determination by clearly defining supported operations and their behavior, and to enable dynamic generation of user interfaces or forms required to execute those operations. The OperationDefinition endpoint allows clients to discover and retrieve metadata about supported operations, including their parameters, inputs, and expected outputs, enabling standardized and interoperable system interactions. Test API Use token generated using client ID and secret key for sandbox or production. Download API specs from the overview page - every API overview section provides links to download the file in a JSON format, which generates our documentation for developers to use. Use Postman to request a complete API response or customize response for Sandbox and Production API endpoint. \ud83d\udcd8 NOTE Do not submit PHI or PII data in a Try It page. Sandbox use for mock data testing The customer will retain the ability to query mock responses from a sandbox environment by using an optional request header called \u201cenvironment\u201d. By placing the value \u201csandbox\" in the optional header, the request return mock responses. End-to-End API invoking Workflow Pointers Capability APIs give details like what this system can do before even start using it, which APIs are available, what actions you can perform (submit, check status, attach docs, etc.), and what formats and rules are supported. DTR Capability API tells your system what form-related features (questions, flows, formats) are supported before you start using DTR APIs. PAS Capability API shows how you can use PAS APIs and what features are supported before you start submitting requests. Operation Definition API explains how a specific API (PAS/DTR) works \u2014 what input to send and what response to expect. Input to Operation Definition API comes from the response of PAS/DTR Capability APIs. Discovery API tells what checks and recommendations are available for CRD request. CRD \u2192 checks if approval is needed \u2192 DTR \u2192 collects required info via forms \u2192 PAS \u2192 submits request for decision \u2192 CDEX \u2192 sends any additional documents if needed. Provider subscribes to Prior Auth API on AI marketplace: Provider receives client ID and secret. Use the client ID and secret for token generation which then must be used to invoke all API endpoints Prior Auth API bundle includes listed below. Base URLs and Path Params Environment Base URL Payer ID LOB Sandbox https://sandbox-apigw.optum.com/oihub/fhirpriorauth/v1 Payer IDs supported For non UHC pass LOB value Production https://apigw.optum.com/oihub/fhirpriorauth/v1 Payer IDs supported For non UHC pass LOB value Integration workflow table for Optum LOB Step Module API Enpoint 1 CRD CRD Discovery baseURL /cdsHooksServer/ {PayerID}/{LOB} /api/cds-services 2 CRD Coverage Requirements Discovery (FHIR) baseURL /cdsHooksServer/ {PayerID}/{LOB} /api/cds-services/ {service.id} 3 DTR DTR Capability Statement (FHIR) Optional baseURL /fhirpa/R4/ {PayerID}/{LOB} /metadata 4 DTR Get Questionnaire Package (FHIR) baseURL /fhirpa/R4/ {PayerID}/{LOB} /Questionnaire/$questionnaire-package 5 DTR Expand base URL /fhirpa/R4/ {payerId}/{LOB} /ValueSet/$expand 6 PAS PAS Capability Statement (FHIR)Optional baseURL /fhirpa/R4/ {PayerID}/{LOB} /metadata 7 PAS Submit Case (PAS) baseURL /fhirpa/R4/ {PayerID}/{LOB} /Claim/$submit Post PAS Inquire baseURL /fhirpa/R4/ {PayerID}/{LOB} /Claim/$inquire \ud83d\udcd8 NOTE DO NOT perform load testing or production data testing in the sandbox environment. Please use the sandbox ONLY to view sample API responses to HTTP requests using our predefined values and to familiarize yourself with our APIs. To perform load testing and production data testing, we recommend using our APIs in the production environment. API health check The health check endpoint checks the operating status of our API. It is a ping for the API entry point to ensure the entry points are accessible. This is the first thing you can do if something goes wrong. To run the health check of an Optum Real API - the Real Pre Service Eligibility API, go to the API reference. If the API engine is working correctly and if the entry points are accessible, the API operating status response shows \"OK.\" \ud83d\udcd8 NOTE If you receive a response other than 200 OK, the health check failed. Please submit a service ticket with Optum."
+            }
+          ],
+          "pas_inquire": [
+            {
+              "url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+              "title": "Technical Reference Guide | Optum Developer",
+              "snippet": "eatures are supported before you start submitting requests. Case Search (FHIR) Enables retrieval of previously submitted prior authorization cases using a FHIR-based inqui"
+            },
+            {
+              "url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-support-api-getting-started",
+              "title": "Prior Authorization Support API Getting Started V1 | Optum Developer",
+              "snippet": "n)) Prior Authorization Notice of Admission (NoA) Endpoints /pas/inquire \u2014 a 275 request will be submitted to the payer or clearinghouse for a 278 response with a single X1"
+            }
+          ],
+          "cdex_attachment": [
+            {
+              "url": "https://developer.optum.com/eligibilityandclaims/docs/inter-op-prior-auth-getting-started",
+              "title": "Prior Authorization APIs FHIR Hub Getting Started | Optum Developer",
+              "snippet": "fore you start submitting requests. Clinical Data Exchange (CDEx) API \u2192 enables submission of supporting clinical and administrative documentation to an existing pr"
+            },
+            {
+              "url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+              "title": "Technical Reference Guide | Optum Developer",
+              "snippet": "rrors, warnings, or guidance (optional). Submit Attachment -CDEX (FHIR) Enables submission of supporting clinical and administrative documentation to an existing pr"
+            }
+          ],
+          "auth_gated_oauth": [
+            {
+              "url": "https://developer.optum.com/eligibilityandclaims/docs/inter-op-prior-auth-getting-started",
+              "title": "Prior Authorization APIs FHIR Hub Getting Started | Optum Developer",
+              "snippet": "I Environments API URLs Create a Sandbox Account Generate a Bearer Token Try Our APIs API Health Check Sandbox Predefined Fields and Values Sandbox API Values and Test Resp"
+            },
+            {
+              "url": "https://developer.optum.com/guides/eligibilityandclaims/coverage-requirement-discovery-api-getting-started",
+              "title": "Coverage Requirements Discovery API Getting Started | Optum Developer",
+              "snippet": "I Environments API URLs Create a Sandbox Account Generate a Bearer Token Try Our APIs API Health Check Sandbox Predefined Fields and Values Sandbox API Values and Test Resp"
+            }
+          ],
+          "commercial_bundle_label": [
+            {
+              "url": "https://developer.optum.com/apis/eligibilityandclaims/coverage-requirement-discovery/reference",
+              "title": "coverage-requirement-discovery \u2014 Reference | Optum Developer",
+              "snippet": "orization PayerList Notification Downlaod Notification Core Medical Network Prior Authorization Service (PAS) Medical Network Documentation Templates and Rules (DTR) Medical Network Clinical Data"
+            },
+            {
+              "url": "https://developer.optum.com/apis/eligibilityandclaims/documentation-templates-and-rules/reference",
+              "title": "documentation-templates-and-rules \u2014 Reference | Optum Developer",
+              "snippet": "orization PayerList Notification Downlaod Notification Core Medical Network Prior Authorization Service (PAS) Medical Network Documentation Templates and Rules (DTR) Medical Network Clinical Data"
+            }
+          ],
+          "x12_wrapper_278_217": [
+            {
+              "url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+              "title": "Technical Reference Guide | Optum Developer",
+              "snippet": "authorization cases using a FHIR-based inquiry aligned with X12 278 standards. The API returns case details based on a reference number and only when the requesting pr"
+            },
+            {
+              "url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-support-api-getting-started",
+              "title": "Prior Authorization Support API Getting Started V1 | Optum Developer",
+              "snippet": "or a 278 response with a single X12 property that has a 215 EDI string. /pas/submit \u2014 formats the content in the JSON for a submission request. Accepts JSON with a single"
+            }
+          ]
+        },
+        "archived_pages": [
+          {
+            "url": "https://developer.optum.com/eligibilityandclaims/docs/inter-op-prior-auth-getting-started",
+            "final_url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-fhir-hub-getting-started",
+            "http_status": 200,
+            "page_title": "Prior Authorization APIs FHIR Hub Getting Started | Optum Developer",
+            "visible_text_chars": 5487,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_eligibilityandclaims_docs_inter_op_prior_auth_getting_starte_51dcbbe3ed.html",
+            "sha256": "35ad119a6a0fc1dc4351c0dc676075eac79263a425ccf214f265c88579031c42",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+            "final_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+            "http_status": 200,
+            "page_title": "Technical Reference Guide | Optum Developer",
+            "visible_text_chars": 17934,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_guides_optumreal_medical_real_prior_authorization_technical__4a370b559d.html",
+            "sha256": "06bef725f7b1510fd7313e94d378515b3cb99432b9004967562d700c1a9b9ac3",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/guides/optumreal-medical/overview-interoperability",
+            "final_url": "https://developer.optum.com/guides/optumreal-medical/overview-interoperability",
+            "http_status": 200,
+            "page_title": "Optum Real Interoperability APIs | Optum Developer",
+            "visible_text_chars": 2897,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_guides_optumreal_medical_overview_interoperability_00748cd61d.html",
+            "sha256": "d285da3d2f9c6267a28e0341848c22dc879613090262d7255902c20532278d6f",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/guides/eligibilityandclaims/coverage-requirement-discovery-api-getting-started",
+            "final_url": "https://developer.optum.com/guides/eligibilityandclaims/coverage-requirement-discovery-api-getting-started",
+            "http_status": 200,
+            "page_title": "Coverage Requirements Discovery API Getting Started | Optum Developer",
+            "visible_text_chars": 5292,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_guides_eligibilityandclaims_coverage_requirement_discovery_a_e444b92405.html",
+            "sha256": "cc36bfd070b9cedadc0ea5971b04329549e8c5bff7fea8546423e33e7f1d3fc6",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/guides/eligibilityandclaims/documentation-templates-and-rules-getting-started",
+            "final_url": "https://developer.optum.com/guides/eligibilityandclaims/documentation-templates-and-rules-getting-started",
+            "http_status": 200,
+            "page_title": "Documentation Templates and Rules | Optum Developer",
+            "visible_text_chars": 5846,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_guides_eligibilityandclaims_documentation_templates_and_rule_7864e61dcd.html",
+            "sha256": "9774cb46286bf06641eb02b247ab7199afb62e91aad3ac84bf910d4255ef6e0e",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-support-api-getting-started",
+            "final_url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-support-api-getting-started",
+            "http_status": 200,
+            "page_title": "Prior Authorization Support API Getting Started V1 | Optum Developer",
+            "visible_text_chars": 5812,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_guides_eligibilityandclaims_prior_authorization_support_api__7a71c2615d.html",
+            "sha256": "455f51c7dab138cbf3ef36e568e906b8a27b926da17a79c884a5eedafe8845bb",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-fhir-hub-getting-started",
+            "final_url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-fhir-hub-getting-started",
+            "http_status": 200,
+            "page_title": "Prior Authorization APIs FHIR Hub Getting Started | Optum Developer",
+            "visible_text_chars": 5487,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_guides_eligibilityandclaims_prior_authorization_fhir_hub_get_711cf620a0.html",
+            "sha256": "35ad119a6a0fc1dc4351c0dc676075eac79263a425ccf214f265c88579031c42",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-fhir-technical-information",
+            "final_url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-fhir-technical-information",
+            "http_status": 200,
+            "page_title": "Technical Information | Optum Developer",
+            "visible_text_chars": 7793,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_guides_eligibilityandclaims_prior_authorization_fhir_technic_0633a1aafb.html",
+            "sha256": "44246d181039279d2bfa78b39faa5ebe40d373daf1a000575d467cf5e0e8fd22",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/eligibilityandclaims/coverage-requirement-discovery/reference",
+            "final_url": "https://developer.optum.com/apis/eligibilityandclaims/coverage-requirement-discovery/reference",
+            "http_status": 200,
+            "page_title": "coverage-requirement-discovery \u2014 Reference | Optum Developer",
+            "visible_text_chars": 2436,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_eligibilityandclaims_coverage_requirement_discovery_ref_1e99de3d44.html",
+            "sha256": "bacaa53216ec21c59d88ae7057f7c3495729ac51808b85abfedc4ca6dd14007b",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/eligibilityandclaims/documentation-templates-and-rules/reference",
+            "final_url": "https://developer.optum.com/apis/eligibilityandclaims/documentation-templates-and-rules/reference",
+            "http_status": 200,
+            "page_title": "documentation-templates-and-rules \u2014 Reference | Optum Developer",
+            "visible_text_chars": 2656,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_eligibilityandclaims_documentation_templates_and_rules__0ebe00cd35.html",
+            "sha256": "07968c0d3ebcdc7e8468e8596cc07f4e6de2374e8644c77933d0a09d6ddafc2d",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/eligibilityandclaims/prior-authorization-support/reference",
+            "final_url": "https://developer.optum.com/apis/eligibilityandclaims/prior-authorization-support/reference",
+            "http_status": 200,
+            "page_title": "prior-authorization-support \u2014 Reference | Optum Developer",
+            "visible_text_chars": 2557,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_eligibilityandclaims_prior_authorization_support_refere_a4ac5c2a1f.html",
+            "sha256": "63b40ece8dd740900a625692749c6579c28ea347347623b2a7f1c52e15dd7c63",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/optumreal-medical/real-prior-authorization/reference",
+            "final_url": "https://developer.optum.com/apis/optumreal-medical/real-prior-authorization/reference",
+            "http_status": 200,
+            "page_title": "real-prior-authorization \u2014 Reference | Optum Developer",
+            "visible_text_chars": 2532,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_optumreal_medical_real_prior_authorization_reference_de37fbbaae.html",
+            "sha256": "d947369d671ba5bd9ea0721d1e120ed6a789820c78197d17f986cab1e6c5fdff",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/",
+            "final_url": "https://developer.optum.com/",
+            "http_status": 200,
+            "page_title": "Home | Optum Developer",
+            "visible_text_chars": 1776,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_37cef7d717.html",
+            "sha256": "ffabfd25004c772d31c67bb8b9e24104398e807d52032197f7691b752a80ccb0",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/eligibilityandclaims/attachments-submission-prior-authorization",
+            "final_url": "https://developer.optum.com/apis/eligibilityandclaims/attachments-submission-prior-authorization",
+            "http_status": 200,
+            "page_title": "Attachments Submission Prior Authorization | Optum Developer",
+            "visible_text_chars": 3108,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_eligibilityandclaims_attachments_submission_prior_autho_65fe362456.html",
+            "sha256": "647f70d6540bf12e7104b756f698cde14d70fc346ff4973938a73eb63d159156",
+            "source_kind": "sitemap_discovered",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/eligibilityandclaims/attachments-submission-prior-authorization/reference",
+            "final_url": "https://developer.optum.com/apis/eligibilityandclaims/attachments-submission-prior-authorization/reference",
+            "http_status": 200,
+            "page_title": "attachments-submission-prior-authorization \u2014 Reference | Optum Developer",
+            "visible_text_chars": 2461,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_eligibilityandclaims_attachments_submission_prior_autho_9df15637f6.html",
+            "sha256": "1c8a8acc75a9de1cda7d0e4e72a1a5ff555ea3c5d0bbf021160bac9843d8a4df",
+            "source_kind": "sitemap_discovered",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/eligibilityandclaims/attachments-submission-prior-authorization/guides",
+            "final_url": "https://developer.optum.com/apis/eligibilityandclaims/attachments-submission-prior-authorization/guides",
+            "http_status": 200,
+            "page_title": "Guides \u2014 attachments-submission-prior-authorization | Optum Developer",
+            "visible_text_chars": 3066,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_eligibilityandclaims_attachments_submission_prior_autho_8a2aac9fbc.html",
+            "sha256": "4df9c3a928931100a7b61fe0d0bcd1210b7ee2ce8c4ba4346abcff37fc33b418",
+            "source_kind": "sitemap_discovered",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/eligibilityandclaims/documentation-templates-and-rules",
+            "final_url": "https://developer.optum.com/apis/eligibilityandclaims/documentation-templates-and-rules",
+            "http_status": 200,
+            "page_title": "Medical Network Documentation Templates and Rules (DTR) | Optum Developer",
+            "visible_text_chars": 5298,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_eligibilityandclaims_documentation_templates_and_rules_350cb512e9.html",
+            "sha256": "eb04e5c1da0c1298a37e83f12949bfc1399052caa351acc7397a57e75bde2d68",
+            "source_kind": "sitemap_discovered",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/eligibilityandclaims/documentation-templates-and-rules/guides",
+            "final_url": "https://developer.optum.com/apis/eligibilityandclaims/documentation-templates-and-rules/guides",
+            "http_status": 200,
+            "page_title": "Guides \u2014 documentation-templates-and-rules | Optum Developer",
+            "visible_text_chars": 2520,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_eligibilityandclaims_documentation_templates_and_rules__ad8b1795c3.html",
+            "sha256": "efba045ea2ef8c08a5c9851e94122fda9e13ffc2127588fc3a7d183f2cfa5444",
+            "source_kind": "sitemap_discovered",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/eligibilityandclaims/coverage-requirement-discovery",
+            "final_url": "https://developer.optum.com/apis/eligibilityandclaims/coverage-requirement-discovery",
+            "http_status": 200,
+            "page_title": "Medical Network FHIR Coverage Requirement Discovery (CRD) | Optum Developer",
+            "visible_text_chars": 5211,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_eligibilityandclaims_coverage_requirement_discovery_dbbd436705.html",
+            "sha256": "b9c430f9bc02fcd9a526435e3b2a1edc2437a3168c3ca402047f4848f60ae0be",
+            "source_kind": "sitemap_discovered",
+            "error": null
+          },
+          {
+            "url": "https://developer.optum.com/apis/eligibilityandclaims/coverage-requirement-discovery/guides",
+            "final_url": "https://developer.optum.com/apis/eligibilityandclaims/coverage-requirement-discovery/guides",
+            "http_status": 200,
+            "page_title": "Guides \u2014 coverage-requirement-discovery | Optum Developer",
+            "visible_text_chars": 2530,
+            "artifact_path": "data/raw/portals/uhc-optum/developer_optum_com_apis_eligibilityandclaims_coverage_requirement_discovery_gui_5cb1aed0e3.html",
+            "sha256": "34e8890e3703dc5f39f9f5ee0849875146e7b3e200c63a3cb95ded10a3ff9e3e",
+            "source_kind": "sitemap_discovered",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "humana",
@@ -32,18 +415,49 @@
       "developer_portal_url": "https://developers.humana.com/",
       "final_url": "https://developers.humana.com/",
       "http_status": 200,
-      "latency_ms": 156,
+      "latency_ms": 650,
       "page_title": "Loading...",
       "visible_text_chars": 10,
       "text_sha256": "47d2a515ef2f05b87d688656286a61e4f743da4b878684c7654969db17711c40",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:44Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [],
+        "sitemap_fetches": [],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://developers.humana.com/",
+            "final_url": "https://developers.humana.com/",
+            "http_status": 200,
+            "page_title": "Loading...",
+            "visible_text_chars": 10,
+            "artifact_path": "data/raw/portals/humana/developers_humana_com_31cd10609f.html",
+            "sha256": "e5de6015d8f343a488b2830ccf80a55e3d20d564b4c07f64ee9254e3f03c0bea",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "centene",
@@ -51,18 +465,81 @@
       "developer_portal_url": "https://partners.centene.com/",
       "final_url": "https://partners.centene.com/",
       "http_status": 200,
-      "latency_ms": 103,
+      "latency_ms": 482,
       "page_title": "Partner Portal",
       "visible_text_chars": 14,
       "text_sha256": "66b0855543b0212fb30a89a5a53a4ee07072098414f4859ffa5f4556850a5b29",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
-      "epa_signal_detected": false,
-      "matched_categories": [],
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
+      "epa_signal_detected": true,
+      "matched_categories": [
+        "athenaone_fhir_pa",
+        "secondary_spec_verified"
+      ],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:44Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://developermarketplace.centene.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://developermarketplace.centene.com/sitemap.xml",
+            "http_status": 404,
+            "ok": true,
+            "content_length": 130,
+            "sha256": "c01b9282504ea7bdd1c78ca069ee1d07ff1f0aaed06ce59b0cc904fb04156f09"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 2,
+        "http_200_page_count": 2,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": true
+        },
+        "caveats": [],
+        "evidence": {
+          "athenaone_fhir_pa": [
+            {
+              "url": "https://www.centene.com/developer-fhir-apis.html",
+              "title": "Centene FHIR APIs for Healthcare Developers | Centene",
+              "snippet": "laintiff MyPlaintiff's Website MyPlaintiff's Privacy Policy FHIR Prior Authorization API Electronic Prior Authorization The FHIR Prior Authorization API supports standards-based electronic exchange of information needed for the prior authorization process between providers and health plans. AthenaOne AthenaOne's Website AthenaOne's Privacy Policy Provider Access API Health Data Sharing with Providers The Provider Access API sup"
+            }
+          ]
+        },
+        "archived_pages": [
+          {
+            "url": "https://www.centene.com/developer-fhir-apis.html",
+            "final_url": "https://www.centene.com/developer-fhir-apis.html",
+            "http_status": 200,
+            "page_title": "Centene FHIR APIs for Healthcare Developers | Centene",
+            "visible_text_chars": 3278,
+            "artifact_path": "data/raw/portals/centene/www_centene_com_developer_fhir_apis_html_2a493b745e.html",
+            "sha256": "b9c970d27b29dd20b1a350e0e528387068f4e930846332fcdeef7ce1126ae64a",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developermarketplace.centene.com/",
+            "final_url": "https://developermarketplace.centene.com/",
+            "http_status": 200,
+            "page_title": "Marketplace",
+            "visible_text_chars": 11,
+            "artifact_path": "data/raw/portals/centene/developermarketplace_centene_com_3a6cb1ef95.html",
+            "sha256": "30adb81a818f3b0197b39b403366351229a4460dee6c1de5cdaecb697e1799d8",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "aetna",
@@ -70,18 +547,89 @@
       "developer_portal_url": "https://developerportal.aetna.com/gettingstarted",
       "final_url": "https://developerportal.aetna.com/gettingstarted",
       "http_status": 200,
-      "latency_ms": 226,
+      "latency_ms": 479,
       "page_title": "Aetna Developer Portal",
       "visible_text_chars": 25,
       "text_sha256": "2c373865f672b1d09e21a2fcff15cdb41de0981d4362fe32dfd592a47bd1b28c",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:44Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://apix.cvshealth.com",
+          "https://developerportal.aetna.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://apix.cvshealth.com/sitemap.xml",
+            "http_status": 404,
+            "ok": true,
+            "content_length": 336,
+            "sha256": "1a1d838610909ed272820a9e081e2ccf4358ff142d507d47a9e16a94688e42bc"
+          },
+          {
+            "url": "https://developerportal.aetna.com/sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 826,
+            "sha256": "601620e08f44be23eabe8ef7d1bbb75818c1e8ef68497edb747057c105cebd7d"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 3,
+        "http_200_page_count": 3,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://developerportal.aetna.com/fhirapiasegregation",
+            "final_url": "https://developerportal.aetna.com/fhirapiasegregation",
+            "http_status": 200,
+            "page_title": "Aetna Developer Portal",
+            "visible_text_chars": 25,
+            "artifact_path": "data/raw/portals/aetna/developerportal_aetna_com_fhirapiasegregation_389602a742.html",
+            "sha256": "7dbd6e51ed04bbd51fa67f3ac1db5261721307967b1586f764e57164189d4027",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developerportal.aetna.com/gettingstarted",
+            "final_url": "https://developerportal.aetna.com/gettingstarted",
+            "http_status": 200,
+            "page_title": "Aetna Developer Portal",
+            "visible_text_chars": 25,
+            "artifact_path": "data/raw/portals/aetna/developerportal_aetna_com_gettingstarted_97e71a2a97.html",
+            "sha256": "7dbd6e51ed04bbd51fa67f3ac1db5261721307967b1586f764e57164189d4027",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developerportal.aetna.com/",
+            "final_url": "https://developerportal.aetna.com/",
+            "http_status": 200,
+            "page_title": "Aetna Developer Portal",
+            "visible_text_chars": 25,
+            "artifact_path": "data/raw/portals/aetna/developerportal_aetna_com_f3b9dc2ced.html",
+            "sha256": "7dbd6e51ed04bbd51fa67f3ac1db5261721307967b1586f764e57164189d4027",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "elevance-anthem",
@@ -115,7 +663,7 @@
       "developer_portal_url": "https://interoperability.hcsc.com/s/provider-directory-api",
       "final_url": "https://interoperability.hcsc.com/s/provider-directory-api",
       "http_status": null,
-      "latency_ms": 125,
+      "latency_ms": 339,
       "page_title": "",
       "visible_text_chars": 0,
       "text_sha256": null,
@@ -125,8 +673,49 @@
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)"
+      "audited_at_utc": "2026-12-19T04:52:44Z",
+      "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)",
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://interoperability.hcsc.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://interoperability.hcsc.com/sitemap.xml",
+            "http_status": null,
+            "ok": false,
+            "content_length": 0,
+            "sha256": null
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 0,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://interoperability.hcsc.com/",
+            "final_url": "https://interoperability.hcsc.com/",
+            "http_status": null,
+            "page_title": "",
+            "visible_text_chars": 0,
+            "artifact_path": null,
+            "sha256": null,
+            "source_kind": "known_spec_url",
+            "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)"
+          }
+        ]
+      }
     },
     {
       "payer_id": "florida-blue",
@@ -134,18 +723,59 @@
       "developer_portal_url": "https://developer.bcbsfl.com/interop/interop-developer-portal/product/provider-directory",
       "final_url": "https://developer.bcbsfl.com/interop/interop-developer-portal/product/provider-directory",
       "http_status": 200,
-      "latency_ms": 583,
+      "latency_ms": 815,
       "page_title": "Provider Directory | API Developer Portal",
       "visible_text_chars": 3097,
       "text_sha256": "d3b35311f72caf08e59623ad8864bda0d6648f93c20126326d81a28a383034f6",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:45Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://developer.bcbsfl.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://developer.bcbsfl.com/sitemap.xml",
+            "http_status": 404,
+            "ok": true,
+            "content_length": 118,
+            "sha256": "b0b0fadb436530e81236a3d97058fc501d732eb24768845c5e97ac8ac3c32176"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://developer.bcbsfl.com/",
+            "final_url": "https://developer.bcbsfl.com/interop/interop-developer-portal/",
+            "http_status": 200,
+            "page_title": "welcome | API Developer Portal",
+            "visible_text_chars": 1610,
+            "artifact_path": "data/raw/portals/florida-blue/developer_bcbsfl_com_3eece70289.html",
+            "sha256": "8ebb034a1367cc58e1a9d108af74014cc7c5bbd8c22a4b78868247a8ac0e5cf0",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "bcbs-nc",
@@ -153,18 +783,59 @@
       "developer_portal_url": "https://developer.bcbsnc.com/fhir/bcbsnc/product/18/api/9",
       "final_url": "https://developer.bcbsnc.com/fhir/bcbsnc/product/18/api/9",
       "http_status": 200,
-      "latency_ms": 73,
+      "latency_ms": 433,
       "page_title": "Captcha Screen",
       "visible_text_chars": 208,
-      "text_sha256": "d9534ca2b2f731575d33f37ef757ab1ee7738f2462199eefa3ebd59f4085c289",
+      "text_sha256": "775efb8875daf7487bb9b92cb0560d6ba8796140a8bbd03763e976a1768fa2e1",
       "content_changed": true,
       "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:45Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://developer.bcbsnc.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://developer.bcbsnc.com/sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 51510,
+            "sha256": "e611548d7a4ec59cfa8e2dfccd9cf43501eabdd4f80f3365c8b62ca340e030d9"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://developer.bcbsnc.com/",
+            "final_url": "https://developer.bcbsnc.com/",
+            "http_status": 200,
+            "page_title": "Captcha Screen",
+            "visible_text_chars": 208,
+            "artifact_path": "data/raw/portals/bcbs-nc/developer_bcbsnc_com_714d9e2eba.html",
+            "sha256": "90e0637e058b2e478412fc7dbf3e1491c2a7f47670af0d9ab6e6dd32f69215f3",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "bcbs-mn",
@@ -172,18 +843,59 @@
       "developer_portal_url": "https://fhir-developer.bluecrossmn.com/provider-directory",
       "final_url": "https://fhir-developer.bluecrossmn.com/provider-directory",
       "http_status": 200,
-      "latency_ms": 433,
+      "latency_ms": 576,
       "page_title": "Provider Directory | Developer Portal",
       "visible_text_chars": 3614,
       "text_sha256": "3a5e72c913819f170df2c7c5c2bb06898dcb0f117a28459f2d5bbdd9639a5850",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:45Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://fhir-developer.bluecrossmn.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://fhir-developer.bluecrossmn.com/sitemap.xml",
+            "http_status": 404,
+            "ok": true,
+            "content_length": 50226,
+            "sha256": "17b9d14fc91f46300a2a5192640c9966cc8666afa8aa3ca58f220d6cd1acba39"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://fhir-developer.bluecrossmn.com/",
+            "final_url": "https://fhir-developer.bluecrossmn.com/",
+            "http_status": 200,
+            "page_title": "Interoperability: Developer access to APIs and Smart on FHIR | Developer Portal",
+            "visible_text_chars": 3294,
+            "artifact_path": "data/raw/portals/bcbs-mn/fhir_developer_bluecrossmn_com_f764691076.html",
+            "sha256": "98e593ead9ff5d822358c9f42a91d0350d2b5aebb960c60f6196deecd889fff1",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "bcbs-mi",
@@ -229,37 +941,120 @@
       "developer_portal_url": "https://www.capbluecross.com/wps/portal/cap/about/developer/provider-directory-api-access-guide",
       "final_url": "https://www.capbluecross.com/wps/portal/cap/about/developer/provider-directory-api-access-guide",
       "http_status": 200,
-      "latency_ms": 439,
+      "latency_ms": 732,
       "page_title": "Provider directory API access guide",
-      "visible_text_chars": 6385,
-      "text_sha256": "9e165eda59086aaa1de862c426b255b3a2e4b68663e0ed32ff31793a13030481",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "visible_text_chars": 6401,
+      "text_sha256": "6739d59a65709133e93738e9ce0fedbe15b1785db4cfefab2e75371b889eeb6a",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:45Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://www.capbluecross.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://www.capbluecross.com/sitemap.xml",
+            "http_status": 404,
+            "ok": true,
+            "content_length": 90565,
+            "sha256": "a702f87651973a48aa7bbc8fd3b56ca0dff40f96c37c5659c992a7573431f76b"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://www.capbluecross.com/wps/portal/cap/about/developer",
+            "final_url": "https://www.capbluecross.com/wps/portal/cap/about/developer",
+            "http_status": 200,
+            "page_title": "Developers",
+            "visible_text_chars": 4250,
+            "artifact_path": "data/raw/portals/capital-bc/www_capbluecross_com_wps_portal_cap_about_developer_d161bd27aa.html",
+            "sha256": "9baa69a06f91d3a44886d82a1ed35231df64a7d47e576dde0aca4581a6c89f15",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "highmark",
       "display_name": "Highmark Health (BCBS PA / DE / WV / NY)",
       "developer_portal_url": "https://cmsapiportal.hmhs.com/",
       "final_url": "https://cmsapiportal.hmhs.com/",
-      "http_status": 200,
-      "latency_ms": 497,
-      "page_title": "Home",
-      "visible_text_chars": 751,
-      "text_sha256": "313a5255213b1591ff884599ea2dce0853a2c840ddff98f9da4e03a201958171",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "http_status": 503,
+      "latency_ms": 245,
+      "page_title": "Error Page",
+      "visible_text_chars": 197,
+      "text_sha256": "867ea1bf1b9aa02d1570eb1ab752748416d3196b641d36133227f03ed71a82fb",
+      "content_changed": true,
+      "cache_status": "http_503",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:45Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [],
+        "sitemap_fetches": [],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 2,
+        "http_200_page_count": 0,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://cmsapiportal.hmhs.com/apis?tag=Clinical",
+            "final_url": "https://cmsapiportal.hmhs.com/apis?tag=Clinical",
+            "http_status": 503,
+            "page_title": "Error Page",
+            "visible_text_chars": 197,
+            "artifact_path": "data/raw/portals/highmark/cmsapiportal_hmhs_com_apis_d5131eae9f.html",
+            "sha256": "c0383d89d096a6450f0a0e8a3894a342c4c4e1ec57a244f3b701bea9efc76134",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://cmsapiportal.hmhs.com/apis",
+            "final_url": "https://cmsapiportal.hmhs.com/apis",
+            "http_status": 503,
+            "page_title": "Error Page",
+            "visible_text_chars": 197,
+            "artifact_path": "data/raw/portals/highmark/cmsapiportal_hmhs_com_apis_51227b62de.html",
+            "sha256": "13fe5aabce4e784f2cd2107074881322be624fa5eef53fae317cc015e349f915",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "carefirst",
@@ -267,37 +1062,130 @@
       "developer_portal_url": "https://developer.carefirst.com/product/fhir-provider-directory",
       "final_url": "https://developer.carefirst.com/product/fhir-provider-directory",
       "http_status": 200,
-      "latency_ms": 213,
+      "latency_ms": 548,
       "page_title": "FHIR Provider Directory - | CareFirst API Marketplace",
       "visible_text_chars": 2519,
       "text_sha256": "e4a35c91c9d3cc68b1c85ba5da9332e3032ccc965e76ecb8409ab2a77e4e8c71",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:45Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://developer.carefirst.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://developer.carefirst.com/sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 4797,
+            "sha256": "c15b13605847aa83ee6ec3e292a754ec13b743d433f2ec3a2fc52f9e509d6d53"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://developer.carefirst.com/",
+            "final_url": "https://developer.carefirst.com/",
+            "http_status": 200,
+            "page_title": "Home - | CareFirst API Marketplace",
+            "visible_text_chars": 1886,
+            "artifact_path": "data/raw/portals/carefirst/developer_carefirst_com_c39cf33c07.html",
+            "sha256": "f79454c6c494269dba773435e5c283edef16a6c143db01fc9a8708462a0eebfc",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "blue-shield-ca",
       "display_name": "Blue Shield of California",
       "developer_portal_url": "https://devportal-dev.blueshieldca.com/",
       "final_url": "https://devportal-dev.blueshieldca.com/",
-      "http_status": 403,
-      "latency_ms": 715,
-      "page_title": "403 Forbidden",
-      "visible_text_chars": 27,
-      "text_sha256": "570481825b6fa423ab84bb1581a756937d7c5080f1c868afdf3b93c8a63bb6a8",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "http_status": 500,
+      "latency_ms": 1319,
+      "page_title": "",
+      "visible_text_chars": 25,
+      "text_sha256": "dba37a800c3f519e0ded27b2ac57854b72b16af4dca1955967fd6bd2b25ef6d6",
+      "content_changed": true,
+      "cache_status": "http_500",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:44Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:46Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://developer.blueshieldca.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://developer.blueshieldca.com/sitemap.xml",
+            "http_status": null,
+            "ok": false,
+            "content_length": 0,
+            "sha256": null
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 2,
+        "http_200_page_count": 0,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://devportal-dev.blueshieldca.com/",
+            "final_url": "https://devportal-dev.blueshieldca.com/",
+            "http_status": 500,
+            "page_title": "",
+            "visible_text_chars": 25,
+            "artifact_path": "data/raw/portals/blue-shield-ca/devportal_dev_blueshieldca_com_a0ae76aaff.html",
+            "sha256": "bc72886470a660efd3c049a5fa4b64df5da7dee75ad2bca68df1d99f34993b74",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.blueshieldca.com/",
+            "final_url": "https://developer.blueshieldca.com/",
+            "http_status": null,
+            "page_title": "",
+            "visible_text_chars": 0,
+            "artifact_path": null,
+            "sha256": null,
+            "source_kind": "known_spec_url",
+            "error": "ConnectError: [Errno -2] Name or service not known"
+          }
+        ]
+      }
     },
     {
       "payer_id": "kaiser-permanente",
@@ -349,12 +1237,12 @@
       "developer_portal_url": "https://www.caresource.com/about-us/legal/interoperability-apis/",
       "final_url": "https://www.caresource.com/about-us/legal/interoperability-apis/",
       "http_status": 200,
-      "latency_ms": 489,
+      "latency_ms": 374,
       "page_title": "CareSource Interoperability Overview | CareSource",
       "visible_text_chars": 10215,
       "text_sha256": "19d300b4f2dc0ab0c261dac9fc46b10b2b0f14b9af2f462ea3e6eb1632efcbb4",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": true,
       "matched_categories": [
         "cms_0057",
@@ -384,7 +1272,7 @@
         ]
       },
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
+      "audited_at_utc": "2026-12-19T04:52:46Z",
       "error": null
     },
     {
@@ -412,18 +1300,59 @@
       "developer_portal_url": "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/provider-directory-api",
       "final_url": "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/provider-directory-api",
       "http_status": 200,
-      "latency_ms": 318,
+      "latency_ms": 867,
       "page_title": "Provider Directory FHIR API | CHRISTUS Health Plan",
       "visible_text_chars": 6080,
       "text_sha256": "4a01c3f29f1620d77ba6e4d0d0024026e2dab330d023fdbdeb55cd4423161909",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:43Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:46Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://www.christushealthplan.org"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://www.christushealthplan.org/sitemap.xml",
+            "http_status": null,
+            "ok": false,
+            "content_length": 0,
+            "sha256": null
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/",
+            "final_url": "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/",
+            "http_status": 200,
+            "page_title": "Interoperability | CHRISTUS HealthPlan",
+            "visible_text_chars": 5822,
+            "artifact_path": "data/raw/portals/christus-health-plan/www_christushealthplan_org_privacy_and_patient_rights_interoperability_5d1f04018a.html",
+            "sha256": "3ff267cc3b481697d5b3aa1fbd28dc36400e2bf5bfef15b823ff0849f1c3f7ae",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "st-lukes-health-plan",
@@ -533,18 +1462,108 @@
       "developer_portal_url": "https://news.excellusbcbs.com/developer-info/interoperability-apis",
       "final_url": "https://news.excellusbcbs.com/developer-info/interoperability-apis",
       "http_status": 200,
-      "latency_ms": 390,
+      "latency_ms": 843,
       "page_title": "Interoperability and FHIR APIs | News | Excellus BlueCross BlueShield",
       "visible_text_chars": 14614,
       "text_sha256": "ce17cf8e926c403aeb9c359b403873b425ed144c633df54cea17acbd5f3d8878",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:44Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:47Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://news.excellusbcbs.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://news.excellusbcbs.com/sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 6299,
+            "sha256": "47c11d40d98b1f29d8012c40f8cee900d27563bba642ff8b7d5209a6c3ef3b7e"
+          },
+          {
+            "url": "https://news.excellusbcbs.com/sitemap.xml?p_l_id=5497694&layoutUuid=6551adee-4003-6724-2148-d778ce7543e5&groupId=53964&privateLayout=false",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 642,
+            "sha256": "83b8ba292fcbab400a9b696cd908948898541e537ac23dc1f2f5f6ca09983b4d"
+          },
+          {
+            "url": "https://news.excellusbcbs.com/sitemap.xml?p_l_id=278083575&layoutUuid=c1ca3111-b741-65f6-4d2e-48d4bc1ab903&groupId=53964&privateLayout=false",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 633,
+            "sha256": "eeb79329aa1e19c6e12a50e91dafa2afb93cc58c66bac7cde54af4dee5a0c2a4"
+          },
+          {
+            "url": "https://news.excellusbcbs.com/sitemap.xml?p_l_id=263541&layoutUuid=149cfe5f-7a4e-8844-277d-417179df4126&groupId=53964&privateLayout=false",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 630,
+            "sha256": "1881548c5b3efbb457ddd820a04d6691718c73a6ad0b04b06ec55dfc71bc2901"
+          },
+          {
+            "url": "https://news.excellusbcbs.com/sitemap.xml?p_l_id=263517&layoutUuid=c0d32824-938d-7d82-035e-71bd40030863&groupId=53964&privateLayout=false",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 630,
+            "sha256": "c2f0475f284c6c693dbd9d0712d4487b83db4dcb7e5721355e529b59569040af"
+          },
+          {
+            "url": "https://news.excellusbcbs.com/sitemap.xml?p_l_id=263523&layoutUuid=e0a0a377-592b-2e8b-7b66-5663f08c9d18&groupId=53964&privateLayout=false",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 669,
+            "sha256": "2e1352af2f3a5769005b7d36a8487c9092149465adf9b6c987eb87c10a71657e"
+          },
+          {
+            "url": "https://news.excellusbcbs.com/sitemap.xml?p_l_id=263529&layoutUuid=c43d9c8b-b0a8-d9bc-3542-0b1af53df375&groupId=53964&privateLayout=false",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 627,
+            "sha256": "9a2e1a4454d3043926176d75a729859e82003d0ab02df19395fbc02b7125d6c4"
+          },
+          {
+            "url": "https://news.excellusbcbs.com/sitemap.xml?p_l_id=263547&layoutUuid=6498e939-a20f-78b4-01e0-95fcfa9a3103&groupId=53964&privateLayout=false",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 624,
+            "sha256": "ca61e73ee289f57e6db82bc7f8919f7a7274524a0336ad7a79e00c6e54f7ec9c"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://news.excellusbcbs.com/developer-info/",
+            "final_url": "https://news.excellusbcbs.com/developer-info/",
+            "http_status": 200,
+            "page_title": "Developer Information | News | Excellus BlueCross BlueShield",
+            "visible_text_chars": 3033,
+            "artifact_path": "data/raw/portals/excellus-bcbs/news_excellusbcbs_com_developer_info_39ffc0bb9f.html",
+            "sha256": "a25f62c45e439cff2c5ed2de35b7b7d30bac19f2daf9e09cf5d7af6bdb082255",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "healthpartners",
@@ -552,18 +1571,59 @@
       "developer_portal_url": "https://developerportal.healthpartners.com/provider-directory/",
       "final_url": "https://developerportal.healthpartners.com/provider-directory/",
       "http_status": 200,
-      "latency_ms": 256,
+      "latency_ms": 633,
       "page_title": "Provider Directory API | HealthPartners",
       "visible_text_chars": 4236,
       "text_sha256": "374c048e14409310d9055230d0fa121608d129b516d3969871206092be85840a",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:44Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:46Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://developerportal.healthpartners.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://developerportal.healthpartners.com/sitemap.xml",
+            "http_status": 404,
+            "ok": true,
+            "content_length": 153,
+            "sha256": "e3f6df9d79046312dc18023269c502836918b765421013e8f922b577d6b5dc3f"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://developerportal.healthpartners.com/",
+            "final_url": "https://developerportal.healthpartners.com/",
+            "http_status": 200,
+            "page_title": "Developer access to HealthPartners interoperability data | HealthPartners",
+            "visible_text_chars": 1999,
+            "artifact_path": "data/raw/portals/healthpartners/developerportal_healthpartners_com_4a201271fa.html",
+            "sha256": "54e82fe2ca5436f2bc9c00eaf338dff36fdddd6948d8694706d8ea7e5dd9b0f1",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "bcbs-sc",
@@ -571,18 +1631,59 @@
       "developer_portal_url": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/provider-directory-api.html",
       "final_url": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/provider-directory-api.html",
       "http_status": 200,
-      "latency_ms": 237,
+      "latency_ms": 744,
       "page_title": "Provider Directory API | BlueCross BlueShield of South Carolina",
-      "visible_text_chars": 4089,
-      "text_sha256": "d37c25ece9e52f5399063bf4de94293e50d3594bb2fe3114770aabf3af62f754",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "visible_text_chars": 4589,
+      "text_sha256": "fa1569c217f2d67164311fc4f6f6c2c68ae06c9b07ba64f3dfbbb0bb521d91cc",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:44Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:47Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://www.southcarolinablues.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://www.southcarolinablues.com/sitemap.xml",
+            "http_status": 404,
+            "ok": true,
+            "content_length": 760,
+            "sha256": "419426772fee94d72e16ec6bfb737276675748440b7f86d0967b6fc4e3558c4b"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 0,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/",
+            "final_url": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/",
+            "http_status": 403,
+            "page_title": "403 Forbidden",
+            "visible_text_chars": 74,
+            "artifact_path": "data/raw/portals/bcbs-sc/www_southcarolinablues_com_en_home_universal_interdev_developers_4ab6d5968d.html",
+            "sha256": "5b13fb5957b84ef7bb9d0b6cd509c947ff6a37d67efdac2b896ddd3b908aad10",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "bcbs-la",
@@ -844,18 +1945,60 @@
       "developer_portal_url": "https://developer.wellmark.com/",
       "final_url": "https://developer.wellmark.com/",
       "http_status": 200,
-      "latency_ms": 382,
+      "latency_ms": 785,
       "page_title": "Wellmark Developer Portal",
       "visible_text_chars": 25,
       "text_sha256": "575c4ee8a5b0132760c88ad145d7512c8cd75960f0e19a79558b86de775e1ab5",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:44Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:47Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [],
+        "sitemap_fetches": [],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 2,
+        "http_200_page_count": 2,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://developer.wellmark.com/apilibrary",
+            "final_url": "https://developer.wellmark.com/apilibrary",
+            "http_status": 200,
+            "page_title": "Wellmark Developer Portal",
+            "visible_text_chars": 25,
+            "artifact_path": "data/raw/portals/wellmark-bcbs/developer_wellmark_com_apilibrary_c26e61e758.html",
+            "sha256": "cfaeb438c058f6ec61d048f240f094cd975685e34a12c3e5d45728598ed38988",
+            "source_kind": "known_spec_url",
+            "error": null
+          },
+          {
+            "url": "https://developer.wellmark.com/",
+            "final_url": "https://developer.wellmark.com/",
+            "http_status": 200,
+            "page_title": "Wellmark Developer Portal",
+            "visible_text_chars": 25,
+            "artifact_path": "data/raw/portals/wellmark-bcbs/developer_wellmark_com_691fea704f.html",
+            "sha256": "cfaeb438c058f6ec61d048f240f094cd975685e34a12c3e5d45728598ed38988",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "arkansas-bcbs",
@@ -1484,18 +2627,108 @@
       "developer_portal_url": "https://www.ppmco.org/interoperability/provider-directory-api-access/",
       "final_url": "https://www.ppmco.org/interoperability/provider-directory-api-access/",
       "http_status": 200,
-      "latency_ms": 424,
+      "latency_ms": 611,
       "page_title": "Provider Directory API - Priority Partners MCO",
       "visible_text_chars": 5184,
       "text_sha256": "c09b724b67d4d1f27dfec58ad6d5980d3e61ce58bea1da96d1c51ae753ccad27",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:45Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:47Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://www.ppmco.org"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://www.ppmco.org/sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 1928,
+            "sha256": "18e0f2028345649a3425376badb51df573bb2fb8fe28d026dcd4c604a6f97469"
+          },
+          {
+            "url": "https://www.ppmco.org/post-sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 24077,
+            "sha256": "12ae7b99c7bec2cbdde9a2e561054b28465b5e809fa9e4d49289d748e5832dee"
+          },
+          {
+            "url": "https://www.ppmco.org/page-sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 43688,
+            "sha256": "14858ce10e5c1d5d9a06e5f733b99cb6c73c5a0ee8b8abf9bdbe42c4abf0e5e2"
+          },
+          {
+            "url": "https://www.ppmco.org/faq-sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 30505,
+            "sha256": "a32c9a47157821e6ffeec9dbcff2d9a3fa0378bb6e252123bc7f6faecab70fc5"
+          },
+          {
+            "url": "https://www.ppmco.org/member_document-sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 1232,
+            "sha256": "360c48aec2a804f35d5bb758b8f739e1a7bdd7e6d7c68429d7bfb0b848a518bd"
+          },
+          {
+            "url": "https://www.ppmco.org/important_form-sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 3051,
+            "sha256": "b0d66a0c06b72c42dcbe99e82e6fcc79873420579ebae2461cf9c5fc507ef4d2"
+          },
+          {
+            "url": "https://www.ppmco.org/wellness_class-sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 7581,
+            "sha256": "d463e2f9dd1e714d9607646a929198104466e0bb6ec83ac11e7edd19042c5f6d"
+          },
+          {
+            "url": "https://www.ppmco.org/health-guide-sitemap.xml",
+            "http_status": 200,
+            "ok": true,
+            "content_length": 6412,
+            "sha256": "1aaaebc3a296ca35ecbb36acf2bf4188270bbc3e5fce98c898eb6d206939d5d1"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://www.ppmco.org/interoperability/",
+            "final_url": "https://www.ppmco.org/interoperability/",
+            "http_status": 200,
+            "page_title": "Interoperability - Priority Partners MCO",
+            "visible_text_chars": 2670,
+            "artifact_path": "data/raw/portals/johns-hopkins-hp/www_ppmco_org_interoperability_64b756f7ff.html",
+            "sha256": "0546f6b6d1508401ee10da0fd004aa57f9b78702a38844dc085d69ecb75ab2dd",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "pacificsource",
@@ -1560,17 +2793,17 @@
       "developer_portal_url": "https://www.alignmenthealth.com/interoperability-apis",
       "final_url": "https://www.alignmenthealth.com/interoperability-apis",
       "http_status": 200,
-      "latency_ms": 406,
+      "latency_ms": 677,
       "page_title": "API | Alignment Health",
       "visible_text_chars": 2183,
       "text_sha256": "1f535bcde23daf4f0e89eb27ee58b8c9753079b9f15e75e8b2d714bf30008de7",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:46Z",
+      "audited_at_utc": "2026-12-19T04:52:47Z",
       "error": null
     },
     {
@@ -1883,18 +3116,18 @@
       "display_name": "Quartz Health Solutions",
       "developer_portal_url": "https://quartzbenefits.com/contact-quartz/interoperability-apis/",
       "final_url": "https://quartzbenefits.com/contact-quartz/interoperability-apis/",
-      "http_status": 200,
-      "latency_ms": 1232,
-      "page_title": "Interoperability APIs - Quartz Benefits",
-      "visible_text_chars": 16079,
-      "text_sha256": "dc8a8a158a623cd7bb71fe10c418f58f3203c5c0a62006565d5ce8db011afe45",
+      "http_status": 403,
+      "latency_ms": 174,
+      "page_title": "Just a moment...",
+      "visible_text_chars": 16,
+      "text_sha256": "301dc171e5fa8c5fdeb69592a92a5c378f5f758f68d2338200235d60eb04b9ad",
       "content_changed": true,
-      "cache_status": "fetched_and_scanned",
+      "cache_status": "http_403",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:47Z",
+      "audited_at_utc": "2026-12-19T04:52:47Z",
       "error": null
     },
     {
@@ -1960,17 +3193,17 @@
       "developer_portal_url": "https://interoperability.healthspring.com/",
       "final_url": "https://interoperability.healthspring.com/",
       "http_status": 200,
-      "latency_ms": 886,
+      "latency_ms": 994,
       "page_title": "Interop",
       "visible_text_chars": 7,
       "text_sha256": "77bb728f0ccce20313373a0104c80718ebf564de45485a4d6649d0eb5c1b2af7",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {},
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:47Z",
+      "audited_at_utc": "2026-12-19T04:52:48Z",
       "error": null
     },
     {
@@ -2029,12 +3262,12 @@
       "developer_portal_url": "https://data.bluekc.com/",
       "final_url": "https://data.bluekc.com/",
       "http_status": 200,
-      "latency_ms": 177,
+      "latency_ms": 261,
       "page_title": "Blue KC Interoperability Developer Portal",
       "visible_text_chars": 1881,
       "text_sha256": "9bf058364efbff842c7e7dd7f35a95e57982d2c8e6357bb0c145f744e7dc13b7",
-      "content_changed": false,
-      "cache_status": "unchanged_cached",
+      "content_changed": true,
+      "cache_status": "fetched_and_scanned",
       "epa_signal_detected": false,
       "matched_categories": [
         "payer_to_payer"
@@ -2046,8 +3279,49 @@
         ]
       },
       "gemini_extraction": null,
-      "audited_at_utc": "2026-12-14T11:45:46Z",
-      "error": null
+      "audited_at_utc": "2026-12-19T04:52:47Z",
+      "error": null,
+      "secondary_spec_audit": {
+        "secondary_spec_domains": [
+          "https://cmsapiportal.hmhs.com"
+        ],
+        "sitemap_fetches": [
+          {
+            "url": "https://cmsapiportal.hmhs.com/sitemap.xml",
+            "http_status": 503,
+            "ok": true,
+            "content_length": 319,
+            "sha256": "e97f94a475f32f611623a3b2582d5bb1f2fcf96436616a78a17c45cb1d556fb0"
+          }
+        ],
+        "sitemap_matched_url_count": 0,
+        "fetched_page_count": 1,
+        "http_200_page_count": 1,
+        "workflows_detected": {
+          "crd": false,
+          "dtr": false,
+          "pas_submit": false,
+          "pas_inquire": false,
+          "pas_subscription_push": false,
+          "cdex_submit_attachment": false,
+          "athenaone_fhir_pa": false
+        },
+        "caveats": [],
+        "evidence": {},
+        "archived_pages": [
+          {
+            "url": "https://data.bluekc.com/",
+            "final_url": "https://data.bluekc.com/",
+            "http_status": 200,
+            "page_title": "Blue KC Interoperability Developer Portal",
+            "visible_text_chars": 1881,
+            "artifact_path": "data/raw/portals/blue-kc/data_bluekc_com_d9effa6041.html",
+            "sha256": "ddf9cc73cb7e2c4e61f21a1090bfd3cd9f78d3e72459570b3c078120de36d9a3",
+            "source_kind": "known_spec_url",
+            "error": null
+          }
+        ]
+      }
     },
     {
       "payer_id": "parkland-community-hp",
