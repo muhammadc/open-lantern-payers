@@ -5730,6 +5730,12 @@
 
       if (urlParams.get("correct") === "1") {
         openCorrectRecordModal(null);
+        // Drop the param so the open modal state isn't a separate crawlable/shareable URL.
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.delete("correct");
+          history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+        } catch (_) {}
       }
     } catch (err) {
       const summary = $("#readiness-summary-line");
