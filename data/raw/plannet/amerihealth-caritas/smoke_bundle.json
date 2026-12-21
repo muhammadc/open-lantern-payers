@@ -2,7 +2,7 @@
   "resourceType": "Bundle",
   "id": "0",
   "type": "searchset",
-  "total": 61254,
+  "total": 61212,
   "link": [ {
     "relation": "self",
     "url": "/v1/fhir/Location?_count=2"
@@ -11,13 +11,13 @@
     "url": "/v1/fhir/Location?_count=2&_getpagesoffset=2"
   } ],
   "entry": [ {
-    "fullUrl": "/v1/fhir/Location/location-2102386378614952-3077704682914704",
+    "fullUrl": "/v1/fhir/Location/location-452242495146325-3581491191164351",
     "resource": {
       "resourceType": "Location",
-      "id": "location-2102386378614952-3077704682914704",
+      "id": "location-452242495146325-3581491191164351",
       "meta": {
         "versionId": "1.0",
-        "lastUpdated": "2026-12-18T14:53:13.000+00:00",
+        "lastUpdated": "2026-12-21T13:30:40.000+00:00",
         "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
       },
       "identifier": [ {
@@ -28,11 +28,11 @@
             "display": "Healthsparq Provider Location key"
           } ]
         },
-        "value": "2102386378614952-3077704682914704"
+        "value": "452242495146325-3581491191164351"
       } ],
       "status": "active",
-      "name": "JEFFERSON PRIMARY CARE CHALFONT",
-      "alias": [ "BRETT S FISSEL", "JEFFERSON PRIMARY CARE CHALFONT" ],
+      "name": "CHCA GASTROENTEROLOGY & NUTRITION",
+      "alias": [ "MARIE A CONRAD", "CHCA GASTROENTEROLOGY & NUTRITION" ],
       "type": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
@@ -41,28 +41,28 @@
         } ]
       } ],
       "telecom": [ {
-        "system": "phone",
-        "value": "2159979737",
+        "system": "fax",
+        "value": "2155903053",
         "use": "work"
       }, {
-        "system": "fax",
-        "value": "2159979738",
+        "system": "phone",
+        "value": "2155901000",
         "use": "work"
       } ],
       "address": {
         "use": "work",
         "type": "physical",
-        "text": "1600 HORIZON DR STE 117 Address(address1=1600 HORIZON DR STE 117, address2=null, city=CHALFONT, state=PA, zip=18914, postalSubCode=null, county=Bucks, country=US, point=Point(latitude=40.262054, longitude=-75.22025), distance=0.0)",
-        "line": [ "1600 HORIZON DR STE 117" ],
-        "city": "CHALFONT",
-        "district": "Bucks",
+        "text": "3401 CIVIC CENTER BLVD Address(address1=3401 CIVIC CENTER BLVD, address2=null, city=PHILADELPHIA, state=PA, zip=19104, postalSubCode=null, county=Philadelphia, country=US, point=Point(latitude=39.9487, longitude=-75.19354), distance=0.0)",
+        "line": [ "3401 CIVIC CENTER BLVD" ],
+        "city": "PHILADELPHIA",
+        "district": "Philadelphia",
         "state": "PA",
-        "postalCode": "18914",
+        "postalCode": "19104",
         "country": "US"
       },
       "position": {
-        "longitude": 40.262054,
-        "latitude": -75.22025
+        "longitude": 39.9487,
+        "latitude": -75.19354
       },
       "managingOrganization": {
         "extension": [ {
@@ -84,13 +84,13 @@
       } ]
     }
   }, {
-    "fullUrl": "/v1/fhir/Location/location-6670805036970151-4818961181487224",
+    "fullUrl": "/v1/fhir/Location/location-7981242801109696-7787973030809369",
     "resource": {
       "resourceType": "Location",
-      "id": "location-6670805036970151-4818961181487224",
+      "id": "location-7981242801109696-7787973030809369",
       "meta": {
         "versionId": "1.0",
-        "lastUpdated": "2026-12-18T14:53:13.000+00:00",
+        "lastUpdated": "2026-12-21T13:30:40.000+00:00",
         "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
       },
       "identifier": [ {
@@ -101,11 +101,11 @@
             "display": "Healthsparq Provider Location key"
           } ]
         },
-        "value": "6670805036970151-4818961181487224"
+        "value": "7981242801109696-7787973030809369"
       } ],
       "status": "active",
-      "name": "CHOP CARE NETWORK COBBS CREEK",
-      "alias": [ "ROY WADE JR", "CHOP CARE NETWORK COBBS CREEK" ],
+      "name": "JEFFERSON NEUROLOGY ASSOCIATES",
+      "alias": [ "ABDOLMOHAMAD ROSTAMI", "JEFFERSON NEUROLOGY ASSOCIATES" ],
       "type": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
@@ -115,27 +115,27 @@
       } ],
       "telecom": [ {
         "system": "phone",
-        "value": "2154762223",
+        "value": "2159551234",
         "use": "work"
       }, {
         "system": "fax",
-        "value": "2154763981",
+        "value": "2155032430",
         "use": "work"
       } ],
       "address": {
         "use": "work",
         "type": "physical",
-        "text": "225 S COBBS CREEK PKWY Address(address1=225 S COBBS CREEK PKWY, address2=null, city=PHILADELPHIA, state=PA, zip=19139, postalSubCode=null, county=Philadelphia, country=US, point=Point(latitude=39.958725, longitude=-75.24707), distance=0.0)",
-        "line": [ "225 S COBBS CREEK PKWY" ],
+        "text": "1101 CHESTNUT ST 10TH FL Address(address1=1101 CHESTNUT ST 10TH FL, address2=null, city=PHILADELPHIA, state=PA, zip=19107, postalSubCode=null, county=Philadelphia, country=US, point=Point(latitude=39.950523, longitude=-75.15911), distance=0.0)",
+        "line": [ "1101 CHESTNUT ST 10TH FL" ],
         "city": "PHILADELPHIA",
         "district": "Philadelphia",
         "state": "PA",
-        "postalCode": "19139",
+        "postalCode": "19107",
         "country": "US"
       },
       "position": {
-        "longitude": 39.958725,
-        "latitude": -75.24707
+        "longitude": 39.950523,
+        "latitude": -75.15911
       },
       "managingOrganization": {
         "extension": [ {

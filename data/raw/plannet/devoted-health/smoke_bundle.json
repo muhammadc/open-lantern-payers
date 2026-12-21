@@ -1,8 +1,8 @@
 {
   "resourceType": "Bundle",
-  "id": "09f2ecf2-c984-43b5-a7e4-d1134b3b12ca",
+  "id": "08eea5cf-307e-488c-9461-39d1dec0d044",
   "meta": {
-    "lastUpdated": "2026-12-21T13:04:11.721+00:00"
+    "lastUpdated": "2026-12-21T15:53:54.133+00:00"
   },
   "type": "searchset",
   "link": [ {
@@ -10,24 +10,24 @@
     "url": "https://fhir.devoted.com/fhir/Location?_count=2&address-postalcode=33136"
   }, {
     "relation": "next",
-    "url": "https://fhir.devoted.com/fhir?_getpages=09f2ecf2-c984-43b5-a7e4-d1134b3b12ca&_getpagesoffset=2&_count=2&_pretty=true&_bundletype=searchset"
+    "url": "https://fhir.devoted.com/fhir?_getpages=08eea5cf-307e-488c-9461-39d1dec0d044&_getpagesoffset=2&_count=2&_pretty=true&_bundletype=searchset"
   } ],
   "entry": [ {
-    "fullUrl": "https://fhir.devoted.com/fhir/Location/location-5c9a245d-55c2-4c6b-8f59-dcd938aacb75",
+    "fullUrl": "https://fhir.devoted.com/fhir/Location/location-88ee2a7f-cfb2-46ec-8bc5-3339622a523c",
     "resource": {
       "resourceType": "Location",
-      "id": "location-5c9a245d-55c2-4c6b-8f59-dcd938aacb75",
+      "id": "location-88ee2a7f-cfb2-46ec-8bc5-3339622a523c",
       "meta": {
         "versionId": "1",
-        "lastUpdated": "2026-12-17T14:26:49.910+00:00",
+        "lastUpdated": "2026-12-21T14:27:39.410+00:00",
         "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
       },
       "status": "active",
       "address": {
         "use": "work",
         "type": "both",
-        "text": "1801 NW 9th Ave, Suite 210, Miami, FL 33136, US",
-        "line": [ "1801 NW 9th Ave", "Suite 210" ],
+        "text": "1801 NW 9th Ave, Suite 206, Miami, FL 33136, US",
+        "line": [ "1801 NW 9th Ave", "Suite 206" ],
         "city": "Miami",
         "state": "FL",
         "postalCode": "33136",
@@ -42,29 +42,29 @@
       "mode": "match"
     }
   }, {
-    "fullUrl": "https://fhir.devoted.com/fhir/Location/location-521891ca-4c21-4f4b-a680-182c7b5db7bb",
+    "fullUrl": "https://fhir.devoted.com/fhir/Location/location-85b8c316-454f-481c-9778-31c29af1de55",
     "resource": {
       "resourceType": "Location",
-      "id": "location-521891ca-4c21-4f4b-a680-182c7b5db7bb",
+      "id": "location-85b8c316-454f-481c-9778-31c29af1de55",
       "meta": {
         "versionId": "1",
-        "lastUpdated": "2026-12-17T14:26:51.821+00:00",
+        "lastUpdated": "2026-12-21T14:27:41.442+00:00",
         "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
       },
       "status": "active",
       "address": {
         "use": "work",
         "type": "both",
-        "text": "1050 NW 14th St, Miami, FL 33136, US",
-        "line": [ "1050 NW 14th St" ],
+        "text": "1801 NW 9th Ave, Suite 201, Miami, FL 33136, US",
+        "line": [ "1801 NW 9th Ave", "Suite 201" ],
         "city": "Miami",
         "state": "FL",
         "postalCode": "33136",
         "country": "US"
       },
       "position": {
-        "longitude": -80.21252369999999,
-        "latitude": 25.78738200000000
+        "longitude": -80.21015000000000,
+        "latitude": 25.79240000000000
       }
     },
     "search": {
