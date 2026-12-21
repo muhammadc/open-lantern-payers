@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html  lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+<head>
+  <meta charset="utf-8" />
+<link rel="canonical" href="https://developer.bcbsfl.com/interop/interop-developer-portal/product/732" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/themes/fbportal/favicon.ico" type="image/vnd.microsoft.icon" />
+
+    <title>PDEX FHIR Service Product | API Developer Portal</title>
+    <link rel="stylesheet" media="all" href="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/files/css/css_ffk2CYia9svKXCOFfqPxV5rKltwUja_f0dqTgDIEM5s.css?delta=0&amp;language=en&amp;theme=fbportal&amp;include=eJxtkGtywyAMhC9EzZEYGRSiCSANku369oUknenU-QOr5bH6BEIxgJBfQSm6yK1htGB3rOhTZyH7ZypHghIqJoJQqD3U4RYi84NwbFUKQYvoP5lhhY4Ov22-G99vAmV5l-62CneD4nPhFcqX2jn87O7c8BQ2_yvCPEFHa52dVx-5vypjLkbi_2gnkDEUhhSkc-6o6q-WGyJt0d5TuCL6GzeDA5UrLpNntNLs08WrtTzn5vRUwzoT0O2Eh_rnutSRPGh2tgE7eMJBKaONSNpRDfoPwgelxw" />
+<link rel="stylesheet" media="all" href="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/files/css/css_DH-hssgqrId2UJBYZg2Jt-ouy5D-BqcIFGtUWvH3Y5g.css?delta=1&amp;language=en&amp;theme=fbportal&amp;include=eJxtkGtywyAMhC9EzZEYGRSiCSANku369oUknenU-QOr5bH6BEIxgJBfQSm6yK1htGB3rOhTZyH7ZypHghIqJoJQqD3U4RYi84NwbFUKQYvoP5lhhY4Ov22-G99vAmV5l-62CneD4nPhFcqX2jn87O7c8BQ2_yvCPEFHa52dVx-5vypjLkbi_2gnkDEUhhSkc-6o6q-WGyJt0d5TuCL6GzeDA5UrLpNntNLs08WrtTzn5vRUwzoT0O2Eh_rnutSRPGh2tgE7eMJBKaONSNpRDfoPwgelxw" />
+
+      <script src="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/files/js/js_08tqP43wt0A4nj703Zb1wklLxZ2qf_u2eFvrPaDu8xY.js?scope=header&amp;delta=0&amp;language=en&amp;theme=fbportal&amp;include=eJxtkGtywzAIhC-kREfSIBnLNLKgCNvJ7UsyfaRtfmlZmG9WC0IlgUgcWx5FKWPIzDZMQeK3SqKYqJM9LYWFd9RQuHcslmzBFeOkLH7225zpejLIDSeF-md3Z8yNjwX61B44xUjdUDu089v7hno7z6xrwC0V5guhP6s0gl4wvjIDXq1Rv3iYTRzyOYY5C6tBi7VxhnYadnO_hpm7wYGD71F_9HnsNVBevR7vaOAYxD2VBcslvra_rtd4_8VjMuZmJPFJB4GKqTFMXitXdUL8bwUX01YsZhhUws7mUZ2dDpoq2vBSdxwG-gEeprJk"></script>
+<script src="https://developer.bcbsfl.com/interop/interop-developer-portal/libraries/fontawesome/js/all.min.js?v=6.4.2" defer></script>
+
+        </head>
+<body class="context--product-732 user-registry-oidc route-productview ur-count-3 role-anonymous path-product context-product-732 has-glyphicons bx--global-light-ui">
+<div class="visually-hidden" role="complementary" aria-label="Skip to main content">
+  <a href="#main-content" class="visually-hidden focusable skip-link">
+    Skip to main content  </a>
+</div>
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+        
+          <header>
+                <div class="region region-topbar">
+    <section id="block-fbportal-navbartop" class="block block-block-content block-navbar-top block-block-content0bdd871b-b6e2-4ad2-948b-cfdfef660d88 clearfix" aria-label="Navbar Top">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><div class="head"><div class="row"><div class="col-md-6 columns"><section class="block block-block"><ul class="clearfix d-sm-flx" id="topbar-selector"><li class="first leaf" data-mark="home"><a class="active-trail" href="https://floridablue.com"><span class="vert-text">FloridaBlue.com</span></a></li></ul></section></div><div class="col-md-6 columns"><section class="block block-block"><ul class="right"><li><a class="lang contact global" href="https://www.floridablue.com/general/contact-us" target="_self"><span>Contact Us</span></a></li></ul></section></div></div></div></div>
+      
+  </section>
+
+
+  </div>
+
+            </header>
+    
+
+          <header class="section-header">
+                                                  <div  class="row navbar navbar-default container" id="navbar">
+                              <div class="navbar-header col-md-8 col-sm-8 col-xs-3">
+                    <div class="region region-navigation">
+    <section id="block-fbportal-branding" class="block block-system block-site-branding block-system-branding-block clearfix" aria-label="Site branding">
+  
+    
+
+        <a class="logo navbar-btn pull-left" href="/interop/interop-developer-portal/" title="Home" rel="home">
+          <i class="fb-logo"></i>
+    </a>
+    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+      </section>
+
+<nav role="navigation"
+     aria-labelledby="block-fbportal-main-menu-menu" id="block-fbportal-main-menu" class="main-menu block-main">
+            <h2 class="sr-only" id="block-fbportal-main-menu-menu">Main menu</h2>
+
+    <div id="navbar-collapse" class="navbar-collapse collapse">
+    
+              <ul class="menu nav navbar-nav">
+                            <li class="front home">
+        <a href="/interop/interop-developer-portal/" title="Portal homepage" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+                  </li>
+                        <li class="viewproductspage-1 api-products">
+        <a href="/interop/interop-developer-portal/product" title="Browse available APIs" data-drupal-link-system-path="product">API Products</a>
+                  </li>
+                        <li class="ibm-apimsupport support">
+        <a href="/interop/interop-developer-portal/support" title="How to get help" data-drupal-link-system-path="support">Support</a>
+                  </li>
+        </ul>
+  
+
+
+      </div>
+</nav>
+  </div>
+
+                </div>
+                <div class="navbar-right col-md-4 col-sm-4 col-xs-9">
+                    <div class="region region-navigation-right">
+    <nav role="navigation" aria-labelledby="block-fbportal-login-menu" id="block-fbportal-login" class="block-login">
+            
+  <h2 class="visually-hidden" id="block-fbportal-login-menu">Log in</h2>
+  
+
+        
+      <ul class="menu menu--login nav">
+                      <li class="first last">
+                                        <a href="/interop/interop-developer-portal/user/login" title="Sign in to your account" data-drupal-link-system-path="user/login">Sign in</a>
+              </li>
+        </ul>
+  
+
+  </nav>
+<section id="block-fbportal-searchiconblock" class="block block-ibm-apim block-search-icon-block block-ibm-apim-search-icon clearfix" aria-label="Search Icon Block">
+  
+    
+
+      
+<div class="ibmapimSearch" role="search" aria-label="Search this site">
+  <div class="imageContainer">
+    <a title="Search this site" href="/interop/interop-developer-portal/search/content">
+
+      <svg role="img" aria-labelledby="ibmapimSearchTitle" width='24' height='24' viewBox='0 0 32 32'
+           fill-rule='evenodd'>
+        <title id="ibmapimSearchTitle">Search this site</title>
+        <path d="M30,28.59,22.45,21A11,11,0,1,0,21,22.45L28.59,30ZM5,14a9,9,0,1,1,9,9A9,9,0,0,1,5,14Z"
+              transform="translate(0 0)"/>
+        </path>
+      </svg>
+    </a>
+  </div>
+</div>
+  </section>
+
+
+  </div>
+
+                </div>
+
+                            </div>
+                  
+      </header>
+    
+
+
+  <div role="main" class="apicMainContent main-container container js-quickedit-main-content">
+    <div class="row">
+
+            
+                  <section class="col-sm-12" aria-label="Main content">
+
+                                      <div class="highlighted">  <div class="region region-highlighted">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+</div>
+                  
+                
+                
+                
+                          <a id="main-content"></a>
+            <div class="region region-content">
+      <article id="node-732"  data-history-node-id="732" about="/interop/interop-developer-portal/node/732" aria-labelledby="node-732-title" class="node node--id-732 node--type-product node--view-mode-full productnodeid-732 producttitle-pdex-fhir-service-product productversion-100 productstate-published" aria-label="PDEX FHIR Service Product">
+  <div class="apicProduct">
+    <header class="node__header--has-meta node__header apicProductHeader">
+      <div class="breadcrumb">
+        <a href="/interop/interop-developer-portal/product">Products</a> /
+      </div>
+      <div class="apicProductTitle">
+                  <div class="apicProductIcon">
+            <img src="/interop/interop-developer-portal/modules/product/images/product_09.png" alt=""/>
+          </div>
+                <div class="apicProductTitleText">
+          <h1 class="productName apicTruncate">
+                <span id="node-732-title"
+                      class="field field-name-title field-formatter-string field-type-string field-label-hidden">
+<span>PDEX FHIR Service Product</span>
+</span>
+          </h1>
+                      <span class="apicProductVersion">
+            <div class="field field--name-apic-version field--type-string field--label-hidden field--item">1.0.0</div>
+      </span>
+                    
+            <div class="field field--name-apic-rating field--type-voting-api-field field--label-hidden field--item"><div class="votingapi-widgets fivestar form-group"><form class="node-product-732-vote-apic-rating__vote-vote-votingapi-fivestar-form vote-form" id="vote-form" data-drupal-selector="node-product-732-vote-apic-rating-vote-vote-votingapi-fivestar-form" action="/interop/interop-developer-portal/product/732" method="post" accept-charset="UTF-8">
+  <div class="bx--form-item js-form-item form-item js-form-type-select form-type-select js-form-item-value form-item-value form-no-label form-disabled form-group">
+        <div class="select-wrapper"><select autocomplete="off" data-result-value="-1" data-vote-value="-1" data-style="bootstrap-stars" data-show-own-vote="false" disabled="disabled" data-drupal-selector="edit-value" class="form-select form-control" id="edit-value" name="value" aria-labelledby="edit-value-label"><option
+            value="1">Poor</option><option
+            value="2">Not so poor</option><option
+            value="3">Average</option><option
+            value="4">Good</option><option
+            value="5">Very good</option></select></div>
+        </div>
+<input autocomplete="off" data-drupal-selector="form-cb9shdaihhscnlmix5u8s-uqfuatotm-khiec9enkze" type="hidden" name="form_build_id" value="form-cb9SHDaiHhscNLmiX5U8s_UQfuaTOTM-kHIEc9eNKzE" /><input data-drupal-selector="edit-node-product-732-vote-apic-rating-vote-vote-votingapi-fivestar-form" type="hidden" name="form_id" value="node_product_732_vote_apic_rating__vote_vote_votingapi_fivestar_form" /><button data-drupal-selector="edit-submit" class="button button--primary js-form-submit form-submit btn-success btn icon-before" type="submit" id="edit-submit--2" name="op" value="Save"><span class="icon glyphicon glyphicon-ok" aria-hidden="true"></span>
+Save</button>
+</form>
+</div>
+</div>
+      
+        </div>
+              </div>
+    </header>
+    <div class="SplitPane vertical">
+            <div class="mainProductContent Pane vertical Pane2">
+                <div
+            class="node__content apicProductBody apisandplans ">
+          <div class="apicProductTags">
+            
+          </div>
+                              <div class="apicAttachments">
+            
+          </div>
+                                <div class="customFields">
+                              <div class="product-billing-url">
+                  
+                </div>
+                          </div>
+                              <div class="field apis">
+            <h3 class="field__label label">APIs</h3>
+            <ul class="apicProductApiList">
+              <div class="views-element-container form-group"><div class="apicProductApiList view view-product-content view-id-product_content view-display-id-page_1 js-view-dom-id-6d91d2aa0dee7c4d7c5ecf9f82e7093d3267b7c6d2a37a8204dd4ceed6d9aec2">
+  
+    
+      
+      <div class="view-content">
+      <ul id="views-bootstrap-product-content-page-1"  class="views-bootstrap-list-group views-view-list-group list-group">
+          <li class="list-group-item">
+                    <p class="list-group-item-text">
+
+<article id="node-726" tooltip-id="node-726"  data-history-node-id="726" about="/interop/interop-developer-portal/node/726" aria-labelledby="node-726-title" class="node node--id-726 node--type-api node--view-mode-embedded apititle-pdex-fhir-service-api apiversion-110 apistate-online apienforced-1 bx--card" aria-label="PDEX FHIR Service API">
+          <div class="apicApiCard apicApiEmbedded">
+          <div class="apicCardIcon">
+        <img class="bx--about__icon" src="/interop/interop-developer-portal/modules/apic_api/images/api_03.png" alt=""/>
+      </div>
+        <div class="apicApiCardMain">
+      <div class="bx--about__title--name" data-toggle="tooltip" data-placement="bottom"
+           title="PDEX FHIR Service API">
+                <a href="/interop/interop-developer-portal/product/732/api/726" rel="bookmark">
+                      <span id="node-726-title" class="apicApiName apicTruncate">
+<span>PDEX FHIR Service API</span>
+</span>
+                          <div class="apicApiCardVersion">
+            <div class="field field--name-apic-version field--type-string field--label-hidden field--item">1.1.0</div>
+      </div>
+                      </a>
+      </div>
+              <div class="apicApiDesc apicFade"
+             title="API Documentation The Florida Blue PDEX FHIR service allows  Providers to retrieve payer information regarding current and prior  healthcare services to make Encounter and Clinical data available through  the Patient Access API to better manage the member’s care. This PDEX  service enables physician practices insight into a complete representation  of the member’s care. 
+Technical Standards &amp;bull; USCDI, at 45 CFR 170.213  &amp;bull; FHIR Release 4.0.1  https://www.hl7.org/fhir/R4/  &amp;bull; HL7 FHIR U.S. Core IG STU 5.0.1 https://hl7.org/fhir/us/core/STU5.0.1/    &amp;bull; HL7 SMART APP Launch Framework IG 1.0.0  https://hl7.org/fhir/smart-app-launch/  &amp;bull; OpenID Connect Core 1.0  https://openid.net/specs/openid-connect-core-1_0.html Recommended Implementation Guides (IGs)  &amp;bull; CARIN for Blue Button IG Version STU 1.1.0  https://hl7.org/fhir/us/carin-bb/STU1.1/index.html  &amp;bull; Da Vinci PDex IG Version STU 2.0.0 https://hl7.org/fhir/us/davinci-pdex/index.html  &amp;bull; Da Vinci PDex U.S. Drug Formulary IG Version STU 1.1.0 https://hl7.org/fhir/us/Davinci-drug-formulary/
+To get started, please follow these steps:
+1. Create an Account in the Production environment.  After signing up, you will receive an email notification with a link to verify  the email. Note: The link is only good for 30 mins. If it expires, you&#039;ll  have to start again
+2. After verifying your email address, you will  receive another email that your information has been verified. Verification  can take up to a couple days once approved. Once you receive an email that  your account has been verified, activate your account by clicking the link  in the email to fill out the captcha input and login for the first time to  complete registration. Note: You will receive a one-time password email  that is valid for 15 minutes
+3. Under Apps select Create new app
+4. Enter the Title, Description, Client Type, Privacy Policy URL, and the Application OAuth Redirect URL(s), then Save. Store the Key (Client ID) and Secret. Note: The Secret will only be displayed here one time, so please store safely for your records 
+5. After completion of creating your application, under API Products select PDEX FHIR service. Select  Subscribe
+6. Select your Application and complete the subscription
+7. An email will be sent after completing the subscription with a status of “awaiting approval”. Another email will be sent once the application subscription is “approved”. Note: This request can take more than one business day to be completed
+Once you are registered and subscribed to the PDEX FHIR service Product, please  use the below Endpoint URL and Security details to make a call to the service. See the Support section for any additional questions.">
+            <div class="field field--name-apic-description field--type-text-long field--label-hidden field--item">  <h3>API Documentation</h3> <p>The Florida Blue PDEX FHIR service allows  Providers to retrieve payer information regarding current and prior  healthcare services to make Encounter and Clinical data available through  the Patient Access API to better manage the member’s care. This PDEX  service enables physician practices insight into a complete representation  of the member’s care. </p>
+<h5>Technical Standards</h5> <p>• USCDI, at 45 CFR 170.213</p>  <p>• FHIR Release 4.0.1  <a href="https://www.hl7.org/fhir/R4/" target="_blank" rel="noopener">https://www.hl7.org/fhir/R4/</a></p>  <p>• HL7 FHIR U.S. Core IG STU 5.0.1 <a href="https://hl7.org/fhir/us/core/STU5.0.1/" target="_blank" rel="noopener">https://hl7.org/fhir/us/core/STU5.0.1/  </a></p>  <p>• HL7 SMART APP Launch Framework IG 1.0.0  <a href="https://hl7.org/fhir/smart-app-launch/" target="_blank" rel="noopener">https:/</a></p>
+
+</div>
+      </div>
+            <div class="apicCardFooter">
+        <div class="apicProtocol bx--tertiary-text">
+          
+            <div class="field field--name-api-protocol field--type-list-string field--label-hidden field--item">REST</div>
+      
+        </div>
+                  <div class="apicState bx--tertiary-text">
+            
+            <div class="field field--name-api-state field--type-list-string field--label-hidden field--item">Online</div>
+      
+          </div>
+              </div>
+    </div>
+  </div>
+</article>
+</p>
+      </li>
+    </ul>
+
+    </div>
+  
+      
+          </div>
+</div>
+
+            </ul>
+          </div>
+                                              <div class="field plans">
+              <h3 class="field__label label">Plans</h3>
+              <div class="subHeading">
+                                  <div class="notLoggedIn">
+                    <p>
+                                                                      In order to subscribe, you must <a href="/interop/interop-developer-portal/user/login">sign in</a>.                      </p>
+                  </div>
+                              </div>
+
+              <div class="planComparisonTable">
+    <div class="apicPlans">
+          <div class="planCard">
+
+                            <div class="planLocked">
+            <svg class="locked" width="20px" height="20px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <title>locked</title>
+    <path d="M24,14H22V8A6,6,0,0,0,10,8v6H8a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H24a2,2,0,0,0,2-2V16A2,2,0,0,0,24,14ZM12,8a4,4,0,0,1,8,0v6H12ZM24,28H8V16H24Z"/>
+</svg>
+          </div>
+        
+        <h2 class="planTitle productive-heading-03">
+          <span class="text" title="Default Plan">Default Plan</span>
+        </h2>
+
+                  <div class="planRatesAndBilling hasRates ">
+                          <p class="productive-heading-02">
+                                  100 calls per hour
+                              </p>
+            
+                      </div>
+        
+        
+                                                    <a class="btn btn-sm btn-primary"
+                  href="/interop/interop-developer-portal/subscription_noplan/?productId=732&planTitle=Default Plan&planId=/consumer-api/products/de2f94de-3737-40b5-8668-8cf8e1ebac85:default-plan">
+                  Select
+                </a>
+                                    
+                  <div class="planDescription body-short-01">
+            <span title="Default Plan"><p>Default Plan</p>
+</span>
+          </div>
+        
+        
+        <div class="planApis">
+                    
+          <ul class="planApiList">
+                          <li>
+                <div class="planApiCheckMark">
+                  <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <polygon points="13 24 4 15 5.414 13.586 13 21.171 26.586 7.586 28 9 13 24"/>
+  <rect data-name="&lt;Transparent Rectangle&gt;" class="cls-1" />
+</svg>
+
+                </div>
+                <span class="planApiTitle body-short-01" title="PDEX FHIR Service API">
+                  PDEX FHIR Service API
+                </span>
+                <span class="planApiVersion body-short-01">
+                  1.1.0
+                </span>
+              </li>
+                      </ul>
+        </div>
+
+                  <div class="planViewDetails">
+            <a href="#" data-toggle="modal" data-target="#planModal1" class="planDetailsButton">View details</a>
+          </div>
+              </div>
+
+      <div id="planModal1" class="modal fade">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="planDetail--header">
+              <a href="javascript:" data-toggle="modal" data-target="#planModal1" class="planDetail--modalClose" 
+              title=Close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><polygon class="cls-1" points="24 9.4 22.6 8 16 14.6 9.4 8 8 9.4 14.6 16 8 22.6 9.4 24 16 17.4 22.6 24 24 22.6 17.4 16 24 9.4"/><rect class="cls-2" width="32" height="32"/></svg></a>
+              <h2 class="productive-heading-04">Default Plan</h2>
+              <div class="body-short-01">
+                <p>Default Plan</p>
+
+              </div>
+                            <div class="planDetail--subscribe">
+                                                      <a class="btn btn-sm btn-primary"
+                      href="/interop/interop-developer-portal/subscription_noplan?productId=732&planTitle=Default Plan&planId=/consumer-api/products/de2f94de-3737-40b5-8668-8cf8e1ebac85:default-plan">
+                      Select
+                    </a>
+                                                  <div class="planDetail--planInfo">
+                                      <p class="planDetail--info productive-heading-02">
+                                              100 calls per hour
+                                          </p>
+                                                    </div>
+              </div>
+            </div>
+            <div class="planDetail--content">
+              <p class="productive-heading-03">APIs</p>
+              <table class="plansTable">
+                <thead>
+                <tr>
+                  <th><span id="twistieHeader" class="apicTwistieIcon" title="Expand / Collapse All API Details"><i
+                            class="fa fa-angle-down" data-twistieheaderid="twistie_header"></i></span></th>
+                  <th>Title</th>
+                  <th>Version</th>
+                  <th>Type</th>
+                  <th class="fixedPlanColumnWidth">Rate limits</th>
+                </tr>
+                </thead>
+                <tbody>
+                                                    <tr class="tableRow">
+                    <td><span class="apicTwistieIcon rowTwistie" title="Expand / Collapse API Details" data-rowid=1 ><i
+                            class="fa fa-angle-down" data-twistieid="twistie_1"></i></span></td>
+                    <td>PDEX FHIR Service API</td>
+                    <td>1.1.0</td>
+                    <td>REST</td>
+                    <td>
+                                              100 calls per hour
+                                          </td>
+                  </tr>
+                                                            <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /cds
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="get" colspan="3"><span class="verb">GET</span> /fhir-service/R4/Patient/{FHIRID}/{everything}
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="get" colspan="3"><span class="verb">GET</span> /{nextpageURL}
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                      </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+</div>
+
+            </div>
+                                                  <div class="comments"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+
+  </div>
+
+              </section>
+
+                </div>
+  </div>
+
+
+
+      <footer class="footer container" role="contentinfo">
+        <div class="region region-footer">
+    <section id="block-fbportal-footer-2" class="block block-block-content block-footer block-block-contentcb8bdc25-276e-4943-a06f-51730626301c clearfix" aria-label="Footer">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><div class="foot"><div class="row footer-links padding-top-9x padding-bottom-6x"><div class="col-sm-12 bottom-1x"><a class="logo padding-top-3x" href="/interop-stage/interop-developer-portal-stage" aria-label="Florida Blue" target="_top" title="Florida Blue"><em><i class="fb-logo icon-logo icon-fb-en-tagline larger-9x" aria-hidden="true">&nbsp;</i></em></a></div><div class="col-sm-6 col-md-3 col-lg-3"><h2 class="bottom-1x">Quick Links</h2><ul><li><a href="https://www.floridablue.com/find-a-floridablue-center">Find a Center</a></li><li><a href="https://www.floridablue.com/find-an-agent">Find an Agent</a></li><li><a href="https://providersearch.floridablue.com/providersearch/pub/index.htm">Find a Doctor</a></li><li><a href="https://www.floridablue.com/members/tools-resources/overview">Tools and Resources</a></li><li><a href="https://www.floridablue.com/members/tools-resources/pharmacy">Pharmacy</a></li><li><a href="https://www.floridablue.com/members/tools-resources/faq">Helpful FAQs</a></li></ul></div><div class="col-sm-6 col-md-3 col-lg-3"><h2 class="footer-inner-text bottom-1x">About Florida Blue</h2><ul><li><a href="https://www.floridablue.com/about-us/overview">About Us</a></li><li><a href="https://www.floridablue.com/foundation/overview">Florida Blue Foundation</a></li><li><a href="https://careers.floridablue.com">Careers</a></li><li><a href="https://www.floridablue.com/about-us/newsroom" target="_blank" rel="noopener">Newsroom</a></li><li><a href="https://www.floridablue.com/blog" target="_blank" rel="noopener">Blog</a></li></ul></div><div class="col-sm-12 col-md-6 col-lg-6"><p>Health insurance is offered by Blue Cross and Blue Shield of Florida, Inc., DBA Florida Blue. HMO coverage is offered by Health Options Inc., DBA Florida Blue HMO. Dental, Life and Disability are offered by Florida Combined Life Insurance Company, Inc., DBA Florida Combined Life. These companies are Independent Licensees of the Blue Cross and Blue Shield Association.</p><p>© <span id="version-year">2021</span> Blue Cross and Blue Shield of Florida, Inc. DBA Florida Blue. All rights reserved.</p></div></div><div class="row border-top padding-top-6x padding-bottom-3x"><div class="col-sm-12 col-md-12 col-lg-9 large-text-right"><ul class="global"><li><a href="https://www.floridablue.com/internet-privacy-statement" target>Internet Privacy Statement</a></li><li><a href="https://www.floridablue.com/ndnotice" target>Nondiscrimination and Accessibility Notice</a></li><li><a href="https://www.floridablue.com/terms-of-use">Terms of Use</a></li></ul></div></div></div></div>
+      
+  </section>
+
+
+  </div>
+
+    </footer>
+  
+  </div>
+
+
+<script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/interop\/interop-developer-portal\/","pathPrefix":"","currentPath":"product\/732","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"masonry":[],"ajaxPageState":{"libraries":"eJxtUeF6wyAIfCEbH8kPDUlYVZyQpHn7mbTd2qV_9Djx4AAKBQeFrAehYOAeFiuzl1DJo_HMKlqh2F_kSkVHmfTlsXDhBasJnDMGdTphQttXLi3tnRzodlHwEfsK47-3XWOIvE6Q-3iSEw4E0SXsCVykfJWWUNFSVqwZYvf1PWPduoFrMji7wHwlbFcqkSAHtJ9I56GiwZvuiq3luTSlR2gGX7gqRDtG9hAvolvjRzNwVlhReDf0hztZRjNxxq2w2idw-y805JM7JiwoQpxdmDBc7Wf6mZ3sbvGIlDkqFfuCTYERXWTo21J4rE3BninTQD8HfWz5PMY3C_tkWuNZPyWeqe7YjZFNFNNeAc1CuIo9zi61ys37wtrG1vy4lfoRtZWkBUWh_gDk0f6M","theme":"fbportal","theme_token":null},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true,"\/interop\/interop-developer-portal\/product\/732?ajax_form=1":true},"page_load_progress":{"delay":10,"elements":".page-load-progress-submit","internal_links":false,"esc_key":true,"loading_string":"Loading"},"data":{"extlink":{"extTarget":true,"extTargetAppendNewWindowLabel":"(opens in a new window)","extTargetNoOverride":true,"extNofollow":true,"extTitleNoOverride":false,"extNoreferrer":true,"extFollowNoOverride":false,"extClass":"0","extLabel":"(link is external)","extImgClass":false,"extSubdomains":true,"extExclude":"","extInclude":"","extCssExclude":".registry-button","extCssInclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","extHideIcons":false,"mailtoClass":"mailto","telClass":"0","mailtoLabel":"(link sends email)","telLabel":"","extUseFontAwesome":false,"extIconPlacement":"before","extPreventOrphan":false,"extFaLinkClasses":"fa fa-solid fa-up-right-from-square","extFaMailtoClasses":"fa fa-regular fa-envelope","extAdditionalLinkClasses":"","extAdditionalMailtoClasses":"","extAdditionalTelClasses":"","extFaTelClasses":"fa fa-phone","whitelistedDomains":[],"extExcludeNoreferrer":""}},"eu_cookie_compliance":{"cookie_policy_version":"1.0.0","popup_enabled":false,"popup_agreed_enabled":false,"popup_hide_agreed":false,"popup_clicking_confirmation":false,"popup_scrolling_confirmation":false,"popup_html_info":false,"use_mobile_message":false,"mobile_popup_html_info":false,"mobile_breakpoint":768,"popup_html_agreed":false,"popup_use_bare_css":true,"popup_height":"auto","popup_width":"100%","popup_delay":1000,"popup_link":"\/interop\/interop-developer-portal\/","popup_link_new_window":true,"popup_position":false,"fixed_top_position":true,"popup_language":"en","store_consent":true,"better_support_for_screen_readers":false,"cookie_name":"","reload_page":false,"domain":"","domain_all_sites":false,"popup_eu_only":false,"popup_eu_only_js":false,"cookie_lifetime":100,"cookie_session":0,"set_cookie_session_zero_on_disagree":null,"disagree_do_not_show_popup":false,"method":"default","automatic_cookies_removal":false,"allowed_cookies":"","withdraw_markup":"\u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-tab\u0022\u003EPrivacy settings\u003C\/button\u003E\n\u003Cdiv aria-labelledby=\u0022popup-text\u0022 class=\u0022eu-cookie-withdraw-banner\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n    \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022 role=\u0022document\u0022\u003E\n      \u003Ch2\u003EWe use cookies on this site to enhance your user experience\u003C\/h2\u003E\u003Cp\u003EYou have given your consent for us to set cookies.\u003C\/p\u003E\n    \u003C\/div\u003E\n    \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons\u0022\u003E\n      \u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-button \u0022\u003EWithdraw consent\u003C\/button\u003E\n    \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","withdraw_enabled":false,"reload_options":null,"reload_routes_list":null,"withdraw_button_on_info_popup":false,"cookie_categories":[],"cookie_categories_details":[],"enable_save_preferences_button":false,"cookie_value_disagreed":"0","cookie_value_agreed_show_thank_you":"1","cookie_value_agreed":"2","containing_element":null,"settings_tab_enabled":null,"olivero_primary_button_classes":"","olivero_secondary_button_classes":"","close_button_action":"","open_by_default":false,"modules_allow_popup":true,"hide_the_banner":false,"geoip_match":true,"unverified_scripts":[]},"bootstrap":{"forms_has_error_value_toggle":1,"modal_animation":1,"modal_backdrop":"true","modal_focus_input":1,"modal_keyboard":1,"modal_select_text":1,"modal_show":1,"modal_size":"","popover_enabled":1,"popover_animation":1,"popover_auto_close":1,"popover_container":"body","popover_content":"","popover_delay":"0","popover_html":0,"popover_placement":"right","popover_selector":"","popover_title":"","popover_trigger":"click"},"ibm_tooltip":{"sharedData":{"node-726":[{"key":"post","summary":["CDS Request"]},{"key":"get","summary":["FHIR Request"]},{"key":"get","summary":["Next Page FHIR Request"]}]}},"ibm_apic_session_check":{"basePath":"\/interop\/interop-developer-portal\/","isLoggedIn":false},"csp":{"nonce":"F54pRf3ogxHRMSp5UgVIkQ"},"ajax":{"edit-submit--2":{"callback":[{},"ajaxSubmit"],"event":"click","wrapper":"vote-form","progress":{"type":null},"url":"\/interop\/interop-developer-portal\/product\/732?ajax_form=1","httpMethod":"POST","dialogType":"ajax","submit":{"_triggering_element_name":"op","_triggering_element_value":"Save"}}},"user":{"uid":0,"permissionsHash":"a7c9d0a1b974987372643b413aa31f345301c9b3abd475d80ab408f53a12a125"}}</script>
+<script src="https://developer.bcbsfl.com/interop/interop-developer-portal/core/assets/vendor/jquery/jquery.min.js?v=4.0.0-rc.1"></script>
+<script src="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/files/js/js_JJMtjOemk-3JgMqdGppP6TGZ4-R9pZdungBUoOWP614.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=fbportal&amp;include=eJxtkGtywzAIhC-kREfSIBnLNLKgCNvJ7UsyfaRtfmlZmG9WC0IlgUgcWx5FKWPIzDZMQeK3SqKYqJM9LYWFd9RQuHcslmzBFeOkLH7225zpejLIDSeF-md3Z8yNjwX61B44xUjdUDu089v7hno7z6xrwC0V5guhP6s0gl4wvjIDXq1Rv3iYTRzyOYY5C6tBi7VxhnYadnO_hpm7wYGD71F_9HnsNVBevR7vaOAYxD2VBcslvra_rtd4_8VjMuZmJPFJB4GKqTFMXitXdUL8bwUX01YsZhhUws7mUZ2dDpoq2vBSdxwG-gEeprJk"></script>
+
+</body>
+</html>

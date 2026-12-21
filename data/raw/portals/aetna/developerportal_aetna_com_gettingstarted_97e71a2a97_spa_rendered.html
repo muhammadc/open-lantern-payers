@@ -1432,7 +1432,794 @@
 <p><b class="aem-bp">Authentication with Client Secret but without Code Challenge and Code Verifier&nbsp;–&nbsp;</b>This option is used when there is a need to invoke Authorize/Token endpoints from Aetna’s backend system where Client Secret is not exposed to any unauthorized user.</p>
 <p><b class="aem-bp">Authentication without Client Secret but with Code Challenge and Code Verifier&nbsp;–&nbsp;</b>This option is used when there is a need to invoke authorize/token endpoints from our Single Page applications and where the Client Secret will be directly exposed to unauthorized actor.</p>
 <p><b class="aem-bp">Authentication with Client Secret, Code Challenge and Code Verifier&nbsp;–&nbsp;</b>This option is used when there is need to invoke authorize/token endpoints from our backend systems and where we are not exposing Client Secret to any unauthorized actor.</p>
-</div></div><hr class="hr-AEM"><!--container--><div id="Authentication_Sandbox_APIs"></div><!--container--><div id="Authentication_Producation_APIs"></div><!--container--><div id="Authentication_Provider_Directory_Apis"></div><!--container--><div id="authentication_ehr_prod_apis_flag_div"></div><!--container--><div id="authentication_pvd_sandbox_apis_flag_div"></div><!--container--><div id="swagger-info"></div><!--container--><div id="commonresponse-info"></div><!--container--><div id="FAQ"></div><!--container--></div></div></div></div></main></div></div></div></app-documentation><!--container--><app-aetnafooter _nghost-ng-c748469317=""><br _ngcontent-ng-c748469317=""><footer _ngcontent-ng-c748469317="" class="blog-footer"><app-chat-widget _ngcontent-ng-c748469317="" _nghost-ng-c11643307=""><div _ngcontent-ng-c11643307="" class="chat-widget-wrapper"><button _ngcontent-ng-c11643307="" aria-label="Open Chat" class="chat-fab"><i _ngcontent-ng-c11643307="" class="pi pi-comments text-2xl"></i></button><div _ngcontent-ng-c11643307="" class="chat-window"><div _ngcontent-ng-c11643307="" class="chat-header"><div _ngcontent-ng-c11643307="" class="header-info"><div _ngcontent-ng-c11643307="" class="bot-avatar"><img _ngcontent-ng-c11643307="" alt="Aetna" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNC4yLjMsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCAxODUuNDkgMzYiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDE4NS40OSAzNjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4NCgkuc3Qwe2ZpbGw6IzdEM0Y5ODt9DQo8L3N0eWxlPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik04NC41NiwyMy42YzguNjcsMCwxMy4xMi0yLjcyLDEzLjEyLTguNTdjMC01LjA1LTMuNjctOC40MS0xMS42NC04LjQxYy05LjY2LDAtMTMuNTIsNC4zMS0xNC40LDEyLjAzDQoJCQljLTEuNDEtMC4wOS0yLjk1LTAuMTItNS4wNS0wLjEzYzAtMC40MiwwLjAxLTAuODQsMC4wMS0xLjI3YzAtNy44My0zLjI0LTEwLjY2LTExLjg4LTEwLjY2Yy00LjIyLDAtNy45NCwwLjYzLTEwLjIxLDEuNTUNCgkJCWwwLjM0LDYuMjVjMS45OC0xLjA1LDQuOTMtMi4wNiw3LjczLTIuMDZjMy45NSwwLDUuMTUsMS42Myw1LjE1LDUuNTRsLTAuMDEsMC41OGMtMC4yNy0wLjAxLTAuOTctMC4wMS0xLjM1LTAuMDENCgkJCWMtOS44NCwwLTE0LjQsMi45OC0xNC40LDguNWMwLDUuNjksMi44Myw5LjA0LDEwLjksOS4wNGM0LjI1LDAsOC40NS0wLjYsMTMuODYtMC42Yy0wLjQtMi4yOC0wLjQxLTUuNTYtMC40MS03LjgxDQoJCQljMC0xLjE5LDAuMDYtMi42MSwwLjEyLTQuMjJjMi4zMSwwLjAyLDQuMDEsMC4wOCw1LjEzLDAuMTNDNzIuNDEsMzIuNjIsNzcuMTUsMzYsODcuMDIsMzZjMy42NSwwLDcuMzQtMC42Miw5LjI3LTEuNTJsLTAuMzQtNi4yNQ0KCQkJYy0xLjkyLDEuMTEtNC41OSwyLjAyLTcuNTIsMi4wMmMtNC44NSwwLTcuNDgtMi41My03LjQ4LTYuNTN2LTAuMTlDODEuODIsMjMuNTcsODMuNTUsMjMuNiw4NC41NiwyMy42eiBNNTQuOTcsMzAuNTINCgkJCWMtMywwLTQuMjgtMS00LjI4LTMuNTFjMC0yLjQyLDEuNjMtMy43OSw1LjczLTMuNzljMC4zOCwwLDAuODQtMC4wMSwxLjE3LDAuMDJjLTAuMDIsMi4zNC0wLjA3LDUuMDcsMC4wNiw2Ljk3DQoJCQlDNTYuOTQsMzAuNCw1NS44OSwzMC41Miw1NC45NywzMC41MnogTTgwLjkxLDE4Ljc3di0wLjE0YzAtMy45MiwxLjI0LTYuOCw0Ljg0LTYuOGMyLjA0LDAsMy4zNSwxLjA3LDMuMzUsMy4wMQ0KCQkJYzAsMi43My0xLjgyLDQtNS42LDRDODIuNTksMTguODQsODEuNjIsMTguODMsODAuOTEsMTguNzd6IE0xMTUuNDEsMjkuNzRjLTIuOSwwLTMuNzUtMS4xNS0zLjc1LTUuMzZWMTMuNTFoNS43MlY3LjQ3aC01LjYzDQoJCQljMC0yLjE0LDAuMTctNS4zLDAuMzUtNy40N2gtNS4zYy0wLjcsNS4yOC0yLjIzLDgtNy4wNSw4LjhjLTAuMDIsMS40MiwwLjA2LDMuMzYsMCw0LjcxaDMuMjFjLTAuMDUsMy0wLjE0LDguNDgtMC4xNCwxMy40Nw0KCQkJYzAsNi4zNywzLjMsOC45OCw5LjUsOC45OGMzLjAyLDAsNS4yNC0wLjQ0LDUuOTgtMC42NWwtMC4zOC02LjIxQzExNy4zOCwyOS40NywxMTYuMzEsMjkuNzQsMTE1LjQxLDI5Ljc0eiBNMTc1Ljc1LDE3LjI1DQoJCQljMC03LjgzLTMuMjQtMTAuNjYtMTEuODctMTAuNjZjLTQuMjMsMC03Ljk0LDAuNjMtMTAuMjEsMS41NWwwLjM0LDYuMjVjMS45OC0xLjA1LDQuOTItMi4wNiw3LjczLTIuMDYNCgkJCWMzLjk1LDAsNS4xNSwxLjYzLDUuMTUsNS41NHYwLjU4Yy0wLjI4LTAuMDEtMC45Ny0wLjAxLTEuMzUtMC4wMWMtOS44NSwwLTE0LjQsMi45OC0xNC40LDguNWMwLDUuNjksMi44Myw5LjA0LDEwLjksOS4wNA0KCQkJYzQuMjUsMCw4LjQ1LTAuNiwxMy44NS0wLjZjLTAuMzktMi4yOC0wLjQtNS41Ni0wLjQtNy44MUMxNzUuNDgsMjUuMDIsMTc1Ljc1LDIxLjQ0LDE3NS43NSwxNy4yNXogTTE2NC4xMywzMC41Mg0KCQkJYy0zLjAxLDAtNC4yOC0xLTQuMjgtMy41MWMwLTIuNDIsMS42My0zLjc5LDUuNzMtMy43OWMwLjM3LDAsMC44My0wLjAxLDEuMTYsMC4wMmMtMC4wMSwyLjM0LTAuMDcsNS4wNywwLjA3LDYuOTcNCgkJCUMxNjYuMSwzMC40LDE2NS4wNCwzMC41MiwxNjQuMTMsMzAuNTJ6IE0xNDcuNTMsMjIuMzZjMC0yLjM2LDAuMDUtNS41LDAuMDUtNS41YzAtNy4wNy0zLjEtMTAuMjQtMTEuODctMTAuMjQNCgkJCWMtNC45MiwwLTguNDMsMC44Ni0xMy45MiwwLjg2YzAuMzEsNC45NiwwLjMyLDExLjA5LDAuMywxNC44OWMwLjAyLDMuODYtMC4xMywxMC43OC0wLjMsMTMuMDFoOS40Mg0KCQkJYy0wLjIyLTIuMjQtMC40LTguNjctMC4zOC0xMy4wMWMwLTIuNDcsMC4wMy01LjQ2LDAuMTMtOS40N2MwLjk0LTAuMzIsMi4xMy0wLjU2LDMuNDItMC41NmMzLjMsMCw0LjM2LDEuNTUsNC4zNiw1LjgNCgkJCWMwLDAsMC4wNSwyLjY3LDAuMDUsNC4yNGMwLDMuODYtMC4xMywxMC43OC0wLjMsMTMuMDFoOS40MkMxNDcuNjksMzMuMTMsMTQ3LjUsMjYuNywxNDcuNTMsMjIuMzZ6IE0zMC44NSw1LjM1DQoJCQljLTAuODgtMC44OC0yLjAzLTEuMzItMy4xNy0xLjMyYy0xLjE1LDAtMi4zMSwwLjQ0LTMuMTksMS4zM2wtNS4yMiw1LjIzbC01LjIzLTUuMjNDMTMuMTUsNC40NiwxMiw0LjAyLDEwLjg1LDQuMDINCgkJCWMtMS4xNSwwLTIuMywwLjQ0LTMuMTgsMS4zMkwxLjMxLDExLjdjLTEuNzUsMS43NS0xLjc1LDQuNiwwLjAxLDYuMzZMMTkuMjYsMzZsMTcuOTQtMTcuOTRjMS43Ni0xLjc1LDEuNzUtNC42LDAtNi4zNkwzMC44NSw1LjM1DQoJCQl6IE0xODMuMjMsOC4yMmMwLTAuOTUtMC41OC0xLjM1LTEuNzEtMS4zNWgtMS43OHY0LjY4aDAuNzd2LTJoMC43MmwxLjIxLDJoMC44N2wtMS4zMS0yLjA2QzE4Mi43MSw5LjQyLDE4My4yMyw5LjA3LDE4My4yMyw4LjIyeg0KCQkJIE0xODAuNTEsOC45VjcuNTNoMC45M2MwLjQ2LDAsMS4wMiwwLjA3LDEuMDIsMC42M2MwLDAuNjgtMC41MSwwLjczLTEuMDgsMC43M0gxODAuNTF6IE0xODEuMzUsNC45MWMtMi4yNCwwLTQuMTYsMS42OS00LjE2LDQuMjMNCgkJCWMwLDIuNDEsMS43Myw0LjIzLDQuMTYsNC4yM2MyLjIyLDAsNC4xNC0xLjY4LDQuMTQtNC4yM1MxODMuNTcsNC45MSwxODEuMzUsNC45MXogTTE4MS4zNSwxMi42M2MtMi4wMSwwLTMuMjYtMS41Ny0zLjI2LTMuNDkNCgkJCWMwLTIuMDYsMS40Mi0zLjQ5LDMuMjYtMy40OWMxLjgxLDAsMy4yMywxLjQ0LDMuMjMsMy40OUMxODQuNTgsMTEuMjEsMTgzLjE2LDEyLjYzLDE4MS4zNSwxMi42M3oiLz4NCgk8L2c+DQo8L2c+DQo8L3N2Zz4NCg==" style="width: 100%; height: 100%; object-fit: contain; display: block;" class="aem-img"></div><div _ngcontent-ng-c11643307="" class="header-text"><h4 _ngcontent-ng-c11643307="">Developer Portal Assistant</h4></div></div><div _ngcontent-ng-c11643307="" class="header-actions" style="display: flex; gap: 8px;"><button _ngcontent-ng-c11643307="" title="Toggle Fullscreen" class="close-btn"><i _ngcontent-ng-c11643307="" class="pi pi-window-maximize"></i></button><button _ngcontent-ng-c11643307="" title="Close Chat" class="close-btn"><i _ngcontent-ng-c11643307="" class="pi pi-times"></i></button></div></div><div _ngcontent-ng-c11643307="" class="chat-body"><!--container--></div><!--container--><div _ngcontent-ng-c11643307="" class="chat-footer"><input _ngcontent-ng-c11643307="" type="text" class="chat-input ng-untouched ng-pristine" placeholder="Please log in to use the chatbot." disabled=""><button _ngcontent-ng-c11643307="" class="send-btn" disabled=""><i _ngcontent-ng-c11643307="" class="pi pi-send"></i></button></div></div></div></app-chat-widget><div _ngcontent-ng-c748469317="" class="footer-links-card"><a _ngcontent-ng-c748469317="" target="_blank" href="/privacystatement">Privacy Policy</a><span _ngcontent-ng-c748469317="" class="footer-divider">|</span><a _ngcontent-ng-c748469317="" target="_blank" href="/termsofuse">Terms of Use</a><span _ngcontent-ng-c748469317="" class="footer-divider">|</span><a _ngcontent-ng-c748469317="" target="_blank" href="https://www.carinalliance.com/code-of-conduct">Carin Code of Conduct</a></div></footer></app-aetnafooter></app-root>
+</div></div><hr class="hr-AEM"><!--container--><div id="Authentication_Sandbox_APIs"></div><div class="blog-post"><div><h2 class="aem-h2">Authenticating to Sandbox APIs</h2>
+<p class="doc-note-box"><b class="aem-bp">Note:</b>&nbsp;We recommend subscribing to all the Products available to connect to all our Aetna FHIR resources.</p>
+<h3 class="aem-h3">Patient Access and Payer-to-Payer Sandbox APIs</h3>
+<p>Create a Third-Party Application with Application Environment as “Sandbox”. Subscribe to the below respective Products.</p>
+<p>For Payer Applications, please refer to <a href="https://developer.console.1up.health/" class="aem-dynamic-link">1upHealth</a>.</p>
+<p><b class="aem-bp">Third-Party Application Products&nbsp;–</b></p>
+<ul>
+<li class="aem-li">sandbox-patientaccessapi-fhir</li>
+<li class="aem-li">sandbox-patientaccessapi-fhir-a</li>
+<li class="aem-li">sandbox-patientaccessapi-fhir-b</li>
+<li class="aem-li">sandbox-patientaccessapi-fhir-c</li>
+<li class="aem-li">sandbox-patientaccessapi-fhir-d</li>
+<li class="aem-li">sandbox-patientaccessapi-fhir-e</li>
+<li class="aem-li">sandbox-realtimepharmacybenefitcheckapi-fhir</li>
+</ul>
+<p><b class="aem-bp">Payer-to-Payer Application Products&nbsp;–</b></p>
+<ul>
+<li class="aem-li">sandbox-payertopayer-group</li>
+<li class="aem-li">sandbox-payertopayer-group-exportfile</li>
+</ul>
+<p>&nbsp;</p>
+<p><b class="aem-bp">Authentication with Client Secret but without Code Challenge and Code Verifier</b></p>
+<ol>
+<li class="aem-li"><p><b class="aem-bp">Code Verifier</b>: The code verifier should be a high-entropy cryptographic random string with a minimum of 43 characters and a maximum of 128 characters.</p>
+<p><b class="aem-bp">Code Challenge</b>: A challenge derived from the code verifier that is sent in the authorization request, to be verified against later.</p>
+</li>
+</ol>
+<table cellpadding="1" cellspacing="0" border="1" width="100%" height="80%" class="table table-success table-hover white-table">
+<tbody><tr><td width="18%"><b class="aem-bp">Parameters Used</b>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</td>
+<td><b class="aem-bp">Description</b></td>
+<td width="60%"><b class="aem-bp">Value/Examples</b></td>
+</tr><tr><td>Grant Type</td>
+<td>Required for accessing the token.</td>
+<td><p>Supported Grant Type –</p>
+<ul>
+<li class="aem-li"><p>Authorization</p>
+<p>Client credentials&nbsp;</p>
+</li>
+</ul>
+</td>
+</tr><tr><td>Callback URL</td>
+<td>Endpoint on your system that receives the callback from the Aetna API. You entered this URL when you created your application and assigned it as the callback URL.</td>
+<td valign="top" width="60%"><a href="https://yourdomain.com" class="aem-dynamic-link" target="_blank">https://yourdomain.com</a></td>
+</tr><tr><td>Auth URL</td>
+<td>It specifies the URL to the endpoint that authenticates user credentials.</td>
+<td><a href="https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/authorize?aud=https://vteapif1.aetna.com/fhirdemo" class="aem-dynamic-link" target="_blank">https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/authorize?aud=https://vteapif1.aetna.com/fhirdemo</a></td>
+</tr><tr><td>Token URL</td>
+<td>This URL generates a token that a Web Server uses to identify you or your session.</td>
+<td><a href="https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/token" class="aem-dynamic-link" target="_blank">https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/token</a></td>
+</tr><tr><td>Client ID</td>
+<td>Identifier assigned to the client application.</td>
+<td>The Client ID that you received when you created your application.</td>
+</tr><tr><td valign="top">Client Secret</td>
+<td>The Client Secret is a confidential key that is assigned to the client application.</td>
+<td valign="top">The&nbsp;Client Secret that you received when you created your application.</td>
+</tr><tr><td valign="top">Scope</td>
+<td valign="top">Requested OAuth scopes.</td>
+<td>launch/patient patient/*.read (If a scope “openid” is used, the developer may or may not pass an idtoken in the Request Header.)</td>
+</tr><tr><td valign="top">State</td>
+<td>An opaque value used by the client to maintain state between the request and callback.</td>
+<td valign="top">1234</td>
+</tr><tr><td>Client Authentication</td>
+<td>Client authentication provides additional authentication and access control by checking client certificates at the server.&nbsp;</td>
+<td>Send as a Basic Auth Header (or) Send Client Credentials in Body&nbsp;</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+<p><b class="aem-bp">Authentication without Client Secret but with Code Challenge and Code Verifier</b></p>
+<ol>
+<li class="aem-li"><p><b class="aem-bp">Code Verifier</b>:&nbsp;The Code Verifier should be a high-entropy cryptographic random string with a minimum of 43 characters and a maximum of 128 characters.</p>
+<p><b class="aem-bp">Code Challenge</b>:&nbsp;A challenge derived from the Code Verifier that is sent in the authorization request, to be verified against later.</p>
+</li>
+</ol>
+<table cellpadding="1" cellspacing="0" border="1" width="100%" class="table table-success table-hover white-table">
+<tbody><tr><td width="18%"><b class="aem-bp">Parameters Used&nbsp;</b>&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</td>
+<td><b class="aem-bp">Description</b></td>
+<td width="60%"><b class="aem-bp">Value/Examples</b></td>
+</tr><tr><td valign="top">Grant Type</td>
+<td valign="top">Required for accessing the token.</td>
+<td valign="top"><p>Supported Grant Type –</p>
+<ul>
+<li class="aem-li"><p>Authorization</p>
+<p>Client credentials&nbsp;</p>
+</li>
+</ul>
+</td>
+</tr><tr><td valign="top">Callback URL</td>
+<td>Endpoint on your system that receives the callback from the Aetna API. You entered this URL when you created your application and assigned it as the callback URL.</td>
+<td valign="top"><a href="https://yourdomain.com" class="aem-dynamic-link" target="_blank">https://yourdomain.com</a></td>
+</tr><tr><td valign="top">Auth URL</td>
+<td>It specifies the URL to the endpoint that authenticates user credentials.</td>
+<td><a href="https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/authorize?aud=https://vteapif1.aetna.com/fhirdemo" class="aem-dynamic-link" target="_blank">https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/authorize?aud=https://vteapif1.aetna.com/fhirdemo</a></td>
+</tr><tr><td>Token URL</td>
+<td>This URL generates a token that a Web Server uses to identify you or your session.</td>
+<td><a href="https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/token" class="aem-dynamic-link" target="_blank">https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/token</a></td>
+</tr><tr><td>Code Challenge</td>
+<td>The code challenge is created by SHA256 hashing the Code Verifier and base64 URL encoding.</td>
+<td>DrlJGI2ei9yAmJNUZiC1MbR3__uZ_FhLB3uBAbGN8xM</td>
+</tr><tr><td valign="top">Code Verifier</td>
+<td>The Code Verifier should be a high-entropy cryptographic random string with a minimum of 43 characters and a maximum of 128 characters. Should only use A-Z, a-z, 0–9, “-”(hyphen), “.” (period), “_”(underscore), “~”(tilde) characters.</td>
+<td>G.IUFqIfrF3GXvwJeYO2ABv5H_5weB~-oJoBS5wWCC6WzvC3JQgzn80fYFEmw2u1EBt5qF5fgzgkgPnd6JSZIjdwe_VXzRW61YUyAWHSFTlEUgMbp91bHUH.6kw7OyvW</td>
+</tr><tr><td>Client ID</td>
+<td>Identifier assigned to the client application.</td>
+<td>The Client ID that you received when you created your application.</td>
+</tr><tr><td valign="top">Scope</td>
+<td valign="top">Requested OAuth scopes.</td>
+<td>launch/patient patient/*.read (If a scope “openid” is used, the developer may or may not pass an idtoken in the Request Header.)</td>
+</tr><tr><td valign="top">State</td>
+<td>An opaque value used by the client to maintain state between the request and callback.&nbsp;</td>
+<td valign="top">1234</td>
+</tr><tr><td>Client Authentication</td>
+<td>Client authentication provides additional authentication and access control by checking client certificates at the server.</td>
+<td>Send as a Basic Auth Header (or) Send Client Credentials in Body&nbsp;</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+<p><b class="aem-bp">Authentication with Client Secret, Code Challenge and Code Verifier</b></p>
+<ol>
+<li class="aem-li"><p><b class="aem-bp">Code Verifier</b>:&nbsp;The Code Verifier should be a high-entropy cryptographic random string with a minimum of 43 characters and a maximum of 128 characters.</p>
+<p><b class="aem-bp">Code Challenge</b>:&nbsp;The Code Challenge derived from the Code Verifier that is sent in the authorization request, to be verified against later.</p>
+</li>
+</ol>
+<table cellpadding="1" cellspacing="0" border="1" width="100%" class="table table-success table-hover white-table">
+<tbody><tr><td width="18%"><b class="aem-bp">Parameters Used&nbsp;&nbsp;</b>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</td>
+<td><b class="aem-bp">Description</b></td>
+<td width="60%"><b class="aem-bp">Value/Examples</b></td>
+</tr><tr><td valign="top">Grant Type</td>
+<td valign="top">Required for accessing the token.</td>
+<td valign="top"><p>Supported Grant Type –</p>
+<ul>
+<li class="aem-li"><p>Authorization</p>
+<p>Client credentials&nbsp;</p>
+</li>
+</ul>
+</td>
+</tr><tr><td valign="top">Callback URL</td>
+<td>Endpoint on your system that receives the callback from the Aetna API. You entered this URL when you created your application and assigned it as the callback URL.</td>
+<td valign="top"><a href="https://yourdomain.com" class="aem-dynamic-link" target="_blank">https://yourdomain.com</a></td>
+</tr><tr><td valign="top">Auth URL</td>
+<td>It specifies the URL to the endpoint that authenticates user credentials.</td>
+<td><a href="https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/authorize?aud=https://vteapif1.aetna.com/fhirdemo" class="aem-dynamic-link" target="_blank">https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/authorize?aud=https://vteapif1.aetna.com/fhirdemo</a></td>
+</tr><tr><td>Token URL</td>
+<td>This URL generates a token that a Web Server uses to identify you or your session.</td>
+<td><a href="https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/token" class="aem-dynamic-link" target="_blank">https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/token</a></td>
+</tr><tr><td>Code Challenge</td>
+<td>The code challenge is created by SHA256 hashing the code_verifier and base64 URL encoding.</td>
+<td>DrlJGI2ei9yAmJNUZiC1MbR3__uZ_FhLB3uBAbGN8xM</td>
+</tr><tr><td valign="top">Code Verifier</td>
+<td>The code verifier should be a high-entropy cryptographic random string with a minimum of 43 characters and a maximum of 128 characters. Should only use A-Z, a-z, 0–9, “-”(hyphen), “.” (period), “_”(underscore), “~”(tilde) characters.</td>
+<td>G.IUFqIfrF3GXvwJeYO2ABv5H_5weB~-oJoBS5wWCC6WzvC3JQgzn80fYFEmw2u1EBt5qF5fgzgkgPnd6JSZIjdwe_VXzRW61YUyAWHSFTlEUgMbp91bHUH.6kw7OyvW</td>
+</tr><tr><td>Client ID</td>
+<td>Identifier assigned to the client application.</td>
+<td>The Client ID that you received when you created your application.</td>
+</tr><tr><td valign="top">Client Secret</td>
+<td>The Client Secret is a confidential key that is assigned to the client application.</td>
+<td valign="top">The&nbsp;Client Secret that you received when you created your application.</td>
+</tr><tr><td valign="top">Scope</td>
+<td valign="top">Requested OAuth scopes.</td>
+<td>launch/patient patient/*.read (If a scope “openid” is used, the developer may or may not pass an idtoken in the Request Header.)</td>
+</tr><tr><td valign="top">State</td>
+<td>An opaque value used by the client to maintain state between the request and callback.&nbsp;</td>
+<td valign="top">1234</td>
+</tr><tr><td>Client Authentication</td>
+<td>Client authentication provides additional authentication and access control by checking client certificates at the server.&nbsp;</td>
+<td>Send as a Basic Auth Header (or) Send Client Credentials in Body&nbsp;</td>
+</tr></tbody></table>
+<h2 class="aem-h2">&nbsp;</h2>
+</div></div><hr class="hr-AEM"><!--container--><div id="Authentication_Producation_APIs"></div><div class="blog-post"><div><h2 class="aem-h2">Authenticating to Production APIs</h2>
+<p class="doc-note-box"><b class="aem-bp">Note:</b> To generate a token for a Third-Party Production Application utilizing IAL2 authentication, you must subscribe to the “ial2-tokenexchange-fhir” (Production) product. To ensure full connectivity across Aetna FHIR resources, we recommend subscribing to all available Production products.</p>
+<h3 class="aem-h3"><b class="aem-bp">Patient Access, Payer-to-Payer, Realtime Pharmacy Benefit Check Production APIs</b></h3>
+<p>Create a Third-Party Application with Application Environment as “Production”. Subscribe to the below respective Products. For Payer Applications, please refer to <a href="https://developer.console.1up.health/" class="aem-dynamic-link">1upHealth</a>.</p>
+<p><b class="aem-bp">Third-Party Application Products –</b></p>
+<ul>
+<li class="aem-li">ial2-tokenexchange-fhir</li>
+<li class="aem-li">public-patientaccessapi-fhir</li>
+<li class="aem-li">public-patientaccessapi-fhir-a</li>
+<li class="aem-li">public-patientaccessapi-fhir-b</li>
+<li class="aem-li">public-patientaccessapi-fhir-c</li>
+<li class="aem-li">public-patientaccessapi-fhir-d</li>
+<li class="aem-li">public-patientaccessapi-fhir-e</li>
+<li class="aem-li">public-patientaccessapi-fhir-f</li>
+<li class="aem-li">public-patientaccessapi-fhir-g</li>
+<li class="aem-li">public-realtimepharmacybenefitcheckapi-fhir</li>
+</ul>
+<p><b class="aem-bp">Payer-to-Payer Application Products –&nbsp;</b></p>
+<ul>
+<li class="aem-li">public-payertopayer-group</li>
+<li class="aem-li">public-payertopayer-group-exportfile</li>
+</ul>
+<p>&nbsp;</p>
+<p><b class="aem-bp">Authentication with Client Secret but without Code Challenge and Code Verifier</b></p>
+<p><b class="aem-bp">Code Verifier</b>:&nbsp;The Code Verifier should be a high-entropy cryptographic random string with a minimum of 43 characters and a maximum of 128 characters.</p>
+<p><b class="aem-bp">Code Challenge</b>:&nbsp;A challenge derived from the code verifier that is sent in the authorization request, to be verified against later.</p>
+<table cellpadding="1" cellspacing="0" border="1" width="100%" height="80%" class="table table-success table-hover white-table">
+<tbody><tr><td width="18%"><b class="aem-bp">Parameters Used</b></td>
+<td valign="top"><b class="aem-bp">Description</b></td>
+<td valign="top" width="60%"><b class="aem-bp">Value/Examples</b></td>
+</tr><tr><td valign="top">Grant Type</td>
+<td valign="top">Required for accessing the token.</td>
+<td valign="top">Supported Grant Type –<ul>
+<li class="aem-li">Authorization</li>
+<li class="aem-li">Client credentials&nbsp;</li>
+</ul>
+</td>
+</tr><tr><td>Callback URL</td>
+<td>Endpoint on your system that receives the callback from the Aetna API. You entered this URL when you created your application and assigned it as the callback URL.</td>
+<td valign="top"><a href="https://yourdomain.com" class="aem-dynamic-link" target="_blank">https://yourdomain.com</a></td>
+</tr><tr><td valign="top">Auth URL</td>
+<td valign="top">It specifies the URL to the endpoint that authenticates user credentials.</td>
+<td valign="top"><p><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir</a> (or)</p>
+<p><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v1/patientaccess" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v1/patientaccess</a> (or)</p>
+<p><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v2/patientaccess" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v2/patientaccess</a></p>
+</td>
+</tr><tr><td>Token URL</td>
+<td>This URL generates a token that a Web Server uses to identify you or your session.</td>
+<td><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token</a></td>
+</tr><tr><td>Client ID</td>
+<td>Identifier assigned to the client application.</td>
+<td>The Client ID that you received when you created your application.</td>
+</tr><tr><td valign="top">Client Secret</td>
+<td>The Client Secret is a confidential key that is assigned to the client application.</td>
+<td valign="top">The&nbsp;Client Secret that you received when you created your application.</td>
+</tr><tr><td valign="top">Scope</td>
+<td valign="top">Requested OAuth scopes.</td>
+<td>launch/patient patient/*.read (If a scope “openid” is used, the developer may or may not pass an idtoken in the Request Header.)</td>
+</tr><tr><td valign="top">State</td>
+<td>An opaque value used by the client to maintain state between the request and callback. Increases the assurance that an incoming connection is the result of an authentication request.</td>
+<td valign="top">1234</td>
+</tr><tr><td>Client Authentication</td>
+<td>Client authentication provides additional authentication and access control by checking client certificates at the server.&nbsp;</td>
+<td>Send as a Basic Auth Header (or) Send Client Credentials in Body&nbsp;</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+<p><b class="aem-bp">Authentication without Client Secret but with Code Challenge and Code Verifier</b></p>
+<p><b class="aem-bp">Code Verifier</b>:&nbsp;The Code Verifier should be a high-entropy cryptographic random string with a minimum of 43 characters and a maximum of 128 characters.</p>
+<p><b class="aem-bp">Code Challenge</b>:&nbsp;A challenge derived from the Code Verifier that is sent in the authorization request, to be verified against later.</p>
+<table cellpadding="1" cellspacing="0" border="1" width="100%" class="table table-success table-hover white-table">
+<tbody><tr><td width="18%"><b class="aem-bp">Parameters Used</b></td>
+<td><b class="aem-bp">Description</b></td>
+<td width="60%"><b class="aem-bp">Value/Examples</b></td>
+</tr><tr><td valign="top">Grant Type</td>
+<td valign="top">Required for accessing the token.</td>
+<td valign="top">Supported Grant Type –<ul>
+<li class="aem-li">Authorization</li>
+<li class="aem-li">Client credentials&nbsp;</li>
+</ul>
+</td>
+</tr><tr><td valign="top">Callback URL</td>
+<td>Endpoint on your system that receives the callback from the Aetna API. You entered this URL when you created your application and assigned it as the callback URL.</td>
+<td valign="top"><a href="https://yourdomain.com" class="aem-dynamic-link" target="_blank">https://yourdomain.com</a></td>
+</tr><tr><td valign="top">Auth URL</td>
+<td valign="top">It specifies the URL to the endpoint that authenticates user credentials.</td>
+<td><p><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir</a> (or)</p>
+<p><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v1/patientaccess" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v1/patientaccess</a> (or)</p>
+<p><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v2/patientaccess" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v2/patientaccess</a></p>
+</td>
+</tr><tr><td>Token URL</td>
+<td>This URL generates a token that a Web Server uses to identify you or your session.</td>
+<td><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token</a></td>
+</tr><tr><td>Code Challenge</td>
+<td>The Code Challenge is created by SHA256 hashing the code_verifier and base64 URL encoding.</td>
+<td>DrlJGI2ei9yAmJNUZiC1MbR3__uZ_FhLB3uBAbGN8xM</td>
+</tr><tr><td valign="top">Code Verifier</td>
+<td>The Code Verifier should be a high-entropy cryptographic random string with a minimum of 43 characters and a maximum of 128 characters. Should only use A-Z, a-z, 0–9, “-”(hyphen), “.” (period), “_”(underscore), “~”(tilde) characters.</td>
+<td>G.IUFqIfrF3GXvwJeYO2ABv5H_5weB~-oJoBS5wWCC6WzvC3JQgzn80fYFEmw2u1EBt5qF5fgzgkgPnd6JSZIjdwe_VXzRW61YUyAWHSFTlEUgMbp91bHUH.6kw7OyvW</td>
+</tr><tr><td>Client ID</td>
+<td>Identifier assigned to the client application.</td>
+<td>The Client ID that you received when you created your application</td>
+</tr><tr><td valign="top">Scope</td>
+<td valign="top">Requested OAuth scopes.</td>
+<td>launch/patient patient/*.read (If a scope “openid” is used, the developer may or may not pass an idtoken in the Request Header.)</td>
+</tr><tr><td valign="top">State</td>
+<td>An opaque value used by the client to maintain state between the request and callback.</td>
+<td valign="top">1234</td>
+</tr><tr><td>Client Authentication</td>
+<td>Client authentication provides additional authentication and access control by checking client certificates at the server.&nbsp;</td>
+<td>Send as a Basic Auth Header (or) Send Client Credentials in Body&nbsp;</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+<p><b class="aem-bp">Authentication with Client Secret, Code Challenge and Code Verifier</b></p>
+<p><b class="aem-bp">Code Verifier</b>:&nbsp;The Code Verifier should be a high-entropy cryptographic random string with a minimum of 43 characters and a maximum of 128 characters.</p>
+<p><b class="aem-bp">Code Challenge</b>:&nbsp;A challenge derived from the Code Verifier that is sent in the authorization request, to be verified against later.</p>
+<table cellpadding="1" cellspacing="0" border="1" width="100%" class="table table-success table-hover white-table">
+<tbody><tr><td width="18%"><b class="aem-bp">Parameters Used</b></td>
+<td><b class="aem-bp">Description</b></td>
+<td width="60%"><b class="aem-bp">Value/Examples</b></td>
+</tr><tr><td valign="top">Grant Type</td>
+<td valign="top">Required for accessing the token.</td>
+<td valign="top">Supported Grant Type –<ul>
+<li class="aem-li">Authorization</li>
+<li class="aem-li">Client credentials&nbsp;&nbsp;</li>
+</ul>
+</td>
+</tr><tr><td valign="top">Callback URL</td>
+<td>Endpoint on your system that receives the callback from the Aetna API. You entered this URL when you created your application and assigned it as the callback URL.</td>
+<td valign="top"><a href="https://yourdomain.com" class="aem-dynamic-link" target="_blank">https://yourdomain.com</a></td>
+</tr><tr><td valign="top">Auth URL</td>
+<td valign="top">It specifies the URL to the endpoint that authenticates user credentials.</td>
+<td><p><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir</a> (or)</p>
+<p><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v1/patientaccess" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v1/patientaccess</a> (or)</p>
+<p><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v2/patientaccess" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v2/patientaccess</a></p>
+</td>
+</tr><tr><td>Token URL</td>
+<td>This URL generates a token that a Web Server uses to identify you or your session.</td>
+<td><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token</a></td>
+</tr><tr><td>Code Challenge</td>
+<td>The Code Challenge is created by SHA256 hashing the code_verifier and base64 URL encoding.</td>
+<td>DrlJGI2ei9yAmJNUZiC1MbR3__uZ_FhLB3uBAbGN8xM</td>
+</tr><tr><td valign="top">Code Verifier</td>
+<td>The Code Verifier should be a high-entropy cryptographic random string with a minimum of 43 characters and a maximum of 128 characters. Should only use A-Z, a-z, 0–9, “-”(hyphen), “.” (period), “_”(underscore), “~”(tilde) characters.</td>
+<td>G.IUFqIfrF3GXvwJeYO2ABv5H_5weB~-oJoBS5wWCC6WzvC3JQgzn80fYFEmw2u1EBt5qF5fgzgkgPnd6JSZIjdwe_VXzRW61YUyAWHSFTlEUgMbp91bHUH.6kw7OyvW</td>
+</tr><tr><td>Client ID</td>
+<td>Identifier assigned to the client application.</td>
+<td>The Client ID that you received when you created your application.</td>
+</tr><tr><td valign="top">Client Secret</td>
+<td>The Client Secret is a confidential key that is assigned to the client application.</td>
+<td valign="top">The&nbsp;Client Secret that you received when you created your application.</td>
+</tr><tr><td valign="top">Scope</td>
+<td valign="top">Requested OAuth scopes.</td>
+<td>launch/patient patient/*.read (If a scope “openid” is used, the developer may or may not pass an idtoken in the Request Header.)</td>
+</tr><tr><td valign="top">State</td>
+<td>An opaque value used by the client to maintain state between the request and callback.&nbsp;</td>
+<td valign="top">1234</td>
+</tr><tr><td>Client Authentication</td>
+<td>Client authentication provides additional authentication and access control by checking client certificates at the server.&nbsp;</td>
+<td>Send as a Basic Auth Header (or) Send Client Credentials in Body&nbsp;</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+</div></div><hr class="hr-AEM"><!--container--><div id="Authentication_Provider_Directory_Apis"></div><div class="blog-post"><div><h2 class="aem-h2">Authenticating to Provider Directory APIs</h2>
+<p class="doc-note-box"><b class="aem-bp">Note:</b> We recommend subscribing to all the Products available to connect to all our Aetna FHIR resources.</p>
+<h3 class="aem-h3">Provider Directory Production APIs</h3>
+<p>Create a Third-Party, Payer, or Broker Application with Application Environment as “Production”. Subscribe to the respective Products.</p>
+<p><b class="aem-bp">Third-Party Application Products –</b></p>
+<ul>
+<li class="aem-li">public-providerdirectory-fhir</li>
+<li class="aem-li">public-medicare-providerdirectory-fhir</li>
+</ul>
+<p><b class="aem-bp">Payer-to-Payer Application Products –</b></p>
+<ul>
+<li class="aem-li">public-providerdirectory-fhir</li>
+<li class="aem-li">public-medicare-providerdirectory-fhir</li>
+</ul>
+<p><b class="aem-bp">Broker Application Products –</b></p>
+<ul>
+<li class="aem-li">public-medicare-providerdirectory-fhir</li>
+</ul>
+<p><b class="aem-bp">Authentication with Client Secret</b></p>
+<table cellpadding="1" cellspacing="0" border="1" width="100%" class="table table-success table-hover white-table">
+<tbody><tr><td width="18%"><b class="aem-bp">Parameters Used</b>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</td>
+<td><b class="aem-bp">Description</b></td>
+<td width="60%"><b class="aem-bp">Value/Examples</b></td>
+</tr><tr><td valign="top">Grant Type</td>
+<td valign="top">Required for accessing the token.</td>
+<td valign="top"><p>Supported Grant Type –</p>
+<ul>
+<li class="aem-li"><p>Client credentials&nbsp;&nbsp;<br>
+</p>
+</li>
+</ul>
+</td>
+</tr><tr><td valign="top">&nbsp;Callback URL</td>
+<td>Endpoint on your system that receives the callback from the Aetna API. You entered this URL when you created your application and assigned it as the callback URL.</td>
+<td valign="top"><a href="https://yourdomain.com" class="aem-dynamic-link" target="_blank">https://yourdomain.com</a></td>
+</tr><tr><td>Token URL</td>
+<td>This URL generates a token that a Web Server uses to identify you or your session.</td>
+<td><a href="https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token" class="aem-dynamic-link" target="_blank">https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token</a></td>
+</tr><tr><td>Client ID</td>
+<td>Identifier assigned to the client application.</td>
+<td>The Client ID that you received when you created your application.</td>
+</tr><tr><td valign="top">Client Secret</td>
+<td>The Client Secret is a confidential key that is assigned to the client application.</td>
+<td valign="top">The&nbsp;Client Secret that you received when you created your application.</td>
+</tr><tr><td valign="top">Scope</td>
+<td valign="top">Requested OAuth scopes.</td>
+<td>Public NonPII</td>
+</tr><tr><td>Client Authentication</td>
+<td>Client authentication provides additional authentication and access control by checking client certificates at the server.&nbsp;</td>
+<td>Send as a Basic Auth Header (or) Send Client Credentials in Body&nbsp;<br>
+<br>
+</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+</div></div><hr class="hr-AEM"><!--container--><div id="authentication_ehr_prod_apis_flag_div"></div><div class="blog-post"><div><h2 class="aem-h2">Authenticate to Health System - UDAP and ECS Provider Applications APIs</h2>
+<p class="doc-note-box"><b class="aem-bp">Note:</b> To generate a token for connection, “public-provider-token-fhir” (Production) and “sandbox-provider-token-fhir” (Sandbox) must be subscribed to. We recommend subscribing to all the Products available to connect to all our Aetna FHIR resources.</p>
+<h3 class="aem-h3">Prior Authorization, Provider Access, and RTPBC APIs</h3>
+<p>Create a Health System - UDAP or ECS Provider Application with Application Environment as “Production” or “Sandbox”. Subscribe to the respective Products.</p>
+<p><b class="aem-bp">Health System - UDAP Application Sandbox Products –</b></p>
+<ul>
+<li class="aem-li">sandbox-clinicaldataexchange-fhir&nbsp;<b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">sandbox-coveragerequirementsdiscoveryapi-fhir <b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">sandbox-documentationtemplateandrulesapi-fhir&nbsp;<b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">sandbox-priorauthorizationsupportapi-fhir&nbsp;<b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">sandbox-provider-token-fhir</li>
+<li class="aem-li">sandbox-provideraccessapi-fhir</li>
+<li class="aem-li">sandbox-realtimepharmacybenefitcheckatapi-fhir</li>
+</ul>
+<p><b class="aem-bp">Health System - UDAP Application Production Products –</b></p>
+<ul>
+<li class="aem-li">public-clinicaldataexchange-fhir&nbsp;<b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">public-coveragerequirementsdiscoveryapi-fhir&nbsp;<b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">public-documentationtemplateandrulesapi-fhir&nbsp;<b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">public-priorauthorizationsupportapi-fhir&nbsp;<b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">public-provider-token-fhir</li>
+<li class="aem-li">public-provideraccessapi-fhir</li>
+<li class="aem-li">public-realtimepharmacybenefitcheckatapi-fhir</li>
+</ul>
+<p><b class="aem-bp">ECS Provider Application Production Products –</b></p>
+<ul>
+<li class="aem-li">public-enhancedclaimstatus-provideraccessapi-fhir</li>
+</ul>
+<table border="1" cellspacing="0" cellpadding="0" width="101%" class="table table-success table-hover white-table">
+<tbody><tr><td width="23%" valign="top"><p><b class="aem-bp">Request Body</b>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+</td>
+<td width="45%" valign="top"><p><b class="aem-bp">Description and Value</b></p>
+</td>
+</tr><tr><td width="23%" valign="top"><p>grant_type</p>
+</td>
+<td width="45%" valign="top">Input Value: “client_credentials“</td>
+</tr><tr><td width="23%" valign="top"><p>client_assertion_type</p>
+</td>
+<td width="45%" valign="top"><p>Indication that the client application uses JSON Web Token (JWT).&nbsp;</p>
+<p>Input Value: “urn:ietf:params:oauth:client-assertion-type:jwt-bearer”</p>
+</td>
+</tr><tr><td width="23%" valign="top"><p>client_assertion</p>
+</td>
+<td width="45%" valign="top">See&nbsp;instructions below to construct JWT claim in JSON structure and encrypt the JSON with client’s JWKS endpoint private key. Once completed, use the encrypted string as “client_assertion” value.</td>
+</tr><tr><td>Scope</td>
+<td>system/*.read</td>
+</tr><tr><td width="23%" valign="top"><p>UDAP</p>
+</td>
+<td width="45%" valign="top">Input value “1”</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+<h3 class="aem-h3"><b class="aem-bp">Construction of the JWT Token to be used in the Client_Assertion Value</b></h3>
+<ul>
+<li class="aem-li">The JWT assertion used for client authentication must include specific header attributes. The header&nbsp;identifies&nbsp;the signing algorithm and key used to sign the token.</li>
+<li class="aem-li">The JWT payload&nbsp;contains&nbsp;claims that&nbsp;identify&nbsp;the client, specify the intended audience, and define the token validity&nbsp;period.</li>
+<li class="aem-li">The&nbsp;JWT token request must be signed using Health System's Private Key. </li>
+</ul>
+<p>&nbsp;</p>
+<h3 class="aem-h3">Required JWT Header Attributes</h3>
+<table cellpadding="1" cellspacing="0" border="1" width="99%" class="table table-success table-hover white-table">
+<tbody><tr><td width="16%"><b class="aem-bp">Attribute</b></td>
+<td width="34%"><b class="aem-bp">Required Value</b></td>
+<td><b class="aem-bp">Description</b></td>
+</tr><tr><td>alg</td>
+<td>Eg:&nbsp;RS256</td>
+<td>Algorithm&nbsp;used to sign the JWT.&nbsp;Supported algorithm types&nbsp;are&nbsp;RS256, RS384, and ES256.</td>
+</tr><tr><td>typ</td>
+<td>JWT</td>
+<td>Type of token. Must be set to JWT.</td>
+</tr><tr><td>kid</td>
+<td>[Key ID from JWKS]</td>
+<td>Key identifier matching the public key registered in the JWKS endpoint.</td>
+</tr></tbody></table>
+<h3 class="aem-h3">&nbsp;</h3>
+<h3 class="aem-h3">Required JWT Payload Attributes</h3>
+<table border="1" cellpadding="0" width="99%" cellspacing="0" class="table table-success table-hover white-table">
+<tbody><tr><td><b class="aem-bp">Claim</b></td>
+<td><b class="aem-bp">Expected Value&nbsp;</b></td>
+<td valign="top"><b class="aem-bp">Description</b></td>
+</tr><tr><td>iss&nbsp;</td>
+<td>[Registered Client ID]</td>
+<td>Issuer - must match the&nbsp;client_id&nbsp;registered with Aetna Developer Portal.</td>
+</tr><tr><td>sub</td>
+<td>[Registered Client ID]&nbsp;</td>
+<td>Subject - must match the&nbsp;client_id&nbsp;registered with Aetna Developer Portal.</td>
+</tr><tr><td>aud</td>
+<td><p>Sandbox: <a href="https://apix.cvshealth.com/provider/fhir/auth/oauth2/v1/token" class="aem-dynamic-link"></a><a href="https://apix-sit1.cvshealth.com/provider/fhir/auth/oauth2/v1/token" class="aem-dynamic-link" target="_blank">https://apix-sit1.cvshealth.com/provider/fhir/auth/oauth2/v1/token</a></p>
+<p>Production: <a href="https://apix.cvshealth.com/provider/fhir/auth/oauth2/v1/token" class="aem-dynamic-link"></a><a href="https://apix.cvshealth.com/provider/fhir/auth/oauth2/v1/token" class="aem-dynamic-link" target="_blank">https://apix.cvshealth.com/provider/fhir/auth/oauth2/v1/token</a></p>
+</td>
+<td>Audience - must be the token endpoint URL.&nbsp;</td>
+</tr><tr><td>exp</td>
+<td>[Unix timestamp]&nbsp;</td>
+<td>Expiration time. Maximum 5 minutes from&nbsp;iat.</td>
+</tr><tr><td>jti&nbsp;</td>
+<td>[Unique identifier]</td>
+<td>JWT ID - unique identifier to prevent replay attacks. UUID&nbsp;recommended.&nbsp;</td>
+</tr><tr><td>iat</td>
+<td>[Unix timestamp]</td>
+<td>Issued&nbsp;at&nbsp;time. Must be current time or within acceptable clock skew.</td>
+</tr><tr><td>extensions&nbsp;</td>
+<td>hl7-b2b</td>
+<td>Refer table hl7-b2b&nbsp;to construct this object.</td>
+</tr><tr><td>&nbsp;</td>
+<td>hl7-b2b-user</td>
+<td>Refer table hl7-b2b-user to construct this object.</td>
+</tr></tbody></table>
+<h3 class="aem-h3">&nbsp;</h3>
+<h3 class="aem-h3">Required JWT hl7-b2b Extensions Attributes</h3>
+<table border="1" cellpadding="0" width="99%" cellspacing="0" class="table table-success table-hover white-table">
+<tbody><tr><td width="16%"><b class="aem-bp">Claim</b></td>
+<td><b class="aem-bp">Expected Value</b></td>
+<td><b class="aem-bp">Description</b></td>
+</tr><tr><td>version&nbsp;</td>
+<td>“1”</td>
+<td>&nbsp;</td>
+</tr><tr><td>subject_id</td>
+<td>Eg:&nbsp;urn:oid:2.16.840.1.113883.4.6#1234567890&nbsp;</td>
+<td><p>String&nbsp;containing&nbsp;the&nbsp;unique identifier&nbsp;(such as Practitioner NPI)&nbsp;of&nbsp;the requestor.</p>
+<p>For ECS Provider application, subject_id is blank.</p>
+</td>
+</tr><tr><td>organization_id&nbsp;</td>
+<td>Eg: urn:oid:2.16.840.1.113883.4.6#1234567890 or "urn:aetna:contract#CW2579920" or “urn:oid:2.16.840.1.113883.4.4”</td>
+<td><p>String&nbsp;containing&nbsp;the unique identifier for the requestor&nbsp;(such as an Organization’s&nbsp;NPI or Organization’s contract with Aetna).</p>
+<p>For ECS Provider application, should be the 9 digit Provider Organization TIN.</p>
+</td>
+</tr><tr><td>purpose_of_use</td>
+<td>Eg:&nbsp;urn:oid:2.16.840.1.113883.4.6#treatment</td>
+<td><p>Array of one or more strings, each&nbsp;containing&nbsp;a code&nbsp;identifying&nbsp;a purpose for which the data is being requested.</p>
+<p>For ECS Provider application, use "HPAYMT".</p>
+</td>
+</tr></tbody></table>
+<h3 class="aem-h3">&nbsp;</h3>
+<h3 class="aem-h3">Required JWT hl7-b2b-user Extensions Attributes</h3>
+<p>Refer -<b class="aem-bp">&nbsp;<a href="https://build.fhir.org/ig/HL7/fhir-identity-matching-ig/patient-matching.html" class="aem-dynamic-link">Patient Matching - Interoperable Digital Identity and Patient Matching v2.0.0</a></b></p>
+<table border="1" cellpadding="0" cellspacing="0" width="99%" class="table table-success table-hover white-table">
+<tbody><tr><td width="16%"><b class="aem-bp">Claim&nbsp;</b></td>
+<td><b class="aem-bp">Expected Value&nbsp;</b></td>
+<td><b class="aem-bp">Description</b></td>
+</tr><tr><td>version&nbsp;</td>
+<td>“1”&nbsp;</td>
+<td>&nbsp;</td>
+</tr><tr><td>purpose_of_use&nbsp;</td>
+<td>Eg: urn:oid:2.16.840.1.113883.4.6#treatment</td>
+<td>Array of one or more strings, each&nbsp;containing&nbsp;a code&nbsp;identifying&nbsp;a purpose for which the data is being requested.</td>
+</tr><tr><td>user_person&nbsp;</td>
+<td>&nbsp;</td>
+<td><p>FHIR Person resource – the requestor&nbsp;information.</p>
+<p>Refer -&nbsp;<a href="https://build.fhir.org/ig/HL7/fhir-identity-matching-ig/StructureDefinition-FASTIDUDAPPerson.html" class="aem-dynamic-link">FAST Identity UDAP Person - Interoperable Digital Identity and Patient Matching v2.0.0</a></p>
+</td>
+</tr><tr><td>name&nbsp;</td>
+<td>&nbsp;</td>
+<td>Requestor’s&nbsp;full name.</td>
+</tr><tr><td>family</td>
+<td>Surname&nbsp;&nbsp;</td>
+<td>Last name of the requestor.</td>
+</tr><tr><td>given&nbsp;</td>
+<td>First and middle name&nbsp;</td>
+<td>First and middle name of requestor.</td>
+</tr><tr><td>telecom&nbsp;</td>
+<td>&nbsp;</td>
+<td>Requestor’s contact information.</td>
+</tr><tr><td>tphone&nbsp;</td>
+<td>&nbsp;</td>
+<td>Requestor’s telephone number.</td>
+</tr><tr><td>system&nbsp;</td>
+<td>phone |&nbsp;fax&nbsp;| email | pager |&nbsp;url&nbsp;|&nbsp;sms&nbsp;| other&nbsp;</td>
+<td>&nbsp;</td>
+</tr><tr><td>value&nbsp;</td>
+<td>Eg: xxx-xxx-xxxx&nbsp;</td>
+<td>Valid phone number.</td>
+</tr><tr><td>email&nbsp;</td>
+<td>&nbsp;</td>
+<td>Requestor’s email address.</td>
+</tr><tr><td>system</td>
+<td>phone |&nbsp;fax&nbsp;| email | pager |&nbsp;url&nbsp;|&nbsp;sms&nbsp;| other</td>
+<td>&nbsp;</td>
+</tr><tr><td>value&nbsp;</td>
+<td>Eg: xxx@xxx.com</td>
+<td>Email format.</td>
+</tr><tr><td>birthdate</td>
+<td>Date&nbsp;&nbsp;</td>
+<td>Requestor’s birthdate.</td>
+</tr><tr><td>address&nbsp;</td>
+<td>&nbsp;</td>
+<td>Physical address of the requestor.</td>
+</tr><tr><td>line&nbsp;</td>
+<td>&nbsp;</td>
+<td>Street name, number, direction &amp; P.O. Box etc.&nbsp;</td>
+</tr><tr><td>city&nbsp;</td>
+<td>&nbsp;</td>
+<td>Name&nbsp;of city/town.</td>
+</tr><tr><td>state&nbsp;</td>
+<td>&nbsp;</td>
+<td>Subunit of country.</td>
+</tr><tr><td>postal code</td>
+<td>&nbsp;</td>
+<td>Postal code for area.</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+</div></div><hr class="hr-AEM"><!--container--><div id="authentication_pvd_sandbox_apis_flag_div"></div><div class="blog-post"><div><h2 class="aem-h2">Authenticating to Health System - SMART Application APIs</h2>
+<p class="doc-note-box">Note: To generate a token for connection, “public-provider-token-smart-fhir” (Production) and "sandbox-provider-token-smart-fhir" (Sandbox) must be subscribed to. We recommend subscribing to all the Products available to connect to all our Aetna FHIR resources.</p>
+<h3 class="aem-h3">Prior Authorization APIs</h3>
+<p>Create a Health System - SMART Application with Application Environment as "Production" or "Sandbox". Subscribe to the respective Products.</p>
+<p><b class="aem-bp">Health System - SMART Application Sandbox Products –</b></p>
+<ul>
+<li class="aem-li">sandbox-clinicaldataexchange-fhir <b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">sandbox-coveragerequirementsdiscoveryapi-fhir&nbsp;<b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">sandbox-documentationtemplateandrulesapi-fhir <b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">sandbox-priorauthorizationsupportapi-fhir&nbsp;<b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">sandbox-provider-token-smart-fhir</li>
+</ul>
+<p><b class="aem-bp">Health System - SMART Application Production Products –</b></p>
+<ul>
+</ul>
+<ul>
+<li class="aem-li">public-clinicaldataexchange-fhir <b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">public-coveragerequirementsdiscoveryapi-fhir <b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">public-documentationtemplateandrulesapi-fhir <b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">public-priorauthorizationsupportapi-fhir <b class="aem-bp">*Coming Soon*</b></li>
+<li class="aem-li">public-provider-token-smart-fhir</li>
+</ul>
+<h3 class="aem-h3">To set up Token API Request:</h3>
+<ul>
+<li class="aem-li">Sandbox: <a href="https://apix-sit1.cvshealth.com/interop/external/oauth2/v1/token" class="aem-dynamic-link" target="_blank">https://apix-sit1.cvshealth.com/interop/external/oauth2/v1/token</a></li>
+<li class="aem-li">Production: <a href="https://apix.cvshealth.com/interop/external/oauth2/v1/token" class="aem-dynamic-link" target="_blank">https://apix.cvshealth.com/interop/external/oauth2/v1/token</a></li>
+<li class="aem-li">This token follows the HL7 SMART App Launch Framework Implementation Guide.</li>
+</ul>
+<p><b class="aem-bp">Request Body</b></p>
+<table border="1" cellspacing="0" cellpadding="0" width="100%" class="table table-success table-hover white-table">
+<tbody><tr><td width="240" valign="top"><p><b class="aem-bp">Request Body</b></p>
+</td>
+<td width="384" valign="top"><p><b class="aem-bp">Description and Value</b></p>
+</td>
+</tr><tr><td width="38%" valign="top"><p>grant_type</p>
+</td>
+<td width="61%" valign="top"><p>Input Value:&nbsp;client_credentials</p>
+</td>
+</tr><tr><td width="38%" valign="top"><p>client_assertion_type</p>
+</td>
+<td width="61%" valign="top"><p>Indication that a client application uses JSON Web Token (JWT).<br>
+Input Value: "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"</p>
+</td>
+</tr><tr><td width="38%" valign="top"><p>client_assertion</p>
+</td>
+<td width="61%" valign="top"><p>See instruction below to construct JWT claim in JSON structure and encrypt the JSON with client’s JWKS endpoint private key. Once completed, use the encrypted string as "client_assertion" value.</p>
+</td>
+</tr><tr><td width="38%" valign="top"><p>scope</p>
+</td>
+<td width="61%" valign="top"><p>system/*.read</p>
+</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+<p><b class="aem-bp">Construction of the client_assertion Value</b></p>
+<ul>
+<li class="aem-li">The JWT assertion used for client authentication must include specific header attributes. The header identifies the signing algorithm and key used to sign the token.</li>
+<li class="aem-li">The JWT payload contains claims that identify the client, specify the intended audience, and define the token validity period.</li>
+<li class="aem-li">The JWT token request must be signed using the Health System's private key.</li>
+<li class="aem-li">Use the following parameters to construct the JWT claim.</li>
+</ul>
+<p>&nbsp;</p>
+<p><b class="aem-bp">Required JWT Header Attributes</b></p>
+<table border="1" cellspacing="0" cellpadding="0" width="624" class="table table-success table-hover white-table">
+<tbody><tr><td width="96" valign="top"><p><b class="aem-bp">Attribute</b></p>
+</td>
+<td width="240" valign="top"><p><b class="aem-bp">Required Value</b></p>
+</td>
+<td width="288" valign="top"><p><b class="aem-bp">Description</b></p>
+</td>
+</tr><tr><td width="96" valign="top"><p>alg</p>
+</td>
+<td width="240" valign="top"><p>RS384</p>
+</td>
+<td width="288" valign="top"><p>Algorithm used to sign the JWT. RS384 (RSA with SHA-384) is required.</p>
+</td>
+</tr><tr><td width="96" valign="top"><p>typ</p>
+</td>
+<td width="240" valign="top"><p>JWT</p>
+</td>
+<td width="288" valign="top"><p>Type of token. Must be set to JWT.</p>
+</td>
+</tr><tr><td width="96" valign="top"><p>kid</p>
+</td>
+<td width="240" valign="top"><p>[Key ID from JWKS]</p>
+</td>
+<td width="288" valign="top"><p>Key identifier matching the public key registered in the JWKS endpoint.</p>
+</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+<p><b class="aem-bp">Required JWT Payload Attributes</b></p>
+<table border="1" cellspacing="0" cellpadding="0" width="624" class="table table-success table-hover white-table">
+<tbody><tr><td width="96" valign="top"><p><b class="aem-bp">Claim</b></p>
+</td>
+<td width="240" valign="top"><p><b class="aem-bp">Expected Value</b></p>
+</td>
+<td width="288" valign="top"><p><b class="aem-bp">Description</b></p>
+</td>
+</tr><tr><td width="96" valign="top"><p>iss</p>
+</td>
+<td width="240" valign="top"><p>[Registered Client ID]</p>
+</td>
+<td width="288" valign="top"><p>Issuer - must match the client_id registered with Aetna Developer Portal.</p>
+</td>
+</tr><tr><td width="96" valign="top"><p>sub</p>
+</td>
+<td width="240" valign="top"><p>[Registered Client ID]</p>
+</td>
+<td width="288" valign="top"><p>Subject - must match the client_id registered with Aetna Developer Portal.</p>
+</td>
+</tr><tr><td width="96" valign="top"><p>aud</p>
+</td>
+<td width="240" valign="top"><p>Sandbox:&nbsp;<a href="https://apix-sit1.cvshealth.com/interop/external/oauth2/v1/token" class="aem-dynamic-link" target="_blank">https://apix-sit1.cvshealth.com/interop/external/oauth2/v1/token</a><br>
+Production:&nbsp;<a href="https://apix.cvshealth.com/interop/external/oauth2/v1/token" class="aem-dynamic-link" target="_blank">https://apix.cvshealth.com/interop/external/oauth2/v1/token</a></p>
+</td>
+<td width="288" valign="top"><p>Audience - must be the token endpoint URL.</p>
+</td>
+</tr><tr><td width="96" valign="top"><p>exp</p>
+</td>
+<td width="240" valign="top"><p>[Unix Timestamp]</p>
+</td>
+<td width="288" valign="top"><p>Expiration time. Maximum 5 minutes from current time.</p>
+</td>
+</tr><tr><td width="96" valign="top"><p>jti</p>
+</td>
+<td width="240" valign="top"><p>[Unique Identifier]</p>
+</td>
+<td width="288" valign="top"><p>JWT ID - unique identifier to prevent replay attacks. UUID recommended.</p>
+</td>
+</tr><tr><td width="96" valign="top"><p>iat</p>
+</td>
+<td width="240" valign="top"><p>[Unix Timestamp]</p>
+</td>
+<td width="288" valign="top"><p>Issued at time. Must be current time or within acceptable clock skew.</p>
+</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+</div></div><hr class="hr-AEM"><!--container--><div id="swagger-info"></div><div class="blog-post"><div><h2 class="aem-h2">Downloading Swaggers and Authenticating to Aetna’s APIs</h2>
+<ul>
+<li class="aem-li">After logging into Developer Portal, navigate to API Library tab then the desired API list. Download the Swaggers of the Aetna Interoperability APIs to be called.</li>
+<li class="aem-li">The application must be subscribed to the products containing the specific APIs needing to be invoked.</li>
+<li class="aem-li">Fill in the authentication information provided above to obtain token and use the token to invoke the API successfully.</li>
+</ul>
+<div>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<img src="/managedcontent/images/swagger_info.png" class="aem-img">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</div>
+</div></div><hr class="hr-AEM"><!--container--><div id="commonresponse-info"></div><div class="blog-post"><div><h2 class="aem-h2">Common Responses</h2>
+<table cellpadding="1" cellspacing="0" border="1" width="80%" height="80%" class="table table-success table-hover white-table">
+<tbody><tr><td width="40%" valign="top"><b class="aem-bp">Code</b></td>
+<td><b class="aem-bp">Description</b></td>
+</tr><tr><td>200 OK</td>
+<td>Valid response provided by the Aetna APIs as per the request parameters.</td>
+</tr><tr><td>401 Unauthorized</td>
+<td>Attempting to invoke an API that they have not subscribed to.</td>
+</tr><tr><td>400 Bad Request</td>
+<td>Mandatory Request Parameter is missing in the Request URL.</td>
+</tr><tr><td>404 No Data Found</td>
+<td>Data doesn’t exist for the input requested.</td>
+</tr><tr><td>500 Server Error</td>
+<td>There are connectivity issues with the Aetna Server. Might have to try again.</td>
+</tr></tbody></table>
+<p>&nbsp;</p>
+</div></div><hr class="hr-AEM"><!--container--><div id="FAQ"></div><div class="blog-post"><div><h2 class="aem-h2">Frequently Asked Questions</h2>
+<p><b class="aem-bp">Q: What are the parameters I should include when trying to invoke the APIs?&nbsp; Which are required?</b></p>
+<p>A: Please follow the steps below.</p>
+<ol>
+<li class="aem-li">Log on to Developer Portal with your registered business email address and password</li>
+<li class="aem-li">Select the API Library tab, select Sandbox or Production, click on the API you are trying to invoke and click on Swagger Specifications.</li>
+<li class="aem-li">Click on GET or POST to display the list of all parameters including mandatory fields.</li>
+</ol>
+<p><b class="aem-bp">Q: What is the base url for OAuth and Token endpoints in Sandbox?</b></p>
+<p>A: The current Sandbox base URL for Patient Access and Realtime Pharmacy Benefit Check (Member) APIs is https://vteapif1.aetna.com/fhirdemo/v1</p>
+<p>The current Sandbox base URL for Prior Authorization, Provider Access, and Realtime Pharmacy Benefit Check (Provider) APIs is https://apix-sit1.cvshealth.com</p>
+<p><b class="aem-bp">Q: How do I get access to the APIs?&nbsp; Is there a registration and approval process?</b></p>
+<p>A: Please follow the steps below:</p>
+<ol>
+<li class="aem-li">Click “Login/Register” then click “Register”.</li>
+<li class="aem-li">Enter your business email address, first name, and last name.</li>
+<li class="aem-li">Click “Aetna's Terms of Use" to review the User Agreement. Once finished, return, and check the box to accept.</li>
+<li class="aem-li">Aetna will email a security code to your email address. Check your email and enter the code.</li>
+<li class="aem-li">Create a username and password then re-enter your password.</li>
+<li class="aem-li">Create an application and specify if it will be used to access Sandbox or Production APIs.</li>
+<li class="aem-li">Complete the Questionnaire and submit.</li>
+<li class="aem-li">You will receive approval or a follow-up for more information within two to four business days.</li>
+<li class="aem-li">Once approved you may finish creating your application, subscribe to products, and invoke the APIs.</li>
+</ol>
+<p><b class="aem-bp">Q: What are the parameters and values needed to be passed successfully to invoke Authorization End Point? How does the authentication process work for Provider Directory and Patient Access APIs?</b></p>
+<p>A: Please follow the steps below:</p>
+<ol>
+<li class="aem-li">Log on to Developer Portal with your username and password.</li>
+<li class="aem-li">Select the Authorize API (/v1/fhirserver_auth/oauth2/authorize) under Sandbox or Production tab</li>
+<li class="aem-li">Click on Swagger Specification and below are the mandatory parameters and sample values</li>
+</ol>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Client_id = &lt;your app’s client id&gt;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Scope = launch/patient patient/*.read&nbsp; &nbsp;&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Redirect_url = &lt;your app’s redirect url&gt;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Response_type = code</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;State = 1234</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Skin = skin13</p>
+<p>&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; Aud = https://vteapif1.aetna.com/fhirdemo (Sandbox Environment)</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Aud = https://apif1.aetna.com/fhir (Production Environment)</p>
+<p><b class="aem-bp">Note</b>: The Provider Directory does not have an Authorize endpoint as it does not contain member data.&nbsp; Since Provider Directory APIs process publicly available data, only an application token is required but not authorization. You must create an account on the Aetna Developer Portal, register and create a production Third-Party or Payer application, and subscribe to our APIs. See Authenticate to Provider Directory APIs section on this page for additional information for Provider Directory.</p>
+<p><b class="aem-bp">Q: How does a member grant consent?&nbsp; How does the consent process work in Sandbox?</b></p>
+<p>A: There is no member consent process in Sandbox. Test member data is available from the Sandbox API swagger in the API Library page.</p>
+<p>Once the test member passes credentials in the login page, the token will be generated and send back in the response if the member is successfully authenticated.</p>
+<p><b class="aem-bp">Q: What is IAL2 authentication?</b></p>
+<p>A: IAL2 (Identity Assurance Level 2) is an industry standard for Identity Proofing method implemented by certified identity providers, such as CLEAR or ID.me, to verify a member’s identity before allowing access to their data. More information on the IAL2 standard can be found on the NIST website at: https://pages.nist.gov/800-63-3-Implementation-Resources/63A/ial2remote/</p>
+<p><b class="aem-bp">Q: Is IAL2 authentication required for Third-Party Applications?</b></p>
+<p>A: No. Use of IAL2 authentication is Optional. Third-Party Applications may continue using the existing &nbsp;member authentication method with member username and password.</p>
+<p><b class="aem-bp">Q: Can I switch between IAL2 and Well-Known authentication after creating my application?</b></p>
+<p>A: Changes to the authentication method cannot be made directly within the Developer Portal. If you are interested in changing from Member Authentication to IAL2, please email AetnaInteroperabilityProductionAccess@aetna.com.</p>
+</div></div><!--container--></div></div></div></div></main></div></div></div></app-documentation><!--container--><app-aetnafooter _nghost-ng-c748469317=""><br _ngcontent-ng-c748469317=""><footer _ngcontent-ng-c748469317="" class="blog-footer"><app-chat-widget _ngcontent-ng-c748469317="" _nghost-ng-c11643307=""><div _ngcontent-ng-c11643307="" class="chat-widget-wrapper"><button _ngcontent-ng-c11643307="" aria-label="Open Chat" class="chat-fab"><i _ngcontent-ng-c11643307="" class="pi pi-comments text-2xl"></i></button><div _ngcontent-ng-c11643307="" class="chat-window"><div _ngcontent-ng-c11643307="" class="chat-header"><div _ngcontent-ng-c11643307="" class="header-info"><div _ngcontent-ng-c11643307="" class="bot-avatar"><img _ngcontent-ng-c11643307="" alt="Aetna" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNC4yLjMsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCAxODUuNDkgMzYiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDE4NS40OSAzNjsiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4NCgkuc3Qwe2ZpbGw6IzdEM0Y5ODt9DQo8L3N0eWxlPg0KPGc+DQoJPGc+DQoJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik04NC41NiwyMy42YzguNjcsMCwxMy4xMi0yLjcyLDEzLjEyLTguNTdjMC01LjA1LTMuNjctOC40MS0xMS42NC04LjQxYy05LjY2LDAtMTMuNTIsNC4zMS0xNC40LDEyLjAzDQoJCQljLTEuNDEtMC4wOS0yLjk1LTAuMTItNS4wNS0wLjEzYzAtMC40MiwwLjAxLTAuODQsMC4wMS0xLjI3YzAtNy44My0zLjI0LTEwLjY2LTExLjg4LTEwLjY2Yy00LjIyLDAtNy45NCwwLjYzLTEwLjIxLDEuNTUNCgkJCWwwLjM0LDYuMjVjMS45OC0xLjA1LDQuOTMtMi4wNiw3LjczLTIuMDZjMy45NSwwLDUuMTUsMS42Myw1LjE1LDUuNTRsLTAuMDEsMC41OGMtMC4yNy0wLjAxLTAuOTctMC4wMS0xLjM1LTAuMDENCgkJCWMtOS44NCwwLTE0LjQsMi45OC0xNC40LDguNWMwLDUuNjksMi44Myw5LjA0LDEwLjksOS4wNGM0LjI1LDAsOC40NS0wLjYsMTMuODYtMC42Yy0wLjQtMi4yOC0wLjQxLTUuNTYtMC40MS03LjgxDQoJCQljMC0xLjE5LDAuMDYtMi42MSwwLjEyLTQuMjJjMi4zMSwwLjAyLDQuMDEsMC4wOCw1LjEzLDAuMTNDNzIuNDEsMzIuNjIsNzcuMTUsMzYsODcuMDIsMzZjMy42NSwwLDcuMzQtMC42Miw5LjI3LTEuNTJsLTAuMzQtNi4yNQ0KCQkJYy0xLjkyLDEuMTEtNC41OSwyLjAyLTcuNTIsMi4wMmMtNC44NSwwLTcuNDgtMi41My03LjQ4LTYuNTN2LTAuMTlDODEuODIsMjMuNTcsODMuNTUsMjMuNiw4NC41NiwyMy42eiBNNTQuOTcsMzAuNTINCgkJCWMtMywwLTQuMjgtMS00LjI4LTMuNTFjMC0yLjQyLDEuNjMtMy43OSw1LjczLTMuNzljMC4zOCwwLDAuODQtMC4wMSwxLjE3LDAuMDJjLTAuMDIsMi4zNC0wLjA3LDUuMDcsMC4wNiw2Ljk3DQoJCQlDNTYuOTQsMzAuNCw1NS44OSwzMC41Miw1NC45NywzMC41MnogTTgwLjkxLDE4Ljc3di0wLjE0YzAtMy45MiwxLjI0LTYuOCw0Ljg0LTYuOGMyLjA0LDAsMy4zNSwxLjA3LDMuMzUsMy4wMQ0KCQkJYzAsMi43My0xLjgyLDQtNS42LDRDODIuNTksMTguODQsODEuNjIsMTguODMsODAuOTEsMTguNzd6IE0xMTUuNDEsMjkuNzRjLTIuOSwwLTMuNzUtMS4xNS0zLjc1LTUuMzZWMTMuNTFoNS43MlY3LjQ3aC01LjYzDQoJCQljMC0yLjE0LDAuMTctNS4zLDAuMzUtNy40N2gtNS4zYy0wLjcsNS4yOC0yLjIzLDgtNy4wNSw4LjhjLTAuMDIsMS40MiwwLjA2LDMuMzYsMCw0LjcxaDMuMjFjLTAuMDUsMy0wLjE0LDguNDgtMC4xNCwxMy40Nw0KCQkJYzAsNi4zNywzLjMsOC45OCw5LjUsOC45OGMzLjAyLDAsNS4yNC0wLjQ0LDUuOTgtMC42NWwtMC4zOC02LjIxQzExNy4zOCwyOS40NywxMTYuMzEsMjkuNzQsMTE1LjQxLDI5Ljc0eiBNMTc1Ljc1LDE3LjI1DQoJCQljMC03LjgzLTMuMjQtMTAuNjYtMTEuODctMTAuNjZjLTQuMjMsMC03Ljk0LDAuNjMtMTAuMjEsMS41NWwwLjM0LDYuMjVjMS45OC0xLjA1LDQuOTItMi4wNiw3LjczLTIuMDYNCgkJCWMzLjk1LDAsNS4xNSwxLjYzLDUuMTUsNS41NHYwLjU4Yy0wLjI4LTAuMDEtMC45Ny0wLjAxLTEuMzUtMC4wMWMtOS44NSwwLTE0LjQsMi45OC0xNC40LDguNWMwLDUuNjksMi44Myw5LjA0LDEwLjksOS4wNA0KCQkJYzQuMjUsMCw4LjQ1LTAuNiwxMy44NS0wLjZjLTAuMzktMi4yOC0wLjQtNS41Ni0wLjQtNy44MUMxNzUuNDgsMjUuMDIsMTc1Ljc1LDIxLjQ0LDE3NS43NSwxNy4yNXogTTE2NC4xMywzMC41Mg0KCQkJYy0zLjAxLDAtNC4yOC0xLTQuMjgtMy41MWMwLTIuNDIsMS42My0zLjc5LDUuNzMtMy43OWMwLjM3LDAsMC44My0wLjAxLDEuMTYsMC4wMmMtMC4wMSwyLjM0LTAuMDcsNS4wNywwLjA3LDYuOTcNCgkJCUMxNjYuMSwzMC40LDE2NS4wNCwzMC41MiwxNjQuMTMsMzAuNTJ6IE0xNDcuNTMsMjIuMzZjMC0yLjM2LDAuMDUtNS41LDAuMDUtNS41YzAtNy4wNy0zLjEtMTAuMjQtMTEuODctMTAuMjQNCgkJCWMtNC45MiwwLTguNDMsMC44Ni0xMy45MiwwLjg2YzAuMzEsNC45NiwwLjMyLDExLjA5LDAuMywxNC44OWMwLjAyLDMuODYtMC4xMywxMC43OC0wLjMsMTMuMDFoOS40Mg0KCQkJYy0wLjIyLTIuMjQtMC40LTguNjctMC4zOC0xMy4wMWMwLTIuNDcsMC4wMy01LjQ2LDAuMTMtOS40N2MwLjk0LTAuMzIsMi4xMy0wLjU2LDMuNDItMC41NmMzLjMsMCw0LjM2LDEuNTUsNC4zNiw1LjgNCgkJCWMwLDAsMC4wNSwyLjY3LDAuMDUsNC4yNGMwLDMuODYtMC4xMywxMC43OC0wLjMsMTMuMDFoOS40MkMxNDcuNjksMzMuMTMsMTQ3LjUsMjYuNywxNDcuNTMsMjIuMzZ6IE0zMC44NSw1LjM1DQoJCQljLTAuODgtMC44OC0yLjAzLTEuMzItMy4xNy0xLjMyYy0xLjE1LDAtMi4zMSwwLjQ0LTMuMTksMS4zM2wtNS4yMiw1LjIzbC01LjIzLTUuMjNDMTMuMTUsNC40NiwxMiw0LjAyLDEwLjg1LDQuMDINCgkJCWMtMS4xNSwwLTIuMywwLjQ0LTMuMTgsMS4zMkwxLjMxLDExLjdjLTEuNzUsMS43NS0xLjc1LDQuNiwwLjAxLDYuMzZMMTkuMjYsMzZsMTcuOTQtMTcuOTRjMS43Ni0xLjc1LDEuNzUtNC42LDAtNi4zNkwzMC44NSw1LjM1DQoJCQl6IE0xODMuMjMsOC4yMmMwLTAuOTUtMC41OC0xLjM1LTEuNzEtMS4zNWgtMS43OHY0LjY4aDAuNzd2LTJoMC43MmwxLjIxLDJoMC44N2wtMS4zMS0yLjA2QzE4Mi43MSw5LjQyLDE4My4yMyw5LjA3LDE4My4yMyw4LjIyeg0KCQkJIE0xODAuNTEsOC45VjcuNTNoMC45M2MwLjQ2LDAsMS4wMiwwLjA3LDEuMDIsMC42M2MwLDAuNjgtMC41MSwwLjczLTEuMDgsMC43M0gxODAuNTF6IE0xODEuMzUsNC45MWMtMi4yNCwwLTQuMTYsMS42OS00LjE2LDQuMjMNCgkJCWMwLDIuNDEsMS43Myw0LjIzLDQuMTYsNC4yM2MyLjIyLDAsNC4xNC0xLjY4LDQuMTQtNC4yM1MxODMuNTcsNC45MSwxODEuMzUsNC45MXogTTE4MS4zNSwxMi42M2MtMi4wMSwwLTMuMjYtMS41Ny0zLjI2LTMuNDkNCgkJCWMwLTIuMDYsMS40Mi0zLjQ5LDMuMjYtMy40OWMxLjgxLDAsMy4yMywxLjQ0LDMuMjMsMy40OUMxODQuNTgsMTEuMjEsMTgzLjE2LDEyLjYzLDE4MS4zNSwxMi42M3oiLz4NCgk8L2c+DQo8L2c+DQo8L3N2Zz4NCg==" style="width: 100%; height: 100%; object-fit: contain; display: block;" class="aem-img"></div><div _ngcontent-ng-c11643307="" class="header-text"><h4 _ngcontent-ng-c11643307="">Developer Portal Assistant</h4></div></div><div _ngcontent-ng-c11643307="" class="header-actions" style="display: flex; gap: 8px;"><button _ngcontent-ng-c11643307="" title="Toggle Fullscreen" class="close-btn"><i _ngcontent-ng-c11643307="" class="pi pi-window-maximize"></i></button><button _ngcontent-ng-c11643307="" title="Close Chat" class="close-btn"><i _ngcontent-ng-c11643307="" class="pi pi-times"></i></button></div></div><div _ngcontent-ng-c11643307="" class="chat-body"><!--container--></div><!--container--><div _ngcontent-ng-c11643307="" class="chat-footer"><input _ngcontent-ng-c11643307="" type="text" class="chat-input ng-untouched ng-pristine" placeholder="Please log in to use the chatbot." disabled=""><button _ngcontent-ng-c11643307="" class="send-btn" disabled=""><i _ngcontent-ng-c11643307="" class="pi pi-send"></i></button></div></div></div></app-chat-widget><div _ngcontent-ng-c748469317="" class="footer-links-card"><a _ngcontent-ng-c748469317="" target="_blank" href="/privacystatement">Privacy Policy</a><span _ngcontent-ng-c748469317="" class="footer-divider">|</span><a _ngcontent-ng-c748469317="" target="_blank" href="/termsofuse">Terms of Use</a><span _ngcontent-ng-c748469317="" class="footer-divider">|</span><a _ngcontent-ng-c748469317="" target="_blank" href="https://www.carinalliance.com/code-of-conduct">Carin Code of Conduct</a></div></footer></app-aetnafooter></app-root>
   <span class="sr-only">v3</span>
 <link rel="modulepreload" href="chunk-QNTR5VUN.js"><link rel="modulepreload" href="chunk-ESFLQUQO.js"><script src="polyfills.js" type="module"></script><script src="main.js" type="module"></script>
 

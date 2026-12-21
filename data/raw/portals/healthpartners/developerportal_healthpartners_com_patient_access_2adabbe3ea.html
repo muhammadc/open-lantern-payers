@@ -1,0 +1,129 @@
+<!DOCTYPE html><title>Patient Access API | HealthPartners</title><link rel="icon" href="/hp-favicon.ico"><link rel="stylesheet" href="https://cdn.healthpartners.com/assets/themes/4.1.7/hp-themes-default.css"><link rel="stylesheet" href="https://cdn.healthpartners.com/assets/hpwc/6.13.2/component-library/component-library.css"><script defer type="module" src="https://cdn.healthpartners.com/assets/hpwc/6.13.2/component-library/component-library.esm.js"></script><style>hp6-call-to-action a:not(.decorated){visibility:hidden}hp6-heading[id]{scroll-margin-top:120px}.heading-anchor{color:inherit;opacity:.9;align-items:center;gap:.5rem;text-decoration:none;transition:opacity .15s ease-in-out;display:inline-flex}.heading-anchor-icon{opacity:0;width:1em;height:1em;transition:opacity .15s ease-in-out}hp6-heading:hover .heading-anchor,.heading-anchor:focus{opacity:1}hp6-heading:hover .heading-anchor-icon,.heading-anchor:focus .heading-anchor-icon{opacity:.7}
+.code-wrap-text{white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere}
+</style><hp6-site-navigation><a href="/" slot="logo"><img src="https://www.healthpartners.com/content/dam/brand-identity/logos/master/healthpartners/hp-oneline-lockup/hp-1h-rgb.svg" alt="HealthPartners logo" height="30" width="173"></a><ul slot="left-navigation"><li><hp6-site-navigation-menu nav-title-text="API Library"><ul><li><a href="/patient-access"> Patient Access API </a></li><li><a href="/provider-directory"> Provider Directory API </a></li></ul></hp6-site-navigation-menu></li><li><a href="/smart-auth"> SMART Auth </a></li><li><a href="/support"> Developer Support </a></li></ul><ul slot="call-to-action"><hp6-call-to-action type-selection="primary" icon-name="system-account"><a target="_blank" rel="noopener noreferrer" href="/portal/user/login">Sign in</a></hp6-call-to-action></ul></hp6-site-navigation><hp6-content-page-banner-small heading-text="Patient Access API"></hp6-content-page-banner-small><hp6-page-content-container><hp6-container offset-lg="1"><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="xl" tag-selection="h2">
+        Overview
+      </hp6-heading><hp6-semantic size-selection="md"><p>The HealthPartners Patient Access API lets patients securely access their health information electronically. This API gives patients easy access to data about their coverage, insurance plan, medications and more. It's compliant with the latest interoperability standards set forth by Centers for Medicare & Medicaid Services (CMS-9115-F). The Patient Access API implements FHIR V4 standards, SMART on FHIR and OAuth 2.0 for secure authentication, and recommended Implementation Guides for a standardized, consumer-directed data exchange.</p></hp6-semantic></hp6-container></hp6-page-content-container><hp6-spacing-vertical xs="xl"></hp6-spacing-vertical><hp6-horizontal-rule style-selection="pattern"></hp6-horizontal-rule><hp6-spacing-vertical xs="xl"></hp6-spacing-vertical><hp6-page-content-container><hp6-container offset-lg="1"><hp6-heading size-selection="lg" tag-selection="h2">
+        Using the API
+      </hp6-heading><hp6-semantic size-selection="md"><p>To use the HealthPartners Patient Access API, developers must first register their application within the developer portal. Once registered, developers can make authorized requests to the API to access patient data. All requests to the Patient Access API require an OAuth bearer token obtained using the <a href="/smart-auth#authorization-code-flow">Authorization Code flow</a>. The bearer token must be sent in the HTTP Authorization header.</p><p>For development and testing, use the sandbox base URL described on the <a href="/smart-auth">Smart Auth</a> page. Production access requires approval. The production base URL for the Patient Access API is: <a href="https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir">https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir</a>.</p></hp6-semantic><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h2">
+        Read a resource
+      </hp6-heading><hp6-semantic><p>To read (fetch) a resource, use the following syntax:</p><pre class="code-wrap-text"><code>GET [base]/[Resource]/[id]<br>Authorization: Bearer [access_token]</code></pre><ul><li><b>GET</b> is the HTTP verb</li><li><b>[base]</b> is the base URL for the API</li><li><b>[Resource]</b> is the type of FHIR resource being accessed (e.g., Patient, Observation, etc.)</li><li><b>[id]</b> is the unique identifier for the specific resource instance</li><li><b>[access_token]</b> is an OAuth bearer token obtained via the <a href="/smart-auth#authorization-code-flow">Authorization Code flow</a> sent in the HTTP Authorization header</li></ul></hp6-semantic><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-expand-collapse collapse-text="Hide example read request" expand-collapse-text-size-selection="sm" expand-text="Show example read request" id="read-resource-example"><hp6-well-primary vertical-padding-selection="md"><hp6-heading size-selection="sm" tag-selection="h3">
+            Example read request
+          </hp6-heading><hp6-semantic size-selection="md"><pre class="code-wrap-text">GET https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir/Patient/12345<br>Authorization: Bearer [access_token]</pre></hp6-semantic><hp6-heading size-selection="sm" tag-selection="h3">
+            Example response
+          </hp6-heading><hp6-semantic><pre class="code-wrap-text"><code>{
+  &quot;resourceType&quot;: &quot;Patient&quot;,
+  &quot;id&quot;: &quot;12345&quot;,
+  &quot;meta&quot;: {
+    &quot;profile&quot;: [
+      &quot;http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-Patient|2.1.0&quot;
+    ]
+  },
+  &quot;name&quot;: [
+    {
+      &quot;family&quot;: &quot;Doe&quot;,
+      &quot;given&quot;: [
+        &quot;John&quot;
+      ]
+    }
+  ],
+  &quot;gender&quot;: &quot;male&quot;,
+  &quot;address&quot;: [
+    {
+      &quot;line&quot;: [
+        &quot;123 Main St&quot;
+      ],
+      &quot;city&quot;: &quot;Anytown&quot;,
+      &quot;state&quot;: &quot;MN&quot;,
+      &quot;postalCode&quot;: &quot;12345&quot;
+    }
+  ]
+}</code></pre></hp6-semantic></hp6-well-primary></hp6-expand-collapse><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h2">
+        Search for a resource
+      </hp6-heading><hp6-semantic><p>To search for a resource, use the following syntax:</p><code>GET [base]/[Resource]?[parameters]<br>Authorization: Bearer [access_token]</code><ul><li><b>GET</b> is the HTTP verb</li><li><b>[base]</b> is the base URL for the API</li><li><b>[Resource]</b> is the type of FHIR resource being accessed (e.g., Patient, Observation, etc.)</li><li><b>[parameters]</b> are the search parameters used to filter results, in the format of key=value pairs (e.g., ?gender=male&identifier=12345)</li><li><b>[access_token]</b> is an OAuth bearer token obtained via the <a href="/smart-auth#authorization-code-flow">Authorization Code flow</a> sent in the HTTP Authorization header</li></ul></hp6-semantic><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-expand-collapse collapse-text="Hide example search request" expand-collapse-text-size-selection="sm" expand-text="Show example search request" id="search-resource-example"><hp6-well-primary vertical-padding-selection="md"><hp6-heading size-selection="sm" tag-selection="h3">
+            Example search request
+          </hp6-heading><hp6-semantic size-selection="md"><pre class="code-wrap-text">GET https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir/Patient/?gender=male&identifier=12345<br>Authorization: Bearer [access_token]</pre></hp6-semantic><hp6-heading size-selection="sm" tag-selection="h3">
+            Example response
+          </hp6-heading><hp6-semantic><pre class="code-wrap-text"><code>{
+  &quot;resourceType&quot;: &quot;Patient&quot;,
+  &quot;id&quot;: &quot;12345&quot;,
+  &quot;meta&quot;: {
+    &quot;profile&quot;: [
+      &quot;http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-Patient|2.1.0&quot;
+    ]
+  },
+  &quot;name&quot;: [
+    {
+      &quot;family&quot;: &quot;Doe&quot;,
+      &quot;given&quot;: [
+        &quot;John&quot;
+      ]
+    }
+  ],
+  &quot;gender&quot;: &quot;male&quot;,
+  &quot;address&quot;: [
+    {
+      &quot;line&quot;: [
+        &quot;123 Main St&quot;
+      ],
+      &quot;city&quot;: &quot;Anytown&quot;,
+      &quot;state&quot;: &quot;MN&quot;,
+      &quot;postalCode&quot;: &quot;12345&quot;
+    }
+  ]
+}</code></pre></hp6-semantic></hp6-well-primary></hp6-expand-collapse><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h2">
+        Patient-everything request
+      </hp6-heading><hp6-semantic><p>Another way to retrieve patient information is via the Patient-everything operation. This operation provides a view of all resources related to a patient. The results come back in phases. After all results from a phase are returned, the next link in the response bundle will point to the call to initiate the next phase.</p><p>To use the Patient-everything operation, use the following syntax:</p><pre class="code-wrap-text"><code>GET [base]/Patient/[id]/$everything<br>Authorization: Bearer [access_token]</code></pre><ul><li><b>GET</b> is the HTTP verb</li><li><b>[base]</b> is the base URL for the API</li><li><b>[id]</b> is the unique identifier for the specific Patient requested</li><li><b>[access_token]</b> is an OAuth bearer token obtained via the <a href="/smart-auth#authorization-code-flow">Authorization Code flow</a> sent in the HTTP Authorization header</li></ul></hp6-semantic><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-expand-collapse collapse-text="Hide example patient-everything request" expand-collapse-text-size-selection="sm" expand-text="Show example patient-everything request" id="patient-everything-example"><hp6-well-primary vertical-padding-selection="md"><hp6-heading size-selection="sm" tag-selection="h3">
+            Example Patient-everything request
+          </hp6-heading><hp6-semantic size-selection="md"><pre class="code-wrap-text">GET https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir/Patient/12345/$everything<br>Authorization: Bearer [access_token]</pre></hp6-semantic><hp6-heading size-selection="sm" tag-selection="h3">Example Patient-everything response</hp6-heading><hp6-semantic><pre class="code-wrap-text"><code>{
+  &quot;resourceType&quot;: &quot;Bundle&quot;,
+  &quot;meta&quot;: {
+    &quot;profile&quot;: [
+      &quot;http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-Patient|2.1.0&quot;
+    ]
+  },
+  &quot;link&quot;: [
+    {
+      &quot;relation&quot;: &quot;next&quot;,
+      &quot;url&quot;: &quot;https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir/...&quot;
+    }
+  ],
+  &quot;entry&quot;: [
+    {
+      &quot;resource&quot;: {
+        &quot;resourceType&quot;: &quot;Patient&quot;,
+        &quot;id&quot;: &quot;12345&quot;,
+        &quot;name&quot;: [
+          {
+            &quot;family&quot;: &quot;Doe&quot;,
+            &quot;given&quot;: [
+              &quot;John&quot;
+            ]
+          }
+        ],
+        &quot;gender&quot;: &quot;male&quot;,
+        &quot;address&quot;: [
+          {
+            &quot;line&quot;: [
+              &quot;123 Main St&quot;
+            ],
+            &quot;city&quot;: &quot;Anytown&quot;,
+            &quot;state&quot;: &quot;MN&quot;,
+            &quot;postalCode&quot;: &quot;55555&quot;
+          }
+        ]
+      }
+    }
+  ]
+}</code></pre></hp6-semantic></hp6-well-primary></hp6-expand-collapse></hp6-container></hp6-page-content-container><hp6-spacing-vertical xs="xl"></hp6-spacing-vertical><hp6-horizontal-rule></hp6-horizontal-rule><hp6-spacing-vertical xs="xl"></hp6-spacing-vertical><hp6-page-content-container><hp6-container offset-lg="1"><hp6-heading size-selection="lg" tag-selection="h2">
+        Implementation Guides
+      </hp6-heading><hp6-semantic size-selection="md"><p>The following Implementation Guides (IGs) are used to implement the HealthPartners Patient Access API:</p></hp6-semantic><hp6-spacing-vertical></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h3">
+            US Core 6
+          </hp6-heading><hp6-semantic size-selection="md"><p>The US Core Implementation Guide is based on FHIR Version R4. It defines the minimum requirements for accessing patient data while following CMS interoperability guidelines. The HealthPartnersPatient Access API implements version 6 of the US Core IG.</p></hp6-semantic><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h3">
+            CARIN Consumer Directed Payer Data Exchange
+          </hp6-heading><hp6-semantic size-selection="md"><p>The CARIN Consumer Directed Payer Data Exchange Implementation Guide (CARIN IG for Blue Button) is maintained by the CARIN Alliance and provides FHIR R4-based profiles for consumer-directed exchange of Claims and ExplanationOfBenefit data. It specifies requirements for profiles such as claims or encounters, along with access via OAuth 2.0 and SMART on FHIR.</p></hp6-semantic><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h3">
+            DaVinci Payer Data Exchange
+          </hp6-heading><hp6-semantic size-selection="md"><p>The DaVinci Payer Data Exchange Implementation Guide (PDex IG) is maintained by the HL7 DaVinci Project and provides FHIR R4-based profiles for exchanging clinical data between payers and with providers.</p></hp6-semantic><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h3">
+            DaVinci Payer Data Exchange (PDex) U.S. Drug Formulary
+          </hp6-heading><hp6-semantic size-selection="md"><p>The DaVinci U.S. Drug Formulary Implementation Guide (PDex IG) defines a standard way to represent and share health plan drug formulary information using FHIR R4-based profiles. A drug formulary is a list of brand-name and generic prescription drugs that are fully or partially covered with a health insurance plan.</p></hp6-semantic><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-well-primary vertical-padding-selection="lg"><hp6-heading size-selection="lg" tag-selection="h2">
+    Helpful links
+  </hp6-heading><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-link-text-tertiary><a target="_blank" href="https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-and-regulations/cms-interoperability-and-patient-access-final-rule-cms-9115-f">CMS-9115-F: Interoperability and Patient Access Final Rule</a></hp6-link-text-tertiary><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-link-text-tertiary><a target="_blank" href="https://hl7.org/fhir/R4/">HL7 FHIR Release 4</a></hp6-link-text-tertiary><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-link-text-tertiary><a target="_blank" href="https://hl7.org/fhir/us/core/STU6.1/index.html">US Core Implementation Guide</a></hp6-link-text-tertiary><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-link-text-tertiary><a target="_blank" href="https://hl7.org/fhir/us/carin-bb/">CARIN Consumer Directed Payer Data Exchange</a></hp6-link-text-tertiary><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-link-text-tertiary><a target="_blank" href="https://hl7.org/fhir/us/davinci-pdex/">DaVinci Payer Data Exchange</a></hp6-link-text-tertiary><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-link-text-tertiary><a target="_blank" href="https://hl7.org/fhir/us/davinci-drug-formulary/STU1.0.1/">DaVinci Payer Data Exchange (PDex) U.S. Drug Formulary</a></hp6-link-text-tertiary></hp6-well-primary></hp6-container></hp6-page-content-container><hp6-spacing-vertical xs="xxl"></hp6-spacing-vertical>

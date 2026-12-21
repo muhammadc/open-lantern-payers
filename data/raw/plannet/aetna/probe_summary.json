@@ -7,14 +7,15 @@
     "Medicare Advantage",
     "Medicaid",
     "ACA QHP",
-    "Commercial"
+    "Commercial",
+    "FFM QHP"
   ],
-  "developer_portal_url": "https://developerportal.aetna.com/gettingstarted",
+  "developer_portal_url": "https://developerportal.aetna.com",
   "plannet_base_url": "https://apif1.aetna.com/fhir/v1/providerdirectorydata",
   "bulk_publish_url": null,
-  "probed_at_utc": "2026-12-14T11:44:36Z",
+  "probed_at_utc": "2026-12-21T13:04:09Z",
   "metadata_http_status": 200,
-  "metadata_latency_ms": 344,
+  "metadata_latency_ms": 1719,
   "metadata_sha256": "378918daffc95489eaaeb87dda27fa4314761b33c8f95169340e48c2cf250aa5",
   "metadata_error": null,
   "valid_capability_statement": true,
@@ -43,10 +44,10 @@
   "ig_versions": [
     "Plan-Net (unversioned profile)"
   ],
-  "bulk_publish_supported": true,
-  "bulk_publish_evidence": "Advertised bulk operations: export, exportstatus",
+  "bulk_publish_supported": false,
+  "bulk_publish_evidence": "Not advertised in /metadata",
   "smoke_http_status": 401,
-  "smoke_latency_ms": 190,
+  "smoke_latency_ms": 568,
   "smoke_bundle_entries": 0,
   "smoke_bundle_total": null,
   "smoke_sha256": "fa10917cfaea92334d12d45b82ec722160d9ba7050b3e9c991235c0b956b983a",

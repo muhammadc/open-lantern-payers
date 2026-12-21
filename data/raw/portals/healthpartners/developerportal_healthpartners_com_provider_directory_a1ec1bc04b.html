@@ -1,0 +1,100 @@
+<!DOCTYPE html><title>Provider Directory API | HealthPartners</title><link rel="icon" href="/hp-favicon.ico"><link rel="stylesheet" href="https://cdn.healthpartners.com/assets/themes/4.1.7/hp-themes-default.css"><link rel="stylesheet" href="https://cdn.healthpartners.com/assets/hpwc/6.13.2/component-library/component-library.css"><script defer type="module" src="https://cdn.healthpartners.com/assets/hpwc/6.13.2/component-library/component-library.esm.js"></script><style>hp6-call-to-action a:not(.decorated){visibility:hidden}hp6-heading[id]{scroll-margin-top:120px}.heading-anchor{color:inherit;opacity:.9;align-items:center;gap:.5rem;text-decoration:none;transition:opacity .15s ease-in-out;display:inline-flex}.heading-anchor-icon{opacity:0;width:1em;height:1em;transition:opacity .15s ease-in-out}hp6-heading:hover .heading-anchor,.heading-anchor:focus{opacity:1}hp6-heading:hover .heading-anchor-icon,.heading-anchor:focus .heading-anchor-icon{opacity:.7}
+.code-wrap-text{white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere}
+</style><hp6-site-navigation><a href="/" slot="logo"><img src="https://www.healthpartners.com/content/dam/brand-identity/logos/master/healthpartners/hp-oneline-lockup/hp-1h-rgb.svg" alt="HealthPartners logo" height="30" width="173"></a><ul slot="left-navigation"><li><hp6-site-navigation-menu nav-title-text="API Library"><ul><li><a href="/patient-access"> Patient Access API </a></li><li><a href="/provider-directory"> Provider Directory API </a></li></ul></hp6-site-navigation-menu></li><li><a href="/smart-auth"> SMART Auth </a></li><li><a href="/support"> Developer Support </a></li></ul><ul slot="call-to-action"><hp6-call-to-action type-selection="primary" icon-name="system-account"><a target="_blank" rel="noopener noreferrer" href="/portal/user/login">Sign in</a></hp6-call-to-action></ul></hp6-site-navigation><hp6-content-page-banner-small heading-text="Provider Directory API"></hp6-content-page-banner-small><hp6-page-content-container><hp6-container offset-lg="1"><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="xl" tag-selection="h2">
+        Overview
+      </hp6-heading><hp6-semantic size-selection="md"><p>The HealthPartners Provider Directory API includes data on contracted providers and pharmacies. It's compliant with the latest interoperability standards set forth by Centers for Medicare & Medicaid Services (CMS-9115-F). The Provider Directory API implements FHIR V4 standards and recommended Implementation Guides for a standardized, consumer-directed data exchange.</p></hp6-semantic></hp6-container></hp6-page-content-container><hp6-spacing-vertical xs="xl"></hp6-spacing-vertical><hp6-horizontal-rule style-selection="pattern"></hp6-horizontal-rule><hp6-spacing-vertical xs="xl"></hp6-spacing-vertical><hp6-page-content-container><hp6-container offset-lg="1"><hp6-heading size-selection="lg" tag-selection="h2">
+        Using the API
+      </hp6-heading><hp6-semantic size-selection="md"><p>To use the HealthPartners Provider Directory API, developers must first register their application within the developer portal. Once registered, developers can make requests to the API to access provider data. All requests to the Provider Directory API require an OAuth bearer token obtained using the <a href="/smart-auth#client-credentials-flow">Client Credentials flow</a>. The bearer token must be sent in the HTTP Authorization header.</p><p>For development and testing, use the sandbox base URL described on the <a href="/smart-auth">Smart Auth</a> page. Production access requires approval. The production base URL for the Provider Directory API is: <a href="https://api-developerportal.healthpartners.com/interop/external/provider-directory/fhir">https://api-developerportal.healthpartners.com/interop/external/provider-directory/fhir</a></p></hp6-semantic><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h2">
+        Read a resource
+      </hp6-heading><hp6-semantic><p>To read (fetch) a resource, use the following syntax:</p><pre class="code-wrap-text"><code>GET [base]/[Resource]/[id]<br>Authorization: Bearer [access_token]</code></pre><ul><li><b>GET</b> is the HTTP verb</li><li><b>[base]</b> is the base URL for the API</li><li><b>[Resource]</b> is the type of FHIR resource being accessed (e.g., Practitioner, Organization, etc.)</li><li><b>[id]</b> is the unique identifier for the specific resource instance</li><li><b>[access_token]</b> is an OAuth bearer token obtained via the <a href="/smart-auth#client-credentials-flow">Client Credentials flow</a> sent in the HTTP Authorization header</li></ul></hp6-semantic><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-expand-collapse collapse-text="Hide example read request" expand-collapse-text-size-selection="sm" expand-text="Show example read request" id="read-resource-example"><hp6-well-primary vertical-padding-selection="md"><hp6-heading size-selection="sm" tag-selection="h3">
+            Example read request
+          </hp6-heading><hp6-semantic size-selection="sm"><pre class="code-wrap-text">GET https://api-developerportal.healthpartners.com/interop/external/provider-directory/fhir/Practitioner/12345<br>Authorization: Bearer [access_token]</pre></hp6-semantic><hp6-heading size-selection="sm" tag-selection="h3">
+            Example response
+          </hp6-heading><hp6-semantic><pre class="code-wrap-text"><code>{
+  &quot;resourceType&quot;: &quot;Practitioner&quot;,
+  &quot;id&quot;: &quot;12345&quot;,
+  &quot;meta&quot;: {
+    &quot;profile&quot;: [
+      &quot;http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Practitioner|1.1.0&quot;
+    ]
+  },
+  &quot;active&quot;: true,
+  &quot;name&quot;: [
+    {
+      &quot;family&quot;: &quot;Smith&quot;,
+      &quot;given&quot;: [
+        &quot;James&quot;
+      ],
+      &quot;suffix&quot;: [
+        &quot;MD&quot;
+      ]
+    }
+  ],
+  &quot;gender&quot;: &quot;male&quot;
+}</code></pre></hp6-semantic></hp6-well-primary></hp6-expand-collapse><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h2">
+        Search for a resource
+      </hp6-heading><hp6-semantic><p>To search for a resource, use the following syntax:</p><pre class="code-wrap-text"><code>GET [base]/[Resource]?[parameters]<br>Authorization: Bearer [access_token]</code></pre><ul><li><b>GET</b> is the HTTP verb</li><li><b>[base]</b> is the base URL for the API</li><li><b>[Resource]</b> is the type of FHIR resource being accessed (e.g., Practitioner, Organization, etc.)</li><li><b>[parameters]</b> are the search parameters used to filter results, in the format of key=value pairs (e.g., ?name=Smith&gender=female)</li><li><b>[access_token]</b> is an OAuth bearer token obtained via the <a href="/smart-auth#client-credentials-flow">Client Credentials flow</a> sent in the HTTP Authorization header</li></ul></hp6-semantic><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-expand-collapse collapse-text="Hide example search request" expand-collapse-text-size-selection="sm" expand-text="Show example search request" id="search-resource-example"><hp6-well-primary vertical-padding-selection="md"><hp6-heading size-selection="sm" tag-selection="h3">
+            Example search request
+          </hp6-heading><hp6-semantic size-selection="sm"><pre class="code-wrap-text">GET https://api-developerportal.healthpartners.com/interop/external/provider-directory/fhir/Practitioner?name=Smith<br>Authorization: Bearer [access_token]</pre></hp6-semantic><hp6-heading size-selection="sm" tag-selection="h3">
+            Example response
+          </hp6-heading><hp6-semantic><pre class="code-wrap-text"><code>{
+  &quot;resourceType&quot;: &quot;Bundle&quot;,
+  &quot;entry&quot;: [
+    {
+      &quot;resource&quot;: {
+        &quot;resourceType&quot;: &quot;Practitioner&quot;,
+        &quot;id&quot;: &quot;12345&quot;,
+        &quot;meta&quot;: {
+          &quot;profile&quot;: [
+            &quot;http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Practitioner|1.1.0&quot;
+          ]
+        },
+        &quot;active&quot;: true,
+        &quot;name&quot;: [
+          {
+            &quot;family&quot;: &quot;Smith&quot;,
+            &quot;given&quot;: [
+              &quot;James&quot;
+            ],
+            &quot;suffix&quot;: [
+              &quot;MD&quot;
+            ]
+          }
+        ],
+        &quot;gender&quot;: &quot;male&quot;
+      }
+    },
+    {
+      &quot;resource&quot;: {
+        &quot;resourceType&quot;: &quot;Practitioner&quot;,
+        &quot;id&quot;: &quot;54321&quot;,
+        &quot;meta&quot;: {
+          &quot;profile&quot;: [
+            &quot;http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Practitioner|1.1.0&quot;
+          ]
+        },
+        &quot;active&quot;: true,
+        &quot;name&quot;: [
+          {
+            &quot;family&quot;: &quot;Smith&quot;,
+            &quot;given&quot;: [
+              &quot;Jane&quot;
+            ],
+            &quot;suffix&quot;: [
+              &quot;MD&quot;
+            ]
+          }
+        ],
+        &quot;gender&quot;: &quot;female&quot;
+      }
+    }
+  ]
+}</code></pre></hp6-semantic></hp6-well-primary></hp6-expand-collapse></hp6-container></hp6-page-content-container><hp6-spacing-vertical xs="xl"></hp6-spacing-vertical><hp6-horizontal-rule></hp6-horizontal-rule><hp6-spacing-vertical xs="xl"></hp6-spacing-vertical><hp6-page-content-container><hp6-container offset-lg="1"><hp6-heading size-selection="lg" tag-selection="h2">
+        Implementation Guides
+      </hp6-heading><hp6-semantic size-selection="md"><p>The following Implementation Guides (IGs) are used to implement the HealthPartners Provider Directory API:</p></hp6-semantic><hp6-spacing-vertical></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h3">
+            US Core 6
+          </hp6-heading><hp6-semantic size-selection="md"><p>The US Core Implementation Guide is based on FHIR Version R4. It defines the minimum requirements for accessing patient data while following CMS interoperability guidelines. The HealthPartnersProvider Directory API implements version 6 of the US Core IG.</p></hp6-semantic><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-heading size-selection="md" tag-selection="h3">
+            DaVinci PDex Plan Net
+          </hp6-heading><hp6-semantic size-selection="md"><p>The DaVinci PDex Plan Net IG defines a FHIR interface to health insurance plan data, associated networks and the organizations and providers in these networks.</p></hp6-semantic><hp6-spacing-vertical xs="lg"></hp6-spacing-vertical><hp6-well-primary vertical-padding-selection="lg"><hp6-heading size-selection="lg" tag-selection="h2">
+    Helpful links
+  </hp6-heading><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-link-text-tertiary><a target="_blank" href="https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-and-regulations/cms-interoperability-and-patient-access-final-rule-cms-9115-f">CMS-9115-F: Interoperability and Patient Access Final Rule</a></hp6-link-text-tertiary><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-link-text-tertiary><a target="_blank" href="https://hl7.org/fhir/R4/">HL7 FHIR Release 4</a></hp6-link-text-tertiary><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-link-text-tertiary><a target="_blank" href="https://hl7.org/fhir/us/core/STU6.1/index.html">US Core Implementation Guide</a></hp6-link-text-tertiary><hp6-spacing-vertical xs="sm"></hp6-spacing-vertical><hp6-link-text-tertiary><a target="_blank" href="https://hl7.org/fhir/us/davinci-pdex-plan-net/STU1.2/index.html">DaVinci PDex Plan Net Implementation Guide</a></hp6-link-text-tertiary></hp6-well-primary></hp6-container></hp6-page-content-container><hp6-spacing-vertical xs="xxl"></hp6-spacing-vertical>

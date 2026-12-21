@@ -1,0 +1,1354 @@
+ <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8" /> <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /> <title>
+	API access for application developers - Sharp Health Plan
+</title> <meta name="HandheldFriendly" content="True" /> <meta name="MobileOptimized" content="320" /> <meta name="viewport" content="width=device-width, initial-scale=1" /> <!--<meta name="format-detection" content="telephone=no" />--> <meta property="og:locale" content="en_US" /> <meta property="og:type" content="website" /> <meta property="og:site_name" content="Sharp Health Plan" /> <link rel="shortcut icon" href="/assets/icons/favicon.ico" type="image/x-icon"> <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png"> <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/assets/icons/apple-touch-icon-144x144-precomposed.png"> <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/assets/icons/apple-touch-icon-72x72-precomposed.png"> <link rel="apple-touch-icon-precomposed" href="/assets/icons/apple-touch-icon-57x57-precomposed.png"> <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png"> <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png"> <meta name="msapplication-TileColor" content="#da532c"> <meta name="theme-color" content="#ffffff"> <!-- Style sheet link --> <!-- <link href="/content/css/shp.css" rel="stylesheet" media="all">
+    <link href="/content/css/custom-style.css" rel="stylesheet" media="all">
+    <link href="/content/css/ae-overrides.css" rel="stylesheet" media="all"> --> <link href="/content/assets/dist/css/sharphealth/main.min.css?package=Bootstrap" rel="stylesheet" type="text/css" /><link href="/docs/default-source/css-override/sharp-updates_08032026.css?sfvrsn=3f33db80_438&amp;package=Bootstrap" rel="stylesheet" type="text/css" /> <link href="https://customer.cludo.com/css/templates/v1.1/essentials/cludo-search.min.css" type="text/css" rel="stylesheet"> <!--[if lte IE 9]>
+    <script src="https://api-us1.cludo.com/scripts/xdomain.js" slave="https://api-us1.cludo.com/proxy.html" type="text/javascript"></script>
+    <![endif]--> <script>
+        // Hiding navigation widgets on all admin pages, not templates.
+        const pathname = location.pathname;
+        if(pathname.indexOf('/Sitefinity/Template') > -1) {
+            document.documentElement.classList.add('sitefinity-template');
+        } else {
+            document.documentElement.classList.add('sitefinity-page');
+        }
+    </script> <!-- Open graph -->
+<meta property="og:title" content="Developer access - Interoperability, APIs, machine-readable files" /><meta name="Generator" content="Sitefinity 15.4.8636.0 DX" /><link rel="canonical" href="https://www.sharphealthplan.com/api-access-for-developers" /><link href="/Telerik.Web.UI.WebResource.axd?d=PMrIT5dOWaVYIcpFWUE4nHqaO7CG6sQ0mW1ocfrq5aiPTIi9wTWnL8F_exGKTk-wIwEpqe5ygMPeyxPl7JO7lIQpWOwj-3_mGbc6LL0Dt8R3Km5pDTeiyas1vV-zTquS0&amp;t=639320059060000000&amp;compress=0&amp;_TSM_CombinedScripts_=%3b%3bTelerik.Sitefinity.Resources%2c+Version%3d15.4.8636.0%2c+Culture%3dneutral%2c+PublicKeyToken%3db28c218413bdf563%3aen%3ae3c1f54b-3ea5-4781-8854-7c87826645f0%3a7a90d6a" type="text/css" rel="stylesheet" /><meta name="description" content="Sharp Health Plan has adopted and developed FHIR resources to deliver clear, standardized data formats to registered application developers." /></head> <body><form method="post" action="./api-access-for-developers" id="aspnetForm">
+<div class="aspNetHidden">
+<input type="hidden" name="ctl05_TSM" id="ctl05_TSM" value="" />
+<input type="hidden" name="ctl06_TSSM" id="ctl06_TSSM" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="iIE+akfwEIlaYUKJ5JQhrOTpjkhKCd5C/7YwiMeDtSxl/ViTyJTS+4435ryEEPseE3JnAN9vmFNgaSsUETG40xXdaBxcfeCZioA50LrAPcQ=" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPOSK94cvj0uedPqPOG9Xyn5_fDPZ5yd8iis1lZC03htZp1_C9-vAlk9qK5ZQyKRiA2&amp;t=639320059020000000" type="text/javascript"></script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+var __cultureInfo = {"name":"en","numberFormat":{"CurrencyDecimalDigits":2,"CurrencyDecimalSeparator":".","IsReadOnly":true,"CurrencyGroupSizes":[3],"NumberGroupSizes":[3],"PercentGroupSizes":[3],"CurrencyGroupSeparator":",","CurrencySymbol":"$","NaNSymbol":"NaN","CurrencyNegativePattern":0,"NumberNegativePattern":1,"PercentPositivePattern":1,"PercentNegativePattern":1,"NegativeInfinitySymbol":"-∞","NegativeSign":"-","NumberDecimalDigits":2,"NumberDecimalSeparator":".","NumberGroupSeparator":",","CurrencyPositivePattern":0,"PositiveInfinitySymbol":"∞","PositiveSign":"+","PercentDecimalDigits":2,"PercentDecimalSeparator":".","PercentGroupSeparator":",","PercentSymbol":"%","PerMilleSymbol":"‰","NativeDigits":["0","1","2","3","4","5","6","7","8","9"],"DigitSubstitution":1},"dateTimeFormat":{"AMDesignator":"AM","Calendar":{"MinSupportedDateTime":"\/Date(-62135596800000)\/","MaxSupportedDateTime":"\/Date(253402300799999)\/","AlgorithmType":1,"CalendarType":1,"Eras":[1],"TwoDigitYearMax":2049,"IsReadOnly":true},"DateSeparator":"/","FirstDayOfWeek":0,"CalendarWeekRule":0,"FullDateTimePattern":"dddd, MMMM d, yyyy h:mm:ss tt","LongDatePattern":"dddd, MMMM d, yyyy","LongTimePattern":"h:mm:ss tt","MonthDayPattern":"MMMM d","PMDesignator":"PM","RFC1123Pattern":"ddd, dd MMM yyyy HH\u0027:\u0027mm\u0027:\u0027ss \u0027GMT\u0027","ShortDatePattern":"M/d/yyyy","ShortTimePattern":"h:mm tt","SortableDateTimePattern":"yyyy\u0027-\u0027MM\u0027-\u0027dd\u0027T\u0027HH\u0027:\u0027mm\u0027:\u0027ss","TimeSeparator":":","UniversalSortableDateTimePattern":"yyyy\u0027-\u0027MM\u0027-\u0027dd HH\u0027:\u0027mm\u0027:\u0027ss\u0027Z\u0027","YearMonthPattern":"MMMM yyyy","AbbreviatedDayNames":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"ShortestDayNames":["Su","Mo","Tu","We","Th","Fr","Sa"],"DayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"AbbreviatedMonthNames":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec",""],"MonthNames":["January","February","March","April","May","June","July","August","September","October","November","December",""],"IsReadOnly":true,"NativeCalendarName":"Gregorian Calendar","AbbreviatedMonthGenitiveNames":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec",""],"MonthGenitiveNames":["January","February","March","April","May","June","July","August","September","October","November","December",""]},"eras":[1,"A.D.",null,0]};//]]>
+</script>
+
+<script src="/Telerik.Web.UI.WebResource.axd?_TSM_HiddenField_=ctl05_TSM&amp;compress=0&amp;_TSM_CombinedScripts_=%3b%3bSystem.Web.Extensions%2c+Version%3d4.0.0.0%2c+Culture%3dneutral%2c+PublicKeyToken%3d31bf3856ad364e35%3aen%3a4d7ef412-3da5-455f-83db-9223ed3edbe5%3aea597d4b%3ab25378d2" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="3E02EA51" />
+</div><script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ctl05', 'aspnetForm', [], [], [], 90, 'ctl00');
+//]]>
+</script>
+<input type="hidden" name="ctl00$ctl05" id="ctl05" />
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.setServerId("ctl05", "ctl00$ctl05");
+Sys.Application._enableHistoryInScriptManager();
+//]]>
+</script>
+ <!--[if lt IE 9]>
+        <script>
+            var iediv = document.getElementById('ie8');
+            iediv.style.display = "table-cell";
+            document.body.style.overflow = "hidden";
+        </script>
+    <![endif]-->  <header id="header-inc"> <div class="shp-navbar  navbar-default  navbar-fixed-top  navigation-anchor"> <style>
+                #skiptocontent a:focus {
+                    position: absolute;
+                    left: 0px;
+                    top: 0px;
+                    background: #344c66;
+                    outline: 0;
+                    -webkit-transition: top .1s ease-in, background .5s linear;
+                    transition: top .1s ease-in, background .5s linear;
+                }
+
+                #skiptocontent a {
+                    padding: 6px;
+                    position: absolute;
+                    top: -40px;
+                    left: 0px;
+                    color: white;
+                    border-right: 1px solid white;
+                    border-bottom: 1px solid white;
+                    border-bottom-right-radius: 8px;
+                    background: transparent;
+                    -webkit-transition: top 1s ease-out, background 1s linear;
+                    transition: top 1s ease-out, background 1s linear;
+                    z-index: 100;
+                }
+            </style> <div id="skiptocontent"><a href="#PublicWrapper" tabindex="1">Skip to main content</a></div> <div id="nav-overlay" data-module="nbCloseNavigation"></div> <div class="container  center-block"> <div class="navbar-header  shp-header"> <div class="navbar-left  shp-logo"> <a class="navbar-brand" href="/" tabindex="2"><img src="/content/images/shp-logo-new.svg" width="325" height="80" alt="Sharp Health Plan"></a> </div> <div class="nav-item  hamburger  pull-right" data-module="mainNavigation"> <button type="button" id="hamburger" class="navbar-link" title="Site navigation" tabindex="7"> <img src="/content/images/hamburger.svg" width="32" height="30" alt="Main Menu">Menu
+                        </button> </div> <div class="nav-item pull-right login"> <a class="navbar-link" href="/login" title="Log in" tabindex="6"><img src="/content/images/sharp-login.svg" width="35" height="35" alt="Member Log in">Log in/Pay</a> </div> <div class="nav-item pull-right search-link"> <a class="navbar-link" href="/search" title="Search for something" tabindex="4" data-module="cludoSearch" data-target="cludo-search-form"><img src="/content/images/search.svg" width="35" height="35" alt="Search for something">Search</a> </div> <div class="nav-item pull-right espanol-link"> <a href="https://es.sharphealthplan.com" target="_blank" class="navbar-link" tabindex="4"><img src="/content/images/language.svg" width="35" height="35" alt="Traducir">Espa&ntilde;ol</a> </div> <div class="clearfix"></div> </div> </div> <div class="container"> <div class="navbar-form row hidden search-bar" role="search" id="cludo-search-form"> <div class="input-group input-group-lg col-sm-12"> <label class="sr-only" for="search-bar" id="lblSearchBar">Search sharphealthplan.com</label> <input type="search" id="search-bar" class="form-control" placeholder="Search sharphealthplan.com" aria-labelledby="lblSearchBar"> <div class="input-group-btn"> <a class="btn btn-default clear-search" aria-label="Help"><img src="/content/images/backspace-solid.svg" width="20" height="20" alt="Clear Search"></a> <button class="btn btn-default search" type="button" aria-label="Search"><img src="/content/images/search.svg" width="20" height="20" alt="Search for something"></button> </div> </div> </div> </div> </div> 
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NXWV6C');</script>
+<!-- End Google Tag Manager -->
+
+        <div class="banner-ticker white" role="complementary">
+                    <span class="hidden-xs hidden-sm">Individual Medicare Members:</span>
+                    <span class="visible-xs-inline visible-sm-inline">Individual Medicare Members:</span>
+                            <a href="https://www.sharpmedicareadvantage.com/need-a-new-medicare-advantage-plan">Important Updates</a>
+                        <input type="hidden" name="listBannerTicker" id="listBannerTicker" value= False />
+        </div>
+
+<script type="module" src="/content/assets/dist/js/banner-ticker.min.js"></script>
+
+ </header> <main class="sfPublicWrapper" id="PublicWrapper" role="main"> 
+
+
+<div class="hero-general-content-container empty-hero" style="background-image: url('');"></div>
+
+<div class="container breadcrumb-container">
+    <ol class="shp-breadcrumbs" data-module="breadcrumbMobile">
+            <li><a href="/"><img src="/content/images/anchor.svg" width="24" height="24" alt="Home"></a></li>
+            <li class="active">API access for developers &nbsp; &nbsp;</li>
+    </ol>
+</div><!-- sw-grid-8 -->
+<div class="container  general-content-container">
+    <div class="row" data-sf-element="Row">
+        <div id="Contentplaceholder1_C021_Col00" class="sf_colsIn  col-sm-push-0  col-sm-12  col-md-push-2  col-md-8" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><!-- Use h1. Use h2 only if h1 is too long. -->
+<h1>For application developers</h1><h2>Developing <a href="https://www.hl7.org/fhir/overview.html" target="_blank" rel="noopener">FHIR</a><sup>&reg;</sup> resources to deliver clear, standardized data formats to registered application, or app, developers.</h2></div>    
+
+</div>
+
+        </div>
+    </div>
+</div><!-- sw-grid-8 -->
+<div class="container  general-content-container">
+    <div class="row" data-sf-element="Row">
+        <div id="Contentplaceholder1_C020_Col00" class="sf_colsIn  col-sm-push-0  col-sm-12  col-md-push-2  col-md-8" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><hr class="blue-divider" /></div>    
+
+</div>
+
+        </div>
+    </div>
+</div><!-- sw-grid-8 -->
+<div class="container  general-content-container">
+    <div class="row" data-sf-element="Row">
+        <div id="Contentplaceholder1_C005_Col00" class="sf_colsIn  col-sm-push-0  col-sm-12  col-md-push-2  col-md-8" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><p>Sharp Health Plan provides resources for third-party app developers, healthcare providers, and insurance providers to access application programming interfaces, known as APIs, as well as documentation and registration services pursuant to the Centers
+    for Medicare &amp; Medicaid Services (CMS) Interoperability and Patient Access Final Rule, CMS-9115-F and CMS Interoperability and Prior Authorization Final Rule, CMS-0057-F.</p><p>OptumHealth Behavioral Solutions of California (Optum Behavioral Health) manages mental health services and substance abuse disorder on behalf of Sharp Health Plan. Pursuant to the Centers for Medicare &amp; Medicaid Services (&ldquo;CMS&rdquo;) Interoperability
+    and Patient Access Final Rule (CMS-9115-F), Optum Behavioral Health has published a behavioral health Provider Directory API to allow Third Party Applications to retrieve the applicable Optum Behavioral Health provider directory information.</p></div>    
+
+</div>
+
+        </div>
+    </div>
+</div><!-- sw-grid-8 -->
+<div class="container  general-content-container">
+    <div class="row" data-sf-element="Row">
+        <div id="Contentplaceholder1_C009_Col00" class="sf_colsIn  col-sm-push-0  col-sm-12  col-md-push-2  col-md-8" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><hr class="blue-divider" /></div>    
+
+</div>
+
+        </div>
+    </div>
+</div><!-- sw-grid-8 -->
+<div class="container  general-content-container">
+    <div class="row" data-sf-element="Row">
+        <div id="Contentplaceholder1_C022_Col00" class="sf_colsIn  col-sm-push-0  col-sm-12  col-md-push-2  col-md-8" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><h3>Support</h3><p>If you have questions or concerns, please contact Sharp Health Plan&rsquo;s Service Desk at <a href="mailto:SHP.ServiceDesk@sharp.com">SHP.ServiceDesk@sharp.com</a>.</p></div>    
+
+</div>
+
+        </div>
+    </div>
+</div><!-- sw-grid-8 -->
+<div class="container  general-content-container">
+    <div class="row" data-sf-element="Row">
+        <div id="Contentplaceholder1_C023_Col00" class="sf_colsIn  col-sm-push-0  col-sm-12  col-md-push-2  col-md-8" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><hr class="blue-divider" /></div>    
+
+</div>
+
+        </div>
+    </div>
+</div><!-- sw-grid-8 -->
+<div class="container  general-content-container">
+    <div class="row" data-sf-element="Row">
+        <div id="Contentplaceholder1_C012_Col00" class="sf_colsIn  col-sm-push-0  col-sm-12  col-md-push-2  col-md-8" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><h2>API documentation</h2><h3>Sharp Health Plan</h3><ul><li><a href="https://provider-directory.shp-aws-prod-webdev.sharp.com/register" rel="noopener" target="_blank">Provider Directory API documentation</a></li><p style="margin-left:20px;">Retrieve, as applicable, certain provider and pharmacy directory information.</p><li><a href="https://open.epic.com/DeveloperResources" rel="noopener" target="_blank">Patient Access API documentation</a></li><p style="margin-left:20px;">Retrieve, as applicable and with the approval of the requesting enrollee or personal representative, certain data concerning adjudicated claims, encounter data from capitated providers and certain clinical data, if Sharp Health Plan maintains any
+        such data.</p><li><a target="_blank" href="https://formulary.shp-aws-prod-webdev.sharp.com/docs">Formulary API</a></li><p style="margin-left:20px;">Retrieve, as applicable, certain formulary information.</p><li id="providers">Provider Access API</li><p style="margin-left:20px;">Providers may retrieve a patient&rsquo;s clinical data when there is an active treatment relationship which is determined by primary care provider assignment, claims, referrals, or authorizations with assignment or service dates within the last 18
+        months.
+    </p><p style="margin-left:20px;">Providers who use Epic and wish to connect can start by contacting Sharp Health Plan&rsquo;s Service Desk at the email above. Providers who do not use Epic must start by <a target="_blank" href="https://open.epic.com/DeveloperResources">registering a client record with Epic</a>.
+ Then contact Sharp Health Plan&rsquo;s Service Desk to share the test and production client IDs provided by Epic during the registration process.
+    </p><li>Prior Authorization API</li><p style="margin-left:20px;">Three prior authorization APIs streamline the referral process for providers. Coverage Requirement Discovery (CRD) will determine whether a service is covered, prior authorization is required, or a service is delegated. Documentation Templates and
+        Rules (DTR) allows providers to submit supporting documentation electronically. Prior Authorization Support (PAS) facilitates authorization submission and status updates. </p><p style="margin-left:20px;">Providers who wish to connect can start by following the process described for the Provider Access API, above.
+    </p><li>Payer-to-Payer API</li><p style="margin-left:20px;">Members may opt into sharing clinical, claims, and authorization data between Sharp Health Plan and another payer when transferring to or from Sharp Health Plan or coordinating benefits between concurrent payers.</p><p style="margin-left:20px;">Payers who use Epic and wish to connect can start by contacting Sharp Health Plan&rsquo;s Service Desk at the email above. Payers who do not use Epic must start by <a target="_blank" href="https://open.epic.com/DeveloperResources">registering a client record with Epic</a>.
+ Then contact Sharp Health Plan&rsquo;s Service Desk to share the test and production client IDs provided by Epic during the registration process.
+    </p></ul><h3>Optum Behavioral Health</h3><ul><li><a target="_blank" rel="noopener" href="https://www.uhc.com/legal/interoperability-apis">Optum Behavioral Health
+            Interoperability APIs</a></li><p style="margin-left:20px;">Retrieve, as applicable, certain Optum Behavioral Health provider directory information.</p></ul></div>    
+
+</div>
+
+        </div>
+    </div>
+</div><!-- sw-grid-8 -->
+<div class="container  general-content-container">
+    <div class="row" data-sf-element="Row">
+        <div id="Contentplaceholder1_C024_Col00" class="sf_colsIn  col-sm-push-0  col-sm-12  col-md-push-2  col-md-8" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><hr class="blue-divider" /></div>    
+
+</div>
+
+        </div>
+    </div>
+</div><!-- sw-grid-8 -->
+<div class="container  general-content-container">
+    <div class="row" data-sf-element="Row">
+        <div id="Contentplaceholder1_C013_Col00" class="sf_colsIn  col-sm-push-0  col-sm-12  col-md-push-2  col-md-8" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><h2>Machine-readable files</h2><h3>Sharp Health Plan files</h3><p>Pursuant to CMS regulations under the Transparency in Coverage rule, developers may access Sharp Health Plan&rsquo;s machine-readable files using the links below.</p><p>These files are in JSON format and are updated monthly as required by CMS. Visit our <a href="/contact-us/faq?section=Employers&amp;sub=TransparencyinCoverage" target="_blank">frequently asked questions</a> for more information about Transparency in Coverage.</p><ul><li><a target="_blank" href="/docs/default-source/price-transparency/2026-11-tableofcontents.zip">Table of Contents</a></li><li><a target="_blank" href="/docs/default-source/price-transparency/2026-11-allowed_amounts.zip">Allowed Amounts</a></li><li><a href="https://docs.sharphealthplan.com/shp-documents/doc/2026-11-IN_NETWORK_CAP.zip">In-Network - CAP</a></li><li><a href="https://docs.sharphealthplan.com/shp-documents/doc/2026-11-IN_NETWORK_FFS.zip">In-Network - FFS</a></li></ul><div class="footnote"><p>Last updated: 11/26/2026</p></div></div>    
+
+</div>
+<div >
+    <div ><h3>Optum Behavioral Health files</h3><p>Optum manages mental health and substance use disorder services on behalf of Sharp Health Plan. Pursuant to CMS
+    regulations under the Transparency in Coverage rule, developers may access Optum&rsquo;s machine readable files
+    using the link below.</p><p>These files are in ZIP format, and expanded as JSON format, and are updated monthly.</p><ul><li><a href="https://transparency-in-coverage.optum.com/" target="_blank" rel="noopener">Optum Behavioral Health
+            MRFs</a></li></ul></div>    
+
+</div>
+<div >
+    <div ><h3>Aetna POS files</h3><p>Meritain Health helps manage benefits, claims, and customer service for Aetna POS plans offered by Sharp Health Plan. Pursuant to CMS regulations under the Transparency and Coverage rule, access is granted to Aetna&rsquo;s ASA machine-readable files using
+    the link below. To download the required files, you will need to search on the code "ASA_12". These files will be updated monthly.</p><ul><li><a href="https://health1.aetna.com/app/public/#/one/insurerCode=AETNACVS_I&amp;brandCode=ASA/machine-readable-transparency-in-coverage" target="_blank" rel="noopener">Aetna MRFs</a></li></ul></div>    
+
+</div>
+<div >
+    <div ><h3>First Health PPO files</h3><p>First Health is a national health benefits company that provides PPO network access on behalf of Sharp Health Plan. Pursuant to CMS regulations under the Transparency in Coverage rule, access is granted to First Health&rsquo;s machine-readable files using
+    the link below. Files post by the 2nd Tuesday of the month.</p><ul><li><a href="https://www.health1.firsthealth.com/app/public/#/one/insurerCode=FIRSTHEALTH_I&amp;brandCode=FIRSTH/machine-readable-transparency-in-coverage?reportingEntityType=Rental%20Network_962532443&amp;lock=true" target="_blank" rel="noopener">First Health MRFs</a></li></ul></div>    
+
+</div>
+
+        </div>
+    </div>
+</div><div class="menu-container" data-sf-element="Menu Container">
+    <div id="Contentplaceholder1_TB2F6C74B018_Col00" class="sf_colsIn" data-sf-element="Menu Toggle" data-placeholder-label="Menu Toggle">
+<div >
+    <div ><div class="menu-container__close"><button aria-controls="mainNavTree" aria-expanded="true" aria-pressed="true" class="navbar-link accessible-menu-toggle" data-module="closeNavigation" title="Close navigation" type="button"><img alt="Close Menu" height="28" src="/content/images/close-x.svg" width="28" /></button></div></div>    
+
+</div></div>
+    <div class="menu-container__interior">
+        <div class="navbar-header--mobile">
+            <div class="navbar-header-mobile--flex">
+                <div class="nav-item espanol-link">
+                    <a href="https://es.sharphealthplan.com" target="_blank" class="navbar-link" tabindex="4"><img
+                            src="/content/images/language.svg" width="35" height="35" alt="Traducir">Espa&ntilde;ol</a>
+                </div>
+                <div class="nav-item search-link">
+                    <a class="navbar-link" id="mobile-search" href="/search" title="Search for something" tabindex="4" data-module="cludoSearch" data-engine="calpers" data-target="cludo-search-form-mobile"><img src="/content/images/search.svg" width="35" height="35" alt="Search for something">Search</a>
+                </div>
+                <div class="nav-item login">
+                    <a class="navbar-link" href="/login" title="Log in" tabindex="6"><img src="/content/images/sharp-login.svg" width="35" height="35" alt="Member Log in">Log in/Pay</a>
+                </div>
+            </div>
+            <div class="container">                
+                <div class="navbar-form row hidden search-bar" role="search" id="cludo-search-form-mobile">
+                    <div class="input-group input-group-lg col-sm-12">
+                        <label class="sr-only" for="search-bar" id="lblSearchBar">Search sharphealthplan.com</label>
+                        <input type="search" id="search-bar" class="form-control" placeholder="Search sharphealthplan.com" aria-labelledby="lblSearchBar">
+                        <div class="input-group-btn">
+                            <a class="btn btn-default clear-search" aria-label="Help"><img src="/content/images/backspace-solid.svg" width="20" height="20" alt="Clear Search"></a>
+                            <button class="btn btn-default" type="button" aria-label="Search"><img src="/content/images/search.svg" width="20" height="20" alt="Search for something"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="Contentplaceholder1_TB2F6C74B018_Col01" class="sf_colsIn" data-sf-element="Quick Links" data-placeholder-label="Quick Links">
+<div >
+    <div ><div class="menu-container__quick-links"><h3 class="menu-container__label">Quick Links</h3><ul class="sub-nav-group"><li><a href="https://sharp.healthtrioconnect.com/public-app/consumer/provdir/entry.page" target="_blank" rel="noopener" data-sf-ec-immutable="">Find a
+                provider, hospital or urgent care</a></li><li><a href="/get-a-quote">Get a quote</a></li><li><a href="/login">Log in/Pay</a></li><li><a href="/search-drug-list">Search the drug list</a></li></ul></div></div>    
+
+</div></div>
+        <div id="Contentplaceholder1_TB2F6C74B018_Col02" class="sf_colsIn" data-sf-element="Navigation" data-placeholder-label="Navigation">
+
+
+<nav class="nav-primary" role="navigation" aria-label="Main Navigation" data-module="primaryNavigation">
+
+    <ul class="cm-menu nav-primary__menu" id='navbar-1'>
+
+        <li class="nav-primary__item ">
+            <a class="nav-primary__link" href="#">Our plans</a>
+            <ul class="nav-primary__item-list">
+                            <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/our-plans" class="nav-primary__link nav-primary__link--secondary">Shop for health insurance plans</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans" target="_self" data-level="2">
+                    Individual &amp; family plans
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/our-plans/individual-and-family-plans" class="nav-primary__link nav-primary__link--secondary">Individual &amp; family plans</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans/applying-for-coverage" target="_self" data-level="3">Applying for coverage</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans/compare-networks-plans-2027" target="_self" data-level="3">Compare networks &amp; plans for 2027</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans/compare-plans-2026" target="_self" data-level="3">Compare networks &amp; plans for 2026</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans/open-enrollment" target="_self" data-level="3">Open enrollment</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans/financial-help" target="_self" data-level="3">Financial help</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans/special-enrollment" target="_self" data-level="3">Special enrollment</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans/proof-of-residency" target="_self" data-level="3">Proof of residency</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans/plan-details-rates-2027" target="_self" data-level="3">2027 plan details &amp; rates</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans/details-rates-2026" target="_self" data-level="3">2026 plan details &amp; rates</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/individual-and-family-plans/whats-new-covered-california" target="_self" data-level="3">What&#39;s new with Covered California</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/group-plans" target="_self" data-level="2">
+                    Group plans
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/our-plans/group-plans" class="nav-primary__link nav-primary__link--secondary">Group plans</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/group-plans/compare-networks" target="_self" data-level="3">Compare networks</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/group-plans/group-details-rates-2027" target="_self" data-level="3">2027 group plan details &amp; rates</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/group-plans/plan-details-rates-2026" target="_self" data-level="3">2026 group plan details &amp; rates</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/group-plans/point-of-service-pos-plan" target="_self" data-level="3">Point of Service (POS) plan</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/group-plans/preferred-provider-organization-ppo-plan" target="_self" data-level="3">Preferred Provider Organization (PPO) plan</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/group-plans/vision-insurance" target="_self" data-level="3">Vision insurance</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/group-plans/dental-insurance" target="_self" data-level="3">Dental insurance</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/enrollment-labs-and-free-seminars" target="_self" data-level="2">Enrollment labs and free seminars</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/medicare-plans" target="_blank" data-level="2">Medicare advantage plans</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/gaps-in-coverage" target="_self" data-level="2">Gaps in coverage</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/how-health-insurance-works" target="_self" data-level="2">
+                    How health insurance works
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/our-plans/how-health-insurance-works" class="nav-primary__link nav-primary__link--secondary">How health insurance works</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/how-health-insurance-works/maximum-out-of-pocket-moop-claim-listing" target="_self" data-level="3">Your maximum out-of-pocket claim listing</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/how-health-insurance-works/claims-payment-policies-and-practices" target="_self" data-level="3">Claims payment policies and practices</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/service-area" target="_self" data-level="2">Our service area</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/federal-employees-health-benefits" target="_self" data-level="2">Federal Employees Health Benefits (FEHB)</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/sdpeba" target="_self" data-level="2">City of San Diego employees &amp; retirees (SDPEBA)</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/our-plans/health-savings-account" target="_self" data-level="2">Health savings accounts</a>
+            </li>
+
+            </ul>
+        </li>
+        <li class="nav-primary__item ">
+            <a class="nav-primary__link" href="#">Members</a>
+            <ul class="nav-primary__item-list">
+                            <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/members" class="nav-primary__link nav-primary__link--secondary">Member Center</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/covid-19" target="_self" data-level="2">
+                    COVID-19: Resource center
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/members/covid-19" class="nav-primary__link nav-primary__link--secondary">COVID-19: Resource center</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/covid-19/avoid-COVID-19-scams" target="_self" data-level="3">Avoid COVID-19 scams</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/new-member-checklist" target="_self" data-level="2">New member checklist</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/your-online-account" target="_self" data-level="2">Your Sharp Health Plan online account</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care" target="_self" data-level="2">
+                    Get care
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/members/get-care" class="nav-primary__link nav-primary__link--secondary">Get care</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/your-care-team" target="_self" data-level="3">Your care team</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/your-primary-care-physician" target="_self" data-level="3">Your primary care physician (PCP)</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/your-plan-medical-group" target="_self" data-level="3">Your plan medical group</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/video-and-phone-visits" target="_self" data-level="3">Video and phone visits</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/behavioral-health-support" target="_self" data-level="3">Behavioral health support</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/same-day-care" target="_self" data-level="3">Same-day care</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/see-a-doctor-today" target="_self" data-level="3">See a doctor today</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/check-urgent-care-wait-times" target="_self" data-level="3">Check urgent care wait times</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/minuteclinic" target="_self" data-level="3">MinuteClinic</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/hospitals" target="_self" data-level="3">Hospitals</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/travel-out-of-area-coverage" target="_self" data-level="3">Travel and out-of-area coverage</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/prior-authorization-precertification" target="_self" data-level="3">Prior authorization / precertification</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/language-assistance-program" target="_self" data-level="3">Language assistance</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/get-care/young-adults-guide-accessing-care" target="_self" data-level="3">The young adult’s guide to accessing care</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care" target="_self" data-level="2">
+                    Types of care
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/members/types-of-care" class="nav-primary__link nav-primary__link--secondary">Types of care</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/protect-against-monkeypox" target="_self" data-level="3">Protect against monkeypox</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/behavioral-health" target="_self" data-level="3">Behavioral health</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/womens-health" target="_self" data-level="3">Women&#39;s health</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/pregnancy" target="_self" data-level="3">
+Pregnancy &amp; prenatal care</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/care-from-specialists" target="_self" data-level="3">Care from specialists</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/preventive-care" target="_self" data-level="3">Preventive care</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/children" target="_self" data-level="3">Children&#39;s care</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/55-plus" target="_self" data-level="3">55-plus</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/chiropractic-and-acupuncture" target="_self" data-level="3">Chiropractic and acupuncture</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/occupational-therapy" target="_self" data-level="3">Occupational therapy</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/types-of-care/diabetes-treatment" target="_self" data-level="3">Diabetes treatment</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/pharmacy-and-prescription-drugs" target="_self" data-level="2">
+                    Pharmacy and prescription drugs
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/members/pharmacy-and-prescription-drugs" class="nav-primary__link nav-primary__link--secondary">Pharmacy and prescription drugs</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/pharmacy-and-prescription-drugs/benefits-tips-cvs-caremark" target="_self" data-level="3">Get the most out of your pharmacy benefits</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/pharmacy-and-prescription-drugs/understanding" target="_self" data-level="3">Understanding your pharmacy coverage</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/pharmacy-and-prescription-drugs/mail-order" target="_self" data-level="3">Mail order</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/pharmacy-and-prescription-drugs/over-the-counter-medication" target="_self" data-level="3">Over-the-counter medication</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/pharmacy-and-prescription-drugs/cvs-caremark-drug-cost-coverage-tool" target="_self" data-level="3">CVS Caremark Drug Cost &amp; Coverage tool</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/pharmacy-and-prescription-drugs/prescription-drug-recalls" target="_self" data-level="3">Prescription drug recalls and shortages</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/pharmacy-and-prescription-drugs/opioid-safety-program" target="_self" data-level="3">Opioid safety program</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/pharmacy-and-prescription-drugs/disposal" target="_self" data-level="3">Safe disposal of prescription medications</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan" target="_self" data-level="2">
+                    Manage your plan
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/members/manage-your-plan" class="nav-primary__link nav-primary__link--secondary">Manage your plan</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan/pay-your-bill" target="_self" data-level="3">How to pay your premium bill</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan/manage-your-costs" target="_self" data-level="3">Manage your costs</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan/get-reimbursed" target="_self" data-level="3">Get reimbursed</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan/go-paperless" target="_self" data-level="3">Go paperless</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan/change-update" target="_self" data-level="3">Change or update your plan</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan/renew" target="_self" data-level="3">Renew your plan</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan/cancel" target="_self" data-level="3">Canceling your coverage</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan/hospice-and-palliative-care" target="_self" data-level="3">Hospice and palliative care</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan/understanding-1095-tax-forms" target="_self" data-level="3">Understanding 1095 tax forms</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/manage-your-plan/how-you-can-use-your-health-data" target="_self" data-level="3">How you can use your health data</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/timely-access-to-care" target="_self" data-level="2">Timely access to care</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/your-coverage-documents" target="_self" data-level="2">
+                    Your coverage documents
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/members/your-coverage-documents" class="nav-primary__link nav-primary__link--secondary">Your coverage documents</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/your-coverage-documents/member-handbooks" target="_self" data-level="3">Member handbooks</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/your-coverage-documents/your-explanation-of-benefits" target="_self" data-level="3">Your explanation of benefits</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/forms" target="_self" data-level="2">
+                    Member forms
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/members/forms" class="nav-primary__link nav-primary__link--secondary">Member forms</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/forms/deductible-credit-request" target="_self" data-level="3">Deductible credit request</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/forms/other-insurance-coverage-questionnaire" target="_self" data-level="3">Other Health Insurance Coverage</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/forms/request-for-continuity-of-care-benefits" target="_self" data-level="3">Request for continuity of care benefits</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/forms/access-personal-health-information" target="_self" data-level="3">Access to a loved one’s health information</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/notices-and-disclosures" target="_self" data-level="2">Notices and disclosures</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/sharpadvantage" target="_blank" data-level="2">Sharp Direct Advantage</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/members/calpers" target="_blank" data-level="2">CalPERS</a>
+            </li>
+
+            </ul>
+        </li>
+        <li class="nav-primary__item ">
+            <a class="nav-primary__link" href="#">Employers</a>
+            <ul class="nav-primary__item-list">
+                            <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/for-employers" class="nav-primary__link nav-primary__link--secondary">Employer Center</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/your-sharp-health-plan-online-account" target="_self" data-level="2">Your Sharp Health Plan online account</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/employer-resources" target="_self" data-level="2">Employer resources</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/paying-your-group-bill" target="_self" data-level="2">Paying your group bill</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/travel-coverage-and-out-of-area-employees" target="_self" data-level="2">Travel coverage and out-of-area for employees</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/forms" target="_self" data-level="2">Employer forms</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/covered-california-small-business" target="_self" data-level="2">Covered California</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/employee-eligibility" target="_self" data-level="2">Employee eligibility</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/group-renewals" target="_self" data-level="2">Renewing group coverage</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/terminating-employee-coverage" target="_self" data-level="2">Terminating your employee&#39;s coverage</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/cobra-cal-cobra" target="_self" data-level="2">COBRA and Cal-COBRA</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/coordinating-benefits" target="_self" data-level="2">Coordinating benefits</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/employer-materials-request-form" target="_self" data-level="2">Employer materials request form</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-employers/employer-news" target="_self" data-level="2">Employer news &amp; alerts</a>
+            </li>
+
+            </ul>
+        </li>
+        <li class="nav-primary__item ">
+            <a class="nav-primary__link" href="#">Brokers</a>
+            <ul class="nav-primary__item-list">
+                            <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/for-brokers" class="nav-primary__link nav-primary__link--secondary">Broker Center</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-brokers/your-sharp-health-plan-online-account" target="_self" data-level="2">Your Sharp Health Plan online account</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-brokers/individual-family" target="_self" data-level="2">Individual &amp; family</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-brokers/small-group" target="_self" data-level="2">
+                    Small group
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/for-brokers/small-group" class="nav-primary__link nav-primary__link--secondary">Small group</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-brokers/small-group/broker-bonus-program" target="_self" data-level="3">Small group broker bonus program</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-brokers/small-group/underwriting" target="_self" data-level="3">Small group underwriting guidelines</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-brokers/large-group" target="_self" data-level="2">Large group</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-brokers/forms" target="_self" data-level="2">Broker forms</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-brokers/marketing-materials" target="_self" data-level="2">Marketing materials</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-brokers/partnering-with-sharp-health-plan" target="_self" data-level="2">
+Partnering with Sharp Health Plan</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-brokers/broker-news" target="_self" data-level="2">Broker news &amp; alerts</a>
+            </li>
+
+            </ul>
+        </li>
+        <li class="nav-primary__item ">
+            <a class="nav-primary__link" href="#">Providers</a>
+            <ul class="nav-primary__item-list">
+                            <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/for-providers" class="nav-primary__link nav-primary__link--secondary">Provider Center</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/updates-and-news" target="_self" data-level="2">Provider news &amp; alerts</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/your-sharp-health-plan-online-account" target="_self" data-level="2">Your Sharp Health Plan online account</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/submitting-claims" target="_self" data-level="2">
+                    Submitting claims
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/for-providers/submitting-claims" class="nav-primary__link nav-primary__link--secondary">Submitting claims</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/submitting-claims/grace-periods" target="_self" data-level="3">Grace periods for delinquent payments by members</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/utilization-management" target="_self" data-level="2">Utilization management</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/prior-authorization" target="_self" data-level="2">
+                    Prior authorization
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/for-providers/prior-authorization" class="nav-primary__link nav-primary__link--secondary">Prior authorization</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/prior-authorization/medical-prior-auth" target="_self" data-level="3">Medical prior authorization</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/prior-authorization/pharmacy-prior-auth" target="_self" data-level="3">Pharmacy prior authorization</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/prior-authorization/behavioral-health-prior-auth" target="_self" data-level="3">Behavioral health prior authorization</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/prescriptions-and-medications" target="_self" data-level="2">
+                    Prescriptions and medications
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/for-providers/prescriptions-and-medications" class="nav-primary__link nav-primary__link--secondary">Prescriptions and medications</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/prescriptions-and-medications/opioid" target="_self" data-level="3">Opioid cumulative dose program</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/mental-health-substance-use-disorder-services" target="_self" data-level="2">Mental health &amp; substance use disorder services</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/provider-operations-manual" target="_self" data-level="2">Provider operations manuals</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/forms-and-materials" target="_self" data-level="2">
+                    Commercial provider forms
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/for-providers/forms-and-materials" class="nav-primary__link nav-primary__link--secondary">Commercial provider forms</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/forms-and-materials/member-reassignment-request-form" target="_self" data-level="3">Member reassignment request form</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/medicare-forms" target="_blank" data-level="2">Medicare forms</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/timely-access-to-care-for-providers" target="_self" data-level="2">Timely access to care for providers</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/language-assistance-program" target="_self" data-level="2">Language assistance program</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/quality-improvement" target="_self" data-level="2">Quality improvement</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/clinical-resources" target="_self" data-level="2">Clinical resources</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/doula-benefit" target="_self" data-level="2">Doula benefit</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/for-providers/become-a-contracted-provider" target="_self" data-level="2">Become a contracted provider</a>
+            </li>
+
+            </ul>
+        </li>
+        <li class="nav-primary__item ">
+            <a class="nav-primary__link" href="#">Prevention &amp; Wellness</a>
+            <ul class="nav-primary__item-list">
+                            <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/wellness" class="nav-primary__link nav-primary__link--secondary">Wellness Center</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/wellness/discounts" target="_self" data-level="2">Wellness discounts</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/wellness/best-health" target="_self" data-level="2">
+                    Best Health
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/wellness/best-health" class="nav-primary__link nav-primary__link--secondary">Best Health homepage</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/wellness/best-health/login" target="_self" data-level="3">Sign up / log in</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/wellness/best-health/webinars" target="_self" data-level="3">Webinars</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/wellness/best-health/free-one-on-one-health-coaching" target="_self" data-level="3">Free one-on-one health coaching</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/wellness/best-health/download-app" target="_self" data-level="3">Download the Best Health app</a>
+            </li>
+
+                </ul>
+            </li>
+
+            </ul>
+        </li>
+        <li class="nav-primary__item ">
+            <a class="nav-primary__link" href="/news-center" target="_self">News center</a>
+        </li>
+        <li class="nav-primary__item ">
+            <a class="nav-primary__link" href="#">Contact us</a>
+            <ul class="nav-primary__item-list">
+                            <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/contact-us" class="nav-primary__link nav-primary__link--secondary">Contact information</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/contact-us/faq" target="_self" data-level="2">
+                    FAQ
+                    <span class="right-caret"></span>
+                </a>
+                <ul class="nav-primary__item-list" data-level="2">
+                                <li class="nav-primary__item nav-primary__item--secondary">
+                <a href="/contact-us/faq" class="nav-primary__link nav-primary__link--secondary">FAQ</a>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="3">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/contact-us/faq/glossary" target="_self" data-level="3">Helpful definitions</a>
+            </li>
+
+                </ul>
+            </li>
+            <li class="nav-primary__item nav-primary__item--secondary" data-level="2">
+                <a class="nav-primary__link nav-primary__link--secondary " href="/contact-us/hear-from-sharp-health-plan-customers" target="_self" data-level="2">Hear from Sharp Health Plan customers</a>
+            </li>
+
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+
+
+
+
+
+</div>
+    </div>
+</div>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXWV6C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) --> </main> <footer id="footer-inc"> <div class="container-fluid  footer  pad0"> <div class="footer-upper  container"> 
+
+<div >
+    <div ><style>/* Hide the first and last logos but keep their space */
+.footer-upper--left,
+.footer-upper--right {
+  visibility: hidden;
+}
+</style>
+
+<div class="footer-upper--left"><a href="/honors-awards-ratings">
+ <img src="/images/default-source/site-images/header-and-footer/2025_us-news-medicare_100x100-3x.png?sfvrsn=8620a280_1" width="100" height="100" alt="Best Insurance Companies - Medicare Advantage - California (US News & World Report 2025)" /></a>
+</div><div class="footer-upper--center mobon"><img src="/images/default-source/site-images/header-and-footer/seal-shp-190x190@2x.png?sfvrsn=aa95df80_6" width="150" height="150" alt="Sharp Health Plan Seal" /></div><div class="footer-upper--center-dt nonmob"><img src="/images/default-source/site-images/header-and-footer/seal-shp-190x190@2x.png?sfvrsn=aa95df80_6" width="190" height="190" alt="Sharp Health Plan Seal" /></div><div class="footer-upper--right"><a href="/honors-awards-ratings" rel="noopener" target="_blank">
+ <img src="/images/default-source/site-images/header-and-footer/2024_highest-member-rated-health-plan-ca_100-3x.png?sfvrsn=b92aad80_1" width="100" height="100" alt="Highest member-rated health insurance plan in California" /></a>
+</div></div>    
+
+</div> </div> <div class="container  footer-lower"> 
+
+<div >
+    <div ><div class="row"><div class="col-sm-2 col-md-3 col-lg-4 footer-white-line">&nbsp;</div><div class="col-sm-8 col-md-6 col-lg-4 footer-lower--madewithlove"><strong>Made with &nbsp;<span class="footer-lower--heart">&hearts;</span>&nbsp; by Sharp Health Plan</strong> </div><div class="col-sm-2 col-md-3 col-lg-4 footer-white-line">&nbsp;</div></div><div class="row  footer-lower--links" data-module="footerDropdowns"><div class="col-sm-3"><div class="footer-lower--links-heading">Our plans</div><ul><li><a aria-label="Get a quote footer" href="/get-a-quote">Get a quote</a></li><li><a href="/our-plans/individual-and-family-plans">Individual and family plans</a></li><li><a href="https://www.sharpmedicareadvantage.com/" target="_blank" rel="noopener" data-sf-ec-immutable="">Medicare plans</a></li><li><a href="/our-plans/group-plans">Group plans</a></li></ul></div><div class="col-sm-3"><div class="footer-lower--links-heading">Helpful links</div><ul><li><a href="/login">Log in/Pay</a></li><li><a href="/members/manage-your-plan">Manage your plan</a></li><li><a href="/file-a-grievance-or-appeal" title="File a complaint, appeal or grievance">GRIEVANCE FORM</a></li><li><a href="/contact-us/faq">FAQs</a></li><li><a href="/api-access-for-developers">Interoperability APIs</a></li></ul></div><div class="col-sm-3"><div class="footer-lower--links-heading">Get care</div><ul><li><a href="https://sharp.healthtrioconnect.com/public-app/consumer/provdir/entry.page" target="_blank" rel="noopener" data-sf-ec-immutable="">Find a provider or location</a></li><li><a href="/search-drug-list">Search drug list</a></li><li><a href="https://sharp.healthtrioconnect.com/public-app/consumer/provdir/entry.page?provType=H" target="_blank" rel="noopener" data-sf-ec-immutable="">Find an urgent care</a></li><li><a href="https://sharp.healthtrioconnect.com/public-app/consumer/provdir/entry.page?provType=H" target="_blank" rel="noopener" data-sf-ec-immutable="">Find a hospital</a></li></ul></div><div class="col-sm-3"><div class="footer-lower--links-heading">Our company</div><ul><li><a href="/about-us">About us</a></li><li><a href="/honors-awards-ratings">Honors and awards</a></li><li><a href="/community-resource-hub">Community resource hub</a></li><li><a href="https://careers.sharp.com/" target="_blank" rel="noopener" data-sf-ec-immutable="">Careers</a></li><li><a href="https://www.sharp.com/give" target="_blank" rel="noopener" data-sf-ec-immutable="">Donate to Sharp / Foundations</a>
+ </li></ul></div></div></div>    
+
+</div> </div> <div class="container  footer-bottom"> 
+
+<div >
+    <div ><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Footer Example</title>
+<style>.footer-container {
+        display: flex;
+        /* Use flexbox for layout */
+        flex-wrap: wrap;
+        /* Wrap items when necessary */
+        align-items: flex-start;
+        /* Align items to the start of the container */
+        justify-content: space-between;
+        /* Space out the items */
+    }
+
+    .footer-app-links,
+    .footer-social-media {
+        margin-bottom: 0;
+        /* Remove bottom margin to align with other headers */
+        flex: 1 0 24%;
+        /* Give these divs a flex basis of 24% */
+        max-width: 24%;
+        /* And a max width of 24% */
+    }
+
+    .footer-app-links {
+        justify-content: flex-start;
+    }
+
+    .app-buttons {
+        margin-left: -30px;
+        display: flex;
+        justify-content: start;
+        flex-wrap: nowrap;
+    }
+
+    .footer-contact,
+    .footer-address {
+        flex: 1 0 24%;
+        /* Adjust the flex basis to 24% */
+        max-width: 24%;
+        /* And max width to 24% */
+    }
+
+    .footer-container strong {
+        font-size: 18px;
+    }
+
+    .footer-container a {
+        color: #4fa9f3;
+        /* Light blue color for links */
+        text-decoration: none;
+        /* No underline on links */
+    }
+
+    .footer-container a:hover {
+        text-decoration: underline;
+        /* Underline on hover for links */
+    }
+
+    .footer-app-links strong {
+        display: block;
+        /* Make strong tags block for line break */
+        margin-bottom: 23px;
+        /* Margin below the strong tag */
+        margin-left: -30px;
+    }
+
+    .footer-app-links img {
+        height: 40px;
+        /* Height of the app store images */
+        margin-right: 10px;
+        /* Space between images */
+    }
+
+    .footer-social-media img {
+        height: 30px;
+        /* Height of the social media images */
+        margin-right: 10px;
+        /* Space between images */
+    }
+
+    .footer-contact strong,
+    .footer-address strong {
+        margin-left: 7px;
+        display: block;
+        /* Make strong tags block for line break */
+        margin-bottom: 5px;
+        /* Margin below the strong tag */
+    }
+
+    .moved-right {
+        margin-left: 7px;
+        margin-top: -7px;
+    }
+
+    .footer-social-media strong {
+        display: block;
+        /* Make strong tags block for line break */
+        margin-bottom: 5px;
+        /* Margin below the strong tag */
+    }
+
+    .footer-legal {
+        display: flex;
+        /* Use flexbox for the legal links */
+        justify-content: center;
+        /* Center legal links horizontally */
+        align-items: center;
+        /* Align legal links vertically */
+        flex-wrap: nowrap;
+        /* Prevent wrapping of items to a new line */
+        width: 100%;
+        /* Take full width of its container */
+        padding-top: 35px;
+    }
+
+    .footer-legal a,
+    .footer-legal span {
+        display: inline-block;
+        /* Make links and spans inline-block for proper spacing */
+        padding: 0 10px;
+        /* Spacing around links, adjust as needed */
+    }
+
+    /* Style for the vertical line */
+    .footer-legal-separator {
+        color: white;
+        /* Color of the vertical line */
+        padding: 0 3px;
+        /* Spacing around the line */
+    }
+
+    .footer-legal a:hover {
+        text-decoration: underline;
+        /* Underline on hover for links */
+    }
+
+    #copy-date {
+        padding-right: 5px;
+        /* Spacing before the first legal link */
+        padding-left: 5px;
+    }
+
+    .footer-social-media {
+        margin-right: -5px;
+    }
+
+    .footer-address {
+        margin-right: 0;
+    }
+
+    .footer-contact {
+        margin-right: -4px;
+    }
+
+    @media (max-width: 1280px) {
+        .app-buttons {
+            flex-direction: column;
+            /* Stack buttons vertically */
+        }
+
+        .footer-app-links img {
+            margin-bottom: 10px;
+            /* Add some space between stacked buttons */
+        }
+
+        /* This targets only the Yelp icon and adds margin to the left */
+        .footer-social-media a:last-child img {
+            margin-top: 10px;
+            /* You can adjust the value as necessary */
+        }
+
+        .footer-social-media {
+            margin-right: -5px;
+        }
+
+        .footer-address {
+            margin-right: -1px;
+        }
+
+        .footer-contact {
+            margin-right: -7px;
+        }
+
+        /* Media Query for Mobile Devices */
+        @media screen and (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                /* Stack footer sections vertically */
+            }
+
+            .footer-app-links,
+            .footer-social-media,
+            .footer-contact,
+            .footer-address {
+                flex: 1 0 100%;
+                /* Make each section take full width */
+                max-width: 100%;
+                /* Ensure they don't exceed the container width */
+                margin-bottom: 30px;
+                /* Add some space between sections */
+            }
+
+            .footer-app-links strong {
+                margin-left: 0;
+                /* Adjust margin to align with other sections */
+            }
+
+            .app-buttons {
+                margin-left: 0;
+                /* Adjust margin to align with other sections */
+            }
+
+            .footer-social-media img {
+                height: 40px;
+                /* Keep social media images at desktop size */
+            }
+
+            .footer-app-links img {
+                height: 50px
+            }
+
+            /* Specific style for Yelp icon alignment */
+            .footer-social-media a:last-child img {
+                margin-top: 0;
+                /* Reset or adjust the margin for alignment */
+            }
+
+            /* Styles for footer legal links */
+            .footer-legal {
+                flex-direction: column;
+                /* Stack legal links vertically */
+                align-items: flex-start;
+                /* Align items to the start */
+            }
+
+            .footer-legal a,
+            .footer-legal span {
+                display: block;
+                /* Make each link and separator a block element */
+                padding: 5px 0;
+                /* Add padding for spacing */
+            }
+
+            .footer-legal .footer-legal-separator {
+                display: none;
+                /* Hide the vertical separators */
+            }
+
+            .footer-legal-main,
+            .footer-legal-main #copy-date {
+                white-space: nowrap;
+                display: inline-block;
+            }
+
+            /* Add padding specifically to the "Privacy Policy" link */
+            .footer-legal a.footer-legal-link[href="/privacy-policy"] {
+                padding-bottom: 25px;
+                /* Add 25px padding below the "Privacy Policy" link */
+            }
+
+            .footer-address,
+            .footer-contact {
+                margin-left: -6px;
+                margin-top: 20px;
+            }
+
+            /* Rearrange the order of the footer legal section */
+            .footer-legal {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .footer-legal-main {
+                order: 2;
+                /* Move the copyright text to the bottom */
+                margin-bottom: 15px;
+            }
+
+            .footer-legal a.footer-legal-link[href="/privacy-policy"] {
+                order: 1;
+                /* Keep the privacy policy link above the copyright text */
+                margin-bottom: 0;
+                /* Optional: Adjust as needed */
+            }
+</style>
+
+
+
+<div class="footer-container" itemtype="http://schema.org/Organization"><!-- App Store Links -->
+ <div class="footer-app-links"><strong>Download our app</strong>
+ <div class="app-buttons"><a href="https://apps.apple.com/us/app/sharp-health-plan/id1659459404" target="_blank"><img alt="Sharp Health Plan on App Store" src="/images/default-source/site-images/buttons/app-store-button-11182023.svg?sfvrsn=4c15a880_2" /></a>
+ <a href="https://play.google.com/store/apps/details?id=com.sharphealthplan.mobile" target="_blank"><img alt="Sharp Health Plan on Google Play" src="/images/default-source/site-images/buttons/google-play-button-11182023.svg?sfvrsn=4d15a880_2" /></a>
+ </div></div><!-- Social Media and Review Links -->
+ <div class="footer-social-media"><strong>Follow and review us</strong><br /><a href="https://www.facebook.com/SharpHealthPlan" target="_blank"><img src="/content/images/icon-footer-fb.svg" alt="Sharp Health Plan on Facebook" data-sf-ec-immutable="" /></a>
+ <a href="https://www.instagram.com/sharphealthplan/" target="_blank"><img alt="Sharp Health Plan on Instagram" src="/images/default-source/site-images/icons/icon-footer-insta.png?sfvrsn=98dd980_10" /></a>
+ <a href="https://www.linkedin.com/company/3842158" target="_blank"><img alt="Sharp Health Plan on LinkedIn" src="/images/default-source/site-images/icons/icon-footer-linkedin.png?sfvrsn=4e35a480_1" /></a>
+ <a href="https://search.google.com/local/writereview?placeid=ChIJt-ifWRVU2YARVQCfUq5LkA8" target="_blank"><img alt="Sharp Health Plan on Google Review" src="/images/default-source/site-images/icons/icon-footer-google.png?sfvrsn=4735a480_1" /></a>
+ <a href="https://www.yelp.com/writeareview/biz/OkYw6xTrPYNXeh1MggTNVA?return_url=%2Fbiz%2FOkYw6xTrPYNXeh1MggTNVA&amp;source=biz_details_war_button" target="_blank"><img alt="Sharp Health Plan on Yelp" src="/images/default-source/site-images/icons/icon-footer-yelp.png?sfvrsn=5135a480_1" /></a>
+ </div><!-- Address -->
+ <div class="footer-address" itemprop="name"><strong>Sharp Health Plan</strong><br /><div itemprop="address" itemtype="http://schema.org/PostalAddress" class="moved-right"><span itemprop="streetAddress">8520 Tech Way, Suite 200</span><br /><span itemprop="addressLocality">San Diego</span>, <span itemprop="addressRegion">CA</span>
+ <span itemprop="postalCode">92123</span>
+ </div></div><!-- Contact Information -->
+ <div class="footer-contact" itemprop="contactPoint" itemtype="http://schema.org/ContactPoint"><strong>Need to get in touch?</strong><br /><div class="moved-right"><a href="/contact-us">Contact us</a><br /></div><meta itemprop="telephone" content="+1-858-499-8300" /><meta itemprop="contactType" content="customer service" /><meta itemprop="areaServed" content="US" /><meta itemprop="availableLanguage" content="English,Spanish" /></div><!-- Legal Links -->
+ <div class="footer-legal"><span class="footer-legal-main" data-module="copyrightDate">&copy;<span id="copy-date">2023</span>Sharp Health Plan</span>
+ <span class="footer-legal-separator">|</span>
+ <a class="footer-legal-link" href="/site-map">Sitemap</a>
+ <span class="footer-legal-separator">|</span>
+ <a class="footer-legal-link" href="/terms-of-use-and-registration-agreement">Terms of Use</a>
+ <span class="footer-legal-separator">|</span>
+ <a href="/privacy-policy" id="privacy-policy-link" class="footer-legal-link">Privacy Policy</a>
+ <span class="footer-legal-separator">|</span>
+ <a href="/members/notices-and-disclosures" class="footer-legal-link">Notices and disclosures</a>
+ </div></div></div>    
+
+</div>		
+
+ </div> </div> </footer> <div id="ie8" aria-hidden="true"> <p>FBT: SharpHealthPlan.com no longer supports this Internet browser. For the best experience on our website, please <a href="http://windows.microsoft.com/en-us/internet-explorer/download-ie">upgrade your browser</a> to the latest version.</p> </div> <script src="/content/assets/dist/js/jquery-3.7.1.min.js"></script> <script src="/content/assets/dist/js/vendor.min.js"></script> <script type="module" src="/content/assets/dist/js/sharphealth.min.js"></script> <script type="module" src="/content/assets/dist/js/all.min.js"></script>  <script>
+            $(function () {
+                $('[data-toggle="popover"]').popover()
+            });
+        </script> <script src="//cdn.jsdelivr.net/webshim/1.16.0/polyfiller.js"></script> <script>(function () { try { if (webshims) { webshims.setOptions('waitReady', false); webshims.setOptions('forms-ext', { types: 'date' }); webshims.polyfill('forms forms-ext'); } } catch (i) { } })();</script> <script type="text/javascript" src="//customer.cludo.com/scripts/bundles/search-script.min.js"></script> <script>//Moved to sw.moduleHandler.js
+
+setTimeout(function () {
+    var b = $(".cludo-c-4 .search-filters");//.css('position','fixed');
+    b.affix({
+        offset: {
+            top: function () {
+                var c = b.offset().top
+                  , d = parseInt(b.children(0).css("margin-top"), 10)
+                  , e = $("#header-inc .shp-navbar").height()
+                  
+                return this.top = c - e - (isNaN(d) ? 0 : d)
+            },
+            bottom: function () {
+                var y = $("#cludo-search-results").outerHeight(!0)
+                var z = $("#footer-inc").outerHeight(!0)
+
+                return this.bottom = z
+            }
+        }
+    })
+}, 1000)</script>
+
+<script type="text/javascript">
+//<![CDATA[
+window.__TsmHiddenField = $get('ctl05_TSM');;(function() {
+                        function loadHandler() {
+                            var hf = $get('ctl06_TSSM');
+                            if (!hf._RSSM_init) { hf._RSSM_init = true; hf.value = ''; }
+                            hf.value += ';Telerik.Sitefinity.Resources, Version=15.4.8636.0, Culture=neutral, PublicKeyToken=b28c218413bdf563:en:e3c1f54b-3ea5-4781-8854-7c87826645f0:7a90d6a';
+                            Sys.Application.remove_load(loadHandler);
+                        };
+                        Sys.Application.add_load(loadHandler);
+                    })();//]]>
+</script>
+</form></body> </html>

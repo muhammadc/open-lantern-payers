@@ -1,8 +1,8 @@
 {
   "resourceType": "Bundle",
-  "id": "34a05cb5-6c33-4a7e-bad2-7846118ac6a8",
+  "id": "ea55b0b2-6bfa-42c0-a7c7-238a288b0cf7",
   "meta": {
-    "lastUpdated": "2026-12-14T06:44:36.838570951-05:00"
+    "lastUpdated": "2026-12-21T08:04:11.97502318-05:00"
   },
   "type": "searchset",
   "link": [
@@ -12,26 +12,25 @@
     },
     {
       "relation": "next",
-      "url": "https://eapics.ibx.com/provider/v1/fhir/Location?_count=2&_page_token=ARmFngiUlfZ-pUxQFZk7V_cESpO9uK8Ew0bSNJnRsMCld7b5k3wLp9dCesDCPrnAtplu78OzghxlSpK0I63bXswt00WL7NlGJqgOM2mfGCbKty23_7urVRMa0qNpkVm-hFMEnAf5Jer8MPUpBx3vK1h80i84g3jtQQNlfLhiGvvoBym_GLltjK7fuqNDg3qYkNJyoRf_2LDJfRXytME28NSuQC2mu-ARgnGcaCKxy_c1vf5lT_ESANPHt6xQmPcjSCp1fKvhIybH2d7IN9iVHhyVMZpJemvCFgc%3D"
+      "url": "https://eapics.ibx.com/provider/v1/fhir/Location?_count=2&_page_token=ARmFngjfBowaR5klMuU-36KQKBBak3xoVmLoNiMRHpwKn_IgXqxSna8jVVYLIdSuzNnGFm7pH9kMIHGPFCfEsHXu35PyHz4vplqs-NPn4NlafonNZ75_MDJaKJ95uRa0NuZI7cFNWXyP1LsHsYBb4GAhfavxI-Yc5lQ2MwThiIaYaOFvn052oG2Rk3SVkjfFG80Mi2I8QMOe5Roo7DmVZmw6Biq0VEle_DxroRB1jtgenCA-457AI25ziJTdPzvmHydQJpheJ_CVGXBsurnlzw_TI6O2N-4="
     }
   ],
   "entry": [
     {
-      "fullUrl": "https://eapics.ibx.com/provider/v1/fhir/Location/93f80fb8-8db0-40cc-983f-f2a7ce9d3d36",
+      "fullUrl": "https://eapics.ibx.com/provider/v1/fhir/Location/7d3152b7-d9f4-4385-8ee3-76e1f4aabe07",
       "resource": {
         "address": {
-          "city": "Morristown",
-          "country": "US",
-          "district": "027",
+          "city": "BEAVERTON",
           "line": [
-            "25 Lindsley Dr Ste 201A"
+            "3210 W LANG RD"
           ],
-          "postalCode": "07960",
-          "state": "NJ",
-          "text": "25 Lindsley Dr Ste 201A, Morristown, NJ, 07960, US",
+          "postalCode": "48612",
+          "state": "MI",
+          "text": "3210 W LANG RD, BEAVERTON, MI, 48612",
           "type": "physical",
           "use": "work"
         },
+        "description": "BEAVERTON FAMILY PHARMACY LLC",
         "endpoint": [
           {
             "display": "Independence Blue Cross Provider Directory API",
@@ -39,312 +38,44 @@
             "type": "Endpoint"
           }
         ],
-        "extension": [
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "Independence PPO",
-                  "reference": "Organization/3b58bfaa-e037-4899-a4f7-2218680996fd",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          },
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "Independence PPO Medicare",
-                  "reference": "Organization/473517f3-f223-4604-b436-41dcdf04385e",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          },
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "Independence PPO Limited",
-                  "reference": "Organization/59c74c8a-9856-4465-98c8-97c5375c6412",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          },
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "Jefferson PHO",
-                  "reference": "Organization/618bbf67-541c-4393-a673-7f5a9b4a157d",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          },
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "Independence HMO",
-                  "reference": "Organization/72fb9cbb-9c51-4c3c-9ec8-440f205d7a19",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          },
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "CHOP PPO",
-                  "reference": "Organization/8020b13e-c8d1-4eaf-8f17-e59c654c9522",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          },
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "Independence HMO Medicare",
-                  "reference": "Organization/911354d8-a49f-41b6-9ac9-fa4adb2929de",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          },
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "Main Line Health PHO",
-                  "reference": "Organization/a11b4bfa-6812-40be-b1b5-4b0862e11334",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          },
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "Jefferson Affiliates PHO",
-                  "reference": "Organization/e5f7eaba-9d05-473a-a4fb-f83ebeb22d55",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          },
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "Independence HMO Proactive Preferred",
-                  "reference": "Organization/fbf61dac-2298-4249-9e9e-d7408bcdb7a9",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          }
-        ],
-        "hoursOfOperation": [
-          {
-            "allDay": true,
-            "daysOfWeek": [
-              "tue",
-              "mon",
-              "thu",
-              "wed",
-              "fri"
-            ]
-          }
-        ],
-        "id": "93f80fb8-8db0-40cc-983f-f2a7ce9d3d36",
+        "id": "7d3152b7-d9f4-4385-8ee3-76e1f4aabe07",
         "identifier": [
           {
-            "assigner": {
-              "display": "Centers for Medicare and Medicaid Services (CMS)"
-            },
-            "system": "http://hl7.org/fhir/sid/us-npi",
             "use": "official",
-            "value": "1548215536"
+            "value": "20684320-1"
           }
         ],
         "managingOrganization": {
-          "display": "Regional Womens Health Group LLC",
-          "reference": "Organization/5d82f4d3-51e5-4029-9045-ac15333fa7f4",
+          "display": "BEAVERTON FAMILY PHARMACY LLC",
+          "reference": "Organization/215d0f08-01be-4c4b-b0e5-0f3c75c965ca",
           "type": "Organization"
         },
         "meta": {
-          "lastUpdated": "2026-12-13T21:54:14.408442+00:00",
+          "lastUpdated": "2026-12-21T01:42:45.826233+00:00",
           "profile": [
             "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location",
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
           ],
-          "versionId": "MTc5NzE5ODg1NDQwODQ0MjAwMA"
+          "versionId": "MTc5NzgxNzM2NTgyNjIzMzAwMA"
         },
-        "name": "Regional Womens Health Group LLC",
+        "name": "BEAVERTON FAMILY PHARMACY LLC",
         "resourceType": "Location",
         "status": "active",
         "telecom": [
           {
-            "rank": 1,
-            "system": "phone",
+            "rank": 2,
+            "system": "fax",
             "use": "work",
-            "value": "9739987922"
+            "value": "9899940687"
           }
         ],
         "type": [
           {
             "coding": [
               {
-                "code": "HOSP",
-                "display": "Hospital",
-                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+                "code": "PHARM",
+                "display": "Pharmacy",
+                "system": "https://terminology.hl7.org/2.0.0/ValueSet-v3-ServiceDeliveryLocationRoleType.html"
               }
             ]
           }
@@ -355,21 +86,20 @@
       }
     },
     {
-      "fullUrl": "https://eapics.ibx.com/provider/v1/fhir/Location/40611b16-6e49-489e-a08e-4153bc970e26",
+      "fullUrl": "https://eapics.ibx.com/provider/v1/fhir/Location/ed002883-a960-4567-9a80-27e6559c0c37",
       "resource": {
         "address": {
-          "city": "Bryan",
-          "country": "US",
-          "district": "041",
+          "city": "BEAVERTON",
           "line": [
-            "2900 E 29th St"
+            "3210 W LANG RD"
           ],
-          "postalCode": "77802",
-          "state": "TX",
-          "text": "2900 E 29th St, Bryan, TX, 77802, US",
+          "postalCode": "48612",
+          "state": "MI",
+          "text": "3210 W LANG RD, BEAVERTON, MI, 48612",
           "type": "physical",
           "use": "work"
         },
+        "description": "BEAVERTON FAMILY PHARMACY LLC",
         "endpoint": [
           {
             "display": "Independence Blue Cross Provider Directory API",
@@ -377,75 +107,44 @@
             "type": "Endpoint"
           }
         ],
-        "extension": [
-          {
-            "extension": [
-              {
-                "url": "acceptingPatients",
-                "valueCodeableConcept": {
-                  "coding": [
-                    {
-                      "code": "newpt",
-                      "display": "Accepting",
-                      "system": "http://hl7.org/fhir/us/davinci-pdex-plan-net/CodeSystem/AcceptingPatientsCS"
-                    }
-                  ]
-                }
-              },
-              {
-                "url": "fromNetwork",
-                "valueReference": {
-                  "display": "PennCare HS PHO",
-                  "reference": "Organization/50b31595-1146-409d-9a86-42bb125496c6",
-                  "type": "Organization"
-                }
-              }
-            ],
-            "url": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/newpatients"
-          }
-        ],
-        "id": "40611b16-6e49-489e-a08e-4153bc970e26",
+        "id": "ed002883-a960-4567-9a80-27e6559c0c37",
         "identifier": [
           {
-            "assigner": {
-              "display": "Centers for Medicare and Medicaid Services (CMS)"
-            },
-            "system": "http://hl7.org/fhir/sid/us-npi",
             "use": "official",
-            "value": "1407316532"
+            "value": "20684318-1"
           }
         ],
         "managingOrganization": {
-          "display": "SPENCER S HOFFMAN",
-          "reference": "Organization/da89faf5-02fb-4220-9b97-ab7bf27185d4",
+          "display": "BEAVERTON FAMILY PHARMACY LLC",
+          "reference": "Organization/1a66f031-c15e-4ba6-8c8c-579bb1a6046d",
           "type": "Organization"
         },
         "meta": {
-          "lastUpdated": "2026-12-13T21:54:14.406105+00:00",
+          "lastUpdated": "2026-12-21T01:42:45.818897+00:00",
           "profile": [
             "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location",
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
           ],
-          "versionId": "MTc5NzE5ODg1NDQwNjEwNTAwMA"
+          "versionId": "MTc5NzgxNzM2NTgxODg5NzAwMA"
         },
-        "name": "SPENCER S HOFFMAN",
+        "name": "BEAVERTON FAMILY PHARMACY LLC",
         "resourceType": "Location",
         "status": "active",
         "telecom": [
           {
-            "rank": 1,
-            "system": "phone",
+            "rank": 2,
+            "system": "fax",
             "use": "work",
-            "value": "9794360485"
+            "value": "9899940687"
           }
         ],
         "type": [
           {
             "coding": [
               {
-                "code": "HOSP",
-                "display": "Hospital",
-                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+                "code": "PHARM",
+                "display": "Pharmacy",
+                "system": "https://terminology.hl7.org/2.0.0/ValueSet-v3-ServiceDeliveryLocationRoleType.html"
               }
             ]
           }

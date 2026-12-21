@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]><html
+class="lt-ie9 lt-ie8 lt-ie7 ie no-js"><![endif]--><!--[if IE 7]><html
+class="lt-ie9 lt-ie8 ie7 ie no-js"><![endif]--><!--[if IE 8]><html
+class="lt-ie9 ie8 ie no-js"><![endif]--><!--[if IE 9]><html
+class="ie9 ie no-js"><![endif]--><!--[if gt IE 9]><html
+class="gt-ie9 ie no-js"><![endif]--><html
+lang=en-US id=arve class=no-js data-base-url=https://www.caresource.com/about-us/legal/interoperability-apis/ ><head
+xmlns=http://www.w3.org/1999/xhtml><title>CareSource Interoperability Overview | CareSource</title><meta
+charset="UTF-8"><meta
+http-equiv="x-ua-compatible" content="IE=edge"><meta
+name="author" content="CareSource - Integrated Web &amp; Mobile Solutions"><meta
+name="keywords" content="CareSource Interoperability Overview"><meta
+name="viewport" content="width=device-width, initial-scale=1"><meta
+name="cs.status-check" content="Ok"><link
+rel=apple-touch-icon sizes=180x180 href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/apple-touch-icon-180x180.png><link
+rel=apple-touch-icon sizes=152x152 href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/apple-touch-icon-152x152.png><link
+rel=apple-touch-icon sizes=144x144 href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/apple-touch-icon-144x144.png><link
+rel=apple-touch-icon sizes=120x120 href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/apple-touch-icon-120x120.png><link
+rel=apple-touch-icon sizes=114x114 href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/apple-touch-icon-114x114.png><link
+rel=apple-touch-icon sizes=76x76 href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/apple-touch-icon-76x76.png><link
+rel=apple-touch-icon sizes=72x72 href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/apple-touch-icon-72x72.png><link
+rel=apple-touch-icon href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/apple-touch-icon.png><link
+rel=icon type=image/png sizes=32x32 href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/favicon-32x32.png><link
+rel=icon type=image/png sizes=16x16 href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/favicon-16x16.png><link
+rel=manifest href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/site.webmanifest><link
+rel=mask-icon href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/safari-pinned-tab.svg color=#9555a5><link
+rel="shortcut icon" href=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/favicon.ico><meta
+name="apple-mobile-web-app-title" content="CareSource"><meta
+name="application-name" content="CareSource"><meta
+name="msapplication-TileColor" content="#ffffff"><meta
+name="msapplication-TileImage" content="https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/favicon/default/ms-icon-144x144.png"><meta
+name="theme-color" content="#9555a5"><meta
+name="wot-verification" content="47821f248e54c2eff435"><meta
+name="format-detection" content="telephone=no"><script>;(function(w,undefined){"use strict";w.csMapEvent={};w.trackEvent=w.trackEvent||((category,event,data)=>{let mapEventFuncs=w.csMapEvent
+let results={};for(let key in mapEventFuncs){if(!mapEventFuncs.hasOwnProperty(key)){continue;}
+let mapFunc=mapEventFuncs[key];if(typeof mapFunc!=="function"){let error=new Error("Event handler mapping not defined"),evt=getTrackingEvent(key,category,event,data,error);document.dispatchEvent(evt);results[key]=error;continue;}
+try{let result=mapFunc(category,event,data),trackingEvent=getTrackingEvent(key,category,event,data);if(result instanceof Promise){result=result.then((d)=>{document.dispatchEvent(trackingEvent);return d;}).catch((e)=>{document.dispatchEvent(getTrackingEvent(key,category,event,data,e));});}
+else{document.dispatchEvent(trackingEvent);}
+results[key]=result;}
+catch(e){document.dispatchEvent(getTrackingEvent(key,category,event,data,e));results[key]=e;}}
+return results;});function getTrackingEvent(key,category,event,data,error){let type="cs-track-event",detail={key,category,event,data};if(error instanceof Error){type="cs-track-event-error";detail.error=error;}
+return new CustomEvent(type,{detail});}})(window,void 0);</script><script src=https://dok.js-cdn.dynatrace.com/jstag/18cece6f058/bf35633cgb/c4faf36a9326a4b3_complete.js crossorigin=anonymous></script><script>(function(c,a){if(!a.__SV){var b=window;try{var d,m,j,k=b.location,f=k.hash;d=function(a,b){return(m=a.match(RegExp(b+"=([^&]*)")))?m[1]:null};f&&d(f,"fpState")&&(j=JSON.parse(decodeURIComponent(d(f,"fpState"))),"fpeditor"===j.action&&(b.sessionStorage.setItem("_fpcehash",f),history.replaceState(j.desiredHash||"",c.title,k.pathname+k.search)))}catch(n){}var l,h;window.freshpaint=a;a._i=[];a.init=function(b,d,g){function c(b,i){var a=i.split(".");2==a.length&&(b=b[a[0]],i=a[1]);b[i]=function(){b.push([i].concat(Array.prototype.slice.call(arguments,0)))}}var e=a;"undefined"!==typeof g?e=a[g]=[]:g="freshpaint";e.people=e.people||[];e.toString=function(b){var a="freshpaint";"freshpaint"!==g&&(a+="."+g);b||(a+=" (stub)");return a};e.people.toString=function(){return e.toString(1)+".people (stub)"};l="disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove people group page alias ready addEventProperties addInitialEventProperties removeEventProperty addPageviewProperties registerCallConversion".split(" ");for(h=0;h<l.length;h++)c(e,l[h]);var f="set set_once union unset remove delete".split(" ");e.get_group=function(){function a(c){b[c]=function(){call2_args=arguments;call2=[c].concat(Array.prototype.slice.call(call2_args,0));e.push([d,call2])}}for(var b={},d=["get_group"].concat(Array.prototype.slice.call(arguments,0)),c=0;c<f.length;c++)a(f[c]);return b};a._i.push([b,d,g])};a.__SV=1.4;b=c.createElement("script");b.type="text/javascript";b.async=!0;b.src="undefined"!==typeof FRESHPAINT_CUSTOM_LIB_URL?FRESHPAINT_CUSTOM_LIB_URL:"//perfalytics.com/static/js/freshpaint.js";(d=c.getElementsByTagName("script")[0])?d.parentNode.insertBefore(b,d):c.head.appendChild(b)}})(document,window.freshpaint||[]);freshpaint.init("4663fce8-fd51-4816-86f5-8336ba64aa00");;(function(w){"use strict";["utm_lob","utm_proposeddate","utm_channel","utm_segment"].forEach(function(utmParam){const searchParams=Object.fromEntries(new URLSearchParams(w.location.search));for(const key in searchParams)searchParams[key.toLowerCase()]=searchParams[key];if(utmParam in searchParams)freshpaint.register({[utmParam]:searchParams[utmParam]});});})(window);</script><script>(()=>{var qt=Object.create;var At=Object.defineProperty;var zt=Object.getOwnPropertyDescriptor;var Yt=Object.getOwnPropertyNames;var Zt=Object.getPrototypeOf,Kt=Object.prototype.hasOwnProperty;var Xt=(e,t)=>()=>(t||e((t={exports:{}}).exports,t),t.exports);var $t=(e,t,o,d)=>{if(t&&typeof t=="object"||typeof t=="function")for(let p of Yt(t))!Kt.call(e,p)&&p!==o&&At(e,p,{get:()=>t[p],enumerable:!(d=zt(t,p))||d.enumerable});return e};var Jt=(e,t,o)=>(o=e!=null?qt(Zt(e)):{},$t(t||!e||!e.__esModule?At(o,"default",{value:e,enumerable:!0}):o,e));var gt=Xt((K,Et)=>{var xe=typeof globalThis<"u"&&globalThis||typeof self<"u"&&self||typeof global<"u"&&global,Ce=function(){function e(){this.fetch=!1,this.DOMException=xe.DOMException}return e.prototype=xe,new e}();(function(e){var t=function(o){var d=typeof e<"u"&&e||typeof self<"u"&&self||typeof global<"u"&&global||{},p={searchParams:"URLSearchParams"in d,iterable:"Symbol"in d&&"iterator"in Symbol,blob:"FileReader"in d&&"Blob"in d&&function(){try{return new Blob,!0}catch{return!1}}(),formData:"FormData"in d,arrayBuffer:"ArrayBuffer"in d};function m(r){return r&&DataView.prototype.isPrototypeOf(r)}if(p.arrayBuffer)var c=["[object Int8Array]","[object Uint8Array]","[object Uint8ClampedArray]","[object Int16Array]","[object Uint16Array]","[object Int32Array]","[object Uint32Array]","[object Float32Array]","[object Float64Array]"],E=ArrayBuffer.isView||function(r){return r&&c.indexOf(Object.prototype.toString.call(r))>-1};function w(r){if(typeof r!="string"&&(r=String(r)),/[^a-z0-9\-#$%&'*+.^_`|~!]/i.test(r)||r==="")throw new TypeError('Invalid character in header field name: "'+r+'"');return r.toLowerCase()}function h(r){return typeof r!="string"&&(r=String(r)),r}function g(r){var l={next:function(){var A=r.shift();return{done:A===void 0,value:A}}};return p.iterable&&(l[Symbol.iterator]=function(){return l}),l}function v(r){this.map={},r instanceof v?r.forEach(function(l,A){this.append(A,l)},this):Array.isArray(r)?r.forEach(function(l){if(l.length!=2)throw new TypeError("Headers constructor: expected name/value pair to be length 2, found"+l.length);this.append(l[0],l[1])},this):r&&Object.getOwnPropertyNames(r).forEach(function(l){this.append(l,r[l])},this)}v.prototype.append=function(r,l){r=w(r),l=h(l);var A=this.map[r];this.map[r]=A?A+", "+l:l},v.prototype.delete=function(r){delete this.map[w(r)]},v.prototype.get=function(r){return r=w(r),this.has(r)?this.map[r]:null},v.prototype.has=function(r){return this.map.hasOwnProperty(w(r))},v.prototype.set=function(r,l){this.map[w(r)]=h(l)},v.prototype.forEach=function(r,l){for(var A in this.map)this.map.hasOwnProperty(A)&&r.call(l,this.map[A],A,this)},v.prototype.keys=function(){var r=[];return this.forEach(function(l,A){r.push(A)}),g(r)},v.prototype.values=function(){var r=[];return this.forEach(function(l){r.push(l)}),g(r)},v.prototype.entries=function(){var r=[];return this.forEach(function(l,A){r.push([A,l])}),g(r)},p.iterable&&(v.prototype[Symbol.iterator]=v.prototype.entries);function W(r){if(!r._noBody){if(r.bodyUsed)return Promise.reject(new TypeError("Already read"));r.bodyUsed=!0}}function ae(r){return new Promise(function(l,A){r.onload=function(){l(r.result)},r.onerror=function(){A(r.error)}})}function j(r){var l=new FileReader,A=ae(l);return l.readAsArrayBuffer(r),A}function ee(r){var l=new FileReader,A=ae(l),I=/charset=([A-Za-z0-9_-]+)/.exec(r.type),N=I?I[1]:"utf-8";return l.readAsText(r,N),A}function je(r){for(var l=new Uint8Array(r),A=new Array(l.length),I=0;I<l.length;I++)A[I]=String.fromCharCode(l[I]);return A.join("")}function Ne(r){if(r.slice)return r.slice(0);var l=new Uint8Array(r.byteLength);return l.set(new Uint8Array(r)),l.buffer}function Se(){return this.bodyUsed=!1,this._initBody=function(r){this.bodyUsed=this.bodyUsed,this._bodyInit=r,r?typeof r=="string"?this._bodyText=r:p.blob&&Blob.prototype.isPrototypeOf(r)?this._bodyBlob=r:p.formData&&FormData.prototype.isPrototypeOf(r)?this._bodyFormData=r:p.searchParams&&URLSearchParams.prototype.isPrototypeOf(r)?this._bodyText=r.toString():p.arrayBuffer&&p.blob&&m(r)?(this._bodyArrayBuffer=Ne(r.buffer),this._bodyInit=new Blob([this._bodyArrayBuffer])):p.arrayBuffer&&(ArrayBuffer.prototype.isPrototypeOf(r)||E(r))?this._bodyArrayBuffer=Ne(r):this._bodyText=r=Object.prototype.toString.call(r):(this._noBody=!0,this._bodyText=""),this.headers.get("content-type")||(typeof r=="string"?this.headers.set("content-type","text/plain;charset=UTF-8"):this._bodyBlob&&this._bodyBlob.type?this.headers.set("content-type",this._bodyBlob.type):p.searchParams&&URLSearchParams.prototype.isPrototypeOf(r)&&this.headers.set("content-type","application/x-www-form-urlencoded;charset=UTF-8"))},p.blob&&(this.blob=function(){var r=W(this);if(r)return r;if(this._bodyBlob)return Promise.resolve(this._bodyBlob);if(this._bodyArrayBuffer)return Promise.resolve(new Blob([this._bodyArrayBuffer]));if(this._bodyFormData)throw new Error("could not read FormData body as blob");return Promise.resolve(new Blob([this._bodyText]))}),this.arrayBuffer=function(){if(this._bodyArrayBuffer){var r=W(this);return r||(ArrayBuffer.isView(this._bodyArrayBuffer)?Promise.resolve(this._bodyArrayBuffer.buffer.slice(this._bodyArrayBuffer.byteOffset,this._bodyArrayBuffer.byteOffset+this._bodyArrayBuffer.byteLength)):Promise.resolve(this._bodyArrayBuffer))}else{if(p.blob)return this.blob().then(j);throw new Error("could not read as ArrayBuffer")}},this.text=function(){var r=W(this);if(r)return r;if(this._bodyBlob)return ee(this._bodyBlob);if(this._bodyArrayBuffer)return Promise.resolve(je(this._bodyArrayBuffer));if(this._bodyFormData)throw new Error("could not read FormData body as text");return Promise.resolve(this._bodyText)},p.formData&&(this.formData=function(){return this.text().then(q)}),this.json=function(){return this.text().then(JSON.parse)},this}var x=["CONNECT","DELETE","GET","HEAD","OPTIONS","PATCH","POST","PUT","TRACE"];function _(r){var l=r.toUpperCase();return x.indexOf(l)>-1?l:r}function C(r,l){if(!(this instanceof C))throw new TypeError('Please use the "new" operator, this DOM object constructor cannot be called as a function.');l=l||{};var A=l.body;if(r instanceof C){if(r.bodyUsed)throw new TypeError("Already read");this.url=r.url,this.credentials=r.credentials,l.headers||(this.headers=new v(r.headers)),this.method=r.method,this.mode=r.mode,this.signal=r.signal,!A&&r._bodyInit!=null&&(A=r._bodyInit,r.bodyUsed=!0)}else this.url=String(r);if(this.credentials=l.credentials||this.credentials||"same-origin",(l.headers||!this.headers)&&(this.headers=new v(l.headers)),this.method=_(l.method||this.method||"GET"),this.mode=l.mode||this.mode||null,this.signal=l.signal||this.signal||function(){if("AbortController"in d){var y=new AbortController;return y.signal}}(),this.referrer=null,(this.method==="GET"||this.method==="HEAD")&&A)throw new TypeError("Body not allowed for GET or HEAD requests");if(this._initBody(A),(this.method==="GET"||this.method==="HEAD")&&(l.cache==="no-store"||l.cache==="no-cache")){var I=/([?&])_=[^&]*/;if(I.test(this.url))this.url=this.url.replace(I,"$1_="+new Date().getTime());else{var N=/\?/;this.url+=(N.test(this.url)?"&":"?")+"_="+new Date().getTime()}}}C.prototype.clone=function(){return new C(this,{body:this._bodyInit})};function q(r){var l=new FormData;return r.trim().split("&").forEach(function(A){if(A){var I=A.split("="),N=I.shift().replace(/\+/g," "),y=I.join("=").replace(/\+/g," ");l.append(decodeURIComponent(N),decodeURIComponent(y))}}),l}function be(r){var l=new v,A=r.replace(/\r?\n[\t ]+/g," ");return A.split("\r").map(function(I){return I.indexOf(`
+`)===0?I.substr(1,I.length):I}).forEach(function(I){var N=I.split(":"),y=N.shift().trim();if(y){var Te=N.join(":").trim();try{l.append(y,Te)}catch(ze){console.warn("Response "+ze.message)}}}),l}Se.call(C.prototype);function O(r,l){if(!(this instanceof O))throw new TypeError('Please use the "new" operator, this DOM object constructor cannot be called as a function.');if(l||(l={}),this.type="default",this.status=l.status===void 0?200:l.status,this.status<200||this.status>599)throw new RangeError("Failed to construct 'Response': The status provided (0) is outside the range [200, 599].");this.ok=this.status>=200&&this.status<300,this.statusText=l.statusText===void 0?"":""+l.statusText,this.headers=new v(l.headers),this.url=l.url||"",this._initBody(r)}Se.call(O.prototype),O.prototype.clone=function(){return new O(this._bodyInit,{status:this.status,statusText:this.statusText,headers:new v(this.headers),url:this.url})},O.error=function(){var r=new O(null,{status:200,statusText:""});return r.ok=!1,r.status=0,r.type="error",r};var qe=[301,302,303,307,308];O.redirect=function(r,l){if(qe.indexOf(l)===-1)throw new RangeError("Invalid status code");return new O(null,{status:l,headers:{location:r}})},o.DOMException=d.DOMException;try{new o.DOMException}catch{o.DOMException=function(l,A){this.message=l,this.name=A;var I=Error(l);this.stack=I.stack},o.DOMException.prototype=Object.create(Error.prototype),o.DOMException.prototype.constructor=o.DOMException}function me(r,l){return new Promise(function(A,I){var N=new C(r,l);if(N.signal&&N.signal.aborted)return I(new o.DOMException("Aborted","AbortError"));var y=new XMLHttpRequest;function Te(){y.abort()}y.onload=function(){var U={statusText:y.statusText,headers:be(y.getAllResponseHeaders()||"")};N.url.indexOf("file://")===0&&(y.status<200||y.status>599)?U.status=200:U.status=y.status,U.url="responseURL"in y?y.responseURL:U.headers.get("X-Request-URL");var te="response"in y?y.response:y.responseText;setTimeout(function(){A(new O(te,U))},0)},y.onerror=function(){setTimeout(function(){I(new TypeError("Network request failed"))},0)},y.ontimeout=function(){setTimeout(function(){I(new TypeError("Network request timed out"))},0)},y.onabort=function(){setTimeout(function(){I(new o.DOMException("Aborted","AbortError"))},0)};function ze(U){try{return U===""&&d.location.href?d.location.href:U}catch{return U}}if(y.open(N.method,ze(N.url),!0),N.credentials==="include"?y.withCredentials=!0:N.credentials==="omit"&&(y.withCredentials=!1),"responseType"in y&&(p.blob?y.responseType="blob":p.arrayBuffer&&(y.responseType="arraybuffer")),l&&typeof l.headers=="object"&&!(l.headers instanceof v||d.Headers&&l.headers instanceof d.Headers)){var mt=[];Object.getOwnPropertyNames(l.headers).forEach(function(U){mt.push(w(U)),y.setRequestHeader(U,h(l.headers[U]))}),N.headers.forEach(function(U,te){mt.indexOf(te)===-1&&y.setRequestHeader(te,U)})}else N.headers.forEach(function(U,te){y.setRequestHeader(te,U)});N.signal&&(N.signal.addEventListener("abort",Te),y.onreadystatechange=function(){y.readyState===4&&N.signal.removeEventListener("abort",Te)}),y.send(typeof N._bodyInit>"u"?null:N._bodyInit)})}return me.polyfill=!0,d.fetch||(d.fetch=me,d.Headers=v,d.Request=C,d.Response=O),o.Headers=v,o.Request=C,o.Response=O,o.fetch=me,o}({})})(Ce);Ce.fetch.ponyfill=!0;delete Ce.fetch.polyfill;var se=xe.fetch?xe:Ce;K=se.fetch;K.default=se.fetch;K.fetch=se.fetch;K.Headers=se.Headers;K.Request=se.Request;K.Response=se.Response;Et.exports=K});var Gt=Jt(gt(),1);function Ue(e){for(var t=1;t<arguments.length;t++){var o=arguments[t];for(var d in o)d!=="__proto__"&&(e[d]=o[d])}return e}var Qt={read:function(e){return e[0]==='"'&&(e=e.slice(1,-1)),e.replace(/(%[\dA-F]{2})+/gi,decodeURIComponent)},write:function(e){return encodeURIComponent(e).replace(/%(2[346BF]|3[AC-F]|40|5[BDE]|60|7[BCD])/g,decodeURIComponent)}};function Ye(e,t){function o(p,m,c){if(!(typeof document>"u")){c=Ue({},t,c),typeof c.expires=="number"&&(c.expires=new Date(Date.now()+c.expires*864e5)),c.expires&&(c.expires=c.expires.toUTCString()),p=encodeURIComponent(p).replace(/%(2[346B]|5E|60|7C)/g,decodeURIComponent).replace(/[()]/g,escape);var E="";for(var w in c)c[w]&&(E+="; "+w,c[w]!==!0&&(E+="="+c[w].split(";")[0]));return document.cookie=p+"="+e.write(m,p)+E}}function d(p){if(!(typeof document>"u"||arguments.length&&!p)){for(var m=document.cookie?document.cookie.split("; "):[],c={},E=0;E<m.length;E++){var w=m[E].split("="),h=w.slice(1).join("=");try{var g=decodeURIComponent(w[0]);if(g in c||(c[g]=e.read(h,g)),p===g)break}catch{}}return p?c[p]:c}}return Object.create({set:o,get:d,remove:function(p,m){o(p,"",Ue({},m,{expires:-1}))},withAttributes:function(p){return Ye(this.converter,Ue({},this.attributes,p))},withConverter:function(p){return Ye(Ue({},this.converter,p),this.attributes)}},{attributes:{value:Object.freeze(t)},converter:{value:Object.freeze(e)}})}var Ze=Ye(Qt,{path:"/"});var ke,er=new Uint8Array(16);function Ke(){if(!ke&&(ke=typeof crypto<"u"&&crypto.getRandomValues&&crypto.getRandomValues.bind(crypto),!ke))throw new Error("crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported");return ke(er)}var k=[];for(let e=0;e<256;++e)k.push((e+256).toString(16).slice(1));function vt(e,t=0){return k[e[t+0]]+k[e[t+1]]+k[e[t+2]]+k[e[t+3]]+"-"+k[e[t+4]]+k[e[t+5]]+"-"+k[e[t+6]]+k[e[t+7]]+"-"+k[e[t+8]]+k[e[t+9]]+"-"+k[e[t+10]]+k[e[t+11]]+k[e[t+12]]+k[e[t+13]]+k[e[t+14]]+k[e[t+15]]}var tr=typeof crypto<"u"&&crypto.randomUUID&&crypto.randomUUID.bind(crypto),Xe={randomUUID:tr};function rr(e,t,o){if(Xe.randomUUID&&!t&&!e)return Xe.randomUUID();e=e||{};let d=e.random||(e.rng||Ke)();if(d[6]=d[6]&15|64,d[8]=d[8]&63|128,t){o=o||0;for(let p=0;p<16;++p)t[o+p]=d[p];return t}return vt(d)}var $e=rr;var ir="2.0.10",Mt=500,yt="user-agent",fe="",It="?",S={FUNCTION:"function",OBJECT:"object",STRING:"string",UNDEFINED:"undefined"},D="browser",Z="cpu",V="device",F="engine",B="os",pe="result",a="name",i="type",u="vendor",s="version",L="architecture",ye="major",n="model",Be="console",b="mobile",R="tablet",T="smarttv",G="wearable",Le="xr",ve="embedded",or="fetcher",z="inapp",dt="brands",oe="formFactors",ft="fullVersionList",we="platform",pt="platformVersion",He="bitness",Q="sec-ch-ua",nr=Q+"-full-version-list",ar=Q+"-arch",sr=Q+"-"+He,ur=Q+"-form-factors",cr=Q+"-"+b,lr=Q+"-"+n,Dt=Q+"-"+we,dr=Dt+"-version",Bt=[dt,ft,b,n,we,pt,L,oe,He],_e="Amazon",ue="Apple",Rt="ASUS",Ot="BlackBerry",re="Google",Je="Huawei",Qe="Lenovo",Nt="Honor",Me="LG",et="Microsoft",tt="Motorola",St="Nvidia",Tt="OnePlus",rt="OPPO",Ae="Samsung",xt="Sharp",Ee="Sony",it="Xiaomi",ot="Zebra",Ct="Chrome",Ut="Chromium",X="Chromecast",Pe="Edge",ge="Firefox",ce="Opera",nt="Facebook",kt="Sogou",le="Mobile ",ie=" Browser",st="Windows",fr=typeof window!==S.UNDEFINED,M=fr&&window.navigator?window.navigator:void 0,ne=M&&M.userAgentData?M.userAgentData:void 0,pr=function(e,t){var o={},d=t;if(!Fe(t)){d={};for(var p in t)for(var m in t[p])d[m]=t[p][m].concat(d[m]?d[m]:[])}for(var c in e)o[c]=d[c]&&d[c].length%2===0?d[c].concat(e[c]):e[c];return o},Ge=function(e){for(var t={},o=0;o<e.length;o++)t[e[o].toUpperCase()]=e[o];return t},ut=function(e,t){if(typeof e===S.OBJECT&&e.length>0){for(var o in e)if($(t)==$(e[o]))return!0;return!1}return he(e)?$(t)==$(e):!1},Fe=function(e,t){for(var o in e)return/^(browser|cpu|device|engine|os)$/.test(o)||(t?Fe(e[o]):!1)},he=function(e){return typeof e===S.STRING},at=function(e){if(e){for(var t=[],o=de(e).split(","),d=0;d<o.length;d++)if(o[d].indexOf(";")>-1){var p=Re(o[d]).split(";v=");t[d]={brand:p[0],version:p[1]}}else t[d]=Re(o[d]);return t}},$=function(e){return he(e)?e.toLowerCase():e},ct=function(e){return he(e)?Ie(/[^\d\.]/g,e).split(".")[0]:void 0},de=function(e){return he(e)?Re(Ie(/\\?\"/g,e),Mt):void 0},Y=function(e){for(var t in e)if(e.hasOwnProperty(t)){var o=e[t];typeof o==S.OBJECT&&o.length==2?this[o[0]]=o[1]:this[o]=void 0}return this},Ie=function(e,t){return he(t)?t.replace(e,fe):t},Re=function(e,t){return e=Ie(/^\s\s*/,String(e)),typeof t===S.UNDEFINED?e:e.substring(0,t)},lt=function(e,t){if(!(!e||!t))for(var o=0,d,p,m,c,E,w;o<t.length&&!E;){var h=t[o],g=t[o+1];for(d=p=0;d<h.length&&!E&&h[d];)if(E=h[d++].exec(e),E)for(m=0;m<g.length;m++)w=E[++p],c=g[m],typeof c===S.OBJECT&&c.length>0?c.length===2?typeof c[1]==S.FUNCTION?this[c[0]]=c[1].call(this,w):this[c[0]]=c[1]:c.length>=3&&(typeof c[1]===S.FUNCTION&&!(c[1].exec&&c[1].test)?c.length>3?this[c[0]]=w?c[1].apply(this,c.slice(2)):void 0:this[c[0]]=w?c[1].call(this,w,c[2]):void 0:c.length==3?this[c[0]]=w?w.replace(c[1],c[2]):void 0:c.length==4?this[c[0]]=w?c[3].call(this,w.replace(c[1],c[2])):void 0:c.length>4&&(this[c[0]]=w?c[3].apply(this,[w.replace(c[1],c[2])].concat(c.slice(4))):void 0)):this[c]=w||void 0;o+=2}},wr=function(e,t){return t.test.test(e)?t.ifTrue:t.ifFalse},P=function(e,t){for(var o in t)if(typeof t[o]===S.OBJECT&&t[o].length>0){for(var d=0;d<t[o].length;d++)if(ut(t[o][d],e))return o===It?void 0:o}else if(ut(t[o],e))return o===It?void 0:o;return t.hasOwnProperty("*")?t["*"]:e},Lt={ME:"4.90","NT 3.51":"3.51","NT 4.0":"4.0",2e3:["5.0","5.01"],XP:["5.1","5.2"],Vista:"6.0",7:"6.1",8:"6.2","8.1":"6.3",10:["6.4","10.0"],NT:""},_t={embedded:"Automotive",mobile:"Mobile",tablet:["Tablet","EInk"],smarttv:"TV",wearable:"Watch",xr:["VR","XR"],"?":["Desktop","Unknown"],"*":void 0},hr={Chrome:"Google Chrome",Edge:"Microsoft Edge","Edge WebView2":"Microsoft Edge WebView2","Chrome WebView":"Android WebView","Chrome Headless":"HeadlessChrome","Huawei Browser":"HuaweiBrowser","MIUI Browser":"Miui Browser","Opera Mobi":"OperaMobile",Yandex:"YaBrowser"},br={browser:[[/\b(?:crmo|crios)\/([\w\.]+)/i],[s,[a,le+"Chrome"]],[/webview.+edge\/([\w\.]+)/i],[s,[a,Pe+" WebView"],[i,z]],[/edg(?:e|ios|a)?\/([\w\.]+)/i],[s,[a,"Edge"]],[/(opera mini)\/([-\w\.]+)/i,/(opera [mobiletab]{3,6})\b.+version\/([-\w\.]+)/i,/(opera)(?:.+version\/|[\/ ]+)([\w\.]+)/i],[a,s],[/opios[\/ ]+([\w\.]+)/i],[s,[a,ce+" Mini"]],[/\bop(?:rg)?x\/([\w\.]+)/i],[s,[a,ce+" GX"]],[/\bopr\/([\w\.]+)/i],[s,[a,ce]],[/\bb[ai]*d(?:uhd|[ub]*[aekoprswx]{5,6})[\/ ]?([\w\.]+)/i],[s,[a,"Baidu"]],[/\b(?:mxbrowser|mxios|myie2)\/?([-\w\.]*)\b/i],[s,[a,"Maxthon"]],[/(kindle)\/([\w\.]+)/i,/(lunascape|maxthon|netfront|jasmine|blazer|sleipnir)[\/ ]?([\w\.]*)/i,/(avant|iemobile|slim(?:browser|boat|jet))[\/ ]?([\d\.]*)/i,/(?:ms|\()(ie) ([\w\.]+)/i,/(atlas|flock|rockmelt|midori|epiphany|silk|skyfire|bolt|iron|vivaldi|iridium|phantomjs|bowser|qupzilla|falkon|rekonq|puffin|whale(?!.+naver)|qqbrowserlite|duckduckgo|klar|helio|(?=comodo_)?dragon|otter|dooble|(?:hi|lg |ovi|qute)browser|palemoon)\/v?([-\w\.]+)/i,/(brave)(?: chrome)?\/([\d\.]+)/i,/(aloha|heytap|ovi|115|surf|qwant)browser\/([\d\.]+)/i,/(qwant)(?:ios|mobile)\/([\d\.]+)/i,/(ecosia|weibo)(?:__| \w+@)([\d\.]+)/i],[a,s],[/quark(?:pc)?\/([-\w\.]+)/i],[s,[a,"Quark"]],[/\bddg\/([\w\.]+)/i],[s,[a,"DuckDuckGo"]],[/(?:\buc? ?browser|(?:juc.+)ucweb| ucpc)[\/ ]?([\w\.]+)/i],[s,[a,"UCBrowser"]],[/microm.+\bqbcore\/([\w\.]+)/i,/\bqbcore\/([\w\.]+).+microm/i,/micromessenger\/([\w\.]+)/i],[s,[a,"WeChat"]],[/konqueror\/([\w\.]+)/i],[s,[a,"Konqueror"]],[/trident.+rv[: ]([\w\.]{1,9})\b.+like gecko/i],[s,[a,"IE"]],[/ya(?:search)?browser\/([\w\.]+)/i],[s,[a,"Yandex"]],[/slbrowser\/([\w\.]+)/i],[s,[a,"Smart "+Qe+ie]],[/(av(?:ast|g|ira))\/([\w\.]+)/i],[[a,/(.+)/,"$1 Secure"+ie],s],[/norton\/([\w\.]+)/i],[s,[a,"Norton Private"+ie]],[/\bfocus\/([\w\.]+)/i],[s,[a,ge+" Focus"]],[/ mms\/([\w\.]+)$/i],[s,[a,ce+" Neon"]],[/ opt\/([\w\.]+)$/i],[s,[a,ce+" Touch"]],[/coc_coc\w+\/([\w\.]+)/i],[s,[a,"Coc Coc"]],[/dolfin\/([\w\.]+)/i],[s,[a,"Dolphin"]],[/coast\/([\w\.]+)/i],[s,[a,ce+" Coast"]],[/miuibrowser\/([\w\.]+)/i],[s,[a,"MIUI"+ie]],[/fxios\/([\w\.-]+)/i],[s,[a,le+ge]],[/\bqihoobrowser\/?([\w\.]*)/i],[s,[a,"360"]],[/\b(qq)\/([\w\.]+)/i],[[a,/(.+)/,"$1Browser"],s],[/(oculus|sailfish|huawei|vivo|pico)browser\/([\w\.]+)/i],[[a,/(.+)/,"$1"+ie],s],[/ HBPC\/([\w\.]+)/],[s,[a,Je+ie]],[/samsungbrowser\/([\w\.]+)/i],[s,[a,Ae+" Internet"]],[/metasr[\/ ]?([\d\.]+)/i],[s,[a,kt+" Explorer"]],[/(sogou)mo\w+\/([\d\.]+)/i],[[a,kt+" Mobile"],s],[/(electron)\/([\w\.]+) safari/i,/(tesla)(?: qtcarbrowser|\/(20\d\d\.[-\w\.]+))/i,/m?(qqbrowser|2345(?=browser|chrome|explorer))\w*[\/ ]?v?([\w\.]+)/i],[a,s],[/(lbbrowser|luakit|rekonq|steam(?= (clie|tenf|gameo)))/i],[a],[/ome\/([\w\.]+).+(iron(?= saf)|360(?=[es]e$))/i],[s,a],[/((?:fban\/fbios|fb_iab\/fb4a)(?!.+fbav)|;fbav\/([\w\.]+);)/i],[[a,nt],s,[i,z]],[/(kakao(?:talk|story))[\/ ]([\w\.]+)/i,/(naver)\(.*?(\d+\.[\w\.]+).*\)/i,/(daum)apps[\/ ]([\w\.]+)/i,/safari (line)\/([\w\.]+)/i,/\b(line)\/([\w\.]+)\/iab/i,/(alipay)client\/([\w\.]+)/i,/(twitter)(?:and| f.+e\/([\w\.]+))/i,/(bing)(?:web|sapphire)\/([\w\.]+)/i,/(instagram|snapchat|klarna)[\/ ]([-\w\.]+)/i],[a,s,[i,z]],[/\bgsa\/([\w\.]+) .*safari\//i],[s,[a,"GSA"],[i,z]],[/(?:musical_ly|trill)(?:.+app_?version\/|_)([\w\.]+)/i],[s,[a,"TikTok"],[i,z]],[/\[(linkedin)app\]/i],[a,[i,z]],[/(zalo(?:app)?)[\/\sa-z]*([\w\.-]+)/i],[[a,/(.+)/,"Zalo"],s,[i,z]],[/(chromium)[\/ ]([-\w\.]+)/i],[a,s],[/ome-(lighthouse)$/i],[a,[i,or]],[/headlesschrome(?:\/([\w\.]+)| )/i],[s,[a,Ct+" Headless"]],[/wv\).+chrome\/([\w\.]+).+edgw\//i],[s,[a,Pe+" WebView2"],[i,z]],[/; wv\).+(chrome)\/([\w\.]+)/i],[[a,Ct+" WebView"],s,[i,z]],[/droid.+ version\/([\w\.]+)\b.+(?:mobile safari|safari)/i],[s,[a,"Android"+ie]],[/chrome\/([\w\.]+) mobile/i],[s,[a,le+"Chrome"]],[/(chrome|omniweb|arora|[tizenoka]{5} ?browser)\/v?([\w\.]+)/i],[a,s],[/version\/([\w\.\,]+) .*mobile(?:\/\w+ | ?)safari/i],[s,[a,le+"Safari"]],[/iphone .*mobile(?:\/\w+ | ?)safari/i],[[a,le+"Safari"]],[/version\/([\w\.\,]+) .*(safari)/i],[s,a],[/webkit.+?(mobile ?safari|safari)(\/[\w\.]+)/i],[a,[s,"1"]],[/(webkit|khtml)\/([\w\.]+)/i],[a,s],[/(?:mobile|tablet);.*(firefox)\/([\w\.-]+)/i],[[a,le+ge],s],[/(navigator|netscape\d?)\/([-\w\.]+)/i],[[a,"Netscape"],s],[/(wolvic|librewolf)\/([\w\.]+)/i],[a,s],[/mobile vr; rv:([\w\.]+)\).+firefox/i],[s,[a,ge+" Reality"]],[/ekiohf.+(flow)\/([\w\.]+)/i,/(swiftfox)/i,/(icedragon|iceweasel|camino|chimera|fennec|maemo browser|minimo|conkeror)[\/ ]?([\w\.\+]+)/i,/(seamonkey|k-meleon|icecat|iceape|firebird|phoenix|basilisk|waterfox)\/([-\w\.]+)$/i,/(firefox)\/([\w\.]+)/i,/(mozilla)\/([\w\.]+(?= .+rv\:.+gecko\/\d+)|[0-4][\w\.]+(?!.+compatible))/i,/(amaya|dillo|doris|icab|ladybird|lynx|mosaic|netsurf|obigo|polaris|w3m|(?:go|ice|up)[\. ]?browser)[-\/ ]?v?([\w\.]+)/i,/\b(links) \(([\w\.]+)/i],[a,[s,/_/g,"."]],[/(cobalt)\/([\w\.]+)/i],[a,[s,/[^\d\.]+./,fe]]],cpu:[[/\b((amd|x|x86[-_]?|wow|win)64)\b/i],[[L,"amd64"]],[/(ia32(?=;))/i,/\b((i[346]|x)86)(pc)?\b/i],[[L,"ia32"]],[/\b(aarch64|arm(v?[89]e?l?|_?64))\b/i],[[L,"arm64"]],[/\b(arm(v[67])?ht?n?[fl]p?)\b/i],[[L,"armhf"]],[/( (ce|mobile); ppc;|\/[\w\.]+arm\b)/i],[[L,"arm"]],[/ sun4\w[;\)]/i],[[L,"sparc"]],[/\b(avr32|ia64(?=;)|68k(?=\))|\barm(?=v([1-7]|[5-7]1)l?|;|eabi)|(irix|mips|sparc)(64)?\b|pa-risc)/i,/((ppc|powerpc)(64)?)( mac|;|\))/i,/(?:osf1|[freopnt]{3,4}bsd) (alpha)/i],[[L,/ower/,fe,$]],[/mc680.0/i],[[L,"68k"]],[/winnt.+\[axp/i],[[L,"alpha"]]],device:[[/\b(sch-i[89]0\d|shw-m380s|sm-[ptx]\w{2,4}|gt-[pn]\d{2,4}|sgh-t8[56]9|nexus 10)/i],[n,[u,Ae],[i,R]],[/\b((?:s[cgp]h|gt|sm)-(?![lr])\w+|sc[g-]?[\d]+a?|galaxy nexus)/i,/samsung[- ]((?!sm-[lr]|browser)[-\w]+)/i,/sec-(sgh\w+)/i],[n,[u,Ae],[i,b]],[/(?:\/|\()(ip(?:hone|od)[\w, ]*)[\/\);]/i],[n,[u,ue],[i,b]],[/\b(?:ios|apple\w+)\/.+[\(\/](ipad)/i,/\b(ipad)[\d,]*[;\] ].+(mac |i(pad)?)os/i],[n,[u,ue],[i,R]],[/(macintosh);/i],[n,[u,ue]],[/\b(sh-?[altvz]?\d\d[a-ekm]?)/i],[n,[u,xt],[i,b]],[/\b((?:brt|eln|hey2?|gdi|jdn)-a?[lnw]09|(?:ag[rm]3?|jdn2|kob2)-a?[lw]0[09]hn)(?: bui|\)|;)/i],[n,[u,Nt],[i,R]],[/honor([-\w ]+)[;\)]/i],[n,[u,Nt],[i,b]],[/\b((?:ag[rs][2356]?k?|bah[234]?|bg[2o]|bt[kv]|cmr|cpn|db[ry]2?|jdn2|got|kob2?k?|mon|pce|scm|sht?|[tw]gr|vrd)-[ad]?[lw][0125][09]b?|605hw|bg2-u03|(?:gem|fdr|m2|ple|t1)-[7a]0[1-4][lu]|t1-a2[13][lw]|mediapad[\w\. ]*(?= bui|\)))\b(?!.+d\/s)/i],[n,[u,Je],[i,R]],[/(?:huawei) ?([-\w ]+)[;\)]/i,/\b(nexus 6p|\w{2,4}e?-[atu]?[ln][\dx][\dc][adnt]?)\b(?!.+d\/s)/i],[n,[u,Je],[i,b]],[/oid[^\)]+; (2[\dbc]{4}(182|283|rp\w{2})[cgl]|m2105k81a?c)(?: bui|\))/i,/\b(?:xiao)?((?:red)?mi[-_ ]?pad[\w- ]*)(?: bui|\))/i],[[n,/_/g," "],[u,it],[i,R]],[/\b; (\w+) build\/hm\1/i,/\b(hm[-_ ]?note?[_ ]?(?:\d\w)?) bui/i,/oid[^\)]+; (redmi[\-_ ]?(?:note|k)?[\w_ ]+|m?[12]\d[01]\d\w{3,6}|poco[\w ]+|(shark )?\w{3}-[ah]0|qin ?[1-3](s\+|ultra| pro)?)( bui|; wv|\))/i,/\b(mi[-_ ]?(?:a\d|one|one[_ ]plus|note|max|cc)?[_ ]?(?:\d{0,2}\w?)[_ ]?(?:plus|se|lite|pro)?( 5g|lte)?)(?: bui|\))/i,/; ([\w ]+) miui\/v?\d/i],[[n,/_/g," "],[u,it],[i,b]],[/droid.+; (cph2[3-6]\d[13579]|((gm|hd)19|(ac|be|in|kb)20|(d[en]|eb|le|mt)21|ne22)[0-2]\d|p[g-l]\w[1m]10)\b/i,/(?:one)?(?:plus)? (a\d0\d\d)(?: b|\))/i],[n,[u,Tt],[i,b]],[/; (\w+) bui.+ oppo/i,/\b(cph[12]\d{3}|p(?:af|c[al]|d\w|e[ar])[mt]\d0|x9007|a101op)\b/i],[n,[u,rt],[i,b]],[/\b(opd2(\d{3}a?))(?: bui|\))/i],[n,[u,P,{OnePlus:["203","304","403","404","413","415"],"*":rt}],[i,R]],[/(vivo (5r?|6|8l?|go|one|s|x[il]?[2-4]?)[\w\+ ]*)(?: bui|\))/i],[n,[u,"BLU"],[i,b]],[/; vivo (\w+)(?: bui|\))/i,/\b(v[12]\d{3}\w?[at])(?: bui|;)/i],[n,[u,"Vivo"],[i,b]],[/\b(rmx[1-3]\d{3})(?: bui|;|\))/i],[n,[u,"Realme"],[i,b]],[/(ideatab[-\w ]+|602lv|d-42a|a101lv|a2109a|a3500-hv|s[56]000|pb-6505[my]|tb-?x?\d{3,4}(?:f[cu]|xu|[av])|yt\d?-[jx]?\d+[lfmx])( bui|;|\)|\/)/i,/lenovo ?(b[68]0[08]0-?[hf]?|tab(?:[\w- ]+?)|tb[\w-]{6,7})( bui|;|\)|\/)/i],[n,[u,Qe],[i,R]],[/lenovo[-_ ]?([-\w ]+?)(?: bui|\)|\/)/i],[n,[u,Qe],[i,b]],[/\b(milestone|droid(?:[2-4x]| (?:bionic|x2|pro|razr))?:?( 4g)?)\b[\w ]+build\//i,/\bmot(?:orola)?[- ]([\w\s]+)(\)| bui)/i,/((?:moto(?! 360)[-\w\(\) ]+|xt\d{3,4}[cgkosw\+]?[-\d]*|nexus 6)(?= bui|\)))/i],[n,[u,tt],[i,b]],[/\b(mz60\d|xoom[2 ]{0,2}) build\//i],[n,[u,tt],[i,R]],[/\b(?:lg)?([vl]k\-?\d{3}) bui| 3\.[-\w; ]{10}lg?-([06cv9]{3,4})/i],[n,[u,Me],[i,R]],[/(lm(?:-?f100[nv]?|-[\w\.]+)(?= bui|\))|nexus [45])/i,/\blg[-e;\/ ]+(?!.*(?:browser|netcast|android tv|watch|webos))(\w+)/i,/\blg-?([\d\w]+) bui/i],[n,[u,Me],[i,b]],[/(nokia) (t[12][01])/i],[u,n,[i,R]],[/(?:maemo|nokia).*(n900|lumia \d+|rm-\d+)/i,/nokia[-_ ]?(([-\w\. ]*?))( bui|\)|;|\/)/i],[[n,/_/g," "],[i,b],[u,"Nokia"]],[/(pixel (c|tablet))\b/i],[n,[u,re],[i,R]],[/droid.+;(?: google)? (g(01[13]a|020[aem]|025[jn]|1b60|1f8f|2ybb|4s1m|576d|5nz6|8hhn|8vou|a02099|c15s|d1yq|e2ae|ec77|gh2x|kv4x|p4bc|pj41|r83y|tt9q|ur25|wvk6)|pixel[\d ]*a?( pro)?( xl)?( fold)?( \(5g\))?)( bui|\))/i],[n,[u,re],[i,b]],[/(google) (pixelbook( go)?)/i],[u,n],[/droid.+; (a?\d[0-2]{2}so|[c-g]\d{4}|so[-gl]\w+|xq-\w\w\d\d)(?= bui|\).+chrome\/(?![1-6]{0,1}\d\.))/i],[n,[u,Ee],[i,b]],[/sony tablet [ps]/i,/\b(?:sony)?sgp\w+(?: bui|\))/i],[[n,"Xperia Tablet"],[u,Ee],[i,R]],[/(alexa)webm/i,/(kf[a-z]{2}wi|aeo(?!bc)\w\w)( bui|\))/i,/(kf[a-z]+)( bui|\)).+silk\//i],[n,[u,_e],[i,R]],[/((?:sd|kf)[0349hijorstuw]+)( bui|\)).+silk\//i],[[n,/(.+)/g,"Fire Phone $1"],[u,_e],[i,b]],[/(playbook);[-\w\),; ]+(rim)/i],[n,u,[i,R]],[/\b((?:bb[a-f]|st[hv])100-\d)/i,/(?:blackberry|\(bb10;) (\w+)/i],[n,[u,Ot],[i,b]],[/(?:\b|asus_)(transfo[prime ]{4,10} \w+|eeepc|slider \w+|nexus 7|padfone|p00[cj])/i],[n,[u,Rt],[i,R]],[/ (z[bes]6[027][012][km][ls]|zenfone \d\w?)\b/i],[n,[u,Rt],[i,b]],[/(nexus 9)/i],[n,[u,"HTC"],[i,R]],[/(htc)[-;_ ]{1,2}([\w ]+(?=\)| bui)|\w+)/i,/(zte)[- ]([\w ]+?)(?: bui|\/|\))/i,/(alcatel|geeksphone|nexian|panasonic(?!(?:;|\.))|sony(?!-bra))[-_ ]?([-\w]*)/i],[u,[n,/_/g," "],[i,b]],[/tcl (xess p17aa)/i,/droid [\w\.]+; ((?:8[14]9[16]|9(?:0(?:48|60|8[01])|1(?:3[27]|66)|2(?:6[69]|9[56])|466))[gqswx])(_\w(\w|\w\w))?(\)| bui)/i],[n,[u,"TCL"],[i,R]],[/droid [\w\.]+; (418(?:7d|8v)|5087z|5102l|61(?:02[dh]|25[adfh]|27[ai]|56[dh]|59k|65[ah])|a509dl|t(?:43(?:0w|1[adepqu])|50(?:6d|7[adju])|6(?:09dl|10k|12b|71[efho]|76[hjk])|7(?:66[ahju]|67[hw]|7[045][bh]|71[hk]|73o|76[ho]|79w|81[hks]?|82h|90[bhsy]|99b)|810[hs]))(_\w(\w|\w\w))?(\)| bui)/i],[n,[u,"TCL"],[i,b]],[/(itel) ((\w+))/i],[[u,$],n,[i,P,{tablet:["p10001l","w7001"],"*":"mobile"}]],[/droid.+; ([ab][1-7]-?[0178a]\d\d?)/i],[n,[u,"Acer"],[i,R]],[/droid.+; (m[1-5] note) bui/i,/\bmz-([-\w]{2,})/i],[n,[u,"Meizu"],[i,b]],[/; ((?:power )?armor(?:[\w ]{0,8}))(?: bui|\))/i],[n,[u,"Ulefone"],[i,b]],[/; (energy ?\w+)(?: bui|\))/i,/; energizer ([\w ]+)(?: bui|\))/i],[n,[u,"Energizer"],[i,b]],[/; cat (b35);/i,/; (b15q?|s22 flip|s48c|s62 pro)(?: bui|\))/i],[n,[u,"Cat"],[i,b]],[/((?:new )?andromax[\w- ]+)(?: bui|\))/i],[n,[u,"Smartfren"],[i,b]],[/droid.+; (a(in)?(0(15|59|6[35])|142)p?)/i],[n,[u,"Nothing"],[i,b]],[/; (x67 5g|tikeasy \w+|ac[1789]\d\w+)( b|\))/i,/archos ?(5|gamepad2?|([\w ]*[t1789]|hello) ?\d+[\w ]*)( b|\))/i],[n,[u,"Archos"],[i,R]],[/archos ([\w ]+)( b|\))/i,/; (ac[3-6]\d\w{2,8})( b|\))/i],[n,[u,"Archos"],[i,b]],[/blackview ([-\w ]+)( b|\))/i,/; (bv\d{4}[-\w ]*)( b|\))/i],[n,[u,"Blackview"],[i,b]],[/; (n159v)/i],[n,[u,"HMD"],[i,b]],[/((revvl[ \w\+]+|tm(?:rv|af)\w*[45]g(?:tb)?))( b|\))/i],[n,[i,wr,{test:/ta?b/i,ifTrue:R,ifFalse:b}],[u,"T-Mobile"]],[/(imo) (tab \w+)/i,/(infinix|tecno) (x1101b?|p904|dp(7c|8d|10a)( pro)?|p70[1-3]a?|p904|t1101)/i],[u,n,[i,R]],[/(blackberry|benq|palm(?=\-)|sonyericsson|acer|asus(?! zenw)|dell|jolla|meizu|motorola|polytron|tecno|micromax|advan)[-_ ]?([-\w]*)/i,/; (blu|coolpad|cubot|hmd|imo|infinix|lava|oneplus|tcl|wiko)[_ ]([-\w\+ ]+?)(?: bui|\)|; r)/i,/(hp) ([\w ]+\w)/i,/(microsoft); (lumia[\w ]+)/i,/(oppo) ?([\w ]+) bui/i,/(hisense) ([ehv][\w ]+)\)/i,/droid[^;]+; (philips)[_ ]([sv-x][\d]{3,4}[xz]?)/i],[u,n,[i,b]],[/(kobo)\s(ereader|touch)/i,/(hp).+(touchpad(?!.+tablet)|tablet)/i,/(kindle)\/([\w\.]+)/i],[u,n,[i,R]],[/(surface duo)/i],[n,[u,et],[i,R]],[/droid [\d\.]+; (fp\du?)(?: b|\))/i],[n,[u,"Fairphone"],[i,b]],[/((?:tegranote|shield t(?!.+d tv))[\w- ]*?)(?: b|\))/i],[n,[u,St],[i,R]],[/(sprint) (\w+)/i],[u,n,[i,b]],[/(kin\.[onetw]{3})/i],[[n,/\./g," "],[u,et],[i,b]],[/droid.+; ([c6]+|et5[16]|mc[239][23]x?|vc8[03]x?)\)/i],[n,[u,ot],[i,R]],[/droid.+; (ec30|ps20|tc[2-8]\d[kx])\)/i],[n,[u,ot],[i,b]],[/(philips)[\w ]+tv/i,/smart-tv.+(samsung)/i],[u,[i,T]],[/hbbtv.+maple;(\d+)/i],[[n,/^/,"SmartTV"],[u,Ae],[i,T]],[/(vizio)(?: |.+model\/)(\w+-\w+)/i,/tcast.+(lg)e?. ([-\w]+)/i],[u,n,[i,T]],[/(nux; netcast.+smarttv|lg (netcast\.tv-201\d|android tv))/i],[[u,Me],[i,T]],[/(apple) ?tv/i],[u,[n,ue+" TV"],[i,T]],[/crkey.*devicetype\/chromecast/i],[[n,X+" Third Generation"],[u,re],[i,T]],[/crkey.*devicetype\/([^/]*)/i],[[n,/^/,"Chromecast "],[u,re],[i,T]],[/fuchsia.*crkey/i],[[n,X+" Nest Hub"],[u,re],[i,T]],[/crkey/i],[[n,X],[u,re],[i,T]],[/(portaltv)/i],[n,[u,nt],[i,T]],[/droid.+aft(\w+)( bui|\))/i],[n,[u,_e],[i,T]],[/(shield \w+ tv)/i],[n,[u,St],[i,T]],[/\(dtv[\);].+(aquos)/i,/(aquos-tv[\w ]+)\)/i],[n,[u,xt],[i,T]],[/(bravia[\w ]+)( bui|\))/i],[n,[u,Ee],[i,T]],[/(mi(tv|box)-?\w+) bui/i],[n,[u,it],[i,T]],[/Hbbtv.*(technisat) (.*);/i],[u,n,[i,T]],[/\b(roku)[\dx]*[\)\/]((?:dvp-)?[\d\.]*)/i,/hbbtv\/\d+\.\d+\.\d+ +\([\w\+ ]*; *([\w\d][^;]*);([^;]*)/i],[[u,/.+\/(\w+)/,"$1",P,{LG:"lge"}],[n,Re],[i,T]],[/(playstation \w+)/i],[n,[u,Ee],[i,Be]],[/\b(xbox(?: one)?(?!; xbox))[\); ]/i],[n,[u,et],[i,Be]],[/(ouya)/i,/(nintendo) (\w+)/i,/(retroid) (pocket ([^\)]+))/i,/(valve).+(steam deck)/i,/droid.+; ((shield|rgcube|gr0006))( bui|\))/i],[[u,P,{Nvidia:"Shield",Anbernic:"RGCUBE",Logitech:"GR0006"}],n,[i,Be]],[/\b(sm-[lr]\d\d[0156][fnuw]?s?|gear live)\b/i],[n,[u,Ae],[i,G]],[/((pebble))app/i,/(asus|google|lg|oppo|xiaomi) ((pixel |zen)?watch[\w ]*)( bui|\))/i],[u,n,[i,G]],[/(ow(?:19|20)?we?[1-3]{1,3})/i],[n,[u,rt],[i,G]],[/(watch)(?: ?os[,\/]|\d,\d\/)[\d\.]+/i],[n,[u,ue],[i,G]],[/(opwwe\d{3})/i],[n,[u,Tt],[i,G]],[/(moto 360)/i],[n,[u,tt],[i,G]],[/(smartwatch 3)/i],[n,[u,Ee],[i,G]],[/(g watch r)/i],[n,[u,Me],[i,G]],[/droid.+; (wt63?0{2,3})\)/i],[n,[u,ot],[i,G]],[/droid.+; (glass) \d/i],[n,[u,re],[i,Le]],[/(pico) ([\w ]+) os\d/i],[u,n,[i,Le]],[/(quest( \d| pro)?s?).+vr/i],[n,[u,nt],[i,Le]],[/mobile vr; rv.+firefox/i],[[i,Le]],[/(tesla)(?: qtcarbrowser|\/[-\w\.]+)/i],[u,[i,ve]],[/(aeobc)\b/i],[n,[u,_e],[i,ve]],[/(homepod).+mac os/i],[n,[u,ue],[i,ve]],[/windows iot/i],[[i,ve]],[/droid.+; ([\w- ]+) (4k|android|smart|google)[- ]?tv/i],[n,[i,T]],[/\b((4k|android|smart|opera)[- ]?tv|tv; rv:|large screen[\w ]+safari)\b/i],[[i,T]],[/droid .+?; ([^;]+?)(?: bui|; wv\)|\) applew|; hmsc).+?(mobile|vr|\d) safari/i],[n,[i,P,{mobile:"Mobile",xr:"VR","*":R}]],[/\b((tablet|tab)[;\/]|focus\/\d(?!.+mobile))/i],[[i,R]],[/(phone|mobile(?:[;\/]| [ \w\/\.]*safari)|pda(?=.+windows ce))/i],[[i,b]],[/droid .+?; ([\w\. -]+)( bui|\))/i],[n,[u,"Generic"]]],engine:[[/windows.+ edge\/([\w\.]+)/i],[s,[a,Pe+"HTML"]],[/(arkweb)\/([\w\.]+)/i],[a,s],[/webkit\/537\.36.+chrome\/(?!27)([\w\.]+)/i],[s,[a,"Blink"]],[/(presto)\/([\w\.]+)/i,/(webkit|trident|netfront|netsurf|amaya|lynx|w3m|goanna|servo)\/([\w\.]+)/i,/ekioh(flow)\/([\w\.]+)/i,/(khtml|tasman|links|dillo)[\/ ]\(?([\w\.]+)/i,/(icab)[\/ ]([23]\.[\d\.]+)/i,/\b(libweb)/i],[a,s],[/ladybird\//i],[[a,"LibWeb"]],[/rv\:([\w\.]{1,9})\b.+(gecko)/i],[s,a]],os:[[/(windows nt) (6\.[23]); arm/i],[[a,/N/,"R"],[s,P,Lt]],[/(windows (?:phone|mobile|iot))(?: os)?[\/ ]?([\d\.]*( se)?)/i,/(windows)[\/ ](1[01]|2000|3\.1|7|8(\.1)?|9[58]|me|server 20\d\d( r2)?|vista|xp)/i],[a,s],[/windows nt ?([\d\.\)]*)(?!.+xbox)/i,/\bwin(?=3| ?9|n)(?:nt| 9x )?([\d\.;]*)/i],[[s,/(;|\))/g,"",P,Lt],[a,st]],[/(windows ce)\/?([\d\.]*)/i],[a,s],[/[adehimnop]{4,7}\b(?:.*os ([\w]+) like mac|; opera)/i,/(?:ios;fbsv|ios(?=.+ip(?:ad|hone)|.+apple ?tv)|ip(?:ad|hone)(?: |.+i(?:pad)?)os|apple ?tv.+ios)[\/ ]([\w\.]+)/i,/\btvos ?([\w\.]+)/i,/cfnetwork\/.+darwin/i],[[s,/_/g,"."],[a,"iOS"]],[/(mac os x) ?([\w\. ]*)/i,/(macintosh|mac_powerpc\b)(?!.+(haiku|morphos))/i],[[a,"macOS"],[s,/_/g,"."]],[/android ([\d\.]+).*crkey/i],[s,[a,X+" Android"]],[/fuchsia.*crkey\/([\d\.]+)/i],[s,[a,X+" Fuchsia"]],[/crkey\/([\d\.]+).*devicetype\/smartspeaker/i],[s,[a,X+" SmartSpeaker"]],[/linux.*crkey\/([\d\.]+)/i],[s,[a,X+" Linux"]],[/crkey\/([\d\.]+)/i],[s,[a,X]],[/droid ([\w\.]+)\b.+(android[- ]x86)/i],[s,a],[/(ubuntu) ([\w\.]+) like android/i],[[a,/(.+)/,"$1 Touch"],s],[/(harmonyos)[\/ ]?([\d\.]*)/i,/(android|bada|blackberry|kaios|maemo|meego|openharmony|qnx|rim tablet os|sailfish|series40|symbian|tizen)\w*[-\/\.; ]?([\d\.]*)/i],[a,s],[/\(bb(10);/i],[s,[a,Ot]],[/(?:symbian ?os|symbos|s60(?=;)|series ?60)[-\/ ]?([\w\.]*)/i],[s,[a,"Symbian"]],[/mozilla\/[\d\.]+ \((?:mobile[;\w ]*|tablet|tv|[^\)]*(?:viera|lg(?:l25|-d300)|alcatel ?o.+|y300-f1)); rv:([\w\.]+)\).+gecko\//i],[s,[a,ge+" OS"]],[/\b(?:hp)?wos(?:browser)?\/([\w\.]+)/i,/webos(?:[ \/]?|\.tv-20(?=2[2-9]))(\d[\d\.]*)/i],[s,[a,"webOS"]],[/web0s;.+?(?:chr[o0]me|safari)\/(\d+)/i],[[s,P,{25:"120",24:"108",23:"94",22:"87",6:"79",5:"68",4:"53",3:"38",2:"538",1:"537","*":"TV"}],[a,"webOS"]],[/watch(?: ?os[,\/ ]|\d,\d\/)([\d\.]+)/i],[s,[a,"watchOS"]],[/cros [\w]+(?:\)| ([\w\.]+)\b)/i],[s,[a,"Chrome OS"]],[/kepler ([\w\.]+); (aft|aeo)/i],[s,[a,"Vega OS"]],[/(netrange)mmh/i,/(nettv)\/(\d+\.[\w\.]+)/i,/(nintendo|playstation) (\w+)/i,/(xbox); +xbox ([^\);]+)/i,/(pico) .+os([\w\.]+)/i,/\b(joli|palm)\b ?(?:os)?\/?([\w\.]*)/i,/linux.+(mint)[\/\(\) ]?([\w\.]*)/i,/(mageia|vectorlinux|fuchsia|arcaos|arch(?= ?linux))[;l ]([\d\.]*)/i,/([kxln]?ubuntu|debian|suse|opensuse|gentoo|slackware|fedora|mandriva|centos|pclinuxos|red ?hat|zenwalk|linpus|raspbian|plan 9|minix|risc os|contiki|deepin|manjaro|elementary os|sabayon|linspire|knoppix)(?: gnu[\/ ]linux)?(?: enterprise)?(?:[- ]linux)?(?:-gnu)?[-\/ ]?(?!chrom|package)([-\w\.]*)/i,/((?:open)?solaris)[-\/ ]?([\w\.]*)/i,/\b(aix)[; ]([1-9\.]{0,4})/i,/(hurd|linux|morphos)(?: (?:arm|x86|ppc)\w*| ?)([\w\.]*)/i,/(gnu) ?([\w\.]*)/i,/\b([-frentopcghs]{0,5}bsd|dragonfly)[\/ ]?(?!amd|[ix346]{1,2}86)([\w\.]*)/i,/(haiku) ?(r\d)?/i],[a,s],[/(sunos) ?([\d\.]*)/i],[[a,"Solaris"],s],[/\b(beos|os\/2|amigaos|openvms|hp-ux|serenityos)/i,/(unix) ?([\w\.]*)/i],[a,s]]},De=function(){var e={init:{},isIgnore:{},isIgnoreRgx:{},toString:{}};return Y.call(e.init,[[D,[a,s,ye,i]],[Z,[L]],[V,[i,n,u]],[F,[a,s]],[B,[a,s]]]),Y.call(e.isIgnore,[[D,[s,ye]],[F,[s]],[B,[s]]]),Y.call(e.isIgnoreRgx,[[D,/ ?browser$/i],[B,/ ?os$/i]]),Y.call(e.toString,[[D,[a,s]],[Z,[L]],[V,[u,n]],[F,[a,s]],[B,[a,s]]]),e}(),mr=function(e,t){var o=De.init[t],d=De.isIgnore[t]||0,p=De.isIgnoreRgx[t]||0,m=De.toString[t]||0;function c(){Y.call(this,o)}return c.prototype.getItem=function(){return e},c.prototype.withClientHints=function(){return ne?ne.getHighEntropyValues(Bt).then(function(E){return e.setCH(new Pt(E,!1)).parseCH().get()}):e.parseCH().get()},c.prototype.withFeatureCheck=function(){return e.detectFeature().get()},t!=pe&&(c.prototype.is=function(E){var w=!1;for(var h in this)if(this.hasOwnProperty(h)&&!ut(d,h)&&$(p?Ie(p,this[h]):this[h])==$(p?Ie(p,E):E)){if(w=!0,E!=S.UNDEFINED)break}else if(E==S.UNDEFINED&&w){w=!w;break}return w},c.prototype.toString=function(){var E=fe;for(var w in m)typeof this[m[w]]!==S.UNDEFINED&&(E+=(E?" ":fe)+this[m[w]]);return E||S.UNDEFINED}),c.prototype.then=function(E){var w=this,h=function(){for(var v in w)w.hasOwnProperty(v)&&(this[v]=w[v])};h.prototype={is:c.prototype.is,toString:c.prototype.toString,withClientHints:c.prototype.withClientHints,withFeatureCheck:c.prototype.withFeatureCheck};var g=new h;return E(g),g},new c};function Pt(e,t){if(e=e||{},Y.call(this,Bt),t)Y.call(this,[[dt,at(e[Q])],[ft,at(e[nr])],[b,/\?1/.test(e[cr])],[n,de(e[lr])],[we,de(e[Dt])],[pt,de(e[dr])],[L,de(e[ar])],[oe,at(e[ur])],[He,de(e[sr])]]);else for(var o in e)this.hasOwnProperty(o)&&typeof e[o]!==S.UNDEFINED&&(this[o]=e[o])}function J(e,t,o,d){return Y.call(this,[["itemType",e],["ua",t],["uaCH",d],["rgxMap",o],["data",mr(this,e)]]),this}J.prototype.get=function(e){return e?this.data.hasOwnProperty(e)?this.data[e]:void 0:this.data};J.prototype.set=function(e,t){return this.data[e]=t,this};J.prototype.setCH=function(e){return this.uaCH=e,this};J.prototype.detectFeature=function(){if(M&&M.userAgent==this.ua)switch(this.itemType){case D:M.brave&&typeof M.brave.isBrave==S.FUNCTION&&this.set(a,"Brave");break;case V:!this.get(i)&&ne&&ne[b]&&this.set(i,b),this.get(n)=="Macintosh"&&M&&typeof M.standalone!==S.UNDEFINED&&M.maxTouchPoints&&M.maxTouchPoints>2&&this.set(n,"iPad").set(i,R);break;case B:!this.get(a)&&ne&&ne[we]&&this.set(a,ne[we]);break;case pe:var e=this.data,t=function(o){return e[o].getItem().detectFeature().get()};this.set(D,t(D)).set(Z,t(Z)).set(V,t(V)).set(F,t(F)).set(B,t(B))}return this};J.prototype.parseUA=function(){switch(this.itemType!=pe&&lt.call(this.data,this.ua,this.rgxMap),this.itemType){case D:this.set(ye,ct(this.get(s)));break;case B:if(this.get(a)=="iOS"&&this.get(s)&&/^1[89][^\d]/.exec(this.get(s))){var e=/\) Version\/((\d+)[\d\.]*)/.exec(this.ua);e&&parseInt(e[2],10)>=26&&this.set(s,e[1])}break}return this};J.prototype.parseCH=function(){var e=this.uaCH,t=this.rgxMap;switch(this.itemType){case D:case F:var o=e[ft]||e[dt],d;if(o)for(var p=0;p<o.length;p++){var m=o[p].brand||o[p],c=o[p].version;this.itemType==D&&!/not.a.brand/i.test(m)&&(!d||/Chrom/.test(d)&&m!=Ut||d==Pe&&/WebView2/.test(m))&&(m=P(m,hr),d=this.get(a),d&&!/Chrom/.test(d)&&/Chrom/.test(m)||this.set(a,m).set(s,c).set(ye,ct(c)),d=m),this.itemType==F&&m==Ut&&this.set(s,c)}break;case Z:var E=e[L];E&&(E&&e[He]=="64"&&(E+="64"),lt.call(this.data,E+";",t));break;case V:if(e[b]&&this.set(i,b),e[n]&&(this.set(n,e[n]),!this.get(i)||!this.get(u))){var w={};lt.call(w,"droid 9; "+e[n]+")",t),!this.get(i)&&w.type&&this.set(i,w.type),!this.get(u)&&w.vendor&&this.set(u,w.vendor)}if(e[oe]){var h;if(typeof e[oe]!="string")for(var g=0;!h&&g<e[oe].length;)h=P(e[oe][g++],_t);else h=P(e[oe],_t);this.set(i,h)}break;case B:var v=e[we];if(v){var W=e[pt];v==st&&(W=parseInt(ct(W),10)>=13?"11":"10"),this.set(a,v).set(s,W)}this.get(a)==st&&e[n]=="Xbox"&&this.set(a,"Xbox").set(s,void 0);break;case pe:var ae=this.data,j=function(ee){return ae[ee].getItem().setCH(e).parseCH().get()};this.set(D,j(D)).set(Z,j(Z)).set(V,j(V)).set(F,j(F)).set(B,j(B))}return this};function H(e,t,o){if(typeof e===S.OBJECT?(Fe(e,!0)?(typeof t===S.OBJECT&&(o=t),t=e):(o=e,t=void 0),e=void 0):typeof e===S.STRING&&!Fe(t,!0)&&(o=t,t=void 0),o)if(typeof o.append===S.FUNCTION){var d={};o.forEach(function(g,v){d[String(v).toLowerCase()]=g}),o=d}else{var p={};for(var m in o)o.hasOwnProperty(m)&&(p[String(m).toLowerCase()]=o[m]);o=p}if(!(this instanceof H))return new H(e,t,o).getResult();var c=typeof e===S.STRING?e:o&&o[yt]?o[yt]:M&&M.userAgent?M.userAgent:fe,E=new Pt(o,!0),w=br,h=function(g){return g==pe?function(){return new J(g,c,w,E).set("ua",c).set(D,this.getBrowser()).set(Z,this.getCPU()).set(V,this.getDevice()).set(F,this.getEngine()).set(B,this.getOS()).get()}:function(){return new J(g,c,w[g],E).parseUA().get()}};return Y.call(this,[["getBrowser",h(D)],["getCPU",h(Z)],["getDevice",h(V)],["getEngine",h(F)],["getOS",h(B)],["getResult",h(pe)],["getUA",function(){return c}],["setUA",function(g){return he(g)&&(c=Re(g,Mt)),this}],["useExtension",function(g){return g&&(w=pr(w,g)),this}]]).setUA(c).useExtension(t),this}H.VERSION=ir;H.BROWSER=Ge([a,s,ye,i]);H.CPU=Ge([L]);H.DEVICE=Ge([n,u,i,Be,b,T,R,G,ve]);H.ENGINE=H.OS=Ge([a,s]);function wt(){var e;return typeof window<"u"&&(window?.matchMedia("(display-mode: standalone)").matches||((e=window.navigator)===null||e===void 0?void 0:e.standalone)||document.referrer.startsWith("android-app://")||window?.Windows||/trident.+(msapphost|webview)\//i.test(navigator.userAgent)||document.referrer.startsWith("app-info://platform/microsoft-store"))}var f={ANDORRA:{ANDORRA:"Europe/Andorra"},AUSTRIA:{VIENNA:"Europe/Vienna"},BELGIUM:{BRUSSELS:"Europe/Brussels"},BULGARIA:{SOFIA:"Europe/Sofia"},CROATIA:{ZAGREB:"Europe/Zagreb"},CYPRUS:{NICOSIA_EUROPE:"Europe/Nicosia",NICOSIA_ASIA:"Asia/Nicosia",FAMAGUSTA:"Asia/Famagusta"},CZECHIA:{PRAGUE:"Europe/Prague"},DENMARK:{COPENHAGEN:"Europe/Copenhagen",FAROE:"Atlantic/Faroe"},ESTONIA:{TALLINN:"Europe/Tallinn"},FINLAND:{HELSINKI:"Europe/Helsinki",MARIEHAMN:"Europe/Mariehamn"},FRANCE:{PARIS:"Europe/Paris",CAYENNE:"America/Cayenne",GUADELOUPE:"America/Guadeloupe",MARIGOT:"America/Marigot",MARTINIQUE:"America/Martinique",MAYOTTE:"Indian/Mayotte",REUNION:"Indian/Reunion"},GERMANY:{BERLIN:"Europe/Berlin",BUSINGEN:"Europe/Busingen"},GREECE:{ATHENS:"Europe/Athens"},HUNGARY:{BUDAPEST:"Europe/Budapest"},ICELAND:{REYKJAVIK:"Atlantic/Reykjavik"},IRELAND:{DUBLIN:"Europe/Dublin"},ITALY:{ROME:"Europe/Rome"},LATVIA:{RIGA:"Europe/Riga"},LIECHTENSTEIN:{VADUZ:"Europe/Vaduz"},LITHUANIA:{VILNIUS:"Europe/Vilnius"},LUXEMBOURG:{LUXEMBOURG:"Europe/Luxembourg"},MALTA:{MALTA:"Europe/Malta"},MONACO:{MONACO:"Europe/Monaco"},NETHERLANDS:{AMSTERDAM:"Europe/Amsterdam",ARUBA:"America/Aruba",CURACAO:"America/Curacao",KRALENDIJK:"America/Kralendijk",LOWER_PRINCES:"America/Lower_Princes"},NORWAY:{OSLO:"Europe/Oslo",JAN_MAYEN:"Atlantic/Jan_Mayen",LONGYEARBYEN:"Arctic/Longyearbyen"},POLAND:{WARSAW:"Europe/Warsaw"},PORTUGAL:{LISBON:"Europe/Lisbon",AZORES:"Atlantic/Azores",MADEIRA:"Atlantic/Madeira"},ROMANIA:{BUCHAREST:"Europe/Bucharest"},SAN_MARINO:{SAN_MARINO:"Europe/San_Marino"},SLOVAKIA:{BRATISLAVA:"Europe/Bratislava"},SLOVENIA:{LJUBLJANA:"Europe/Ljubljana"},SPAIN:{MADRID:"Europe/Madrid",CANARY:"Atlantic/Canary",CEUTA:"Africa/Ceuta"},SWEDEN:{STOCKHOLM:"Europe/Stockholm"},SWITZERLAND:{ZURICH:"Europe/Zurich"},VATICAN:{VATICAN:"Europe/Vatican"}},Ar=[f.AUSTRIA.VIENNA,f.BELGIUM.BRUSSELS,f.BULGARIA.SOFIA,f.CROATIA.ZAGREB,f.CYPRUS.NICOSIA_EUROPE,f.CYPRUS.NICOSIA_ASIA,f.CYPRUS.FAMAGUSTA,f.CZECHIA.PRAGUE,f.DENMARK.COPENHAGEN,f.ESTONIA.TALLINN,f.FINLAND.HELSINKI,f.FINLAND.MARIEHAMN,f.FRANCE.PARIS,f.GERMANY.BERLIN,f.GREECE.ATHENS,f.HUNGARY.BUDAPEST,f.IRELAND.DUBLIN,f.ITALY.ROME,f.LATVIA.RIGA,f.LITHUANIA.VILNIUS,f.LUXEMBOURG.LUXEMBOURG,f.MALTA.MALTA,f.NETHERLANDS.AMSTERDAM,f.POLAND.WARSAW,f.PORTUGAL.LISBON,f.ROMANIA.BUCHAREST,f.SLOVAKIA.BRATISLAVA,f.SLOVENIA.LJUBLJANA,f.SPAIN.MADRID,f.SWEDEN.STOCKHOLM,f.FRANCE.CAYENNE,f.FRANCE.GUADELOUPE,f.FRANCE.MARIGOT,f.FRANCE.MARTINIQUE,f.FRANCE.MAYOTTE,f.FRANCE.REUNION,f.PORTUGAL.AZORES,f.PORTUGAL.MADEIRA,f.SPAIN.CANARY],Ft=[f.ICELAND.REYKJAVIK,f.LIECHTENSTEIN.VADUZ,f.NORWAY.OSLO,f.NORWAY.JAN_MAYEN],$r=[...Ar,...Ft],Jr=[f.SWITZERLAND.ZURICH,...Ft],Qr=[f.AUSTRIA.VIENNA,f.BELGIUM.BRUSSELS,f.BULGARIA.SOFIA,f.CROATIA.ZAGREB,f.CZECHIA.PRAGUE,f.DENMARK.COPENHAGEN,f.ESTONIA.TALLINN,f.FINLAND.HELSINKI,f.FINLAND.MARIEHAMN,f.FRANCE.PARIS,f.GERMANY.BERLIN,f.GREECE.ATHENS,f.HUNGARY.BUDAPEST,f.ITALY.ROME,f.LATVIA.RIGA,f.LITHUANIA.VILNIUS,f.LUXEMBOURG.LUXEMBOURG,f.MALTA.MALTA,f.NETHERLANDS.AMSTERDAM,f.POLAND.WARSAW,f.PORTUGAL.LISBON,f.PORTUGAL.AZORES,f.PORTUGAL.MADEIRA,f.ROMANIA.BUCHAREST,f.SLOVAKIA.BRATISLAVA,f.SLOVENIA.LJUBLJANA,f.SPAIN.MADRID,f.SPAIN.CANARY,f.SWEDEN.STOCKHOLM,f.ANDORRA.ANDORRA,f.GERMANY.BUSINGEN,f.ICELAND.REYKJAVIK,f.LIECHTENSTEIN.VADUZ,f.MONACO.MONACO,f.NORWAY.OSLO,f.SAN_MARINO.SAN_MARINO,f.SPAIN.CEUTA,f.SWITZERLAND.ZURICH,f.VATICAN.VATICAN];var Ht=wt;function Er(e,t){let o=$e();return Ze.set(e,o,{domain:t,expires:365}),o}function gr(e){return Ze.get(e)}function Vt(e){try{return H(e)}catch(t){return console.error("Error parsing user agent:",t),{}}}function vr(e){try{return Vt(e).device.type||"desktop"}catch(t){return console.error("Error determining device type:",t),"desktop"}}function yr(e){try{return!["mobile","tablet"].includes(vr(e))}catch(t){return console.error("Error determining if user agent is a desktop:",t),!1}}function Ir(e,t,o){try{if(yr(e))return!1;let p=Vt(e).os.toString();return/\bios\b/i.test(p)?e.endsWith("PWAShell"):/android/i.test(p)&&o?.includes(`android-app://${t}`)||!1}catch(d){return console.error("Error determining if user agent is an app:",d),!1}}function Rr({userAgent:e,isStandalonePWA:t,androidPackageName:o,initialReferrer:d,isAppFlag:p}){try{return p||Ir(e,o,d)?"app":t?"pwa":"web"}catch(m){return console.error("Error determining app type:",m),"web"}}function Or(e){return{url:e}}function Nr(e){return{referrer:e}}function Sr(e,t){return{current_page_title:e,current_domain:t.hostname,current_url_path:t.pathname,current_url_protocol:t.protocol,current_url_search:t.search}}function Tr(e){let t=H(e);return{os:t.os.name,osVersion:t.os.version,browser:t.browser.name,browserVersion:t.browser.version,device:t.device.vendor&&t.device.model&&`${t.device.vendor} ${t.device.model}`,deviceModel:t.device.model,deviceManufacturer:t.device.vendor,deviceProperties:{ua:t.ua,isStandalonePWA:Ht()}}}var ht=null,Oe=null;function xr(e=!1){let t=e?window.location.href:window.location.origin+window.location.pathname;return Oe===null?(ht=document.referrer||null,Oe=t):Oe!==t&&(ht=Oe,Oe=t),ht??""}var Ve=(e=>(e.INITIAL_REFERRER="referrer",e))(Ve||{});function Cr(e,t){try{window.localStorage.setItem(e,t)}catch(o){console.error(`Failed to save item with key "${e}" to localStorage:`,o)}}function Wt(e,t=null){let o=null;try{o=window.localStorage.getItem(e)}catch(d){console.error(`Failed to load item with key "${e}" from localStorage:`,d)}return o===null?t:o}function Ur(){let e=window.navigator.userAgent;return Tr(e)}function kr(e,t){let o=e?xr(t):document?.referrer??"";return Nr(o)}function Lr(){let e=window.location.href;return Or(e)}function _r(){return Sr(document.title,window.location)}function Mr(e,t){let o=gr(e);return o||Er(e,t)}function We({ua:e=!0,referrer:t=!0,trackNavigation:o=!0,trackHashNavigation:d=!1,page:p=!0,cookie:m=!0,cookieName:c="watchtower",cookieDomain:E="caresource.com"}={}){let w=m&&Mr(c,E),{deviceProperties:h,...g}=Ur();return{data:{...e?g:{},...t?kr(o,d):{},initialReferrer:Wt(Ve.INITIAL_REFERRER),...p?Lr():{},...e?{deviceProperties:h}:{}},...p&&{pageView:_r()},...w&&{anonId:w}}}function Dr(){try{document.referrer&&Wt(Ve.INITIAL_REFERRER)===null&&Cr(Ve.INITIAL_REFERRER,document.referrer)}catch(e){console.error("An error occurred while handling the initial referrer:",e)}}function Br(e){typeof document<"u"?document.readyState==="loading"?document.addEventListener("DOMContentLoaded",e):e():console.warn("Referral init skipped: 'document' is not available (likely server-side).")}Br(Dr);var bt=(e=>(e.Member="member",e.Provider="provider",e.CareSource="caresource",e))(bt||{});function jt(e){let{project:t,api_key:o,url:d="https://cs-watchtower-dev.azurewebsites.net",client_side:p,client_side_opts:m,headers:c,isApp:E,androidPackageName:w}=e,h={};if(!t||!o)throw new Error("Project and API key are required");function g(x,_,C){if(!_)throw new Error("Context is required with UID");h.uid=x,h.context=_,h.usePDP=!!C}function v(x){h.subscriberNumber=x,h.context="member"}function W(x){h.additional={...h.additional,...x}}function ae(x){h.properties=x}function j(x){h.anonId=x}async function ee(x){let{events:_,meta:C,identify:q=!1,dryrun:be=!1}=x,O=C||p&&We(m),qe=!!(h.uid||h.subscriberNumber),me=h.anonId||O?.anonId&&(!qe||q),r=Rr({userAgent:O?.data?.deviceProperties?.ua,isStandalonePWA:O?.data?.deviceProperties?.isStandalonePWA,androidPackageName:w,initialReferrer:O?.data?.initialReferrer,isAppFlag:E}),l={project:t,...O?.data,deviceProperties:{...O?.data.deviceProperties,appType:r},...h.uid&&{uid:h.uid,context:h.context},...h.subscriberNumber&&!h.uid&&{subscriberNumber:h.subscriberNumber,context:h.context},...me&&{anonId:h.anonId||O.anonId},...h.properties&&{userProperties:h.properties},...h.additional,events:_,usePDP:h.usePDP};if(be)return l;try{let A={method:"POST",headers:{"Content-Type":"application/json","x-api-key":o,...c},body:JSON.stringify(l)},I=await(0,Gt.default)(`${d}/track`,A);if(!I.ok)throw new Error(`${I.status} ${I.statusText}`);return await I.json()}catch(A){throw console.error(A),A}}async function je(x){let{event_name:_,event:C,...q}=x;if(!_)throw new Error("Event name is required");return await ee({events:[{name:_,...C}],...q})}async function Ne(x={}){let{event_name:_,event:C,meta:q,...be}=x,O=q||p&&We(m);if(!O?.data?.url)throw new Error("No URL provided for pageview event");return await ee({events:[{name:_||"$mp_web_page_view",...O.pageView,...C}],meta:O,...be})}async function Se(x={events:[]}){let{events:_,...C}=x;if(_.some(q=>!q.name))throw new Error("Event name is required");return await ee({events:_,...C})}return{setUid:g,setSubscriberNumber:v,setAnonId:j,setUserData:W,setUserProperties:ae,track:je,track_pageview:Ne,track_multi:Se}}window._watchtower={init:jt,collectData:We,UserContext:bt};})();
+/*! Bundled license information:
+
+js-cookie/dist/js.cookie.mjs:
+  (*! js-cookie v3.0.8 | MIT *)
+
+is-standalone-pwa/dist/esm/index.js:
+  (*! isStandalonePWA 0.1.1
+      Detect if PWA is running in standalone mode
+      https://github.com/faisalman/is-standalone-pwa
+      Author: Faisal Salman <f@faisalman.com>
+      MIT License *)
+
+detect-europe-js/dist/esm/index.js:
+  (*! detectEurope.js v0.1.2
+      Determine whether a user is from the European Union (EU) area
+      https://github.com/faisalman/detect-europe-js
+      Author: Faisal Salman <f@faisalman.com>
+      MIT License *)
+
+ua-is-frozen/dist/esm/index.js:
+  (*! isFrozenUA
+      A freeze-test for your user-agent string
+      https://github.com/faisalman/ua-is-frozen
+      Author: Faisal Salman <f@faisalman.com>
+      MIT License *)
+*/</script><script>;(function(undefined){"use strict";window.watchtower=window._watchtower.init({project:"caresource.com",api_key:"H7Cet5Pzc7NZOP9RLdq9Mqq07SzLCiLK",url:"https://apim.caresource.com/external/watchtower",headers:{"Ocp-Apim-Subscription-Key":"b6adcfe14d2845bdb186ca93b93ea9a3"},client_side:true,client_side_opts:{cookieDomain:"www.caresource.com"}});window.csMapEvent["watchtower"]=(category,event,data)=>{data=typeof data==="object"?data:{};let{state,plan}=(window.cs?window.cs.requested_bullseyes:{});data.state=state?state.friendly_slug.toUpperCase():"";data.plan=plan?plan.friendly_slug:"";return watchtower.track({event_name:event,event:{category,...data}});};document.addEventListener("click",(e)=>{let text=(e.target.innerText||"").replace(/\s+/g," ");if(text.length>100){text=text.slice(0,100).trim()+"...";}
+window.trackEvent("Internal Click","click",{context:text});});watchtower.track_pageview();})(void 0);</script><meta
+name="robots" content="max-image-preview:large"><meta
+name="robots" content="index, follow"><meta
+name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta
+name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><link
+rel=canonical href=https://www.caresource.com/about-us/legal/interoperability-apis/ ><meta
+property="og:locale" content="en_US"><meta
+property="og:type" content="article"><meta
+property="og:title" content="CareSource Interoperability Overview - CareSource"><meta
+property="og:description" content="CareSource&rsquo;s Interoperability APIs are developer-friendly, FHIR-based APIs that allow third-party applications and vendors to connect their systems to CareSource patient and provider information. These Interoperability APIs enable CareSource members to consent to the sharing of their data with a third-party application of their choice. Additionally, these APIs allow third-party application owners to access publicly available [&hellip;]"><meta
+property="og:url" content="https://www.caresource.com/about-us/legal/interoperability-apis/"><meta
+property="og:site_name" content="CareSource"><meta
+property="article:modified_time" content="2026-12-02T14:57:15+00:00"><meta
+name="twitter:card" content="summary_large_image"><script type=application/ld+json class=yoast-schema-graph>{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.caresource.com/#website","url":"https://www.caresource.com/","name":"CareSource","description":"Health Care with Heart\u00ae","potentialAction":[{"@type":"SearchAction","target":"https://www.caresource.com/?s={search_term_string}","query-input":"required name=search_term_string"}],"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://www.caresource.com/about-us/legal/interoperability-apis/#webpage","url":"https://www.caresource.com/about-us/legal/interoperability-apis/","name":"CareSource Interoperability Overview - CareSource","isPartOf":{"@id":"https://www.caresource.com/#website"},"datePublished":"2022-06-17T13:17:05+00:00","dateModified":"2026-12-02T14:57:15+00:00","inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://www.caresource.com/about-us/legal/interoperability-apis/"]}]}]}</script><link
+rel=dns-prefetch href=//ajax.googleapis.com><link
+rel=dns-prefetch href=//s.w.org><script>window._wpemojiSettings={"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/13.1.0\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/13.1.0\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/www.caresource.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=1797559244195"}};
+/*! This file is auto-generated */
+!function(e,a,t){var n,r,o,i=a.createElement("canvas"),p=i.getContext&&i.getContext("2d");function s(e,t){var a=String.fromCharCode;p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,e),0,0);e=i.toDataURL();return p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,t),0,0),e===i.toDataURL()}function c(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(o=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},r=0;r<o.length;r++)t.supports[o[r]]=function(e){if(!p||!p.fillText)return!1;switch(p.textBaseline="top",p.font="600 32px Arial",e){case"flag":return s([127987,65039,8205,9895,65039],[127987,65039,8203,9895,65039])?!1:!s([55356,56826,55356,56819],[55356,56826,8203,55356,56819])&&!s([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]);case"emoji":return!s([10084,65039,8205,55357,56613],[10084,65039,8203,55357,56613])}return!1}(o[r]),t.supports.everything=t.supports.everything&&t.supports[o[r]],"flag"!==o[r]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[o[r]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(n=t.source||{}).concatemoji?c(n.concatemoji):n.wpemoji&&n.twemoji&&(c(n.twemoji),c(n.wpemoji)))}(window,document,window._wpemojiSettings);</script><style>img.wp-smiley,img.emoji{display:inline !important;border:none !important;box-shadow:none !important;height:1em !important;width:1em !important;margin:0
+0.07em !important;vertical-align:-0.1em !important;background:none !important;padding:0
+!important}</style><link
+rel=stylesheet id=jquery-ui-css href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/themes/base/minified/jquery-ui.min.css?ver=1797559244195&amp;cs_cache=1797559244195" type=text/css media=screen><link
+rel=stylesheet href=https://www.caresource.com/wp-content/cache/minify/af91e-1797559244195.css media=all><link
+rel=stylesheet id=print-css href="https://www.caresource.com/wp-content/themes/the-next-generation/assets/css/print.css?ver=1797559244195&amp;cs_cache=1797559244195" type=text/css media=print><script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js?ver=1797559244195&amp;cs_cache=1797559244195" id=jquery-js></script><script>/*<![CDATA[*/if(typeof jQuery==="undefined"){document.write("<script src=\"https://www.caresource.com/wp-content/themes/the-next-generation/assets/vendor/jquery.3.7.1.min.js?cs_cache=1797559244195\" type=\"text/javascript\"><\/script>");}/*]]>*/</script><script src=https://www.caresource.com/wp-content/cache/minify/058d8-1797559244195.js></script> <script src="https://www.caresource.com/wp-includes/js/jquery/ui/widget.min.js?ver=1797559244195&amp;cs_cache=1797559244195" id=jquery-ui-widget-js></script><script src=https://www.caresource.com/wp-content/cache/minify/0a34e-1797559244195.js></script> <script id=main-js-extra>/*<![CDATA[*/var cs={"guide":[{"title":"Looking for Insurance","slug":"looking-for-insurance","options":[{"title":"See plans in my state","slug":"see-plans-in-my-state","href":"\/plans"}]},{"title":"A provider","slug":"a-provider","options":[{"title":"Contract with CareSource","slug":"contract-with-caresource","href":"\/providers\/education\/become-caresource-provider\/"},{"title":"Get a prior authorization","slug":"get-a-prior-authorization","href":"\/providers\/provider-portal\/prior-authorization"},{"title":"See updates and announcements","slug":"see-updates-and-announcements","href":"\/providers\/tools-resources\/updates-announcements"},{"title":"See policies","slug":"see-policies","href":"\/providers\/tools-resources\/health-partner-policies"},{"title":"File a claim","slug":"file-a-claim","href":"\/providers\/provider-portal\/claims\/"},{"title":"File an appeal ","slug":"file-an-appeal","href":"\/providers\/provider-portal\/appeals\/"},{"title":"Log into provider portal","slug":"log-into-provider-portal","target":"_blank","href":"https:\/\/providerportal.caresource.com\/"},{"title":"Search the formulary","slug":"search-the-formulary","href":"\/providers\/tools-resources\/drug-formulary"},{"title":"Contact CareSource","slug":"contact-caresource","href":"\/providers\/contact-us"}]},{"title":"A Member","slug":"a-member","options":[{"title":"Get a new ID card","slug":"get-a-new-id-card","href":"https:\/\/mylife.caresource.com\/login?redirect=https%3A%2f%2fmylife.caresource.com%2fplan","target":"_blank"},{"title":"Find a doctor or other care provider","slug":"find-a-doctor-or-other-care-provider","href":"\/members\/tools-resources\/find-a-doctor"},{"title":"Find my prescriptions","slug":"find-my-prescriptions","href":"\/members\/tools-resources\/find-my-prescriptions"},{"title":"Find where to get care","slug":"find-where-to-get-care","href":"\/members\/tools-resources\/where-to-get-care"},{"title":"Log into my account","slug":"log-into-my-account","href":" https:\/\/mylife.caresource.com\/login?redirect=https%3A%2f%2fmylife.caresource.com%2f","target":"_blank"},{"title":"Pay my bill","slug":"pay-my-bill","href":"https:\/\/mylife.caresource.com\/login?redirect=https%3A%2f%2fmylife.caresource.com%2fplan%2fpayments"},{"title":"Check a claim","slug":"check-a-claim","href":"https:\/\/mylife.caresource.com\/login?redirect=https%3A%2f%2fmylife.caresource.com%2fplan","target":"_blank"},{"title":"Change my doctor","slug":"change-my-doctor","href":"https:\/\/mylife.caresource.com\/login?redirect=https%3A%2f%2fmylife.caresource.com%2fplan","target":"_blank"},{"title":"Contact CareSource","slug":"contact-caresource","href":"\/members\/contact-us"}]},{"title":"Looking for a job","slug":"looking-for-a-job","options":[{"title":"See jobs at CareSource","slug":"see-jobs-at-caresource","href":"\/about-us\/careers\/"}]},{"title":"A media member","slug":"a-media-member","options":[{"title":"Go to the media page","slug":"go-to-the-media-page","href":"\/about-us\/news-media"}]}],"external_nav_config":[{"patterns":["dsnp","medicare(?:-advantage|-shopping)?"],"messageKey":"medicare","whitelist":{"internal":["medicare(?:-advantage|-shopping)?","dsnp","findadoctor","my"],"external":["medicareplanrx\\.com","mycaresource\\.com","caresource1-ipc\\.destinationrx\\.com\\.?","caresource1(?:a|f)\\.destinationrx\\.com\/PC\/\\d{4}","express-scripts\\.com\/medd\/CareSource(?:MedicareAdvantage|MyCare)(?:R\\d)?"]}},{"patterns":["mycare(?:-ohio)?"],"messageKey":"mycare","whitelist":{"internal":["mycare(?:-ohio)?","findadoctor","my"],"external":["medicareplanrx\\.com","mycaresource\\.com","express-scripts\\.com\/medd\/CareSource(?:MedicareAdvantage|MyCare)(?:R\\d)?"]}},{"patterns":["caresource-passe"],"messageKey":"caresource-passe","whitelist":{"internal":["caresource-passe","findadoctor","my","secureforms"],"external":["mycaresource\\.com","express-scripts\\.com\/frontend\/open-enrollment\/caresourcepasse\/plans\/610d7f908da438008f533b8f\/pharmacy","arkansas\\.magellanrx\\.com\/provider\/docs\/rxinfo\/PDL\\.pdf"]}},{"patterns":["mi\/(?:.+?\/)?medicaid","mihealthlink"],"messageKey":"hap","whitelist":{"internal":["mi\/(?:.+?\/)?medicaid","mihealthlink","findadoctor","my","secureforms"],"external":["mycaresource\\.com"]}},{"patterns":["mich"],"messageKey":"mich","whitelist":{"internal":["mich","findadoctor","my","secureforms"],"external":["mycaresource\\.com"]}},{"patterns":["mycare-snp"],"messageKey":"mycare-snp","whitelist":{"internal":["mycare-snp","findadoctor","my","secureforms"],"external":["mycaresource\\.com"]}}],"bullseyes":{"1173":{"id":1173,"slug":"pathways","friendly_slug":"pathways","name":"Pathways","taxonomy":"bullseye","parent":11,"desc":""},"1185":{"id":1185,"slug":"ar","friendly_slug":"ar","name":"Arkansas","taxonomy":"bullseye","parent":0,"desc":""},"1186":{"id":1186,"slug":"caresource-passe","friendly_slug":"caresource-passe","name":"CareSource PASSE","taxonomy":"bullseye","parent":1185,"desc":""},"1380":{"id":1380,"slug":"nc","friendly_slug":"nc","name":"North Carolina","taxonomy":"bullseye","parent":0,"desc":""},"1381":{"id":1381,"slug":"ia","friendly_slug":"ia","name":"Iowa","taxonomy":"bullseye","parent":0,"desc":""},"1382":{"id":1382,"slug":"marketplace-nc","friendly_slug":"marketplace","name":"Marketplace","taxonomy":"bullseye","parent":1380,"desc":""},"1383":{"id":1383,"slug":"marketplace-ia","friendly_slug":"marketplace","name":"Marketplace","taxonomy":"bullseye","parent":1381,"desc":""},"1624":{"id":1624,"slug":"mi","friendly_slug":"mi","name":"Michigan","taxonomy":"bullseye","parent":0,"desc":""},"1625":{"id":1625,"slug":"medicaid-mi","friendly_slug":"medicaid","name":"Medicaid","taxonomy":"bullseye","parent":1624,"desc":""},"1633":{"id":1633,"slug":"mihealthlink","friendly_slug":"mihealthlink","name":"MI Health Link","taxonomy":"bullseye","parent":1624,"desc":""},"1749":{"id":1749,"slug":"marketplace-mi","friendly_slug":"marketplace","name":"Marketplace","taxonomy":"bullseye","parent":1624,"desc":""},"1772":{"id":1772,"slug":"wi","friendly_slug":"wi","name":"Wisconsin","taxonomy":"bullseye","parent":0,"desc":""},"1774":{"id":1774,"slug":"marketplace-wi","friendly_slug":"marketplace","name":"Marketplace","taxonomy":"bullseye","parent":1772,"desc":""},"1894":{"id":1894,"slug":"mycare-snp","friendly_slug":"mycare-snp","name":"Next Generation MyCare","taxonomy":"bullseye","parent":8,"desc":""},"1896":{"id":1896,"slug":"tricare-prime-demo-ga","friendly_slug":"tricare-prime-demo","name":"TRICARE Prime Demo","taxonomy":"bullseye","parent":11,"desc":""},"1897":{"id":1897,"slug":"fl","friendly_slug":"fl","name":"Florida","taxonomy":"bullseye","parent":0,"desc":""},"1898":{"id":1898,"slug":"tricare-prime-demo","friendly_slug":"tricare-prime-demo","name":"TRICARE Prime Demo","taxonomy":"bullseye","parent":1897,"desc":""},"1900":{"id":1900,"slug":"mich","friendly_slug":"mich","name":"MI Coordinated Health (MICH)","taxonomy":"bullseye","parent":1624,"desc":""},"1904":{"id":1904,"slug":"nv","friendly_slug":"nv","name":"Nevada","taxonomy":"bullseye","parent":0,"desc":""},"1905":{"id":1905,"slug":"marketplace-nv","friendly_slug":"marketplace","name":"Marketplace","taxonomy":"bullseye","parent":1904,"desc":""},"1922":{"id":1922,"slug":"medicaid-nv","friendly_slug":"medicaid","name":"Medicaid","taxonomy":"bullseye","parent":1904,"desc":""},"2076":{"id":2076,"slug":"ma","friendly_slug":"ma","name":"Massachusetts","taxonomy":"bullseye","parent":0,"desc":"<p>&nbsp;<\/p>\r\n<p>&nbsp;<\/p>"},"2098":{"id":2098,"slug":"cca","friendly_slug":"cca","name":"Commonwealth Care Alliance","taxonomy":"bullseye","parent":2076,"desc":""},"2128":{"id":2128,"slug":"new-york","friendly_slug":"new-york","name":"New York","taxonomy":"bullseye","parent":0,"desc":""},"11":{"id":11,"slug":"ga","friendly_slug":"ga","name":"Georgia","taxonomy":"bullseye","parent":0,"desc":""},"39":{"id":39,"slug":"marketplace-wv","friendly_slug":"marketplace","name":"Marketplace","taxonomy":"bullseye","parent":13,"desc":""},"830":{"id":830,"slug":"dsnp","friendly_slug":"dsnp","name":"Dual Special Needs","taxonomy":"bullseye","parent":8,"desc":""},"992":{"id":992,"slug":"dsnp-ga","friendly_slug":"dsnp","name":"Dual Special Needs","taxonomy":"bullseye","parent":11,"desc":""},"994":{"id":994,"slug":"dsnp-in","friendly_slug":"dsnp","name":"Dual Special Needs","taxonomy":"bullseye","parent":9,"desc":""},"996":{"id":996,"slug":"dsnp-ky","friendly_slug":"dsnp","name":"Dual Special Needs","taxonomy":"bullseye","parent":10,"desc":""},"9":{"id":9,"slug":"in","friendly_slug":"in","name":"Indiana","taxonomy":"bullseye","parent":0,"desc":""},"31":{"id":31,"slug":"medicare","friendly_slug":"medicare","name":"Medicare Advantage","taxonomy":"bullseye","parent":8,"desc":""},"993":{"id":993,"slug":"medicare-ga","friendly_slug":"medicare","name":"Medicare Advantage","taxonomy":"bullseye","parent":11,"desc":""},"995":{"id":995,"slug":"medicare-in","friendly_slug":"medicare","name":"Medicare Advantage","taxonomy":"bullseye","parent":9,"desc":""},"997":{"id":997,"slug":"medicare-ky","friendly_slug":"medicare","name":"Medicare Advantage","taxonomy":"bullseye","parent":10,"desc":""},"10":{"id":10,"slug":"ky","friendly_slug":"ky","name":"Kentucky","taxonomy":"bullseye","parent":0,"desc":""},"34":{"id":34,"slug":"mycare","friendly_slug":"mycare","name":"MyCare (2025)","taxonomy":"bullseye","parent":8,"desc":""},"35":{"id":35,"slug":"medicaid-in","friendly_slug":"medicaid","name":"Medicaid","taxonomy":"bullseye","parent":9,"desc":""},"37":{"id":37,"slug":"medicaid-ky","friendly_slug":"medicaid","name":"Medicaid","taxonomy":"bullseye","parent":10,"desc":""},"40":{"id":40,"slug":"medicaid-ga","friendly_slug":"medicaid","name":"Medicaid","taxonomy":"bullseye","parent":11,"desc":""},"8":{"id":8,"slug":"oh","friendly_slug":"oh","name":"Ohio","taxonomy":"bullseye","parent":0,"desc":""},"32":{"id":32,"slug":"medicaid","friendly_slug":"medicaid","name":"Medicaid","taxonomy":"bullseye","parent":8,"desc":""},"36":{"id":36,"slug":"marketplace-in","friendly_slug":"marketplace","name":"Marketplace","taxonomy":"bullseye","parent":9,"desc":""},"38":{"id":38,"slug":"marketplace-ky","friendly_slug":"marketplace","name":"Marketplace","taxonomy":"bullseye","parent":10,"desc":""},"74":{"id":74,"slug":"p4hb","friendly_slug":"p4hb","name":"P4HB","taxonomy":"bullseye","parent":11,"desc":""},"13":{"id":13,"slug":"wv","friendly_slug":"wv","name":"West Virginia","taxonomy":"bullseye","parent":0,"desc":""},"33":{"id":33,"slug":"marketplace","friendly_slug":"marketplace","name":"Marketplace","taxonomy":"bullseye","parent":8,"desc":""},"831":{"id":831,"slug":"marketplace-ga","friendly_slug":"marketplace","name":"Marketplace","taxonomy":"bullseye","parent":11,"desc":""},"73":{"id":73,"slug":"ctp","friendly_slug":"ctp","name":"CTP","taxonomy":"bullseye","parent":8,"desc":""}},"requested_bullseyes":{"state":null,"plan":null,"urls":{"base":"https:\/\/www.caresource.com\/about-us\/legal\/interoperability-apis\/","state":null,"plan":null}},"content_bullseyes":[{"id":1185,"name":"Arkansas","disabled":false,"children":[]},{"id":1624,"name":"Michigan","disabled":false,"children":[]},{"id":1772,"name":"Wisconsin","disabled":false,"children":[]},{"id":1904,"name":"Nevada","disabled":false,"children":[]},{"id":2076,"name":"Massachusetts","disabled":false,"children":[]},{"id":11,"name":"Georgia","disabled":false,"children":[]},{"id":9,"name":"Indiana","disabled":false,"children":[]},{"id":8,"name":"Ohio","disabled":false,"children":[]}],"picker_data":{"by_state":{"1185":{"id":1185,"parent":0,"name":"Arkansas","slug":"ar","friendly_slug":"ar","state":"ar","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/ar\/about-us\/legal\/interoperability-apis\/"},"1380":{"id":1380,"parent":0,"name":"North Carolina","slug":"nc","friendly_slug":"nc","state":"nc","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/nc\/about-us\/legal\/interoperability-apis\/"},"1381":{"id":1381,"parent":0,"name":"Iowa","slug":"ia","friendly_slug":"ia","state":"ia","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/ia\/about-us\/legal\/interoperability-apis\/"},"1624":{"id":1624,"parent":0,"name":"Michigan","slug":"mi","friendly_slug":"mi","state":"mi","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/mi\/about-us\/legal\/interoperability-apis\/"},"1772":{"id":1772,"parent":0,"name":"Wisconsin","slug":"wi","friendly_slug":"wi","state":"wi","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/wi\/about-us\/legal\/interoperability-apis\/"},"1897":{"id":1897,"parent":0,"name":"Florida","slug":"fl","friendly_slug":"fl","state":"fl","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/fl\/about-us\/legal\/interoperability-apis\/"},"1904":{"id":1904,"parent":0,"name":"Nevada","slug":"nv","friendly_slug":"nv","state":"nv","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/nv\/about-us\/legal\/interoperability-apis\/"},"2076":{"id":2076,"parent":0,"name":"Massachusetts","slug":"ma","friendly_slug":"ma","state":"ma","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/ma\/about-us\/legal\/interoperability-apis\/"},"2128":{"id":2128,"parent":0,"name":"New York","slug":"new-york","friendly_slug":"new-york","state":"new-york","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/new-york\/about-us\/legal\/interoperability-apis\/"},"11":{"id":11,"parent":0,"name":"Georgia","slug":"ga","friendly_slug":"ga","state":"ga","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/ga\/about-us\/legal\/interoperability-apis\/"},"9":{"id":9,"parent":0,"name":"Indiana","slug":"in","friendly_slug":"in","state":"in","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/in\/about-us\/legal\/interoperability-apis\/"},"10":{"id":10,"parent":0,"name":"Kentucky","slug":"ky","friendly_slug":"ky","state":"ky","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/ky\/about-us\/legal\/interoperability-apis\/"},"8":{"id":8,"parent":0,"name":"Ohio","slug":"oh","friendly_slug":"oh","state":"oh","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/oh\/about-us\/legal\/interoperability-apis\/"},"13":{"id":13,"parent":0,"name":"West Virginia","slug":"wv","friendly_slug":"wv","state":"wv","plan":null,"children":[],"url":"https:\/\/www.caresource.com\/wv\/about-us\/legal\/interoperability-apis\/"}},"by_plan":{"CareSource PASSE":{"id":0,"parent":0,"name":"CareSource PASSE","slug":"caresource-passe","friendly_slug":"caresource-passe","state":null,"plan":"caresource-passe","children":[],"url":null},"Marketplace":{"id":0,"parent":0,"name":"Marketplace","slug":"marketplace","friendly_slug":"marketplace","state":null,"plan":"marketplace","children":[],"url":null},"Medicaid":{"id":0,"parent":0,"name":"Medicaid","slug":"medicaid","friendly_slug":"medicaid","state":null,"plan":"medicaid","children":[],"url":null},"MI Health Link":{"id":0,"parent":0,"name":"MI Health Link","slug":"mihealthlink","friendly_slug":"mihealthlink","state":null,"plan":"mihealthlink","children":[],"url":null},"MI Coordinated Health (MICH)":{"id":0,"parent":0,"name":"MI Coordinated Health (MICH)","slug":"mich","friendly_slug":"mich","state":null,"plan":"mich","children":[],"url":null},"TRICARE Prime Demo":{"id":0,"parent":0,"name":"TRICARE Prime Demo","slug":"tricare-prime-demo","friendly_slug":"tricare-prime-demo","state":null,"plan":"tricare-prime-demo","children":[],"url":null},"Commonwealth Care Alliance":{"id":0,"parent":0,"name":"Commonwealth Care Alliance","slug":"cca","friendly_slug":"cca","state":null,"plan":"cca","children":[],"url":null},"Pathways":{"id":0,"parent":0,"name":"Pathways","slug":"pathways","friendly_slug":"pathways","state":null,"plan":"pathways","children":[],"url":null},"Dual Special Needs":{"id":0,"parent":0,"name":"Dual Special Needs","slug":"dsnp","friendly_slug":"dsnp","state":null,"plan":"dsnp","children":[],"url":null},"Medicare Advantage":{"id":0,"parent":0,"name":"Medicare Advantage","slug":"medicare","friendly_slug":"medicare","state":null,"plan":"medicare","children":[],"url":null},"P4HB":{"id":0,"parent":0,"name":"P4HB","slug":"p4hb","friendly_slug":"p4hb","state":null,"plan":"p4hb","children":[],"url":null},"Next Generation MyCare":{"id":0,"parent":0,"name":"Next Generation MyCare","slug":"mycare-snp","friendly_slug":"mycare-snp","state":null,"plan":"mycare-snp","children":[],"url":null},"MyCare (2025)":{"id":0,"parent":0,"name":"MyCare (2025)","slug":"mycare","friendly_slug":"mycare","state":null,"plan":"mycare","children":[],"url":null},"CTP":{"id":0,"parent":0,"name":"CTP","slug":"ctp","friendly_slug":"ctp","state":null,"plan":"ctp","children":[],"url":null}}},"site_root":"\/","site_root_url":"https:\/\/www.caresource.com\/","flags":{"KY_MED_MVP":true},"locale":{"languages":{"en":{"id":63,"order":0,"slug":"en","locale":"en-US","name":"English","url":"https:\/\/www.caresource.com\/about-us\/legal\/interoperability-apis\/","flag":"https:\/\/www.caresource.com\/wp-content\/plugins\/polylang-pro\/flags\/us.png","current_lang":true,"no_translation":false,"classes":["lang-item","lang-item-63","lang-item-en","current-lang","lang-item-first"]},"es":{"id":67,"order":0,"slug":"es","locale":"es-US","name":"Espa\u00f1ol","url":"https:\/\/www.caresource.com\/es\/","flag":"https:\/\/www.caresource.com\/wp-content\/plugins\/polylang-pro\/flags\/es.png","current_lang":false,"no_translation":true,"classes":["lang-item","lang-item-67","lang-item-es","no-translation"]}},"default":"en","current":"en"},"notifications":[],"search_sidebar":{"types":{"page":{"label":"Pages","active":false},"cs_document":{"label":"Documents","active":false}},"states":{"1185":{"label":"Arkansas","active":false},"1380":{"label":"North Carolina","active":false},"1381":{"label":"Iowa","active":false},"1624":{"label":"Michigan","active":false},"1772":{"label":"Wisconsin","active":false},"1897":{"label":"Florida","active":false},"1904":{"label":"Nevada","active":false},"2076":{"label":"Massachusetts","active":false},"2128":{"label":"New York","active":false},"11":{"label":"Georgia","active":false},"9":{"label":"Indiana","active":false},"10":{"label":"Kentucky","active":false},"8":{"label":"Ohio","active":false},"13":{"label":"West Virginia","active":false}}},"root_page":"about-us","covid":"","is_newsroom":"","client":{"sliders":{"playPauseEventAdded":false,"a11yEventsAdded":false,"fixedFocusHandler":false}}};var ajax={"url":"https:\/\/www.caresource.com\/wp-admin\/admin-ajax.php"};/*]]>*/</script><script src=https://www.caresource.com/wp-content/cache/minify/cebe8-1797559244195.js></script> <link
+rel=alternate type=application/json+oembed href="https://www.caresource.com/rest/oembed/1.0/embed?url=https%3A%2F%2Fwww.caresource.com%2Fabout-us%2Flegal%2Finteroperability-apis%2F"><link
+rel=alternate type=text/xml+oembed href="https://www.caresource.com/rest/oembed/1.0/embed?url=https%3A%2F%2Fwww.caresource.com%2Fabout-us%2Flegal%2Finteroperability-apis%2F&amp;format=xml"><style>0</style><!--[if lt IE 9]> <script src=https://www.caresource.com/wp-content/themes/the-next-generation/assets/vendor/html5shiv.min.js></script> <script src=https://www.caresource.com/wp-content/themes/the-next-generation/assets/vendor/html5shiv-printshiv.min.js></script> <![endif]--></head><body
+id=interoperability-apis class="page-id-138647 template-2-col" data-root-page=about-us>
+<a
+href=#content-start id=skip-to-main-content class="show-on-focus js-skip-to-main-content">Skip to main content</a><div><header><div
+id=before-header-notification></div><div
+id=support><nav
+aria-label=support><ul
+id=nav-support class="menu support-menu dropdown" data-dropdown-menu><li
+id=menu-item-82594 class=menu-item data-support-nav-root><button
+aria-controls=menu-item-82594-region aria-expanded=false><i
+class="icon fal fa-lock-alt" aria-hidden=true></i>Login</button><ul
+class="sub-menu menu" id=menu-item-82594-region aria-labelledby=menu-item-82594><li
+id=menu-item-82595 class=menu-item><a
+target=_blank rel=noopener href=https://mylife.caresource.com/ ><i
+class="icon fal fa-user" aria-hidden=true></i>Member</a></li>
+<li
+id=menu-item-82596 class=menu-item><a
+target=_blank rel=noopener href=https://providerportal.caresource.com><i
+class="icon fal fa-user-md" aria-hidden=true></i>Provider</a></li>
+<li
+id=menu-item-157206 class=menu-item><a
+target=_blank rel=noopener href=https://www.hap.org/providers><i
+class="icon fal fa-user-md" aria-hidden=true></i>Provider in MI</a></li></ul></li>
+<li
+id=menu-item-123974 class=menu-item><a
+target=_blank rel=noopener href=https://findadoctor.caresource.com/ ><i
+class="icon fal fa-user-md" aria-hidden=true></i>Find A Doctor</a></li>
+<li
+id=menu-item-82859 class=menu-item><a
+href=https://www.caresource.com/members/contact-us/ ><i
+class="icon fal fa-phone-volume" aria-hidden=true></i>Call Nurse</a></li></ul></nav></div><div
+id=nav-container data-sticky-container><nav
+id=navbar class role=navigation aria-label="Main menu" data-sticky data-sticky-on=large data-margin-top=0 data-top-anchor=nav-container:top style=width:100%><div><div
+id=mobile-menu-accordion-modal class=hide-for-large data-cs-off-canvas=nav-main-mobile data-cs-off-canvas-icon="far fa-bars" data-cs-off-canvas-label="Main Menu" data-cs-off-canvas-label-open="Open Menu" data-cs-off-canvas-label-close="Close Menu">
+<button
+class=btn-open data-original-button title=Button aria-label=Button>
+<i
+class="far fa-bars" aria-hidden=true></i>
+</button></div><div
+style=display:none;><div
+id=nav-main-mobile data-cs-nav-items=nav-main></div></div><h1 id="logo">
+<a
+href=https://www.caresource.com/ title="CareSource Logo">
+<img
+id=mobile-logo class=sm-only src=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/cs-secondary-reverse.svg alt="CareSource Logo" width=100% height=100%><img
+id=cs-heart-logo src=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/cs-heart.svg alt="CareSource Heart Logo" width=100% height=100%><img
+id=cs-primary-logo class="full-logo hide-for-small-only" src=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/cs-tertiary-primary.svg alt="CareSource Logo" width=100% height=100%></a></h1><div
+id=mobile-menu-toggles><div
+id=mobile-login-menu-toggle class="mobile-toggle hide-for-large">
+<button
+class=menu-icon-login data-toggle=mobile-login-wrapper aria-label="Other options, (find a doctor, change language, etc.)" title="Other options, (find a doctor, change language, etc.)">
+<i
+class="icon fal fa-lock-alt"></i>
+</button></div><div
+id=mobile-support-menu-toggle class="mobile-toggle hide-for-large">
+<button
+class=menu-icon-login data-toggle=mobile-support-wrapper aria-label="Member or provider login" title="Member or provider login">
+<i
+class="icon far fa-ellipsis-v"></i>
+</button></div></div><div
+id=main-menu class=off-canvas-wrapper><div
+id=menu-wrapper class="menu-wrapper off-canvas in-canvas-for-large position-left" data-content-scroll=false data-off-canvas data-auto-focus=true data-trap-focus=true data-close-on-click=true aria-labelledby=menu-wrapper-heading role=dialog aria-modal=true><h2 id="menu-wrapper-heading" class="show-for-sr">Main Menu</h2><div
+class="state-plan-picker-v2 loader" data-context=header></div><ul
+class="vertical large-horizontal menu vertical nested" id=nav-main><li
+id=menu-item-1786 class="menu-item current-page-ancestor" data-mega-nav-root><a
+href=https://www.caresource.com/plans/ ><span>Plans</span></a><button
+aria-controls=menu-item-1786-region aria-label="Show or hide Plans" aria-expanded=false title="Show or hide Plans"><i
+class="fal fa-angle-down show-for-large"></i></button><ul
+class="menu dropdown-pane vertical" id=menu-item-1786-region role=region aria-labelledby=menu-item-1786><li
+class="mega-menu has-tile"><div><ul
+class="menu nested sub-menu"><li
+id=menu-item-0 class="menu-item current-page-ancestor is-own-parent"><a
+href=https://www.caresource.com/plans/ ><h2><span>Plans</span></h2></a></li>
+<li
+id=menu-item-77918 class="menu-item current-page-ancestor"><a
+href=https://www.caresource.com/plans/ ><h2><span>Plans Overview</span></h2></a><ul
+class="menu nested sub-menu"><li
+id=menu-item-109800 class=menu-item><a
+target=_blank rel=noopener href=https://findadoctor.caresource.com/ ><span>Find A Doctor/Provider</span></a></li>
+<li
+id=menu-item-205488 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/renew-benefits/ ><span>Renew Your  Benefits</span></a></li>
+<li
+id=menu-item-120011 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/covid19/ ><span>COVID-19 Resources</span></a></li>
+<li
+id=menu-item-89449 class=menu-item><a
+href=https://www.caresource.com/members/contact-us/ ><span>Contact Us</span></a></li></ul></li>
+<li
+id=menu-item-108833 class=menu-item><a
+href=https://www.caresource.com/plans/dsnp/ ><h2><span>MA-Dual Special Needs</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/plans/dsnp/ ><span>MA-Dual Special Needs</span></a></li>
+<li
+id=menu-item-108267 class=menu-item><a
+href=https://www.caresource.com/plans/dsnp/benefits-services/ ><span>Benefits &amp; Services</span></a></li>
+<li
+id=menu-item-129572 class=menu-item><a
+href=https://www.caresource.com/plans/dsnp/benefits-services/rewards/ ><span>Rewards</span></a></li>
+<li
+id=menu-item-108266 class=menu-item><a
+href=https://www.caresource.com/plans/dsnp/dental-vision-and-hearing/ ><span>Dental, Vision, and Hearing</span></a></li>
+<li
+id=menu-item-108264 class=menu-item><a
+href=https://www.caresource.com/plans/dsnp/pharmacy/ ><span>Pharmacy Overview</span></a></li>
+<li
+id=menu-item-108265 class=menu-item><a
+target=_blank rel=noopener href=https://www.caresource.com/plans/dsnp/plan-documents/ ><span>Plan Documents</span></a></li></ul></li>
+<li
+id=menu-item-213436 class=menu-item><a
+href=https://www.caresource.com/plans/mycare-snp/ ><h2><span>Next Generation MyCare</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/plans/mycare-snp/ ><span>Next Generation MyCare</span></a></li>
+<li
+id=menu-item-200873 class=menu-item><a
+href=https://www.caresource.com/plans/mycare-snp/benefits-services/ ><span>Benefits &amp; Services</span></a></li>
+<li
+id=menu-item-200877 class=menu-item><a
+href=https://www.caresource.com/plans/mycare-snp/benefits-services/enhanced-benefits/rewards/ ><span>Rewards</span></a></li>
+<li
+id=menu-item-200878 class=menu-item><a
+href=https://www.caresource.com/oh/plans/mycare-snp/benefits-services/pharmacy/ ><span>Pharmacy</span></a></li>
+<li
+id=menu-item-200879 class=menu-item><a
+href=https://www.caresource.com/oh/plans/mycare-snp/plan-documents/ ><span>Plan Documents</span></a></li></ul></li>
+<li
+id=menu-item-200923 class="menu-item current-page-ancestor"><a
+href=https://www.caresource.com/plans/mich/ ><h2><span>MI Coordinated Health</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item current-page-ancestor is-own-parent"><a
+href=https://www.caresource.com/plans/mich/ ><span>MI Coordinated Health</span></a></li>
+<li
+id=menu-item-200927 class="menu-item current-page-ancestor"><a
+href=https://www.caresource.com/plans/mich/benefits-services/ ><span>Benefits &amp; Services</span></a></li>
+<li
+id=menu-item-200928 class=menu-item><a
+href=https://www.caresource.com/plans/mich/benefits-services/additional-services/rewards/ ><span>Rewards</span></a></li>
+<li
+id=menu-item-201079 class=menu-item><a
+href=https://www.caresource.com/plans/mich/benefits-services/pharmacy/ ><span>Pharmacy</span></a></li>
+<li
+id=menu-item-200943 class=menu-item><a
+href=https://www.caresource.com/plans/mich/plan-documents/ ><span>Plan Documents</span></a></li></ul></li>
+<li
+id=menu-item-1853 class=menu-item><a
+href=https://www.caresource.com/plans/medicaid/ ><h2><span>Medicaid</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/plans/medicaid/ ><span>Medicaid</span></a></li>
+<li
+id=menu-item-228085 class=menu-item><a
+href=https://www.caresource.com/members/work-requirements/ ><span>Medicaid Work Requirements</span></a></li>
+<li
+id=menu-item-77940 class=menu-item><a
+href=https://www.caresource.com/plans/medicaid/benefits-services/ ><span>Benefits &amp; Services</span></a></li>
+<li
+id=menu-item-129570 class=menu-item><a
+href=https://www.caresource.com/plans/medicaid/benefits-services/rewards/ ><span>Rewards</span></a></li>
+<li
+id=menu-item-90322 class=menu-item><a
+href=https://www.caresource.com/plans/medicaid/benefits-services/pharmacy/ ><span>Pharmacy</span></a></li>
+<li
+id=menu-item-3228 class=menu-item><a
+target=_blank rel=noopener href=https://www.caresource.com/plans/medicaid/plan-documents/ ><span>Plan Documents</span></a></li></ul></li>
+<li
+id=menu-item-1858 class=menu-item><a
+href=https://www.caresource.com/plans/marketplace/ ><h2><span>Marketplace</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/plans/marketplace/ ><span>Marketplace</span></a></li>
+<li
+id=menu-item-1904 class=menu-item><a
+href=https://www.caresource.com/plans/marketplace/benefits-services/ ><span>Benefits &amp; Services</span></a></li>
+<li
+id=menu-item-136219 class=menu-item><a
+href=https://www.caresource.com/plans/marketplace/benefits-services/rewards/ ><span>Rewards</span></a></li>
+<li
+id=menu-item-90336 class=menu-item><a
+href=https://www.caresource.com/plans/marketplace/benefits-services/pharmacy/ ><span>Pharmacy</span></a></li>
+<li
+id=menu-item-1908 class=menu-item><a
+target=_blank rel=noopener href=https://www.caresource.com/plans/marketplace/plan-documents/ ><span>Plan Documents</span></a></li></ul></li>
+<li
+id=menu-item-87283 class=menu-item><a
+href=https://www.caresource.com/ga/plans/planning-for-healthy-babies/ ><h2><span>Planning for Healthy Babies (GA)</span></h2></a></li>
+<li
+id=menu-item-154858 class=menu-item><a
+href=https://www.caresource.com/plans/pathways/ ><h2><span>Georgia Pathways</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/plans/pathways/ ><span>Georgia Pathways</span></a></li>
+<li
+id=menu-item-229588 class=menu-item><a
+href=https://www.caresource.com/plans/pathways/benefits-services/ ><span>Benefits &amp; Services</span></a></li>
+<li
+id=menu-item-229624 class=menu-item><a
+href=https://www.caresource.com/plans/medicaid/plan-documents/ ><span>Plan Documents</span></a></li></ul></li>
+<li
+id=menu-item-129423 class=menu-item><a
+href=https://www.caresource.com/ar/plans/caresource-passe/ ><h2><span>CareSource PASSE</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/ar/plans/caresource-passe/ ><span>CareSource PASSE</span></a></li>
+<li
+id=menu-item-129424 class=menu-item><a
+href=https://www.caresource.com/ar/plans/caresource-passe/benefits/ ><span>Benefits</span></a></li>
+<li
+id=menu-item-129425 class=menu-item><a
+href=https://www.caresource.com/ar/plans/caresource-passe/benefits/pharmacy/ ><span>Pharmacy</span></a></li>
+<li
+id=menu-item-129426 class=menu-item><a
+href=https://www.caresource.com/ar/plans/caresource-passe/benefits/care-coordination/ ><span>Care Coordination</span></a></li>
+<li
+id=menu-item-129427 class=menu-item><a
+href=https://www.caresource.com/ar/plans/caresource-passe/plan-documents/ ><span>Plan Documents</span></a></li></ul></li>
+<li
+id=menu-item-196227 class=menu-item><a
+href=https://www.caresource.com/plans/tricare-prime-demo/ ><h2><span>TRICARE PRIME<sup>&reg;</sup> Demo</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/plans/tricare-prime-demo/ ><span>TRICARE PRIME<sup>&reg;</sup> Demo</span></a></li>
+<li
+id=menu-item-196350 class=menu-item><a
+href=https://www.caresource.com/plans/tricare-prime-demo/benefits-services/ ><span>Benefits &amp; Services</span></a></li>
+<li
+id=menu-item-203419 class=menu-item><a
+href=https://www.caresource.com/members/contact-us/ ><span>Contact Us</span></a></li>
+<li
+id=menu-item-196276 class=menu-item><a
+href=https://www.caresource.com/plans/tricare-prime-demo/eligibility-and-enrollment/ ><span>Eligibility and Enrollment</span></a></li>
+<li
+id=menu-item-203429 class=menu-item><a
+href=https://www.caresource.com/plans/tricare-prime-demo/plan-documents/ ><span>Plan Documents</span></a></li></ul></li></ul><div
+class="tile basic-tile "><div
+class=mobile-tile>
+<a
+href="https://mylife.caresource.com/login?redirect=https%3A%2F%2Fmylife.caresource.com%2F"><h2>CareSource MyLife</h2>
+<i
+class="fal fa-chevron-right"></i>
+</a></div><div
+class=tile-body><div
+class=tile-copy><h2>CareSource MyLife</h2><p
+style="text-align: center;">Learn about your benefits, view your ID card<br>
+and get support tailored to you. All in one place.</p></div><div
+class=tile-cta><div
+class=tile-single-button><p>
+<a
+href="https://mylife.caresource.com/login?redirect=https%3A%2F%2Fmylife.caresource.com%2F" class=button target=_blank>Sign in</a></p></div>
+<a
+href=https://www.caresource.com/about-us/caresource-mylife/ target=_blank><span
+class=inner-text>Learn More</span></a></div></div></div></div></li></ul></li>
+<li
+id=menu-item-1835 class=menu-item data-mega-nav-root><a
+target=_blank rel=noopener href=https://www.caresource.com/members/ ><span>Members &amp; Beneficiaries</span></a><button
+aria-controls=menu-item-1835-region aria-label="Show or hide Members &amp; Beneficiaries" aria-expanded=false title="Show or hide Members &amp; Beneficiaries"><i
+class="fal fa-angle-down show-for-large"></i></button><ul
+class="menu dropdown-pane vertical" id=menu-item-1835-region role=region aria-labelledby=menu-item-1835><li
+class=mega-menu><div><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+target=_blank rel=noopener href=https://www.caresource.com/members/ ><h2><span>Members &amp; Beneficiaries</span></h2></a></li>
+<li
+id=menu-item-77945 class=menu-item><a
+href=https://www.caresource.com/members/ ><h2><span>Members Overview</span></h2></a><ul
+class="menu nested sub-menu"><li
+id=menu-item-228083 class=menu-item><a
+href=https://www.caresource.com/members/work-requirements/ ><span>Medicaid Work Requirements</span></a></li>
+<li
+id=menu-item-205490 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/renew-benefits/ ><span>Renew Your  Benefits</span></a></li>
+<li
+id=menu-item-93414 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/quick-start-guide/ ><span>Quick Start Guide</span></a></li>
+<li
+id=menu-item-90363 class=menu-item><a
+href=https://www.caresource.com/members/contact-us/ ><span>Contact Us</span></a></li></ul></li>
+<li
+id=menu-item-1874 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/ ><h2><span>Tools &amp; Resources</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/members/tools-resources/ ><span>Tools &amp; Resources</span></a></li>
+<li
+id=menu-item-77965 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/caregiver-resources/ ><span>Caregiver Resources</span></a></li>
+<li
+id=menu-item-228676 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/data-sharing/ ><span>Data Sharing</span></a></li>
+<li
+id=menu-item-77947 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/find-my-prescriptions/ ><span>Find My Prescriptions</span></a></li>
+<li
+id=menu-item-93412 class=menu-item><a
+target=_blank rel=noopener href=https://findadoctor.caresource.com/?><span>Find A Doctor</span></a></li>
+<li
+id=menu-item-184512 class=menu-item><a
+href=https://www.caresource.com/providers/tools-resources/health-partner-policies/ ><span>Coverage Criteria</span></a></li>
+<li
+id=menu-item-96729 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/forms/ ><span>Forms</span></a></li>
+<li
+id=menu-item-77963 class=menu-item><a
+target=_blank rel=noopener href=https://www.caresource.com/members/tools-resources/fraud-waste-abuse/ ><span>Fraud, Waste &amp; Abuse</span></a></li>
+<li
+id=menu-item-88165 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/life-services/ ><span>CareSource Life Services<sup>&reg;</sup></span></a></li>
+<li
+id=menu-item-126622 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/caresource-re-entry-program/ ><span>CareSource Re-Entry Program<sup>TM</sup></span></a></li>
+<li
+id=menu-item-77960 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/grievance-appeal/ ><span>Submit Grievance or Appeal</span></a></li>
+<li
+id=menu-item-93191 class=menu-item><a
+href=https://www.caresource.com/members/tools-resources/where-to-get-care/ ><span>Where To Get Care</span></a></li></ul></li>
+<li
+id=menu-item-197879 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-mylife/ ><h2><span>CareSource MyLife</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/about-us/caresource-mylife/ ><span>CareSource MyLife</span></a></li>
+<li
+id=menu-item-197885 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-mylife/ ><span>About</span></a></li>
+<li
+id=menu-item-197883 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-mylife/caresource-mylife-faqs/ ><span>FAQ</span></a></li>
+<li
+id=menu-item-197888 class=menu-item><a
+href=https://mylife.caresource.com/plan><span>Change My Provider</span></a></li>
+<li
+id=menu-item-197891 class=menu-item><a
+href=https://mylife.caresource.com/assess><span>Health Assessment &amp; Screening</span></a></li>
+<li
+id=menu-item-197890 class=menu-item><a
+href=https://mylife.caresource.com/plan/payments><span>Make A Payment</span></a></li>
+<li
+id=menu-item-197886 class=menu-item><a
+href=https://mylife.caresource.com/plan><span>View or Request ID Card</span></a></li></ul></li>
+<li
+id=menu-item-1875 class=menu-item><a
+href=https://www.caresource.com/members/education/ ><h2><span>Education</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/members/education/ ><span>Education</span></a></li>
+<li
+id=menu-item-160041 class=menu-item><a
+href=https://www.caresource.com/members/education/faqs/ ><span>FAQs</span></a></li>
+<li
+id=menu-item-105436 class=menu-item><a
+href=https://www.caresource.com/members/education/kids-health/ ><span>Kids Health<sup>TM</sup></span></a></li>
+<li
+id=menu-item-77992 class=menu-item><a
+href=https://www.caresource.com/members/education/myhealth/ ><span>MyHealth<sup>TM</sup></span></a></li>
+<li
+id=menu-item-77996 class=menu-item><a
+href=https://www.caresource.com/members/education/newsletters/ ><span>Newsletters</span></a></li></ul></li></ul></div></li></ul></li>
+<li
+id=menu-item-1836 class=menu-item data-mega-nav-root><a
+href=https://www.caresource.com/providers/ ><span>Providers</span></a><button
+aria-controls=menu-item-1836-region aria-label="Show or hide Providers" aria-expanded=false title="Show or hide Providers"><i
+class="fal fa-angle-down show-for-large"></i></button><ul
+class="menu dropdown-pane vertical" id=menu-item-1836-region role=region aria-labelledby=menu-item-1836><li
+class="mega-menu has-tile"><div><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/providers/ ><h2><span>Providers</span></h2></a></li>
+<li
+id=menu-item-78022 class=menu-item><a
+href=https://www.caresource.com/providers/ ><h2><span>Provider Overview</span></h2></a><ul
+class="menu nested sub-menu"><li
+id=menu-item-109799 class=menu-item><a
+target=_blank rel=noopener href=https://findadoctor.caresource.com/ ><span>Find A Doctor/Provider</span></a></li>
+<li
+id=menu-item-117140 class=menu-item><a
+href=https://www.caresource.com/providers/tools-resources/covid-19-provider-resource-center/ ><span>COVID-19 Provider Resources</span></a></li>
+<li
+id=menu-item-84224 class=menu-item><a
+href=https://www.caresource.com/providers/contact-us/ ><span>Contact Us</span></a></li></ul></li>
+<li
+id=menu-item-1876 class=menu-item><a
+href=https://www.caresource.com/providers/tools-resources/ ><h2><span>Tools &amp; Resources</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/providers/tools-resources/ ><span>Tools &amp; Resources</span></a></li>
+<li
+id=menu-item-78029 class=menu-item><a
+href=https://www.caresource.com/providers/tools-resources/drug-formulary/ ><span>Drug Formulary</span></a></li>
+<li
+id=menu-item-78034 class=menu-item><a
+href=https://www.caresource.com/providers/tools-resources/forms/ ><span>Forms</span></a></li>
+<li
+id=menu-item-125349 class=menu-item><a
+href=https://procedurelookup.caresource.com/ ><span>Procedure Code Lookup Tool</span></a></li>
+<li
+id=menu-item-78044 class=menu-item><a
+href=https://www.caresource.com/providers/tools-resources/provider-manual/ ><span>Provider Manual</span></a></li>
+<li
+id=menu-item-78037 class=menu-item><a
+href=https://www.caresource.com/providers/tools-resources/health-partner-policies/ ><span>Provider Policies</span></a></li>
+<li
+id=menu-item-78045 class=menu-item><a
+href=https://www.caresource.com/providers/tools-resources/quick-reference-materials/ ><span>Quick Reference Materials</span></a></li>
+<li
+id=menu-item-78046 class=menu-item><a
+href=https://www.caresource.com/providers/tools-resources/request-patient-services/ ><span>Request Patient Services</span></a></li>
+<li
+id=menu-item-78047 class=menu-item><a
+href=https://www.caresource.com/providers/tools-resources/updates-announcements/ ><span>Updates &amp; Announcements</span></a></li></ul></li>
+<li
+id=menu-item-1839 class=menu-item><a
+href=https://www.caresource.com/providers/provider-portal/ ><h2><span>Provider Resources</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/providers/provider-portal/ ><span>Provider Resources</span></a></li>
+<li
+id=menu-item-78023 class=menu-item><a
+href=https://www.caresource.com/providers/provider-portal/check-eligibility/ ><span>Check Eligibility</span></a></li>
+<li
+id=menu-item-78024 class=menu-item><a
+href=https://www.caresource.com/providers/provider-portal/claims/ ><span>Claims</span></a></li>
+<li
+id=menu-item-78050 class=menu-item><a
+href=https://www.caresource.com/providers/provider-portal/appeals/ ><span>Provider Disputes or Appeals</span></a></li>
+<li
+id=menu-item-78048 class=menu-item><a
+href=https://www.caresource.com/providers/provider-portal/provider-grievance/ ><span>Provider Grievances</span></a></li></ul></li>
+<li
+id=menu-item-105385 class=menu-item><a
+href=https://www.caresource.com/providers/education/ ><h2><span>Education</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/providers/education/ ><span>Education</span></a></li>
+<li
+id=menu-item-105391 class=menu-item><a
+href=https://www.caresource.com/providers/education/patient-care/behavioral-health/ ><span>Behavioral Health</span></a></li>
+<li
+id=menu-item-105721 class=menu-item><a
+href=https://www.caresource.com/providers/education/patient-care/care-management-disease-management/ ><span>Care &amp; Disease Management</span></a></li>
+<li
+id=menu-item-105392 class=menu-item><a
+href=https://www.caresource.com/providers/education/become-caresource-provider/ ><span>Become a Participating Provider</span></a></li>
+<li
+id=menu-item-105393 class=menu-item><a
+href=https://www.caresource.com/providers/education/patient-care/dental/ ><span>Dental</span></a></li>
+<li
+id=menu-item-116851 class=menu-item><a
+href=https://www.caresource.com/providers/education/patient-care/vision/ ><span>Vision</span></a></li>
+<li
+id=menu-item-126840 class=menu-item><a
+href=https://www.caresource.com/providers/education/patient-care/laboratory/ ><span>Laboratory</span></a></li>
+<li
+id=menu-item-105398 class=menu-item><a
+href=https://www.caresource.com/providers/education/fraud-waste-abuse/ ><span>Fraud, Waste &amp; Abuse</span></a></li>
+<li
+id=menu-item-105400 class=menu-item><a
+href=https://www.caresource.com/providers/education/patient-care/ ><span>Patient Care</span></a></li>
+<li
+id=menu-item-105407 class=menu-item><a
+href=https://www.caresource.com/providers/education/patient-care/pharmacy/ ><span>Pharmacy</span></a></li>
+<li
+id=menu-item-105413 class=menu-item><a
+href=https://www.caresource.com/providers/education/quality-improvement/ ><span>Quality Management</span></a></li>
+<li
+id=menu-item-111531 class=menu-item><a
+href=https://www.caresource.com/providers/education/training-events/ ><span>Training &amp; Events</span></a></li>
+<li
+id=menu-item-162188 class=menu-item><a
+href=https://www.caresource.com/providers/education/health-equity/ ><span>Health and Social Partnerships</span></a></li></ul></li></ul><div
+class="tile basic-tile "><div
+class=mobile-tile>
+<a
+href=https://providerportal.caresource.com/GL/SelectPlan.aspx><h2>Access Your<br>Provider Portal<br>Account</h2>
+<i
+class="fal fa-chevron-right"></i>
+</a></div><div
+class=tile-body><div
+class=tile-copy><h2>Access Your<br>Provider Portal<br>Account</h2><p
+style="text-align: center;">Find clinical tools and information<br>
+about working with CareSource.</p></div><div
+class=tile-cta><div
+class=tile-single-button><p>
+<a
+href=https://providerportal.caresource.com/GL/SelectPlan.aspx class=button target=_blank>Provider Portal Login</a></p></div>
+<a
+href=https://www.caresource.com/providers/education/become-caresource-provider/ ><span
+class=inner-text>NOT A PROVIDER?</span><br><span
+class=inner-text>Become A CareSource Provider!</span></a></div></div></div></div></li></ul></li>
+<li
+id=menu-item-107003 class=menu-item data-mega-nav-root><a
+href=https://www.caresource.com/producers/ ><span>Producers</span></a><button
+aria-controls=menu-item-107003-region aria-label="Show or hide Producers" aria-expanded=false title="Show or hide Producers"><i
+class="fal fa-angle-down show-for-large"></i></button><ul
+class="menu dropdown-pane vertical" id=menu-item-107003-region role=region aria-labelledby=menu-item-107003><li
+class="mega-menu has-tile"><div><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/producers/ ><h2><span>Producers</span></h2></a></li>
+<li
+id=menu-item-107014 class=menu-item><a
+href=https://www.caresource.com/producers/ ><h2><span>Producers Overview</span></h2></a><ul
+class="menu nested sub-menu"><li
+id=menu-item-107004 class=menu-item><a
+href=https://www.caresource.com/producers/tools-resources/ ><span>Broker Tools &amp; Resources</span></a></li>
+<li
+id=menu-item-116970 class=menu-item><a
+href=https://www.caresource.com/producers/training/ ><span>Broker Training</span></a></li>
+<li
+id=menu-item-202172 class=menu-item><a
+href=https://www.caresource.com/producers/tools-resources/marketing-materials/ ><span>Marketing Materials</span></a></li></ul></li>
+<li
+id=menu-item-152420 class=menu-item><a
+href=https://www.caresource.com/navigator-overview/ ><h2><span>Navigator Overview</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/navigator-overview/ ><span>Navigator Overview</span></a></li>
+<li
+id=menu-item-152419 class=menu-item><a
+href=https://www.caresource.com/producers/navigator-tools-resources/ ><span>Navigator Tools &amp; Resources</span></a></li>
+<li
+id=menu-item-152421 class=menu-item><a
+href=https://www.caresource.com/producers/navigator-assister-training/ ><span>Navigator / Assister Training</span></a></li></ul></li>
+<li
+id=menu-item-107005 class=menu-item><a
+href=https://www.caresource.com/producers/plans-services/ ><h2><span>Plans &amp; Services</span></h2></a></li>
+<li
+id=menu-item-107007 class=menu-item><a
+href=https://www.caresource.com/producers/broker-service-department/ ><h2><span>Broker Service Department</span></h2></a></li>
+<li
+id=menu-item-107006 class=menu-item><a
+href=https://www.caresource.com/producers/get-contracted/ ><h2><span>Get Contracted</span></h2></a></li></ul><div
+class="tile basic-tile "><div
+class=mobile-tile>
+<a
+href=https://www.caresource.com/producers/get-contracted/ ><h2>Grow Your Business</h2>
+<i
+class="fal fa-chevron-right"></i>
+</a></div><div
+class=tile-body><div
+class=tile-copy><h2>Grow Your Business</h2><p
+style="text-align: center;">Not already Contracted to Sell for CareSource? <br>
+Join us and watch your business grow.</p><p
+style="text-align: center;">Get Contracted by following the link below.</p></div><div
+class=tile-cta><div
+class=tile-single-button><p>
+<a
+href=https://www.caresource.com/producers/get-contracted/ class=button>Get Contracted</a></p></div></div></div></div></div></li></ul></li>
+<li
+id=menu-item-105377 class=menu-item data-mega-nav-root><a
+href=https://www.caresource.com/about-us/ ><span>About Us</span></a><button
+aria-controls=menu-item-105377-region aria-label="Show or hide About Us" aria-expanded=false title="Show or hide About Us"><i
+class="fal fa-angle-down show-for-large"></i></button><ul
+class="menu dropdown-pane vertical" id=menu-item-105377-region role=region aria-labelledby=menu-item-105377><li
+class=mega-menu><div><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/about-us/ ><h2><span>About Us</span></h2></a></li>
+<li
+id=menu-item-105378 class=menu-item><a
+href=https://www.caresource.com/about-us/ ><h2><span>About Us Overview</span></h2></a><ul
+class="menu nested sub-menu"><li
+id=menu-item-105423 class=menu-item><a
+href=https://www.caresource.com/about-us/accreditations/ ><span>Accreditations</span></a></li>
+<li
+id=menu-item-189599 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-board-of-directors/ ><span>CareSource Board of Directors</span></a></li>
+<li
+id=menu-item-183505 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-family-of-companies/ ><span>CareSource Family of Companies</span></a></li>
+<li
+id=menu-item-105419 class=menu-item><a
+href=https://www.caresource.com/about-us/contact-us/ ><span>Contact Us</span></a></li>
+<li
+id=menu-item-184270 class=menu-item><a
+href=https://www.caresource.com/about-us/executive-leadership/ ><span>Executive Leadership</span></a></li>
+<li
+id=menu-item-154151 class=menu-item><a
+href=https://www.caresource.com/about-us/multi-factor-authentication/ ><span>Multi-Factor Authentication</span></a></li></ul></li>
+<li
+id=menu-item-176569 class=menu-item><a
+href=https://careers.caresource.com/ ><h2><span>Careers</span></h2></a></li>
+<li
+id=menu-item-173212 class=menu-item><a
+href=https://www.caresource.com/tricare-prime-demo/ ><h2><span>CareSource Military &amp; Veterans</span></h2></a></li>
+<li
+id=menu-item-105381 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-foundation/ ><h2><span>CareSource Foundation</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/about-us/caresource-foundation/ ><span>CareSource Foundation</span></a></li>
+<li
+id=menu-item-122169 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-foundation/foundation-mission-vision/ ><span>Mission &amp; Vision</span></a></li>
+<li
+id=menu-item-122170 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-foundation/program-areas/ ><span>Priorities</span></a></li>
+<li
+id=menu-item-230269 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-foundation/advancing-care-transformation-rfp/ ><span>Advancing Care Transformation RFP</span></a></li>
+<li
+id=menu-item-230270 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-foundation/hearts-for-hope-gala/ ><span>Hearts for Hope Gala</span></a></li>
+<li
+id=menu-item-192170 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-foundation/caresource-grant-challenge/ ><span>CareSource Grant Challenge</span></a></li>
+<li
+id=menu-item-105425 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-foundation/how-to-apply/ ><span>Our Grantmaking Approach</span></a></li>
+<li
+id=menu-item-105426 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-foundation/foundation-faqs/ ><span>CareSource Foundation FAQs</span></a></li></ul></li>
+<li
+id=menu-item-105383 class=menu-item><a
+href=https://www.caresource.com/about-us/legal/ ><h2><span>Legal</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+href=https://www.caresource.com/about-us/legal/ ><span>Legal</span></a></li>
+<li
+id=menu-item-176693 class=menu-item><a
+href=https://www.caresource.com/about-us/legal/terms-and-conditions/ ><span>Terms and Conditions</span></a></li>
+<li
+id=menu-item-176694 class=menu-item><a
+href=https://www.caresource.com/about-us/legal/social-media-and-community-terms-of-use/ ><span>Social Media Terms of Use</span></a></li>
+<li
+id=menu-item-176695 class=menu-item><a
+href=https://www.caresource.com/about-us/legal/non-discrimination-notice/ ><span>Non&ndash;Discrimination Notice | Language Assistance</span></a></li>
+<li
+id=menu-item-176696 class=menu-item><a
+href=https://www.caresource.com/about-us/legal/hipaa-privacy-practices/ ><span>HIPAA Privacy Practices</span></a></li>
+<li
+id=menu-item-176697 class=menu-item><a
+href=https://www.caresource.com/about-us/legal/corporate-compliance/ ><span>Corporate Compliance</span></a></li></ul></li>
+<li
+id=menu-item-114384 class=menu-item><a
+href=https://www.caresource.com/newsroom/ ><h2><span>Newsroom</span></h2></a></li>
+<li
+id=menu-item-217550 class=menu-item><a
+href=https://www.caresource.com/about-us/caresource-invitationals/ ><h2><span>CareSource Invitationals</span></h2></a></li>
+<li
+id=menu-item-217459 class=menu-item><a
+target=_blank rel=noopener href=https://careers.caresource.com/workplace-culture/workplace-culture><h2><span>Workplace Culture</span></h2></a><ul
+class="menu nested sub-menu"><li
+class="menu-item is-own-parent"><a
+target=_blank rel=noopener href=https://careers.caresource.com/workplace-culture/workplace-culture><span>Workplace Culture</span></a></li>
+<li
+id=menu-item-188080 class=menu-item><a
+href=https://careers.caresource.com/workplace-culture/workplace-culture><span>Our Commitment</span></a></li>
+<li
+id=menu-item-176700 class=menu-item><a
+target=_blank rel=noopener href=https://careers.caresource.com/workplace-culture/workplace-culture-strategies><span>Strategies</span></a></li>
+<li
+id=menu-item-176701 class=menu-item><a
+target=_blank rel=noopener href=https://careers.caresource.com/workplace-culture/where-we-stand><span>Where We Stand</span></a></li>
+<li
+id=menu-item-176702 class=menu-item><a
+target=_blank rel=noopener href=https://careers.caresource.com/workplace-culture/disability-awareness-and-education><span>Disability Awareness &amp; Education</span></a></li>
+<li
+id=menu-item-176703 class=menu-item><a
+target=_blank rel=noopener href=https://careers.caresource.com/workplace-culture/employee-resource-groups><span>Employee Resource Groups</span></a></li>
+<li
+id=menu-item-176704 class=menu-item><a
+target=_blank rel=noopener href=https://careers.caresource.com/workplace-culture/spotlights><span>Employee Spotlights</span></a></li></ul></li></ul></div></li></ul></li></ul><button
+class=close-button aria-label="Close menu" type=button data-close>
+<span
+aria-hidden=true>&times;</span>
+</button></div><div
+data-off-canvas-content></div></div><div
+id=mobile-support-wrapper class="menu-wrapper off-canvas in-canvas-for-small position-right hide-for-large" data-content-scroll=false data-off-canvas data-auto-focus=false data-trap-focus=true><ul
+class="vertical small-horizontal menu" id=nav-mobile-support><li
+id=menu-item-108174 class=menu-item><a
+href=https://mylife.caresource.com/ ><i
+class="icon fal fa-user" aria-hidden=true></i>Member Login</a></li>
+<li
+id=menu-item-108175 class=menu-item><a
+href=https://providerportal.caresource.com><i
+class="icon fal fa-user" aria-hidden=true></i>Provider Login</a></li>
+<li
+id=menu-item-108176 class=menu-item><a
+href=https://findadoctor.caresource.com/ ><i
+class="icon fal fa-user-md" aria-hidden=true></i>Find A Doctor</a></li>
+<li
+id=menu-item-190464 class=menu-item><a
+href=https://www.caresource.com/members/contact-us/ ><i
+class="icon fal fa-phone-volume" aria-hidden=true></i>Call Nurse</a></li>
+<li
+id=menu-item-108171-es class="lang-item lang-item-67 lang-item-es no-translation lang-item-first menu-item"><a
+href=https://www.caresource.com/es/ hreflang=es-US lang=es-US><img
+src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAFnSURBVHjaYvzPgAD/UNlYEUAAmuTYAAAQhAEYqF/zFbe50RZ1cMmS9TLi0pJLRjZohAMTGFUN9HdnHgEE1sDw//+Tp0ClINW/f0NIKPoFJH/9//ULyGaUlQXaABBALAx/Gf4zAt31F4i+ffj3/cN/XrFfzOx//v///f//LzACM/79ZmD8/e8TA0AAMYHdDVT958vXP38nMDB0s3x94/Tj5y+YahhiAKLfQKUAAcQEdtJfoDHMF2L+vPzDmFXLelf551tGFOOhev4A/QgQQExgHwAd8IdFT/Wz6j+GhlpmXSOW/2z///8Eq/sJ18Dw/zdQA0AAMQExxJjjdy9x2/76EfLz4MXdP/i+wsyGkkA3Aw3984cBIIAYfzIwMKel/bt3jwEaLNAwgZIQxp/fDH/+MqqovL14ESCAWICeZvr9h0FSEhSgwBgAygFDEMT+wwAhgQgc4kAEVAwQQIxfUSMSTxxDAECAAQAJWke8v4u1tAAAAABJRU5ErkJggg==" title=Espa&ntilde;ol alt=Espa&ntilde;ol width=16 height=11><span
+style=margin-left:0.3em;>Espa&ntilde;ol</span></a></li></ul></div><div
+id=mobile-login-wrapper class="menu-wrapper off-canvas in-canvas-for-small position-right hide-for-large" data-content-scroll=false data-off-canvas data-auto-focus=false data-trap-focus=true><div
+id=nav-mobile-login class="vertical small-horizontal menu"><ul><li
+id=menu-item-225169><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-81004><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-252><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2500><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-228864><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2503><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2511><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2523><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2517><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-116906><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-685><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-79653><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-153452><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-479><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-87679><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-80651><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-86764><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-192167><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-213574><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-192763><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-188719><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-188787><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-228093><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-183200><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-1007><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-134548><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-81008><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-116574><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-153196><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-206029><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-593><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2617><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2379><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-583><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-272><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-313><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-280><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2068><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-206812><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-228840><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-79136><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-87857><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-1465><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-1669><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-150036><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-148669><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-150186><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2484><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-106882><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2049><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-162180><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-136088><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-228856><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-159440><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-82216><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-82396><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-82222><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-82219><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-81000><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-92953><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-193040><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-82229><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-82234><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-82237><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-189268><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-205162><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-96366><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-268><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2577><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-543><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-106884><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-223865><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2508><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-198599><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-1614><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-157158><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-86752><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-152413><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-152430><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-152399><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-1143><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-106886><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-80985><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-138905><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2296><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-86346><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2061><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2065><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2535><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2040><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-153419><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2305><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-266><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-599><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-108262><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2520><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-238><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-957><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-970><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2284><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-122151><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2550><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2547><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2497><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-311><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-158651><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2095><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2102><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2387><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-93425><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-274><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2514><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2526><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-104174><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-484><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-156402><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-226747><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2058><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-156339><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-284><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-152417><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-80965><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-127532><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-222038><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-297><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-106878><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-116951><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2007><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-228834><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-195305><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-223997><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-222239><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2559><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2532><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2311><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-137765><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-81012><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-172454><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-229370><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-185164><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-201893><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-119012><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-196344><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-152655><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-196920><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-198727><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-196186><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-146690><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-129651><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-134508><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-192828><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-129037><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-152411><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-174658><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-134861><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-215690><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-202872><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-146815><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-176630><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-79154><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-79146><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-1731><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-89439><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2408><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-228097><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-167300><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-96713><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-596><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-153086><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-180122><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-170846><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-169551><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-169><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-180132><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-225905><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-215820><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-120062><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-2076><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-79731><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-116550><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-228666><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-1611><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-125020><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-120060><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-567><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-87755><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-937><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-309><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-222300><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-125130><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-93088><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-119019><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-174><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-119018><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-125095><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-123940><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-128503><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-128482><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-161><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-601><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-119017><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-163><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-165><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li>
+<li
+id=menu-item-183223><a><span
+style="position:absolute; left:-99999px; top:0; width:1px; height:1px; overflow:hidden;">Navigate</span></a></li></ul></div></div><div
+id=search-form-btn class=show-for-large>
+<button
+id=toggle-search class="search-submit-icon " type=button title=Search data-toggle=search-area aria-label=Search>
+<i
+id=search-icon class="icon fal fa-search"></i>
+</button></div></div><div
+id=nav-search-container><div
+id=search-container class=fullWidth><form
+id=search-form action=https://www.caresource.com/ role=search method=get><div
+id=search-area class="fullWidth hide-for-medium-down hide" data-toggler=.hide><div
+id=search-wrap class=with-search-icon>
+<input
+id=search-input type=search name=s value placeholder="What are you looking for today?" aria-label="Searching For" required><label
+for=search-input class=screen-reader>Searching For</label>
+<button
+class=search-submit type=submit title=Button aria-label=Button>
+<i
+class=icon></i>
+</button></div></div></form><script>cs.react.loadSearch(false);</script><noscript><p>JavaScript is disabled or unavailable.</p></noscript></div></div></nav></div></header><div
+id=sticky-gutter data-sticky-container><div
+id=gutter data-sticky data-sticky-on=large data-top-anchor=nav-container:top style=width:100%;><div><nav
+id=breadcrumb-nav aria-label=breadcrumbs role=navigation><ul
+id=breadcrumb class="hide-sm breadcrumb dropdown menu" data-options=clickOpen:true data-dropdown-menu><li
+class=home><span
+property=itemListElement typeof=ListItem><a
+property=item typeof=WebPage title="Go to CareSource." href=https://www.caresource.com/ class=home><span
+property=name><span>CareSource</span></span></a><meta
+property="position" content="1"></span></li>
+<li
+class="post post-page"><span
+property=itemListElement typeof=ListItem><a
+property=item typeof=WebPage title="Go to About Us: The CareSource Difference." href=https://www.caresource.com/about-us/ class="post post-page"><span
+property=name><span>About Us: The CareSource Difference</span></span></a><meta
+property="position" content="2"></span></li>
+<li
+class="post post-page"><span
+property=itemListElement typeof=ListItem><a
+property=item typeof=WebPage title="Go to Legal." href=https://www.caresource.com/about-us/legal/ class="post post-page"><span
+property=name><span>Legal</span></span></a><meta
+property="position" content="3"></span></li>
+<li
+class="post post-page current-item"><span
+property=itemListElement typeof=ListItem><span
+property=name class="post post-page current-item"><span>CareSource Interoperability Overview</span></span><meta
+property="url" content="https://www.caresource.com/about-us/legal/interoperability-apis/"><meta
+property="position" content="4"></span></li></ul></nav><div
+id=state-plan-pills> <script>cs.react.loadPickerPills();</script><noscript><p>JavaScript is disabled or unavailable.</p></noscript></div></div></div></div><div
+id=before-hero-notification></div><div
+id=after-hero-notification></div><div
+id=after-gutter></div><div
+id=main role=main><div><nav
+id=sidebar aria-label=sidebar><div
+class=sticky-container data-sticky-on=medium><h2 class="nav-header"><a
+class href=https://www.caresource.com/about-us/legal/ ><span
+class=inner-text>Legal Overview</span></a></h2><div
+id=nav-side-v2 class=hide-sm data-cs-accordion-wrapper><script type=application/json>[{"id":"nav-side-v2-about-us-230153","header":"<a href=\"https:\/\/www.caresource.com\/about-us\/legal\/interoperability-apis\/\" aria-current=\"true\"><span class=\"inner-text\">CareSource Interoperability Overview<\/span><\/a>","open":true,"classes":"item-current"}]</script><noscript><p>JavaScript is disabled or unavailable.</p></noscript><ul
+class=cs-accordion><li
+class="item item-current"><h2 class="item-header-wrapper"><div
+class=item-header><div
+class=item-header-text>
+<a
+href=https://www.caresource.com/about-us/legal/interoperability-apis/ aria-current=true><span
+class=inner-text>CareSource Interoperability Overview</span></a></div></div></h2><div
+class=item-content-wrapper></div>
+</li></ul></div></div></nav><div
+id=content-start aria-hidden=true data-no-modify-tabindex></div><article
+id=mainbar><div
+id=mainbar-notification></div> <script>cs.react.loadNotifications();</script><noscript><p>JavaScript is disabled or unavailable.</p></noscript><h1>CareSource Interoperability Overview</h1><div
+class="state-plan-picker-v2 loader" data-context=content data-plan-list-id=picker-main-content></div><div><p>CareSource&rsquo;s Interoperability APIs are developer-friendly, FHIR-based APIs that allow third-party applications and vendors to connect their systems to CareSource patient and provider information.</p><p>These Interoperability APIs enable CareSource members to consent to the sharing of their data with a third-party application of their choice. Additionally, these APIs allow third-party application owners to access publicly available data in provider and pharmacy directories.</p><p>CareSource&rsquo;s&nbsp;APIs support the technology and functionality below:</p><ul><li>Developers can register their member-facing applications</li>
+<li>Members can provide consent to an application for access to their data within the specified scope</li>
+<li><span
+data-ogsc="rgb(0, 0, 0)">The </span><span
+data-ogsc="rgb(113, 36, 130)"><a
+id=OWAd6f56110-db19-2680-4056-e05276f45be6 class=OWAAutoLink title=https://www.hl7.org/fhir/ href=https://www.hl7.org/fhir/ target=_blank rel="noopener noreferrer" data-ogsc="rgb(113, 36, 130)" data-outlook-id=bbe234b6-7de1-46d7-b8b8-5bdcb68ed774>HL7 FHIR (Fast Healthcare Interoperability Resource)</a></span><span
+data-ogsc="rgb(0, 0, 0)">&nbsp;standard is used for patient and publicly available provider data</span></li>
+<li>Smart on FHIR is utilized for authorization flows related to member authorization</li></ul><h2>What is interoperability?</h2><p>Healthcare interoperability is the ability for authorized patients, providers, payers, and third-party applications to securely exchange health information electronically using standardized APIs and data formats.&nbsp;</p><p>CMS interoperability regulations require health plans to make specific health information available through standards-based APIs, primarily using FHIR&reg; (Fast Healthcare Interoperability Resources). These requirements are intended to:&nbsp;</p><ul><li>Improve member access to health information&nbsp;</li>
+<li>Reduce administrative burden&nbsp;</li>
+<li>Improve care coordination&nbsp;</li>
+<li>Support payer-to-payer data exchange&nbsp;</li>
+<li>Increase transparency in the prior authorization process&nbsp;</li>
+<li>Enable automated healthcare workflows through industry-standard APIs and implementation guides&nbsp;</li></ul><h2>Who is the page for?</h2><p>This page is designed for provider organizations and their technical representatives who are responsible for implementing integrations with CareSource interoperability APIs. Typical users include IT administrators, EHR vendors, interoperability teams, application developers, and implementation partners. The resources provided here will help organizations understand API capabilities, review technical requirements, complete onboarding activities, prepare for testing, and obtain production access. Technical users should use this page as their primary source for implementation guidance and onboarding information.&nbsp;</p><ul><li>For member-focused or provider education materials, please refer to the dedicated Member and Provider Data Sharing pages.&nbsp;</li>
+<li>Member Data Sharing page &ndash; <em>Coming soon&nbsp;</em></li>
+<li>Provider Data Sharing page &ndash; <em>Coming soon</em></li></ul><h2>Applicable CMS guidelines&nbsp;</h2><p><strong>CMS-9115-F<br>Overview</strong>: CMS-9115-F requires health plans to provide secure, standards-based access to healthcare data through FHIR&reg; APIs. These requirements support member-authorized access to health information and public access to provider directory data. CareSource supports compliance through interoperable APIs, technical documentation, implementation resources, and integration guidance.</p><p><strong>What changed:</strong> Introduced the Patient Access API and Provider Directory API to enable member-authorized access to health information and public access to provider directory data.</p><p><strong>CMS-0057-F</strong></p><p><strong>Overview:</strong> CMS-0057-F expands healthcare interoperability requirements by enabling standards-based data exchange between payers and providers through FHIR&reg; APIs. These requirements support provider access to patient information, payer-to-payer data exchange, and electronic prior authorization workflows. CareSource supports compliance through APIs, technical documentation, implementation resources, and integration guidance.</p><p><strong>What changed:</strong> Introduced the Provider Access API, Payer-to-Payer API, and Prior Authorization APIs to support provider access to patient information, payer-to-payer data exchange, and electronic prior authorization workflows.</p><p><em>See the &ldquo;Available APIs &rdquo; section for more information on the supported APIs supported by CareSource.</em>&nbsp;&nbsp;</p><p><strong><em>Note</em></strong><em>: All API documentation gathered below is publicly accessible without required registration or authentication</em>&nbsp;</p><div
+data-cs-accordion-wrapper> <script type=application/json>[{"header":"<h3>Authorization \/ Authentication:<\/h3>\n","content":"<div class=\"content-block\"><p>To use the CareSource interoperability APIs, a developer must register their application or portal by emailing the Interoperability group at <span data-ogsc=\"rgb(17, 24, 39)\"><u><a id=\"OWAc0a386d5-a03b-9dac-2a91-02dc3cb3a110\" class=\"OWAAutoLink\" title=\"mailto:interoperability@caresource.com\" href=\"mailto:interoperability@caresource.com\" data-ogsc=\"rgb(17, 24, 39)\" data-outlook-id=\"ea367525-6abd-43db-834c-20c37eefbc39\">interoperability@caresource.com<\/a><\/u><\/span>. During this process, you will be required to complete a questionnaire regarding the purpose of your application and provide business details.<\/p>\n<p>Provider organizations and implementation partners should review the Provider Onboarding Guide. This resource provides technical onboarding requirements, supported authentication methods, security expectations, and\u00a0implementation prerequisites. The guide is intended for technical teams responsible for planning, implementing, and supporting API integrations.\u00a0<\/p>\n<p>Once registered, the application point of contact will be provided with a client ID and a client secret. The client secret should only be used in situations where it can be kept confidential, such as in communications between your server and the CareSource interoperability APIs.<\/p>\n<p class=\"p1\">CareSource supports non-authenticated public directory endpoints. Please reference <a href=\"https:\/\/orchestrateserver.caresource.careevolution.com\/docs\/fhir\/provider-directory\" target=\"_blank\" rel=\"noopener\">https:\/\/orchestrateserver.caresource.careevolution.com\/docs\/fhir\/provider-directory<\/a> for details.<\/p>\n<\/div>"},{"header":"<h3>Available APIs<\/h3>\n","content":"<div class=\"content-block\"><div style=\"overflow-x: auto; -webkit-overflow-scrolling: touch;\">\n<table style=\"border-collapse: collapse; width: 100%; min-width: 600px;\">\n<thead>\n<tr>\n<th style=\"width: 140px; padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">API Name<\/th>\n<th style=\"width: 134px; padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Mandate<\/th>\n<th style=\"width: 174px; padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Business Purpose<\/th>\n<th style=\"width: 259px; padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Resources<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Patient Access API<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">CMS-9115-F<br \/>\nCMS-0057 (Enhancements)<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Member-authorized access to claims, encounters, clinical data, formulary data, and provider information.<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/orchestrateserver.caresource.careevolution.com\/docs\/fhir\/r4\" target=\"_blank\" rel=\"noopener noreferrer\">Open API Specification<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/build.fhir.org\/ig\/HL7\/davinci-epdx\/\" target=\"_blank\" rel=\"noopener noreferrer\">Implementation Guide<\/a><\/td>\n<\/tr>\n<tr>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Provider Directory API<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">CMS-9115-F<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Public access to provider directory information.<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/orchestrateserver.caresource.careevolution.com\/docs\/fhir\/provider-directory\" target=\"_blank\" rel=\"noopener noreferrer\">Open API Specification<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/build.fhir.org\/ig\/HL7\/davinci-pdex-plan-net\/\" target=\"_blank\" rel=\"noopener noreferrer\">Implementation Guide<\/a><\/td>\n<\/tr>\n<tr>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Provider Access API<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">CMS-0057-F<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Provider access to patient information required under CMS-0057.<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">\u00b7 Open API Specification &#8211; Coming soon<br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/hl7.org\/fhir\/us\/davinci-pdex\/\" target=\"_blank\" rel=\"noopener noreferrer\">Implementation guide<\/a><br \/>\n\u00b7 Onboarding Guide \u2013 Coming Soon<\/td>\n<\/tr>\n<tr>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Payer-to-Payer API<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">CMS-0057-F<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Exchange of member information between payers.<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">\u00b7 Open API Specification \u2013 Coming soon<br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/hl7.org\/fhir\/us\/davinci-pdex\/\" target=\"_blank\" rel=\"noopener noreferrer\">Implementation Guide<\/a><br \/>\n\u00b7 Onboarding Guide \u2013 Coming Soon<\/td>\n<\/tr>\n<tr>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Prior Authorization API<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">CMS-0057-F<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Submission and retrieval of prior authorization requests and status information.<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">\u00b7 Open API Specification \u2013 Coming soon<br \/>\n\u00b7 API documentation<br \/>\n\u00a0\u00a0o <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/hl7.org\/fhir\/us\/davinci-crd\/STU2.1\/\" target=\"_blank\" rel=\"noopener noreferrer\">CRD (2.1.0)<\/a><br \/>\n\u00a0\u00a0o <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/hl7.org\/fhir\/us\/davinci-dtr\/STU2.1\/\" target=\"_blank\" rel=\"noopener noreferrer\">DTR (2.1.0)<\/a><br \/>\n\u00a0\u00a0o <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/hl7.org\/fhir\/us\/davinci-pas\/STU2.1\/\" target=\"_blank\" rel=\"noopener noreferrer\">PAS (2.1.0)<\/a><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<\/div>"},{"header":"<h3>Production Access:<\/h3>\n","content":"<div class=\"content-block\"><p>Production application requests for Patient Access APIs will require review from our security and compliance team prior to approving access. Our security and compliance team will reach out with any questions during this review process.<\/p>\n<ul>\n<li><strong><em>Production Access Milestones<\/em><\/strong>\n<ul>\n<li><em>Application registration completed<\/em><\/li>\n<li><em>Security review completed<\/em><\/li>\n<li><em>Required agreements executed<\/em><\/li>\n<li><em>Share client credentials<\/em><\/li>\n<li><em>Testing completed<\/em><\/li>\n<\/ul>\n<\/li>\n<\/ul>\n<h2>Technical Documentation &amp; Resources<\/h2>\n<div style=\"overflow-x: auto; -webkit-overflow-scrolling: touch;\">\n<table style=\"border-collapse: collapse; width: 100%; min-width: 600px;\">\n<thead>\n<tr>\n<th style=\"width: 25%; padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">OpenAPI Specifications<\/th>\n<th style=\"width: 75%; padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\"><!-- Header for second col can be left empty or add title if needed --><\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">OpenAPI Specifications<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/orchestrateserver.caresource.careevolution.com\/docs\/fhir\/r4\" target=\"_blank\" rel=\"noopener noreferrer\">Patient Access<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/orchestrateserver.caresource.careevolution.com\/docs\/fhir\/provider-directory\" target=\"_blank\" rel=\"noopener noreferrer\">Provider Directory<\/a><br \/>\n\u00b7 Provider Access \u2013 Coming Soon<br \/>\n\u00b7 Payer-to-Payer \u2013 Coming Soon<br \/>\n\u00b7 Prior Authorization \u2013 Coming Soon<\/td>\n<\/tr>\n<tr>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Implementation Guides<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"http:\/\/hl7.org\/fhir\/us\/core\/history.html\" target=\"_blank\" rel=\"noopener noreferrer\">US Core<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"http:\/\/hl7.org\/fhir\/us\/carin-bb\/history.html\" target=\"_blank\" rel=\"noopener noreferrer\">CARIN Blue Button<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"http:\/\/hl7.org\/fhir\/us\/davinci-pdex-plan-net\/STU1\/\" target=\"_blank\" rel=\"noopener noreferrer\">Provider Directory PDex<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/www.cms.gov\/Regulations-and-Guidance\/Guidance\/Interoperability\/index#FHIR_API\" target=\"_blank\" rel=\"noopener noreferrer\">PDex Drug Formulary<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"http:\/\/hl7.org\/fhir\/us\/davinci-pdex-plan-net\/STU1\/\" target=\"_blank\" rel=\"noopener noreferrer\">Da Vinci Prior Authorization Support Guides<\/a><\/td>\n<\/tr>\n<tr>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">Additional Resources<\/td>\n<td style=\"padding: 8px 12px; border: 1px solid #ccc; text-align: left; vertical-align: top;\">\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/www.cms.gov\/priorities\/key-initiatives\/burden-reduction\/interoperability\/cms-interoperability\" target=\"_blank\" rel=\"noopener noreferrer\">CMS Interoperability Page<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/www.cms.gov\/initiatives\/burden-reduction\/overview\/interoperability\/implementation-guides-standards\/standards-igs-index-resources\" target=\"_blank\" rel=\"noopener noreferrer\">CMS Standards and IGs Index and Resources<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/confluence.hl7.org\/display\/DVP\/Da+Vinci+Implementer+Support\" target=\"_blank\" rel=\"noopener noreferrer\">Da Vinci Implementation Guide Implementer Support Resources<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/hl7.org\/fhir\/us\/\" target=\"_blank\" rel=\"noopener noreferrer\">HL7 Implementation Guides<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"https:\/\/www.healthit.gov\/isp\/united-states-core-data-interoperability-uscdi#uscdi-v3\" target=\"_blank\" rel=\"noopener noreferrer\">United States Core Data for Interoperability (USCDI V3)<\/a><br \/>\n\u00b7 <a style=\"color: #007bff; text-decoration: none;\" href=\"http:\/\/hl7.org\/fhir\/smart-app-launch\/2.0.0\/\" target=\"_blank\" rel=\"noopener noreferrer\">HL7 SMART Application Launch Framework IG (Release 2.0.0)<\/a><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<\/div>"},{"header":"<h3>FAQ:<\/h3>\n","content":"<div class=\"content-block\"><p><!-- Responsive container for first table --><\/p>\n<div style=\"text-align: left; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 2em;\">\n<table style=\"text-align: left; border-collapse: collapse; width: 100%; min-width: 600px;\">\n<thead>\n<tr>\n<th style=\"text-align: left; width: 20%; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Question<\/th>\n<th style=\"text-align: left; width: 80%; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Answer<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">What APIs does CareSource support?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">\n<p>CareSource supports the Patient Access API, Provider Directory API, Provider Access API, Payer-to-Payer API, and Prior Authorization API.<\/p>\n<p>Additional details, implementation resources, and onboarding information are available within the corresponding API sections on this website.<\/p>\n<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">Who can access the APIs?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">Access requirements vary by API.<br \/>\nThe Patient Access API supports member-authorized access to health information.<br \/>\nThe Provider Directory API provides public access to provider directory information.<br \/>\nThe Provider Access, Payer-to-Payer, and Prior Authorization APIs support authorized healthcare organizations and integration partners.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">Which CMS requirements are supported?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">CareSource supports interoperability capabilities associated with CMS-9115-F, CMS-4208-F2, and CMS-0057-F.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">What APIs require onboarding versus public access?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">\n<p style=\"text-align: left;\">The Provider Directory API provides public access to provider directory information and does not require onboarding.<\/p>\n<p style=\"text-align: left;\">The Provider Access API, Payer-to-Payer API, and Prior Authorization APIs support authorized healthcare organizations and integration partners and require onboarding.<\/p>\n<p style=\"text-align: left;\">Patient Access API access is member-authorized and subject to applicable authorization requirements.<\/p>\n<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">Access Revocation &amp; Consent<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">A member may revoke access to your application via their member portal using base level information sharing consent (opt in or opt out). When you encounter an invalid token indicating a member has revoked access, you should make a reasonable attempt to handle that case making it easy for the member to understand what is happening with their data.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h2 style=\"text-align: left;\"><strong>Onboarding<\/strong><\/h2>\n<p style=\"text-align: left;\"><!-- Responsive container for onboarding table --><\/p>\n<div style=\"text-align: left; overflow-x: auto; margin-bottom: 2em;\">\n<table style=\"text-align: left; border-collapse: collapse; width: 100%; min-width: 600px;\">\n<thead>\n<tr>\n<th style=\"text-align: left; width: 115px; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Question<\/th>\n<th style=\"text-align: left; width: 603px; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Answer<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">Who should participate in the onboarding process?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top;\">The onboarding guide is intended for provider organizations and implementation partners. Typical participants may include IT administrators, EHR vendors, interoperability teams, application developers, and other technical representatives responsible for planning, implementing, and supporting integrations.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">Do I need an EHR vendor to integrate with CareSource APIs?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">No. Organizations may implement integrations directly or work through an EHR vendor, implementation partner, or interoperability platform. Technical resources capable of supporting the required authentication and integration standards should participate in onboarding.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">How do I register?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">Begin by contacting the Interoperability Team at <a style=\"text-align: left; color: #007bff; text-decoration: none;\" href=\"mailto:interoperability@caresource.com\" target=\"_blank\" rel=\"noopener noreferrer\">interoperability@caresource.com<\/a>. Organizations may be required to complete onboarding activities before access is granted.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">What information is required before onboarding can begin?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">Organizations should contact the Interoperability Team and complete any required onboarding activities.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">How long does onboarding take?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">This is dependent on completion of the required onboarding activities pertaining to connectivity and authentication.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">How do I obtain credentials?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">Client credentials are provided after onboarding and review activities have been completed.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h2 style=\"text-align: left;\"><strong>Technical<\/strong><\/h2>\n<p style=\"text-align: left;\"><!-- Responsive container for technical table --><\/p>\n<div style=\"text-align: left; overflow-x: auto; margin-bottom: 2em;\">\n<table style=\"text-align: left; border-collapse: collapse; width: 100%; min-width: 600px;\">\n<thead>\n<tr>\n<th style=\"text-align: left; width: 190px; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Question<\/th>\n<th style=\"text-align: left; width: 433px; padding: 8px 12px; border: 1px solid #cccccc; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Answer<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">What technical prerequisites must my organization support before onboarding?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">Organizations should be capable of supporting SMART on FHIR Backend Services authentication, OAuth 2.0 authorization flows, JSON Web Tokens (JWT), public\/private key cryptography, hosting a publicly accessible JWKS endpoint, generating and managing signing certificates, creating JWT bearer assertions, making HTTPS REST API calls, and processing FHIR\u00ae R4 resources.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">Which FHIR version is supported?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">FHIR\u00ae R4 standards are required for organizations integrating with CareSource interoperability services.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">What authentication method is used?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">CareSource interoperability services utilize SMART on FHIR Backend Services, OAuth 2.0, JSON Web Tokens (JWT), and public\/private key cryptography.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">What authentication standards are required?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">CareSource interoperability services utilize SMART on FHIR Backend Services, OAuth 2.0, JSON Web Tokens (JWT), and public\/private key cryptography. Organizations must also support client registration and secure token management practices.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">What implementation guides are supported?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">For reference: implementation guides include US Core, CARIN Blue Button, PDex, PDex Drug Formulary, and Da Vinci Prior Authorization Support Guides.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">Where can I find the OpenAPI specifications and implementation guides?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">OpenAPI specifications, implementation guides, onboarding requirements, endpoint information, and supporting documentation are available within the applicable API sections of this website. Refer to the Technical Documentation &amp; Resources section and the Available APIs section for links to API-specific documentation.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<h2 style=\"text-align: left;\"><strong>Operations<\/strong><\/h2>\n<div style=\"text-align: left; overflow-x: auto; -webkit-overflow-scrolling: touch;\">\n<table style=\"text-align: left; border-collapse: collapse; width: 100%; min-width: 600px;\">\n<thead>\n<tr>\n<th style=\"text-align: left; width: 102px; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Question<\/th>\n<th style=\"text-align: left; width: 616px; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top; background-color: #f2f2f2; font-weight: bold;\">Answer<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">How do I report an issue?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">Contact the Interoperability Team at <a style=\"text-align: left; color: #007bff; text-decoration: none;\" href=\"mailto:interoperability@caresource.com\" target=\"_blank\" rel=\"noopener noreferrer\">interoperability@caresource.com<\/a>.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">How do I request production access?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">Follow the onboarding process and contact <a style=\"text-align: left; color: #007bff; text-decoration: none;\" href=\"mailto:interoperability@caresource.com\" target=\"_blank\" rel=\"noopener noreferrer\">interoperability@caresource.com<\/a> for production access requests. Production onboarding may require completion of registration, testing, security review, and other approval activities.<\/td>\n<\/tr>\n<tr>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">How do I contact support?<\/td>\n<td style=\"text-align: left; padding: 8px 12px; border: 1px solid #ccc; vertical-align: top;\">Contact the Interoperability Team at <a style=\"text-align: left; color: #007bff; text-decoration: none;\" href=\"mailto:interoperability@caresource.com\" target=\"_blank\" rel=\"noopener noreferrer\">interoperability@caresource.com<\/a> for onboarding assistance, technical questions, production access inquiries, and general interoperability support.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n<\/div>"},{"header":"<h3>Contact us:<\/h3>\n","content":"<div class=\"content-block\"><ul>\n<li>To inquire about access to the APIs listed above as part of the Interoperability and Patient Access final rule (CMS-9115-F) or Interoperability and Prior Authorization Final Rule (CMS-0057-F) ) or Interoperability and Prior Authorization Final Rule (CMS-0057-F) from the Centers for Medicare &amp; Medicaid Services, please send an email with your contact information to <a href=\"mailto:interoperability@caresource.com\">interoperability@caresource.com<\/a> for questions regarding connectivity, API onboarding, and production access.<\/li>\n<\/ul>\n<\/div>"}]</script><noscript><p>JavaScript is disabled or unavailable.</p></noscript></div></div><p></p></article></div></div><footer><div> <script id=tptn_tracker-js-extra>var ajax_tptn_tracker={"ajax_url":"https:\/\/www.caresource.com\/","top_ten_id":"138647","top_ten_blog_id":"1","activate_counter":"11","top_ten_debug":"0","tptn_rnd":"126812106"};</script><noscript><p>JavaScript is disabled or unavailable.</p></noscript><script>function w3tc_load_js(u){var d=document,p=d.getElementsByTagName('HEAD')[0],c=d.createElement('script');c.src=u;p.appendChild(c);}</script><script>w3tc_load_js('https://www.caresource.com/wp-content/cache/minify/4843c-1797559244195.js');</script> <script>(function(){var expirationDate=new Date();expirationDate.setTime(expirationDate.getTime()+31536000*1000);document.cookie="pll_language=en; expires="+expirationDate.toUTCString()+"; path=/";}());</script><noscript><p>JavaScript is disabled or unavailable.</p></noscript><div
+id=footer-disclaimer></div><div
+id=footer-support>
+<img
+class=logo src=https://www.caresource.com/wp-content/themes/the-next-generation/assets/images/cs-tertiary-primary.svg alt="CareSource Logo" width=100% height=100%><div><nav
+aria-label="Careers and information"><ul
+id=nav-footer class="menu footer-menu"><li
+data-accordion-item id=menu-item-176687 class=menu-item><a
+href=https://careers.caresource.com/ ><span
+class=inner-text>Careers</span></a></li>
+<li
+data-accordion-item id=menu-item-176689 class=menu-item><a
+href=https://www.caresource.com/about-us/legal/hipaa-privacy-practices/ ><span
+class=inner-text>HIPAA Privacy Practices</span></a></li>
+<li
+data-accordion-item id=menu-item-230262 class=menu-item><a
+href=https://www.caresource.com/about-us/legal/interoperability-apis/ ><span
+class=inner-text>Interoperability</span></a></li>
+<li
+data-accordion-item id=menu-item-176690 class=menu-item><a
+href=https://www.caresource.com/about-us/legal/non-discrimination-notice/ ><span
+class=inner-text>Non&ndash;Discrimination Notice | Language Assistance</span></a></li>
+<li
+data-accordion-item id=menu-item-176688 class=menu-item><a
+href=https://www.caresource.com/about-us/legal/terms-and-conditions/ ><span
+class=inner-text>Terms and Conditions</span></a></li>
+<li
+data-accordion-item id=menu-item-205106 class=menu-item><a
+target=_blank rel=noopener href=https://tricare.mil/Plans/Eligibility/DEERS><span
+class=inner-text>DEERS</span></a></li>
+<li
+data-accordion-item id=menu-item-205107 class=menu-item><a
+target=_blank rel=noopener href=https://www.tricare.mil/Plans/HealthPlans/TRICARE-Prime-Demo><span
+class=inner-text>TRICARE.mil</span></a></li></ul></nav><nav
+aria-label="Social media"><ul
+id=menu-social-networks class="nav-social menu horizontal"><li
+id=menu-item-87286 class=menu-item><a
+target=_blank rel=noopener href=http://www.facebook.com/caresource><span
+class=screen-reader-text>Find us on Facebook</span><i
+class="fab fa-facebook-f" aria-hidden=true></i>&nbsp;</a></li>
+<li
+id=menu-item-87289 class=menu-item><a
+target=_blank rel=noopener href=http://www.linkedin.com/company/caresource-management-group><span
+class=screen-reader-text>Follow us on LinkedIn</span><i
+class="fab fa-linkedin-in" aria-hidden=true></i>&nbsp;</a></li>
+<li
+id=menu-item-87296 class=menu-item><a
+target=_blank rel=noopener href=http://instagram.com/caresource><span
+class=screen-reader-text>Follow us on Instagram</span><i
+class="fab fa-instagram" aria-hidden=true></i>&nbsp;</a></li>
+<li
+id=menu-item-87299 class=menu-item><a
+target=_blank rel=noopener href=https://www.twitter.com/caresource><span
+class=screen-reader-text>Follow us on Twitter</span><i
+class="fab fa-twitter" aria-hidden=true></i>&nbsp;</a></li>
+<li
+id=menu-item-87310 class=menu-item><a
+target=_blank rel=noopener href=http://www.youtube.com/user/ourhealthcaresource><span
+class=screen-reader-text>Subscribe on YouTube</span><i
+class="fab fa-youtube" aria-hidden=true></i>&nbsp;</a></li></ul></nav><ul
+class="menu mobile-system"><li>
+<a
+href=https://www.caresource.com/system-details/ >
+System Details </a>
+</li></ul></div></div></div></footer></div><div
+id=copyright><div><p>&copy; Copyright CareSource 2026. All rights reserved.</p>
+<a
+href=https://www.caresource.com/system-details/ class=md-up><span>System Details</span></a></div></div><div
+style=display:none data-render-ok></div></body></html>

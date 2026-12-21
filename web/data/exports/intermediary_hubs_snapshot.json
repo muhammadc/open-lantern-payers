@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T11:44:35Z",
+  "generated_at_utc": "2026-12-21T13:04:08Z",
   "hubs": [
     {
       "hub_id": "availity",
@@ -9,15 +9,15 @@
       "production_gateway_url": "https://api.availity.com",
       "qa_gateway_url": "https://qua.api.availity.com",
       "production_ip_status": "To be determined",
-      "companion_guide_version": "12.08.2026.1",
+      "companion_guide_version": "12.16.2026.1",
       "companion_guide_url": "https://essentials.availity.com/availity/help-open/oxy_ex-1/onb-implementation-docs/implementation_docs/prior_authorization_connectivity_hub/overview/c_overview.html",
       "env_urls_page": "https://essentials.availity.com/availity/help-open/oxy_ex-1/onb-implementation-docs/implementation_docs/prior_authorization_connectivity_hub/References%20and%20Resources/c_environment_urls.html",
       "payer_list_url": "https://www.availity.com/cms-0057-f-payer-list/",
       "as_of_label": "November 1st, 2026",
       "go_live_banner": "Expected rolling go-lives throughout H1 2027. A confirmed January 1, 2027 live payer list will be provided as that date approaches.",
-      "scraped_at_utc": "2026-12-14T11:44:34Z",
-      "payer_list_sha256": "e7f8fe616e430872f1b3f14c0c0904541a1f41d1adf43e5dc631bacf5b96359c",
-      "env_urls_sha256": "4817692600f316e17b0fa1c7eba7514ec005e42a7f49a32a58eac2400000d782",
+      "scraped_at_utc": "2026-12-21T13:04:07Z",
+      "payer_list_sha256": "135f2daebeba2a06b1438202042c38b7b84281d45a0775db91cb2832ca307621",
+      "env_urls_sha256": "b4e9e8706577b2402f07edec97150162f10948623a9ba581afa71fb1a0f24776",
       "environments": [
         {
           "environment": "Non-Production environment",
@@ -218,24 +218,57 @@
       "hub_name": "OnyxOS / Safhir Registration Portal (Onyx Technology)",
       "hub_type": "Multi-Payer & State Medicaid FHIR API Platform",
       "visibility_posture": "Open Public Data-Providers Roster (OAuth 2.0 / JWKS Onboarding)",
-      "scraped_at_utc": "2026-12-14T11:44:35Z",
+      "scraped_at_utc": "2026-12-21T13:04:08Z",
       "payer_list_url": "https://developer.safhir.io/portal/data-providers/list",
       "portal_url": "https://developer.safhir.io/portal/",
       "docs_url": "https://docs.safhir.io/safhir_api_documentation.html",
       "production_gateway_url": "https://developer.safhir.io/portal/",
       "go_live_banner": "Live production active organizations listed on OnyxOS / Safhir (TEST/STG/Sandbox and inactive rows excluded). Requires OAuth 2.0 / JWKS app registration and per-payer approval.",
-      "payer_list_sha256": "574102a49f158e2e50467d34d5080421bf122424c1cf2f60f8b9c9997db60644",
+      "payer_list_sha256": "b96d33625828a19a5e3415bab916834dc172c29c0ae32eaf015c3006fd662c1f",
       "summary": {
         "total_listed_payers": 61,
-        "prior_auth_count": 29,
-        "um_vendor_count": 29,
-        "provider_access_count": 42,
-        "payer_to_payer_count": 48,
+        "prior_auth_count": 32,
+        "um_vendor_count": 32,
+        "provider_access_count": 44,
+        "payer_to_payer_count": 49,
         "matched_deep_audited_payers": 17,
-        "matched_deep_audited_epa": 8,
+        "matched_deep_audited_epa": 10,
         "matched_medicaid_ffs_epa": 19
       },
       "payers": [
+        {
+          "raw_payer_name": "ALTERWOOD",
+          "matched_payer_id": null,
+          "matched_display_name": null,
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": false,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Blue Cross Blue Shield Alabama",
+          "matched_payer_id": "bcbs-al",
+          "matched_display_name": "Blue Cross and Blue Shield of Alabama",
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
+        {
+          "raw_payer_name": "Blue Cross Blue Shield of Michigan",
+          "matched_payer_id": "bcbs-mi",
+          "matched_display_name": "Blue Cross Blue Shield of Michigan",
+          "matched_org_id": null,
+          "prior_auth": true,
+          "um_vendor": true,
+          "provider_access": true,
+          "payer_to_payer": true,
+          "patient_access": true
+        },
         {
           "raw_payer_name": "BlueKC",
           "matched_payer_id": "blue-kc",
@@ -556,17 +589,6 @@
           "patient_access": false
         },
         {
-          "raw_payer_name": "ALTERWOOD",
-          "matched_payer_id": null,
-          "matched_display_name": null,
-          "matched_org_id": null,
-          "prior_auth": false,
-          "um_vendor": false,
-          "provider_access": false,
-          "payer_to_payer": false,
-          "patient_access": true
-        },
-        {
           "raw_payer_name": "American Health Plan",
           "matched_payer_id": null,
           "matched_display_name": null,
@@ -587,28 +609,6 @@
           "provider_access": true,
           "payer_to_payer": true,
           "patient_access": false
-        },
-        {
-          "raw_payer_name": "Blue Cross Blue Shield Alabama",
-          "matched_payer_id": "bcbs-al",
-          "matched_display_name": "Blue Cross and Blue Shield of Alabama",
-          "matched_org_id": null,
-          "prior_auth": false,
-          "um_vendor": false,
-          "provider_access": true,
-          "payer_to_payer": true,
-          "patient_access": true
-        },
-        {
-          "raw_payer_name": "Blue Cross Blue Shield of Michigan",
-          "matched_payer_id": "bcbs-mi",
-          "matched_display_name": "Blue Cross Blue Shield of Michigan",
-          "matched_org_id": null,
-          "prior_auth": false,
-          "um_vendor": false,
-          "provider_access": true,
-          "payer_to_payer": true,
-          "patient_access": true
         },
         {
           "raw_payer_name": "Blue Cross Idaho",
@@ -749,7 +749,7 @@
           "matched_org_id": null,
           "prior_auth": false,
           "um_vendor": false,
-          "provider_access": false,
+          "provider_access": true,
           "payer_to_payer": true,
           "patient_access": true
         },
@@ -760,7 +760,7 @@
           "matched_org_id": null,
           "prior_auth": false,
           "um_vendor": false,
-          "provider_access": false,
+          "provider_access": true,
           "payer_to_payer": true,
           "patient_access": true
         },

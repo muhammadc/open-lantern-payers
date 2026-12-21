@@ -1,19 +1,2026 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T01:00:31Z",
-  "source_portal_report_utc": "2026-12-19T05:10:27Z",
+  "generated_at_utc": "2026-12-21T13:09:01Z",
+  "source_portal_report_utc": "2026-12-21T13:09:00Z",
   "epa_disclosures_audit_date_utc": "2026-12-20T00:00:00Z",
   "summary": {
-    "total_candidates": 14,
-    "needs_review_count": 0,
-    "uncovered_candidate_count": 0,
-    "partial_gap_count": 0,
-    "already_covered_count": 14,
-    "pdf_candidate_count": 1,
-    "off_domain_candidate_count": 3,
-    "technical_spec_count": 0
+    "total_candidates": 80,
+    "needs_review_count": 38,
+    "uncovered_candidate_count": 33,
+    "partial_gap_count": 5,
+    "already_covered_count": 42,
+    "pdf_candidate_count": 22,
+    "off_domain_candidate_count": 19,
+    "technical_spec_count": 44
   },
   "candidates": [
+    {
+      "payer_id": "bcbs-az",
+      "display_name": "Blue Cross Blue Shield of Arizona (AZ Blue)",
+      "candidate_url": "https://www.azblue.com/interoperability",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "77ff921abb69c75591b939969ce1e19a0a7b183a7426132174c599f7e6377a3b",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://azblue.innovaccer.com/fhir/"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "https://azblue.innovaccer.com/fhir/"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.azblue.com/interoperability",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "bcbs-la",
+      "display_name": "Louisiana Blue (BCBS LA)",
+      "candidate_url": "https://www.lablue.com/footer/third-party-apps",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "c5ba5fd9948e7cca26ec1a5e587112a13db6285598dc266bf01fe0a2575ef47e",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://epicproxy.et1288.epichosted.com/FHIRProxy/api/FHIR/R4"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "https://epicproxy.et1288.epichosted.com/FHIRProxy/api/FHIR/R4"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.lablue.com/footer/third-party-apps",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "bcbs-mi",
+      "display_name": "Blue Cross Blue Shield of Michigan",
+      "candidate_url": "https://www.bcbsm.com/important-information/privacy-practices/patient-access/",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "9308accf53d64fe3a2493181c49e17bca09a497bf2a116fa37c949a349ba710f",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://api.interopstation.com/bcbsm/fhir/Endpoint",
+        "https://api.interopstation.com/bcbsm/fhir/HealthcareService",
+        "https://api.interopstation.com/bcbsm/fhir/InsurancePlan",
+        "https://api.interopstation.com/bcbsm/fhir/Location",
+        "https://api.interopstation.com/bcbsm/fhir/OrganizationAffiliation",
+        "https://api.interopstation.com/bcbsm/fhir/Organization",
+        "https://api.interopstation.com/bcbsm/fhir/PractitionerRole",
+        "https://api.interopstation.com/bcbsm/fhir/Practitioner",
+        "https://api.interopstation.com/bcbsm/fhir/List",
+        "https://api.interopstation.com/bcbsm/fhir/MedicationKnowledge"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "https://api.interopstation.com/bcbsm/fhir/Endpoint"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://developer.bcbsm.com/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "bcbs-mn",
+      "display_name": "Blue Cross and Blue Shield of Minnesota",
+      "candidate_url": "https://fhir-developer.bluecrossmn.com/patient-access",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "0eb4791e086cc14262ce9a95e70c4a1e8c08bbef6ff7d3a64aa1781875e3c60f",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://preview-api.bluecrossmn.com/fhir/metadata",
+        "https://api.bluecrossmn.com/fhir/metadata",
+        "https://preview-api.bluecrossmn.com/fhir/",
+        "https://api.bluecrossmn.com/fhir/"
+      ],
+      "extracted_urls": [
+        "https://fhir-developer.bluecrossmn.com/",
+        "https://fhir-developer.bluecrossmn.com/oidc/user/login/bcbsmn_okta",
+        "https://bluecrossmn3.okta.com/signin/register",
+        "http://hl7.org/fhir/us/carin-bb/",
+        "http://hl7.org/fhir/us/davinci-pdex/",
+        "http://hl7.org/fhir/us/core/",
+        "http://hl7.org/fhir/us/davinci-drug-formulary/STU1.0.1/",
+        "https://bluecrossmn.com/interop-drugformulary-api-ig",
+        "https://preview-api.bluecrossmn.com/fhir/metadata",
+        "https://api.bluecrossmn.com/fhir/metadata",
+        "https://fhir-developer.bluecrossmn.com/smart-on-fhir",
+        "https://bluecrossmn.com",
+        "https://blog.bluecrossmn.com",
+        "https://twitter.com/bluecrossmn",
+        "https://www.facebook.com/bluecrossmn"
+      ],
+      "snippets": [
+        "rmulary-api-ig https://preview-api.bluecrossmn.com/fhir/metadata https://api.bluecrossmn.com/fhir/metadata https://fhir-developer.bluecrossmn.com/smart-on",
+        "https://preview-api.bluecrossmn.com/fhir/metadata"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.bluecrossmn.com/interoperability",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url'])."
+    },
+    {
+      "payer_id": "bcbs-mn",
+      "display_name": "Blue Cross and Blue Shield of Minnesota",
+      "candidate_url": "https://fhir-developer.bluecrossmn.com/provider-directory",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "71c78174ff03bcfc5d05b1fe6f8bca5642e41f24138bf118e26d10634ce0b336",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://preview-api.bluecrossmn.com/fhir/provider/metadata",
+        "https://api.bluecrossmn.com/fhir/provider/metadata",
+        "https://preview-api.bluecrossmn.com/fhir/provider",
+        "https://api.bluecrossmn.com/fhir/provider"
+      ],
+      "extracted_urls": [
+        "https://fhir-developer.bluecrossmn.com/",
+        "https://fhir-developer.bluecrossmn.com/oidc/user/login/bcbsmn_okta",
+        "https://bluecrossmn3.okta.com/signin/register",
+        "https://hl7.org/fhir/us/davinci-pdex-plan-net/",
+        "https://preview-api.bluecrossmn.com/fhir/provider/metadata",
+        "https://api.bluecrossmn.com/fhir/provider/metadata",
+        "https://bluecrossmn.com",
+        "https://blog.bluecrossmn.com",
+        "https://twitter.com/bluecrossmn",
+        "https://www.facebook.com/bluecrossmn",
+        "https://www.linkedin.com/company/blue-cross-blue-shield-of-minnesota",
+        "https://www.youtube.com/BlueCrossofMN"
+      ],
+      "snippets": [
+        "pdex-plan-net/ https://preview-api.bluecrossmn.com/fhir/provider/metadata https://api.bluecrossmn.com/fhir/provider/metadata https://bluecrossmn.com https://blog.b",
+        "https://preview-api.bluecrossmn.com/fhir/provider/metadata"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.bluecrossmn.com/interoperability",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url'])."
+    },
+    {
+      "payer_id": "bcbs-mn",
+      "display_name": "Blue Cross and Blue Shield of Minnesota",
+      "candidate_url": "https://fhir-developer.bluecrossmn.com/smart-on-fhir",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "8011dda580a708ec36ea64c1597de8c9bf3fb410b92b0a4fb70511f6a3786172",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url",
+        "smart-configuration"
+      ],
+      "fhir_base_urls": [
+        "https://preview-api.bluecrossmn.com/fhir/.well-known/smart-configuration",
+        "https://api.bluecrossmn.com/fhir/.well-known/smart-configuration",
+        "https://xxxx.bluecrossmn.com/fhir/authorize?response_type=code&client_id=YOUR_CLIENT_ID&scope=launch/patient%20patient/*.read%20offline_access%20fhirUser%20openid&redirect_uri=http://YOUR_HOST:3000/redirect/callback&aud=https://api-xxxx.bluecrossmn.com/fhir&state=dev&nonce=d1bgsv478gr",
+        "https://xxxx.bluecrossmn.com/fhir/token",
+        "https://xxxx.bluecrossmn.com/fhir/Patient"
+      ],
+      "extracted_urls": [
+        "https://fhir-developer.bluecrossmn.com/",
+        "https://fhir-developer.bluecrossmn.com/oidc/user/login/bcbsmn_okta",
+        "https://bluecrossmn3.okta.com/signin/register",
+        "http://www.hl7.org/fhir/smart-app-launch/",
+        "http://www.hl7.org/fhir/smart-app-launch/scopes-and-launch-context/index.html",
+        "https://oauth.net/2/",
+        "https://openid.net/specs/openid-connect-core-1_0.html",
+        "https://preview-api.bluecrossmn.com/fhir/.well-known/smart-configuration",
+        "https://api.bluecrossmn.com/fhir/.well-known/smart-configuration",
+        "https://bluecrossmn.com",
+        "https://blog.bluecrossmn.com",
+        "https://twitter.com/bluecrossmn",
+        "https://www.facebook.com/bluecrossmn",
+        "https://www.linkedin.com/company/blue-cross-blue-shield-of-minnesota",
+        "https://www.youtube.com/BlueCrossofMN"
+      ],
+      "snippets": [
+        "e authorization code (and your client secret) to ask for an access token (JWT). Once you have the access token you will include it on all FHIR requests made on behalf of th",
+        "enID Connect Core 1.0 BCBS MN Pre-Prod Well-Known/smart-configuration BCBS MN Prod Well-Known/smart-configuration General Blue Cross and Blue Shield of Minneso",
+        "https://preview-api.bluecrossmn.com/fhir/.well-known/smart-configuration"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.bluecrossmn.com/interoperability",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url', 'smart-configuration'])."
+    },
+    {
+      "payer_id": "bcbs-sc",
+      "display_name": "BlueCross BlueShield of South Carolina",
+      "candidate_url": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/provider-directory-api.html",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "fa1569c217f2d67164311fc4f6f6c2c68ae06c9b07ba64f3dfbbb0bb521d91cc",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://api.bcbssc.com/interoperability/provider-directory/metadata"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "https://api.bcbssc.com/interoperability/provider-directory/metadata"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/provider-directory-api.html",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "bcbs-tn",
+      "display_name": "BlueCross BlueShield of Tennessee",
+      "candidate_url": "https://www.bcbst.com/developer-resources",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "0a017b81f1bc854610d7575cc6d1c6acd8f674ed6d16031105b23c57df8a39a8",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url",
+        "fhir_vendors",
+        "hub:1uphealth",
+        "hub:availity"
+      ],
+      "fhir_base_urls": [
+        "https://docs.1up.health/help-center/Content/en-US/fhir-platform/fhir-platform.html"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "tient Access and Provider Directory APIs Developers can use 1upHealth APIs to create applications that interact with BlueCross electronic health data",
+        "ncluding clinical and claims data\u2014using the FHIR standard . 1upHealth provides a common RESTful API with access to 10,000+ health centers within thei",
+        "https://docs.1up.health/help-center/Content/en-US/fhir-platform/fhir-platform.html"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.bcbst.com/developer-resources",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "blue-kc",
+      "display_name": "Blue Cross and Blue Shield of Kansas City (Blue KC)",
+      "candidate_url": "https://data.bluekc.com/ihubfhirdragon/api/v1/FHIR/R4/metadata",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "5bf3a70d65702c5766f31153b8baa3a0877acf476b2df8348b58a327c300c9f6",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://data.bluekc.comapi/v1/FHIR/R4/"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "{ \"resourceType\": \"CapabilityStatement\", \"status\": \"active\", \"date\": \"2021-03-18T20:15:10+00:00\", \"publisher\": \"Blue Cross and B",
+        "https://data.bluekc.comapi/v1/FHIR/R4/"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://data.bluekc.com/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url'])."
+    },
+    {
+      "payer_id": "blue-kc",
+      "display_name": "Blue Cross and Blue Shield of Kansas City (Blue KC)",
+      "candidate_url": "https://data.bluekc.com/patient_access_api.html",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "4f967f1b91a2707017c48e030ab226654083f54eee3e4f70eac8ae4d3fb22ed0",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://data.bluekc.com/ihubfhirdragon/api/v1/FHIR/R4/metadata"
+      ],
+      "extracted_urls": [
+        "https://data.bluekc.com/",
+        "https://data.bluekc.com/patient_access_api.html",
+        "https://data.bluekc.com/provider_directory_api.html",
+        "https://data.bluekc.com/payer_to_payer.html",
+        "https://data.bluekc.com/pa_quickstart.html",
+        "https://data.bluekc.com/ihubfhirdragon/api/v1/FHIR/R4/metadata",
+        "https://www.hl7.org/fhir/resourcelist.html",
+        "http://build.fhir.org/ig/HL7/carin-bb/toc.html",
+        "https://data.bluekc.com/tos.html",
+        "http://www.bluekc.com/consumer/privacy-security.html"
+      ],
+      "snippets": [
+        "html https://data.bluekc.com/ihubfhirdragon/api/v1/FHIR/R4/metadata https://www.hl7.org/fhir/resourcelist.html http://build.fhir.org/ig/HL7/carin-bb/toc.html",
+        "https://data.bluekc.com/ihubfhirdragon/api/v1/FHIR/R4/metadata"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://data.bluekc.com/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url'])."
+    },
+    {
+      "payer_id": "blue-kc",
+      "display_name": "Blue Cross and Blue Shield of Kansas City (Blue KC)",
+      "candidate_url": "https://data.bluekc.com/provider_directory_api.html",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "d4265785949c02bc5bff5cdbdc3fcdf16205dd1d63d18516106343bc425aa4af",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://bluekc.sapphirethreesixtyfive.com/fhir/api-docs/index.html",
+        "https://data.bluekc.com/api/provider-directory/metadata"
+      ],
+      "extracted_urls": [
+        "https://data.bluekc.com/",
+        "https://data.bluekc.com/patient_access_api.html",
+        "https://data.bluekc.com/provider_directory_api.html",
+        "https://data.bluekc.com/payer_to_payer.html",
+        "https://build.fhir.org/ig/HL7/davinci-pdex-plan-net/index.html",
+        "https://data.bluekc.com/pd_example_find_practitioner.html",
+        "https://data.bluekc.com/pd_example_find_practitioner_role.html",
+        "https://data.bluekc.com/pd_example_find_organization.html",
+        "https://bluekc.sapphirethreesixtyfive.com/fhir/api-docs/index.html",
+        "https://data.bluekc.com/api/provider-directory/metadata",
+        "https://data.bluekc.com/tos.html",
+        "http://www.bluekc.com/consumer/privacy-security.html"
+      ],
+      "snippets": [
+        "https://bluekc.sapphirethreesixtyfive.com/fhir/api-docs/index.html"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://data.bluekc.com/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "cdphp",
+      "display_name": "CDPHP",
+      "candidate_url": "https://www.cdphp.com/interoperability/app-developers",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "7e3637dd7661478ec3146f88a4d1d74ade547f5e7337a6776be55b650de37fb3",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url",
+        "fhir_vendors",
+        "hub:1uphealth"
+      ],
+      "fhir_base_urls": [
+        "https://api.cdphpfhir.com/r4/public/List",
+        "https://api.cdphpfhir.com/r4/public/MedicationKnowledge"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "the instructions on how to get started through our partner, 1UpHealth. GET STARTED Formulary Data As mandated by the Centers for Medicare and Medicai",
+        "ve. Both FHIR server endpoints are hosted by CDPHP partner, 1upHealth. Provider Directory Data As mandated by the Centers for Medicare and Medicaid S",
+        "https://api.cdphpfhir.com/r4/public/List"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.cdphp.com/interoperability/app-developers",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "christus-health-plan",
+      "display_name": "CHRISTUS Health Plan",
+      "candidate_url": "https://chppayment.christushealth.org/documents/CHRISTUSHealth/Evergreen/Api/CHRISTUS-Health-Plan-Provider-Directory-FHIR-API%20(6)%201.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "cc40987919781db09a7c7891a0c8c56414dbfeef464770fabf51c7f0653c02fa",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://doctors.christushealthplan.org/fhir/provider-directory/Practitioner?family=Hopper",
+        "https://doctors.christushealthplan.org/fhir/provider-directory",
+        "https://doctors.christushealthplan.org/fhir/provider-directory/Practitioner/practitioner-1134"
+      ],
+      "extracted_urls": [
+        "http://hl7.org/fhir/us/davinci-pdex-plan-net/ImplementationGuide/hl7.fhir.us.davinci-pdex-plan-net",
+        "https://doctors.christushealthplan.org/fhir/provider-directory/Practitioner?family=Hopper",
+        "https://doctors.christushealthplan.org/fhir/provider-directory",
+        "http://hl7.org/fhir/sid/us-npi|1098765432",
+        "http://hl7.org/fhir/sid/us-npi|1770583015",
+        "http://example.com|1770583015",
+        "https://doctors.christushealthplan.org/fhir/provider-directory/Practitioner/practitioner-1134",
+        "http://hl7.org/fhir/sid/us-npi",
+        "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/network-reference"
+      ],
+      "snippets": [
+        "https://doctors.christushealthplan.org/fhir/provider-directory/Practitioner?family=Hopper"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.christushealthplan.org/interoperability",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "christus-health-plan",
+      "display_name": "CHRISTUS Health Plan",
+      "candidate_url": "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/provider-directory-api",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "57f1ea4e5ad6b9e597079ee4297fecddec61b19ee42ff7ab92f3ac9371c8f83b",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://doctors.christushealthplan.org/fhir/provider-directory",
+        "https://doctors.christushealthplan.org/fhir/provider-directory/metadata",
+        "https://doctors.christushealthplan.org/fhir/provider-directory/Practitioner?family=Hopper"
+      ],
+      "extracted_urls": [
+        "https://www.christushealthplan.org/member-resources/changes-to-your-medicare-advantage-coverage-for-2027",
+        "https://www.christushealthplan.org/find-a-provider",
+        "https://www.christushealthplan.org/contact-us",
+        "https://www.christushealthplan.org/member-resources/member-login",
+        "https://www.christushealthplan.org/provider/provider-login",
+        "https://www.christushealthplan.org/",
+        "https://www.christushealthplan.org/shop-plans",
+        "https://www.christushealthplan.org/shop-plans/individual-families",
+        "https://www.christushealthplan.org/shop-plans/medicare-advantage",
+        "https://www.christushealthplan.org/shop-plans/us-family-health-plan",
+        "https://www.christushealthplan.org/shop-plans/employers",
+        "https://www.christushealthplan.org/member-resources",
+        "https://www.christushealthplan.org/member-resources/individual-families",
+        "https://www.christushealthplan.org/member-resources/medicare-advantage",
+        "https://www.christushealthplan.org/member-resources/us-family-health-plan"
+      ],
+      "snippets": [
+        "Statement: https://doctors.christushealthplan.org/fhir/provider-directory/metadata Any HTTP client can call the directory directly, including a browser application. GET htt",
+        "https://doctors.christushealthplan.org/fhir/provider-directory"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.christushealthplan.org/interoperability",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url'])."
+    },
+    {
+      "payer_id": "community-health-group-ca",
+      "display_name": "Community Health Group",
+      "candidate_url": "https://www.chgsd.com/",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "1d187107c80e33e1351b12a5ea2ca68ac64e31241f3fe3cff65ce35d8fbed961",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "coming_soon",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://www.chgsd.com/about-us/fhir-developer-api",
+        "https://www.chgsd.com/about-us/fhir-developer-api/p2p-API"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "Important: Medi-Cal members will move to Fee-for-Service on January 1, 2027. Learn more Starting January 1, 2027, Medi-Cal members with unsatisfactory immi",
+        "to Fee-for-Service on January 1, 2027. Learn more Starting January 1, 2027, Medi-Cal members with unsatisfactory immigration status (UIS) will get care th",
+        "https://www.chgsd.com/about-us/fhir-developer-api"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.chgsd.com/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "devoted-health",
+      "display_name": "Devoted Health",
+      "candidate_url": "https://www.devoted.com/developers/",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "2fe60919afab03fbd5a44812c042e58d176f8552a0a42f80da644669d18777f6",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://fhir.devoted.com/fhir",
+        "https://fhir.devoted.com/fhir/metadata",
+        "https://api.prod.devoted.com/fhir",
+        "https://api.prod.devoted.com/fhir/metadata",
+        "https://devoted.com/developers/fhir/swagger"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "ment URL for the Provider Directory APIs : https://fhir.devoted.com/fhir/metadata Swagger documentation for the Provider Directory APIs: https://fhir.devoted.com Provider",
+        "https://fhir.devoted.com/fhir"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://www.devoted.com/providers/priorauths-referrals/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url'])."
+    },
+    {
+      "payer_id": "elevance-anthem",
+      "display_name": "Elevance Health (Anthem)",
+      "candidate_url": "https://www.anthem.com/developers",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "8ab06ced157ad7c93020bb74247e924280824af14ec57109f3de3f466f2873a5",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url",
+        "hub:carelon"
+      ],
+      "fhir_base_urls": [
+        "https://www.healthit.gov/topic/standards-technology/standards/fhir-fact-sheets"
+      ],
+      "extracted_urls": [
+        "https://www.anthem.com/developers/get-notifications",
+        "https://www.anthem.com/content/dam/digital/developers-portal/Anthem-IOProviderDirectoryAndFormulary-API-Documentation.pdf",
+        "https://www.anthem.com/developers/request-anthem-io",
+        "https://www.anthem.com/developers/provider-directory-api-request",
+        "https://www.healthit.gov/topic/standards-technology/standards/fhir-fact-sheets",
+        "https://www.hl7.org/",
+        "https://www.cms.gov/files/document/cms-9115-f.pdf",
+        "https://hl7.org/fhir/smart-app-launch/1.0.0/",
+        "https://www.anthem.com/legal-disclosure",
+        "https://www.anthem.com/terms-of-use",
+        "https://www.anthem.com/privacy",
+        "https://www.anthem.com/accessibility",
+        "https://www.anthem.com/nondiscrimination",
+        "https://www.fighthealthcarefraud.com/",
+        "https://www.anthem.com/machine-readable-file"
+      ],
+      "snippets": [
+        "https://www.healthit.gov/topic/standards-technology/standards/fhir-fact-sheets"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "excellus-bcbs",
+      "display_name": "Excellus BlueCross BlueShield",
+      "candidate_url": "https://news.excellusbcbs.com/developer-info/interoperability-apis",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "e3f93c9151387dde33ed15fe4bbe77fbfb799c6e0de16bb08669d7e48f78f275",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url",
+        "smart-configuration"
+      ],
+      "fhir_base_urls": [
+        "https://fhir.excellusbcbs.com/fhir/api/metadata",
+        "https://fhir.excellusbcbs.com/fhir/api/.well-known/smart-configuration",
+        "https://fhir.excellusbcbs.com/fhir/api"
+      ],
+      "extracted_urls": [
+        "https://excellusbcbs.com",
+        "https://member.excellusbcbs.com",
+        "https://medicare.excellusbcbs.com",
+        "https://employer.excellusbcbs.com",
+        "https://broker.excellusbcbs.com",
+        "https://provider.excellusbcbs.com",
+        "https://news.excellusbcbs.com",
+        "https://excellusbcbs.com/contact",
+        "https://news.excellusbcbs.com/home",
+        "https://news.excellusbcbs.com/news-room/releases",
+        "https://news.excellusbcbs.com/news-room/community-investments-partnerships",
+        "https://news.excellusbcbs.com/news-room/media-inquiries",
+        "https://news.excellusbcbs.com/news-room/unclaimed-funds",
+        "https://news.excellusbcbs.com/health-policy-research/facts-surveys-reports",
+        "https://news.excellusbcbs.com/about-us/corporate-overview"
+      ],
+      "snippets": [
+        "e third-party client application will be able to request an access token to be used to retrieve the health plan member\u2019s healthcare information from the Patient Access APIs",
+        "Capability Statement Resource available at https://fhir.excellusbcbs.com/fhir/api/metadata The OAuth register, authorize and token endpoint urls are also discoverable at https://fh",
+        "verable at https://fhir.excellusbcbs.com/fhir/api/.well-known/smart-configuration Third-party client application registration The Excellus BlueCross BlueShield FHIR APIs f",
+        "https://fhir.excellusbcbs.com/fhir/api/metadata"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://news.excellusbcbs.com/developer-info/interoperability-apis",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url', 'smart-configuration'])."
+    },
+    {
+      "payer_id": "healthpartners",
+      "display_name": "HealthPartners",
+      "candidate_url": "https://developerportal.healthpartners.com/patient-access/",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "722c8af0cb3884447c491864882f9e855c54e9ffe605f3d85108cc1e6e529969",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir",
+        "https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir/Patient/12345",
+        "https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir/Patient/?gender=male&identifier=12345",
+        "https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir/Patient/12345/$everything",
+        "https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir/"
+      ],
+      "extracted_urls": [
+        "https://developerportal.healthpartners.com/",
+        "https://developerportal.healthpartners.com/patient-access",
+        "https://developerportal.healthpartners.com/provider-directory",
+        "https://developerportal.healthpartners.com/smart-auth",
+        "https://developerportal.healthpartners.com/support",
+        "https://developerportal.healthpartners.com/portal/user/login",
+        "https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir",
+        "https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-and-regulations/cms-interoperability-and-patient-access-final-rule-cms-9115-f",
+        "https://hl7.org/fhir/R4/",
+        "https://hl7.org/fhir/us/core/STU6.1/index.html",
+        "https://hl7.org/fhir/us/carin-bb/",
+        "https://hl7.org/fhir/us/davinci-pdex/",
+        "https://hl7.org/fhir/us/davinci-drug-formulary/STU1.0.1/"
+      ],
+      "snippets": [
+        "ent data. All requests to the Patient Access API require an OAuth bearer token obtained using the Authorization Code flow . The bearer token must be sent in the HTTP Author",
+        "https://api-developerportal.healthpartners.com/interop/external/patient-access/fhir"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://developerportal.healthpartners.com/provider-directory/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "healthpartners",
+      "display_name": "HealthPartners",
+      "candidate_url": "https://developerportal.healthpartners.com/provider-directory/",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "d735d34e4fddd6219dc73f33203886e25f26c2c4235c6cdb5e7973b42686d0b5",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://api-developerportal.healthpartners.com/interop/external/provider-directory/fhir",
+        "https://api-developerportal.healthpartners.com/interop/external/provider-directory/fhir/Practitioner/12345",
+        "https://api-developerportal.healthpartners.com/interop/external/provider-directory/fhir/Practitioner?name=Smith"
+      ],
+      "extracted_urls": [
+        "https://developerportal.healthpartners.com/",
+        "https://developerportal.healthpartners.com/patient-access",
+        "https://developerportal.healthpartners.com/provider-directory",
+        "https://developerportal.healthpartners.com/smart-auth",
+        "https://developerportal.healthpartners.com/support",
+        "https://developerportal.healthpartners.com/portal/user/login",
+        "https://api-developerportal.healthpartners.com/interop/external/provider-directory/fhir",
+        "https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-and-regulations/cms-interoperability-and-patient-access-final-rule-cms-9115-f",
+        "https://hl7.org/fhir/R4/",
+        "https://hl7.org/fhir/us/core/STU6.1/index.html",
+        "https://hl7.org/fhir/us/davinci-pdex-plan-net/STU1.2/index.html"
+      ],
+      "snippets": [
+        "data. All requests to the Provider Directory API require an OAuth bearer token obtained using the Client Credentials flow . The bearer token must be sent in the HTTP Author",
+        "https://api-developerportal.healthpartners.com/interop/external/provider-directory/fhir"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://developerportal.healthpartners.com/provider-directory/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "healthpartners",
+      "display_name": "HealthPartners",
+      "candidate_url": "https://developerportal.healthpartners.com/smart-auth/",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "109ffa90eb96f2c1a7d816748cd14cd96b1eedee614f13284f39b24e9640edde",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "smart-configuration"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://developerportal.healthpartners.com/",
+        "https://developerportal.healthpartners.com/patient-access",
+        "https://developerportal.healthpartners.com/provider-directory",
+        "https://developerportal.healthpartners.com/smart-auth",
+        "https://developerportal.healthpartners.com/support",
+        "https://developerportal.healthpartners.com/portal/user/login",
+        "https://sandbox.api-developerportal.healthpartners.com/interop/external",
+        "https://api-developerportal.healthpartners.com/interop/external",
+        "https://hl7.org/fhir/smart-app-launch/conformance.html",
+        "https://hl7.org/fhir/smart-app-launch/scopes-and-launch-context.html",
+        "https://hl7.org/fhir/smart-app-launch/example-app-launch-symmetric-auth.html"
+      ],
+      "snippets": [
+        "r SMART configuration is published at [FHIR base]/.well-known/smart-configuration and includes the authorization, token, registration and introspection endpoints that clie"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://developerportal.healthpartners.com/provider-directory/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['smart-configuration'])."
+    },
+    {
+      "payer_id": "johns-hopkins-hp",
+      "display_name": "Johns Hopkins Health Plans (Priority Partners)",
+      "candidate_url": "https://www.ppmco.org/interoperability/provider-directory-api-access/",
+      "source_kind": "sitemap_discovered",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "722a59e9c7035ea7f99e4b4731817313124eb4ba5b949dd83b17a616bfabebcc",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url",
+        "hub:1uphealth"
+      ],
+      "fhir_base_urls": [
+        "https://gateway.1up.health/v1/jhhp/r4/public-pp/HealthcareService",
+        "https://gateway.1up.health/v1/jhhp/r4/public-pp/InsurancePlan",
+        "https://gateway.1up.health/v1/jhhp/r4/public-pp/Practitioner",
+        "https://gateway.1up.health/v1/jhhp/r4/public-pp/Organization",
+        "https://gateway.1up.health/v1/jhhp/r4/public-pp/Location",
+        "https://gateway.1up.health/v1/jhhp/r4/public-pp/OrganizationAffiliation",
+        "https://gateway.1up.health/v1/jhhp/r4/public-pp/PractitionerRole"
+      ],
+      "extracted_urls": [
+        "https://www.ppmco.org/new-member-portal/",
+        "https://www.ppmco.org/",
+        "https://www.ppmco.org/contact-us/",
+        "https://www.ppmco.org/member-resources/member-faqs/",
+        "https://www.ppmco.org/interoperability/provider-directory-api-access/",
+        "https://www.ppmco.org/es/interoperabilidad/directorio-de-proveedores/",
+        "https://member.ppmco.org/",
+        "https://www.facebook.com/PriorityPartners",
+        "https://www.linkedin.com/company/priority-partners-mco/",
+        "https://instagram.com/prioritypartners",
+        "https://www.youtube.com/user/PriorityPartners",
+        "https://www.ppmco.org/become-a-member/",
+        "https://www.ppmco.org/new-member-sign-up/",
+        "https://www.ppmco.org/plan-benefits/",
+        "https://www.ppmco.org/plan-benefits/prescriptions/"
+      ],
+      "snippets": [
+        "https://gateway.1up.health/v1/jhhp/r4/public-pp/HealthcareService"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.ppmco.org/interoperability/provider-directory-api-access/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "mvp-health-care",
+      "display_name": "MVP Health Care",
+      "candidate_url": "https://www.mvphealthcare.com/developers/apis",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "4941074fda9b75cc0f6b792b8d98b06d875c3f7c7b6a9c30e0a350160bef08a0",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url",
+        "fhir_vendors",
+        "hub:intersystems"
+      ],
+      "fhir_base_urls": [
+        "https://api.mvphealthcare.com/provdirfhirapi/metadata",
+        "https://api.mvphealthcare.com/formularyfhirapi/metadata"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "MVP Healthcare\", \"kind\": \"instance\", \"software\": { \"name\": \"InterSystems FHIR Server\", \"version\": \"2020.2\" }, \"implementation\": { \"description\": \"MVP He",
+        "Provider Capability Statement { \"resourceType\": \"CapabilityStatement\", \"id\": \"MVPProviderDirectoryFHIRAPI\", \"meta\": { \"lastUpdated\": \"2021-06-09T19:36:27Z\", \"",
+        "https://api.mvphealthcare.com/provdirfhirapi/metadata"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.mvphealthcare.com/developers/apis",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url'])."
+    },
+    {
+      "payer_id": "network-health",
+      "display_name": "Network Health",
+      "candidate_url": "https://networkhealth.com/legal/interoperability-apis",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "7e76bf8b2669a1f98ad07093233873f8e2bf67f9659ae48f4b33d8c75dd2c2f9",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url",
+        "hub:1uphealth"
+      ],
+      "fhir_base_urls": [
+        "https://epicproxy.et1476.epichosted.com/APIPROXYPRD/api/FHIR/R4",
+        "https://epicproxy.et1476.epichosted.com/APIPROXYPRD/api/FHIR/R4/metadata",
+        "https://api.networkhealthfhir.com/r4/public/",
+        "https://gateway.1up.health/v1/network/r4/public/MedicationKnowledge",
+        "https://epicproxy.et1476.epichosted.com/APIPROXYPRD/api/FHIR/BulkPublish/Public/PlanNet",
+        "https://open.epic.com/Interface/FHIR"
+      ],
+      "extracted_urls": [
+        "https://networkhealth.com/find-a-doctor",
+        "https://networkhealth.com/find-a-pharmacy",
+        "https://networkhealth.com/look-up-medications",
+        "https://networkhealth.com/index.html",
+        "https://login.networkhealth.com/",
+        "https://networkhealth.com/contact-us/index.html",
+        "https://networkhealth.com/medicare/enroll-now",
+        "https://networkhealth.com/medicare/find-and-compare-plans",
+        "https://networkhealth.com/medicare/extra-benefits",
+        "https://networkhealth.com/medicare/request-appointment",
+        "https://networkhealth.com/medicare/request-information",
+        "https://networkhealth.com/medicare/attend-an-event",
+        "https://networkhealth.com/medicare/new-to-medicare",
+        "https://networkhealth.com/medicare/medicare-advantage-plans-for-wisconsin-veterans",
+        "https://networkhealth.com/employer/small-business.html"
+      ],
+      "snippets": [
+        "://epicproxy.et1476.epichosted.com/APIPROXYPRD/api/FHIR/R4/metadata Patient Access API (pharmacy location) https://api.networkhealthfhir.com/r4/public/ https",
+        "https://epicproxy.et1476.epichosted.com/APIPROXYPRD/api/FHIR/R4"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://networkhealth.com/interoperability",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url'])."
+    },
+    {
+      "payer_id": "premera-bc",
+      "display_name": "Premera Blue Cross",
+      "candidate_url": "https://docs.opala.com/developer-toolkit-premera/",
+      "source_kind": "affiliated_hop",
+      "is_pdf": false,
+      "is_off_domain": true,
+      "sha256": "8131c04b66ad8c06da7febc58376d0d864af6cf9a16c2fc69769deaf84fc0da6",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url",
+        "hub:bcbsa-opala"
+      ],
+      "fhir_base_urls": [
+        "https://opala.tech/patient-access/premera/v1/fhir-r4/metadata"
+      ],
+      "extracted_urls": [
+        "https://docs.opala.com",
+        "https://opala.com/company/",
+        "https://opala.com/solutions/",
+        "https://opala.com/news/",
+        "https://opala.com/developer-toolkit/",
+        "https://opala.com/careers/",
+        "https://docs.opala.com/opalas-api-solution",
+        "https://opala.tech/patient-access/premera/v1/fhir-r4/metadata",
+        "https://docs.opala.com/carin-4-bluebutton",
+        "https://docs.opala.com/davinci-payer-data-exchange",
+        "https://opala.tech/premera-portal/wa/register/",
+        "https://www.hl7.org/fhir/index.html",
+        "https://www.healthit.gov/isa/united-states-core-data-interoperability-uscdi",
+        "http://www.hl7.org/fhir/smart-app-launch/",
+        "http://hl7.org/fhir/us/carin-bb/STU1/index.html"
+      ],
+      "snippets": [
+        "ution https://opala.tech/patient-access/premera/v1/fhir-r4/metadata https://docs.opala.com/carin-4-bluebutton https://docs.opala.com/davinci-payer-data-excha",
+        "https://opala.tech/patient-access/premera/v1/fhir-r4/metadata"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://www.premera.com/wa/provider/utilization-review/carelon-medical-benefits-management/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url'])."
+    },
+    {
+      "payer_id": "premera-bc",
+      "display_name": "Premera Blue Cross",
+      "candidate_url": "https://www.premera.com/visitor/developers",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "42a2504f6f6980cbbfdd8f69428e553dff47fe94558e3fe26d9584019c4a4a6d",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url",
+        "hub:bcbsa-opala"
+      ],
+      "fhir_base_urls": [
+        "https://opala.tech/provdir/premera/v1/fhir-r4/",
+        "https://opala.tech/provdir/premera/v1/fhir-r4/Practitioner?family=PETTINGER",
+        "https://opala.tech/provdir/premera/v1/fhir-r4/Organization?name=SOUND",
+        "https://opala.tech/provdir/premera/v1/fhir-r4/HealthcareService?name=Apria"
+      ],
+      "extracted_urls": [
+        "https://www.premera.com/visitor/individual",
+        "https://medicare.premera.com/",
+        "https://www.premera.com/wa/employer/",
+        "https://www.premera.com/wa/producer/",
+        "https://www.premera.com/wa/provider/",
+        "https://www.premera.com/visitor?region=pbcwa",
+        "https://www.premera.com/api/visitor/region-switch?region=pbcak&returnTo=%2Fvisitor%2Fdevelopers",
+        "https://www.premera.com/visitor/health-data",
+        "https://www.premera.com/visitor/terms-conditions",
+        "https://www.opala.com/developer-toolkit-premera",
+        "https://www.hl7.org/fhir/resourcelist.html",
+        "http://build.fhir.org/ig/HL7/carin-bb/toc.html",
+        "https://build.fhir.org/ig/HL7/davinci-pdex-plan-net/index.html",
+        "https://apps.apple.com/app/id1139271535",
+        "https://play.google.com/store/apps/details?id=com.premera.android&referrer=utm_campaign%3Dadb_acq_v3%26utm_source%3Dadb_acq_v3%26utm_content%3D87f684aca555370714fc7a6a886f3b9844208012"
+      ],
+      "snippets": [
+        "https://opala.tech/provdir/premera/v1/fhir-r4/"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://www.premera.com/wa/provider/utilization-review/carelon-medical-benefits-management/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "quartz-health",
+      "display_name": "Quartz Health Solutions",
+      "candidate_url": "https://quartzbenefits.com/contact-quartz/interoperability-apis/",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "a0b68631a73de9b9b352f9c8b6054be2a1a452bc4a877e6c091efd1198c2398d",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://epicproxy.hosp.wisc.edu/FhirProxy/UWHEALTH/api/FHIR/R4",
+        "http://quartzfhir.healthsparq.com/api/provider-fhir-service/v1/fhir\u2019"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "https://epicproxy.hosp.wisc.edu/FhirProxy/UWHEALTH/api/FHIR/R4"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://quartzbenefits.com/contact-quartz/interoperability-apis/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "security-health-plan",
+      "display_name": "Security Health Plan",
+      "candidate_url": "https://www.securityhealth.org/developer-third-party-application",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "822ecfea96b58b385e58a023287753895ff5127ad4c805fab1ae39b6b371e9f6",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url",
+        "fhir_vendors",
+        "hub:intersystems"
+      ],
+      "fhir_base_urls": [
+        "https://fhir.securityhealth.org/hspd/r4/",
+        "https://fhir.securityhealth.org/r4/"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "party applications. Through the seamless integration of the InterSystems advanced platform, we ensure a secure and efficient process for application reg",
+        "on and connection to member data. To find out more, see the InterSystems developer site . Base URLs: Provider Directory API Base URL: https://fhir.secur",
+        "https://fhir.securityhealth.org/hspd/r4/"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.securityhealth.org/developer-third-party-application",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "university-of-utah-health-plans",
+      "display_name": "University of Utah Health Plans",
+      "candidate_url": "https://uhealthplan.utah.edu/interoperability/developers",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "5a88b707c15565a5b2c8c1901a5242b983ad1c6c5b4a4673376e26bbe5f9e0b3",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [
+        "pas_submit"
+      ],
+      "matched_markers": [
+        "CapabilityStatement",
+        "cms_0057",
+        "fhir_base_url",
+        "pas"
+      ],
+      "fhir_base_urls": [
+        "https://https://fhir.epic.com/",
+        "https://webproxyprd.med.utah.edu/FHIRMyChart/api/FHIR/DSTU2/"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "ers Providers Health Plans Developers Machine Readable Data CMS-0057-F API Registration Contact University of Utah Health Plans (UUHP) to register you",
+        "connectivity testing with University of Utah Health Plans' CMS-0057-F FHIR APIs. In your initial request, please provide UUHP with the following info",
+        "sted (Payer-to-Payer, Provider Access, Prior Authorization (PAS)) Additional Details regarding your organization, technical staff, experience r",
+        "tps://build.fhir.org/ig/HL7/davinci-pdex-plan-net/CapabilityStatement-plan-net.html https://hearth.med.utah.edu:8446/uuhp https://build.fhir.org/ig/HL7/davinci"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://uhealthplan.utah.edu/interoperability/developers",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['pas_submit'])."
+    },
+    {
+      "payer_id": "upmc-health-plan",
+      "display_name": "UPMC Health Plan",
+      "candidate_url": "https://www.upmchealthplan.com/interop/api-documentation",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "54c9f2d9418bfc297933c23fce9b616e9eb4e4eb7feb7bb437d39c3baa2b1506",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "CapabilityStatement",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://apis.upmchp.com/fhir/r4/metadata",
+        "https://apis.upmchp.com/FHIR/R4/{resourceType",
+        "https://apis.upmchp.com/FHIR/R4/Group/{groupId"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "n.com/interop/terms-of-use https://apis.upmchp.com/fhir/r4/metadata https://www.hl7.org/fhir/us/core/ https://www.hl7.org/fhir/us/davinci-drug-formulary/ htt",
+        "https://apis.upmchp.com/fhir/r4/metadata"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://developer.upmchealthplan.com/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['CapabilityStatement', 'fhir_base_url'])."
+    },
+    {
+      "payer_id": "centene",
+      "display_name": "Centene (Ambetter / WellCare / Sunshine)",
+      "candidate_url": "https://developermarketplace.centene.com",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "ac8f43673a9f677cf91e434cf00e3eac26266b8d46afbc208522b685883d54c9",
+      "signal_classification": "preview_or_bulletin",
+      "workflows_detected": [],
+      "matched_markers": [
+        "athenaone_fhir_pa",
+        "cms_0057",
+        "payer_to_payer",
+        "provider_access",
+        "secondary_spec_verified"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [],
+      "snippets": [
+        "red to be deployed under federal CMS regulation pursuant to CMS-0057-F. The API enables anyone to search the Centene provider network using the API wi",
+        "ation FHIR Payer to Payer Payer to Payer API required under CMS-0057-F. Members and their personal representatives can ask Centene to connect with the",
+        "rces 2 days ago View Documentation FHIR Provider Access The Provider Access API, mandated by CMS-0057-F, enables providers with verified treatment relationship",
+        "Resources 0 Plans 3.0.0 2 days ago FHIR Provider Access The Provider Access API, mandated by CMS-0057-F, enables providers with verified treatment relationship"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.centene.com/developer-fhir-apis.html",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['athenaone_fhir_pa', 'cms_0057', 'payer_to_payer', 'provider_access', 'secondary_spec_verified'])."
+    },
+    {
+      "payer_id": "kaiser-permanente",
+      "display_name": "Kaiser Permanente",
+      "candidate_url": "https://developer.kp.org/",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "852bd5f707a29a6cc0e8edea80f8e5d97c685cac5725cdb9f4519cdafcfa2cf2",
+      "signal_classification": "preview_or_bulletin",
+      "workflows_detected": [],
+      "matched_markers": [
+        "cms_0057",
+        "prior_auth_api"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [],
+      "snippets": [
+        "ior Authorization API\", \"description\": \"This CMS-compliant (CMS-0057-F) Prior Authorization API automates requirement checks, clinical documentation g",
+        "://open.epic.com/MyApps/Endpoints\", \"notes\": []}, {\"name\": \"Prior Authorization API\", \"description\": \"This CMS-compliant (CMS-0057-F) Prior Authorization API autom",
+        "ation API\", \"description\": \"This CMS-compliant (CMS-0057-F) Prior Authorization API automates requirement checks, clinical documentation gathering, and electronic"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://developer.kp.org/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['cms_0057', 'prior_auth_api'])."
+    },
+    {
+      "payer_id": "gold-coast-health-plan",
+      "display_name": "Gold Coast Health Plan",
+      "candidate_url": "https://www.goldcoasthealthplan.org/",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "d90b207088cdd7ea119c50cba18fd6c5bfb5190ce855d8164a1bf1a752577984",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [
+        "delegated_um",
+        "hub:carelon"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [],
+      "snippets": [
+        "es. We offer these services to members through our partner, Carelon Behavioral Health. If you or someone you know is having a mental health crisis,"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.goldcoasthealthplan.org/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Delegated UM vendor signal detected on portal while delegated_um_carveouts is 'Undisclosed in public FHIR docs'."
+    },
+    {
+      "payer_id": "bcbs-nc",
+      "display_name": "Blue Cross NC",
+      "candidate_url": "https://developer.bcbsnc.com/fhir/bcbsnc/product/18/api/9",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "1810ccd8c0e1267c645fe486671a210ff1aa805979011277ce3b39b496eaac74",
+      "signal_classification": "workflow_or_preview_disclosure",
+      "workflows_detected": [
+        "crd",
+        "dtr"
+      ],
+      "matched_markers": [
+        "crd",
+        "dtr",
+        "secondary_spec_verified"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [],
+      "snippets": [],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developer.bcbsnc.com/fhir/bcbsnc/product/87",
+      "coverage_status": "partial_gap",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is tier='fhir_documented', but detected workflows ['dtr'] are currently marked 'undisclosed' in config/epa_disclosures.json."
+    },
+    {
+      "payer_id": "bcbs-nc",
+      "display_name": "Blue Cross NC",
+      "candidate_url": "https://www.bcbsnc.com/providers/provider-news/2026/new-interoperability-and-prior-authorization-apis",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": true,
+      "sha256": "d8c49c5c048ccafb84067c3503bed007e11e3bc98cafc4f6c50c71880d56d847",
+      "signal_classification": "workflow_or_preview_disclosure",
+      "workflows_detected": [
+        "crd",
+        "dtr"
+      ],
+      "matched_markers": [
+        "crd",
+        "dtr"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.bcbsnc.com/providers/provider-news?tags=Claims+%26+Coding",
+        "https://www.bcbsnc.com/providers/provider-news?tags=Facilities+%26+Hospitals",
+        "https://www.bcbsnc.com/providers/provider-news?tags=Physicians+%26+Specialists"
+      ],
+      "snippets": [
+        "lth information technology systems. The three APIs include: Coverage Requirements Discovery API: Helps providers determine whether prior authorization is required. Documentation Templates and",
+        "roviders determine whether prior authorization is required. Documentation Templates and Rules API: Identifies the information and documentation required for a prior authorization request. Prior"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developer.bcbsnc.com/fhir/bcbsnc/product/87",
+      "coverage_status": "partial_gap",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is tier='fhir_documented', but detected workflows ['dtr'] are currently marked 'undisclosed' in config/epa_disclosures.json."
+    },
+    {
+      "payer_id": "maryland-care",
+      "display_name": "Maryland Physicians Care",
+      "candidate_url": "https://1up.health/blog/epa-in-action-webinar-recap-and-qa/",
+      "source_kind": "sitemap_discovered",
+      "is_pdf": false,
+      "is_off_domain": true,
+      "sha256": "b29420cba2c3cbec32d92b3a36b5f8a336608b256863e9d6279064b3f56eebe1",
+      "signal_classification": "workflow_or_preview_disclosure",
+      "workflows_detected": [
+        "crd",
+        "dtr",
+        "pas_subscription_push"
+      ],
+      "matched_markers": [
+        "crd",
+        "dtr",
+        "hub:1uphealth",
+        "pas_subscription_push"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://1up.health",
+        "https://1up.health/products/platform/",
+        "https://1up.health/products/electronic-prior-authorization/",
+        "https://1up.health/products/payer-to-payer-data-exchange/",
+        "https://1up.health/products/provider-access/",
+        "https://1up.health/products/patient-access/",
+        "https://1up.health/products/provider-directory/",
+        "https://1up.health/products/formulary/",
+        "https://1up.health/products/1up-clinical-connect/",
+        "https://1up.health/solutions/cms-0057-f/",
+        "https://1up.health/solutions/cms-9115-f/",
+        "https://1up.health/solutions/cms-4208-f2/",
+        "https://1up.health/solutions/clinical-data-acquisition/",
+        "https://1up.health/resources/2026-2027-strategic-interoperability-guide/",
+        "https://1up.health/1uphealth-alternatives/"
+      ],
+      "snippets": [
+        "walkthrough. At a high-level: Multi-tenant API gateway for CRD/DTR/PAS Routing engine Kafka-based event stream for audit and metrics EHR connectivity via SMART on",
+        "kthrough. At a high-level: Multi-tenant API gateway for CRD/DTR/PAS Routing engine Kafka-based event stream for audit and metrics EHR connectivity via SMART on FHI",
+        "ed through a UM system that handles both. Q: Do you support PAS subscriptions for async decisions? A: Yes, the PAS endpoint supports FHIR Subscription mechanisms to notify syst"
+      ],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.marylandphysicianscare.com/interoperability/",
+      "coverage_status": "partial_gap",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is tier='preview_documented', but detected workflows ['crd', 'dtr', 'pas_subscription_push'] are currently marked 'undisclosed' in config/epa_disclosures.json."
+    },
+    {
+      "payer_id": "maryland-care",
+      "display_name": "Maryland Physicians Care",
+      "candidate_url": "https://1up.health/blog/powering-electronic-prior-authorization-with-integrated-data-and-ai/",
+      "source_kind": "sitemap_discovered",
+      "is_pdf": false,
+      "is_off_domain": true,
+      "sha256": "fc8ca99e6ecf369eb1a35309232b2203982c5caed5d1319fa4c690a035188646",
+      "signal_classification": "workflow_or_preview_disclosure",
+      "workflows_detected": [
+        "crd",
+        "dtr"
+      ],
+      "matched_markers": [
+        "crd",
+        "dtr",
+        "hub:1uphealth"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://1up.health",
+        "https://1up.health/products/platform/",
+        "https://1up.health/products/electronic-prior-authorization/",
+        "https://1up.health/products/payer-to-payer-data-exchange/",
+        "https://1up.health/products/provider-access/",
+        "https://1up.health/products/patient-access/",
+        "https://1up.health/products/provider-directory/",
+        "https://1up.health/products/formulary/",
+        "https://1up.health/products/1up-clinical-connect/",
+        "https://1up.health/solutions/cms-0057-f/",
+        "https://1up.health/solutions/cms-9115-f/",
+        "https://1up.health/solutions/cms-4208-f2/",
+        "https://1up.health/solutions/clinical-data-acquisition/",
+        "https://1up.health/resources/2026-2027-strategic-interoperability-guide/",
+        "https://1up.health/1uphealth-alternatives/"
+      ],
+      "snippets": [
+        "d vendor landscapes. Key capabilities highlighted included: CRD, DTR, and PAS APIs built on Da Vinci FHIR standards Intelligent routing that directs authorization",
+        "dor landscapes. Key capabilities highlighted included: CRD, DTR, and PAS APIs built on Da Vinci FHIR standards Intelligent routing that directs authorization reque"
+      ],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.marylandphysicianscare.com/interoperability/",
+      "coverage_status": "partial_gap",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is tier='preview_documented', but detected workflows ['crd', 'dtr'] are currently marked 'undisclosed' in config/epa_disclosures.json."
+    },
+    {
+      "payer_id": "centene",
+      "display_name": "Centene (Ambetter / WellCare / Sunshine)",
+      "candidate_url": "https://www.centene.com/developer-fhir-apis.html",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": true,
+      "sha256": "b9c970d27b29dd20b1a350e0e528387068f4e930846332fcdeef7ce1126ae64a",
+      "signal_classification": "preview_or_bulletin",
+      "workflows_detected": [
+        "athenaone_fhir_pa"
+      ],
+      "matched_markers": [
+        "athenaone_fhir_pa",
+        "hub:athenahealth"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.centene.com/",
+        "https://www.centene.com/contact.html",
+        "https://www.centene.com/who-we-are.html",
+        "https://www.centene.com/who-we-are/our-mission.html",
+        "https://www.centene.com/who-we-are/history.html",
+        "https://www.centene.com/who-we-are/board-of-directors.html",
+        "https://www.centene.com/who-we-are/capabilities.html",
+        "https://www.centene.com/who-we-are/subsidiaries.html",
+        "https://www.centene.com/who-we-are/corporate-facts-reports.html",
+        "https://www.centene.com/who-we-are/ethics-and-integrity.html",
+        "https://www.centene.com/who-we-are/one-centeam.html",
+        "https://www.centene.com/who-we-are/one-centeam/people-with-disabilities.html",
+        "https://www.centene.com/who-we-are/one-centeam/serving-the-military-community.html",
+        "https://www.centene.com/who-we-are/one-centeam/employee-networks.html",
+        "https://www.centene.com/who-we-are/one-centeam/attracting-top-talent.html"
+      ],
+      "snippets": [
+        "laintiff MyPlaintiff's Website MyPlaintiff's Privacy Policy FHIR Prior Authorization API Electronic Prior Authorization The FHIR Prior Authorization API supports standards-based electronic exchange of information needed for the prior authorization process between providers and health plans. AthenaOne AthenaOne's Website AthenaOne's Privacy Policy Provider Access API Health Data Sharing with Providers The Provider Access API sup"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.centene.com/developer-fhir-apis.html",
+      "coverage_status": "partial_gap",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "evidence_notes cites AthenaOne FHIR Prior Authorization API on this URL, while disclosure_tier remains 'undisclosed'."
+    },
+    {
+      "payer_id": "aetna",
+      "display_name": "Aetna (CVS Health)",
+      "candidate_url": "https://developerportal.aetna.com/gettingstarted",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "3845fb286ddfa3c0cf54484b46a598404fac10fad612428e17c0510433f0d9fc",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url",
+        "hub:1uphealth"
+      ],
+      "fhir_base_urls": [
+        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir",
+        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v1/patientaccess",
+        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v2/patientaccess",
+        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token",
+        "https://apix.cvshealth.com/provider/fhir/auth/oauth2/v1/token",
+        "https://apix-sit1.cvshealth.com/provider/fhir/auth/oauth2/v1/token",
+        "https://apif1.aetna.com/fhir"
+      ],
+      "extracted_urls": [
+        "https://developerportal.aetna.com/welcome",
+        "https://developerportal.aetna.com/gettingstarted",
+        "https://developerportal.aetna.com/support",
+        "https://developerportal.aetna.com/fhirapiasegregation",
+        "https://developerportal.aetna.com/announcement",
+        "https://developer.console.1up.health/",
+        "https://yourdomain.com",
+        "https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/authorize?aud=https://vteapif1.aetna.com/fhirdemo",
+        "https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/token",
+        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir",
+        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v1/patientaccess",
+        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v2/patientaccess",
+        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token",
+        "https://apix.cvshealth.com/provider/fhir/auth/oauth2/v1/token",
+        "https://apix-sit1.cvshealth.com/provider/fhir/auth/oauth2/v1/token"
+      ],
+      "snippets": [
+        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "aetna",
+      "display_name": "Aetna (CVS Health)",
+      "candidate_url": "https://developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "bfb53394c4e70db1d0220aaa00a3c09d82cd758fb6efe00298c5032302e0f4e2",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [
+        "cdex_submit_attachment",
+        "crd",
+        "dtr",
+        "pas_inquire",
+        "pas_submit"
+      ],
+      "matched_markers": [
+        "$inquire",
+        "$submit",
+        "cdex_submit_attachment",
+        "crd",
+        "davinci-crd",
+        "davinci-dtr",
+        "dtr",
+        "pas_inquire",
+        "pas_submit"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://hl7.org/fhir/us/davinci-drug-formulary/STU2/",
+        "https://build.fhir.org/ig/HL7/davinci-pdex-plan-net/artifacts.html",
+        "https://vteapif1.aetna.com/fhirdemo/.well-known/openid-configuration",
+        "https://vteapif1.aetna.com/fhirdemo/.well-known/oidc-configuration",
+        "https://apix.cvshealth.com",
+        "https://build.fhir.org/ig/HL7/davinci-pdex-plan-",
+        "https://apix-sit1.cvshealth.com"
+      ],
+      "snippets": [
+        "developersupport@aetna.com 4/4/2025 Prior Authorization New Coverage Requirement Discovery (CRD) functionality is available in Production for provider systems to query whether prior auth is",
+        "ed is upgraded from US Core 3.1.1 to 6.1.0. \u2022 US Core 6.1.0 QuestionnaireResponse, ServiceRequest, and Specimen resources are added in production. 9/23/2025 For improved user experi",
+        "n generation is again available. Prior Authorization \u2022 CDex $submit-attachment for Prior Authorization Support (PAS). o API: /clinicaldataexchange/v1/$submit-attachmen",
+        "change-fhir \u2022 Prior Authorization Support (PAS) $submit and $inquire functionalities are available in Production environment. o APIs: \u25aa /priorauthorizationsupport/v1/Cl"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='fhir_documented')."
+    },
+    {
+      "payer_id": "bcbs-rhode-island",
+      "display_name": "Blue Cross & Blue Shield of Rhode Island (BCBSRI)",
+      "candidate_url": "https://www.bcbsri.com/sites/default/files/developers/Patient-Access-API-2026-10-27.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "efaa2255ca7e5aa329c1444284536aa67d7e4255e2fc45b514a03427d73766cd",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [
+        "dtr"
+      ],
+      "matched_markers": [
+        "dtr",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://api.bcbsri.com/PatientAccessAPI/fhir"
+      ],
+      "extracted_urls": [
+        "https://developerportal.bcbsri.com/landing",
+        "https://api.bcbsri.com/PatientAccessAPI/fhir",
+        "https://b2cbcbsricmsprod.b2clogin.com/b2cbcbsricmsprod.onmicrosoft.com/oauth2/v2.0/authorize?p=B",
+        "https://b2cbcbsricmsprod.b2clogin.com/b2cbcbsricmsprod.onmicrosoft.com/oauth2/v2.0/token?p=b2c_"
+      ],
+      "snippets": [
+        "4 Claim 5 CarePlan 6 CareTeam 7 Device 8 DiagnosticReport 9 DocumentReference 10 Encounter 11 ExplanationOfBenefit 12 Immunization 13 Location 14 Medication 15 MedicationDispens",
+        "be returned in the response under \u201ccode\u201d. Steps To Generate Access token and Refresh Token from the Authorization code generated in previous step. 1. Get a refresh token us",
+        "https://api.bcbsri.com/PatientAccessAPI/fhir"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://interop.bcbsri.com/",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows (['dtr']) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "capital-bc",
+      "display_name": "Capital Blue Cross",
+      "candidate_url": "https://www.capbluecross.com/wps/portal/cap/about/developer",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "d5d91e985adcd607e25337c8ec90e4ad4b2cf5dd0cd7d795e086bba9619cbc72",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url",
+        "hub:1uphealth"
+      ],
+      "fhir_base_urls": [
+        "https://api.capitalbluecrossfhir.com/r4/public-ma",
+        "https://api.capitalbluecrossfhir.com/r4/public-chip"
+      ],
+      "extracted_urls": [
+        "https://www.capbluecross.com/wps/portal/cap/home/shop",
+        "https://www.capbluecross.com/wps/portal/cap/capital-blue-cross-connect",
+        "https://www.capbluecross.com/wps/portal/cap/employer",
+        "https://www.capbluecross.com/wps/portal/cap/producer",
+        "https://www.capbluecross.com/wps/portal/cap/provider",
+        "https://es.capbluecross.com",
+        "https://www.capbluecross.com/wps/portal/cap/secure/payment-center/",
+        "https://www.capbluecross.com/wps/portal/cap/guest-payment-center/",
+        "https://www.capbluecross.com/UserSecurity/Registration/RegistrationStart.xhtml",
+        "https://www.capbluecross.com/UserSecurity/Login.xhtml",
+        "https://www.capbluecross.com/wps/portal/cap/home",
+        "https://www.capbluecross.com/wps/portal/cap/home/shop/individual",
+        "https://www.capbluecross.com/wps/portal/cap/home/shop/ichra-faq",
+        "https://www.capbluecross.com/wps/portal/cap/home/shop/chip",
+        "https://www.capbluecross.com/wps/portal/cap/home/shop/medicare"
+      ],
+      "snippets": [
+        "https://api.capitalbluecrossfhir.com/r4/public-ma"
+      ],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.capbluecross.com/wps/portal/cap/provider/news-updates/news-announcements/2026-11-001-updates-new-information",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='preview_documented'."
+    },
+    {
+      "payer_id": "capital-bc",
+      "display_name": "Capital Blue Cross",
+      "candidate_url": "https://www.capbluecross.com/wps/portal/cap/about/developer/provider-directory-api-access-guide",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "6739d59a65709133e93738e9ce0fedbe15b1785db4cfefab2e75371b889eeb6a",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://providerdirectory-api.capbluecross.com/r4"
+      ],
+      "extracted_urls": [],
+      "snippets": [
+        "https://providerdirectory-api.capbluecross.com/r4"
+      ],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.capbluecross.com/wps/portal/cap/provider/news-updates/news-announcements/2026-11-001-updates-new-information",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='preview_documented'."
+    },
+    {
+      "payer_id": "humana",
+      "display_name": "Humana",
+      "candidate_url": "https://developers.humana.com/",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "fa12fe52a2727a1a9bf9a2c18ba9d82656684b5d5e651de37a556857fefa3dca",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [
+        "crd"
+      ],
+      "matched_markers": [
+        "crd",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://developers.humana.com/fhir-product/oauth"
+      ],
+      "extracted_urls": [
+        "https://developers.humana.com/fhir-product/oauth",
+        "https://developers.humana.com/user-registration",
+        "https://developers.humana.com/public-catalog",
+        "https://developers.humana.com/support"
+      ],
+      "snippets": [
+        "ization Electronic prior authorization workflows, including coverage requirements discovery, request submission, supporting documentation exchange, and author... View Specs >> CMS-0057-F",
+        "Electronic prior authorization workflows, including coverage requirements discovery, request submission, supporting documentation exchange, and author...",
+        "https://developers.humana.com/fhir-product/oauth"
+      ],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://developers.humana.com/",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='preview_documented')."
+    },
+    {
+      "payer_id": "uhc-optum",
+      "display_name": "UnitedHealthcare (Optum)",
+      "candidate_url": "https://developer.optum.com/apis/eligibilityandclaims/documentation-templates-and-rules/reference",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "07968c0d3ebcdc7e8468e8596cc07f4e6de2374e8644c77933d0a09d6ddafc2d",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "davinci-dtr",
+        "hub:optum"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://developer.optum.com/",
+        "https://developer.optum.com/apis",
+        "https://developer.optum.com/guides",
+        "https://marketplace.optum.com/apiservices/api-sandbox-access",
+        "https://developer.optum.com/guides/eligibilityandclaims/quick-reference",
+        "https://marketplace.optum.com",
+        "https://community.optum.com/home",
+        "https://developer.optum.com/apis/eligibilityandclaims",
+        "https://developer.optum.com/apis/eligibilityandclaims/guides/get-started",
+        "https://developer.optum.com/apis/apitools/security-and-authorization-v2/try-it?endpoint=post-apip-auth-v2-token&category=eligibilityandclaims",
+        "https://developer.optum.com/apis/apitools/security-and-authorization-v3/try-it?endpoint=post-apip-auth-sntl-v1-token&category=eligibilityandclaims",
+        "https://developer.optum.com/apis/eligibilityandclaims/telehealth-medical-eligibility-and-claims-management-bundle",
+        "https://developer.optum.com/apis/eligibilityandclaims/professional-claims",
+        "https://developer.optum.com/apis/eligibilityandclaims/eligibility",
+        "https://developer.optum.com/apis/eligibilityandclaims/institutional-claims"
+      ],
+      "snippets": [
+        "nse POST /priorauth/v1/fhir/2.1/dtr/Questionnaire/$questionnaire-package Post Questionnaire Package Health Check API availability and operational-status endpoint."
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "uhc-optum",
+      "display_name": "UnitedHealthcare (Optum)",
+      "candidate_url": "https://developer.optum.com/apis/eligibilityandclaims/prior-authorization-support/reference",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "63b40ece8dd740900a625692749c6579c28ea347347623b2a7f1c52e15dd7c63",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "$inquire",
+        "$submit",
+        "hub:optum"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://developer.optum.com/",
+        "https://developer.optum.com/apis",
+        "https://developer.optum.com/guides",
+        "https://marketplace.optum.com/apiservices/api-sandbox-access",
+        "https://developer.optum.com/guides/eligibilityandclaims/quick-reference",
+        "https://marketplace.optum.com",
+        "https://community.optum.com/home",
+        "https://developer.optum.com/apis/eligibilityandclaims",
+        "https://developer.optum.com/apis/eligibilityandclaims/guides/get-started",
+        "https://developer.optum.com/apis/apitools/security-and-authorization-v2/try-it?endpoint=post-apip-auth-v2-token&category=eligibilityandclaims",
+        "https://developer.optum.com/apis/apitools/security-and-authorization-v3/try-it?endpoint=post-apip-auth-sntl-v1-token&category=eligibilityandclaims",
+        "https://developer.optum.com/apis/eligibilityandclaims/telehealth-medical-eligibility-and-claims-management-bundle",
+        "https://developer.optum.com/apis/eligibilityandclaims/professional-claims",
+        "https://developer.optum.com/apis/eligibilityandclaims/eligibility",
+        "https://developer.optum.com/apis/eligibilityandclaims/institutional-claims"
+      ],
+      "snippets": [
+        "port (PAS) operations. POST /priorauth/v1/fhir/2.1/pas/submit PAS Submit POST /priorauth/v1/fhir/2.1/pas/inquire PAS Inquire Health Check API availabil",
+        "/pas/submit PAS Submit POST /priorauth/v1/fhir/2.1/pas/inquire PAS Inquire Health Check API availability and operational-status endpoint. GET /priorauth"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "uhc-optum",
+      "display_name": "UnitedHealthcare (Optum)",
+      "candidate_url": "https://developer.optum.com/apis/optumreal-medical/real-prior-authorization/reference",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "d947369d671ba5bd9ea0721d1e120ed6a789820c78197d17f986cab1e6c5fdff",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "$inquire",
+        "$submit",
+        "CapabilityStatement",
+        "davinci-crd",
+        "davinci-dtr",
+        "hub:optum"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://developer.optum.com/",
+        "https://developer.optum.com/apis",
+        "https://developer.optum.com/guides",
+        "https://marketplace.optum.com/apiservices/api-sandbox-access",
+        "https://marketplace.optum.com",
+        "https://community.optum.com/home",
+        "https://developer.optum.com/apis/optumreal-medical",
+        "https://developer.optum.com/apis/optumreal-medical/guides/api-setup",
+        "https://developer.optum.com/apis/optumreal-medical/guides/get-started",
+        "https://developer.optum.com/apis/optumreal-medical/guides/supported-payer-ids-by-api-capability",
+        "https://developer.optum.com/apis/optumreal-medical/guides/what-is-an-api-and-why-does-it-matter-in-your-office",
+        "https://developer.optum.com/apis/optumreal-medical/guides/multi-user-access",
+        "https://developer.optum.com/apis/optumreal-medical/guides/optum-real-file-manager",
+        "https://developer.optum.com/apis/optumreal-medical/guides/real-api-release-notes",
+        "https://developer.optum.com/apis/optumreal-medical/guides/contact-information"
+      ],
+      "snippets": [
+        "hirpriorauth/v1/cdsHooksServer/{payerId}/{lob}/api/cds-services/crd-order-sign Submit POST /oihub/fhirpriorauth/v1/fhirpa/R4/{payerId}/{lob}/Claim/$submi",
+        "orauth/v1/fhirpa/R4/{payerId}/{lob}/Questionnaire/$next-question SubmitAttachment POST /oihub/fhirpriorauth/v1/fhirpa/R4/{payerId}/{lob}/Claim/$submit-att",
+        "tion/{operation} PasCapabilityStatement GET /oihub/fhirpriorauth/v1/fhirpa/R4/{payerId}/{lob}/pas/metadata DtrCapabilityStatement GET /oihub/fhirpriorauth/v1/fhirpa/R4/{payerId}/{lob}/dtr/metadata",
+        "/oihub/fhirpriorauth/v1/fhirpa/R4/{payerId}/{lob}/Claim/$submit-attachment DocumentReference GET /oihub/fhirpriorauth/v1/fhirpa/R4/{payerId}/{lob}/docume"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "uhc-optum",
+      "display_name": "UnitedHealthcare (Optum)",
+      "candidate_url": "https://developer.optum.com/guides/eligibilityandclaims/coverage-requirement-discovery-api-getting-started",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "cc36bfd070b9cedadc0ea5971b04329549e8c5bff7fea8546423e33e7f1d3fc6",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "davinci-crd",
+        "hub:optum"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://developer.optum.com/",
+        "https://developer.optum.com/apis",
+        "https://developer.optum.com/guides",
+        "https://marketplace.optum.com/apiservices/api-sandbox-access",
+        "https://marketplace.optum.com",
+        "https://community.optum.com/home",
+        "https://developer.optum.com/guides/category/eligibilityandclaims",
+        "https://developer.optum.com/guides/eligibilityandclaims/medical-network-api-release-notes",
+        "https://developer.optum.com/guides/eligibilityandclaims/get-started-with-optum-api",
+        "https://developer.optum.com/guides/eligibilityandclaims/quick-start",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-onboarding",
+        "https://developer.optum.com/guides/eligibilityandclaims/response-timeout-times",
+        "https://developer.optum.com/guides/eligibilityandclaims/eligibilityandclaims-security-and-authorization",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-environments",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-urls"
+      ],
+      "snippets": [
+        "I Environments API URLs Create a Sandbox Account Generate a Bearer Token Try Our APIs API Health Check Sandbox Predefined Fields and Values Sandbox API Values and Test Resp",
+        "through CDS Hooks. This API follows the HL7 FHIR DaVinci CRD Implementation Guide standards and facilitates: Coverage verification Prior Authorization"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "uhc-optum",
+      "display_name": "UnitedHealthcare (Optum)",
+      "candidate_url": "https://developer.optum.com/guides/eligibilityandclaims/documentation-templates-and-rules-getting-started",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "9774cb46286bf06641eb02b247ab7199afb62e91aad3ac84bf910d4255ef6e0e",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "davinci-dtr",
+        "hub:optum"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://developer.optum.com/",
+        "https://developer.optum.com/apis",
+        "https://developer.optum.com/guides",
+        "https://marketplace.optum.com/apiservices/api-sandbox-access",
+        "https://marketplace.optum.com",
+        "https://community.optum.com/home",
+        "https://developer.optum.com/guides/category/eligibilityandclaims",
+        "https://developer.optum.com/guides/eligibilityandclaims/medical-network-api-release-notes",
+        "https://developer.optum.com/guides/eligibilityandclaims/get-started-with-optum-api",
+        "https://developer.optum.com/guides/eligibilityandclaims/quick-start",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-onboarding",
+        "https://developer.optum.com/guides/eligibilityandclaims/response-timeout-times",
+        "https://developer.optum.com/guides/eligibilityandclaims/eligibilityandclaims-security-and-authorization",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-environments",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-urls"
+      ],
+      "snippets": [
+        "ntation guide . Endpoints POST /dtr/Questionnaire/$questionnaire-package \u2014 create a new questionnaire. GET /dtr/QuestionnaireResponse/{qr_id} \u2014 retrieve payer doc"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "uhc-optum",
+      "display_name": "UnitedHealthcare (Optum)",
+      "candidate_url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-support-api-getting-started",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "455f51c7dab138cbf3ef36e568e906b8a27b926da17a79c884a5eedafe8845bb",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "$inquire",
+        "$submit",
+        "hub:optum"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://developer.optum.com/",
+        "https://developer.optum.com/apis",
+        "https://developer.optum.com/guides",
+        "https://marketplace.optum.com/apiservices/api-sandbox-access",
+        "https://marketplace.optum.com",
+        "https://community.optum.com/home",
+        "https://developer.optum.com/guides/category/eligibilityandclaims",
+        "https://developer.optum.com/guides/eligibilityandclaims/medical-network-api-release-notes",
+        "https://developer.optum.com/guides/eligibilityandclaims/get-started-with-optum-api",
+        "https://developer.optum.com/guides/eligibilityandclaims/quick-start",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-onboarding",
+        "https://developer.optum.com/guides/eligibilityandclaims/response-timeout-times",
+        "https://developer.optum.com/guides/eligibilityandclaims/eligibilityandclaims-security-and-authorization",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-environments",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-urls"
+      ],
+      "snippets": [
+        "or a 278 response with a single X12 property that has a 215 EDI string. /pas/submit \u2014 formats the content in the JSON for a submission request. Accepts JSON with a single",
+        "a single X12 property that has a 215 EDI string. /pas/submit \u2014 formats the content in the JSON for a submission request. Accepts JSON with a single st",
+        "Authorization Notice of Admission (NoA) Endpoints /pas/inquire \u2014 a 275 request will be submitted to the payer or clearinghouse for a 278 response with a"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "uhc-optum",
+      "display_name": "UnitedHealthcare (Optum)",
+      "candidate_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "06bef725f7b1510fd7313e94d378515b3cb99432b9004967562d700c1a9b9ac3",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [
+        "cdex_submit_attachment",
+        "pas_inquire",
+        "pas_submit"
+      ],
+      "matched_markers": [
+        "$inquire",
+        "$submit",
+        "CapabilityStatement",
+        "cdex_submit_attachment",
+        "davinci-crd",
+        "davinci-dtr",
+        "davinci-pas",
+        "hub:optum",
+        "pas_inquire",
+        "pas_submit"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://developer.optum.com/",
+        "https://developer.optum.com/apis",
+        "https://developer.optum.com/guides",
+        "https://marketplace.optum.com/apiservices/api-sandbox-access",
+        "https://marketplace.optum.com",
+        "https://community.optum.com/home",
+        "https://developer.optum.com/guides/category/optumreal-medical",
+        "https://developer.optum.com/guides/optumreal-medical/api-setup",
+        "https://developer.optum.com/guides/optumreal-medical/upcoming-claim-actions-and-inquiry-changes",
+        "https://developer.optum.com/guides/optumreal-medical/get-started",
+        "https://developer.optum.com/guides/optumreal-medical/supported-payer-ids-by-api-capability",
+        "https://developer.optum.com/guides/optumreal-medical/what-is-an-api-and-why-does-it-matter-in-your-office",
+        "https://developer.optum.com/guides/optumreal-medical/overview-interoperability",
+        "https://developer.optum.com/guides/optumreal-medical/interoperability-faq",
+        "https://developer.optum.com/guides/optumreal-medical/multi-user-access"
+      ],
+      "snippets": [
+        "c submission of prior authorization requests using the FHIR Prior Authorization Support (PAS) $submit operation, aligned with CMS Burden Reduction requirements. The API accepts a structured request with supporting documentation, validates it against FHIR and payer-specific rules, and returns adjudication results including status (approved, pended, or denied) along with any errors or informational messages. The $submit operation is defined in the HL7 FHIR Prior Authorization Support (PAS) Implementation Guide . It allows providers to electronically submit prior authorization requests to payers in a standardised format, meeting CMS Burden Reduction requirements. This API accepts a FHIR Bundle containing the prior authorization request and supporting documentation, validates the request for compliance and business rules, and returns adjudication results and any error or informational messages. What Does $submit Perform? Receives a prior authorization request from the provider. Validates: FHIR structure and re",
+        "Case Search (FHIR) Enables retrieval of previously submitted prior authorization cases using a FHIR-based inqui",
+        "ubmit Post PAS Inquire baseURL /fhirpa/R4/ {PayerID}/{LOB} /Claim/$inquire \ud83d\udcd8 NOTE DO NOT perform load testing or production data testing in the sandbox environment. Please us",
+        "Submit Attachment -CDEX (FHIR) Enables submission of supporting clinical and administrative documentation to an existing pr"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='fhir_documented')."
+    },
+    {
+      "payer_id": "uhc-optum",
+      "display_name": "UnitedHealthcare (Optum)",
+      "candidate_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/resources/data/data-exchange-table.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "a1c04312b664ec8d3fd030ae865b6df3b437c66513e6f93701fee3893341a033",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "davinci-crd",
+        "davinci-dtr",
+        "davinci-pas"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://hl7.org/fhir/R4/",
+        "https://hl7.org/fhir/us/core/STU6.1/",
+        "https://www.hl7.org/implement/standards/product_brief.cfm?product_id=144",
+        "https://hl7.org/fhir/uv/subscriptions-backport/history.html",
+        "https://hl7.org/cda/us/ccda/history.html",
+        "https://hl7.org/fhir/us/davinci-atr/history.html",
+        "https://hl7.org/fhir/us/bser/history.html",
+        "https://oncprojectracking.healthit.gov/wiki/spaces/TechLab360X/pages/18776122/360X+Implementation+Guide",
+        "https://hl7.org/fhir/us/davinci-crd/history.html",
+        "https://hl7.org/fhir/us/davinci-dtr/history.html",
+        "https://hl7.org/fhir/us/davinci-pas/history.html",
+        "https://hl7.org/fhir/uv/deqm/history.html",
+        "https://hl7.org/fhir/us/davinci-cdex/history.html",
+        "https://www.uhcprovider.com/en/resource-library/secure-file-transfer-protocol.html",
+        "https://directtrust.org/what-we-do/direct-secure-messaging"
+      ],
+      "snippets": [
+        "360X+Implementation+Guide https://hl7.org/fhir/us/davinci-crd/history.html https://hl7.org/fhir/us/davinci-dtr/history.html https://hl7.org/fhir/us/dav",
+        "/davinci-crd/history.html https://hl7.org/fhir/us/davinci-dtr/history.html https://hl7.org/fhir/us/davinci-pas/history.html https://hl7.org/fhir/uv/deq",
+        "/davinci-dtr/history.html https://hl7.org/fhir/us/davinci-pas/history.html https://hl7.org/fhir/uv/deqm/history.html https://hl7.org/fhir/us/davinci-cd"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
     {
       "payer_id": "aetna",
       "display_name": "Aetna (CVS Health)",
@@ -21,7 +2028,7 @@
       "source_kind": "primary_portal",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "2c373865f672b1d09e21a2fcff15cdb41de0981d4362fe32dfd592a47bd1b28c",
+      "sha256": "0561c6add40a4a75a63bd885be45a78fb44a6c1715840f7b5f642c973bcf1956",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "crd",
@@ -32,6 +2039,7 @@
         "cdex",
         "crd",
         "dtr",
+        "hub:1uphealth",
         "pas",
         "secondary_spec_verified"
       ],
@@ -45,101 +2053,163 @@
       "review_reason": "Domain and detected workflows (['crd', 'dtr', 'pas_submit']) already covered under tier='fhir_documented'."
     },
     {
-      "payer_id": "aetna",
-      "display_name": "Aetna (CVS Health)",
-      "candidate_url": "https://developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf",
-      "source_kind": "gated_pdf",
-      "is_pdf": true,
-      "is_off_domain": false,
-      "sha256": "bfb53394c4e70db1d0220aaa00a3c09d82cd758fb6efe00298c5032302e0f4e2",
-      "signal_classification": "workflow_or_preview_disclosure",
-      "workflows_detected": [
-        "cdex_submit_attachment",
-        "crd",
-        "dtr",
-        "pas_inquire",
-        "pas_submit"
-      ],
-      "matched_markers": [
-        "cdex_submit_attachment",
-        "crd",
-        "dtr",
-        "pas_inquire",
-        "pas_submit"
-      ],
-      "fhir_base_urls": [],
-      "extracted_urls": [],
-      "snippets": [
-        "developersupport@aetna.com 4/4/2025 Prior Authorization New Coverage Requirement Discovery (CRD) functionality is available in Production for provider systems to query whether prior auth is",
-        "ion models and does not affect existing application access. Questionnaire Improvements Questionnaires for all application types are updated with improved guidance, validatio",
-        "n generation is again available. Prior Authorization \u2022 CDex $submit-attachment for Prior Authorization Support (PAS). o API: /clinicaldataexchange/v1/$submit-attachmen",
-        "change-fhir \u2022 Prior Authorization Support (PAS) $submit and $inquire functionalities are available in Production environment. o APIs: \u25aa /priorauthorizationsupport/v1/Cl"
-      ],
-      "current_disclosure_tier": "fhir_documented",
-      "current_evidence_url": "https://developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf",
-      "coverage_status": "already_covered",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='fhir_documented')."
-    },
-    {
       "payer_id": "bcbs-rhode-island",
       "display_name": "Blue Cross & Blue Shield of Rhode Island (BCBSRI)",
       "candidate_url": "https://www.bcbsri.com/developers",
-      "source_kind": "primary_portal",
+      "source_kind": "watch_url",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "5cedb3c6b2c2cffb8bbd9a5442df05f08b6b4414d7766a845314ff0e178c4f3a",
+      "sha256": "debcd798775041bb1d11c3867c6e0004e1b981a7ce0e131bce7ba88acd374904",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "crd",
-        "dtr",
-        "pas_submit"
+        "dtr"
       ],
       "matched_markers": [
-        "cms_0057",
         "crd",
-        "dtr",
-        "pas",
-        "payer_to_payer",
-        "prior_auth_api"
+        "dtr"
       ],
       "fhir_base_urls": [],
-      "extracted_urls": [],
+      "extracted_urls": [
+        "https://www.bcbsri.com/finddoctor",
+        "https://www.bcbsri.com/contact",
+        "https://es.bcbsri.com",
+        "https://pt.bcbsri.com",
+        "https://www.bcbsri.com",
+        "https://www.bcbsri.com/employers",
+        "https://www.bcbsri.com/brokers",
+        "https://www.bcbsri.com/providers",
+        "https://www.bcbsri.com/",
+        "https://www.bcbsri.com/individual",
+        "https://www.bcbsri.com/medicare",
+        "https://www.bcbsri.com/employee/",
+        "https://www.bcbsri.com/search",
+        "https://myportal.bcbsri.com/en/member",
+        "https://myportal.bcbsri.com/es/member"
+      ],
       "snippets": [
-        "cess API documentation Provider Directory API documentation CMS-0057-F Payer-to-Payer Onboarding and API Specification Payer-to-Payer Data Exchange en",
-        "on between health plans for eligible Medicare members. This CMS-0057-F compliant service helps improve continuity of care by allowing clinical and cov",
-        "scovery (CRD), Documentation Templates and Rules (DTR), and Prior Authorization Support (PAS). Provider and EHR Onboarding and API Specifications For questions or onbo",
-        "onboarding and technical requirements for Provider Access, Coverage Requirements Discovery (CRD), Documentation Templates and Rules (DTR), and Prior Authorization Support"
+        "onboarding and technical requirements for Provider Access, Coverage Requirements Discovery (CRD), Documentation Templates and Rules (DTR), and Prior Authorization Support (PAS). Provider and",
+        "for Provider Access, Coverage Requirements Discovery (CRD), Documentation Templates and Rules (DTR), and Prior Authorization Support (PAS). Provider and EHR Onboarding and API Specifications Fo"
       ],
       "current_disclosure_tier": "fhir_documented",
       "current_evidence_url": "https://interop.bcbsri.com/",
       "coverage_status": "already_covered",
       "already_covered_in_epa_disclosures": true,
-      "review_reason": "Domain and detected workflows (['crd', 'dtr', 'pas_submit']) already covered under tier='fhir_documented'."
+      "review_reason": "Domain and detected workflows (['crd', 'dtr']) already covered under tier='fhir_documented'."
     },
     {
-      "payer_id": "humana",
-      "display_name": "Humana",
-      "candidate_url": "https://developers.humana.com/",
-      "source_kind": "known_spec_url",
+      "payer_id": "maryland-care",
+      "display_name": "Maryland Physicians Care",
+      "candidate_url": "https://1up.health/blog/what-you-need-to-know-about-fhir-implementation-guides-for-cdex-and-pdex/",
+      "source_kind": "sitemap_discovered",
       "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "d482e14480281f61008d20899cfd92a33db40c7fb148657d53e37950e0aa989e",
+      "is_off_domain": true,
+      "sha256": "7c5134b4acb91faf1aa13c53cd71e555bf9b5b0559c90d814a04242d50893ceb",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
-        "crd"
+        "cdex_submit_attachment"
       ],
       "matched_markers": [
-        "crd"
+        "cdex_submit_attachment",
+        "hub:1uphealth"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://1up.health",
+        "https://1up.health/products/platform/",
+        "https://1up.health/products/electronic-prior-authorization/",
+        "https://1up.health/products/payer-to-payer-data-exchange/",
+        "https://1up.health/products/provider-access/",
+        "https://1up.health/products/patient-access/",
+        "https://1up.health/products/provider-directory/",
+        "https://1up.health/products/formulary/",
+        "https://1up.health/products/1up-clinical-connect/",
+        "https://1up.health/solutions/cms-0057-f/",
+        "https://1up.health/solutions/cms-9115-f/",
+        "https://1up.health/solutions/cms-4208-f2/",
+        "https://1up.health/solutions/clinical-data-acquisition/",
+        "https://1up.health/resources/2026-2027-strategic-interoperability-guide/",
+        "https://1up.health/1uphealth-alternatives/"
+      ],
+      "snippets": [
+        "What You Need to Know about FHIR Implementation Guides for CDex and PDex by 1upHealth June 13, 2024 Table of Contents Stay up to date with the latest from 1upHealt"
+      ],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.marylandphysicianscare.com/interoperability/",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows (['cdex_submit_attachment']) already covered under tier='preview_documented'."
+    },
+    {
+      "payer_id": "maryland-care",
+      "display_name": "Maryland Physicians Care",
+      "candidate_url": "https://1up.health/blog/what-you-should-know-about-the-hti-5-proposed-rule-health-data-technology-and-interoperability/",
+      "source_kind": "sitemap_discovered",
+      "is_pdf": false,
+      "is_off_domain": true,
+      "sha256": "176fafd3185781bdf5468033cc7fc9fad57ba2592b17adcb21e96dd95598bbe6",
+      "signal_classification": "workflow_or_preview_disclosure",
+      "workflows_detected": [
+        "cdex_submit_attachment"
+      ],
+      "matched_markers": [
+        "cdex_submit_attachment",
+        "hub:1uphealth"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://1up.health",
+        "https://1up.health/products/platform/",
+        "https://1up.health/products/electronic-prior-authorization/",
+        "https://1up.health/products/payer-to-payer-data-exchange/",
+        "https://1up.health/products/provider-access/",
+        "https://1up.health/products/patient-access/",
+        "https://1up.health/products/provider-directory/",
+        "https://1up.health/products/formulary/",
+        "https://1up.health/products/1up-clinical-connect/",
+        "https://1up.health/solutions/cms-0057-f/",
+        "https://1up.health/solutions/cms-9115-f/",
+        "https://1up.health/solutions/cms-4208-f2/",
+        "https://1up.health/solutions/clinical-data-acquisition/",
+        "https://1up.health/resources/2026-2027-strategic-interoperability-guide/",
+        "https://1up.health/1uphealth-alternatives/"
+      ],
+      "snippets": [
+        "ransactions. With the various recent HL7 HIR API standards (CDex, PDex, prior authorization), providers and payers can be sharing data relatively continuously. Whil"
+      ],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.marylandphysicianscare.com/interoperability/",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows (['cdex_submit_attachment']) already covered under tier='preview_documented'."
+    },
+    {
+      "payer_id": "maryland-care",
+      "display_name": "Maryland Physicians Care",
+      "candidate_url": "https://www.marylandphysicianscare.com/interoperability/",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "d61648ebea6ce66ca1c1d3dc98b0b404b5a0051cf075f232eed02b888bc8830d",
+      "signal_classification": "workflow_or_preview_disclosure",
+      "workflows_detected": [
+        "crd",
+        "dtr"
+      ],
+      "matched_markers": [
+        "cdex",
+        "crd",
+        "dtr",
+        "prior_auth_api",
+        "secondary_spec_verified"
       ],
       "fhir_base_urls": [],
       "extracted_urls": [],
       "snippets": [
-        "ization Electronic prior authorization workflows, including coverage requirements discovery, request submission, supporting documentation exchange, and author... View Specs >> CMS-0057-F",
-        "Electronic prior authorization workflows, including coverage requirements discovery, request submission, supporting documentation exchange, and author..."
+        "sted in connecting to Maryland Physicians Care\u2019s electronic prior authorization APIs, please click here for more information. Back to top You are leaving this site"
       ],
       "current_disclosure_tier": "preview_documented",
-      "current_evidence_url": "https://developers.humana.com/",
+      "current_evidence_url": "https://www.marylandphysicianscare.com/interoperability/",
       "coverage_status": "already_covered",
       "already_covered_in_epa_disclosures": true,
       "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='preview_documented')."
@@ -148,33 +2218,41 @@
       "payer_id": "sharp-health-plan",
       "display_name": "Sharp Health Plan",
       "candidate_url": "https://www.sharphealthplan.com/api-access-for-developers",
-      "source_kind": "primary_portal",
+      "source_kind": "watch_url",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "90ab8d8bfdf093a9493cbe2dab873418f2848d069518234cd5c9aee938d0c0f2",
+      "sha256": "ae6f5bdc6eb210ac81a7035cb6808f3f292d97086cfc3251eca317086fd2b670",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "crd",
-        "dtr",
-        "pas_submit"
+        "dtr"
       ],
       "matched_markers": [
-        "cms_0057",
         "crd",
         "dtr",
-        "optum",
-        "pas",
-        "payer_to_payer",
-        "prior_auth_api",
-        "provider_access"
+        "hub:optum"
       ],
       "fhir_base_urls": [],
-      "extracted_urls": [],
+      "extracted_urls": [
+        "https://www.sharphealthplan.com/",
+        "https://www.sharphealthplan.com/login",
+        "https://www.sharphealthplan.com/search",
+        "https://es.sharphealthplan.com",
+        "https://www.sharpmedicareadvantage.com/need-a-new-medicare-advantage-plan",
+        "https://www.hl7.org/fhir/overview.html",
+        "https://provider-directory.shp-aws-prod-webdev.sharp.com/register",
+        "https://open.epic.com/DeveloperResources",
+        "https://formulary.shp-aws-prod-webdev.sharp.com/docs",
+        "https://www.uhc.com/legal/interoperability-apis",
+        "https://www.sharphealthplan.com/contact-us/faq?section=Employers&sub=TransparencyinCoverage",
+        "https://www.sharphealthplan.com/docs/default-source/price-transparency/2026-11-tableofcontents.zip",
+        "https://www.sharphealthplan.com/docs/default-source/price-transparency/2026-11-allowed_amounts.zip",
+        "https://docs.sharphealthplan.com/shp-documents/doc/2026-11-IN_NETWORK_CAP.zip",
+        "https://docs.sharphealthplan.com/shp-documents/doc/2026-11-IN_NETWORK_FFS.zip"
+      ],
       "snippets": [
-        "nd CMS Interoperability and Prior Authorization Final Rule, CMS-0057-F. OptumHealth Behavioral Solutions of California (Optum Behavioral Health) manag",
-        "lient IDs provided by Epic during the registration process. Prior Authorization API Three prior authorization APIs streamline the referral process for providers. C",
-        "ing the registration process. Prior Authorization API Three prior authorization APIs streamline the referral process for providers. Coverage Requirement Discovery",
-        "rral process for providers. Coverage Requirement Discovery (CRD) will determine whether a service is covered, prior authorization is required,"
+        "ization APIs streamline the referral process for providers. Coverage Requirement Discovery (CRD) will determine whether a service is covered, prior authorization is required, or a service is",
+        "prior authorization is required, or a service is delegated. Documentation Templates and Rules (DTR) allows providers to submit supporting documentation electronically. Prior Authorization Suppo"
       ],
       "current_disclosure_tier": "preview_documented",
       "current_evidence_url": "https://www.sharphealthplan.com/api-access-for-developers",
@@ -186,9 +2264,9 @@
       "payer_id": "uhc-optum",
       "display_name": "UnitedHealthcare (Optum)",
       "candidate_url": "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-fhir-hub-getting-started",
-      "source_kind": "known_spec_url",
+      "source_kind": "watch_url",
       "is_pdf": false,
-      "is_off_domain": true,
+      "is_off_domain": false,
       "sha256": "35ad119a6a0fc1dc4351c0dc676075eac79263a425ccf214f265c88579031c42",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
@@ -201,10 +2279,27 @@
         "cdex_submit_attachment",
         "crd",
         "dtr",
+        "hub:optum",
         "pas_submit"
       ],
       "fhir_base_urls": [],
-      "extracted_urls": [],
+      "extracted_urls": [
+        "https://developer.optum.com/",
+        "https://developer.optum.com/apis",
+        "https://developer.optum.com/guides",
+        "https://marketplace.optum.com/apiservices/api-sandbox-access",
+        "https://marketplace.optum.com",
+        "https://community.optum.com/home",
+        "https://developer.optum.com/guides/category/eligibilityandclaims",
+        "https://developer.optum.com/guides/eligibilityandclaims/medical-network-api-release-notes",
+        "https://developer.optum.com/guides/eligibilityandclaims/get-started-with-optum-api",
+        "https://developer.optum.com/guides/eligibilityandclaims/quick-start",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-onboarding",
+        "https://developer.optum.com/guides/eligibilityandclaims/response-timeout-times",
+        "https://developer.optum.com/guides/eligibilityandclaims/eligibilityandclaims-security-and-authorization",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-environments",
+        "https://developer.optum.com/guides/eligibilityandclaims/api-urls"
+      ],
       "snippets": [
         "tting Started V1 Clinical Data Exchange API Getting Started Coverage Requirements Discovery API Getting Started Documentation Templates and Rules FAQs Medical Network Claim Status Guides Read",
         "tion request, and sends any additional documents if needed. Coverage Requirement Discovery (CRD) API \u2192 checks if approval is needed. For detailed information, please refer to the 275 Attachm",
@@ -216,39 +2311,6 @@
       "coverage_status": "already_covered",
       "already_covered_in_epa_disclosures": true,
       "review_reason": "Domain and detected workflows (['cdex_submit_attachment', 'crd', 'dtr', 'pas_submit']) already covered under tier='fhir_documented'."
-    },
-    {
-      "payer_id": "uhc-optum",
-      "display_name": "UnitedHealthcare (Optum)",
-      "candidate_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
-      "source_kind": "known_spec_url",
-      "is_pdf": false,
-      "is_off_domain": true,
-      "sha256": "06bef725f7b1510fd7313e94d378515b3cb99432b9004967562d700c1a9b9ac3",
-      "signal_classification": "workflow_or_preview_disclosure",
-      "workflows_detected": [
-        "cdex_submit_attachment",
-        "pas_inquire",
-        "pas_submit"
-      ],
-      "matched_markers": [
-        "cdex_submit_attachment",
-        "pas_inquire",
-        "pas_submit"
-      ],
-      "fhir_base_urls": [],
-      "extracted_urls": [],
-      "snippets": [
-        "c submission of prior authorization requests using the FHIR Prior Authorization Support (PAS) $submit operation, aligned with CMS Burden Reduction requirements. The API accepts a structured request with supporting documentation, validates it against FHIR and payer-specific rules, and returns adjudication results including status (approved, pended, or denied) along with any errors or informational messages. The $submit operation is defined in the HL7 FHIR Prior Authorization Support (PAS) Implementation Guide . It allows providers to electronically submit prior authorization requests to payers in a standardised format, meeting CMS Burden Reduction requirements. This API accepts a FHIR Bundle containing the prior authorization request and supporting documentation, validates the request for compliance and business rules, and returns adjudication results and any error or informational messages. What Does $submit Perform? Receives a prior authorization request from the provider. Validates: FHIR structure and re",
-        "Case Search (FHIR) Enables retrieval of previously submitted prior authorization cases using a FHIR-based inqui",
-        "ubmit Post PAS Inquire baseURL /fhirpa/R4/ {PayerID}/{LOB} /Claim/$inquire \ud83d\udcd8 NOTE DO NOT perform load testing or production data testing in the sandbox environment. Please us",
-        "Submit Attachment -CDEX (FHIR) Enables submission of supporting clinical and administrative documentation to an existing pr"
-      ],
-      "current_disclosure_tier": "fhir_documented",
-      "current_evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
-      "coverage_status": "already_covered",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='fhir_documented')."
     },
     {
       "payer_id": "caresource",
@@ -313,54 +2375,495 @@
       "review_reason": "Domain and detected workflows (['cms_0057', 'coming_soon', 'payer_to_payer', 'prior_auth_api', 'provider_access']) already covered under tier='preview_documented'."
     },
     {
-      "payer_id": "maryland-care",
-      "display_name": "Maryland Physicians Care",
-      "candidate_url": "https://www.marylandphysicianscare.com/interoperability/",
-      "source_kind": "primary_portal",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "d61648ebea6ce66ca1c1d3dc98b0b404b5a0051cf075f232eed02b888bc8830d",
-      "signal_classification": "preview_or_bulletin",
+      "payer_id": "amerihealth-caritas",
+      "display_name": "AmeriHealth Caritas",
+      "candidate_url": "https://www.amerihealthcaritasdc.com/content/dam/amerihealth-caritas/acdc/pdf/provider/forms/2026/102926-provider-alert-cms-interoperability-prior-auth-requirements.pdf.coredownload.inline.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "316748c2301e266daaab1fbfe4fea0717293c73a300b181ad31d0a835dc99723",
+      "signal_classification": "delegation_or_hub_mention",
       "workflows_detected": [],
-      "matched_markers": [
-        "prior_auth_api"
-      ],
+      "matched_markers": [],
       "fhir_base_urls": [],
       "extracted_urls": [],
-      "snippets": [
-        "sted in connecting to Maryland Physicians Care\u2019s electronic prior authorization APIs, please click here for more information. Back to top You are leaving this site"
-      ],
+      "snippets": [],
       "current_disclosure_tier": "preview_documented",
-      "current_evidence_url": "https://www.marylandphysicianscare.com/interoperability/",
+      "current_evidence_url": "https://www.amerihealthcaritasdc.com/content/dam/amerihealth-caritas/acdc/pdf/provider/forms/2026/102926-provider-alert-cms-interoperability-prior-auth-requirements.pdf.coredownload.inline.pdf",
       "coverage_status": "already_covered",
       "already_covered_in_epa_disclosures": true,
       "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='preview_documented')."
     },
     {
-      "payer_id": "centene",
-      "display_name": "Centene (Ambetter / WellCare / Sunshine)",
-      "candidate_url": "https://www.centene.com/developer-fhir-apis.html",
-      "source_kind": "known_spec_url",
-      "is_pdf": false,
+      "payer_id": "bcbs-az",
+      "display_name": "Blue Cross Blue Shield of Arizona (AZ Blue)",
+      "candidate_url": "https://assets.azblue.com/m/4f85025f7b61a595/original/2025-MA-Prior-Auth-Metrics-Report.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
       "is_off_domain": true,
-      "sha256": "b9c970d27b29dd20b1a350e0e528387068f4e930846332fcdeef7ce1126ae64a",
-      "signal_classification": "preview_or_bulletin",
-      "workflows_detected": [
-        "athenaone_fhir_pa"
+      "sha256": "35a48f477a0595e86c666e26e91b37f9fcf6832ce986b88d8dbee01318681a64",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.azblue.com/newsroom/viewpoints/answers-you-need-action-when-it-counts",
+        "http://rapidresponse@azblue.com/",
+        "https://edge.sitecorecloud.io/bluecross-6f8ea2ea/media/project/bcbs-az/azblue/data/media/files/providers/resources/code-lists/az-blue-prior-auth-code-lists.xlsx",
+        "https://www.azblue.com/prior-authorization-lookup/members"
       ],
+      "snippets": [],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.azblue.com/interoperability",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='undisclosed'."
+    },
+    {
+      "payer_id": "bcbs-rhode-island",
+      "display_name": "Blue Cross & Blue Shield of Rhode Island (BCBSRI)",
+      "candidate_url": "https://www.bcbsri.com/sites/default/files/developers/BCBSRI_FHIR_Technical_Documentation_v2.2.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "7d1853163979f0f49dccad4622f2db149cb277a9b85f16c5aa4292d16b1291fb",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "http://hl7.org/fhir/us/davinci-pdex-plan-net/",
+        "https://hl7.org/fhir/us/davinci-pdex-plan-net/STU1.2/index.html",
+        "https://transmitapi.goperspecta.com/v2/bcbsri",
+        "http://hl7.org/fhir/us/davinci-pdex-plan-",
+        "http://nucc.org/provider-",
+        "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+        "http://hl7.org/fhir/sid/us-npi",
+        "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-",
+        "http://nucc.org/provider-taxonomy",
+        "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/network-",
+        "https://hl7.org/fhir/us/davinci-pdex-plan-",
+        "https://validator.fhir.org"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://interop.bcbsri.com/",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "blue-kc",
+      "display_name": "Blue Cross and Blue Shield of Kansas City (Blue KC)",
+      "candidate_url": "https://bluekcmemberportal.azureedge.net/pdf/myhealthdata/OnyxOS-ProviderAccessAPI-UserManual.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "00163d0747ee973b12c04b11cdcb8efa14b3036263c6a6eb36b661b7cae04740",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
       "matched_markers": [
-        "athenaone_fhir_pa"
+        "hub:onyx-safhir"
       ],
       "fhir_base_urls": [],
-      "extracted_urls": [],
+      "extracted_urls": [
+        "https://www.federalregister.gov/documents/2024/02/08/2024-00895/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-advancing-interoperability",
+        "https://build.fhir.org/ig/HL7/davinci-atr/index.html",
+        "https://build.fhir.org/ig/HL7/davinci-atr/StructureDefinition-atr-group.html",
+        "https://build.fhir.org/ig/HL7/davinci-atr/spec.html",
+        "https://build.fhir.org/ig/HL7/davinci-atr/OperationDefinition-davinci-data-export.html",
+        "https://build.fhir.org/ig/HL7/davinci-atr/OperationDefinition-member-add.html",
+        "https://build.fhir.org/ig/HL7/davinci-atr/OperationDefinition-member-remove.html",
+        "https://build.fhir.org/ig/HL7/davinci-atr/OperationDefinition-attribution-status.html",
+        "https://build.fhir.org/ig/HL7/davinci-atr/OperationDefinition-confirm-attribution-list.html",
+        "https://login.microsoftonline.com/{tenant_id",
+        "https://www.onyxhealth.io/onyxos/"
+      ],
       "snippets": [
-        "laintiff MyPlaintiff's Website MyPlaintiff's Privacy Policy FHIR Prior Authorization API Electronic Prior Authorization The FHIR Prior Authorization API supports standards-based electronic exchange of information needed for the prior authorization process between providers and health plans. AthenaOne AthenaOne's Website AthenaOne's Privacy Policy Provider Access API Health Data Sharing with Providers The Provider Access API sup"
+        "nt ID, Client Secret, and Token URL\u2014required to generate an access token and securely interact with the API. Step 1: Access the OnyxOS Developer Portal \u2022 Navigate to [Devel"
       ],
       "current_disclosure_tier": "undisclosed",
-      "current_evidence_url": "https://www.centene.com/developer-fhir-apis.html",
-      "coverage_status": "dismissed_false_positive",
+      "current_evidence_url": "https://data.bluekc.com/",
+      "coverage_status": "already_covered",
       "already_covered_in_epa_disclosures": true,
-      "review_reason": "Reviewed 2026-12-20T00:00:00Z and dismissed: athenaOne FHIR Prior Authorization API signal is already scored in the hub/EHR score (s_hub); kept undisclosed here to avoid double-counting."
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='undisclosed'."
+    },
+    {
+      "payer_id": "commonwealth-care-alliance",
+      "display_name": "Commonwealth Care Alliance (CCA)",
+      "candidate_url": "https://www.commonwealthcarealliance.org/wp-content/uploads/2026/12/MA-Multi-P-5944916-Interoperability-Network-Notification-1.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "16709f0ca3f7d878d854177b50775ba000b24c4e863488f60d73f00829b70b04",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.caresource.com/members/contact-us/",
+        "https://healthplanresources.com/",
+        "https://www.caresource.com/about-us/legal/interoperability-apis/"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.commonwealthcarealliance.org/wp-content/uploads/2026/12/MA-Multi-P-5944916-Interoperability-Network-Notification-1.pdf",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='preview_documented')."
+    },
+    {
+      "payer_id": "elevance-anthem",
+      "display_name": "Elevance Health (Anthem)",
+      "candidate_url": "https://www.elevancehealth.com/content/dam/elevance-health/articles/ppi_assets/52/Advancing%20Interoperability%20Requires%20Close%20Collaboration%20between%20Plans%20and%20Providers.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "c6d3516b93f2c59a91da1cf1af08c311e56d86bef4587ef4155a89a65995efec",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.healthit.gov/sites/default/files/page/2018-12/2018-HITECH-report-to-congress.pdf",
+        "https://www.healthit.gov/sites/default/files/page/2018-11/Interop%20variation_0.pdf",
+        "https://www.pewtrusts.org/en/research-and-analysis/reports/2018/10/02/enhanced-patient-matching-critical-to-achieving-full-promise-of-digital-health-records",
+        "https://www.healthit.gov/data/quickstats/individuals-use-technology-track-health-care-charges-and-costs",
+        "https://www.healthaffairs.org/doi/10.1377/hlthaff.2010.0503",
+        "https://www.cms.gov/newsroom/fact-sheets/interoperability-and-patient-access-fact-sheet",
+        "https://www.healthaffairs.org/do/10.1377/forefront.20200108.82072/full/",
+        "https://www.healthit.gov/data/quickstats/gaps-individuals-information-exchange",
+        "https://www.cms.gov/Regulations-and-Guidance/Legislation/EHRIncentivePrograms/Downloads/February2018_SummaryReport.pdf",
+        "https://www.healthit.gov/sites/default/files/page/2019-04/AHAEHRUseDataBrief.pdf",
+        "https://www.healthit.gov/data/quickstats",
+        "https://www.healthit.gov/sites/default/files/facas/21st%20Century%20Cures%20Act%20and%20Office%20of%20Policy%20Updates%20-%20Presentation.pdf",
+        "https://www.cms.gov/about-cms/obrhi/faqs",
+        "https://www.healthit.gov/curesrule/resources/information-blocking-faqs",
+        "https://www.healthit.gov/topic/information-blocking"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program/",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='delegated_only'."
+    },
+    {
+      "payer_id": "hcsc",
+      "display_name": "HCSC (BCBS IL / TX / OK / NM / MT)",
+      "candidate_url": "https://www.bcbsil.com/docs/provider/il/education/inpatient-preauth.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "f7d4574ccfc51e86db0900334555d295f100320efebc7c60fffc9f016119c1a5",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [
+        "hub:availity"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.bcbsil.com/provider/education/education-reference/provider-tools/blueapprovr",
+        "https://www.bcbstx.com/provider/education/education/tools/blueApprovR",
+        "https://www.bcbsil.com/provider/education/education-reference/provider-tools/availity-predetermination-benefits-online",
+        "https://www.bcbsil.com/provider/education/education-reference/provider-tools/availity-authorizations"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.bcbsil.com/provider/education/education-reference/news/2026/9-11-2026-interoperability-and-prior-authorization-faq",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='preview_documented'."
+    },
+    {
+      "payer_id": "hcsc",
+      "display_name": "HCSC (BCBS IL / TX / OK / NM / MT)",
+      "candidate_url": "https://www.bcbsil.com/docs/provider/il/education/ivr-caller-guide-bh-ip-preauth.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "ad39db4ea95838fa263eb231cef670619a01abd4bc00e0f824527f2c78c1645d",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [
+        "hub:availity"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.bcbsil.com/provider/education/education-reference/provider-tools/availity-authorizations"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.bcbsil.com/provider/education/education-reference/news/2026/9-11-2026-interoperability-and-prior-authorization-faq",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='preview_documented'."
+    },
+    {
+      "payer_id": "hcsc",
+      "display_name": "HCSC (BCBS IL / TX / OK / NM / MT)",
+      "candidate_url": "https://www.bcbsil.com/docs/provider/il/education/outpatient-preauth.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "da6787d4c532d9e0b69fb2603edea0bd96f035637a5aed0b76df9483bb1ef91b",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [
+        "hub:availity"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.bcbsil.com/provider/education/education-reference/provider-tools/blueapprovr",
+        "https://www.bcbstx.com/provider/education/education/tools/blueApprovR",
+        "https://www.bcbsil.com/provider/education/education-reference/provider-tools/availity-predetermination-benefits-online",
+        "https://www.bcbsil.com/provider/education/education-reference/provider-tools/availity-authorizations"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.bcbsil.com/provider/education/education-reference/news/2026/9-11-2026-interoperability-and-prior-authorization-faq",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='preview_documented'."
+    },
+    {
+      "payer_id": "hcsc",
+      "display_name": "HCSC (BCBS IL / TX / OK / NM / MT)",
+      "candidate_url": "https://www.bcbsil.com/docs/provider/il/education/preauth-check-status.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "5b71c581a59df1545809d5e0068caa614db65d11031768e13b0ed8abf9c102ba",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [
+        "hub:availity"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.bcbsil.com/provider/education/education-reference/provider-tools/blueapprovr",
+        "https://www.bcbstx.com/provider/education/education/tools/blueApprovR",
+        "https://www.bcbsil.com/provider/education/education-reference/provider-tools/availity-predetermination-benefits-online",
+        "https://www.bcbsil.com/provider/education/education-reference/provider-tools/availity-authorizations"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.bcbsil.com/provider/education/education-reference/news/2026/9-11-2026-interoperability-and-prior-authorization-faq",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='preview_documented'."
+    },
+    {
+      "payer_id": "independent-health-ny",
+      "display_name": "Independent Health",
+      "candidate_url": "https://isp.healthit.gov/sites/default/files/2020-07/USCDI-Version-1-July-2020-Errata-Final.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "f86a8ce7b03a2ab8792817bbf4af5cf682048dcf4bcdfebbc1b425304b2af74d",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.healthit.gov/sites/default/files/170299_",
+        "https://obamawhitehouse.archives.gov/omb/fedreg_1997standards",
+        "https://www.cdc.gov/phin/resources/vocabulary/index.html",
+        "http://www.rfc-editor.org/info/rfc5646",
+        "https://tools.ietf.org/html/bcp47",
+        "https://www.fda.gov/MedicalDevices/Device"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.independenthealth.com/individuals-and-families/tools-forms-and-more/interop-api-developer",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='undisclosed'."
+    },
+    {
+      "payer_id": "maryland-care",
+      "display_name": "Maryland Physicians Care",
+      "candidate_url": "https://www.marylandphysicianscare.com/wp-content/uploads/2026/03/ePA_ProviderEd_SummaryofWhatisComing-MPC_102626-converted-1.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "668c9a0277f86b97ef0e869a6f69127cbb1090a747026e2c1d6ea28a25a665ab",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [
+        "hub:1uphealth"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.marylandphysicianscare.com/providers/",
+        "https://1up.health/"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "preview_documented",
+      "current_evidence_url": "https://www.marylandphysicianscare.com/interoperability/",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='preview_documented'."
+    },
+    {
+      "payer_id": "mclaren-health-plan",
+      "display_name": "McLaren Health Plan",
+      "candidate_url": "https://www.mclarenhealthplan.org/Uploads/Public/Documents/HealthPlan/documents/Interoperability%20FAQs%20Resources%20Regarding%20Privacy%20and%20Security.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "f9fc957af1dd73023a7f33b804089061f85e1b8370883f4b3dd4cdbe03bb40af",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [
+        "hub:1uphealth"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://url.us.m.mimecastprotect.com/s/mDBuCOYRB3iA9ojgWCEfLSGz95T?domain=dev.docs.1up.health",
+        "https://url.us.m.mimecastprotect.com/s/ltecCPN8D3S4rqR2pF0hESxpX2D?domain=docs.1up.health",
+        "https://www.hhs.gov/hipaa/for-individuals/index.html",
+        "https://www.hhs.gov/hipaa/for-individuals/faq/index.html",
+        "https://www.consumer.ftc.gov/articles/0018-understanding-mobile-apps",
+        "https://www.hhs.gov/hipaa/filing-a-complaint/index.html",
+        "https://ocrportal.hhs.gov/ocr/smartscreen/main.jsf",
+        "https://reportfraud.ftc.gov/%23/",
+        "https://reportfraud.ftc.gov/"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.mclarenhealthplan.org/mclaren-health-plan/interoperability",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='undisclosed'."
+    },
+    {
+      "payer_id": "point32health",
+      "display_name": "Point32Health (Harvard Pilgrim / Tufts)",
+      "candidate_url": "https://www.point32health.org/documents/d-1-prior-authorization-policy-pm",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "5d51edc35eb58c01daabe6ba489d1eb9fd0bbdb5cc67c20d7f19607f42eb8e63",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [
+        "hub:carelon",
+        "hub:evolent"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.uhcprovider.com/",
+        "https://wwwassets.point32health.org/documents/peer-peer-form",
+        "https://www.point32health.org/documents/denials-adverse-determinations-pm",
+        "https://wwwassets.point32health.org/documents/out-network-auth-form-1",
+        "https://www.point32health.org/provider/wp-content/uploads/sites/2/2024/09/out-of-network-auth-form-1.pdf",
+        "https://www.point32health.org/provider/policies/prior-authorization",
+        "http://www.point32health.org/provider/electronic-",
+        "http://www.point32health.org/provider/electronic-services/hphconnect/",
+        "https://www.point32health.org/provider/vendor-programs/",
+        "https://www.point32health.org/provider/provider-manuals/harvard-pilgrim-health-care-commercial-provider-manual/network-operations-care-delivery-management-hphc-c-pm/",
+        "https://www.point32health.org/provider/provider-manuals/harvard-pilgrim-health-care-commercial-provider-manual/billing-reimbursement-hphc-c-pm/"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.point32health.org/interoperability",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='undisclosed'."
+    },
+    {
+      "payer_id": "sanford-health-plan",
+      "display_name": "Sanford Health Plan",
+      "candidate_url": "https://www.sanfordhealthplan.com/-/media/files/documents/final_hp-b132-north-dakota-89364-cms-interoperability.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "9ca99cc85e423f76e086a9bb021d7bce5cd2bc822018dc94a803f990acda237a",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-and-regulations/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f",
+        "https://www.sanfordhealthplan.com/-/media/files/documents/sanfordhealthplan-pa-coded-list.pdf"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.sanfordhealthplan.com/interoperability-and-patient-access-rule",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='undisclosed'."
+    },
+    {
+      "payer_id": "sanford-health-plan",
+      "display_name": "Sanford Health Plan",
+      "candidate_url": "https://www.sanfordhealthplan.com/-/media/files/documents/final_hp-b133-south-dakota-31195-cms-interoperability.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "7fb952c939e1ea001bcf8e475a35f4a5be1610bd6da8a952fd706bb5efde86bb",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-and-regulations/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f",
+        "https://www.sanfordhealthplan.com/-/media/files/documents/sanfordhealthplan-pa-coded-list.pdf"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.sanfordhealthplan.com/interoperability-and-patient-access-rule",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='undisclosed'."
+    },
+    {
+      "payer_id": "sanford-health-plan",
+      "display_name": "Sanford Health Plan",
+      "candidate_url": "https://www.sanfordhealthplan.com/-/media/files/documents/final_hp-b134-minnesota-52346-cms-interoperability.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "7dfdbb18a85262af1855475158f1306d37a751af85e2312814c195fa29d1944a",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-and-regulations/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f",
+        "https://www.sanfordhealthplan.com/-/media/files/documents/sanfordhealthplan-pa-coded-list.pdf"
+      ],
+      "snippets": [],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.sanfordhealthplan.com/interoperability-and-patient-access-rule",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='undisclosed'."
+    },
+    {
+      "payer_id": "scfhp",
+      "display_name": "Santa Clara Family Health Plan (SCFHP)",
+      "candidate_url": "https://res.cloudinary.com/dpmykpsih/image/upload/santa-clara-site-299/media/10b834372f224fe28dd4d54eab8a931e/scfhp-prior-authorization-metrics-report-2025.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": true,
+      "sha256": "c68dd4f75599d8598bcf3ccd6b0dbb324b0efab8fe50fde3d2b135da0a1a80e9",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://res.cloudinary.com/dpmykpsih/image/upload/santa-clara-site-299/media/931401a12891454e825b4c7a4d93c520/scfhp_medical_pa_grid.pdf"
+      ],
+      "snippets": [
+        "PRIOR AUTHORIZATION METRICS FOR MEDICAL ITEMS AND SERVICES (EXCLUDING DRUGS) Reporting Entity Program Type: Medicaid Managed Care Plan Name: SCFHP Medi-Cal Plan number: 309 Prior Authorization Activity Appeals Activi"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.scfhp.com/",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='undisclosed'."
     },
     {
       "payer_id": "wellsense-health-plan",
@@ -385,53 +2888,6 @@
       "coverage_status": "dismissed_false_positive",
       "already_covered_in_epa_disclosures": true,
       "review_reason": "Reviewed 2026-12-20T00:00:00Z and dismissed: CMS-0057-F mention on the interoperability page is PA metrics reporting only; no FHIR ePA disclosure."
-    },
-    {
-      "payer_id": "centene",
-      "display_name": "Centene (Ambetter / WellCare / Sunshine)",
-      "candidate_url": "https://partners.centene.com/",
-      "source_kind": "primary_portal",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "66b0855543b0212fb30a89a5a53a4ee07072098414f4859ffa5f4556850a5b29",
-      "signal_classification": "delegation_or_hub_mention",
-      "workflows_detected": [],
-      "matched_markers": [
-        "athenaone_fhir_pa",
-        "secondary_spec_verified"
-      ],
-      "fhir_base_urls": [],
-      "extracted_urls": [],
-      "snippets": [],
-      "current_disclosure_tier": "undisclosed",
-      "current_evidence_url": "https://www.centene.com/developer-fhir-apis.html",
-      "coverage_status": "dismissed_false_positive",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Reviewed 2026-12-20T00:00:00Z and dismissed: athenaOne FHIR Prior Authorization API signal is already scored in the hub/EHR score (s_hub); kept undisclosed here to avoid double-counting."
-    },
-    {
-      "payer_id": "gold-coast-health-plan",
-      "display_name": "Gold Coast Health Plan",
-      "candidate_url": "https://www.goldcoasthealthplan.org/",
-      "source_kind": "primary_portal",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "d90b207088cdd7ea119c50cba18fd6c5bfb5190ce855d8164a1bf1a752577984",
-      "signal_classification": "delegation_or_hub_mention",
-      "workflows_detected": [],
-      "matched_markers": [
-        "delegated_um"
-      ],
-      "fhir_base_urls": [],
-      "extracted_urls": [],
-      "snippets": [
-        "es. We offer these services to members through our partner, Carelon Behavioral Health. If you or someone you know is having a mental health crisis,"
-      ],
-      "current_disclosure_tier": "undisclosed",
-      "current_evidence_url": "https://www.goldcoasthealthplan.org/",
-      "coverage_status": "dismissed_false_positive",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Reviewed 2026-12-20T00:00:00Z and dismissed: Carelon BH mention is on a bare homepage; not an ePA disclosure."
     }
   ]
 }

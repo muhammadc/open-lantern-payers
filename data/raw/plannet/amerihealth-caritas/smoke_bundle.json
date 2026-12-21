@@ -2,7 +2,7 @@
   "resourceType": "Bundle",
   "id": "0",
   "type": "searchset",
-  "total": 61001,
+  "total": 61254,
   "link": [ {
     "relation": "self",
     "url": "/v1/fhir/Location?_count=2"
@@ -11,13 +11,13 @@
     "url": "/v1/fhir/Location?_count=2&_getpagesoffset=2"
   } ],
   "entry": [ {
-    "fullUrl": "/v1/fhir/Location/location-7521935924118745-451468663844778",
+    "fullUrl": "/v1/fhir/Location/location-2102386378614952-3077704682914704",
     "resource": {
       "resourceType": "Location",
-      "id": "location-7521935924118745-451468663844778",
+      "id": "location-2102386378614952-3077704682914704",
       "meta": {
         "versionId": "1.0",
-        "lastUpdated": "2026-12-11T14:52:11.000+00:00",
+        "lastUpdated": "2026-12-18T14:53:13.000+00:00",
         "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
       },
       "identifier": [ {
@@ -28,11 +28,11 @@
             "display": "Healthsparq Provider Location key"
           } ]
         },
-        "value": "7521935924118745-451468663844778"
+        "value": "2102386378614952-3077704682914704"
       } ],
       "status": "active",
-      "name": "CHCA GENETICS AND METABOLISM",
-      "alias": [ "ALANNA STRONG", "CHCA GENETICS AND METABOLISM" ],
+      "name": "JEFFERSON PRIMARY CARE CHALFONT",
+      "alias": [ "BRETT S FISSEL", "JEFFERSON PRIMARY CARE CHALFONT" ],
       "type": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
@@ -42,27 +42,27 @@
       } ],
       "telecom": [ {
         "system": "phone",
-        "value": "2155902920",
+        "value": "2159979737",
         "use": "work"
       }, {
         "system": "fax",
-        "value": "2155903298",
+        "value": "2159979738",
         "use": "work"
       } ],
       "address": {
         "use": "work",
         "type": "physical",
-        "text": "3500 CIVIC CENTER BLVD Address(address1=3500 CIVIC CENTER BLVD, address2=null, city=PHILADELPHIA, state=PA, zip=19104, postalSubCode=null, county=Philadelphia, country=US, point=Point(latitude=39.947186, longitude=-75.19383), distance=0.0)",
-        "line": [ "3500 CIVIC CENTER BLVD" ],
-        "city": "PHILADELPHIA",
-        "district": "Philadelphia",
+        "text": "1600 HORIZON DR STE 117 Address(address1=1600 HORIZON DR STE 117, address2=null, city=CHALFONT, state=PA, zip=18914, postalSubCode=null, county=Bucks, country=US, point=Point(latitude=40.262054, longitude=-75.22025), distance=0.0)",
+        "line": [ "1600 HORIZON DR STE 117" ],
+        "city": "CHALFONT",
+        "district": "Bucks",
         "state": "PA",
-        "postalCode": "19104",
+        "postalCode": "18914",
         "country": "US"
       },
       "position": {
-        "longitude": 39.947186,
-        "latitude": -75.19383
+        "longitude": 40.262054,
+        "latitude": -75.22025
       },
       "managingOrganization": {
         "extension": [ {
@@ -84,13 +84,13 @@
       } ]
     }
   }, {
-    "fullUrl": "/v1/fhir/Location/location-7521935924118745-5457157862854072",
+    "fullUrl": "/v1/fhir/Location/location-6670805036970151-4818961181487224",
     "resource": {
       "resourceType": "Location",
-      "id": "location-7521935924118745-5457157862854072",
+      "id": "location-6670805036970151-4818961181487224",
       "meta": {
         "versionId": "1.0",
-        "lastUpdated": "2026-12-11T14:52:11.000+00:00",
+        "lastUpdated": "2026-12-18T14:53:13.000+00:00",
         "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
       },
       "identifier": [ {
@@ -101,11 +101,11 @@
             "display": "Healthsparq Provider Location key"
           } ]
         },
-        "value": "7521935924118745-5457157862854072"
+        "value": "6670805036970151-4818961181487224"
       } ],
       "status": "active",
-      "name": "CHCA GENETICS AND METABOLISM",
-      "alias": [ "ALANNA STRONG", "CHCA GENETICS AND METABOLISM" ],
+      "name": "CHOP CARE NETWORK COBBS CREEK",
+      "alias": [ "ROY WADE JR", "CHOP CARE NETWORK COBBS CREEK" ],
       "type": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
@@ -114,28 +114,28 @@
         } ]
       } ],
       "telecom": [ {
-        "system": "fax",
-        "value": "2155902180",
+        "system": "phone",
+        "value": "2154762223",
         "use": "work"
       }, {
-        "system": "phone",
-        "value": "2155901000",
+        "system": "fax",
+        "value": "2154763981",
         "use": "work"
       } ],
       "address": {
         "use": "work",
         "type": "physical",
-        "text": "3401 CIVIC CENTER BLVD Address(address1=3401 CIVIC CENTER BLVD, address2=null, city=PHILADELPHIA, state=PA, zip=19104, postalSubCode=null, county=Philadelphia, country=US, point=Point(latitude=39.9487, longitude=-75.19354), distance=0.0)",
-        "line": [ "3401 CIVIC CENTER BLVD" ],
+        "text": "225 S COBBS CREEK PKWY Address(address1=225 S COBBS CREEK PKWY, address2=null, city=PHILADELPHIA, state=PA, zip=19139, postalSubCode=null, county=Philadelphia, country=US, point=Point(latitude=39.958725, longitude=-75.24707), distance=0.0)",
+        "line": [ "225 S COBBS CREEK PKWY" ],
         "city": "PHILADELPHIA",
         "district": "Philadelphia",
         "state": "PA",
-        "postalCode": "19104",
+        "postalCode": "19139",
         "country": "US"
       },
       "position": {
-        "longitude": 39.9487,
-        "latitude": -75.19354
+        "longitude": 39.958725,
+        "latitude": -75.24707
       },
       "managingOrganization": {
         "extension": [ {

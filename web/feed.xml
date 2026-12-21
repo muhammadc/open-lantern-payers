@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>tag:payerlantern.org,2026:changes</id>
+  <title>Open Lantern for Payers — Weekly Changes</title>
+  <subtitle>Field-level weekly diffs of CMS-0057-F payer ePA readiness telemetry and methodology updates.</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://payerlantern.org/feed.xml" />
+  <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/" />
+  <updated>2026-12-21T13:09:00Z</updated>
+  <author><name>Muhammad Chebli</name></author>
+  <rights>CC BY 4.0</rights>
+  <entry>
+    <id>tag:payerlantern.org,2026:changes/2026-12-21</id>
+    <title>Weekly run 2026-12-21: what moved since 2026-12-19</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#what-moved" />
+    <updated>2026-12-21T13:09:00Z</updated>
+    <summary>0 new public FHIR ePA workflow specifications detected between 2026-12-19 and 2026-12-21. 4 of 116 plans publish public FHIR ePA specs; 18 live Plan-Net endpoints.</summary>
+    <content type="text">New / Updated FHIR ePA Workflow Specs: no changes.
+Endpoint &amp; Portal Reachability Changes:
+  • Humana: SMART configuration discovery no longer valid
+  • Sentara Health Plans: Plan-Net posture: Open FHIR (A2) → Gated / unavailable (A0) (HTTP 404 → 404)
+Hub / Delegated UM Attribution &amp; Verified Corrections:
+  • Blue Cross and Blue Shield of Alabama: OnyxOS ePA hub listing added
+  • Blue Cross Blue Shield of Michigan: OnyxOS ePA hub listing added
+  • Providence Health Plan: OnyxOS ePA hub listing added</content>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changes/2026-12-19</id>
+    <title>Weekly run 2026-12-19: what moved since 2026-12-14</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>10 ePA spec · 3 reachability · 3 attribution</summary>
+    <content type="text">New / Updated FHIR ePA Workflow Specs:
+  • Aetna (CVS Health): ePA disclosure tier: Portal FHIR ePA preview → Public FHIR ePA specs; CRD: Coming soon → Auth-gated spec; PAS Submit: Coming soon → Auth-gated spec; PAS Subscription: Partial / deferred → $inquire only; Spec / evidence URL: developerportal.aetna.com/gettingstarted → developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf
+  • AmeriHealth Caritas: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: developer.amerihealthcaritas.com/dvp/v1/apidocumentation → www.amerihealthcaritasdc.com/content/dam/amerihealth-caritas/acdc/pdf/provider/forms/2026/102926-provider-alert-cms-interoperability-prior-auth-requirements.pdf.coredownload.inline.pdf
+  • Capital Blue Cross: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: www.capbluecross.com/wps/portal/cap/home/interoperability → www.capbluecross.com/wps/portal/cap/provider/news-updates/news-announcements/2026-11-001-updates-new-information
+  • CareSource: ePA disclosure tier: Public FHIR ePA specs → Portal FHIR ePA preview; DTR: Public IG spec → Coming soon; PAS Submit: Public IG spec → Coming soon
+  • Geisinger Health Plan: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: www.geisinger.org/health-plan/interoperability → www.geisinger.org/health-plan/providers/updates/search-updates/2026/11/06/21/13/interoperability-primer
+  • HCSC (BCBS IL / TX / OK / NM / MT): ePA disclosure tier: Delegated UM only → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: www.bcbsil.com/provider/claims/claims-eligibility/utilization-management/prior-authorization → www.bcbsil.com/provider/education/education-reference/news/2026/9-11-2026-interoperability-and-prior-authorization-faq
+  • Highmark Health (BCBS PA / DE / WV / NY): ePA disclosure tier: Delegated UM only → Portal FHIR ePA preview; CRD: Undisclosed → Coming soon; DTR: Undisclosed → Coming soon; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: developer.highmark.com → providers.highmark.com/communications-hub/news-and-updates/electronic-medical-record-systems.html
+  • Humana: ePA disclosure tier: Delegated UM only → Portal FHIR ePA preview; CRD: Undisclosed → Preview / hub; PAS Submit: Undisclosed → Preview / hub; Spec / evidence URL: provider.humana.com/coverage-claims/prior-authorizations → developers.humana.com
+  • Maryland Physicians Care: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon
+  • UnitedHealthcare (Optum): ePA disclosure tier: Portal FHIR ePA preview → Public FHIR ePA specs; CRD: Coming soon → Auth-gated spec; DTR: Coming soon → Auth-gated spec; PAS Submit: Preview / hub → Auth-gated spec; PAS Subscription: Coming soon → $inquire only; Spec / evidence URL: developer.optum.com/optumreal-medical/reference/overview-prior-authorization → developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference
+Endpoint &amp; Portal Reachability Changes:
+  • Aetna (CVS Health): Developer portal URL: developerportal.aetna.com/gettingstarted → developerportal.aetna.com
+  • Centene (Ambetter / WellCare / Sunshine): Developer portal URL: partners.centene.com → developermarketplace.centene.com
+  • UnitedHealthcare (Optum): Developer portal URL: www.uhc.com/legal/interoperability-apis → developer.optum.com/guides/eligibilityandclaims/prior-authorization-fhir-hub-getting-started
+Hub / Delegated UM Attribution &amp; Verified Corrections:
+  • Centene (Ambetter / WellCare / Sunshine): Live EHR ePA signal added
+  • HCSC (BCBS IL / TX / OK / NM / MT): Delegated UM carve-outs updated: Carelon, Availity → Carelon, EviCore, Availity
+  • Maryland Physicians Care: Delegated UM carve-outs updated: unmapped → Evolent, Eviti, Carelon BH</content>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changes/2026-12-14</id>
+    <title>Weekly run 2026-12-14: what moved since 2026-12-13</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>0 ePA spec · 1 reachability · 3 attribution</summary>
+    <content type="text">New / Updated FHIR ePA Workflow Specs: no changes.
+Endpoint &amp; Portal Reachability Changes:
+  • Blue Cross &amp; Blue Shield of Rhode Island (BCBSRI): Plan-Net FHIR base URL: — → transmitapi.goperspecta.com/v2/bcbsri; Plan-Net posture: Gated / unavailable (A0) → Open FHIR (A3) (HTTP no response → 200)
+Hub / Delegated UM Attribution &amp; Verified Corrections:
+  • Blue Cross &amp; Blue Shield of Rhode Island (BCBSRI): Delegated UM carve-outs updated: unmapped → EviCore
+  • Blue Cross and Blue Shield of Kansas City (Blue KC): OnyxOS ePA hub listing added
+  • Kentucky Cabinet for Health and Family Services — Department for Medicaid Services (KY Medicaid FFS): OnyxOS ePA hub listing added</content>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changes/2026-12-13</id>
+    <title>Weekly run 2026-12-13: what moved since 2026-12-08</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>0 ePA spec · 1 reachability · 0 attribution · +20 payers added to cohort</summary>
+    <content type="text">New / Updated FHIR ePA Workflow Specs: no changes.
+Endpoint &amp; Portal Reachability Changes:
+  • Blue Cross NC: Plan-Net posture: Open FHIR (A3) → Metadata only (A1) (HTTP 200 → 200)
+Hub / Delegated UM Attribution &amp; Verified Corrections: no changes.</content>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changes/2026-12-08</id>
+    <title>Weekly run 2026-12-08: what moved since 2026-12-07</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>0 ePA spec · 0 reachability · 0 attribution</summary>
+    <content type="text">New / Updated FHIR ePA Workflow Specs: no changes.
+Endpoint &amp; Portal Reachability Changes: no changes.
+Hub / Delegated UM Attribution &amp; Verified Corrections: no changes.</content>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changes/2026-12-07</id>
+    <title>Weekly run 2026-12-07: what moved since 2026-12-06</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>0 ePA spec · 1 reachability · 0 attribution</summary>
+    <content type="text">New / Updated FHIR ePA Workflow Specs: no changes.
+Endpoint &amp; Portal Reachability Changes:
+  • Independence Blue Cross (IBX): Plan-Net posture: Gated / unavailable (A0) → Open FHIR (A2) (HTTP 404 → 400)
+Hub / Delegated UM Attribution &amp; Verified Corrections: no changes.</content>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changes/2026-12-06</id>
+    <title>Weekly run 2026-12-06: what moved since 2026-12-05</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>0 ePA spec · 1 reachability · 0 attribution · +60 payers added to cohort</summary>
+    <content type="text">New / Updated FHIR ePA Workflow Specs: no changes.
+Endpoint &amp; Portal Reachability Changes:
+  • Independence Blue Cross (IBX): Plan-Net posture: Open FHIR (A2) → Gated / unavailable (A0) (HTTP 400 → 404)
+Hub / Delegated UM Attribution &amp; Verified Corrections: no changes.</content>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changelog/scoped-review-dismissals-changes-feed</id>
+    <title>Methodology: Changes log, Atom feed &amp; scoped false-positive dismissals</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#log-scoped-review-dismissals-changes-feed" />
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Launched /changes/ with field-level weekly diffs (CRD, DTR, PAS Submit, PAS Subscription, portal &amp; FHIR base URLs, delegated UM / hub routing) and /feed.xml. Historical runs are rescored under the v2 rubric so formula shifts never appear as payer movement, and transient single-run timeouts are suppressed. Reviewed false-positive dismissals are now scoped to the exact reviewed URLs and markers, so any new spec URL or FHIR workflow marker re-enters the triage queue.</summary>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changelog/affiliated-surfaces-pdf-triage</id>
+    <title>Methodology: Affiliated surfaces map &amp; PDF marker triage queue</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#log-affiliated-surfaces-pdf-triage" />
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Added an affiliated-domain surfaces map, ETag + SHA-256 cached PDF marker extraction (Da Vinci CRD / DTR / PAS, $submit, $inquire, CapabilityStatement, SMART configuration), and a persistent disclosures review queue that flags uncovered or partially covered candidates against curated ePA disclosures.</summary>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changelog/v2-scorecard-45-25-15-15</id>
+    <title>Methodology: v2 scorecard rebalance (45 / 25 / 15 / 15)</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#log-v2-scorecard-45-25-15-15" />
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>Rebalanced the 100-point Open Lantern Readiness Score: 45 ePA workflow specs (CRD / DTR / PAS), 25 live EHR &amp; open PA hubs, 15 Plan-Net FHIR baseline, 15 portal quality &amp; scope. Zero-signal bare homepages score 0. Historical runs on /changes/ are rescored under v2 so the rebalance does not show up as payer movement.</summary>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changelog/llms-txt-remote-mcp</id>
+    <title>Methodology: llms.txt &amp; remote MCP server</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#log-llms-txt-remote-mcp" />
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>Published llms.txt / llms-full.txt for AI crawlers and a remote Model Context Protocol server at payerlantern.org/mcp exposing payer lookups and rubric metadata.</summary>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changelog/static-payer-dossiers</id>
+    <title>Methodology: Static /payer/&lt;slug&gt;/ dossiers</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#log-static-payer-dossiers" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Every deep-audited payer and registry organization now has a prerendered, crawlable /payer/&lt;slug&gt;/ dossier with per-payer Open Graph cards and sitemap entries.</summary>
+  </entry>
+  <entry>
+    <id>tag:payerlantern.org,2026:changelog/cms-npd-ndh-cross-reference</id>
+    <title>Methodology: CMS preview NPD / NDH bulk cross-reference</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#log-cms-npd-ndh-cross-reference" />
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Cross-referenced the CMS preview National Provider Directory (NPD / NDH) bulk export against all 430 regulated parent organizations as a reference-only signal (not scored).</summary>
+  </entry>
+</feed>

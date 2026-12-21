@@ -1,15 +1,15 @@
 # Open Lantern for Payers
 
-> Independent CMS-0057-F electronic prior authorization (ePA) readiness telemetry for 116 major US health plans and 430 regulated parent organizations (snapshot 2026-12-19, CC BY 4.0).
+> Independent CMS-0057-F electronic prior authorization (ePA) readiness telemetry for 116 major US health plans and 387 regulated parent organizations (snapshot 2026-12-21, CC BY 4.0).
 
-As of 2026-12-19, **4 of 116** deep-audited US health plans publish public FHIR ePA specifications, **13** publish preview/coming-soon docs, **27** document delegated specialty UM carve-outs, and **99** remain undisclosed publicly. Every organization is scored on a deterministic 100-point rubric (`45` ePA workflow specs / `25` live EHR & open PA hub execution / `15` live public Plan-Net FHIR baseline / `15` portal quality & scope transparency).
+As of 2026-12-21, **4 of 116** deep-audited US health plans publish public FHIR ePA specifications, **13** publish preview/coming-soon docs, **27** document delegated specialty UM carve-outs, and **99** remain undisclosed publicly. Every organization is scored on a deterministic 100-point rubric (`45` ePA workflow specs / `25` live EHR & open PA hub execution / `15` live public Plan-Net FHIR baseline / `15` portal quality & scope transparency).
 
 ## Datasets & Schemas
 
-- [Live Telemetry Dataset (JSON)](https://payerlantern.org/data/dataset.json): Full structured dataset covering 116 deep-audited payers, 430 universe organizations, hubs summary, and SHA-256 provenance manifest.
+- [Live Telemetry Dataset (JSON)](https://payerlantern.org/data/dataset.json): Full structured dataset covering 116 deep-audited payers, 387 universe organizations, hubs summary, and SHA-256 provenance manifest.
 - [Dataset JSON Schema (Draft 2020-12)](https://payerlantern.org/data/dataset.schema.json): Machine-readable schema documenting `dataset.json`.
 - [116-Payer ePA Readiness Table (CSV)](https://payerlantern.org/data/exports/epa_readiness_116_payers.csv): Flat UTF-8 CSV export with 4-part scores, workflow statuses, hub flags, and delegated UM carve-outs.
-- [CMS-0057-F Payer Universe (Parquet)](https://payerlantern.org/data/exports/cms_0057_payer_universe.parquet): ZSTD Parquet table of all 430 regulated parent organizations.
+- [CMS-0057-F Payer Universe (Parquet)](https://payerlantern.org/data/exports/cms_0057_payer_universe.parquet): ZSTD Parquet table of all 387 regulated parent organizations.
 - [Intermediary Hubs Snapshot (JSON)](https://payerlantern.org/data/exports/intermediary_hubs_snapshot.json): Live-scraped Availity and OnyxOS/Safhir rosters plus partner-gated intermediary metadata.
 - [Full Single-Fetch Reference (llms-full.txt)](https://payerlantern.org/llms-full.txt): Complete Markdown reference containing the rubric table, hub summary, and all 116 deep-audited payers.
 
@@ -23,15 +23,15 @@ As of 2026-12-19, **4 of 116** deep-audited US health plans publish public FHIR 
 - [Blue Cross & Blue Shield of Rhode Island (BCBSRI)](https://payerlantern.org/payer/bcbs-rhode-island/): Score 71/100 (ePA 45/45, Hub/EHR 0/25, Plan-Net 15/15, Portal/Scope 11/15) · tier `fhir_documented`.
 - [UnitedHealthcare (Optum)](https://payerlantern.org/payer/uhc-optum/): Score 70/100 (ePA 26/45, Hub/EHR 21/25, Plan-Net 15/15, Portal/Scope 8/15) · tier `fhir_documented`.
 - [Aetna (CVS Health)](https://payerlantern.org/payer/aetna/): Score 55/100 (ePA 19/45, Hub/EHR 21/25, Plan-Net 6/15, Portal/Scope 9/15) · tier `fhir_documented`.
-- [Humana](https://payerlantern.org/payer/humana/): Score 51/100 (ePA 7/45, Hub/EHR 21/25, Plan-Net 15/15, Portal/Scope 8/15) · tier `preview_documented`.
+- [Humana](https://payerlantern.org/payer/humana/): Score 46/100 (ePA 7/45, Hub/EHR 21/25, Plan-Net 10/15, Portal/Scope 8/15) · tier `preview_documented`.
 - [Blue Cross NC](https://payerlantern.org/payer/bcbs-nc/): Score 40/100 (ePA 26/45, Hub/EHR 0/25, Plan-Net 6/15, Portal/Scope 8/15) · tier `fhir_documented`.
 - [Premera Blue Cross](https://payerlantern.org/payer/premera-bc/): Score 33/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 6/15) · tier `delegated_only`.
 - [Blue Cross and Blue Shield of Minnesota](https://payerlantern.org/payer/bcbs-mn/): Score 32/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 5/15) · tier `undisclosed`.
+- [Blue Cross and Blue Shield of Alabama](https://payerlantern.org/payer/bcbs-al/): Score 32/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 5/15) · tier `undisclosed`.
 - [Blue Cross and Blue Shield of Kansas City (Blue KC)](https://payerlantern.org/payer/blue-kc/): Score 32/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 5/15) · tier `undisclosed`.
+- [Blue Cross Blue Shield of Michigan](https://payerlantern.org/payer/bcbs-mi/): Score 31/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 4/15) · tier `delegated_only`.
 - [Centene (Ambetter / WellCare / Sunshine)](https://payerlantern.org/payer/centene/): Score 26/100 (ePA 0/45, Hub/EHR 18/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `undisclosed`.
 - [Regence BlueCross BlueShield (Cambia)](https://payerlantern.org/payer/regence/): Score 26/100 (ePA 0/45, Hub/EHR 15/25, Plan-Net 6/15, Portal/Scope 5/15) · tier `undisclosed`.
-- [Molina Healthcare](https://payerlantern.org/payer/molina/): Score 23/100 (ePA 0/45, Hub/EHR 0/25, Plan-Net 15/15, Portal/Scope 8/15) · tier `undisclosed`.
 - [Kaiser Permanente](https://payerlantern.org/payer/kaiser-permanente/): Score 23/100 (ePA 0/45, Hub/EHR 0/25, Plan-Net 15/15, Portal/Scope 8/15) · tier `undisclosed`.
 - [Horizon Blue Cross Blue Shield of New Jersey](https://payerlantern.org/payer/horizon-bcbsnj/): Score 23/100 (ePA 0/45, Hub/EHR 15/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `delegated_only`.
-- [Blue Cross Blue Shield of Michigan](https://payerlantern.org/payer/bcbs-mi/): Score 22/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 6/15, Portal/Scope 4/15) · tier `delegated_only`.
 - [HCSC (BCBS IL / TX / OK / NM / MT)](https://payerlantern.org/payer/hcsc/): Score 21/100 (ePA 1/45, Hub/EHR 12/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `preview_documented`.
