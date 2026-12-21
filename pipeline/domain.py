@@ -663,3 +663,38 @@ def load_external_signals() -> ExternalSignalsConfig:
     raw = json.loads(EXTERNAL_SIGNALS_PATH.read_text(encoding="utf-8"))
     return ExternalSignalsConfig.model_validate(raw)
 
+
+AFFILIATED_SURFACES_PATH = CONFIG_DIR / "affiliated_surfaces.json"
+
+
+class SharedAffiliatedSurface(BaseModel):
+    surface_id: str
+    label: str
+    surface_type: str
+    affiliated_domains: list[str] = Field(default_factory=list)
+    watch_urls: list[str] = Field(default_factory=list)
+    notes: str = ""
+
+
+class PayerAffiliatedSurface(BaseModel):
+    affiliated_domains: list[str] = Field(default_factory=list)
+    watch_urls: list[str] = Field(default_factory=list)
+    shared_surface_ids: list[str] = Field(default_factory=list)
+    notes: str = ""
+
+
+class AffiliatedSurfacesConfig(BaseModel):
+    schema_version: int = 1
+    description: str = ""
+    shared_surfaces: dict[str, SharedAffiliatedSurface] = Field(default_factory=dict)
+    payers: dict[str, PayerAffiliatedSurface] = Field(default_factory=dict)
+
+
+@functools.lru_cache(maxsize=1)
+def load_affiliated_surfaces() -> AffiliatedSurfacesConfig:
+    if not AFFILIATED_SURFACES_PATH.exists():
+        return AffiliatedSurfacesConfig()
+    raw = json.loads(AFFILIATED_SURFACES_PATH.read_text(encoding="utf-8"))
+    return AffiliatedSurfacesConfig.model_validate(raw)
+
+

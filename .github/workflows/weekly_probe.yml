@@ -50,30 +50,9 @@ jobs:
         run: |
           PYTHONPATH=. python -m pipeline.audit_payer_portals
 
-      - name: Summarize newly detected portal PDF / workflow signals for review
+      - name: Persist disclosures triage queue & summarize newly detected PDF / off-domain signals
         run: |
-          PYTHONPATH=. python -c "
-          import json
-          report = json.load(open('data/audits/portal_audit_report.json'))
-          epa = json.load(open('config/epa_disclosures.json')).get('payers', {})
-          flagged = []
-          for p in report.get('portals', []):
-              pid = p.get('payer_id')
-              sec = p.get('secondary_spec_audit') or {}
-              prim_pdfs = p.get('primary_pdf_audit') or {}
-              pdfs = (sec.get('pdfs_fetched_count') or 0) + (prim_pdfs.get('pdfs_fetched_count') or 0)
-              wf_true = [k for k, v in (sec.get('workflows_detected') or {}).items() if v]
-              wf_true += [k for k, v in (prim_pdfs.get('workflows_detected') or {}).items() if v and k not in wf_true]
-              tier = (epa.get(pid) or {}).get('disclosure_tier', 'undisclosed')
-              if wf_true and tier in ('undisclosed', 'delegated_only'):
-                  flagged.append((pid, tier, wf_true, pdfs))
-          if flagged:
-              print('::notice::New portal workflow/PDF signals detected (review config/epa_disclosures.json):')
-              for pid, tier, wfs, n_pdf in flagged:
-                  print(f'  - {pid}: current_tier={tier} detected={wfs} pdfs={n_pdf}')
-          else:
-              print('No unreviewed portal workflow/PDF signals detected.')
-          "
+          PYTHONPATH=. python -m pipeline.audit_payer_portals --build-review-queue --emit-github-notices
 
       - name: Safely refresh web dataset & longitudinal change history
         run: |
@@ -87,7 +66,7 @@ jobs:
         run: |
           git config user.name "open-lantern-bot"
           git config user.email "open-lantern-bot@users.noreply.github.com"
-          git add data/raw/plannet data/raw/hubs data/raw/universe_probes data/raw/portals data/registry data/audits/portal_hash_cache.json data/audits/portal_audit_report.json data/audits/portal_audit_report.json.meta.json data/history/probe_timeseries.jsonl data/history/run_snapshots.jsonl web/data/dataset.json web/data/dataset.json.meta.json web/data/history.json web/data/history.json.meta.json web/data/exports web/data/dataset.schema.json web/llms.txt web/llms-full.txt
+          git add data/raw/plannet data/raw/hubs data/raw/universe_probes data/raw/portals data/registry data/audits/portal_hash_cache.json data/audits/portal_audit_report.json data/audits/portal_audit_report.json.meta.json data/disclosures_review_queue.json data/history/probe_timeseries.jsonl data/history/run_snapshots.jsonl web/data/dataset.json web/data/dataset.json.meta.json web/data/history.json web/data/history.json.meta.json web/data/exports web/data/dataset.schema.json web/llms.txt web/llms-full.txt
           if ! git diff --cached --quiet; then
             git commit -m "chore(telemetry): weekly Plan-Net & hub conformance snapshot $(date -u +%Y-%m-%d)"
             git push

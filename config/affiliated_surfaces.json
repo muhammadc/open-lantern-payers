@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "description": "Declarative map of sister/parent developer domains, provider-bulletin hubs, delegated UM vendor surfaces, clearinghouse gateways, and bilateral EHR rollout pages scanned alongside primary payer developer portals. Discoveries populate portal_audit_report.json and data/disclosures_review_queue.json without auto-inflating scores until curated in config/epa_disclosures.json.",
+  "shared_surfaces": {
+    "availity": {
+      "surface_id": "availity",
+      "label": "Availity CMS-0057-F Multi-Payer FHIR Gateway",
+      "surface_type": "clearinghouse_hub",
+      "affiliated_domains": [
+        "https://www.availity.com",
+        "https://developer.availity.com",
+        "https://apps.availity.com"
+      ],
+      "watch_urls": [
+        "https://www.availity.com/cms-0057-f-payer-list/"
+      ],
+      "notes": "Multi-payer CMS-0057-F Prior Authorization, Provider Access, and Payer-to-Payer hub (production gateway api.availity.com; rolling H1 2027 payer go-lives)."
+    },
+    "onyx-safhir": {
+      "surface_id": "onyx-safhir",
+      "label": "OnyxOS / Safhir CMS-0057-F Multi-Payer FHIR Platform",
+      "surface_type": "fhir_intermediary_hub",
+      "affiliated_domains": [
+        "https://onyxhealth.io",
+        "https://safhir.io"
+      ],
+      "watch_urls": [
+        "https://onyxhealth.io/use-cases/cms-compliance/"
+      ],
+      "notes": "Multi-payer FHIR platform hosting CRD/DTR/PAS, Provider Access, and Payer-to-Payer endpoints for regional Blues, MCOs, and State Medicaid FFS agencies."
+    },
+    "carelon": {
+      "surface_id": "carelon",
+      "label": "Carelon Medical Benefits Management & Carelon Behavioral Health (Elevance)",
+      "surface_type": "delegated_um_vendor",
+      "affiliated_domains": [
+        "https://www.carelon.com",
+        "https://providers.carelonmedicalbenefitsmanagement.com",
+        "https://www.carelonbehavioralhealth.com"
+      ],
+      "watch_urls": [
+        "https://providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program/"
+      ],
+      "notes": "Elevance-owned specialty & post-acute UM delegate serving Anthem/Elevance, HCSC, Blue Cross NC, BCBS MI, Florida Blue, Regence, and Medicaid behavioral carve-outs."
+    },
+    "evicore-evernorth": {
+      "surface_id": "evicore-evernorth",
+      "label": "EviCore by Evernorth / The Cigna Group Delegated UM & Developer Surfaces",
+      "surface_type": "delegated_um_and_sister_brand",
+      "affiliated_domains": [
+        "https://www.evicore.com",
+        "https://www.evernorth.com",
+        "https://developer.cigna.com"
+      ],
+      "watch_urls": [
+        "https://www.evicore.com/provider",
+        "https://developer.cigna.com/"
+      ],
+      "notes": "Cigna/Evernorth specialty UM delegate (EviCore intelliPath) managing radiology, cardiology, oncology, MSK, and lab PA across 100+ health plans (including Aetna, HCSC, HealthSpring, Horizon BCBSNJ, BCBS RI, and Cigna Commercial)."
+    },
+    "evolent": {
+      "surface_id": "evolent",
+      "label": "Evolent Specialty Services (formerly NIA / New Century Health)",
+      "surface_type": "delegated_um_vendor",
+      "affiliated_domains": [
+        "https://www.evolent.com"
+      ],
+      "watch_urls": [
+        "https://www.evolent.com/"
+      ],
+      "notes": "Delegated oncology, radiation oncology, complex imaging, MSK, and rehab UM reviewer for Humana, Maryland Physicians Care, and regional Medicaid/MA plans."
+    },
+    "cohere-health": {
+      "surface_id": "cohere-health",
+      "label": "Cohere Health (Cohere Connect Da Vinci ePA Orchestrator)",
+      "surface_type": "delegated_um_vendor",
+      "affiliated_domains": [
+        "https://www.coherehealth.com"
+      ],
+      "watch_urls": [
+        "https://www.coherehealth.com/utilization-management/api-based"
+      ],
+      "notes": "Partner-provisioned Da Vinci CRD/DTR/PAS clinical UM orchestrator."
+    },
+    "1uphealth": {
+      "surface_id": "1uphealth",
+      "label": "1upHealth (1up Gateway CMS-0057-F Payer Platform)",
+      "surface_type": "fhir_vendor_gateway",
+      "affiliated_domains": [
+        "https://1up.health",
+        "https://docs.1up.health"
+      ],
+      "watch_urls": [
+        "https://1up.health/solutions/cms-0057-f/",
+        "https://1up.health/resources/prior-authorization-api/",
+        "https://docs.1up.health/docs/release-notes"
+      ],
+      "notes": "FHIR interoperability vendor hosting Patient Access, Provider Directory, and CMS-0057-F Gateway APIs for BCBS TN, McLaren, MGB Health Plan, CDPHP, and Maryland Physicians Care."
+    },
+    "bcbsa-opala": {
+      "surface_id": "bcbsa-opala",
+      "label": "BCBSA Interoperability Hub & Opala HealthSynq",
+      "surface_type": "association_hub",
+      "affiliated_domains": [
+        "https://www.bcbs.com",
+        "https://opala.com"
+      ],
+      "watch_urls": [
+        "https://opala.com/news/bcbsa-interoperability-hub-advancing-standardized-data-exchange-across-blue-plans/"
+      ],
+      "notes": "Association-wide Blue Cross Blue Shield FHIR hub and Opala data-exchange platform."
+    },
+    "epic-ehr": {
+      "surface_id": "epic-ehr",
+      "label": "Epic Payer Platform & Real-Time FHIR CRD Announcements",
+      "surface_type": "bilateral_ehr_network",
+      "affiliated_domains": [
+        "https://www.epic.com"
+      ],
+      "watch_urls": [
+        "https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/"
+      ],
+      "notes": "Bilateral Epic EHR real-time FHIR CRD rollouts (UHC, CVS/Aetna, Network Health, plus plans in testing)."
+    },
+    "athenahealth-ehr": {
+      "surface_id": "athenahealth-ehr",
+      "label": "athenahealth / athenaOne Electronic Prior Authorization Announcements",
+      "surface_type": "bilateral_ehr_network",
+      "affiliated_domains": [
+        "https://www.athenahealth.com"
+      ],
+      "watch_urls": [
+        "https://www.athenahealth.com/about/press-releases/humana-athenahealth-expand-electronic-prior-authorization"
+      ],
+      "notes": "Bilateral athenaOne / athenaPayer FHIR ePA integrations (Humana nationwide CRD/DTR/PAS rollout; Centene FHIR Prior Authorization API connection)."
+    }
+  },
+  "payers": {
+    "uhc-optum": {
+      "affiliated_domains": [
+        "https://developer.optum.com",
+        "https://www.uhcprovider.com",
+        "https://www.uhc.com"
+      ],
+      "watch_urls": [
+        "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
+        "https://developer.optum.com/guides/eligibilityandclaims/prior-authorization-fhir-hub-getting-started",
+        "https://developer.optum.com/optumreal-medical/reference/overview-prior-authorization",
+        "https://www.uhcprovider.com/en/restricted/data-exchange.html"
+      ],
+      "shared_surface_ids": [
+        "epic-ehr",
+        "evicore-evernorth"
+      ],
+      "notes": "Tracks both Optum Developer Portal technical specs (developer.optum.com) and UnitedHealthcare Provider clinical data exchange / PA policy PDFs (uhcprovider.com)."
+    },
+    "elevance-anthem": {
+      "affiliated_domains": [
+        "https://healthos.elevancehealth.com",
+        "https://totalview.healthos.elevancehealth.com",
+        "https://providers.carelonmedicalbenefitsmanagement.com",
+        "https://www.elevancehealth.com",
+        "https://www.anthem.com"
+      ],
+      "watch_urls": [
+        "https://www.anthem.com/developers",
+        "https://providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program/"
+      ],
+      "shared_surface_ids": [
+        "carelon",
+        "availity",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Anthem developer landing page, Elevance HealthOS API gateway, Carelon MBM/Post-Acute UM surfaces, and Availity."
+    },
+    "aetna": {
+      "affiliated_domains": [
+        "https://developerportal.aetna.com",
+        "https://apix.cvshealth.com",
+        "https://www.aetna.com",
+        "https://www.cvshealth.com"
+      ],
+      "watch_urls": [
+        "https://developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf",
+        "https://developerportal.aetna.com/fhirapiasegregation",
+        "https://developerportal.aetna.com/gettingstarted"
+      ],
+      "shared_surface_ids": [
+        "evicore-evernorth",
+        "epic-ehr",
+        "availity"
+      ],
+      "notes": "Tracks Aetna Developer Portal SPA + release-note PDFs, CVS Health APIX, EviCore delegated specialty UM, and Epic CRD rollout."
+    },
+    "humana": {
+      "affiliated_domains": [
+        "https://developers.humana.com",
+        "https://provider.humana.com",
+        "https://www.humana.com"
+      ],
+      "watch_urls": [
+        "https://developers.humana.com/"
+      ],
+      "shared_surface_ids": [
+        "athenahealth-ehr",
+        "availity",
+        "evolent"
+      ],
+      "notes": "Tracks Humana Developer Exchange SPA, Humana provider PA bulletins, Evolent oncology delegation, and athenahealth/Availity ePA rollout."
+    },
+    "centene": {
+      "affiliated_domains": [
+        "https://developermarketplace.centene.com",
+        "https://www.centene.com",
+        "https://partners.centene.com"
+      ],
+      "watch_urls": [
+        "https://www.centene.com/developer-fhir-apis.html",
+        "https://developermarketplace.centene.com/"
+      ],
+      "shared_surface_ids": [
+        "athenahealth-ehr",
+        "availity"
+      ],
+      "notes": "Tracks Centene Developer Marketplace, corporate third-party FHIR API connections page (AthenaOne), and Availity."
+    },
+    "hcsc": {
+      "affiliated_domains": [
+        "https://interoperability.hcsc.com",
+        "https://interoperability.healthspring.com",
+        "https://www.bcbsil.com",
+        "https://www.bcbstx.com"
+      ],
+      "watch_urls": [
+        "https://interoperability.hcsc.com/s/provider-directory-api",
+        "https://www.bcbsil.com/provider/education/education-reference/news/2026/9-11-2026-interoperability-and-prior-authorization-faq",
+        "https://www.bcbsil.com/provider/claims/claims-eligibility/utilization-management/prior-authorization"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "carelon",
+        "evicore-evernorth",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks HCSC interoperability portal, state Blue provider CMS-0057-F FAQs (BCBSIL/BCBSTX), HealthSpring sister portal, Availity, Carelon, and EviCore."
+    },
+    "healthspring": {
+      "affiliated_domains": [
+        "https://interoperability.healthspring.com",
+        "https://interoperability.hcsc.com",
+        "https://developer.cigna.com",
+        "https://www.evicore.com",
+        "https://www.evernorth.com"
+      ],
+      "watch_urls": [
+        "https://interoperability.healthspring.com/"
+      ],
+      "shared_surface_ids": [
+        "evicore-evernorth",
+        "availity"
+      ],
+      "notes": "Tracks HCSC-acquired Cigna Medicare (HealthSpring) interoperability portal alongside legacy Cigna/Evernorth/EviCore delegated specialty UM surfaces."
+    },
+    "kaiser-permanente": {
+      "affiliated_domains": [
+        "https://developer.kp.org",
+        "https://healthy.kaiserpermanente.org"
+      ],
+      "watch_urls": [
+        "https://developer.kp.org/"
+      ],
+      "shared_surface_ids": [],
+      "notes": "Tracks Kaiser Permanente APIM developer portal and regional interoperability notices."
+    },
+    "molina": {
+      "affiliated_domains": [
+        "https://developer.interop.molinahealthcare.com",
+        "https://developer.molinahealthcare.com",
+        "https://www.molinahealthcare.com"
+      ],
+      "watch_urls": [
+        "https://developer.interop.molinahealthcare.com/"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "evicore-evernorth"
+      ],
+      "notes": "Tracks Molina Azure APIM interoperability developer portal and corporate provider bulletins."
+    },
+    "caresource": {
+      "affiliated_domains": [
+        "https://www.caresource.com"
+      ],
+      "watch_urls": [
+        "https://www.caresource.com/about-us/legal/interoperability-apis/"
+      ],
+      "shared_surface_ids": [],
+      "notes": "Tracks CareSource CMS-0057-F interoperability overview and onboarding updates."
+    },
+    "bcbs-nc": {
+      "affiliated_domains": [
+        "https://developer.bcbsnc.com",
+        "https://www.bcbsnc.com"
+      ],
+      "watch_urls": [
+        "https://developer.bcbsnc.com/fhir/bcbsnc/product/87",
+        "https://www.bcbsnc.com/providers/provider-news/2026/new-interoperability-and-prior-authorization-apis"
+      ],
+      "shared_surface_ids": [
+        "carelon",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Blue Cross NC Developer Portal Prior Authorization API product spec and provider news bulletins."
+    },
+    "bcbs-rhode-island": {
+      "affiliated_domains": [
+        "https://interop.bcbsri.com",
+        "https://developer.bcbsri.com",
+        "https://www.bcbsri.com"
+      ],
+      "watch_urls": [
+        "https://interop.bcbsri.com/",
+        "https://www.bcbsri.com/developers"
+      ],
+      "shared_surface_ids": [
+        "evicore-evernorth",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks BCBS Rhode Island Interoperability & Developer Portals (Da Vinci CRD/DTR/PAS specs) and EviCore delegated UM."
+    },
+    "commonwealth-care-alliance": {
+      "affiliated_domains": [
+        "https://www.commonwealthcarealliance.org",
+        "https://www.caresource.com"
+      ],
+      "watch_urls": [
+        "https://www.commonwealthcarealliance.org/wp-content/uploads/2026/12/MA-Multi-P-5944916-Interoperability-Network-Notification-1.pdf",
+        "https://www.caresource.com/about-us/legal/interoperability-apis/"
+      ],
+      "shared_surface_ids": [],
+      "notes": "Tracks CCA Dec 2026 Interoperability Network Notification PDF alongside parent CareSource interoperability portal."
+    },
+    "florida-blue": {
+      "affiliated_domains": [
+        "https://developer.bcbsfl.com",
+        "https://developer.floridablue.com",
+        "https://www.floridablue.com"
+      ],
+      "watch_urls": [
+        "https://developer.bcbsfl.com/"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "carelon",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks GuideWell / Florida Blue interop developer portal, Availity, and Carelon."
+    },
+    "bcbs-mi": {
+      "affiliated_domains": [
+        "https://developer.bcbsm.com",
+        "https://www.bcbsm.com"
+      ],
+      "watch_urls": [
+        "https://developer.bcbsm.com/"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "carelon",
+        "onyx-safhir",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks BCBSM developer portal alongside Availity CMS-0057-F PA hub and OnyxOS/Safhir Provider Access/P2P."
+    },
+    "highmark": {
+      "affiliated_domains": [
+        "https://cmsapiportal.hmhs.com",
+        "https://developer.highmark.com",
+        "https://providers.highmark.com",
+        "https://www.highmark.com"
+      ],
+      "watch_urls": [
+        "https://providers.highmark.com/communications-hub/news-and-updates/electronic-medical-record-systems.html",
+        "https://www.highmark.com/cms-onc-interoperability-prior-authorization-rule"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Highmark API portal alongside Highmark Provider Resource Center / Communications Hub EMR & CMS-0057-F bulletins."
+    },
+    "blue-kc": {
+      "affiliated_domains": [
+        "https://data.bluekc.com",
+        "https://cmsapiportal.hmhs.com",
+        "https://www.bluekc.com"
+      ],
+      "watch_urls": [
+        "https://data.bluekc.com/",
+        "https://www.bluekc.com/my-health-data/"
+      ],
+      "shared_surface_ids": [
+        "onyx-safhir",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Blue KC developer data portal, Highmark affiliate portal, and OnyxOS/Safhir ePA hub."
+    },
+    "horizon-bcbsnj": {
+      "affiliated_domains": [
+        "https://developer.interop.horizonblue.com",
+        "https://www.horizonblue.com"
+      ],
+      "watch_urls": [
+        "https://developer.interop.horizonblue.com/"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "evicore-evernorth",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Horizon Cognizant-hosted interop portal, Availity PA hub, and EviCore delegated specialty UM."
+    },
+    "blue-shield-ca": {
+      "affiliated_domains": [
+        "https://devportal-dev.blueshieldca.com",
+        "https://developer.blueshieldca.com",
+        "https://www.blueshieldca.com"
+      ],
+      "watch_urls": [
+        "https://developer.blueshieldca.com/"
+      ],
+      "shared_surface_ids": [
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Blue Shield of California developer portals and CMS Early Adopter updates."
+    },
+    "regence": {
+      "affiliated_domains": [
+        "https://www.regence.com",
+        "https://developer.cambiahealth.com"
+      ],
+      "watch_urls": [
+        "https://www.regence.com/for-developers"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "onyx-safhir",
+        "carelon",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Cambia/Regence developer resources, Availity PA hub, and OnyxOS/Safhir."
+    },
+    "premera-bc": {
+      "affiliated_domains": [
+        "https://www.premera.com",
+        "https://opala.com"
+      ],
+      "watch_urls": [
+        "https://www.premera.com/visitor/developers"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Premera developer portal, Opala registration surface, and Availity PA hub."
+    },
+    "capital-bc": {
+      "affiliated_domains": [
+        "https://www.capbluecross.com"
+      ],
+      "watch_urls": [
+        "https://www.capbluecross.com/wps/portal/cap/provider/news-updates/news-announcements/2026-11-001-updates-new-information"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Capital Blue Cross provider administrative bulletins (2026-11-001) alongside developer guide."
+    },
+    "geisinger": {
+      "affiliated_domains": [
+        "https://www.geisinger.org"
+      ],
+      "watch_urls": [
+        "https://www.geisinger.org/health-plan/providers/updates/search-updates/2026/11/06/21/13/interoperability-primer"
+      ],
+      "shared_surface_ids": [],
+      "notes": "Tracks Geisinger Health Plan provider interoperability updates alongside Risant/KP parent family."
+    },
+    "amerihealth-caritas": {
+      "affiliated_domains": [
+        "https://www.amerihealthcaritas.com",
+        "https://www.amerihealthcaritasdc.com"
+      ],
+      "watch_urls": [
+        "https://www.amerihealthcaritasdc.com/content/dam/amerihealth-caritas/acdc/pdf/provider/forms/2026/102926-provider-alert-cms-interoperability-prior-auth-requirements.pdf.coredownload.inline.pdf"
+      ],
+      "shared_surface_ids": [],
+      "notes": "Tracks AmeriHealth Caritas corporate and state plan PDF provider alerts on CMS-0057-F APIs."
+    },
+    "maryland-care": {
+      "affiliated_domains": [
+        "https://www.marylandphysicianscare.com",
+        "https://1up.health",
+        "https://docs.1up.health"
+      ],
+      "watch_urls": [
+        "https://www.marylandphysicianscare.com/interoperability/",
+        "https://www.marylandphysicianscare.com/providers/services-prior-authorization/"
+      ],
+      "shared_surface_ids": [
+        "1uphealth",
+        "evolent",
+        "carelon"
+      ],
+      "notes": "Tracks Maryland Physicians Care interoperability ePA link (1upHealth) and provider PA delegation page (Evolent / Carelon / Eviti)."
+    },
+    "point32health": {
+      "affiliated_domains": [
+        "https://www.point32health.org",
+        "https://www.harvardpilgrim.org",
+        "https://www.tuftshealthplan.com"
+      ],
+      "watch_urls": [
+        "https://www.point32health.org/interoperability"
+      ],
+      "shared_surface_ids": [
+        "onyx-safhir"
+      ],
+      "notes": "Tracks Point32Health, Harvard Pilgrim, and Tufts Health Plan provider portals plus OnyxOS/Safhir ePA hub."
+    },
+    "wellmark-bcbs": {
+      "affiliated_domains": [
+        "https://developer.wellmark.com",
+        "https://www.wellmark.com"
+      ],
+      "watch_urls": [
+        "https://developer.wellmark.com/"
+      ],
+      "shared_surface_ids": [
+        "onyx-safhir",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Wellmark Developer Portal and OnyxOS/Safhir ePA hub."
+    },
+    "network-health": {
+      "affiliated_domains": [
+        "https://networkhealth.com"
+      ],
+      "watch_urls": [
+        "https://networkhealth.com/interoperability"
+      ],
+      "shared_surface_ids": [
+        "epic-ehr"
+      ],
+      "notes": "Tracks Network Health Wisconsin interoperability page and bilateral Epic CRD rollout."
+    },
+    "sharp-health-plan": {
+      "affiliated_domains": [
+        "https://www.sharphealthplan.com"
+      ],
+      "watch_urls": [
+        "https://www.sharphealthplan.com/api-access-for-developers"
+      ],
+      "shared_surface_ids": [
+        "epic-ehr"
+      ],
+      "notes": "Tracks Sharp Health Plan Epic ePA onboarding page and Optum Behavioral delegation."
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 > Independent CMS-0057-F electronic prior authorization (ePA) readiness telemetry for 116 major US health plans and 430 regulated parent organizations (snapshot 2026-12-19, CC BY 4.0).
 
-As of 2026-12-19, **4 of 116** deep-audited US health plans publish public FHIR ePA specifications, **7** publish preview/coming-soon docs, **26** document delegated specialty UM carve-outs, and **105** remain undisclosed publicly. Every organization is scored on a deterministic 100-point rubric (`45` ePA workflow specs / `25` live EHR & open PA hub execution / `15` live public Plan-Net FHIR baseline / `15` portal quality & scope transparency).
+As of 2026-12-19, **4 of 116** deep-audited US health plans publish public FHIR ePA specifications, **13** publish preview/coming-soon docs, **27** document delegated specialty UM carve-outs, and **99** remain undisclosed publicly. Every organization is scored on a deterministic 100-point rubric (`45` ePA workflow specs / `25` live EHR & open PA hub execution / `15` live public Plan-Net FHIR baseline / `15` portal quality & scope transparency).
 
 ## Datasets & Schemas
 
@@ -34,4 +34,4 @@ As of 2026-12-19, **4 of 116** deep-audited US health plans publish public FHIR 
 - [Kaiser Permanente](https://payerlantern.org/payer/kaiser-permanente/): Score 23/100 (ePA 0/45, Hub/EHR 0/25, Plan-Net 15/15, Portal/Scope 8/15) · tier `undisclosed`.
 - [Horizon Blue Cross Blue Shield of New Jersey](https://payerlantern.org/payer/horizon-bcbsnj/): Score 23/100 (ePA 0/45, Hub/EHR 15/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `delegated_only`.
 - [Blue Cross Blue Shield of Michigan](https://payerlantern.org/payer/bcbs-mi/): Score 22/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 6/15, Portal/Scope 4/15) · tier `delegated_only`.
-- [Devoted Health](https://payerlantern.org/payer/devoted-health/): Score 21/100 (ePA 0/45, Hub/EHR 0/25, Plan-Net 15/15, Portal/Scope 6/15) · tier `delegated_only`.
+- [HCSC (BCBS IL / TX / OK / NM / MT)](https://payerlantern.org/payer/hcsc/): Score 21/100 (ePA 1/45, Hub/EHR 12/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `preview_documented`.

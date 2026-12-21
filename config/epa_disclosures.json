@@ -1,12 +1,12 @@
 {
-  "audit_date_utc": "2026-12-13T00:00:00Z",
+  "audit_date_utc": "2026-12-20T00:00:00Z",
   "methodology_statement": "Public health plan developer portals and provider utilization management pages were audited on Dec 5, 2026 across 6 distinct ePA workflows and 3 scope-depth dimensions (Line of Business, Specialty/CPT procedure list disclosure, and Delegated UM vendor carve-outs). Blanket ePA support is NEVER implied: any workflow, plan line, or procedure list not explicitly published in public documentation is recorded as Undisclosed Publicly.",
   "workflows_catalog": [
     {
       "id": "crd",
       "short": "CRD",
       "name": "Da Vinci CRD (Coverage Requirements Discovery)",
-      "standard": "CDS Hooks (order-select, order-sign, appointment-book) \u00b7 coverage-information \u00b7 STU 2.0.1 / 2.2.1",
+      "standard": "CDS Hooks (order-select, order-sign, appointment-book) · coverage-information · STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Real-time EHR check asking whether a specific member's plan requires prior authorization for a specific CPT/HCPCS code."
     },
@@ -14,15 +14,15 @@
       "id": "dtr",
       "short": "DTR",
       "name": "Da Vinci DTR (Documentation Templates & Rules)",
-      "standard": "$questionnaire-package + SMART on FHIR / Questionnaire / CQL \u00b7 STU 2.0.1 / 2.2.0",
+      "standard": "$questionnaire-package + SMART on FHIR / Questionnaire / CQL · STU 2.0.1 / 2.2.0",
       "cms_0057_mandated": true,
       "role": "Fetches payer- and procedure-specific clinical documentation questionnaires and auto-populates answers from the EHR."
     },
     {
       "id": "pas_submit",
       "short": "PAS Submit",
-      "name": "Da Vinci PAS (Prior Authorization Support \u2014 Submit)",
-      "standard": "FHIR R4 Claim/$submit -> ClaimResponse (Bundle mapped to X12 278) \u00b7 STU 2.0.1 / 2.2.1",
+      "name": "Da Vinci PAS (Prior Authorization Support — Submit)",
+      "standard": "FHIR R4 Claim/$submit -> ClaimResponse (Bundle mapped to X12 278) · STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Submits the medical prior authorization request + clinical attachments electronically via FHIR R4."
     },
@@ -30,7 +30,7 @@
       "id": "pas_updates_push",
       "short": "PAS Subscription",
       "name": "Da Vinci PAS (Subscriptions, $inquire & Updates)",
-      "standard": "FHIR R5 Backport Subscriptions + $inquire + Update/Cancel \u00b7 STU 2.0.1 / 2.2.1",
+      "standard": "FHIR R5 Backport Subscriptions + $inquire + Update/Cancel · STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Delivers pended RFI notices, real-time determination notifications via FHIR Subscriptions, $inquire polling, and authorization modification/cancel flows."
     },
@@ -72,7 +72,7 @@
         "Commercial / ERISA (Exempt from CMS-0057-F)",
         "Part D Rx (NCPDP SCRIPT)"
       ],
-      "lob_scope_disclosure": "Commercial v1 / Medical Network bundle \u2014 no contract-by-contract CMS-0057-F LOB matrix (MA, Medicaid MCO, FFM QHP)",
+      "lob_scope_disclosure": "Commercial v1 / Medical Network bundle — no contract-by-contract CMS-0057-F LOB matrix (MA, Medicaid MCO, FFM QHP)",
       "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
       "delegated_um_carveouts": "Optum / UHC specialty UM & Evicore/delegated sub-networks vary by state/plan (not mapped in public FHIR docs)",
       "secondary_spec_domain": "developer.optum.com",
@@ -84,7 +84,7 @@
       ],
       "spec_caveat_notes": "Specs live on developer.optum.com (OAuth2 Bearer auth-gated gateway; /apip/auth/v2/token) rather than developer.uhc.com. Commercial v1 / Medical Network bundles lack a contract-by-contract CMS-0057-F regulated LOB matrix (MA, Medicaid MCO, FFM QHP), and Optum's PAS V1 getting-started guide contradicts the FHIR Bundle reference by describing /pas/submit as a JSON-wrapped X12 278 EDI string returning X12 217.",
       "evidence_url": "https://developer.optum.com/guides/optumreal-medical/real-prior-authorization-technical-reference",
-      "evidence_notes": "Verified & SHA-256 archived from developer.optum.com (Medical Network Prior Authorization FHIR Hub & Optum Real for Medical): CRD (CDS Services discovery + PA check), DTR ($questionnaire-package, $next-question, DocumentReference), PAS ($submit / Case Search $inquire), and CDex ($submit-attachment). PAS Subscription push notifications are absent. Anonymous /metadata returns 401/403 (OAuth2 Bearer token required). Note: PAS V1 getting-started guide describes JSON-wrapped X12 278/217 strings alongside native FHIR Bundle reference, and commercial v1 labels omit a contract-level MA/Medicaid MCO/FFM QHP matrix.",
+      "evidence_notes": "Verified & SHA-256 archived from developer.optum.com (Medical Network Prior Authorization FHIR Hub & Optum Real for Medical): CRD (CDS Services discovery + PA check), DTR ($questionnaire-package, $next-question, DocumentReference), PAS ($submit / Case Search $inquire), and CDex ($submit-attachment). PAS Subscription push notifications are absent. Anonymous /metadata returns 401/403 (OAuth2 Bearer token required). Note: PAS V1 getting-started guide describes JSON-wrapped X12 278/217 strings alongside native FHIR Bundle reference, and commercial v1 labels omit a contract-level MA/Medicaid MCO/FFM QHP matrix. Hub/EHR signal (scored in hub score, not ePA specs): Epic CRD + CMS early adopter.",
       "is_top_payer": true,
       "top_rank": 1,
       "footprint_label": "National (50 states + DC)",
@@ -130,7 +130,7 @@
       "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
       "delegated_um_carveouts": "EviCore by Evernorth (verified delegated specialty PA portal for Aetna plans); CVS Caremark (Rx)",
       "evidence_url": "https://developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf",
-      "evidence_notes": "Verified & SHA-256 archived from Aetna Developer Portal release notes (developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf): Coverage Requirement Discovery (CRD) available in Production (4/4/2025), Prior Authorization Support (PAS) /priorauthorizationsupport/v1/Claim/$submit and $inquire available in Production, and CDex /clinicaldataexchange/v1/$submit-attachment in Sandbox. Swagger downloads on /fhirapiasegregation remain login-gated. Release notes explicitly exclude Medicaid and Meritain members, Pharmacy Prior Auth, and SNOMED procedure codes (CPT/HCPCS only). PAS Subscription push is absent.",
+      "evidence_notes": "Verified & SHA-256 archived from Aetna Developer Portal release notes (developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf): Coverage Requirement Discovery (CRD) available in Production (4/4/2025), Prior Authorization Support (PAS) /priorauthorizationsupport/v1/Claim/$submit and $inquire available in Production, and CDex /clinicaldataexchange/v1/$submit-attachment in Sandbox. Swagger downloads on /fhirapiasegregation remain login-gated. Release notes explicitly exclude Medicaid and Meritain members, Pharmacy Prior Auth, and SNOMED procedure codes (CPT/HCPCS only). PAS Subscription push is absent. Hub/EHR signal (scored in hub score, not ePA specs): Epic CRD + CMS early adopter.",
       "is_top_payer": true,
       "top_rank": 3,
       "footprint_label": "National (50 states + DC)",
@@ -255,7 +255,7 @@
     },
     "humana": {
       "disclosure_tier": "preview_documented",
-      "disclosure_tier_label": "Portal Tile Verified \u00b7 CMS-0057-F Preview",
+      "disclosure_tier_label": "Portal Tile Verified · CMS-0057-F Preview",
       "workflows": {
         "crd": "preview_hub",
         "dtr": "undisclosed",
@@ -275,7 +275,7 @@
       "specialty_procedure_disclosure": "Public PA Lists on Provider Site (Not mapped to FHIR API)",
       "delegated_um_carveouts": "Evolent / formerly New Century Health (verified delegation for Radiation Oncology 2D/3D, IMRT, Brachytherapy, Proton, SRS/SBRT & Medical Oncology for MA HMO/PPO/IL Dual)",
       "evidence_url": "https://developers.humana.com/",
-      "evidence_notes": "Verified via Playwright SPA-rendered capture of Humana Developer Exchange (developers.humana.com): publishes a CMS-0057-F \"Prior Authorization\" API catalog tile describing electronic prior authorization workflows including coverage requirements discovery, request submission, and supporting documentation exchange. Detailed endpoint specifications require OAuth2 / Partner SSO authentication. Provider PA portal documents Evolent delegation for oncology and Availity submission paths.",
+      "evidence_notes": "Verified via Playwright SPA-rendered capture of Humana Developer Exchange (developers.humana.com): publishes a CMS-0057-F \"Prior Authorization\" API catalog tile describing electronic prior authorization workflows including coverage requirements discovery, request submission, and supporting documentation exchange. Detailed endpoint specifications require OAuth2 / Partner SSO authentication. Provider PA portal documents Evolent delegation for oncology and Availity submission paths. Hub/EHR signal (scored in hub score, not ePA specs): athenahealth/Availity PA + CMS early adopter.",
       "is_top_payer": true,
       "top_rank": 5,
       "footprint_label": "National (Medicare Advantage & Medicaid MCO)",
@@ -299,7 +299,7 @@
     },
     "elevance-anthem": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon UM",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon UM",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -321,7 +321,7 @@
       "specialty_procedure_disclosure": "Carelon / Anthem Policy Router Only (Not mapped to FHIR API)",
       "delegated_um_carveouts": "Carelon Medical Benefits Management (Imaging, Cardiology, Oncology, MSK, Sleep, Genetic Testing, Rehab) & Carelon Post-Acute Solutions (MA DMEPOS across 19 states); CarelonRx (Rx)",
       "evidence_url": "https://providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program/",
-      "evidence_notes": "Public unauthenticated FHIR CRD/DTR/PAS documentation is not exposed on Elevance's unregistered API surface. Core specialty utilization management is heavily delegated to Carelon (formerly AIM Specialty Health), requiring explicit verification of whether Carelon-delegated CPTs are unified behind a single Jan 1, 2027 CRD/DTR/PAS gateway.",
+      "evidence_notes": "Public unauthenticated FHIR CRD/DTR/PAS documentation is not exposed on Elevance's unregistered API surface. Core specialty utilization management is heavily delegated to Carelon (formerly AIM Specialty Health), requiring explicit verification of whether Carelon-delegated CPTs are unified behind a single Jan 1, 2027 CRD/DTR/PAS gateway. Hub/EHR signal (scored in hub score, not ePA specs): CMS early adopter.",
       "is_top_payer": true,
       "top_rank": 2,
       "footprint_label": "14 Anthem BCBS States + Multi-State MA/Medicaid",
@@ -366,7 +366,7 @@
     },
     "devoted-health": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "Public CPT Lists \u00b7 Portal/Availity",
+      "disclosure_tier_label": "Public CPT Lists · Portal/Availity",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -429,12 +429,12 @@
       ]
     },
     "hcsc": {
-      "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon/Availity",
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon (Jan 1, 2027 Prior Auth API via Availity)",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
+        "pas_submit": "coming_soon",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
@@ -450,9 +450,9 @@
       ],
       "lob_scope_disclosure": "Undisclosed Publicly",
       "specialty_procedure_disclosure": "Portal / PDF Only (Availity & Carelon)",
-      "delegated_um_carveouts": "Carelon Medical Benefits Management (verified commercial non-HMO & specialty imaging/MSK routing on BCBS IL/TX)",
-      "evidence_url": "https://www.bcbsil.com/provider/claims/claims-eligibility/utilization-management/prior-authorization",
-      "evidence_notes": "HCSC developer portal requires registration; no public CRD/DTR/PAS workflow depth or machine-readable CPT scope is disclosed. Provider PA instructions route across Availity and Carelon Acquired Cigna Medicare business (rebranded HealthSpring) is tracked separately for its dedicated interoperability.healthspring.com portal.",
+      "delegated_um_carveouts": "Carelon Medical Benefits Management (commercial non-HMO & specialty imaging/MSK routing on BCBS IL/TX) and EviCore healthcare (delegated via Availity single entry point per BCBSIL FAQ)",
+      "evidence_url": "https://www.bcbsil.com/provider/education/education-reference/news/2026/9-11-2026-interoperability-and-prior-authorization-faq",
+      "evidence_notes": "BCBSIL FAQ (updated Nov 23, 2026): Prior Authorization API and Provider Access API via EHRs from Jan 1, 2027, accessed through Availity Essentials as a single entry point, including requests delegated to third parties such as EviCore healthcare and Carelon. CRD/DTR not named. HCSC developer portal remains registration-gated; CPT scope not published. Acquired Cigna Medicare business (HealthSpring) tracked separately.",
       "is_top_payer": true,
       "top_rank": 7,
       "footprint_label": "5 States (IL, TX, OK, NM, MT)",
@@ -476,12 +476,13 @@
       ],
       "delegated_um_short": [
         "Carelon",
+        "EviCore",
         "Availity"
       ]
     },
     "bcbs-mi": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon UM",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon UM",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -503,7 +504,7 @@
       "specialty_procedure_disclosure": "Portal / PDF Only",
       "delegated_um_carveouts": "Carelon Medical Benefits Management (specialty imaging/cardiology/rehab for commercial & Medicare Plus Blue / BCN)",
       "evidence_url": "https://developer.bcbsm.com/",
-      "evidence_notes": "Public FHIR Plan-Net server is live via InteropStation, but public CMS-0057-F Prior Authorization API (CRD/DTR/PAS) endpoints, plan coverage, and CPT procedure scope are not publicly disclosed.",
+      "evidence_notes": "Public FHIR Plan-Net server is live via InteropStation, but public CMS-0057-F Prior Authorization API (CRD/DTR/PAS) endpoints, plan coverage, and CPT procedure scope are not publicly disclosed. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "is_top_payer": false,
       "top_rank": 14,
       "footprint_label": "Michigan (MI)",
@@ -523,7 +524,7 @@
     },
     "florida-blue": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Availity/Carelon",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Availity/Carelon",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -564,12 +565,12 @@
       ]
     },
     "highmark": {
-      "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Availity/UM",
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon (Jan 1, 2027 CRD/DTR/PAS)",
       "workflows": {
-        "crd": "undisclosed",
-        "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
+        "crd": "coming_soon",
+        "dtr": "coming_soon",
+        "pas_submit": "coming_soon",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
@@ -586,8 +587,8 @@
       "lob_scope_disclosure": "Undisclosed Publicly",
       "specialty_procedure_disclosure": "Portal / PDF Only (Availity)",
       "delegated_um_carveouts": "Availity electronic PA & regional specialty UM delegation; public gold-carding initiatives noted without public FHIR CPT registry",
-      "evidence_url": "https://developer.highmark.com/",
-      "evidence_notes": "Highmark developer portal is registration-gated; public CRD/DTR/PAS workflow coverage, plan scope, and CPT lists are undisclosed publicly.",
+      "evidence_url": "https://providers.highmark.com/communications-hub/news-and-updates/electronic-medical-record-systems.html",
+      "evidence_notes": "Provider bulletin (Oct 16, 2026) explicitly lists Da Vinci CRD, DTR and PAS APIs (plus Provider Access API) beginning Jan 1, 2027; developer portal described as under construction and registration-gated. Highmark is also a CMS interoperability early adopter. pas_updates_push not separately described, so left undisclosed. Availity remains the current electronic PA channel; Gold Carding may give immediate approvals. LOB scope and CPT lists not published.",
       "is_top_payer": false,
       "top_rank": 17,
       "footprint_label": "4 States (PA, DE, WV, NY)",
@@ -637,10 +638,10 @@
       "specialty_procedure_disclosure": "State-by-State Subsidiary Portals / PDFs Only",
       "delegated_um_carveouts": "Multi-brand subsidiary UM (Sunshine Health, WellCare, Ambetter) + delegated specialty vendors vary by state",
       "evidence_url": "https://www.centene.com/developer-fhir-apis.html",
-      "evidence_notes": "Centene FHIR APIs page (centene.com/developer-fhir-apis.html) lists AthenaOne under \"FHIR Prior Authorization API \u2014 Electronic Prior Authorization\" in accordance with CMS-0057. Developer Marketplace catalog is CSR/auth-gated.",
+      "evidence_notes": "Centene FHIR APIs page (centene.com/developer-fhir-apis.html) lists AthenaOne under \"FHIR Prior Authorization API — Electronic Prior Authorization\" in accordance with CMS-0057. Developer Marketplace catalog is CSR/auth-gated. centene.com/developer-fhir-apis.html lists athenaOne under its FHIR Prior Authorization API; scored via hub/EHR signal, kept undisclosed here to avoid double-counting.",
       "is_top_payer": true,
       "top_rank": 6,
-      "footprint_label": "National (30+ States \u00b7 Medicaid, MA, ACA)",
+      "footprint_label": "National (30+ States · Medicaid, MA, ACA)",
       "states": [
         "NATIONAL"
       ],
@@ -662,7 +663,11 @@
       "spec_caveats": [
         "auth_gated_gateway"
       ],
-      "spec_caveat_notes": "Marketplace portal (developermarketplace.centene.com) is a client-rendered SPA; Centene public FHIR API connections page (centene.com/developer-fhir-apis.html) confirms athenaOne is connected in production to the FHIR Prior Authorization API."
+      "spec_caveat_notes": "Marketplace portal (developermarketplace.centene.com) is a client-rendered SPA; Centene public FHIR API connections page (centene.com/developer-fhir-apis.html) confirms athenaOne is connected in production to the FHIR Prior Authorization API.",
+      "review_dismissed": {
+        "reason": "athenaOne FHIR Prior Authorization API signal is already scored in the hub/EHR score (s_hub); kept undisclosed here to avoid double-counting.",
+        "reviewed_utc": "2026-12-20T00:00:00Z"
+      }
     },
     "molina": {
       "disclosure_tier": "undisclosed",
@@ -690,7 +695,7 @@
       "evidence_notes": "Molina exposes public Plan-Net bundles, but public CMS-0057-F CRD/DTR/PAS endpoint specs, plan-level coverage, and CPT lists are undisclosed publicly.",
       "is_top_payer": true,
       "top_rank": 9,
-      "footprint_label": "Multi-State (~20 States \u00b7 Medicaid, MA, ACA)",
+      "footprint_label": "Multi-State (~20 States · Medicaid, MA, ACA)",
       "states": [
         "CA",
         "FL",
@@ -792,7 +797,7 @@
       "specialty_procedure_disclosure": "Portal / PDF Only",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.bluecrossmn.com/interoperability",
-      "evidence_notes": "Open Plan-Net endpoint verified, but public CMS-0057-F CRD/DTR/PAS endpoints, plan scope, and procedure lists are undisclosed publicly.",
+      "evidence_notes": "Open Plan-Net endpoint verified, but public CMS-0057-F CRD/DTR/PAS endpoints, plan scope, and procedure lists are undisclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "is_top_payer": false,
       "top_rank": 15,
       "footprint_label": "Minnesota (MN)",
@@ -974,12 +979,12 @@
       ]
     },
     "capital-bc": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon (Jan 2027 Prior Auth FHIR API)",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
+        "pas_submit": "coming_soon",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
@@ -995,8 +1000,8 @@
       "lob_scope_disclosure": "Undisclosed Publicly",
       "specialty_procedure_disclosure": "Portal / PDF Only",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
-      "evidence_url": "https://www.capbluecross.com/wps/portal/cap/home/interoperability",
-      "evidence_notes": "No public CMS-0057-F CRD/DTR/PAS API specification, plan scope, or CPT list disclosed publicly.",
+      "evidence_url": "https://www.capbluecross.com/wps/portal/cap/provider/news-updates/news-announcements/2026-11-001-updates-new-information",
+      "evidence_notes": "Admin Bulletin 2026-11-001 (Nov 1, 2026): Prior Authorization FHIR API beginning Jan 2027 lets providers determine PA need, identify documentation, submit requests and receive responses. Generic wording; CRD/DTR/PAS not named, so only pas_submit marked coming_soon. Phone/fax PA no longer accepted from Dec 1, 2026 (ProAuth portal).",
       "is_top_payer": false,
       "top_rank": 21,
       "footprint_label": "Central Pennsylvania & Lehigh Valley (PA)",
@@ -1028,7 +1033,7 @@
         "Medicaid MCO (Promise)"
       ],
       "exempt_lobs": [
-        "Covered CA State Exchange (SBM \u2014 exempt from FFM QHP rule unless state-mandated)",
+        "Covered CA State Exchange (SBM — exempt from FFM QHP rule unless state-mandated)",
         "Commercial / ERISA",
         "Rx Drugs"
       ],
@@ -1036,7 +1041,7 @@
       "specialty_procedure_disclosure": "Portal / PDF Only",
       "delegated_um_carveouts": "Delegated California medical groups / IPAs (capitated risk delegation) fragment PA routing across hundreds of IPAs",
       "evidence_url": "https://developer.blueshieldca.com/",
-      "evidence_notes": "No public CRD/DTR/PAS FHIR specification disclosed publicly; California delegated IPA/medical-group UM further fragments prior authorization routing by member group.",
+      "evidence_notes": "No public CRD/DTR/PAS FHIR specification disclosed publicly; California delegated IPA/medical-group UM further fragments prior authorization routing by member group. Hub/EHR signal (scored in hub score, not ePA specs): CMS early adopter.",
       "is_top_payer": false,
       "top_rank": 16,
       "footprint_label": "California (CA)",
@@ -1119,7 +1124,7 @@
       "specialty_procedure_disclosure": "Portal / PDF Only",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.hioscar.com/developers",
-      "evidence_notes": "No public CMS-0057-F CRD/DTR/PAS endpoint specs, plan-level rollout, or machine-readable CPT scope disclosed publicly.",
+      "evidence_notes": "No public CMS-0057-F CRD/DTR/PAS endpoint specs, plan-level rollout, or machine-readable CPT scope disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "is_top_payer": false,
       "top_rank": 22,
       "footprint_label": "20 States (ACA Individual / Small Group)",
@@ -1156,7 +1161,7 @@
     },
     "premera-bc": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon UM",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon UM",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -1180,7 +1185,7 @@
         "Carelon"
       ],
       "evidence_url": "https://www.premera.com/wa/provider/utilization-review/carelon-medical-benefits-management/",
-      "evidence_notes": "Premera hosts an open Opala Plan-Net R4 directory, but public CMS-0057-F CRD/DTR/PAS endpoint specs and CPT scope are undisclosed. High-cost specialty PA routes through Carelon.",
+      "evidence_notes": "Premera hosts an open Opala Plan-Net R4 directory, but public CMS-0057-F CRD/DTR/PAS endpoint specs and CPT scope are undisclosed. High-cost specialty PA routes through Carelon. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "is_top_payer": false,
       "top_rank": 25,
       "footprint_label": "WA / AK (Pacific Northwest)",
@@ -1402,7 +1407,7 @@
     },
     "bcbs-ma": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon UM",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon UM",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -1420,13 +1425,13 @@
         "Rx Drugs"
       ],
       "lob_scope_disclosure": "Undisclosed Publicly",
-      "specialty_procedure_disclosure": "Authorization Quick Lookup eTool (Portal Only \u2014 No FHIR CPT list)",
+      "specialty_procedure_disclosure": "Authorization Quick Lookup eTool (Portal Only — No FHIR CPT list)",
       "delegated_um_carveouts": "Carelon Medical Benefits Management (verified utilization management delegation for BCBS MA specialty services)",
       "delegated_um_short": [
         "Carelon"
       ],
       "evidence_url": "https://provider.bluecrossma.com/ProviderHome/portal/home/etools/etools/authorization-quick-lookup",
-      "evidence_notes": "BCBS Massachusetts offers a web Authorization Quick Lookup eTool and delegates specialty UM to Carelon, but public CMS-0057-F FHIR CRD/DTR/PAS specs are undisclosed.",
+      "evidence_notes": "BCBS Massachusetts offers a web Authorization Quick Lookup eTool and delegates specialty UM to Carelon, but public CMS-0057-F FHIR CRD/DTR/PAS specs are undisclosed. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "is_top_payer": false,
       "top_rank": 31,
       "footprint_label": "Massachusetts (MA)",
@@ -1442,7 +1447,7 @@
     },
     "horizon-bcbsnj": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 EviCore UM",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · EviCore UM",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -1467,7 +1472,7 @@
         "TurningPoint"
       ],
       "evidence_url": "https://developer.interop.horizonblue.com/",
-      "evidence_notes": "Horizon's Cognizant-hosted developer portal documents Patient Access, Formulary, and Plan-Net Directory APIs; CMS-0057-F CRD/DTR/PAS specs are undisclosed publicly.",
+      "evidence_notes": "Horizon's Cognizant-hosted developer portal documents Patient Access, Formulary, and Plan-Net Directory APIs; CMS-0057-F CRD/DTR/PAS specs are undisclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub + CMS early adopter.",
       "is_top_payer": false,
       "top_rank": 32,
       "footprint_label": "New Jersey (NJ)",
@@ -1693,12 +1698,12 @@
       ]
     },
     "geisinger": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon (Jan 1, 2027 Prior Auth API)",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
+        "pas_submit": "coming_soon",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
@@ -1712,14 +1717,14 @@
         "Commercial",
         "Rx Drugs"
       ],
-      "lob_scope_disclosure": "Undisclosed Publicly",
+      "lob_scope_disclosure": "Enumerated: Geisinger Gold (MA + Medicaid managed care), GHP Family (Medicaid), GHP Kids (CHIP), Geisinger Marketplace (FFE QHP), FEHB",
       "specialty_procedure_disclosure": "NaviNet / Portal Only",
       "delegated_um_carveouts": "Integrated delivery UM + regional specialty vendors (not mapped in public FHIR docs)",
       "delegated_um_short": [
         "Integrated UM"
       ],
-      "evidence_url": "https://www.geisinger.org/health-plan/interoperability",
-      "evidence_notes": "Geisinger Health Plan (Risant Health) does not publicly publish CMS-0057-F CRD/DTR/PAS endpoint specs or CPT scope.",
+      "evidence_url": "https://www.geisinger.org/health-plan/providers/updates/search-updates/2026/11/06/21/13/interoperability-primer",
+      "evidence_notes": "Interoperability primer (Nov 6, 2026) announces a Prior Authorization API (determine requirements, submit requests, status updates, decisions) plus Provider Access and Payer-to-Payer APIs effective Jan 1, 2027; registration via GHP Developer Portal. CRD/DTR/PAS not named, so only pas_submit marked coming_soon.",
       "is_top_payer": false,
       "top_rank": 38,
       "footprint_label": "Pennsylvania (PA)",
@@ -1805,7 +1810,7 @@
         "Dual Portal Split"
       ],
       "evidence_url": "https://www.point32health.org/interoperability",
-      "evidence_notes": "Point32Health (Harvard Pilgrim + Tufts Health Plan) does not publicly disclose CMS-0057-F CRD/DTR/PAS endpoint specs or CPT scope.",
+      "evidence_notes": "Point32Health (Harvard Pilgrim + Tufts Health Plan) does not publicly disclose CMS-0057-F CRD/DTR/PAS endpoint specs or CPT scope. Hub/EHR signal (scored in hub score, not ePA specs): OnyxOS/Safhir PA hub roster.",
       "is_top_payer": false,
       "top_rank": 40,
       "footprint_label": "MA / ME / NH / RI / CT (New England)",
@@ -1915,7 +1920,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://developer.wellmark.com/",
-      "evidence_notes": "Wellmark Developer Portal documents Provider Access and Payer-to-Payer FHIR APIs targeting 1/1/2027 go-live; public CRD/DTR/PAS endpoint specs remain undisclosed.",
+      "evidence_notes": "Wellmark Developer Portal documents Provider Access and Payer-to-Payer FHIR APIs targeting 1/1/2027 go-live; public CRD/DTR/PAS endpoint specs remain undisclosed. Hub/EHR signal (scored in hub score, not ePA specs): OnyxOS/Safhir PA hub roster.",
       "states": [
         "IA",
         "SD"
@@ -1984,7 +1989,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.bcidaho.com/tabs-for-developers/interoperability",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "states": [
         "ID"
       ],
@@ -2017,7 +2022,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.nebraskablue.com/Interoperability",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "states": [
         "NE"
       ],
@@ -2050,7 +2055,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.bcbsnd.com/interoperability",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "states": [
         "ND"
       ],
@@ -2083,7 +2088,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.bcbsks.com/interoperability",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "states": [
         "KS"
       ],
@@ -2115,7 +2120,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.bcbswy.com/interoperability/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub + OnyxOS/Safhir PA hub rosters.",
       "states": [
         "WY"
       ],
@@ -2278,7 +2283,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.scanhealthplan.com/interoperability",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): OnyxOS/Safhir PA hub roster.",
       "states": [
         "AZ",
         "CA",
@@ -2315,7 +2320,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.chgsd.com/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): OnyxOS/Safhir PA hub roster.",
       "states": [
         "CA"
       ],
@@ -2542,7 +2547,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.goldcoasthealthplan.org/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Reviewed Dec 20, 2026 and dismissed as false positive: Carelon BH mention is on a bare homepage; not an ePA disclosure.",
       "states": [
         "CA"
       ],
@@ -2550,7 +2555,11 @@
       "aliases": [
         "Gold Coast",
         "GCHP"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "Carelon BH mention is on a bare homepage; not an ePA disclosure.",
+        "reviewed_utc": "2026-12-20T00:00:00Z"
+      }
     },
     "sfhp": {
       "disclosure_tier": "undisclosed",
@@ -2742,7 +2751,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.wellsense.org/about-us/interoperability",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Reviewed Dec 20, 2026 and dismissed as false positive: CMS-0057-F mention on the interoperability page is PA metrics reporting only; no FHIR ePA disclosure.",
       "states": [
         "MA",
         "NH"
@@ -2752,7 +2761,11 @@
         "WellSense",
         "BMC HealthNet",
         "Boston Medical Center HealthNet"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-0057-F mention on the interoperability page is PA metrics reporting only; no FHIR ePA disclosure.",
+        "reviewed_utc": "2026-12-20T00:00:00Z"
+      }
     },
     "mcs-puerto-rico": {
       "disclosure_tier": "undisclosed",
@@ -3077,7 +3090,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.medica.com/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly Assumed UCare Minnesota Medicaid (Oct 1, 2026) and Individual/Family ACA (Jan 1, 2027) books.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly Assumed UCare Minnesota Medicaid (Oct 1, 2026) and Individual/Family ACA (Jan 1, 2027) books. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "states": [
         "IA",
         "MN",
@@ -3199,12 +3212,12 @@
       ]
     },
     "maryland-care": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
+        "pas_submit": "coming_soon",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
@@ -3218,9 +3231,9 @@
       ],
       "lob_scope_disclosure": "Undisclosed Publicly",
       "specialty_procedure_disclosure": "Undisclosed Publicly",
-      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "delegated_um_carveouts": "Evolent (complex imaging, rehab/habilitative therapy, MSK/spine), Eviti (oncology), Carelon Behavioral Health of Maryland (BH), Superior Vision, Maryland Healthy Smiles (dental)",
       "evidence_url": "https://www.marylandphysicianscare.com/interoperability/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Interoperability page links an Electronic Prior Authorization (For Providers) resource; a third-party summary (silnahealth.com) attributes an Oct 2026 MPC provider flyer naming 1upHealth as the PA API partner (not named on the MPC page itself). Delegated UM per https://www.marylandphysicianscare.com/providers/services-prior-authorization/: Evolent, Eviti, Carelon Behavioral Health of Maryland. CRD/DTR not described.",
       "states": [
         "MD"
       ],
@@ -3228,6 +3241,11 @@
       "aliases": [
         "MPC",
         "Maryland Physicians Care"
+      ],
+      "delegated_um_short": [
+        "Evolent",
+        "Eviti",
+        "Carelon BH"
       ]
     },
     "community-health-choice-tx": {
@@ -3353,7 +3371,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.trilliumhealthresources.org/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "states": [
         "NC"
       ],
@@ -3455,7 +3473,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.nhpri.org/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): OnyxOS/Safhir PA hub roster.",
       "states": [
         "RI"
       ],
@@ -3487,7 +3505,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://www.medstarfamilychoicemd.com/interoperability",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): OnyxOS/Safhir PA hub roster.",
       "states": [
         "DC",
         "MD"
@@ -3592,7 +3610,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://communityfirsthealthplans.com/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Hub/EHR signal (scored in hub score, not ePA specs): Availity PA hub roster.",
       "states": [
         "TX"
       ],
@@ -3742,12 +3760,12 @@
       ]
     },
     "amerihealth-caritas": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon (Jan 1, 2027 FHIR APIs)",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
+        "pas_submit": "coming_soon",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
@@ -3764,8 +3782,8 @@
       "lob_scope_disclosure": "Undisclosed Publicly",
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "PerformCare (behavioral health) and state-specific specialty UM vendors vary by market (not mapped in public FHIR docs)",
-      "evidence_url": "https://developer.amerihealthcaritas.com/dvp/v1/apidocumentation",
-      "evidence_notes": "Publishes Patient Access, Provider Directory (HealthSparq FHIR R4), and Formulary APIs on developer.amerihealthcaritas.com; no public CMS-0057-F CRD/DTR/PAS endpoint specification published.",
+      "evidence_url": "https://www.amerihealthcaritasdc.com/content/dam/amerihealth-caritas/acdc/pdf/provider/forms/2026/102926-provider-alert-cms-interoperability-prior-auth-requirements.pdf.coredownload.inline.pdf",
+      "evidence_notes": "DC plan provider alert (Oct 29, 2026; see config/affiliated_surfaces.json) states providers will exchange patient and prior authorization information through FHIR-based APIs effective Jan 1, 2027. Generic wording; CRD/DTR not named, so only pas_submit marked coming_soon. Patient Access, Provider Directory and Formulary APIs already published.",
       "is_top_payer": false,
       "top_rank": null,
       "footprint_label": "Multi-State (PA, NC, LA, SC, DC, DE, FL, MI, NH, OH)",
@@ -3857,7 +3875,7 @@
         "Medicare Advantage"
       ],
       "voluntary_sbe_lobs": [
-        "ACA QHP (State-Based Exchange \u2014 exempt from FFM mandate)"
+        "ACA QHP (State-Based Exchange — exempt from FFM mandate)"
       ],
       "exempt_lobs": [
         "Commercial / ERISA",
@@ -3905,7 +3923,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
       "evidence_url": "https://data.bluekc.com/",
-      "evidence_notes": "Publishes open Zelis/Sapphire FHIR R4 Provider Directory API on data.bluekc.com; provider newsletter invites EHR FHIR ePA testing via account executives without publishing public CRD/DTR/PAS specs. Affiliated with Highmark Inc. (Mar 2026).",
+      "evidence_notes": "Publishes open Zelis/Sapphire FHIR R4 Provider Directory API on data.bluekc.com; provider newsletter invites EHR FHIR ePA testing via account executives without publishing public CRD/DTR/PAS specs. Affiliated with Highmark Inc. (Mar 2026). Hub/EHR signal (scored in hub score, not ePA specs): OnyxOS/Safhir PA hub roster.",
       "is_top_payer": false,
       "top_rank": null,
       "footprint_label": "Kansas City Metro (MO / KS)",

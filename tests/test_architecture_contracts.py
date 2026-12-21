@@ -183,3 +183,189 @@ def test_snapshot_timestamp_tracks_only_live_probe_artifacts() -> None:
     assert expected is not None
     assert ds.get("telemetry_snapshot_utc") == expected
     assert ds.get("generated_at_utc") == expected
+
+
+def test_affiliated_surfaces_referential_integrity_and_resolution() -> None:
+    from pipeline.audit_payer_portals import _extract_same_host_catalog_links, resolve_payer_surfaces
+    from pipeline.domain import load_affiliated_surfaces
+
+    aff = load_affiliated_surfaces()
+    payers_by_id = {p.payer_id: p for p in load_payers()}
+    epa_payers = json.loads((CONFIG_DIR / "epa_disclosures.json").read_text(encoding="utf-8")).get("payers", {})
+
+    assert len(aff.shared_surfaces) >= 8
+    assert {"availity", "onyx-safhir", "carelon", "evicore-evernorth", "1uphealth", "epic-ehr", "athenahealth-ehr"} <= set(
+        aff.shared_surfaces.keys()
+    )
+
+    for sid, surf in aff.shared_surfaces.items():
+        assert surf.surface_id == sid
+        for u in surf.affiliated_domains + surf.watch_urls:
+            assert u.startswith("https://"), f"Shared surface {sid} URL must use https://: {u}"
+
+    for pid, p_surf in aff.payers.items():
+        assert pid in payers_by_id, f"Unknown payer_id '{pid}' in config/affiliated_surfaces.json"
+        for sid in p_surf.shared_surface_ids:
+            assert sid in aff.shared_surfaces, f"Unknown shared_surface_id '{sid}' on payer '{pid}'"
+        for u in p_surf.affiliated_domains + p_surf.watch_urls:
+            assert u.startswith("https://"), f"Payer surface {pid} URL must use https://: {u}"
+
+    # Verify UHC resolves both developer.optum.com and uhcprovider.com
+    uhc_surf = resolve_payer_surfaces(payers_by_id["uhc-optum"], epa_payers)
+    assert "developer.optum.com" in uhc_surf["allowed_hosts"]
+    assert "www.uhcprovider.com" in uhc_surf["allowed_hosts"]
+
+    # Verify off-domain link to mapped affiliated host is followed while unrelated external host is blocked
+    sample_html = (
+        b'<html><body>'
+        b'<a href="https://1up.health/resources/prior-authorization-api/">Electronic Prior Authorization APIs</a>'
+        b'<a href="https://unrelated-marketing.example.net/prior-auth-api">External Blog</a>'
+        b'</body></html>'
+    )
+    mpc_surf = resolve_payer_surfaces(payers_by_id["maryland-care"], epa_payers)
+    links = _extract_same_host_catalog_links(
+        "https://www.marylandphysicianscare.com/interoperability/",
+        sample_html,
+        allowed_hosts=mpc_surf["allowed_hosts"],
+    )
+    assert "https://1up.health/resources/prior-authorization-api/" in links
+    assert all("unrelated-marketing" not in u for u in links)
+
+
+def test_pdf_text_annotation_marker_extraction_and_conditional_caching(tmp_path: Path) -> None:
+    import io
+    from pypdf import PdfWriter
+    from pypdf.generic import ArrayObject, DictionaryObject, FloatObject, NameObject, TextStringObject
+
+    from pipeline.audit_payer_portals import (
+        _fetch_and_extract_pdf,
+        _looks_like_pdf_url,
+        extract_pdf_text_and_links,
+        scan_technical_markers,
+    )
+
+    assert _looks_like_pdf_url(
+        "https://www.amerihealthcaritasdc.com/content/dam/acdc/2026/102926-alert.pdf.coredownload.inline.pdf"
+    )
+
+    # Build a synthetic single-page PDF containing an embedded /URI link annotation
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=612, height=792)
+    annot = DictionaryObject(
+        {
+            NameObject("/Type"): NameObject("/Annot"),
+            NameObject("/Subtype"): NameObject("/Link"),
+            NameObject("/Rect"): ArrayObject([FloatObject(0), FloatObject(0), FloatObject(100), FloatObject(20)]),
+            NameObject("/A"): DictionaryObject(
+                {
+                    NameObject("/S"): NameObject("/URI"),
+                    NameObject("/URI"): TextStringObject("https://api.payer-example.com/fhir/R4/.well-known/smart-configuration"),
+                }
+            ),
+        }
+    )
+    page[NameObject("/Annots")] = ArrayObject([writer._add_object(annot)])
+    buf = io.BytesIO()
+    writer.write(buf)
+    pdf_bytes = buf.getvalue()
+
+    parsed = extract_pdf_text_and_links(pdf_bytes, base_url="https://developer.payer-example.com/docs/spec.pdf")
+    assert parsed["total_pages"] == 1
+    assert "https://api.payer-example.com/fhir/R4/.well-known/smart-configuration" in parsed["extracted_urls"]
+
+    spec_text = (
+        "Implements HL7 Da Vinci IGs hl7.fhir.us.davinci-crd, davinci-dtr, and davinci-pas. "
+        "Fetch CapabilityStatement at https://api.payer-example.com/fhir/R4/metadata and submit via "
+        "POST https://api.payer-example.com/fhir/R4/Claim/$submit or poll Claim/$inquire via Availity and 1upHealth."
+    )
+    markers = scan_technical_markers(spec_text, parsed["extracted_urls"])
+    assert markers["has_concrete_technical_spec"] is True
+    assert {
+        "davinci-crd",
+        "davinci-dtr",
+        "davinci-pas",
+        "CapabilityStatement",
+        "smart-configuration",
+        "$submit",
+        "$inquire",
+        "fhir_base_url",
+    } <= set(markers["matched_markers"])
+    assert {"availity", "1uphealth"} <= set(markers["named_pa_hubs"])
+    assert "https://api.payer-example.com/fhir/R4/metadata" in markers["fhir_base_urls"]
+
+    # Verify HTTP 304 conditional caching avoids re-downloading unchanged PDF bytes
+    call_count = {"get": 0, "if_none_match": None}
+
+    def _mock_handler(request: httpx.Request) -> httpx.Response:
+        call_count["get"] += 1
+        inm = request.headers.get("if-none-match")
+        call_count["if_none_match"] = inm
+        if inm == '"v1-etag"':
+            return httpx.Response(304, headers={"ETag": '"v1-etag"'})
+        return httpx.Response(
+            200,
+            content=pdf_bytes,
+            headers={"Content-Type": "application/pdf", "ETag": '"v1-etag"', "Content-Length": str(len(pdf_bytes))},
+        )
+
+    pdf_cache: dict[str, object] = {}
+
+    async def _exercise_cache() -> None:
+        transport = httpx.MockTransport(_mock_handler)
+        async with httpx.AsyncClient(transport=transport) as client:
+            r1 = await _fetch_and_extract_pdf(
+                client,
+                "test-payer",
+                "https://www.google.com/releases/epa_spec.pdf",
+                "ePA Release Notes",
+                "https://www.google.com/",
+                tmp_path,
+                pdf_cache=pdf_cache,
+            )
+            assert r1["http_status"] == 200
+            assert r1["cache_status"] == "fetched_and_parsed"
+            assert r1["sha256"]
+            assert "smart-configuration" in r1["technical_markers"]["matched_markers"]
+
+            r2 = await _fetch_and_extract_pdf(
+                client,
+                "test-payer",
+                "https://www.google.com/releases/epa_spec.pdf",
+                "ePA Release Notes",
+                "https://www.google.com/",
+                tmp_path,
+                pdf_cache=pdf_cache,
+            )
+            assert r2["http_status"] == 200
+            assert r2["cache_status"] == "http_304_not_modified"
+            assert r2["sha256"] == r1["sha256"]
+            assert call_count["if_none_match"] == '"v1-etag"'
+
+    asyncio.run(_exercise_cache())
+
+
+def test_disclosures_review_queue_contract(tmp_path: Path) -> None:
+    from pipeline.audit_payer_portals import REVIEW_QUEUE_PATH, build_disclosures_review_queue
+
+    out = tmp_path / "disclosures_review_queue.json"
+    q = build_disclosures_review_queue(output_path=out)
+    assert out.exists()
+    assert q["summary"]["total_candidates"] >= 8
+    assert q["summary"]["already_covered_count"] >= 4
+    assert q["summary"]["needs_review_count"] >= 0
+
+    by_pid = {c["payer_id"]: c for c in q["candidates"]}
+    # Aetna Previous_Releases.pdf is already curated in config/epa_disclosures.json
+    assert "aetna" in by_pid
+    assert by_pid["aetna"]["already_covered_in_epa_disclosures"] is True
+    # Reviewed false positives are recorded via review_dismissed and must not re-alert
+    for pid in ("wellsense-health-plan", "gold-coast-health-plan"):
+        if pid in by_pid:
+            assert by_pid[pid]["already_covered_in_epa_disclosures"] is True
+            assert by_pid[pid]["coverage_status"] == "dismissed_false_positive"
+
+    if REVIEW_QUEUE_PATH.exists():
+        disk_q = json.loads(REVIEW_QUEUE_PATH.read_text(encoding="utf-8"))
+        assert disk_q["schema_version"] == 1
+        assert "candidates" in disk_q and "summary" in disk_q
+
