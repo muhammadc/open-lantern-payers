@@ -19,7 +19,7 @@ import html
 import json
 import os
 import re
-from datetime import date, datetime, timezone
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -38,10 +38,28 @@ ATOM_LINK_RE = re.compile(
 )
 
 GROUP_META = (
-    ("epa_specs", "New / Updated FHIR ePA Workflow Specs", "Da Vinci CRD, DTR, PAS Submit and PAS Subscription posture, disclosure tier and spec URLs."),
-    ("reachability", "Endpoint &amp; Portal Reachability Changes", "Plan-Net FHIR base URLs, Plan-Net posture, SMART discovery and developer portal URLs."),
-    ("attribution", "Hub / Delegated UM Attribution &amp; Verified Corrections", "PA hub routing, delegated UM carve-outs, live EHR signals and verified <code>?correct=1</code> updates."),
+    ("epa_specs", "FHIR ePA Specs & Workflows", "Da Vinci CRD, DTR, PAS Submit and PAS Subscription posture, disclosure tier and spec URLs."),
+    ("reachability", "Endpoint & SMART Reachability", "Plan-Net FHIR base URLs, Plan-Net probe posture, SMART discovery and developer portal URLs."),
+    ("attribution", "Hub & UM Attribution", "PA hub routing, delegated UM carve-outs, live EHR signals and verified ?correct=1 updates."),
 )
+
+TIER_BAR_ORDER = (
+    ("fhir_documented", "FHIR Specs", "tier-fhir"),
+    ("preview_documented", "Previews", "tier-preview"),
+    ("hub_announced", "Hub/EHR", "tier-hub"),
+    ("delegated_only", "UM-Only", "tier-um"),
+    ("undisclosed", "Undisclosed", "tier-undisclosed"),
+)
+
+TIER_SHORT_MAP = {
+    "fhir_documented": "FHIR Spec",
+    "preview_documented": "Portal Preview",
+    "hub_announced": "Hub / EHR",
+    "delegated_only": "UM-Only",
+    "undisclosed": "Undisclosed",
+}
+
+SIGNAL_ADDED_KINDS = frozenset({"availity_pa", "onyx_epa", "hub_routing", "live_ehr"})
 
 
 # ---------------------------------------------------------------------------
@@ -128,6 +146,15 @@ def _fmt_date(d: str | None) -> str:
         return str(d)
 
 
+def _parse_iso_date(d: str | None) -> date | None:
+    if not d:
+        return None
+    try:
+        return date.fromisoformat(str(d)[:10])
+    except ValueError:
+        return None
+
+
 def deadline_status(as_of: str, deadline_utc: str) -> dict[str, Any]:
     """Countdown (or post-deadline day count) from an ISO date to the CMS-0057-F API deadline."""
     d0 = date.fromisoformat(str(as_of)[:10])
@@ -149,43 +176,99 @@ def _extract_brand(template_html: str) -> str:
 
 
 def _asset_version(template_html: str, name: str) -> str:
-    m = re.search(rf'{re.escape(name)}\?v=(\d+)', template_html)
+    m = re.search(rf"{re.escape(name)}\?v=(\d+)", template_html)
     return f"?v={m.group(1)}" if m else ""
 
 
-def _dir_class(direction: str | None) -> str:
-    return {"up": "sig-up", "down": "sig-down", "mixed": "sig-flapping"}.get(str(direction), "sig-info")
+def _default_window_mode(latest: dict[str, Any] | None) -> str:
+    """Choose '7d' when the latest run is <5 days wide or has 0 ePA spec changes; else 'latest'."""
+    if not latest:
+        return "all"
+    if int(latest.get("epa_posture_changed_count") or 0) == 0:
+        return "7d"
+    d_from = _parse_iso_date(latest.get("from_run"))
+    d_to = _parse_iso_date(latest.get("to_run"))
+    if d_from and d_to and (d_to - d_from).days < 5:
+        return "7d"
+    return "latest"
 
 
-def _dir_label(direction: str | None) -> str:
-    return {"up": "Advanced", "down": "Regressed", "mixed": "Mixed"}.get(str(direction), "Updated")
+def _direction_meta(row: dict[str, Any]) -> tuple[str, str]:
+    direction = str(row.get("direction") or "neutral")
+    if direction == "down":
+        return "sig-down", "Regressed"
+    if direction == "mixed":
+        return "sig-flapping", "Mixed"
+    if direction == "up":
+        kinds = {str(c.get("kind") or "") for c in row.get("changes") or []}
+        if kinds and kinds <= SIGNAL_ADDED_KINDS:
+            return "sig-up", "Signal Added"
+        return "sig-up", "Advanced"
+    return "sig-info", "Updated"
 
 
-def _group_rows_html(rows: list[dict[str, Any]], payer_prefix: str) -> str:
+def _score_pill_html(row: dict[str, Any]) -> str:
+    sb = row.get("score_before")
+    sa = row.get("score_after")
+    if sb is not None and sa is not None:
+        sb_i, sa_i = int(sb), int(sa)
+        delta = sa_i - sb_i
+        if delta == 0:
+            return (
+                f'<span class="chg-score-pill is-zero" title="No net rubric point change (sub-score cap met or unscored signal)">'
+                f'Score {sa_i} (0 Δ)</span>'
+            )
+        cls = "is-up" if delta > 0 else "is-down"
+        sign = "+" if delta > 0 else ""
+        flap = '<span class="chg-flap-note" title="Total score includes a Plan-Net endpoint whose posture oscillated across recent runs">endpoint flapping</span>' if row.get("score_flapping") else ""
+        return (
+            f'<span class="chg-transition" title="Open Lantern readiness score, v2-normalized (0–100)">'
+            f'<span class="chg-val-before">{sb_i}</span><span aria-hidden="true">→</span>'
+            f'<span class="chg-val-after {cls}">{sa_i}</span>'
+            f'<span class="chg-delta-chip {cls}">{sign}{delta}</span>{flap}</span>'
+        )
+    if sa is not None:
+        return (
+            f'<span class="chg-score-pill is-zero" title="Current Open Lantern readiness score (0–100)">'
+            f'Score {int(sa)} (0 Δ)</span>'
+        )
+    return '<span class="chg-score-pill is-zero">Score — (0 Δ)</span>'
+
+
+def _change_line_html(c: dict[str, Any]) -> str:
+    text = _e(c.get("text") or "")
+    host = c.get("endpoint_host")
+    url = c.get("endpoint_url")
+    kind = str(c.get("kind") or "")
+    suffix = ""
+    if host and kind in ("posture", "smart_config", "plannet_resources"):
+        suffix = f' <code class="chg-host-chip" title="{_e(url or host)}">{_e(host)}</code>'
+    elif url and kind in ("spec_url", "portal_url") and str(url).startswith("https://"):
+        suffix = f' <a class="chg-inline-link mono" href="{_e(url)}" target="_blank" rel="noopener nofollow">open ↗</a>'
+    return f"<li>{text}{suffix}</li>"
+
+
+def _group_rows_html(rows: list[dict[str, Any]], payer_prefix: str, fallback_date: str = "") -> str:
     items = []
     for r in rows:
         href = f"{payer_prefix}payer/{_e(r['slug'])}/"
-        score = ""
-        if r.get("score_before") is not None and r.get("score_after") is not None:
-            delta = int(r["score_after"]) - int(r["score_before"])
-            cls = "is-up" if delta > 0 else ("is-down" if delta < 0 else "")
-            score = (
-                f'<span class="chg-transition" title="Open Lantern score, v2-normalized">'
-                f'<span class="chg-val-before">{_e(r["score_before"])}</span><span aria-hidden="true">→</span>'
-                f'<span class="chg-val-after {cls}">{_e(r["score_after"])}</span>'
-                f'<span class="chg-delta-chip {cls}">{"+" if delta > 0 else ""}{delta}</span></span>'
-            )
-        changes = "".join(f"<li>{_e(c['text'])}</li>" for c in r.get("changes") or [])
+        d = str(r.get("run_date") or fallback_date or "")
+        cls, lbl = _direction_meta(r)
+        score = _score_pill_html(r)
+        changes = "".join(_change_line_html(c) for c in r.get("changes") or [])
         extra = ""
         if r.get("source_url"):
-            extra = f' <a class="chg-source" href="{_e(r["source_url"])}" rel="noopener nofollow">source</a>'
+            extra = f'<a class="chg-source" href="{_e(r["source_url"])}" target="_blank" rel="noopener nofollow">source ↗</a>'
+        reg_tag = '<span class="chg-kind-tag" title="Registry-tracked organization (not deep-audited)">registry</span>' if r.get("kind") == "registry" else ""
         items.append(
-            '<li class="chg-row">'
+            f'<li class="chg-row" data-payer="{_e((r["name"] + " " + r["slug"]).lower())}" data-dir="{_e(r.get("direction") or "neutral")}">'
             '<div class="chg-row-head">'
-            f'<a class="chg-payer" href="{href}">{_e(r["name"])}</a>'
-            f'<span class="chg-signal-pill {_dir_class(r.get("direction"))}">{_dir_label(r.get("direction"))}</span>'
+            f'<time class="chg-row-date mono" datetime="{_e(d)}">{_e(d or "—")}</time>'
+            '<div class="chg-row-main">'
+            f'<a class="chg-payer" href="{href}">{_e(r["name"])}</a>{reg_tag}'
+            f'<span class="chg-signal-pill {cls}">{lbl}</span>'
             f"{score}{extra}"
-            "</div>"
+            "</div></div>"
             f'<ul class="chg-change-list">{changes}</ul>'
             "</li>"
         )
@@ -195,71 +278,289 @@ def _group_rows_html(rows: list[dict[str, Any]], payer_prefix: str) -> str:
 def _groups_html(section: dict[str, Any], payer_prefix: str, heading_tag: str = "h3") -> str:
     out = []
     groups = section.get("groups") or {}
+    from_run = section.get("from_run") or ""
+    to_run = section.get("to_run") or ""
     for key, title, lead in GROUP_META:
         rows = groups.get(key) or []
-        body = (
-            _group_rows_html(rows, payer_prefix)
-            if rows
-            else f'<p class="changes-empty-state">No changes in this group between {_e(section["from_run"])} and {_e(section["to_run"])}.</p>'
-        )
+        if not rows:
+            out.append(
+                f'<div class="chg-group chg-group-empty" data-group="{key}">'
+                f'<div class="chg-group-empty-row">'
+                f'<span class="chg-group-empty-title">{_e(title)}</span>'
+                f'<span class="chg-group-count">0 payers · no changes ({_e(from_run)} → {_e(to_run)})</span>'
+                f'</div></div>'
+            )
+            continue
         out.append(
             f'<div class="chg-group" data-group="{key}">'
-            f'<div class="chg-group-head"><{heading_tag}>{title}</{heading_tag}>'
+            f'<div class="chg-group-head"><{heading_tag}>{_e(title)}</{heading_tag}>'
             f'<span class="chg-group-count">{len(rows)} payer{"s" if len(rows) != 1 else ""}</span></div>'
-            f'<p class="chg-group-lead">{lead}</p>{body}</div>'
+            f'<p class="chg-group-lead">{_e(lead)}</p>'
+            f'{_group_rows_html(rows, payer_prefix, to_run)}</div>'
         )
     return "".join(out)
 
 
-def _suppressed_html(section: dict[str, Any]) -> str:
+def _noise_summary_parts(section: dict[str, Any]) -> tuple[list[str], list[str]]:
     s = section.get("suppressed") or {}
-    parts = []
+    short: list[str] = []
+    full: list[str] = []
     if s.get("transient"):
-        parts.append(f"{s['transient']} transient no-response transition{'s' if s['transient'] != 1 else ''} with unchanged endpoint configuration")
+        n = s["transient"]
+        short.append(f"{n} transient")
+        full.append(f"{n} transient no-response transition{'s' if n != 1 else ''} with unchanged endpoint configuration")
     if s.get("flapping"):
-        parts.append(f"{s['flapping']} flapping-endpoint event{'s' if s['flapping'] != 1 else ''}")
+        n = s["flapping"]
+        short.append(f"{n} flapping")
+        full.append(f"{n} flapping-endpoint event{'s' if n != 1 else ''}")
     if s.get("methodology_score_shifts"):
-        parts.append(f"{s['methodology_score_shifts']} rubric-only score shift{'s' if s['methodology_score_shifts'] != 1 else ''}")
+        n = s["methodology_score_shifts"]
+        short.append(f"{n} rubric-only")
+        full.append(f"{n} rubric-only score shift{'s' if n != 1 else ''}")
     if s.get("portal_text_revisions"):
-        parts.append(f"{s['portal_text_revisions']} portal text revision{'s' if s['portal_text_revisions'] != 1 else ''} without signal changes")
-    if not parts:
+        n = s["portal_text_revisions"]
+        short.append(f"{n} portal text")
+        full.append(f"{n} portal text revision{'s' if n != 1 else ''} without signal changes")
+    return short, full
+
+
+def _suppressed_html(section: dict[str, Any]) -> str:
+    _, full = _noise_summary_parts(section)
+    if not full:
         return ""
-    return f'<p class="changes-noise-note"><strong>Filtered as noise:</strong> {"; ".join(_e(p) for p in parts)}.</p>'
+    return f'<p class="changes-noise-note"><strong>Filtered as noise:</strong> {"; ".join(_e(p) for p in full)}.</p>'
 
 
-def _tier_totals_html(tier_totals: list[dict[str, Any]]) -> str:
-    cells = "".join(
-        f'<li><span class="chg-tier-count">{_e(t["count"])}</span><span class="chg-tier-label">{_e(t["label"])}</span></li>'
-        for t in tier_totals
+def _inline_sparkline_svg(points: list[int], tone_cls: str) -> str:
+    """Minimal inline bar/step SVG sparkline (zero external deps, crisp at 1x/2x)."""
+    if not points:
+        return '<svg class="chg-spark" viewBox="0 0 88 24" aria-hidden="true"></svg>'
+    w, h = 88, 24
+    lo = min(points)
+    hi = max(points)
+    span = max(hi - lo, 1)
+    n = len(points)
+    if n == 1:
+        x_mid = w / 2
+        y = h - 4
+        return (
+            f'<svg class="chg-spark {tone_cls}" viewBox="0 0 {w} {h}" aria-hidden="true">'
+            f'<line x1="0" y1="{y}" x2="{w}" y2="{y}" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35"/>'
+            f'<circle cx="{x_mid:.1f}" cy="{y:.1f}" r="2.5" fill="currentColor"/></svg>'
+        )
+    gap = 2.0
+    bw = max(2.0, (w - gap * (n - 1)) / n)
+    bars = []
+    for i, val in enumerate(points):
+        norm = 0.22 + 0.72 * ((val - lo) / span) if hi > lo else 0.55
+        bh = max(3.0, round(norm * (h - 3), 1))
+        x = round(i * (bw + gap), 1)
+        y = round(h - bh - 1, 1)
+        op = "1" if i == n - 1 else "0.45"
+        bars.append(f'<rect x="{x}" y="{y}" width="{bw:.1f}" height="{bh}" rx="1" fill="currentColor" fill-opacity="{op}"/>')
+    return f'<svg class="chg-spark {tone_cls}" viewBox="0 0 {w} {h}" aria-hidden="true">{"".join(bars)}</svg>'
+
+
+def _window_delta(
+    series: list[dict[str, Any]],
+    key: str,
+    win_from: str | None,
+    win_to: str | None,
+) -> int | None:
+    vals = {str(s.get("run_id") or ""): s.get(key) for s in series if s.get(key) is not None}
+    if len(vals) < 2:
+        return None
+    ordered = sorted(vals.items())
+    end_val = int(vals[win_to]) if (win_to and win_to in vals) else int(ordered[-1][1])
+    if win_from and win_from in vals:
+        return end_val - int(vals[win_from])
+    # Fallback when win_from predates this dimension (e.g. ePA series started 2026-12-08)
+    start_val = int(ordered[0][1])
+    return end_val - start_val
+
+
+def _delta_chip_html(delta: int | None, card_id: str) -> str:
+    if delta is None:
+        return f'<span class="chg-kpi-delta is-flat" data-kpi-delta="{card_id}">—</span>'
+    if delta > 0:
+        return f'<span class="chg-kpi-delta is-up" data-kpi-delta="{card_id}">+{delta}</span>'
+    if delta < 0:
+        return f'<span class="chg-kpi-delta is-down" data-kpi-delta="{card_id}">{delta}</span>'
+    return f'<span class="chg-kpi-delta is-flat" data-kpi-delta="{card_id}">0 Δ</span>'
+
+
+def _readiness_strip_html(
+    pulse: dict[str, Any],
+    series: list[dict[str, Any]],
+    win_from: str | None,
+    win_to: str | None,
+) -> str:
+    deep = int(pulse.get("deep_payers") or 0)
+    tier_totals = {t["tier"]: int(t.get("count") or 0) for t in (pulse.get("tier_totals") or [])}
+    hub_ehr = int(pulse.get("hub_ehr_signal") if pulse.get("hub_ehr_signal") is not None else tier_totals.get("hub_announced", 0))
+
+    cards = [
+        (
+            "fhir_docs",
+            "tone-teal",
+            "Public FHIR ePA Specs",
+            int(pulse.get("public_fhir_epa_specs") or 0),
+            f"of {deep} deep-audited",
+        ),
+        (
+            "preview_docs",
+            "tone-amber",
+            "Portal ePA Previews",
+            int(pulse.get("preview_epa") or 0),
+            "coming-soon &amp; hub previews",
+        ),
+        (
+            "hub_ehr_signal",
+            "tone-slate",
+            "Hub &amp; Live EHR ePA Signals",
+            hub_ehr,
+            "excl. spec &amp; preview tiers",
+        ),
+        (
+            "open_plannet",
+            "tone-emerald",
+            "Open FHIR Plan-Net Endpoints (A2/A3)",
+            int(pulse.get("open_plannet") or 0),
+            f"+{int(pulse.get('metadata_only_plannet') or 0)} metadata-only (A1)",
+        ),
+    ]
+    out = []
+    for key, tone, label, value, sub in cards:
+        pts = [int(s[key]) for s in series if s.get(key) is not None]
+        d = _window_delta(series, key, win_from, win_to)
+        out.append(
+            f'<div class="chg-kpi-card {tone}" data-kpi-card="{key}">'
+            f'<div class="chg-kpi-top"><span class="chg-kpi-label">{label}</span>{_delta_chip_html(d, key)}</div>'
+            f'<div class="chg-kpi-bottom">'
+            f'<div class="chg-kpi-num-wrap"><span class="chg-kpi-value mono">{value}</span><span class="chg-kpi-sub">{sub}</span></div>'
+            f'{_inline_sparkline_svg(pts, tone)}'
+            f'</div></div>'
+        )
+    return f'<div class="chg-readiness-strip" aria-label="Longitudinal readiness metrics across {deep} deep-audited plans">{"".join(out)}</div>'
+
+
+def _tier_bar_html(tier_totals: list[dict[str, Any]], deep_payers: int) -> str:
+    by_tier = {str(t.get("tier") or ""): int(t.get("count") or 0) for t in tier_totals}
+    total = sum(by_tier.values()) or deep_payers or 1
+    segs = []
+    legend = []
+    for tier_key, short_lbl, css_cls in TIER_BAR_ORDER:
+        cnt = by_tier.get(tier_key, 0)
+        if tier_key not in by_tier and cnt == 0:
+            continue
+        pct = (cnt / total) * 100.0
+        if cnt > 0:
+            segs.append(
+                f'<span class="chg-tier-seg {css_cls}" style="width:{pct:.2f}%" '
+                f'title="{cnt} {short_lbl} ({pct:.1f}%)"></span>'
+            )
+        legend.append(
+            f'<span class="chg-tier-leg-item"><span class="chg-tier-dot {css_cls}" aria-hidden="true"></span>'
+            f'<strong class="mono">{cnt}</strong> {short_lbl}</span>'
+        )
+    return (
+        '<div class="chg-tier-bar-wrap chg-tier-totals" aria-label="Current readiness tier breakdown">'
+        f'<div class="chg-tier-bar" role="img" aria-label="{_e(total)} deep-audited plans breakdown">{"".join(segs)}</div>'
+        f'<div class="chg-tier-legend">{"".join(legend)}</div>'
+        '</div>'
     )
-    return f'<ul class="chg-tier-totals" aria-label="Current readiness tier totals">{cells}</ul>'
+
+
+def _tier_badge_html(tier: str | None, short_label: str | None = None) -> str:
+    t = str(tier or "undisclosed")
+    lbl = short_label or TIER_SHORT_MAP.get(t, t)
+    cls = {
+        "fhir_documented": "tier-badge-fhir",
+        "preview_documented": "tier-badge-preview",
+        "hub_announced": "tier-badge-hub",
+        "delegated_only": "tier-badge-um",
+    }.get(t, "tier-badge-neutral")
+    return f'<span class="chg-tier-badge {cls}">{_e(lbl)}</span>'
+
+
+def _fv_cell_html(val: str | None, is_oob: bool, baseline_run: str | None, is_tier_col: bool, row: dict[str, Any]) -> str:
+    if not val:
+        return f'<td class="mono muted" data-sort="">—</td>'
+    if is_oob:
+        is_initial = bool(baseline_run) and val <= baseline_run
+        note = (
+            f"Already present in initial Dec 2026 baseline audit (≤ {val}); true launch date may be earlier"
+            if is_initial
+            else f"Already present when payer joined the deep-audit cohort (≤ {val}); true launch date may be earlier"
+        )
+        pill = f'<span class="chg-baseline-pill" title="{_e(note)}" aria-label="Baseline (≤ {_e(val)})" data-baseline="≤ {_e(val)}">Baseline</span>'
+        if is_tier_col:
+            badge = _tier_badge_html(row.get("current_tier"), row.get("current_tier_short"))
+            return f'<td class="chg-fv-tier-cell" data-sort="{_e(val)}"><div class="chg-fv-tier-stack">{badge}{pill}</div></td>'
+        return f'<td class="mono" data-sort="{_e(val)}">{pill}</td>'
+    if is_tier_col:
+        badge = _tier_badge_html(row.get("current_tier"), row.get("current_tier_short"))
+        return f'<td class="chg-fv-tier-cell" data-sort="{_e(val)}"><div class="chg-fv-tier-stack">{badge}<span class="chg-fv-date mono">{_e(val)}</span></div></td>'
+    return f'<td class="mono chg-fv-date-new" data-sort="{_e(val)}">{_e(val)}</td>'
 
 
 def _first_visible_html(fv: dict[str, Any], payer_prefix: str) -> str:
     rows = fv.get("payers") or []
     if not rows:
         return ""
-    cols = (("epa", "Public ePA tier"), ("crd", "CRD"), ("dtr", "DTR"), ("pas_submit", "PAS Submit"), ("pas_updates_push", "PAS Subscription"))
+    baseline_run = fv.get("baseline_run") or "2026-12-08"
+    plannet_baseline = fv.get("plannet_baseline_run") or "2026-12-06"
+    n_post = sum(1 for r in rows if r.get("has_post_baseline"))
+    cols = (
+        ("epa", "Public ePA tier"),
+        ("crd", "CRD"),
+        ("dtr", "DTR"),
+        ("pas_submit", "PAS Submit"),
+        ("pas_updates_push", "PAS Subscription"),
+    )
     body = []
     for r in rows:
         oob = set(r.get("on_or_before") or [])
-        tds = []
-        for key, _ in cols:
-            d = r.get(key)
-            if not d:
-                tds.append('<td class="mono muted">—</td>')
-            else:
-                prefix = "≤ " if key in oob else ""
-                tds.append(f'<td class="mono">{prefix}{_e(d)}</td>')
-        body.append(f'<tr><th scope="row"><a href="{payer_prefix}payer/{_e(r["slug"])}/">{_e(r["name"])}</a></th>{"".join(tds)}</tr>')
-    head = "".join(f'<th scope="col">{lbl}</th>' for _, lbl in cols)
+        tds = [
+            _fv_cell_html(r.get(k), k in oob, baseline_run, k == "epa", r)
+            for k, _ in cols
+        ]
+        latest_d = str(r.get("latest_milestone_date") or r.get("epa") or r.get("crd") or "")
+        is_post = "1" if r.get("has_post_baseline") else "0"
+        if r.get("has_post_baseline"):
+            latest_cell = f'<td class="mono chg-fv-date-new" data-sort="{_e(latest_d)}">{_e(latest_d)}</td>'
+        else:
+            latest_cell = f'<td class="mono muted" data-sort="{_e(latest_d)}"><span class="chg-baseline-pill" title="Baseline ≤ {_e(latest_d)}">≤ {_e(latest_d)}</span></td>'
+        body.append(
+            f'<tr data-post-baseline="{is_post}" data-payer-name="{_e(r["name"].lower())}" data-tier="{_e(r.get("current_tier") or "")}" data-latest="{_e(latest_d)}">'
+            f'<th scope="row"><a href="{payer_prefix}payer/{_e(r["slug"])}/">{_e(r["name"])}</a></th>'
+            f'{"".join(tds)}{latest_cell}</tr>'
+        )
+    head_btns = [
+        '<th scope="col"><button type="button" class="chg-sort-btn" data-fv-sort="name">Payer <span class="chg-sort-ind" aria-hidden="true">↕</span></button></th>'
+    ]
+    for key, lbl in cols:
+        head_btns.append(
+            f'<th scope="col"><button type="button" class="chg-sort-btn" data-fv-sort="{key}">{_e(lbl)} <span class="chg-sort-ind" aria-hidden="true">↕</span></button></th>'
+        )
+    head_btns.append(
+        '<th scope="col"><button type="button" class="chg-sort-btn is-active" data-fv-sort="latest">Latest <span class="chg-sort-ind" aria-hidden="true">↓</span></button></th>'
+    )
     return (
         '<div class="chg-first-visible">'
-        '<h3 id="first-visible">First visible in the public record</h3>'
-        f'<p class="chg-group-lead">Earliest weekly snapshot in which each public ePA signal was observed. '
-        f'“≤” marks signals already present when the payer entered the archive (baseline {_e(fv.get("baseline_run"))}); the true first date may be earlier.</p>'
-        '<div class="table-wrap"><table class="data-table chg-fv-table">'
-        f'<thead><tr><th scope="col">Payer</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div></div>'
+        '<div class="chg-fv-head">'
+        '<div>'
+        '<h3 id="first-visible">First Observed ePA Milestones by Payer</h3>'
+        f'<p class="chg-group-lead">Earliest snapshot in which each public ePA signal appeared. '
+        f'Plan-Net telemetry began <span class="mono">{_e(plannet_baseline)}</span>; full ePA workflow tracking began <span class="mono">{_e(baseline_run)}</span>. '
+        f'“Baseline” marks signals already present when a payer entered the archive (≤ {_e(baseline_run)} or cohort expansion); true launch date may be earlier.</p>'
+        '</div>'
+        '<div class="chg-fv-toggle" role="group" aria-label="Filter milestone rows">'
+        f'<button type="button" class="chg-seg-btn is-active" data-fv-filter="post" aria-pressed="true">Newly observed since baseline ({n_post})</button>'
+        f'<button type="button" class="chg-seg-btn" data-fv-filter="all" aria-pressed="false">All payers with ePA signals ({len(rows)})</button>'
+        '</div></div>'
+        '<div class="table-wrap"><table class="data-table chg-fv-table" id="chg-fv-table">'
+        f'<thead><tr>{"".join(head_btns)}</tr></thead><tbody>{"".join(body)}</tbody></table></div></div>'
     )
 
 
@@ -272,8 +573,65 @@ def _run_counts_line(sec: dict[str, Any]) -> str:
         f"{n_attr} attribution",
     ]
     if sec.get("cohort_added"):
-        bits.append(f"+{sec['cohort_added']} payers added to cohort")
+        bits.append(f"+{sec['cohort_added']} cohort")
     return " · ".join(bits)
+
+
+def _changelog_category(entry: dict[str, Any]) -> tuple[str, str]:
+    explicit = entry.get("category")
+    if explicit:
+        return str(explicit), "cat-neutral"
+    cid = str(entry.get("id") or "").lower()
+    title = str(entry.get("title") or "").lower()
+    text = f"{cid} {title}"
+    if "scorecard" in text or "v2" in text or "rubric" in text:
+        return "Scorecard", "cat-amber"
+    if "mcp" in text or "llms" in text or "feed" in text or "changes" in text:
+        return "Discovery", "cat-teal"
+    if "dossier" in text or "pages" in text:
+        return "Dossiers", "cat-slate"
+    if "pdf" in text or "surfaces" in text or "dismissal" in text:
+        return "Pipeline", "cat-slate"
+    if "npd" in text or "ndh" in text or "registry" in text:
+        return "Registry", "cat-neutral"
+    return "Platform", "cat-neutral"
+
+
+def _merge_runs_for_ssr(all_runs: list[dict[str, Any]], mode: str, latest_run: str) -> list[dict[str, Any]]:
+    if not all_runs:
+        return []
+    if mode == "latest":
+        return [all_runs[0]]
+    if mode == "all":
+        return all_runs
+    days_back = 7 if mode == "7d" else 30
+    d_end = _parse_iso_date(latest_run)
+    if not d_end:
+        return all_runs
+    picked = [r for r in all_runs if (d := _parse_iso_date(r.get("to_run"))) and (d_end - d).days <= days_back]
+    return picked or [all_runs[0]]
+
+
+def _build_ssr_feed_html(runs: list[dict[str, Any]], payer_prefix: str) -> str:
+    """Server-render grouped feed rows across the selected initial time window."""
+    if not runs:
+        return '<p class="changes-empty-state">Only one weekly snapshot is archived so far; diffs start with the next run.</p>'
+    grouped: dict[str, list[dict[str, Any]]] = {"epa_specs": [], "reachability": [], "attribution": []}
+    for sec in runs:
+        to_run = str(sec.get("to_run") or "")
+        from_run = str(sec.get("from_run") or "")
+        for key in grouped:
+            for r in (sec.get("groups") or {}).get(key) or []:
+                row_copy = dict(r)
+                row_copy.setdefault("run_date", to_run)
+                row_copy.setdefault("from_run", from_run)
+                grouped[key].append(row_copy)
+    for key in grouped:
+        grouped[key].sort(key=lambda r: (str(r.get("run_date") or ""), ""), reverse=True)
+    window_from = runs[-1].get("from_run") or ""
+    window_to = runs[0].get("to_run") or ""
+    synth = {"from_run": window_from, "to_run": window_to, "groups": grouped}
+    return _groups_html(synth, payer_prefix)
 
 
 # ---------------------------------------------------------------------------
@@ -284,127 +642,220 @@ def _run_counts_line(sec: dict[str, Any]) -> str:
 def render_changes_html(digest: dict[str, Any], base_url: str, template_html: str) -> str:
     base = base_url.rstrip("/")
     pulse = digest.get("pulse") or {}
+    series = digest.get("series") or []
     latest = digest.get("latest")
-    latest_run = pulse.get("latest_run") or ""
+    prior_runs = list(digest.get("prior_runs") or [])
+    all_runs = ([latest] if latest else []) + prior_runs
+    latest_run = str(pulse.get("latest_run") or "")
     prev_run = pulse.get("prev_run")
     canonical = f"{base}/changes/"
     dl = deadline_status(latest_run or date.today().isoformat(), pulse.get("deadline_utc") or "2027-01-01")
     css_v = _asset_version(template_html, "styles.css")
     favicon_v = _asset_version(template_html, "favicon.svg")
-    pp = "../"  # payer link prefix relative to /changes/
+    pp = "../"
 
-    title = "Weekly Changes · CMS-0057-F ePA Telemetry | Open Lantern for Payers"
-    n_moved = latest.get("epa_posture_changed_count", 0) if latest else 0
+    deep_n = int(pulse.get("deep_payers") or 0)
+    uni_n = int(pulse.get("regulated_orgs") or 0)
+    fhir_n = int(pulse.get("public_fhir_epa_specs") or 0)
+    n_moved = int(latest.get("epa_posture_changed_count") or 0) if latest else 0
+
+    title = "Payer ePA Endpoint & Telemetry Changelog | Open Lantern for Payers"
     desc = (
-        f"What moved in payer ePA readiness telemetry between {prev_run} and {latest_run}: "
+        f"Longitudinal CMS-0057-F telemetry changelog ({prev_run} to {latest_run}): "
         f"{n_moved} payer{'s' if n_moved != 1 else ''} changed FHIR ePA workflow posture; "
-        f"{pulse.get('public_fhir_epa_specs', 0)} of {pulse.get('deep_payers', 0)} plans publish public FHIR ePA specs."
+        f"{fhir_n} of {deep_n} plans publish public FHIR ePA specs across {uni_n} regulated parent organizations."
         if prev_run
-        else "Weekly field-level changes in CMS-0057-F payer ePA readiness telemetry."
+        else "Longitudinal tracking of CMS-0057-F FHIR ePA specs, developer portals, Plan-Net endpoints, and clearinghouse hubs."
     )
 
-    # --- Section 1: Weekly Mandate Pulse
-    countdown_value = f"{dl['days']}" if not dl["post"] else f"+{dl['days']}"
-    countdown_label = "Days to CMS-0057-F API deadline" if not dl["post"] else "Days post CMS-0057-F API deadline"
-    kpis = [
-        (
-            "tone-warn" if not dl["post"] else "tone-alert",
-            countdown_label,
-            f'<span id="chg-countdown-value">{_e(countdown_value)}</span>',
-            f'<span id="chg-countdown-sub">{_e(dl["label"])} · {_e(pulse.get("deadline_label") or "Jan 1, 2027")}</span>',
-        ),
-        (
-            "tone-ok",
-            "Plans with public FHIR ePA specs",
-            _e(pulse.get("public_fhir_epa_specs", 0)),
-            f"of {_e(pulse.get('deep_payers', 0))} deep-audited · +{_e(pulse.get('preview_epa', 0))} portal previews",
-        ),
-        (
-            "",
-            "Live Plan-Net endpoints",
-            _e(pulse.get("open_plannet", 0)),
-            f"open Plan-Net directories · +{_e(pulse.get('metadata_only_plannet', 0))} metadata-only",
-        ),
-        (
-            "",
-            "Hubs &amp; clearinghouses tracked",
-            _e(pulse.get("hubs_tracked", 0)),
-            f"{_e(pulse.get('hubs_live_rosters', 0))} live-scraped PA rosters · {_e(pulse.get('hubs_partner_gated', 0))} partner-gated",
-        ),
-        ("", "Regulated parent organizations", _e(pulse.get("regulated_orgs", 0)), "CMS preview NPD / NDH cross-referenced"),
-    ]
-    kpi_html = "".join(
-        f'<div class="changes-kpi-card {tone}"><span class="changes-kpi-label">{lbl}</span>'
-        f'<span class="changes-kpi-value">{val}</span><span class="changes-kpi-sub">{sub}</span></div>'
-        for tone, lbl, val, sub in kpis
-    )
-    baseline_txt = (
-        f'Snapshot <strong class="mono">{_e(latest_run)}</strong> compared with the prior weekly baseline '
-        f'<strong class="mono">{_e(prev_run)}</strong>.'
-        if prev_run
-        else f'Snapshot <strong class="mono">{_e(latest_run)}</strong> (first archived run).'
+    default_mode = _default_window_mode(latest)
+    initial_runs = _merge_runs_for_ssr(all_runs, default_mode, latest_run)
+
+    # --- Section 1: Compact Hero + Inline Metadata + Single 4-Card Longitudinal Strip + Tier Bar
+    dl_tone = "tone-warn" if not dl["post"] else "tone-alert"
+    dl_value_txt = f"{dl['days']}" if not dl["post"] else f"+{dl['days']}"
+    dl_label_txt = "days to Jan 1, 2027" if not dl["post"] else "days post-deadline"
+    noise_short, noise_full = _noise_summary_parts(latest or {})
+    if noise_full:
+        noise_pill = (
+            '<details class="chg-noise-details">'
+            f'<summary class="chg-meta-pill chg-meta-noise" title="{_e("; ".join(noise_full))}">'
+            f'Noise filtered: {_e(" · ".join(noise_short))}</summary>'
+            f'<div class="chg-noise-popover"><strong>Filtered as noise ({_e(prev_run)} → {_e(latest_run)}):</strong> '
+            f'{_e("; ".join(noise_full))}.</div></details>'
+        )
+    else:
+        noise_pill = '<span class="chg-meta-pill chg-meta-noise">Noise filter active (timeouts &amp; flapping)</span>'
+
+    meta_bar = (
+        '<div class="chg-meta-bar">'
+        f'<span class="chg-meta-item mono">Latest snapshot: <strong>{_e(latest_run or "—")}</strong></span>'
+        f'<span class="chg-meta-pill {dl_tone}" id="chg-countdown-pill">'
+        f'<span class="mono" id="chg-countdown-value">{_e(dl_value_txt)}</span> '
+        f'<span id="chg-countdown-sub">{_e(dl_label_txt)}</span></span>'
+        f'{noise_pill}'
+        '<span class="chg-meta-links">'
+        '<a href="../feed.xml">Subscribe via Atom</a>'
+        '<span aria-hidden="true">·</span>'
+        '<a href="../data/exports/run_snapshots.jsonl">Raw JSONL</a>'
+        '</span></div>'
     )
 
-    # --- Section 2: What moved
+    init_from = initial_runs[-1].get("from_run") if initial_runs else prev_run
+    init_to = initial_runs[0].get("to_run") if initial_runs else latest_run
+    readiness_strip = _readiness_strip_html(pulse, series, init_from, init_to)
+    tier_bar = _tier_bar_html(pulse.get("tier_totals") or [], deep_n)
+
+    # --- Section 2: Time-Windowed Payer Endpoint Feed
     if latest:
         if n_moved == 0:
             moved_summary = (
-                f'<p class="changes-summary chg-zero-epa"><strong>0 new public FHIR ePA workflow specifications detected '
-                f"between {_e(prev_run)} and {_e(latest_run)}.</strong> Current readiness tier totals across "
-                f"{_e(pulse.get('deep_payers', 0))} deep-audited plans:</p>{_tier_totals_html(pulse.get('tier_totals') or [])}"
+                f'<p class="changes-summary chg-zero-epa" id="chg-feed-summary"><strong>0 new public FHIR ePA workflow specifications detected '
+                f"between {_e(prev_run)} and {_e(latest_run)}.</strong> Showing longitudinal changes in the selected window.</p>"
             )
         else:
             moved_summary = (
-                f'<p class="changes-summary"><strong>{n_moved} payer{"s" if n_moved != 1 else ""} changed FHIR ePA workflow posture</strong> '
-                f"between {_e(prev_run)} and {_e(latest_run)}. Current readiness tier totals:</p>"
-                f"{_tier_totals_html(pulse.get('tier_totals') or [])}"
+                f'<p class="changes-summary" id="chg-feed-summary"><strong>{n_moved} payer{"s" if n_moved != 1 else ""} changed FHIR ePA workflow posture</strong> '
+                f"in the latest run (<span class=\"mono\">{_e(prev_run)} → {_e(latest_run)}</span>).</p>"
             )
-        moved_body = moved_summary + _suppressed_html(latest) + _groups_html(latest, pp)
     else:
-        moved_body = '<p class="changes-empty-state">Only one weekly snapshot is archived so far; diffs start with the next run.</p>'
-    moved_body += _first_visible_html(digest.get("first_visible") or {}, pp)
+        moved_summary = '<p class="changes-summary" id="chg-feed-summary">Only one snapshot archived so far.</p>'
 
-    # --- Section 3: Prior weekly runs
+    # Live counts for initial SSR category chips
+    init_counts = {"all": 0, "epa_specs": 0, "reachability": 0, "attribution": 0, "regressions": 0}
+    seen_all_slugs: set[str] = set()
+    reg_slugs: set[str] = set()
+    for sec in initial_runs:
+        g = sec.get("groups") or {}
+        for k in ("epa_specs", "reachability", "attribution"):
+            rows = g.get(k) or []
+            init_counts[k] += len(rows)
+            for r in rows:
+                seen_all_slugs.add(f"{sec.get('to_run')}:{r.get('slug')}:{k}")
+                if r.get("direction") == "down":
+                    reg_slugs.add(f"{sec.get('to_run')}:{r.get('slug')}:{k}")
+    init_counts["all"] = len(seen_all_slugs)
+    init_counts["regressions"] = len(reg_slugs)
+
+    latest_pair_lbl = f"Latest Run ({prev_run} → {latest_run})" if prev_run and latest_run else "Latest Run"
+
+    def _win_btn(val: str, lbl: str) -> str:
+        act = " is-active" if val == default_mode else ""
+        pressed = "true" if val == default_mode else "false"
+        return f'<button type="button" class="chg-seg-btn{act}" data-window="{val}" aria-pressed="{pressed}">{_e(lbl)}</button>'
+
+    controls_html = (
+        '<div class="chg-feed-controls">'
+        '<div class="chg-window-row">'
+        '<div class="chg-segmented" role="group" aria-label="Time window">'
+        f'{_win_btn("7d", "Last 7 Days")}'
+        f'{_win_btn("30d", "Last 30 Days")}'
+        f'{_win_btn("latest", latest_pair_lbl)}'
+        f'{_win_btn("all", "All Recorded Runs")}'
+        '</div>'
+        '<div class="chg-payer-filter-wrap">'
+        '<label for="chg-payer-filter" class="sr-only">Filter by payer</label>'
+        '<input type="search" id="chg-payer-filter" class="chg-payer-input" placeholder="Filter by payer (e.g., Humana, BCBS, Aetna)" autocomplete="off" />'
+        '</div></div>'
+        '<div class="chg-chip-bar" role="group" aria-label="Filter by change category">'
+        f'<button type="button" class="chg-cat-chip is-active" data-cat="all" aria-pressed="true">All Changes <span class="chg-chip-count mono">{init_counts["all"]}</span></button>'
+        f'<button type="button" class="chg-cat-chip" data-cat="epa_specs" aria-pressed="false">FHIR ePA Specs &amp; Workflows <span class="chg-chip-count mono">{init_counts["epa_specs"]}</span></button>'
+        f'<button type="button" class="chg-cat-chip" data-cat="reachability" aria-pressed="false">Endpoint &amp; SMART Reachability <span class="chg-chip-count mono">{init_counts["reachability"]}</span></button>'
+        f'<button type="button" class="chg-cat-chip" data-cat="attribution" aria-pressed="false">Hub &amp; UM Attribution <span class="chg-chip-count mono">{init_counts["attribution"]}</span></button>'
+        f'<button type="button" class="chg-cat-chip is-reg" data-cat="regressions" aria-pressed="false">Regressions <span class="chg-chip-count mono">{init_counts["regressions"]}</span></button>'
+        '</div></div>'
+    )
+
+    feed_container = f'<div id="chg-feed-results">{_build_ssr_feed_html(initial_runs, pp)}</div>'
+    first_visible_html = _first_visible_html(digest.get("first_visible") or {}, pp)
+
+    # --- Section 3: Prior Weekly Runs (zero-change / bootstrap hidden by default)
     prior_items = []
-    for sec in digest.get("prior_runs") or []:
+    quiet_count = 0
+    for sec in prior_runs:
+        g = sec.get("groups") or {}
+        n_vis = sum(len(g.get(k) or []) for k in ("epa_specs", "reachability", "attribution"))
+        is_quiet_row = bool(sec.get("is_quiet")) or bool(sec.get("is_bootstrap")) or (n_vis == 0) or (sec.get("from_run") == sec.get("to_run"))
+        if is_quiet_row:
+            quiet_count += 1
         note = f'<p class="changes-context-banner">{_e(sec["methodology_note"])}</p>' if sec.get("methodology_note") else ""
         level = (
             ""
             if sec.get("signal_level")
             else '<p class="chg-group-lead">Field-level signals were not archived for this interval; only Plan-Net, ePA tier, hub roster and score dimensions are compared.</p>'
         )
+        run_key = f'{sec.get("from_run")}->{sec.get("to_run")}'
+        tag = '<span class="chg-quiet-tag">zero-change</span>' if is_quiet_row else ""
+        load_btn = (
+            f'<button type="button" class="chg-load-btn" data-load-run="{_e(run_key)}">Load in feed ↑</button>'
+        )
+        hidden_attr = ' hidden data-quiet="true"' if is_quiet_row else ""
         prior_items.append(
-            '<li class="chg-run">'
-            f'<details><summary><span class="chg-run-range mono">{_e(sec["from_run"])} → {_e(sec["to_run"])}</span>'
-            f'<span class="chg-run-counts">{_e(_run_counts_line(sec))}</span></summary>'
+            f'<li class="chg-run"{hidden_attr}>'
+            f'<details><summary>'
+            f'<span class="chg-run-range mono">{_e(sec["from_run"])} → {_e(sec["to_run"])}</span>'
+            f'<span class="chg-run-counts mono">{_e(_run_counts_line(sec))}</span>{tag}'
+            f'{load_btn}</summary>'
             f'<div class="chg-run-body">{note}{level}{_suppressed_html(sec)}{_groups_html(sec, pp, "h4")}</div></details></li>'
         )
+    quiet_toggle = (
+        f'<button type="button" class="chg-quiet-toggle" id="chg-toggle-quiet" aria-pressed="false">'
+        f'Show {quiet_count} zero-change / bootstrap snapshot{"s" if quiet_count != 1 else ""}</button>'
+        if quiet_count > 0
+        else ""
+    )
     prior_html = (
-        f'<ol class="chg-run-log" reversed>{"".join(prior_items)}</ol>'
+        f'{quiet_toggle}<ol class="chg-run-log" id="chg-prior-log" reversed>{"".join(prior_items)}</ol>'
         if prior_items
         else '<p class="changes-empty-state">No earlier weekly runs archived.</p>'
     )
 
-    # --- Section 4: Registry & methodology changelog
-    cl_items = []
+    # --- Section 4: Dense Monospace Registry & Methodology Changelog Table
+    cl_rows = []
     for c in digest.get("changelog") or []:
-        commit = (
-            f' · <a class="mono" href="{REPO_URL}/commit/{_e(c["commit"])}" rel="noopener">{_e(c["commit"])}</a>'
+        cat_lbl, cat_cls = _changelog_category(c)
+        commit_html = (
+            f'<a class="mono chg-commit-link" href="{REPO_URL}/commit/{_e(c["commit"])}" target="_blank" rel="noopener">{_e(c["commit"])}</a>'
             if c.get("commit")
-            else ""
+            else '<span class="mono muted">—</span>'
         )
-        cl_items.append(
-            f'<li class="chg-log-entry" id="log-{_e(c.get("id") or c["date"])}">'
-            f'<time class="chg-log-date mono" datetime="{_e(c["date"])}">{_e(_fmt_date(c["date"]))}</time>'
-            f'<div><h3>{_e(c["title"])}</h3><p>{_e(c.get("summary") or "")}{commit}</p></div></li>'
+        summary = str(c.get("summary") or "").strip()
+        if summary:
+            sum_cell = (
+                f'<details class="chg-log-details"><summary>{_e(c["title"])}</summary>'
+                f'<p class="chg-log-detail-body">{_e(summary)}</p></details>'
+            )
+        else:
+            sum_cell = _e(c["title"])
+        cl_rows.append(
+            f'<tr id="log-{_e(c.get("id") or c["date"])}">'
+            f'<td class="mono chg-cl-date"><time datetime="{_e(c["date"])}">{_e(c["date"])}</time></td>'
+            f'<td class="chg-cl-cat"><span class="chg-cat-tag {cat_cls}">{_e(cat_lbl)}</span></td>'
+            f'<td class="chg-cl-summary">{sum_cell}</td>'
+            f'<td class="chg-cl-commit">{commit_html}</td></tr>'
         )
-    changelog_html = f'<ol class="chg-log">{"".join(cl_items)}</ol>'
+    changelog_html = (
+        '<div class="table-wrap"><table class="data-table chg-log-table">'
+        '<thead><tr><th scope="col">Date</th><th scope="col">Category</th><th scope="col">Summary</th><th scope="col">Commit</th></tr></thead>'
+        f'<tbody>{"".join(cl_rows)}</tbody></table></div>'
+    )
+
+    embedded_data = {
+        "defaultMode": default_mode,
+        "latestRun": latest_run,
+        "prevRun": prev_run,
+        "deadlineUtc": pulse.get("deadline_utc") or "2027-01-01T00:00:00Z",
+        "deadlineLabel": pulse.get("deadline_label") or "Jan 1, 2027",
+        "series": series,
+        "runs": all_runs,
+    }
+    embedded_json = json.dumps(embedded_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     brand = _extract_brand(template_html)
     ld = {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Open Lantern for Payers — Weekly Changes",
+        "name": "Open Lantern for Payers — Payer ePA Endpoint & Telemetry Changelog",
         "url": canonical,
         "description": desc,
         "dateModified": pulse.get("latest_snapshot_utc") or f"{latest_run}T00:00:00Z",
@@ -412,7 +863,6 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
         "isPartOf": {"@type": "WebSite", "name": "Open Lantern for Payers", "url": f"{base}/"},
     }
     ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
-    deadline_iso = _e(pulse.get("deadline_utc") or "2027-01-01T00:00:00Z")
 
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -428,12 +878,12 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Open Lantern for Payers" />
   <meta property="og:url" content="{_e(canonical)}" />
-  <meta property="og:title" content="Weekly Changes · Open Lantern for Payers" />
+  <meta property="og:title" content="Payer ePA Endpoint &amp; Telemetry Changelog · Open Lantern for Payers" />
   <meta property="og:description" content="{_e(desc)}" />
   <meta property="og:image" content="{_e(base)}/og-card.png" />
   <meta property="article:modified_time" content="{_e(latest_run)}T00:00:00Z" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Weekly Changes · Open Lantern for Payers" />
+  <meta name="twitter:title" content="Payer ePA Endpoint &amp; Telemetry Changelog · Open Lantern for Payers" />
   <meta name="twitter:description" content="{_e(desc)}" />
   <meta name="twitter:image" content="{_e(base)}/og-card.png" />
   <script type="application/ld+json">{ld_json}</script>
@@ -472,20 +922,28 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
   </header>
 
   <main id="main-content" class="main-shell changes-shell">
-    <section class="page-section" id="pulse" aria-labelledby="pulse-heading">
+    <section class="page-section chg-hero-section" id="pulse" aria-labelledby="pulse-heading">
       <div class="container">
         <p class="section-eyebrow">Weekly Mandate Pulse</p>
-        <h1 class="view-h1" id="pulse-heading">What moved in payer ePA telemetry this week</h1>
-        <p class="section-lead">{baseline_txt} Field-level diffs of public CMS-0057-F signals, rescored under the current v2 (45/25/15/15) rubric, with single-run timeout jitter filtered out. <a href="../feed.xml">Subscribe via Atom</a>.</p>
-        <div class="changes-kpi-strip chg-pulse-strip">{kpi_html}</div>
+        <h1 class="view-h1" id="pulse-heading">Payer ePA Endpoint &amp; Telemetry Changelog</h1>
+        <p class="section-lead chg-hero-lead">Longitudinal tracking of CMS-0057-F FHIR ePA specs, developer portals, Plan-Net endpoints, and clearinghouse hubs across <span class="mono">{deep_n}</span> deep-audited plans and <span class="mono">{uni_n}</span> regulated parent organizations.</p>
+        {meta_bar}
+        {readiness_strip}
+        {tier_bar}
       </div>
     </section>
 
     <section class="page-section section-bordered" id="what-moved" aria-labelledby="moved-heading">
       <div class="container">
         <p class="section-eyebrow">Payer Telemetry Changes</p>
-        <div class="section-header"><h2 id="moved-heading">What Moved Since Last Run</h2></div>
-        {moved_body}
+        <div class="section-header chg-feed-header">
+          <h2 id="moved-heading">What Moved Since Last Run</h2>
+          <span class="chg-window-badge mono" id="chg-window-badge"></span>
+        </div>
+        {moved_summary}
+        {controls_html}
+        {feed_container}
+        {first_visible_html}
       </div>
     </section>
 
@@ -493,7 +951,7 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
       <div class="container">
         <p class="section-eyebrow">Archive</p>
         <div class="section-header"><h2 id="prior-heading">Prior Weekly Runs</h2></div>
-        <p class="section-lead">Earlier snapshot-to-snapshot diffs, newest first. Download the raw <a href="../data/exports/run_snapshots.jsonl">run snapshots (JSONL)</a>.</p>
+        <p class="section-lead">Earlier snapshot-to-snapshot diffs, newest first. Expand any run inline or load it into the feed above. Download the raw <a href="../data/exports/run_snapshots.jsonl">run snapshots (JSONL)</a>.</p>
         {prior_html}
       </div>
     </section>
@@ -502,7 +960,7 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
       <div class="container">
         <p class="section-eyebrow">Platform</p>
         <div class="section-header"><h2 id="changelog-heading">Registry &amp; Methodology Changelog</h2></div>
-        <p class="section-lead">Platform and scoring updates are logged separately so methodology changes never read as payer progress.</p>
+        <p class="section-lead">Platform, registry, and scoring updates logged separately so methodology changes never read as payer progress.</p>
         {changelog_html}
       </div>
     </section>
@@ -519,10 +977,11 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
       </div>
     </div>
   </footer>
+  <script type="application/json" id="chg-data">{embedded_json}</script>
   <script>
     (function () {{
       var btn = document.getElementById("btn-theme-toggle");
-      function sync() {{
+      function syncTheme() {{
         var dark = document.documentElement.getAttribute("data-theme") === "dark";
         btn.textContent = dark ? "Light" : "Dark";
         btn.setAttribute("aria-pressed", dark ? "true" : "false");
@@ -531,20 +990,389 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
         var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
         try {{ window.localStorage.setItem("olp-theme", next); }} catch (e) {{}}
-        sync();
+        syncTheme();
       }});
-      sync();
-      var deadline = Date.parse("{deadline_iso}");
+      syncTheme();
+
+      var dataEl = document.getElementById("chg-data");
+      if (!dataEl) return;
+      var DATA = JSON.parse(dataEl.textContent || "{{}}");
+
+      // Live deadline countdown
+      var dlMs = Date.parse(DATA.deadlineUtc || "2027-01-01T00:00:00Z");
       var now = new Date();
       var today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-      var days = Math.round((deadline - today) / 86400000);
-      var v = document.getElementById("chg-countdown-value");
-      var s = document.getElementById("chg-countdown-sub");
-      if (!isNaN(days) && v && s) {{
-        var post = days <= 0;
-        v.textContent = post ? "+" + (-days) : String(days);
-        s.textContent = (post ? "Day +" + (-days) + " post-deadline" : days + (days === 1 ? " day" : " days") + " to go") + " · {_e(pulse.get('deadline_label') or 'Jan 1, 2027')}";
+      var dlDays = Math.round((dlMs - today) / 86400000);
+      var cdVal = document.getElementById("chg-countdown-value");
+      var cdSub = document.getElementById("chg-countdown-sub");
+      var cdPill = document.getElementById("chg-countdown-pill");
+      if (!isNaN(dlDays) && cdVal && cdSub) {{
+        var post = dlDays <= 0;
+        cdVal.textContent = post ? "+" + (-dlDays) : String(dlDays);
+        cdSub.textContent = post
+          ? "days post-deadline · " + (DATA.deadlineLabel || "Jan 1, 2027")
+          : "days to " + (DATA.deadlineLabel || "Jan 1, 2027");
+        if (cdPill) {{
+          cdPill.classList.toggle("tone-alert", post);
+          cdPill.classList.toggle("tone-warn", !post);
+        }}
       }}
+
+      var GROUP_META = [
+        ["epa_specs", "FHIR ePA Specs & Workflows", "Da Vinci CRD, DTR, PAS Submit and PAS Subscription posture, disclosure tier and spec URLs."],
+        ["reachability", "Endpoint & SMART Reachability", "Plan-Net FHIR base URLs, Plan-Net probe posture, SMART discovery and developer portal URLs."],
+        ["attribution", "Hub & UM Attribution", "PA hub routing, delegated UM carve-outs, live EHR signals and verified ?correct=1 updates."]
+      ];
+      var SIGNAL_ADDED_KINDS = {{ availity_pa: 1, onyx_epa: 1, hub_routing: 1, live_ehr: 1 }};
+
+      function esc(s) {{
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }}
+
+      function parseDay(s) {{
+        if (!s) return null;
+        var p = String(s).slice(0, 10).split("-");
+        if (p.length !== 3) return null;
+        return Date.UTC(+p[0], +p[1] - 1, +p[2]);
+      }}
+
+      var state = {{
+        windowMode: DATA.defaultMode || "7d",
+        pinnedRunKey: null,
+        cat: "all",
+        query: ""
+      }};
+
+      function activeRuns() {{
+        var runs = DATA.runs || [];
+        if (!runs.length) return [];
+        if (state.pinnedRunKey) {{
+          var found = runs.find(function (r) {{ return (r.from_run + "->" + r.to_run) === state.pinnedRunKey; }});
+          if (found) return [found];
+        }}
+        if (state.windowMode === "latest") return [runs[0]];
+        if (state.windowMode === "all") return runs;
+        var daysBack = state.windowMode === "7d" ? 7 : 30;
+        var endMs = parseDay(DATA.latestRun || runs[0].to_run);
+        if (endMs == null) return runs;
+        var picked = runs.filter(function (r) {{
+          var ms = parseDay(r.to_run);
+          return ms != null && Math.round((endMs - ms) / 86400000) <= daysBack;
+        }});
+        return picked.length ? picked : [runs[0]];
+      }}
+
+      function dirMeta(row) {{
+        var d = row.direction || "neutral";
+        if (d === "down") return ["sig-down", "Regressed"];
+        if (d === "mixed") return ["sig-flapping", "Mixed"];
+        if (d === "up") {{
+          var ch = row.changes || [];
+          var allAdd = ch.length > 0 && ch.every(function (c) {{ return !!SIGNAL_ADDED_KINDS[c.kind]; }});
+          return ["sig-up", allAdd ? "Signal Added" : "Advanced"];
+        }}
+        return ["sig-info", "Updated"];
+      }}
+
+      function scorePill(row) {{
+        var sb = row.score_before;
+        var sa = row.score_after;
+        if (sb != null && sa != null) {{
+          var d = (+sa) - (+sb);
+          if (d === 0) {{
+            return '<span class="chg-score-pill is-zero" title="No net rubric point change (sub-score cap met or unscored signal)">Score ' + esc(sa) + ' (0 Δ)</span>';
+          }}
+          var cls = d > 0 ? "is-up" : "is-down";
+          var sign = d > 0 ? "+" : "";
+          var flap = row.score_flapping ? '<span class="chg-flap-note" title="Total score includes a Plan-Net endpoint whose posture oscillated across recent runs">endpoint flapping</span>' : "";
+          return '<span class="chg-transition" title="Open Lantern readiness score, v2-normalized (0–100)">' +
+            '<span class="chg-val-before">' + esc(sb) + '</span><span aria-hidden="true">→</span>' +
+            '<span class="chg-val-after ' + cls + '">' + esc(sa) + '</span>' +
+            '<span class="chg-delta-chip ' + cls + '">' + sign + d + '</span>' + flap + '</span>';
+        }}
+        if (sa != null) {{
+          return '<span class="chg-score-pill is-zero">Score ' + esc(sa) + ' (0 Δ)</span>';
+        }}
+        return '<span class="chg-score-pill is-zero">Score — (0 Δ)</span>';
+      }}
+
+      function updateKpiDeltas(winFrom, winTo) {{
+        var series = DATA.series || [];
+        var keys = ["fhir_docs", "preview_docs", "hub_ehr_signal", "open_plannet"];
+        keys.forEach(function (k) {{
+          var el = document.querySelector('[data-kpi-delta="' + k + '"]');
+          if (!el) return;
+          var vals = series.filter(function (s) {{ return s[k] != null; }});
+          var delta = null;
+          if (vals.length >= 2) {{
+            var b = (winTo && vals.find(function (s) {{ return s.run_id === winTo; }})) || vals[vals.length - 1];
+            var a = (winFrom && vals.find(function (s) {{ return s.run_id === winFrom; }})) || vals[0];
+            if (a && b) delta = (+b[k]) - (+a[k]);
+          }}
+          el.classList.remove("is-up", "is-down", "is-flat");
+          if (delta == null) {{ el.textContent = "—"; el.classList.add("is-flat"); }}
+          else if (delta > 0) {{ el.textContent = "+" + delta; el.classList.add("is-up"); }}
+          else if (delta < 0) {{ el.textContent = String(delta); el.classList.add("is-down"); }}
+          else {{ el.textContent = "0 Δ"; el.classList.add("is-flat"); }}
+        }});
+      }}
+
+      function renderFeed() {{
+        var runs = activeRuns();
+        var q = state.query.trim().toLowerCase();
+        var grouped = {{ epa_specs: [], reachability: [], attribution: [] }};
+        var counts = {{ all: 0, epa_specs: 0, reachability: 0, attribution: 0, regressions: 0 }};
+
+        runs.forEach(function (sec) {{
+          var toRun = sec.to_run || "";
+          var fromRun = sec.from_run || "";
+          ["epa_specs", "reachability", "attribution"].forEach(function (k) {{
+            ((sec.groups && sec.groups[k]) || []).forEach(function (r) {{
+              var hay = ((r.name || "") + " " + (r.slug || "") + " " + (r.endpoint_host || "")).toLowerCase();
+              if (q && hay.indexOf(q) === -1) return;
+              var row = Object.assign({{}}, r, {{ run_date: r.run_date || toRun, from_run: r.from_run || fromRun }});
+              counts.all += 1;
+              counts[k] += 1;
+              if (row.direction === "down") counts.regressions += 1;
+              if (state.cat === "regressions" && row.direction !== "down") return;
+              grouped[k].push(row);
+            }});
+          }});
+        }});
+
+        // Update chip counts
+        Object.keys(counts).forEach(function (k) {{
+          var chip = document.querySelector('.chg-cat-chip[data-cat="' + k + '"] .chg-chip-count');
+          if (chip) chip.textContent = String(counts[k]);
+        }});
+
+        // Update window badge & summary
+        var winFrom = runs.length ? runs[runs.length - 1].from_run : "";
+        var winTo = runs.length ? runs[0].to_run : "";
+        var badge = document.getElementById("chg-window-badge");
+        if (badge) badge.textContent = winFrom && winTo ? (winFrom + " → " + winTo + " · " + runs.length + (runs.length === 1 ? " run" : " runs")) : "";
+
+        var summary = document.getElementById("chg-feed-summary");
+        if (summary) {{
+          var outsideNote = "";
+          if (q && counts.all === 0 && (state.windowMode !== "all" || state.pinnedRunKey)) {{
+            var allMatches = 0;
+            (DATA.runs || []).forEach(function (sec) {{
+              ["epa_specs", "reachability", "attribution"].forEach(function (k) {{
+                ((sec.groups && sec.groups[k]) || []).forEach(function (r) {{
+                  var hay = ((r.name || "") + " " + (r.slug || "") + " " + (r.endpoint_host || "")).toLowerCase();
+                  if (hay.indexOf(q) !== -1) allMatches += 1;
+                }});
+              }});
+            }});
+            if (allMatches > 0) {{
+              outsideNote = ' <button type="button" class="chg-inline-action" id="chg-jump-all">View ' + allMatches + ' match' + (allMatches === 1 ? "" : "es") + ' across all runs</button>';
+            }}
+          }}
+          var epaMoved = runs.reduce(function (acc, s) {{ return acc + (+(s.epa_posture_changed_count || 0)); }}, 0);
+          var winLabel = state.pinnedRunKey
+            ? ("pinned run " + winFrom + " → " + winTo)
+            : (state.windowMode === "7d" ? "last 7 days" : (state.windowMode === "30d" ? "last 30 days" : (state.windowMode === "all" ? "all recorded runs" : (winFrom + " → " + winTo))));
+          summary.innerHTML = '<strong>' + counts.all + ' payer event' + (counts.all === 1 ? "" : "s") + '</strong> in ' + esc(winLabel) +
+            (epaMoved > 0 ? (' · <span class="mono">' + epaMoved + '</span> ePA workflow posture update' + (epaMoved === 1 ? "" : "s")) : '') +
+            (q ? (' matching “' + esc(state.query.trim()) + '”') : '') + '.' + outsideNote;
+          var jumpBtn = document.getElementById("chg-jump-all");
+          if (jumpBtn) {{
+            jumpBtn.addEventListener("click", function () {{
+              state.pinnedRunKey = null;
+              state.windowMode = "all";
+              syncWindowButtons();
+              renderFeed();
+            }});
+          }}
+        }}
+
+        // Render groups
+        var htmlOut = GROUP_META.map(function (meta) {{
+          var key = meta[0], title = meta[1], lead = meta[2];
+          if (state.cat !== "all" && state.cat !== "regressions" && state.cat !== key) return "";
+          var rows = grouped[key];
+          rows.sort(function (a, b) {{
+            if ((b.run_date || "") !== (a.run_date || "")) return (b.run_date || "").localeCompare(a.run_date || "");
+            return (a.name || "").toLowerCase().localeCompare((b.name || "").toLowerCase());
+          }});
+          if (!rows.length) {{
+            return '<div class="chg-group chg-group-empty" data-group="' + key + '">' +
+              '<div class="chg-group-empty-row">' +
+              '<span class="chg-group-empty-title">' + esc(title) + '</span>' +
+              '<span class="chg-group-count">0 payers · no changes (' + esc(winFrom) + ' → ' + esc(winTo) + ')</span>' +
+              '</div></div>';
+          }}
+          var rowsHtml = rows.map(function (r) {{
+            var dm = dirMeta(r);
+            var regTag = r.kind === "registry" ? '<span class="chg-kind-tag" title="Registry-tracked organization (not deep-audited)">registry</span>' : "";
+            var src = r.source_url ? '<a class="chg-source" href="' + esc(r.source_url) + '" target="_blank" rel="noopener nofollow">source ↗</a>' : "";
+            var chgItems = (r.changes || []).map(function (c) {{
+              var suf = "";
+              if (c.endpoint_host && (c.kind === "posture" || c.kind === "smart_config" || c.kind === "plannet_resources")) {{
+                suf = ' <code class="chg-host-chip" title="' + esc(c.endpoint_url || c.endpoint_host) + '">' + esc(c.endpoint_host) + '</code>';
+              }} else if (c.endpoint_url && (c.kind === "spec_url" || c.kind === "portal_url") && String(c.endpoint_url).indexOf("https://") === 0) {{
+                suf = ' <a class="chg-inline-link mono" href="' + esc(c.endpoint_url) + '" target="_blank" rel="noopener nofollow">open ↗</a>';
+              }}
+              return "<li>" + esc(c.text || "") + suf + "</li>";
+            }}).join("");
+            return '<li class="chg-row" data-payer="' + esc(((r.name || "") + " " + (r.slug || "")).toLowerCase()) + '" data-dir="' + esc(r.direction || "neutral") + '">' +
+              '<div class="chg-row-head">' +
+              '<time class="chg-row-date mono" datetime="' + esc(r.run_date || "") + '">' + esc(r.run_date || "—") + '</time>' +
+              '<div class="chg-row-main">' +
+              '<a class="chg-payer" href="../payer/' + esc(r.slug) + '/">' + esc(r.name) + '</a>' + regTag +
+              '<span class="chg-signal-pill ' + dm[0] + '">' + dm[1] + '</span>' +
+              scorePill(r) + src +
+              '</div></div>' +
+              '<ul class="chg-change-list">' + chgItems + '</ul></li>';
+          }}).join("");
+          return '<div class="chg-group" data-group="' + key + '">' +
+            '<div class="chg-group-head"><h3>' + esc(title) + '</h3>' +
+            '<span class="chg-group-count">' + rows.length + ' payer' + (rows.length === 1 ? "" : "s") + '</span></div>' +
+            '<p class="chg-group-lead">' + esc(lead) + '</p>' +
+            '<ul class="chg-rows">' + rowsHtml + '</ul></div>';
+        }}).join("");
+
+        var target = document.getElementById("chg-feed-results");
+        if (target) target.innerHTML = htmlOut;
+        updateKpiDeltas(winFrom, winTo);
+      }}
+
+      function syncWindowButtons() {{
+        document.querySelectorAll("[data-window]").forEach(function (b) {{
+          var on = !state.pinnedRunKey && b.getAttribute("data-window") === state.windowMode;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        }});
+      }}
+
+      document.querySelectorAll("[data-window]").forEach(function (b) {{
+        b.addEventListener("click", function () {{
+          state.pinnedRunKey = null;
+          state.windowMode = b.getAttribute("data-window");
+          syncWindowButtons();
+          renderFeed();
+        }});
+      }});
+
+      document.querySelectorAll("[data-cat]").forEach(function (b) {{
+        b.addEventListener("click", function () {{
+          state.cat = b.getAttribute("data-cat");
+          document.querySelectorAll("[data-cat]").forEach(function (x) {{
+            var on = x === b;
+            x.classList.toggle("is-active", on);
+            x.setAttribute("aria-pressed", on ? "true" : "false");
+          }});
+          renderFeed();
+        }});
+      }});
+
+      var pInput = document.getElementById("chg-payer-filter");
+      if (pInput) {{
+        pInput.addEventListener("input", function () {{
+          state.query = pInput.value || "";
+          renderFeed();
+        }});
+      }}
+
+      // Prior run "Load in feed" buttons
+      document.querySelectorAll("[data-load-run]").forEach(function (b) {{
+        b.addEventListener("click", function (ev) {{
+          ev.preventDefault();
+          ev.stopPropagation();
+          state.pinnedRunKey = b.getAttribute("data-load-run");
+          syncWindowButtons();
+          renderFeed();
+          var sec = document.getElementById("what-moved");
+          if (sec && sec.scrollIntoView) sec.scrollIntoView({{ behavior: "smooth", block: "start" }});
+        }});
+      }});
+
+      // Quiet / bootstrap prior runs toggle
+      var quietBtn = document.getElementById("chg-toggle-quiet");
+      if (quietBtn) {{
+        var showQuiet = false;
+        var baseTxt = quietBtn.textContent;
+        quietBtn.addEventListener("click", function () {{
+          showQuiet = !showQuiet;
+          document.querySelectorAll('#chg-prior-log [data-quiet="true"]').forEach(function (li) {{
+            li.hidden = !showQuiet;
+          }});
+          quietBtn.setAttribute("aria-pressed", showQuiet ? "true" : "false");
+          quietBtn.textContent = showQuiet ? baseTxt.replace(/^Show /, "Hide ") : baseTxt;
+        }});
+      }}
+
+      // First Observed Milestones toggle + sortable headers
+      var fvTable = document.getElementById("chg-fv-table");
+      var fvMode = "post";
+      var fvSort = {{ col: "latest", dir: "desc" }};
+
+      function applyFvFilterAndSort() {{
+        if (!fvTable) return;
+        var tbody = fvTable.tBodies[0];
+        if (!tbody) return;
+        var rows = Array.prototype.slice.call(tbody.rows);
+        var colIdx = {{ name: 0, epa: 1, crd: 2, dtr: 3, pas_submit: 4, pas_updates_push: 5, latest: 6 }}[fvSort.col];
+        rows.sort(function (a, b) {{
+          if (fvSort.col === "name") {{
+            var na = a.getAttribute("data-payer-name") || "";
+            var nb = b.getAttribute("data-payer-name") || "";
+            return fvSort.dir === "asc" ? na.localeCompare(nb) : nb.localeCompare(na);
+          }}
+          var ca = (a.cells[colIdx] && a.cells[colIdx].getAttribute("data-sort")) || "";
+          var cb = (b.cells[colIdx] && b.cells[colIdx].getAttribute("data-sort")) || "";
+          if (!ca && !cb) return (a.getAttribute("data-payer-name") || "").localeCompare(b.getAttribute("data-payer-name") || "");
+          if (!ca) return 1;
+          if (!cb) return -1;
+          var cmp = ca.localeCompare(cb);
+          if (cmp === 0) return (a.getAttribute("data-payer-name") || "").localeCompare(b.getAttribute("data-payer-name") || "");
+          return fvSort.dir === "asc" ? cmp : -cmp;
+        }});
+        rows.forEach(function (tr) {{
+          var isPost = tr.getAttribute("data-post-baseline") === "1";
+          tr.hidden = (fvMode === "post" && !isPost);
+          tbody.appendChild(tr);
+        }});
+      }}
+
+      document.querySelectorAll("[data-fv-filter]").forEach(function (b) {{
+        b.addEventListener("click", function () {{
+          fvMode = b.getAttribute("data-fv-filter");
+          document.querySelectorAll("[data-fv-filter]").forEach(function (x) {{
+            var on = x === b;
+            x.classList.toggle("is-active", on);
+            x.setAttribute("aria-pressed", on ? "true" : "false");
+          }});
+          applyFvFilterAndSort();
+        }});
+      }});
+
+      document.querySelectorAll("[data-fv-sort]").forEach(function (b) {{
+        b.addEventListener("click", function () {{
+          var col = b.getAttribute("data-fv-sort");
+          if (fvSort.col === col) {{
+            fvSort.dir = fvSort.dir === "desc" ? "asc" : "desc";
+          }} else {{
+            fvSort.col = col;
+            fvSort.dir = col === "name" ? "asc" : "desc";
+          }}
+          document.querySelectorAll("[data-fv-sort]").forEach(function (x) {{
+            var on = x === b;
+            x.classList.toggle("is-active", on);
+            var ind = x.querySelector(".chg-sort-ind");
+            if (ind) ind.textContent = on ? (fvSort.dir === "asc" ? "↑" : "↓") : "↕";
+          }});
+          applyFvFilterAndSort();
+        }});
+      }});
+
+      applyFvFilterAndSort();
+      renderFeed();
     }})();
   </script>
 </body>

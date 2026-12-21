@@ -580,6 +580,7 @@ def compute_run_diff(
                         "direction": "up" if b.get("smart") else "down",
                         "before": bool(a.get("smart")),
                         "after": bool(b.get("smart")),
+                        "fhir_url": b.get("fhir_url") or a.get("fhir_url"),
                         "flapping": False,
                     }
                 )
@@ -749,8 +750,13 @@ def compute_run_diff(
                         "after": pb,
                         "http_before": a.get("http"),
                         "http_after": b.get("http"),
+                        "smoke_before": a.get("smoke_http"),
+                        "smoke_after": b.get("smoke_http"),
+                        "smart_before": a.get("smart"),
+                        "smart_after": b.get("smart"),
                         "res_before": a.get("res"),
                         "res_after": b.get("res"),
+                        "fhir_url": b.get("fhir_url") or a.get("fhir_url"),
                         "flapping": is_flapping,
                         "transient": is_transient,
                         "reclassified": is_uncataloged_reclass,
@@ -767,6 +773,7 @@ def compute_run_diff(
                         "direction": "up" if rb_cnt > ra_cnt else "down",
                         "before": ra_cnt,
                         "after": rb_cnt,
+                        "fhir_url": b.get("fhir_url") or a.get("fhir_url"),
                         "flapping": is_flapping,
                         "transient": is_no_response(a.get("http")) or is_no_response(b.get("http")),
                     }
@@ -928,6 +935,70 @@ def _short_url(u: Any) -> str:
     return s.rstrip("/") or "—"
 
 
+def _endpoint_host(u: Any) -> str | None:
+    s = str(u or "").strip()
+    if not s:
+        return None
+    if "://" in s:
+        s = s.split("://", 1)[1]
+    host = s.split("/", 1)[0].split("?", 1)[0].split("#", 1)[0].strip()
+    return host or None
+
+
+def _fmt_http_val(v: Any) -> str:
+    return str(v) if v is not None else "no response"
+
+
+def _posture_probe_detail(e: dict[str, Any]) -> str:
+    """Explain the probe stage that actually changed — never emit 'HTTP 404 → 404'."""
+    hb, ha = e.get("http_before"), e.get("http_after")
+    sb, sa = e.get("smoke_before"), e.get("smoke_after")
+    rb, ra = e.get("res_before"), e.get("res_after")
+    smb, sma = e.get("smart_before"), e.get("smart_after")
+
+    parts: list[str] = []
+    if hb != ha:
+        parts.append(f"/metadata HTTP {_fmt_http_val(hb)} → {_fmt_http_val(ha)}")
+    if sb != sa:
+        if sb is None and sa is not None:
+            parts.append(f"search smoke test HTTP {sa}")
+        elif sb is not None and sa is None:
+            parts.append(f"search smoke test dropped (was HTTP {sb})")
+        else:
+            parts.append(f"search smoke test HTTP {sb} → {sa}")
+    if not parts and rb is not None and ra is not None and int(rb) != int(ra):
+        parts.append(f"declared resources {rb} → {ra}")
+    if not parts and smb is not None and sma is not None and bool(smb) != bool(sma):
+        parts.append(
+            "SMART .well-known/smart-configuration valid"
+            if sma
+            else "SMART .well-known/smart-configuration invalid"
+        )
+    if not parts and ha is not None and hb is not None and ha != 200:
+        parts.append(f"/metadata HTTP {ha}")
+    return f" ({'; '.join(parts)})" if parts else ""
+
+
+def _event_endpoint_url(e: dict[str, Any]) -> str | None:
+    kind = e.get("kind")
+    if kind in ("posture", "smart_config", "plannet_resources"):
+        return e.get("fhir_url") or None
+    if kind == "fhir_url":
+        return e.get("after") or e.get("before") or None
+    if kind in ("spec_url", "portal_url"):
+        return e.get("after") or e.get("before") or None
+    return None
+
+
+TIER_SHORT_LABELS: dict[str, str] = {
+    "fhir_documented": "FHIR Spec",
+    "preview_documented": "Portal Preview",
+    "hub_announced": "Hub / EHR",
+    "delegated_only": "UM-Only",
+    "undisclosed": "Undisclosed",
+}
+
+
 def describe_event(e: dict[str, Any]) -> str:
     """Plain-language one-line description of a change event for the /changes/ page and feed."""
     kind = e.get("kind")
@@ -940,10 +1011,10 @@ def describe_event(e: dict[str, Any]) -> str:
     if kind == "spec_url":
         return f"Spec / evidence URL: {_short_url(before)} → {_short_url(after)}"
     if kind == "posture":
-        hb = e.get("http_before")
-        ha = e.get("http_after")
-        http_txt = f" (HTTP {hb if hb is not None else 'no response'} → {ha if ha is not None else 'no response'})"
-        return f"Plan-Net posture: {POSTURE_LABELS.get(str(before), before)} → {POSTURE_LABELS.get(str(after), after)}{http_txt}"
+        return (
+            f"Plan-Net posture: {POSTURE_LABELS.get(str(before), before)} → "
+            f"{POSTURE_LABELS.get(str(after), after)}{_posture_probe_detail(e)}"
+        )
     if kind == "plannet_resources":
         return f"Plan-Net resources declared: {before} → {after}"
     if kind == "fhir_url":
@@ -951,7 +1022,11 @@ def describe_event(e: dict[str, Any]) -> str:
     if kind == "portal_url":
         return f"Developer portal URL: {_short_url(before)} → {_short_url(after)}"
     if kind == "smart_config":
-        return "SMART configuration discovery " + ("now valid" if after else "no longer valid")
+        return (
+            "SMART .well-known/smart-configuration valid"
+            if after
+            else "SMART .well-known/smart-configuration invalid"
+        )
     if kind == "live_ehr":
         return "Live EHR ePA signal " + ("added" if after else "removed")
     if kind in ("availity_pa", "onyx_epa"):
@@ -982,8 +1057,18 @@ def _group_rows(
     deep_names: dict[str, str],
     org_names: dict[str, str],
     score_by_pid: dict[str, dict[str, Any]],
+    *,
+    all_scores_by_pid: dict[str, dict[str, Any]] | None = None,
+    snapshot_scores_by_pid: dict[str, int] | None = None,
+    org_scores_by_id: dict[str, int] | None = None,
+    run_date: str | None = None,
+    from_run: str | None = None,
 ) -> list[dict[str, Any]]:
     """Collapse visible events of one group into one row per payer (sorted by name)."""
+    all_scores_by_pid = all_scores_by_pid or score_by_pid
+    snapshot_scores_by_pid = snapshot_scores_by_pid or {}
+    org_scores_by_id = org_scores_by_id or {}
+
     rows: dict[str, dict[str, Any]] = {}
     for e in events:
         if e.get("group") != group or e.get("flapping") or e.get("transient") or e.get("reclassified"):
@@ -1000,25 +1085,47 @@ def _group_rows(
                 "name": name or slug,
                 "kind": "deep" if is_deep else "registry",
                 "direction": "neutral",
+                "run_date": run_date,
+                "from_run": from_run,
                 "changes": [],
             },
         )
-        row["changes"].append(
-            {
-                "kind": e.get("kind"),
-                "workflow": e.get("workflow"),
-                "direction": e.get("direction"),
-                "text": describe_event(e),
-            }
-        )
+        ep_url = _event_endpoint_url(e)
+        ep_host = _endpoint_host(ep_url)
+        change_item: dict[str, Any] = {
+            "kind": e.get("kind"),
+            "workflow": e.get("workflow"),
+            "direction": e.get("direction"),
+            "text": describe_event(e),
+        }
+        if ep_url:
+            change_item["endpoint_url"] = ep_url
+        if ep_host:
+            change_item["endpoint_host"] = ep_host
+        row["changes"].append(change_item)
+        if ep_host and not row.get("endpoint_host"):
+            row["endpoint_host"] = ep_host
+        if ep_url and not row.get("endpoint_url"):
+            row["endpoint_url"] = ep_url
+
     for slug, row in rows.items():
         dirs = {c["direction"] for c in row["changes"]}
         row["direction"] = "up" if dirs == {"up"} or (dirs >= {"up"} and "down" not in dirs) else (
             "down" if "down" in dirs and "up" not in dirs else ("mixed" if {"up", "down"} <= dirs else "neutral")
         )
-        sc = score_by_pid.get(slug)
+        sc = score_by_pid.get(slug) or all_scores_by_pid.get(slug)
         if sc:
             row["score_before"], row["score_after"] = sc["before"], sc["after"]
+            if sc.get("flapping"):
+                row["score_flapping"] = True
+        elif slug in snapshot_scores_by_pid:
+            s_cur = snapshot_scores_by_pid[slug]
+            row["score_before"] = s_cur
+            row["score_after"] = s_cur
+        elif slug in org_scores_by_id:
+            s_cur = org_scores_by_id[slug]
+            row["score_before"] = s_cur
+            row["score_after"] = s_cur
     return sorted(rows.values(), key=lambda r: r["name"].lower())
 
 
@@ -1057,24 +1164,53 @@ def _correction_rows(
     corrections: list[dict[str, Any]],
     deep_names: dict[str, str],
     org_names: dict[str, str],
+    *,
+    snapshot_scores_by_pid: dict[str, int] | None = None,
+    org_scores_by_id: dict[str, int] | None = None,
+    run_date: str | None = None,
+    from_run: str | None = None,
 ) -> list[dict[str, Any]]:
+    snapshot_scores_by_pid = snapshot_scores_by_pid or {}
+    org_scores_by_id = org_scores_by_id or {}
     rows = []
     for c in corrections:
         slug = str(c["payer_id"])
         ev = {"kind": "verified_correction", "summary": c.get("summary"), "correction_type": c.get("correction_type")}
-        rows.append(
-            {
-                "slug": slug,
-                "name": deep_names.get(slug) or org_names.get(slug) or slug,
-                "kind": "deep" if slug in deep_names else "registry",
-                "direction": "neutral",
-                "verified_utc": c.get("verified_utc"),
-                "source_url": c.get("source_url"),
-                "issue_url": c.get("issue_url"),
-                "changes": [{"kind": "verified_correction", "direction": "neutral", "text": describe_event(ev)}],
-            }
-        )
+        row: dict[str, Any] = {
+            "slug": slug,
+            "name": deep_names.get(slug) or org_names.get(slug) or slug,
+            "kind": "deep" if slug in deep_names else "registry",
+            "direction": "neutral",
+            "run_date": run_date,
+            "from_run": from_run,
+            "verified_utc": c.get("verified_utc"),
+            "source_url": c.get("source_url"),
+            "issue_url": c.get("issue_url"),
+            "changes": [{"kind": "verified_correction", "direction": "neutral", "text": describe_event(ev)}],
+        }
+        if slug in snapshot_scores_by_pid:
+            s_cur = snapshot_scores_by_pid[slug]
+            row["score_before"] = s_cur
+            row["score_after"] = s_cur
+        elif slug in org_scores_by_id:
+            s_cur = org_scores_by_id[slug]
+            row["score_before"] = s_cur
+            row["score_after"] = s_cur
+        rows.append(row)
     return rows
+
+
+def _snapshot_score_map(run: dict[str, Any] | None) -> dict[str, int]:
+    out: dict[str, int] = {}
+    if not run:
+        return out
+    for pid, rec in (run.get("payers") or {}).items():
+        val = rec.get("score_v2")
+        if val is None:
+            val = rec.get("score")
+        if val is not None:
+            out[str(pid)] = int(val)
+    return out
 
 
 def _diff_section(
@@ -1082,18 +1218,39 @@ def _diff_section(
     deep_names: dict[str, str],
     org_names: dict[str, str],
     corrections: list[dict[str, Any]],
+    *,
+    snapshot_scores_by_pid: dict[str, int] | None = None,
+    org_scores_by_id: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     events = diff["events"]
     score_by_pid = {
-        str(e["payer_id"]): {"before": e["before"], "after": e["after"]}
+        str(e["payer_id"]): {"before": e["before"], "after": e["after"], "flapping": False}
         for e in events
         if e.get("kind") == "readiness_score" and e.get("payer_id") and not e.get("flapping")
     }
+    all_scores_by_pid = {
+        str(e["payer_id"]): {"before": e["before"], "after": e["after"], "flapping": bool(e.get("flapping"))}
+        for e in events
+        if e.get("kind") == "readiness_score" and e.get("payer_id")
+    }
     window_corr = _corrections_in_window(corrections, diff["from_run"], diff["to_run"])
-    epa_rows = _group_rows(events, GROUP_EPA_SPECS, deep_names, org_names, score_by_pid)
-    reach_rows = _group_rows(events, GROUP_REACHABILITY, deep_names, org_names, score_by_pid)
-    attr_rows = _group_rows(events, GROUP_ATTRIBUTION, deep_names, org_names, score_by_pid) + _correction_rows(
-        window_corr, deep_names, org_names
+    kw = dict(
+        all_scores_by_pid=all_scores_by_pid,
+        snapshot_scores_by_pid=snapshot_scores_by_pid,
+        org_scores_by_id=org_scores_by_id,
+        run_date=diff["to_run"],
+        from_run=diff["from_run"],
+    )
+    epa_rows = _group_rows(events, GROUP_EPA_SPECS, deep_names, org_names, score_by_pid, **kw)
+    reach_rows = _group_rows(events, GROUP_REACHABILITY, deep_names, org_names, score_by_pid, **kw)
+    attr_rows = _group_rows(events, GROUP_ATTRIBUTION, deep_names, org_names, score_by_pid, **kw) + _correction_rows(
+        window_corr,
+        deep_names,
+        org_names,
+        snapshot_scores_by_pid=snapshot_scores_by_pid,
+        org_scores_by_id=org_scores_by_id,
+        run_date=diff["to_run"],
+        from_run=diff["from_run"],
     )
     epa_posture_changed = sorted(
         {
@@ -1102,14 +1259,19 @@ def _diff_section(
             if e.get("payer_id") and e.get("kind") in ("epa_tier", "epa_workflow") and not e.get("flapping")
         }
     )
+    total_visible = len(epa_rows) + len(reach_rows) + len(attr_rows)
+    signal_level = "signals" in diff["shared_dimensions"]
+    is_bootstrap = diff["from_run"] == diff["to_run"] or (not signal_level and total_visible == 0)
     return {
         "from_run": diff["from_run"],
         "to_run": diff["to_run"],
         "shared_dimensions": diff["shared_dimensions"],
-        "signal_level": "signals" in diff["shared_dimensions"],
+        "signal_level": signal_level,
         "cohort_added": len(diff["cohort_added"]),
         "cohort_removed": len(diff["cohort_removed"]),
         "epa_posture_changed_count": len(epa_posture_changed),
+        "is_quiet": total_visible == 0,
+        "is_bootstrap": is_bootstrap,
         "groups": {
             GROUP_EPA_SPECS: epa_rows,
             GROUP_REACHABILITY: reach_rows,
@@ -1124,6 +1286,30 @@ def _diff_section(
         "score_movers": len(score_by_pid),
         "verified_corrections": len(window_corr),
     }
+
+
+def _build_readiness_series(ordered_runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Compact per-snapshot series driving the 4-card sparklines and window deltas."""
+    series: list[dict[str, Any]] = []
+    for run in ordered_runs:
+        agg = run.get("aggregates") or {}
+        dims = set(run.get("tracked_dimensions") or ["plannet"])
+        posture = agg.get("posture") or {}
+        series.append(
+            {
+                "run_id": run["run_id"],
+                "deep_payers": agg.get("deep_payers"),
+                "universe_orgs": agg.get("universe_orgs"),
+                "fhir_docs": agg.get("fhir_docs") if "epa" in dims else None,
+                "preview_docs": agg.get("preview_docs") if "epa" in dims else None,
+                "hub_ehr_signal": agg.get("hub_ehr_signal") if "epa" in dims else None,
+                "open_plannet": agg.get("open_plannet"),
+                "metadata_only": posture.get("A1"),
+                "has_epa": "epa" in dims,
+                "has_signals": "signals" in dims,
+            }
+        )
+    return series
 
 
 def build_changes_digest(
@@ -1144,11 +1330,20 @@ def build_changes_digest(
     headline = dataset.get("headline") or {}
     posture = headline.get("posture_counts") or {}
     payers = dataset.get("payers") or []
+    payer_by_pid = {str(p["payer_id"]): p for p in payers if p.get("payer_id")}
+    org_scores_by_id = {
+        str(o["id"]): int(o["score"])
+        for o in (dataset.get("payer_universe") or [])
+        if o.get("id") and o.get("score") is not None
+    }
     hs = dataset.get("hubs_summary") or {}
     deadline_utc = "2027-01-01T00:00:00Z"
     for m in (dataset.get("regulatory_deadlines") or {}).get("milestones") or []:
         if m.get("id") == "cms-0057-f-apis" and m.get("target_utc"):
             deadline_utc = str(m["target_utc"])
+
+    tier_totals = _readiness_tier_totals(dataset)
+    hub_ehr_total = next((t["count"] for t in tier_totals if t["tier"] == "hub_announced"), 0)
 
     pulse = {
         "latest_run": latest["run_id"] if latest else None,
@@ -1163,23 +1358,38 @@ def build_changes_digest(
         "preview_epa": sum(
             1 for p in payers if (p.get("epa_depth") or {}).get("disclosure_tier") == "preview_documented"
         ),
+        "hub_ehr_signal": hub_ehr_total,
         "open_plannet": int(posture.get("A3", 0)) + int(posture.get("A2", 0)),
         "metadata_only_plannet": int(posture.get("A1", 0)),
         "hubs_tracked": hubs_tracked_count(dataset),
         "hubs_live_rosters": len(hs.get("hubs") or []),
         "hubs_partner_gated": len(hs.get("partner_gated_intermediaries") or []),
         "regulated_orgs": len(dataset.get("payer_universe") or []),
-        "tier_totals": _readiness_tier_totals(dataset),
+        "tier_totals": tier_totals,
     }
 
     latest_section = None
     if prev and latest:
-        latest_section = _diff_section(compute_run_diff(prev, latest, flapping_map), deep_names, org_names, corrections)
+        latest_section = _diff_section(
+            compute_run_diff(prev, latest, flapping_map),
+            deep_names,
+            org_names,
+            corrections,
+            snapshot_scores_by_pid=_snapshot_score_map(latest),
+            org_scores_by_id=org_scores_by_id,
+        )
 
     prior_runs: list[dict[str, Any]] = []
     for idx in range(len(ordered_runs) - 2, 0, -1):
         run_a, run_b = ordered_runs[idx - 1], ordered_runs[idx]
-        sec = _diff_section(compute_run_diff(run_a, run_b, flapping_map), deep_names, org_names, corrections)
+        sec = _diff_section(
+            compute_run_diff(run_a, run_b, flapping_map),
+            deep_names,
+            org_names,
+            corrections,
+            snapshot_scores_by_pid=_snapshot_score_map(run_b),
+            org_scores_by_id=org_scores_by_id,
+        )
         sec["methodology_note"] = run_b.get("methodology_note")
         sec["aggregates"] = {
             k: run_b.get("aggregates", {}).get(k)
@@ -1188,19 +1398,56 @@ def build_changes_digest(
         prior_runs.append(sec)
 
     first_visible = compute_first_visible(ordered_runs)
+    baseline_run = first_visible["baseline_run"]
+    plannet_baseline_run = ordered_runs[0]["run_id"] if ordered_runs else baseline_run
+    tier_sort_rank = {"fhir_documented": 0, "preview_documented": 1, "hub_announced": 2, "delegated_only": 3, "undisclosed": 4}
     fv_rows = []
     for pid, fv in first_visible["payers"].items():
         if pid not in deep_names:
             continue
-        fv_rows.append({"slug": pid, "name": deep_names[pid], **fv})
-    fv_rows.sort(key=lambda r: (str(r.get("epa") or r.get("crd") or "9999"), r["name"].lower()))
+        p = payer_by_pid.get(pid) or {}
+        cur_tier = str((p.get("epa_depth") or {}).get("disclosure_tier") or "undisclosed")
+        if cur_tier not in PUBLIC_EPA_TIERS:
+            hubs = p.get("intermediary_hubs") or []
+            if p.get("live_ehr_signal") or p.get("cms_early_adopter") or any(h.get("prior_auth") for h in hubs):
+                cur_tier = "hub_announced"
+        oob = set(fv.get("on_or_before") or [])
+        all_dates = [str(fv.get(k)) for k in ("epa", *SIGNAL_WORKFLOW_KEYS) if fv.get(k)]
+        post_dates = [str(fv.get(k)) for k in ("epa", *SIGNAL_WORKFLOW_KEYS) if fv.get(k) and k not in oob]
+        latest_date = max(post_dates) if post_dates else (max(all_dates) if all_dates else "")
+        fv_rows.append(
+            {
+                "slug": pid,
+                "name": deep_names[pid],
+                **fv,
+                "current_tier": cur_tier,
+                "current_tier_short": TIER_SHORT_LABELS.get(cur_tier, cur_tier),
+                "latest_milestone_date": latest_date or None,
+                "has_post_baseline": bool(post_dates),
+                "is_baseline_only": not bool(post_dates),
+            }
+        )
+    # Default sort: most recent post-baseline milestone descending, then tier rank, then name
+    fv_rows.sort(
+        key=lambda r: (
+            0 if r["has_post_baseline"] else 1,
+            -int((r["latest_milestone_date"] or "0000-00-00").replace("-", "")),
+            tier_sort_rank.get(r["current_tier"], 9),
+            r["name"].lower(),
+        )
+    )
 
     return {
         "schema_version": 1,
         "pulse": pulse,
+        "series": _build_readiness_series(ordered_runs),
         "latest": latest_section,
         "prior_runs": prior_runs,
-        "first_visible": {"baseline_run": first_visible["baseline_run"], "payers": fv_rows},
+        "first_visible": {
+            "baseline_run": baseline_run,
+            "plannet_baseline_run": plannet_baseline_run,
+            "payers": fv_rows,
+        },
         "changelog": changelog,
         "total_runs": len(ordered_runs),
     }

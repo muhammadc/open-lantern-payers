@@ -183,3 +183,64 @@ def test_committed_web_tree_respects_gate() -> None:
     assert (WEB / "feed.xml").exists() is enabled
     assert ("/changes/</loc>" in sitemap) is enabled
     assert ('id="tab-changes" hidden>' in index) is (not enabled)
+
+
+def test_redesigned_changes_page_structure_and_controls() -> None:
+    d = _digest(moved=1)
+    d["series"] = [
+        {"run_id": "2026-12-14", "fhir_docs": 3, "preview_docs": 7, "hub_ehr_signal": 27, "open_plannet": 19},
+        {"run_id": "2026-12-19", "fhir_docs": 4, "preview_docs": 13, "hub_ehr_signal": 25, "open_plannet": 19},
+        {"run_id": "2026-12-21", "fhir_docs": 4, "preview_docs": 15, "hub_ehr_signal": 26, "open_plannet": 18},
+    ]
+    d["latest"]["groups"]["attribution"] = [
+        {
+            "slug": "providence-health-plan",
+            "name": "Providence Health Plan",
+            "kind": "registry",
+            "direction": "up",
+            "score_before": 12,
+            "score_after": 12,
+            "changes": [{"kind": "onyx_epa", "direction": "up", "text": "OnyxOS ePA hub listing added"}],
+        }
+    ]
+    d["prior_runs"].append(
+        {
+            "from_run": "2026-12-07",
+            "to_run": "2026-12-08",
+            "shared_dimensions": ["plannet"],
+            "signal_level": False,
+            "cohort_added": 0,
+            "cohort_removed": 0,
+            "epa_posture_changed_count": 0,
+            "is_quiet": True,
+            "is_bootstrap": True,
+            "groups": {"epa_specs": [], "reachability": [], "attribution": []},
+            "suppressed": {},
+        }
+    )
+    d["first_visible"]["payers"][0]["current_tier"] = "fhir_documented"
+    d["first_visible"]["payers"][0]["current_tier_short"] = "FHIR Spec"
+    d["first_visible"]["payers"][0]["has_post_baseline"] = True
+    d["first_visible"]["payers"][0]["latest_milestone_date"] = "2026-12-19"
+
+    page = render_changes_html(d, "https://payerlantern.org", (WEB / "index.html").read_text(encoding="utf-8"))
+    # Single 4-card readiness strip + segmented proportional tier bar
+    assert page.count('class="chg-kpi-card ') == 4
+    assert 'class="chg-tier-bar"' in page
+    # Time-window controls, category chips, payer filter
+    assert 'data-window="7d"' in page and 'data-window="30d"' in page and 'data-window="latest"' in page and 'data-window="all"' in page
+    assert 'id="chg-payer-filter"' in page
+    assert 'data-cat="regressions"' in page
+    # Explicit 0-delta score pill when score is unchanged
+    assert "Score 12 (0 Δ)" in page
+    # Milestone matrix header, tier badge, Baseline pill, post-baseline toggle
+    assert "First Observed ePA Milestones by Payer" in page
+    assert "FHIR Spec" in page
+    assert ">Baseline</span>" in page
+    assert 'data-fv-filter="post"' in page and 'data-fv-filter="all"' in page
+    # Quiet prior run hidden behind toggle
+    assert 'id="chg-toggle-quiet"' in page
+    assert 'hidden data-quiet="true"' in page
+    # Dense changelog table
+    assert 'class="data-table chg-log-table"' in page
+

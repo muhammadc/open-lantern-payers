@@ -306,3 +306,78 @@ def test_live_history_carries_changes_digest_and_first_visible() -> None:
     assert digest["pulse"]["latest_run"] == history["runs"][-1]["run_id"]
     assert set(digest["latest"]["groups"]) == {"epa_specs", "reachability", "attribution"}
     assert history["first_visible"]["baseline_run"]
+    assert digest.get("series") and len(digest["series"]) == history["total_runs"]
+
+
+def test_posture_probe_detail_never_emits_identical_http_pair() -> None:
+    from pipeline.build_change_history import describe_event
+
+    # Sentara-style: /metadata stayed 404 while search smoke test flipped 200 -> 500
+    ev_smoke = {
+        "kind": "posture",
+        "before": "A2",
+        "after": "A0",
+        "http_before": 404,
+        "http_after": 404,
+        "smoke_before": 200,
+        "smoke_after": 500,
+        "res_before": 4,
+        "res_after": 0,
+    }
+    txt = describe_event(ev_smoke)
+    assert "404 → 404" not in txt
+    assert "search smoke test HTTP 200 → 500" in txt
+
+    # BCBS-MI-style: /metadata stayed 200 while search smoke test gained HTTP 200
+    ev_up = {
+        "kind": "posture",
+        "before": "A1",
+        "after": "A3",
+        "http_before": 200,
+        "http_after": 200,
+        "smoke_before": None,
+        "smoke_after": 200,
+        "res_before": 8,
+        "res_after": 8,
+    }
+    txt_up = describe_event(ev_up)
+    assert "200 → 200" not in txt_up
+    assert "search smoke test HTTP 200" in txt_up
+
+
+def test_digest_attaches_zero_delta_score_and_sorts_milestones_desc() -> None:
+    from pipeline.build_change_history import build_changes_digest
+
+    wf_crd = {"crd": "coming_soon", "dtr": "undisclosed", "pas_submit": "undisclosed", "pas_updates_push": "undisclosed"}
+    a = _sig_run(
+        "2026-12-08",
+        {
+            "early": _sig_payer(epa="fhir_documented", wf=wf_crd, score_v2=50),
+            "late": _sig_payer(epa="undisclosed", av_pa=True, score_v2=12),
+        },
+    )
+    b = _sig_run(
+        "2026-12-19",
+        {
+            "early": _sig_payer(epa="fhir_documented", wf=wf_crd, score_v2=50),
+            "late": _sig_payer(epa="preview_documented", wf=wf_crd, av_pa=True, ox_pa=True, score_v2=12),
+        },
+    )
+    dataset = {
+        "payers": [
+            {"payer_id": "early", "display_name": "Early Plan", "epa_depth": {"disclosure_tier": "fhir_documented"}},
+            {"payer_id": "late", "display_name": "Late Plan", "epa_depth": {"disclosure_tier": "preview_documented"}},
+        ],
+        "payer_universe": [],
+        "headline": {"posture_counts": {"A3": 2, "A2": 0, "A1": 0}},
+        "hubs_summary": {"hubs": [], "partner_gated_intermediaries": []},
+    }
+    digest = build_changes_digest([a, b], dataset, {}, corrections=[], changelog=[])
+    attr_row = next(r for r in digest["latest"]["groups"]["attribution"] if r["slug"] == "late")
+    # Signal added without score change still carries explicit score_before == score_after
+    assert attr_row["score_before"] == 12 and attr_row["score_after"] == 12
+    fv_rows = digest["first_visible"]["payers"]
+    assert fv_rows[0]["slug"] == "late" and fv_rows[0]["has_post_baseline"] is True
+    assert fv_rows[0]["current_tier"] == "preview_documented"
+    assert fv_rows[1]["slug"] == "early" and fv_rows[1]["has_post_baseline"] is False
+
