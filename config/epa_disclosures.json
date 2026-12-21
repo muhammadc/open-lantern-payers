@@ -6,7 +6,7 @@
       "id": "crd",
       "short": "CRD",
       "name": "Da Vinci CRD (Coverage Requirements Discovery)",
-      "standard": "CDS Hooks (order-select, order-sign, appointment-book) · coverage-information · STU 2.0.1 / 2.2.1",
+      "standard": "CDS Hooks (order-select, order-sign, appointment-book) \u00b7 coverage-information \u00b7 STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Real-time EHR check asking whether a specific member's plan requires prior authorization for a specific CPT/HCPCS code."
     },
@@ -14,15 +14,15 @@
       "id": "dtr",
       "short": "DTR",
       "name": "Da Vinci DTR (Documentation Templates & Rules)",
-      "standard": "$questionnaire-package + SMART on FHIR / Questionnaire / CQL · STU 2.0.1 / 2.2.0",
+      "standard": "$questionnaire-package + SMART on FHIR / Questionnaire / CQL \u00b7 STU 2.0.1 / 2.2.0",
       "cms_0057_mandated": true,
       "role": "Fetches payer- and procedure-specific clinical documentation questionnaires and auto-populates answers from the EHR."
     },
     {
       "id": "pas_submit",
       "short": "PAS Submit",
-      "name": "Da Vinci PAS (Prior Authorization Support — Submit)",
-      "standard": "FHIR R4 Claim/$submit -> ClaimResponse (Bundle mapped to X12 278) · STU 2.0.1 / 2.2.1",
+      "name": "Da Vinci PAS (Prior Authorization Support \u2014 Submit)",
+      "standard": "FHIR R4 Claim/$submit -> ClaimResponse (Bundle mapped to X12 278) \u00b7 STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Submits the medical prior authorization request + clinical attachments electronically via FHIR R4."
     },
@@ -30,7 +30,7 @@
       "id": "pas_updates_push",
       "short": "PAS Subscription",
       "name": "Da Vinci PAS (Subscriptions, $inquire & Updates)",
-      "standard": "FHIR R5 Backport Subscriptions + $inquire + Update/Cancel · STU 2.0.1 / 2.2.1",
+      "standard": "FHIR R5 Backport Subscriptions + $inquire + Update/Cancel \u00b7 STU 2.0.1 / 2.2.1",
       "cms_0057_mandated": true,
       "role": "Delivers pended RFI notices, real-time determination notifications via FHIR Subscriptions, $inquire polling, and authorization modification/cancel flows."
     },
@@ -72,7 +72,7 @@
         "Commercial / ERISA (Exempt from CMS-0057-F)",
         "Part D Rx (NCPDP SCRIPT)"
       ],
-      "lob_scope_disclosure": "Commercial v1 / Medical Network bundle — no contract-by-contract CMS-0057-F LOB matrix (MA, Medicaid MCO, FFM QHP)",
+      "lob_scope_disclosure": "Commercial v1 / Medical Network bundle \u2014 no contract-by-contract CMS-0057-F LOB matrix (MA, Medicaid MCO, FFM QHP)",
       "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
       "delegated_um_carveouts": "Optum / UHC specialty UM & Evicore/delegated sub-networks vary by state/plan (not mapped in public FHIR docs)",
       "secondary_spec_domain": "developer.optum.com",
@@ -255,7 +255,7 @@
     },
     "humana": {
       "disclosure_tier": "preview_documented",
-      "disclosure_tier_label": "Portal Tile Verified · CMS-0057-F Preview",
+      "disclosure_tier_label": "Portal Tile Verified \u00b7 CMS-0057-F Preview",
       "workflows": {
         "crd": "preview_hub",
         "dtr": "undisclosed",
@@ -299,7 +299,7 @@
     },
     "elevance-anthem": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon UM",
+      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon UM",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -362,11 +362,22 @@
       "delegated_um_short": [
         "Carelon MBM",
         "Carelon Post-Acute"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.anthem.com/developers"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url",
+          "hub:carelon"
+        ]
+      }
     },
     "devoted-health": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "Public CPT Lists · Portal/Availity",
+      "disclosure_tier_label": "Public CPT Lists \u00b7 Portal/Availity",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -426,7 +437,18 @@
       ],
       "delegated_um_short": [
         "Liberty Dental"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.devoted.com/developers/"
+        ],
+        "dismissed_markers": [
+          "CapabilityStatement",
+          "fhir_base_url"
+        ]
+      }
     },
     "hcsc": {
       "disclosure_tier": "preview_documented",
@@ -482,7 +504,7 @@
     },
     "bcbs-mi": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon UM",
+      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon UM",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -520,11 +542,21 @@
       ],
       "delegated_um_short": [
         "Carelon MBM"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.bcbsm.com/important-information/privacy-practices/patient-access/"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url"
+        ]
+      }
     },
     "florida-blue": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs · Availity/Carelon",
+      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Availity/Carelon",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -638,10 +670,10 @@
       "specialty_procedure_disclosure": "State-by-State Subsidiary Portals / PDFs Only",
       "delegated_um_carveouts": "Multi-brand subsidiary UM (Sunshine Health, WellCare, Ambetter) + delegated specialty vendors vary by state",
       "evidence_url": "https://www.centene.com/developer-fhir-apis.html",
-      "evidence_notes": "Centene FHIR APIs page (centene.com/developer-fhir-apis.html) lists AthenaOne under \"FHIR Prior Authorization API — Electronic Prior Authorization\" in accordance with CMS-0057. Developer Marketplace catalog is CSR/auth-gated. centene.com/developer-fhir-apis.html lists athenaOne under its FHIR Prior Authorization API; scored via hub/EHR signal, kept undisclosed here to avoid double-counting.",
+      "evidence_notes": "Centene FHIR APIs page (centene.com/developer-fhir-apis.html) lists AthenaOne under \"FHIR Prior Authorization API \u2014 Electronic Prior Authorization\" in accordance with CMS-0057. Developer Marketplace catalog is CSR/auth-gated. centene.com/developer-fhir-apis.html lists athenaOne under its FHIR Prior Authorization API; scored via hub/EHR signal, kept undisclosed here to avoid double-counting.",
       "is_top_payer": true,
       "top_rank": 6,
-      "footprint_label": "National (30+ States · Medicaid, MA, ACA)",
+      "footprint_label": "National (30+ States \u00b7 Medicaid, MA, ACA)",
       "states": [
         "NATIONAL"
       ],
@@ -665,14 +697,19 @@
       ],
       "spec_caveat_notes": "Marketplace portal (developermarketplace.centene.com) is a client-rendered SPA; Centene public FHIR API connections page (centene.com/developer-fhir-apis.html) confirms athenaOne is connected in production to the FHIR Prior Authorization API.",
       "review_dismissed": {
-        "reason": "athenaOne FHIR Prior Authorization API signal is already scored in the hub/EHR score (s_hub); kept undisclosed here to avoid double-counting.",
-        "reviewed_utc": "2026-12-20T00:00:00Z",
+        "reason": "athenaOne FHIR Prior Authorization API signal is already scored in the hub/EHR score (s_hub); CMS-0057 marketplace catalog mentions are kept undisclosed here to avoid double-counting.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
         "dismissed_urls": [
-          "https://www.centene.com/developer-fhir-apis.html",
-          "https://partners.centene.com/"
+          "https://developermarketplace.centene.com",
+          "https://partners.centene.com/",
+          "https://www.centene.com/developer-fhir-apis.html"
         ],
         "dismissed_markers": [
           "athenaone_fhir_pa",
+          "cms_0057",
+          "hub:athenahealth",
+          "payer_to_payer",
+          "provider_access",
           "secondary_spec_verified"
         ]
       }
@@ -703,7 +740,7 @@
       "evidence_notes": "Molina exposes public Plan-Net bundles, but public CMS-0057-F CRD/DTR/PAS endpoint specs, plan-level coverage, and CPT lists are undisclosed publicly.",
       "is_top_payer": true,
       "top_rank": 9,
-      "footprint_label": "Multi-State (~20 States · Medicaid, MA, ACA)",
+      "footprint_label": "Multi-State (~20 States \u00b7 Medicaid, MA, ACA)",
       "states": [
         "CA",
         "FL",
@@ -819,7 +856,21 @@
       ],
       "delegated_um_short": [
         "Undisclosed"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://fhir-developer.bluecrossmn.com/patient-access",
+          "https://fhir-developer.bluecrossmn.com/provider-directory",
+          "https://fhir-developer.bluecrossmn.com/smart-on-fhir"
+        ],
+        "dismissed_markers": [
+          "CapabilityStatement",
+          "fhir_base_url",
+          "smart-configuration"
+        ]
+      }
     },
     "christus-health-plan": {
       "disclosure_tier": "undisclosed",
@@ -859,7 +910,19 @@
       ],
       "delegated_um_short": [
         "Undisclosed"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://chppayment.christushealth.org/documents/CHRISTUSHealth/Evergreen/Api/CHRISTUS-Health-Plan-Provider-Directory-FHIR-API%20(6)%201.pdf",
+          "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/provider-directory-api"
+        ],
+        "dismissed_markers": [
+          "CapabilityStatement",
+          "fhir_base_url"
+        ]
+      }
     },
     "ibx": {
       "disclosure_tier": "undisclosed",
@@ -984,7 +1047,18 @@
       ],
       "delegated_um_short": [
         "Undisclosed"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.upmchealthplan.com/interop/api-documentation"
+        ],
+        "dismissed_markers": [
+          "CapabilityStatement",
+          "fhir_base_url"
+        ]
+      }
     },
     "capital-bc": {
       "disclosure_tier": "preview_documented",
@@ -1041,7 +1115,7 @@
         "Medicaid MCO (Promise)"
       ],
       "exempt_lobs": [
-        "Covered CA State Exchange (SBM — exempt from FFM QHP rule unless state-mandated)",
+        "Covered CA State Exchange (SBM \u2014 exempt from FFM QHP rule unless state-mandated)",
         "Commercial / ERISA",
         "Rx Drugs"
       ],
@@ -1169,7 +1243,7 @@
     },
     "premera-bc": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon UM",
+      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon UM",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -1206,7 +1280,20 @@
         "Premera Blue Cross",
         "LifeWise",
         "Carelon"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://docs.opala.com/developer-toolkit-premera/",
+          "https://www.premera.com/visitor/developers"
+        ],
+        "dismissed_markers": [
+          "CapabilityStatement",
+          "fhir_base_url",
+          "hub:bcbsa-opala"
+        ]
+      }
     },
     "bcbs-al": {
       "disclosure_tier": "undisclosed",
@@ -1286,7 +1373,19 @@
         "Excellus BCBS",
         "Univera Healthcare",
         "CDPHP (Lifetime affiliate)"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://news.excellusbcbs.com/developer-info/interoperability-apis"
+        ],
+        "dismissed_markers": [
+          "CapabilityStatement",
+          "fhir_base_url",
+          "smart-configuration"
+        ]
+      }
     },
     "healthpartners": {
       "disclosure_tier": "undisclosed",
@@ -1330,7 +1429,20 @@
       "aliases": [
         "HealthPartners",
         "HealthPartners UnityPoint"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://developerportal.healthpartners.com/patient-access/",
+          "https://developerportal.healthpartners.com/provider-directory/",
+          "https://developerportal.healthpartners.com/smart-auth/"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url",
+          "smart-configuration"
+        ]
+      }
     },
     "bcbs-sc": {
       "disclosure_tier": "undisclosed",
@@ -1371,7 +1483,17 @@
         "BlueCross SC",
         "South Carolina Blues",
         "BlueChoice HealthPlan"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.southcarolinablues.com/en/home/universal/interdev/developers/provider-directory-api.html"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url"
+        ]
+      }
     },
     "bcbs-la": {
       "disclosure_tier": "undisclosed",
@@ -1411,11 +1533,21 @@
         "Louisiana Blue",
         "Blue Cross Louisiana",
         "HMO Louisiana"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.lablue.com/footer/third-party-apps"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url"
+        ]
+      }
     },
     "bcbs-ma": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon UM",
+      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon UM",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -1433,7 +1565,7 @@
         "Rx Drugs"
       ],
       "lob_scope_disclosure": "Undisclosed Publicly",
-      "specialty_procedure_disclosure": "Authorization Quick Lookup eTool (Portal Only — No FHIR CPT list)",
+      "specialty_procedure_disclosure": "Authorization Quick Lookup eTool (Portal Only \u2014 No FHIR CPT list)",
       "delegated_um_carveouts": "Carelon Medical Benefits Management (verified utilization management delegation for BCBS MA specialty services)",
       "delegated_um_short": [
         "Carelon"
@@ -1455,7 +1587,7 @@
     },
     "horizon-bcbsnj": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs · EviCore UM",
+      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 EviCore UM",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -1531,7 +1663,20 @@
         "BCBS Tennessee",
         "BlueCare Tennessee",
         "BlueCare Plus"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.bcbst.com/developer-resources"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url",
+          "fhir_vendors",
+          "hub:1uphealth",
+          "hub:availity"
+        ]
+      }
     },
     "regence": {
       "disclosure_tier": "undisclosed",
@@ -1619,7 +1764,17 @@
         "BCBS Arizona",
         "Blue Cross Arizona",
         "Health Choice AZ"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.azblue.com/interoperability"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url"
+        ]
+      }
     },
     "selecthealth": {
       "disclosure_tier": "undisclosed",
@@ -2336,7 +2491,18 @@
       "aliases": [
         "CHG",
         "Community Health Group San Diego"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.chgsd.com/"
+        ],
+        "dismissed_markers": [
+          "coming_soon",
+          "fhir_base_url"
+        ]
+      }
     },
     "hpsj": {
       "disclosure_tier": "undisclosed",
@@ -2535,7 +2701,7 @@
     },
     "gold-coast-health-plan": {
       "disclosure_tier": "delegated_only",
-      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon BH",
+      "disclosure_tier_label": "No Public FHIR ePA Docs \u00b7 Carelon BH",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -3018,7 +3184,18 @@
         "Priority Partners",
         "Johns Hopkins Advantage MD",
         "JHHP"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.ppmco.org/interoperability/provider-directory-api-access/"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url",
+          "hub:1uphealth"
+        ]
+      }
     },
     "pacificsource": {
       "disclosure_tier": "undisclosed",
@@ -3270,7 +3447,21 @@
         "Evolent",
         "Eviti",
         "Carelon BH"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "Third-party 1upHealth marketing webinar/blog posts describing general platform capabilities, not payer-specific CMS-0057-F ePA endpoint specs.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://1up.health/blog/epa-in-action-webinar-recap-and-qa/",
+          "https://1up.health/blog/powering-electronic-prior-authorization-with-integrated-data-and-ai/"
+        ],
+        "dismissed_markers": [
+          "crd",
+          "dtr",
+          "hub:1uphealth",
+          "pas_subscription_push"
+        ]
+      }
     },
     "community-health-choice-tx": {
       "disclosure_tier": "undisclosed",
@@ -3371,7 +3562,20 @@
         "MVP",
         "MVP Medicaid",
         "MVP Medicare"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.mvphealthcare.com/developers/apis"
+        ],
+        "dismissed_markers": [
+          "CapabilityStatement",
+          "fhir_base_url",
+          "fhir_vendors",
+          "hub:intersystems"
+        ]
+      }
     },
     "trillium-health-resources": {
       "disclosure_tier": "undisclosed",
@@ -3472,7 +3676,19 @@
       "spec_caveats": [
         "bilateral_ehr_only"
       ],
-      "spec_caveat_notes": "Epic CRD is reported live via bilateral EHR rollout (Aug 2026), while no public CRD/DTR/PAS developer portal specification is disclosed."
+      "spec_caveat_notes": "Epic CRD is reported live via bilateral EHR rollout (Aug 2026), while no public CRD/DTR/PAS developer portal specification is disclosed.",
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://networkhealth.com/legal/interoperability-apis"
+        ],
+        "dismissed_markers": [
+          "CapabilityStatement",
+          "fhir_base_url",
+          "hub:1uphealth"
+        ]
+      }
     },
     "nhpri": {
       "disclosure_tier": "undisclosed",
@@ -3713,7 +3929,17 @@
         "Quartz",
         "Quartz Benefits",
         "UW Health Plan"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://quartzbenefits.com/contact-quartz/interoperability-apis/"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url"
+        ]
+      }
     },
     "sanford-health-plan": {
       "disclosure_tier": "undisclosed",
@@ -3899,7 +4125,7 @@
         "Medicare Advantage"
       ],
       "voluntary_sbe_lobs": [
-        "ACA QHP (State-Based Exchange — exempt from FFM mandate)"
+        "ACA QHP (State-Based Exchange \u2014 exempt from FFM mandate)"
       ],
       "exempt_lobs": [
         "Commercial / ERISA",
@@ -3960,7 +4186,20 @@
         "BCBS Kansas City",
         "Blue Cross and Blue Shield of Kansas City"
       ],
-      "delegated_um_short": []
+      "delegated_um_short": [],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://data.bluekc.com/ihubfhirdragon/api/v1/FHIR/R4/metadata",
+          "https://data.bluekc.com/patient_access_api.html",
+          "https://data.bluekc.com/provider_directory_api.html"
+        ],
+        "dismissed_markers": [
+          "CapabilityStatement",
+          "fhir_base_url"
+        ]
+      }
     },
     "parkland-community-hp": {
       "disclosure_tier": "undisclosed",
@@ -4423,7 +4662,19 @@
       ],
       "delegated_um_short": [
         "Undisclosed"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.cdphp.com/interoperability/app-developers"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url",
+          "fhir_vendors",
+          "hub:1uphealth"
+        ]
+      }
     },
     "security-health-plan": {
       "disclosure_tier": "undisclosed",
@@ -4463,7 +4714,19 @@
       ],
       "delegated_um_short": [
         "Integrated UM"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.securityhealth.org/developer-third-party-application"
+        ],
+        "dismissed_markers": [
+          "fhir_base_url",
+          "fhir_vendors",
+          "hub:intersystems"
+        ]
+      }
     },
     "alliance-health": {
       "disclosure_tier": "preview_documented",
