@@ -1717,7 +1717,413 @@ def build_og_card_html(m: dict) -> str:
 """
 
 
-def render_assets(carousel_html: str, og_html: str, pdf_path: Path, og_paths: list[Path]) -> None:
+def _build_changes_signal_chart_svg(series: list[dict], width: int = 410, height: int = 166) -> str:
+    """Render a crisp stacked-column SVG showing active CMS-0057-F ePA signal progression."""
+    epa_pts = [s for s in (series or []) if s.get("has_epa")]
+    if not epa_pts:
+        return ""
+    # Show up to the 6 most recent ePA-tracked snapshots for clean legibility
+    pts = epa_pts[-6:]
+    totals = [
+        int(s.get("fhir_docs") or 0)
+        + int(s.get("preview_docs") or 0)
+        + int(s.get("hub_ehr_signal") or 0)
+        for s in pts
+    ]
+    max_total = max(totals) if totals else 1
+    y_max = max(10, int(math.ceil(max_total / 10.0) * 10))
+
+    pad_left = 8
+    pad_right = 8
+    pad_top = 32
+    pad_bottom = 26
+    plot_w = width - pad_left - pad_right
+    plot_h = height - pad_top - pad_bottom
+    n = len(pts)
+    slot_w = plot_w / max(1, n)
+    bar_w = min(46.0, slot_w * 0.56)
+
+    parts: list[str] = [
+        f'<svg viewBox="0 0 {width} {height}" width="{width}" height="{height}" xmlns="http://www.w3.org/2000/svg">',
+    ]
+    # Subtle horizontal gridlines
+    for frac in (0.0, 0.5, 1.0):
+        gy = pad_top + plot_h * (1.0 - frac)
+        parts.append(
+            f'<line x1="{pad_left}" y1="{gy:.1f}" x2="{width - pad_right}" y2="{gy:.1f}" '
+            f'stroke="rgba(148,163,184,0.14)" stroke-width="1" />'
+        )
+
+    for i, s in enumerate(pts):
+        doc_n = int(s.get("fhir_docs") or 0)
+        prev_n = int(s.get("preview_docs") or 0)
+        hub_n = int(s.get("hub_ehr_signal") or 0)
+        tot = doc_n + prev_n + hub_n
+        cx = pad_left + slot_w * i + slot_w / 2.0
+        bx = cx - bar_w / 2.0
+        is_latest = i == n - 1
+
+        # Bottom-to-top stack: Hub/EHR (blue), Portal Preview (amber), Public FHIR Specs (emerald)
+        h_hub = (hub_n / y_max) * plot_h
+        h_prev = (prev_n / y_max) * plot_h
+        h_doc = (doc_n / y_max) * plot_h
+
+        y_base = pad_top + plot_h
+        y_hub = y_base - h_hub
+        y_prev = y_hub - h_prev
+        y_doc = y_prev - h_doc
+
+        # Subtle highlight halo behind latest column (enclosing total label cleanly)
+        if is_latest:
+            halo_top = max(4.0, y_doc - 24.0)
+            parts.append(
+                f'<rect x="{bx - 7:.1f}" y="{halo_top:.1f}" width="{bar_w + 14:.1f}" '
+                f'height="{y_base - halo_top:.1f}" rx="8" fill="rgba(96,165,250,0.08)" '
+                f'stroke="rgba(96,165,250,0.24)" stroke-width="1" />'
+            )
+
+        opacity = "1" if is_latest else "0.78"
+        if h_hub > 0:
+            parts.append(
+                f'<rect x="{bx:.1f}" y="{y_hub:.1f}" width="{bar_w:.1f}" height="{h_hub:.1f}" '
+                f'fill="#60A5FA" fill-opacity="{opacity}" />'
+            )
+        if h_prev > 0:
+            parts.append(
+                f'<rect x="{bx:.1f}" y="{y_prev:.1f}" width="{bar_w:.1f}" height="{h_prev:.1f}" '
+                f'fill="#F59E0B" fill-opacity="{opacity}" />'
+            )
+        if h_doc > 0:
+            parts.append(
+                f'<rect x="{bx:.1f}" y="{y_doc:.1f}" width="{bar_w:.1f}" height="{max(3.0, h_doc):.1f}" '
+                f'rx="2" fill="#10B981" fill-opacity="{opacity}" />'
+            )
+
+        # Total label above bar
+        tot_fill = "#F8FAFC" if is_latest else "#94A3B8"
+        tot_wt = "700" if is_latest else "500"
+        parts.append(
+            f'<text x="{cx:.1f}" y="{y_doc - 7:.1f}" text-anchor="middle" fill="{tot_fill}" '
+            f'font-family="\'JetBrains Mono\', monospace" font-size="12.5" font-weight="{tot_wt}">{tot}</text>'
+        )
+
+        # Short MM-DD date label below baseline
+        run_id = str(s.get("run_id") or "")
+        short_dt = run_id[5:] if len(run_id) >= 10 else run_id
+        dt_fill = "#93C5FD" if is_latest else "#64748B"
+        dt_wt = "600" if is_latest else "400"
+        parts.append(
+            f'<text x="{cx:.1f}" y="{height - 7}" text-anchor="middle" fill="{dt_fill}" '
+            f'font-family="\'JetBrains Mono\', monospace" font-size="11.5" font-weight="{dt_wt}">{short_dt}</text>'
+        )
+
+    parts.append("</svg>")
+    return "\n        ".join(parts)
+
+
+def build_changes_og_card_html(digest: dict) -> str:
+    """Build 1200x630 Open Graph / Twitter social card HTML for /changes/."""
+    pulse = digest.get("pulse") or {}
+    latest = digest.get("latest") or {}
+    series = digest.get("series") or []
+    groups = latest.get("groups") or {}
+
+    latest_run = str(pulse.get("latest_run") or latest.get("to_run") or "")
+    prev_run = str(pulse.get("prev_run") or latest.get("from_run") or "")
+    total_runs = int(digest.get("total_runs") or len(series) or 0)
+
+    deep_n = int(pulse.get("deep_payers") or 0)
+    uni_n = int(pulse.get("regulated_orgs") or 0)
+    hubs_n = int(pulse.get("hubs_tracked") or 0)
+    open_pn = int(pulse.get("open_plannet") or 0)
+    doc_n = int(pulse.get("public_fhir_epa_specs") or 0)
+    prev_n = int(pulse.get("preview_epa") or 0)
+    hub_n = int(pulse.get("hub_ehr_signal") or 0)
+
+    epa_moved = len(groups.get("epa_specs") or [])
+    reach_moved = len(groups.get("reachability") or [])
+    attr_moved = len(groups.get("attribution") or [])
+    posture_changed = int(latest.get("epa_posture_changed_count") or epa_moved)
+
+    epa_pts = [s for s in series if s.get("has_epa")]
+    first_epa_run = str(epa_pts[0].get("run_id") or "") if epa_pts else ""
+    first_epa_total = (
+        int(epa_pts[0].get("fhir_docs") or 0)
+        + int(epa_pts[0].get("preview_docs") or 0)
+        + int(epa_pts[0].get("hub_ehr_signal") or 0)
+        if epa_pts
+        else 0
+    )
+    latest_epa_total = doc_n + prev_n + hub_n
+    signal_delta = latest_epa_total - first_epa_total
+    delta_str = f"+{signal_delta} signals" if signal_delta > 0 else f"{signal_delta} signals"
+    range_short = (
+        f"{first_epa_run[5:]} → {latest_run[5:]}"
+        if len(first_epa_run) >= 10 and len(latest_run) >= 10
+        else f"{total_runs} runs"
+    )
+
+    if posture_changed == 0:
+        headline = "0 new public FHIR ePA specs detected in the latest audit."
+    elif posture_changed == 1:
+        headline = "1 payer changed FHIR ePA posture in the latest audit."
+    else:
+        headline = f"{posture_changed} payers changed FHIR ePA posture in the latest audit."
+
+    chart_svg = _build_changes_signal_chart_svg(series, width=410, height=166)
+    pill_text = (
+        f"{prev_run} → {latest_run} · {total_runs} Runs"
+        if prev_run and latest_run
+        else f"Snapshot {latest_run} · {total_runs} Runs"
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    body {{
+      width: 1200px;
+      height: 630px;
+      background: radial-gradient(circle at 86% 12%, rgba(245, 158, 11, 0.14), transparent 38%),
+                  radial-gradient(circle at 18% 92%, rgba(37, 99, 235, 0.16), transparent 44%),
+                  #091122;
+      color: #F8FAFC;
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      padding: 44px 56px 38px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }}
+    .top {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }}
+    .brand {{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 23px;
+    }}
+    .brand strong {{ font-weight: 700; color: #F8FAFC; }}
+    .brand span {{ font-weight: 400; color: #93C5FD; }}
+    .pill {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #FCD34D;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      background: rgba(251, 191, 36, 0.08);
+      padding: 9px 18px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }}
+    .main {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      margin: 14px 0 8px 0;
+    }}
+    .left {{ flex: 1.15; }}
+    .eyebrow {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #60A5FA;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }}
+    h1 {{
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 46px;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+      margin-bottom: 18px;
+    }}
+    .lead {{
+      font-size: 18.5px;
+      line-height: 1.48;
+      color: #94A3B8;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }}
+    .diff-strip {{
+      display: flex;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }}
+    .diff-chip {{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      color: #CBD5E1;
+    }}
+    .diff-chip strong {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }}
+    .card {{
+      width: 462px;
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 22px 26px 20px 26px;
+    }}
+    .card-head {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }}
+    .card-eyebrow {{
+      color: #60A5FA;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }}
+    .card-delta {{
+      color: #34D399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11.5px;
+    }}
+    .chart-wrap {{
+      display: flex;
+      justify-content: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }}
+    .legend-row {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 13px;
+      color: #CBD5E1;
+    }}
+    .leg-item {{
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }}
+    .leg-item strong {{
+      font-family: "JetBrains Mono", monospace;
+      color: #F8FAFC;
+      font-weight: 600;
+    }}
+    .dot {{ width: 8px; height: 8px; border-radius: 999px; display: inline-block; }}
+    .card-foot {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 13px;
+      font-size: 13px;
+      color: #94A3B8;
+    }}
+    .card-foot strong {{
+      font-family: "JetBrains Mono", monospace;
+      color: #F8FAFC;
+      font-weight: 600;
+    }}
+    .foot {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 15px;
+      color: #94A3B8;
+    }}
+    .foot-url {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      font-weight: 500;
+      color: #93C5FD;
+    }}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      {lantern_logo_svg("#1E3A8A")}
+      <div><strong>Open Lantern</strong> <span>for Payers</span></div>
+    </div>
+    <div class="pill">{pill_text}</div>
+  </div>
+
+  <div class="main">
+    <div class="left">
+      <div class="eyebrow">WEEKLY MANDATE PULSE · CHANGELOG</div>
+      <h1>{headline}</h1>
+      <p class="lead">Longitudinal CMS-0057-F diffs tracking FHIR ePA specs, live endpoints, and hub rosters across {deep_n} major plans and {_fmt_int(uni_n)} regulated parent orgs.</p>
+      <div class="diff-strip">
+        <div class="diff-chip"><span class="dot" style="background:#10B981;"></span><strong>{epa_moved}</strong> ePA spec</div>
+        <div class="diff-chip"><span class="dot" style="background:#60A5FA;"></span><strong>{reach_moved}</strong> endpoint</div>
+        <div class="diff-chip"><span class="dot" style="background:#F59E0B;"></span><strong>{attr_moved}</strong> hub / UM</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-eyebrow">ACTIVE ePA SIGNALS ({range_short})</span>
+        <span class="card-delta">{delta_str}</span>
+      </div>
+      <div class="chart-wrap">
+        {chart_svg}
+      </div>
+      <div class="legend-row">
+        <span class="leg-item"><span class="dot" style="background:#10B981;"></span>Specs <strong>{doc_n}</strong></span>
+        <span class="leg-item"><span class="dot" style="background:#F59E0B;"></span>Preview <strong>{prev_n}</strong></span>
+        <span class="leg-item"><span class="dot" style="background:#60A5FA;"></span>Hub / EHR <strong>{hub_n}</strong></span>
+      </div>
+      <div class="card-foot">
+        <span><strong>{deep_n}</strong> deep audited</span>
+        <span><strong>{open_pn}</strong> open Plan-Net</span>
+        <span><strong>{hubs_n}</strong> hubs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>Inspired by ONC Lantern · Open Data (CC BY 4.0)</div>
+    <div class="foot-url">payerlantern.org/changes/</div>
+  </div>
+</body>
+</html>
+"""
+
+
+def render_assets(
+    carousel_html: str,
+    og_html: str,
+    pdf_path: Path,
+    og_paths: list[Path],
+    changes_og_html: str | None = None,
+    changes_og_path: Path | None = None,
+) -> None:
     from playwright.sync_api import sync_playwright
 
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1745,6 +2151,16 @@ def render_assets(carousel_html: str, og_html: str, pdf_path: Path, og_paths: li
         for out_p in og_paths:
             out_p.write_bytes(png_bytes)
         og_page.close()
+
+        # 3. Render 1200x630 /changes/ Open Graph card PNG
+        if changes_og_html and changes_og_path is not None:
+            changes_og_path.parent.mkdir(parents=True, exist_ok=True)
+            chg_page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=2)
+            chg_page.set_content(changes_og_html, wait_until="networkidle")
+            chg_page.evaluate("() => document.fonts.ready")
+            changes_og_path.write_bytes(chg_page.screenshot(type="png"))
+            chg_page.close()
+
         browser.close()
 
 
@@ -1753,11 +2169,23 @@ def main() -> int:
     carousel_html = build_html(metrics)
     og_html = build_og_card_html(metrics)
     og_paths = [ROOT / "web" / "og-card.png", ROOT / "web" / "og-image.png"]
-    render_assets(carousel_html, og_html, OUTPUT_PDF_PATH, og_paths)
+
+    changes_og_html = None
+    changes_og_path = ROOT / "web" / "changes" / "og-card.png"
+    history_path = ROOT / "web" / "data" / "history.json"
+    if history_path.is_file():
+        digest = (json.loads(history_path.read_text(encoding="utf-8")) or {}).get("changes_digest")
+        if digest:
+            changes_og_html = build_changes_og_card_html(digest)
+
+    render_assets(carousel_html, og_html, OUTPUT_PDF_PATH, og_paths, changes_og_html, changes_og_path)
     size_kb = OUTPUT_PDF_PATH.stat().st_size / 1024.0
     og_kb = og_paths[0].stat().st_size / 1024.0
+    chg_msg = ""
+    if changes_og_html and changes_og_path.is_file():
+        chg_msg = f" & changes/og-card.png ({changes_og_path.stat().st_size / 1024.0:.1f} KB)"
     print(
-        f"Generated {OUTPUT_PDF_PATH.relative_to(ROOT)} ({size_kb:.1f} KB) & og-card.png ({og_kb:.1f} KB) — "
+        f"Generated {OUTPUT_PDF_PATH.relative_to(ROOT)} ({size_kb:.1f} KB) & og-card.png ({og_kb:.1f} KB){chg_msg} — "
         f"{metrics['active_signals']}/{metrics['total_audited']} ePA signals "
         f"({metrics['doc_count']} specs, {metrics['prev_count']} previews, "
         f"{metrics['hub_count']} hub/EHR/EA, {metrics['undisclosed_count']} undisclosed), "
