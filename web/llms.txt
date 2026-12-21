@@ -2,7 +2,7 @@
 
 > Independent CMS-0057-F electronic prior authorization (ePA) readiness telemetry for 116 major US health plans and 387 regulated parent organizations (snapshot 2026-12-21, CC BY 4.0).
 
-As of 2026-12-21, **4 of 116** deep-audited US health plans publish public FHIR ePA specifications, **13** publish preview/coming-soon docs, **27** document delegated specialty UM carve-outs, and **99** remain undisclosed publicly. Every organization is scored on a deterministic 100-point rubric (`45` ePA workflow specs / `25` live EHR & open PA hub execution / `15` live public Plan-Net FHIR baseline / `15` portal quality & scope transparency).
+As of 2026-12-21, **4 of 116** deep-audited US health plans publish public FHIR ePA specifications, **15** publish preview/coming-soon docs, **28** document delegated specialty UM carve-outs, and **97** remain undisclosed publicly. Every organization is scored on a deterministic 100-point rubric (`45` ePA workflow specs / `25` live EHR & open PA hub execution / `15` live public Plan-Net FHIR baseline / `15` portal quality & scope transparency).
 
 ## Datasets & Schemas
 
@@ -24,14 +24,14 @@ As of 2026-12-21, **4 of 116** deep-audited US health plans publish public FHIR 
 - [UnitedHealthcare (Optum)](https://payerlantern.org/payer/uhc-optum/): Score 70/100 (ePA 26/45, Hub/EHR 21/25, Plan-Net 15/15, Portal/Scope 8/15) · tier `fhir_documented`.
 - [Aetna (CVS Health)](https://payerlantern.org/payer/aetna/): Score 55/100 (ePA 19/45, Hub/EHR 21/25, Plan-Net 6/15, Portal/Scope 9/15) · tier `fhir_documented`.
 - [Humana](https://payerlantern.org/payer/humana/): Score 46/100 (ePA 7/45, Hub/EHR 21/25, Plan-Net 10/15, Portal/Scope 8/15) · tier `preview_documented`.
-- [Blue Cross NC](https://payerlantern.org/payer/bcbs-nc/): Score 40/100 (ePA 26/45, Hub/EHR 0/25, Plan-Net 6/15, Portal/Scope 8/15) · tier `fhir_documented`.
+- [Blue Cross NC](https://payerlantern.org/payer/bcbs-nc/): Score 41/100 (ePA 27/45, Hub/EHR 0/25, Plan-Net 6/15, Portal/Scope 8/15) · tier `fhir_documented`.
 - [Premera Blue Cross](https://payerlantern.org/payer/premera-bc/): Score 33/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 6/15) · tier `delegated_only`.
 - [Blue Cross and Blue Shield of Minnesota](https://payerlantern.org/payer/bcbs-mn/): Score 32/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 5/15) · tier `undisclosed`.
 - [Blue Cross and Blue Shield of Alabama](https://payerlantern.org/payer/bcbs-al/): Score 32/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 5/15) · tier `undisclosed`.
 - [Blue Cross and Blue Shield of Kansas City (Blue KC)](https://payerlantern.org/payer/blue-kc/): Score 32/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 5/15) · tier `undisclosed`.
 - [Blue Cross Blue Shield of Michigan](https://payerlantern.org/payer/bcbs-mi/): Score 31/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 4/15) · tier `delegated_only`.
 - [Centene (Ambetter / WellCare / Sunshine)](https://payerlantern.org/payer/centene/): Score 26/100 (ePA 0/45, Hub/EHR 18/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `undisclosed`.
+- [Kaiser Permanente](https://payerlantern.org/payer/kaiser-permanente/): Score 26/100 (ePA 3/45, Hub/EHR 0/25, Plan-Net 15/15, Portal/Scope 8/15) · tier `preview_documented`.
 - [Regence BlueCross BlueShield (Cambia)](https://payerlantern.org/payer/regence/): Score 26/100 (ePA 0/45, Hub/EHR 15/25, Plan-Net 6/15, Portal/Scope 5/15) · tier `undisclosed`.
-- [Kaiser Permanente](https://payerlantern.org/payer/kaiser-permanente/): Score 23/100 (ePA 0/45, Hub/EHR 0/25, Plan-Net 15/15, Portal/Scope 8/15) · tier `undisclosed`.
 - [Horizon Blue Cross Blue Shield of New Jersey](https://payerlantern.org/payer/horizon-bcbsnj/): Score 23/100 (ePA 0/45, Hub/EHR 15/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `delegated_only`.
 - [HCSC (BCBS IL / TX / OK / NM / MT)](https://payerlantern.org/payer/hcsc/): Score 21/100 (ePA 1/45, Hub/EHR 12/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `preview_documented`.

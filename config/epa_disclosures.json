@@ -1,5 +1,5 @@
 {
-  "audit_date_utc": "2026-12-20T00:00:00Z",
+  "audit_date_utc": "2026-12-21T00:00:00Z",
   "methodology_statement": "Public health plan developer portals and provider utilization management pages were audited on Dec 5, 2026 across 6 distinct ePA workflows and 3 scope-depth dimensions (Line of Business, Specialty/CPT procedure list disclosure, and Delegated UM vendor carve-outs). Blanket ePA support is NEVER implied: any workflow, plan line, or procedure list not explicitly published in public documentation is recorded as Undisclosed Publicly.",
   "workflows_catalog": [
     {
@@ -216,7 +216,7 @@
       "disclosure_tier_label": "FHIR ePA Docs Published (CRD Hooks)",
       "workflows": {
         "crd": "documented_ig",
-        "dtr": "undisclosed",
+        "dtr": "coming_soon",
         "pas_submit": "documented_ig",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
@@ -235,7 +235,7 @@
       "specialty_procedure_disclosure": "Undisclosed on FHIR API (Carelon CPT lists separate)",
       "delegated_um_carveouts": "Carelon Medical Benefits Management (rehabilitation PT/OT/ST & specialty imaging/cardiology)",
       "evidence_url": "https://developer.bcbsnc.com/fhir/bcbsnc/product/87",
-      "evidence_notes": "Blue Cross NC Developer Portal publishes Prior Authorization API v1.0.0 with explicit CDS Hooks CRD endpoints (GET /cds-services, POST /cds-services/order-select, POST /cds-services/order-sign) using SMART Backend Services JWT auth (100 calls/hr). Public catalog does not enumerate DTR/PAS update depth, in-scope plans, or whether Carelon-delegated CPTs route through FHIR.",
+      "evidence_notes": "Blue Cross NC Developer Portal publishes Prior Authorization API v1.0.0 with explicit CDS Hooks CRD endpoints (GET /cds-services, POST /cds-services/order-select, POST /cds-services/order-sign) using SMART Backend Services JWT auth (100 calls/hr). Public catalog does not enumerate DTR/PAS update depth, in-scope plans, or whether Carelon-delegated CPTs route through FHIR. Dec 21, 2026 update: official provider news bulletin (https://www.bcbsnc.com/providers/provider-news/2026/new-interoperability-and-prior-authorization-apis, SHA-256 d8c49c5c048c) and developer portal listing (https://developer.bcbsnc.com/fhir/bcbsnc/product/18/api/9, SHA-256 1810ccd8c0e1) announce Da Vinci DTR alongside CRD and PAS; scored as coming_soon pending full public DTR IG endpoint verification.",
       "is_top_payer": true,
       "top_rank": 11,
       "footprint_label": "North Carolina (NC)",
@@ -734,12 +734,12 @@
       ]
     },
     "kaiser-permanente": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly (Integrated)",
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon (CMS-0057-F Catalog Listing)",
       "workflows": {
-        "crd": "undisclosed",
-        "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
+        "crd": "coming_soon",
+        "dtr": "coming_soon",
+        "pas_submit": "coming_soon",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
@@ -757,7 +757,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly (Internal KP HealthConnect + external referral portals)",
       "delegated_um_carveouts": "Integrated delivery model handles most internal referrals natively; external/contracted specialty PA rules vary by region",
       "evidence_url": "https://developer.kp.org/",
-      "evidence_notes": "Kaiser Permanente runs an open Plan-Net endpoint, but CMS-0057-F external provider CRD/DTR/PAS endpoint depth, regional plan scope, and procedure lists are not publicly disclosed.",
+      "evidence_notes": "Kaiser Permanente runs an open Plan-Net endpoint. Dec 21, 2026 update: https://developer.kp.org/ (SHA-256 852bd5f707a2) lists a CMS-0057-F Prior Authorization API described as automating requirement checks (CRD), clinical documentation gathering (DTR), and electronic submission (PAS); public endpoint specs, regional plan scope, and procedure lists remain undisclosed.",
       "is_top_payer": true,
       "top_rank": 8,
       "footprint_label": "8 States + DC (CA, CO, GA, HI, MD, OR, VA, WA, DC)",
@@ -2534,8 +2534,8 @@
       ]
     },
     "gold-coast-health-plan": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
+      "disclosure_tier": "delegated_only",
+      "disclosure_tier_label": "No Public FHIR ePA Docs · Carelon BH",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
@@ -2553,9 +2553,9 @@
       ],
       "lob_scope_disclosure": "Undisclosed Publicly",
       "specialty_procedure_disclosure": "Undisclosed Publicly",
-      "delegated_um_carveouts": "Undisclosed in public FHIR docs",
+      "delegated_um_carveouts": "Carelon Behavioral Health (Mental Health / Behavioral Health UM)",
       "evidence_url": "https://www.goldcoasthealthplan.org/",
-      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Reviewed Dec 20, 2026 and dismissed as false positive: Carelon BH mention is on a bare homepage; not an ePA disclosure.",
+      "evidence_notes": "Public developer / interoperability page audited; no public CMS-0057-F CRD/DTR/PAS endpoint specification or machine-readable procedure list disclosed publicly. Dec 21, 2026 update: https://www.goldcoasthealthplan.org/ (SHA-256 d90b207088cd) confirms Carelon Behavioral Health as delegated partner for mental/behavioral health services. Scoped review_dismissed retained for bare homepage ePA false-positive check.",
       "states": [
         "CA"
       ],
@@ -2565,15 +2565,19 @@
         "GCHP"
       ],
       "review_dismissed": {
-        "reason": "Carelon BH mention is on a bare homepage; not an ePA disclosure.",
-        "reviewed_utc": "2026-12-20T00:00:00Z",
+        "reason": "Carelon BH mention is on a bare homepage; delegated UM carveout recorded under delegated_only, not a FHIR ePA disclosure.",
+        "reviewed_utc": "2026-12-21T00:00:00Z",
         "dismissed_urls": [
           "https://www.goldcoasthealthplan.org/"
         ],
         "dismissed_markers": [
-          "delegated_um"
+          "delegated_um",
+          "hub:carelon"
         ]
-      }
+      },
+      "delegated_um_short": [
+        "Carelon BH"
+      ]
     },
     "sfhp": {
       "disclosure_tier": "undisclosed",
@@ -4342,12 +4346,12 @@
       ]
     },
     "university-of-utah-health-plans": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
+      "disclosure_tier": "preview_documented",
+      "disclosure_tier_label": "FHIR ePA Preview / Coming Soon (CMS-0057-F PAS Registration)",
       "workflows": {
         "crd": "undisclosed",
         "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
+        "pas_submit": "coming_soon",
         "pas_updates_push": "undisclosed",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
@@ -4365,7 +4369,7 @@
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "HealthTrio / UHealth provider portal UM for Healthy U Medicaid, Utah FFE QHP, and MA lines",
       "evidence_url": "https://uhealthplan.utah.edu/interoperability/developers",
-      "evidence_notes": "Publishes Epic on FHIR Patient Access and Plan-Net Provider Directory API (hearth.med.utah.edu:8446/uuhp); no public FHIR CRD/DTR/PAS specifications published.",
+      "evidence_notes": "Publishes Epic on FHIR Patient Access and Plan-Net Provider Directory API (hearth.med.utah.edu:8446/uuhp). Dec 21, 2026 update: https://uhealthplan.utah.edu/interoperability/developers (SHA-256 5a88b707c155) publishes a CMS-0057-F API Registration intake form soliciting connectivity testing for Prior Authorization (PAS), Payer-to-Payer, and Provider Access; no public CRD/DTR/PAS IG specifications posted yet.",
       "is_top_payer": false,
       "top_rank": null,
       "footprint_label": "Utah (UT)",
