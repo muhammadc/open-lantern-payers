@@ -1,0 +1,47 @@
+{
+  "description": "Dated registry & methodology changelog rendered in the 'Registry & Methodology Changelog' section of /changes/ and as Atom entries in /feed.xml. Platform/methodology updates are kept separate from payer telemetry movement so rubric or tooling changes never masquerade as payer progress.",
+  "entries": [
+    {
+      "date": "2026-12-21",
+      "id": "scoped-review-dismissals-changes-feed",
+      "title": "Changes log, Atom feed & scoped false-positive dismissals",
+      "summary": "Launched /changes/ with field-level weekly diffs (CRD, DTR, PAS Submit, PAS Subscription, portal & FHIR base URLs, delegated UM / hub routing) and /feed.xml. Historical runs are rescored under the v2 rubric so formula shifts never appear as payer movement, and transient single-run timeouts are suppressed. Reviewed false-positive dismissals are now scoped to the exact reviewed URLs and markers, so any new spec URL or FHIR workflow marker re-enters the triage queue.",
+      "commit": null
+    },
+    {
+      "date": "2026-12-20",
+      "id": "affiliated-surfaces-pdf-triage",
+      "title": "Affiliated surfaces map & PDF marker triage queue",
+      "summary": "Added an affiliated-domain surfaces map, ETag + SHA-256 cached PDF marker extraction (Da Vinci CRD / DTR / PAS, $submit, $inquire, CapabilityStatement, SMART configuration), and a persistent disclosures review queue that flags uncovered or partially covered candidates against curated ePA disclosures.",
+      "commit": "379ac80"
+    },
+    {
+      "date": "2026-12-19",
+      "id": "v2-scorecard-45-25-15-15",
+      "title": "v2 scorecard rebalance (45 / 25 / 15 / 15)",
+      "summary": "Rebalanced the 100-point Open Lantern Readiness Score: 45 ePA workflow specs (CRD / DTR / PAS), 25 live EHR & open PA hubs, 15 Plan-Net FHIR baseline, 15 portal quality & scope. Zero-signal bare homepages score 0. Historical runs on /changes/ are rescored under v2 so the rebalance does not show up as payer movement.",
+      "commit": "f1b99ee"
+    },
+    {
+      "date": "2026-12-19",
+      "id": "llms-txt-remote-mcp",
+      "title": "llms.txt & remote MCP server",
+      "summary": "Published llms.txt / llms-full.txt for AI crawlers and a remote Model Context Protocol server at payerlantern.org/mcp exposing payer lookups and rubric metadata.",
+      "commit": "f1b99ee"
+    },
+    {
+      "date": "2026-12-17",
+      "id": "static-payer-dossiers",
+      "title": "Static /payer/<slug>/ dossiers",
+      "summary": "Every deep-audited payer and registry organization now has a prerendered, crawlable /payer/<slug>/ dossier with per-payer Open Graph cards and sitemap entries.",
+      "commit": "176f9a3"
+    },
+    {
+      "date": "2026-12-16",
+      "id": "cms-npd-ndh-cross-reference",
+      "title": "CMS preview NPD / NDH bulk cross-reference",
+      "summary": "Cross-referenced the CMS preview National Provider Directory (NPD / NDH) bulk export against all 430 regulated parent organizations as a reference-only signal (not scored).",
+      "commit": "fbab021"
+    }
+  ]
+}

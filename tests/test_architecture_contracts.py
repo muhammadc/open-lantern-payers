@@ -358,14 +358,76 @@ def test_disclosures_review_queue_contract(tmp_path: Path) -> None:
     # Aetna Previous_Releases.pdf is already curated in config/epa_disclosures.json
     assert "aetna" in by_pid
     assert by_pid["aetna"]["already_covered_in_epa_disclosures"] is True
-    # Reviewed false positives are recorded via review_dismissed and must not re-alert
-    for pid in ("wellsense-health-plan", "gold-coast-health-plan"):
-        if pid in by_pid:
-            assert by_pid[pid]["already_covered_in_epa_disclosures"] is True
-            assert by_pid[pid]["coverage_status"] == "dismissed_false_positive"
+    # Reviewed false positives are recorded via scoped review_dismissed and must not re-alert
+    for cand in q["candidates"]:
+        if cand["payer_id"] in ("wellsense-health-plan", "gold-coast-health-plan", "centene"):
+            assert cand["already_covered_in_epa_disclosures"] is True
+            assert cand["coverage_status"] == "dismissed_false_positive"
+    # The currently reviewed false-positive URLs keep the triage queue clean
+    assert q["summary"]["needs_review_count"] == 0
 
     if REVIEW_QUEUE_PATH.exists():
         disk_q = json.loads(REVIEW_QUEUE_PATH.read_text(encoding="utf-8"))
         assert disk_q["schema_version"] == 1
         assert "candidates" in disk_q and "summary" in disk_q
+
+
+def test_review_dismissed_is_scoped_to_urls_and_markers() -> None:
+    from pipeline.audit_payer_portals import _evaluate_epa_coverage
+
+    epa_doc = json.loads((CONFIG_DIR / "epa_disclosures.json").read_text(encoding="utf-8"))
+    for pid in ("centene", "wellsense-health-plan", "gold-coast-health-plan"):
+        rd = epa_doc["payers"][pid]["review_dismissed"]
+        assert rd.get("reason")
+        assert rd.get("dismissed_urls"), f"{pid} review_dismissed must be scoped via dismissed_urls"
+        assert "dismissed_markers" in rd, f"{pid} review_dismissed must pin dismissed_markers"
+
+    centene = epa_doc["payers"]["centene"]
+    common = {"named_hubs": [], "epa_entry": centene, "known_payer_hosts": {"centene.com", "www.centene.com"}}
+
+    # 1. Exact reviewed URL + reviewed marker set -> stays dismissed (scheme/www/slash-insensitive)
+    status, covered, _ = _evaluate_epa_coverage(
+        candidate_url="http://centene.com/developer-fhir-apis.html/",
+        workflows_detected=["athenaone_fhir_pa"],
+        tech_markers=[],
+        matched_categories=[],
+        **common,
+    )
+    assert (status, covered) == ("dismissed_false_positive", True)
+
+    # 2. Brand-new spec URL / PDF on the same payer -> must surface for review
+    status, covered, reason = _evaluate_epa_coverage(
+        candidate_url="https://www.centene.com/content/dam/centene/pa-api/davinci-pas-spec.pdf",
+        workflows_detected=["pas_submit"],
+        tech_markers=["davinci-pas"],
+        matched_categories=[],
+        **common,
+    )
+    assert covered is False
+    assert status == "uncovered_candidate"
+
+    # 3. Same dismissed URL but a newly detected FHIR workflow marker -> must surface for review
+    status, covered, _ = _evaluate_epa_coverage(
+        candidate_url="https://www.centene.com/developer-fhir-apis.html",
+        workflows_detected=["athenaone_fhir_pa", "crd"],
+        tech_markers=["davinci-crd"],
+        matched_categories=[],
+        **common,
+    )
+    assert covered is False
+    assert status in ("uncovered_candidate", "partial_gap")
+
+    # 4. Legacy unscoped dismissal (no dismissed_urls) never mutes candidates
+    legacy = {k: v for k, v in centene.items() if k != "review_dismissed"}
+    legacy["review_dismissed"] = {"reason": "legacy", "reviewed_utc": "2026-12-20T00:00:00Z"}
+    status, covered, _ = _evaluate_epa_coverage(
+        candidate_url="https://www.centene.com/developer-fhir-apis.html",
+        workflows_detected=["athenaone_fhir_pa"],
+        tech_markers=[],
+        named_hubs=[],
+        matched_categories=[],
+        epa_entry=legacy,
+        known_payer_hosts=set(),
+    )
+    assert covered is False
 

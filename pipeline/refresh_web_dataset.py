@@ -848,6 +848,13 @@ def refresh_web_dataset() -> dict[str, Any]:
         notes="Compact static web explorer dataset (with live hubs & CMS-0057-F payer universe)",
     )
     write_ai_discovery_artifacts(ds)
+
+    # Static /changes/ page + Atom feed (gated on CHANGES_MIN_SNAPSHOT_DATE / FORCE_CHANGES=1)
+    from pipeline.build_changes_page import DEFAULT_BASE_URL, emit_changes_artifacts, write_root_sitemap
+
+    web_dir = WEB_DATA_DIR.parent
+    changes_on = emit_changes_artifacts(web_dir, DEFAULT_BASE_URL)
+    write_root_sitemap(web_dir, DEFAULT_BASE_URL, live_snap_utc[:10], changes_on)
     print(
         f"[refresh] Updated {ds_path} ({ds_path.stat().st_size / 1024:.1f} KB) · "
         f"{len(ds['payers'])} deep audited · {len(ds.get('payer_universe', []))} universe orgs · "

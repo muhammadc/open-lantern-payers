@@ -59,7 +59,9 @@ def run_ui_verification() -> None:
             page.wait_for_selector("#top-payers-tbody tr.clickable")
 
             # Assert 3-tab sticky header, Lantern SVG mark, ONC Lantern links, light default #FAFAFA
-            assert page.locator(".nav-tab").count() == 3, "Expected simplified 3-tab navigation"
+            assert page.locator(".nav-tab[data-view]").count() == 3, "Expected simplified 3-tab navigation"
+            # Static /changes/ link is present in the nav but hidden unless the build gate is open
+            assert page.locator("a#tab-changes.nav-tab").count() == 1, "Expected gated Changes nav link"
             assert page.locator(".brand-lantern svg").count() == 1, "Expected Open Lantern SVG mark"
             assert page.locator("a[href*='lantern.healthit.gov']").count() >= 2, "Expected ONC Lantern attribution links"
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "light"

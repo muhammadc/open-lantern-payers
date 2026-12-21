@@ -2009,6 +2009,66 @@ def _classify_signal_strength(
     return "delegation_or_hub_mention"
 
 
+def _canonical_review_url(raw_url: str) -> str:
+    """Normalize a URL for review_dismissed matching (scheme/www/fragment/trailing-slash insensitive)."""
+    clean = urldefrag((raw_url or "").strip())[0]
+    if not clean:
+        return ""
+    parsed = urlparse(clean if "://" in clean else f"https://{clean}")
+    host = (parsed.hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    path = (parsed.path or "").rstrip("/")
+    query = f"?{parsed.query}" if parsed.query else ""
+    return f"{host}{path}{query}"
+
+
+def candidate_marker_set(
+    workflows_detected: list[str],
+    tech_markers: list[str],
+    named_hubs: list[str],
+    matched_categories: list[str],
+) -> set[str]:
+    """Return the full marker fingerprint of a review candidate (workflows, FHIR markers, hubs, categories)."""
+    return (
+        {str(w) for w in workflows_detected or [] if w}
+        | {str(m) for m in tech_markers or [] if m}
+        | {f"hub:{h}" for h in named_hubs or [] if h}
+        | {str(c) for c in matched_categories or [] if c}
+    )
+
+
+def match_review_dismissal(
+    epa_entry: dict[str, Any],
+    candidate_url: str,
+    markers: set[str],
+) -> tuple[bool, str]:
+    """Return (is_dismissed, note) for a candidate against a scoped `review_dismissed` record.
+
+    A dismissal only mutes the exact reviewed false positive: the candidate URL must be listed in
+    `dismissed_urls` AND every detected marker must already be in `dismissed_markers` (when that list
+    is present). Any brand-new candidate URL, or a newly detected FHIR workflow / technical marker on a
+    previously dismissed URL, falls through to normal coverage evaluation so it re-surfaces for review.
+    Legacy unscoped records (no `dismissed_urls`) never mute anything.
+    """
+    dismissed = epa_entry.get("review_dismissed")
+    if not (isinstance(dismissed, dict) and dismissed.get("reason")):
+        return False, ""
+    urls = {_canonical_review_url(str(u)) for u in (dismissed.get("dismissed_urls") or []) if u}
+    urls.discard("")
+    if not urls:
+        return False, "review_dismissed has no dismissed_urls scope; candidate requires review."
+    cand_key = _canonical_review_url(candidate_url)
+    if cand_key not in urls:
+        return False, f"New candidate URL outside review_dismissed scope ({candidate_url})."
+    if "dismissed_markers" in dismissed:
+        allowed = {str(m) for m in (dismissed.get("dismissed_markers") or [])}
+        new_markers = sorted(markers - allowed)
+        if new_markers:
+            return False, f"Newly detected marker(s) {new_markers} on previously dismissed URL ({candidate_url})."
+    return True, f"Reviewed {dismissed.get('reviewed_utc', '')} and dismissed: {dismissed['reason']}"
+
+
 def _evaluate_epa_coverage(
     *,
     candidate_url: str,
@@ -2023,13 +2083,10 @@ def _evaluate_epa_coverage(
 
     Returns (coverage_status, already_covered_bool, review_reason).
     """
-    dismissed = epa_entry.get("review_dismissed")
-    if isinstance(dismissed, dict) and dismissed.get("reason"):
-        return (
-            "dismissed_false_positive",
-            True,
-            f"Reviewed {dismissed.get('reviewed_utc', '')} and dismissed: {dismissed['reason']}",
-        )
+    markers = candidate_marker_set(workflows_detected, tech_markers, named_hubs, matched_categories)
+    is_dismissed, dismissal_note = match_review_dismissal(epa_entry, candidate_url, markers)
+    if is_dismissed:
+        return ("dismissed_false_positive", True, dismissal_note)
     tier = str(epa_entry.get("disclosure_tier") or "undisclosed")
     ev_url = urldefrag(str(epa_entry.get("evidence_url") or "").strip())[0].rstrip("/")
     sec_dom = str(epa_entry.get("secondary_spec_domain") or "").strip()

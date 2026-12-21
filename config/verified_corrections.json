@@ -1,0 +1,12 @@
+{
+  "description": "Append-only log of maintainer-verified 'Correct the Record' submissions (in-app ?correct=1 modal or .github/ISSUE_TEMPLATE/correct-the-record.yml). Only entries that were independently verified against a primary source are recorded here; each one surfaces under 'Hub / Delegated UM Attribution & Verified Corrections' on /changes/ for the weekly run window that contains verified_utc.",
+  "entry_schema": {
+    "verified_utc": "ISO-8601 UTC timestamp when the correction was verified and applied",
+    "payer_id": "Deep-audited payer_id or registry org id (matches /payer/<slug>/)",
+    "correction_type": "One of config/domain_schema.json correction_types",
+    "summary": "One-line plain-language description of what changed",
+    "source_url": "Primary-source verification URL",
+    "issue_url": "Optional GitHub issue / PR reference"
+  },
+  "corrections": []
+}

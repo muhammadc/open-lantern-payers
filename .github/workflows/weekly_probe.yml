@@ -54,22 +54,41 @@ jobs:
         run: |
           PYTHONPATH=. python -m pipeline.audit_payer_portals --build-review-queue --emit-github-notices
 
-      - name: Safely refresh web dataset & longitudinal change history
+      - name: Safely refresh web dataset, longitudinal change history & gated /changes/ + feed.xml
         run: |
           PYTHONPATH=. python -m pipeline.refresh_web_dataset
 
       - name: Verify data contracts before committing
         run: |
-          pytest -v tests/test_architecture_contracts.py tests/test_hub_and_universe.py tests/test_change_history.py
+          pytest -v tests/test_architecture_contracts.py tests/test_hub_and_universe.py tests/test_change_history.py tests/test_changes_page.py
 
       - name: Commit updated telemetry snapshot
+        id: commit
         run: |
           git config user.name "open-lantern-bot"
           git config user.email "open-lantern-bot@users.noreply.github.com"
           git add data/raw/plannet data/raw/hubs data/raw/universe_probes data/raw/portals data/registry data/audits/portal_hash_cache.json data/audits/portal_audit_report.json data/audits/portal_audit_report.json.meta.json data/disclosures_review_queue.json data/history/probe_timeseries.jsonl data/history/run_snapshots.jsonl web/data/dataset.json web/data/dataset.json.meta.json web/data/history.json web/data/history.json.meta.json web/data/exports web/data/dataset.schema.json web/llms.txt web/llms-full.txt
+          # Gated /changes/ artifacts: emitted only once the snapshot date >= CHANGES_MIN_SNAPSHOT_DATE
+          # (pipeline/build_changes_page.py). -A also stages removals if the gate ever closes.
+          git add -A -- web/index.html web/sitemap.xml web/feed.xml web/changes
           if ! git diff --cached --quiet; then
             git commit -m "chore(telemetry): weekly Plan-Net & hub conformance snapshot $(date -u +%Y-%m-%d)"
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No telemetry changes to commit."
+          fi
+
+      # GitHub Pages redeploys via deploy_pages.yml (workflow_run) and Cloudflare Pages via its Git
+      # integration (build runs pipeline.build_payer_pages). This optional hook forces a Cloudflare
+      # Pages rebuild in case bot pushes are skipped there; it is a no-op when the secret is unset.
+      - name: Trigger Cloudflare Pages deploy hook (optional)
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          CF_PAGES_DEPLOY_HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$CF_PAGES_DEPLOY_HOOK" ]; then
+            curl -fsS -X POST "$CF_PAGES_DEPLOY_HOOK" > /dev/null && echo "Cloudflare Pages deploy hook triggered."
+          else
+            echo "CF_PAGES_DEPLOY_HOOK not set; skipping."
           fi

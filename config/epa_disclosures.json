@@ -666,7 +666,15 @@
       "spec_caveat_notes": "Marketplace portal (developermarketplace.centene.com) is a client-rendered SPA; Centene public FHIR API connections page (centene.com/developer-fhir-apis.html) confirms athenaOne is connected in production to the FHIR Prior Authorization API.",
       "review_dismissed": {
         "reason": "athenaOne FHIR Prior Authorization API signal is already scored in the hub/EHR score (s_hub); kept undisclosed here to avoid double-counting.",
-        "reviewed_utc": "2026-12-20T00:00:00Z"
+        "reviewed_utc": "2026-12-20T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.centene.com/developer-fhir-apis.html",
+          "https://partners.centene.com/"
+        ],
+        "dismissed_markers": [
+          "athenaone_fhir_pa",
+          "secondary_spec_verified"
+        ]
       }
     },
     "molina": {
@@ -2558,7 +2566,13 @@
       ],
       "review_dismissed": {
         "reason": "Carelon BH mention is on a bare homepage; not an ePA disclosure.",
-        "reviewed_utc": "2026-12-20T00:00:00Z"
+        "reviewed_utc": "2026-12-20T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.goldcoasthealthplan.org/"
+        ],
+        "dismissed_markers": [
+          "delegated_um"
+        ]
       }
     },
     "sfhp": {
@@ -2764,7 +2778,13 @@
       ],
       "review_dismissed": {
         "reason": "CMS-0057-F mention on the interoperability page is PA metrics reporting only; no FHIR ePA disclosure.",
-        "reviewed_utc": "2026-12-20T00:00:00Z"
+        "reviewed_utc": "2026-12-20T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.wellsense.org/about-us/interoperability"
+        ],
+        "dismissed_markers": [
+          "cms_0057"
+        ]
       }
     },
     "mcs-puerto-rico": {

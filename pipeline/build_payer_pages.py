@@ -28,6 +28,7 @@ from urllib.parse import urlparse
 
 from PIL import Image, ImageDraw, ImageFont
 
+from pipeline.build_changes_page import emit_changes_artifacts
 from pipeline.domain import (
     DEFAULT_BASE_URL,
     disclosure_badge_spec,
@@ -873,6 +874,8 @@ def build_payer_html(template_html: str, record: dict[str, Any]) -> str:
     doc = re.sub(r'href="(favicon\.(?:ico|svg)[^"]*)"', r'href="../../\1"', doc)
     doc = re.sub(r'href="(styles\.css[^"]*)"', r'href="../../\1"', doc)
     doc = re.sub(r'src="(app\.js[^"]*)"', r'src="../../\1"', doc)
+    doc = doc.replace('href="changes/"', 'href="../../changes/"')
+    doc = doc.replace('href="feed.xml"', 'href="../../feed.xml"')
     return doc
 
 
@@ -916,7 +919,13 @@ def rewrite_root_files_for_base_url(output_dir: Path, base_url: str) -> None:
         robots.write_text(txt, encoding="utf-8")
 
 
-def write_sitemap(output_dir: Path, base_url: str, slugs: list[tuple[str, str]], snapshot_date: str) -> None:
+def write_sitemap(
+    output_dir: Path,
+    base_url: str,
+    slugs: list[tuple[str, str]],
+    snapshot_date: str,
+    include_changes: bool = False,
+) -> None:
     base_clean = normalize_base_url(base_url)
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -928,6 +937,17 @@ def write_sitemap(output_dir: Path, base_url: str, slugs: list[tuple[str, str]],
         "    <priority>1.0</priority>",
         "  </url>",
     ]
+    if include_changes:
+        lines.extend(
+            [
+                "  <url>",
+                f"    <loc>{html.escape(base_clean)}/changes/</loc>",
+                f"    <lastmod>{snapshot_date}</lastmod>",
+                "    <changefreq>weekly</changefreq>",
+                "    <priority>0.7</priority>",
+                "  </url>",
+            ]
+        )
     for slug, kind in slugs:
         prio = "0.8" if kind == "deep" else "0.6"
         lines.extend(
@@ -971,6 +991,10 @@ def build_all(
 
     if rewrite_root_urls:
         rewrite_root_files_for_base_url(output_dir, base_url)
+
+    # Gated static /changes/ page + Atom feed (re-evaluated at deploy time so a forced local
+    # preview can never leak to production before CHANGES_MIN_SNAPSHOT_DATE).
+    changes_on = emit_changes_artifacts(output_dir, base_url)
 
     dataset_path = output_dir / "data" / "dataset.json"
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
@@ -1042,7 +1066,7 @@ def build_all(
         alias_dir.mkdir(parents=True, exist_ok=True)
         (alias_dir / "index.html").write_text(build_payer_html(template_html, canonical_rec), encoding="utf-8")
 
-    write_sitemap(output_dir, base_url, sitemap_entries, snapshot_date)
+    write_sitemap(output_dir, base_url, sitemap_entries, snapshot_date, include_changes=changes_on)
     elapsed = time.monotonic() - t0
     return {
         "base_url": normalize_base_url(base_url),
@@ -1053,6 +1077,7 @@ def build_all(
         "total_html_pages": len(records) + len(alias_pairs),
         "og_images_generated": img_count,
         "snapshot_date": snapshot_date,
+        "changes_page": changes_on,
         "elapsed_sec": round(elapsed, 2),
     }
 

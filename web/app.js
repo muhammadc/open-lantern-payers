@@ -85,6 +85,13 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
+  // Static /changes/ nav link (emitted hidden until the build gate opens): resolve against the
+  // site root so SPA pushState navigation to /payer/<slug>/ never breaks the relative href.
+  const changesNavLink = document.getElementById("tab-changes");
+  if (changesNavLink) {
+    changesNavLink.setAttribute("href", siteAssetUrl("changes/"));
+  }
+
   function esc(val) {
     return String(val == null ? "" : val)
       .replace(/&/g, "&amp;")
@@ -306,7 +313,7 @@
 
     state.activeView = target;
 
-    $$(".nav-tab").forEach((btn) => {
+    $$(".nav-tab[data-view]").forEach((btn) => {
       const isMatch = btn.dataset.view === target;
       btn.classList.toggle("active", isMatch);
       btn.setAttribute("aria-selected", String(isMatch));
@@ -1962,7 +1969,7 @@
     }
 
     const highlightView = (state.dossierReturn && state.dossierReturn.view) || "payers";
-    $$(".nav-tab").forEach((btn) => {
+    $$(".nav-tab[data-view]").forEach((btn) => {
       const isMatch = btn.dataset.view === highlightView;
       btn.classList.toggle("active", isMatch);
       btn.setAttribute("aria-selected", String(isMatch));
@@ -2985,7 +2992,7 @@
       if (uniPanel) uniPanel.hidden = ret.payersScope !== "universe";
     }
 
-    $$(".nav-tab").forEach((btn) => {
+    $$(".nav-tab[data-view]").forEach((btn) => {
       const isMatch = btn.dataset.view === targetView;
       btn.classList.toggle("active", isMatch);
       btn.setAttribute("aria-selected", String(isMatch));
@@ -5086,7 +5093,7 @@
 
   /* Event Bindings */
   function bindEvents() {
-    $$(".nav-tab").forEach((btn) => {
+    $$(".nav-tab[data-view]").forEach((btn) => {
       btn.addEventListener("click", () => {
         switchView(btn.dataset.view);
         window.scrollTo({ top: 0, behavior: "smooth" });
