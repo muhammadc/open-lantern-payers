@@ -459,6 +459,23 @@
         note: `Live scraped from OnyxOS / Safhir public Data Providers roster (${liveOx.raw_payer_name}, status: active): Electronic Prior Authorization (ePA) enabled via OAuth 2.0 / JWKS registration.`,
       };
     }
+    const payer = ((state.data && state.data.payers) || []).find((x) => x.payer_id === payerId);
+    if (payer && payer.live_ehr_signal) {
+      return {
+        channel: "live_ehr",
+        shortLabel: String(payer.live_ehr_signal),
+        partner: String(payer.live_ehr_signal),
+        note: `Verified live EHR ePA rollout signal from dataset: ${payer.live_ehr_signal}.`,
+      };
+    }
+    if (payer && payer.cms_early_adopter) {
+      return {
+        channel: "cms_early_adopter",
+        shortLabel: "CMS Early Adopter",
+        partner: "CMS Early Adopter",
+        note: "Listed in CMS Interoperability / Prior Authorization Early Adopter cohort.",
+      };
+    }
     return null;
   }
 
@@ -479,8 +496,13 @@
     const cfg = state.config || {};
     const hubCount = getHubAnnouncedPayers().length;
     const uniSum = (state.data.universe_summary && state.data.universe_summary.summary) || {};
-    const universeTotal = uniSum.total_parent_orgs || (state.data.payer_universe || []).length || 430;
-    const deepSharePct = uniSum.deep_audited_enrollment_share_pct != null ? uniSum.deep_audited_enrollment_share_pct : 68.7;
+    const universeTotal = uniSum.total_parent_orgs || (state.data.payer_universe || []).length || 387;
+    const deepSharePct = uniSum.deep_audited_enrollment_share_pct != null ? uniSum.deep_audited_enrollment_share_pct : 92.4;
+    const deepEnrollment =
+      uniSum.deep_audited_enrollment != null
+        ? Number(uniSum.deep_audited_enrollment)
+        : ((state.data.payers || []).reduce((acc, p) => acc + (Number(p.regulated_enrollment) || 0), 0));
+    const deepLivesM = (deepEnrollment / 1e6).toFixed(1);
 
     const vars = {
       fhirDocs: sum.fhir_docs_published,
@@ -488,6 +510,7 @@
       totalPayers: h.total_payers_audited,
       universeTotal: fmtInt(universeTotal),
       deepSharePct,
+      deepLivesM,
       cptCount: sum.machine_readable_cpt_disclosed,
       openApi: h.open_data_payers,
     };
@@ -543,7 +566,7 @@
       const prevCount = sum.preview_coming_soon || 0;
       const activeSignalCount = docCount + prevCount + hubCount;
       const undisclosedCount = Math.max(0, tot - activeSignalCount);
-      const aliasTotal = uniSum.total_plan_aliases || 1672;
+      const aliasTotal = uniSum.total_plan_aliases || 1568;
       const R = 64;
       const C = 2 * Math.PI * R;
       const segDoc = (docCount / tot) * C;

@@ -59,7 +59,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=40" />
+  <link rel="stylesheet" href="styles.css?v=41" />
   <script>
     (function () {
       var saved = null;
@@ -139,13 +139,13 @@
               <p class="hero-attribution">
                 Inspired by <a href="https://lantern.healthit.gov/" target="_blank" rel="noopener">ONC Lantern &nearr;</a> &middot; Open FHIR telemetry for US health plans
               </p>
-              <h1 id="hero-heading">4 of 116 US health plans publish public FHIR ePA specs; dozens more rely on hubs or direct EHR rollouts.</h1>
+              <h1 id="hero-heading">Only 4 of 116 US health plans publish open FHIR ePA specs. Everyone else routes through hubs, closed EHR pilots, or nowhere at all.</h1>
               <p class="hero-lead" id="hero-lead">
-                Weekly ePA readiness audits for <strong id="hero-payer-count">116</strong> major US health plans (92.3% of regulated MA and Medicaid MCO lives), plus a searchable directory of 430 regulated parent organizations to check local payer status.
+                Weekly primary-source CMS-0057-F audits (effective Jan 1, 2027) tracking live FHIR endpoints, Availity and OnyxOS hub routing, and EviCore/Carelon carve-outs across <strong id="hero-payer-count">116</strong> major health plans (<span id="hero-lives-count">103.2M</span> regulated lives) and <span id="hero-universe-count">387</span> regulated parent organizations.
               </p>
               <div class="hero-actions">
                 <a href="#find-my-payer" class="btn btn-primary" id="btn-jump-find-payer">Find your payer</a>
-                <button type="button" class="btn btn-outline" id="btn-view-all-epa">Explore all 116 payers &rarr;</button>
+                <button type="button" class="btn btn-outline" id="btn-view-all-epa">Explore 116 audited &amp; 387 US payers &rarr;</button>
               </div>
             </div>
             <div class="hero-visual" id="hero-beacon-visual" aria-label="Live CMS-0057-F readiness telemetry visual"></div>
@@ -713,6 +713,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=52" defer></script>
+  <script src="app.js?v=53" defer></script>
 </body>
 </html>

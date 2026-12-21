@@ -83,6 +83,10 @@ def run_ui_verification() -> None:
                     ox = next((h for h in hubs if h.get("hub_id") == "onyx-safhir"), None)
                     if (av and av.get("prior_auth")) or (ox and ox.get("prior_auth")):
                         sig = {"channel": "intermediary_hub"}
+                    elif payer.get("live_ehr_signal"):
+                        sig = {"channel": "live_ehr"}
+                    elif payer.get("cms_early_adopter"):
+                        sig = {"channel": "cms_early_adopter"}
                 if tier not in ("fhir_documented", "preview_documented") and sig and sig.get("channel") != "payer_bulletin":
                     expected_hub_count += 1
             expected_total = ds_json["headline"]["total_payers_audited"]
@@ -404,11 +408,12 @@ def run_ui_verification() -> None:
             assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_02_all_payers.png"), full_page=False)
 
-            # Test View 2B: Full CMS-0057-F Universe (430 orgs + 1,700+ plan aliases), 100-pt scorecard & Report Card drawer
+            # Test View 2B: Full CMS-0057-F Universe, 100-pt scorecard & Report Card drawer
+            expected_uni_total = str(ds_json["universe_summary"]["summary"]["total_parent_orgs"])
             page.click("#btn-scope-universe")
             page.wait_for_timeout(180)
             assert page.locator("#universe-tbody tr.clickable").count() == 50, "Expected 50 rows on page 1"
-            assert "430" in page.locator("#universe-result-count").inner_text()
+            assert expected_uni_total in page.locator("#universe-result-count").inner_text()
             assert page.locator("#btn-export-universe-csv").is_visible(), "Expected Export Filtered CSV button"
             first_score_txt = page.locator("#universe-tbody tr.clickable .score-num").first.inner_text()
             assert int(first_score_txt.split("/")[0]) >= 70, f"Expected highest-scored org first (>=70), got {first_score_txt}"
