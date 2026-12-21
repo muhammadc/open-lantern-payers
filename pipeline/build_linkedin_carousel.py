@@ -66,6 +66,8 @@ def load_metrics() -> dict:
         for hub in payer.get("intermediary_hubs") or []:
             if hub.get("hub_id") in ("availity", "onyx-safhir") and hub.get("prior_auth"):
                 return True
+        if payer.get("live_ehr_signal") or payer.get("cms_early_adopter"):
+            return True
         return False
 
     doc_payers = [
@@ -1553,9 +1555,9 @@ def build_og_card_html(m: dict) -> str:
     }}
     h1 {{
       font-family: "Newsreader", Georgia, serif;
-      font-size: 48px;
+      font-size: 41px;
       font-weight: 500;
-      line-height: 1.09;
+      line-height: 1.12;
       letter-spacing: -0.02em;
       color: #F8FAFC;
       margin-bottom: 18px;
@@ -1653,14 +1655,14 @@ def build_og_card_html(m: dict) -> str:
       {lantern_logo_svg("#1E3A8A")}
       <div><strong>Open Lantern</strong> <span>for Payers</span></div>
     </div>
-    <div class="pill">{m['deep_share_pct']}% US Regulated Lives · Live Telemetry</div>
+    <div class="pill">{m['deep_share_pct']}% US Regulated Lives · Snapshot {m['snapshot_date']}</div>
   </div>
 
   <div class="main">
     <div class="left">
       <div class="eyebrow">CMS-0057-F PRIOR AUTHORIZATION MONITOR</div>
-      <h1>Only {m['doc_count']} of {m['total_audited']} US health plans publish open FHIR ePA specs; {m['hub_count']} more rely on hubs or direct EHR rollouts.</h1>
-      <p class="lead">Weekly ePA readiness audits for {m['total_audited']} major health plans, {m['total_hubs']} clearinghouses &amp; hubs, and a searchable {_fmt_int(m['total_parent_orgs'])}-org US directory.</p>
+      <h1>Only {m['doc_count']} of {m['total_audited']} US health plans publish open FHIR ePA specs. Everyone else routes through hubs, closed EHR pilots, or nowhere at all.</h1>
+      <p class="lead">Weekly primary-source CMS-0057-F audits ({m['deep_enrollment_str']} regulated lives) across {m['total_audited']} major plans, {m['total_hubs']} hubs, and {_fmt_int(m['total_parent_orgs'])} parent orgs.</p>
     </div>
 
     <div class="card">
@@ -1708,7 +1710,7 @@ def build_og_card_html(m: dict) -> str:
 
   <div class="foot">
     <div>Inspired by ONC Lantern · Open Data (CC BY 4.0)</div>
-    <div class="foot-url">muhammadc.github.io/open-lantern-payers</div>
+    <div class="foot-url">payerlantern.org</div>
   </div>
 </body>
 </html>

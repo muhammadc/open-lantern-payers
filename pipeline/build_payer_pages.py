@@ -895,20 +895,22 @@ def rewrite_root_files_for_base_url(output_dir: Path, base_url: str) -> None:
             r'<meta\s+property="og:url"\s+content="[^"]*"\s*/?>',
             f'<meta property="og:url" content="{base_clean}/" />',
         )
+        og_ver_match = re.search(r'<meta\s+property="og:image"\s+content="[^"]*og-card\.png(\?[^"]*)?"', doc)
+        og_qs = og_ver_match.group(1) if og_ver_match and og_ver_match.group(1) else ""
         doc = _replace_meta_attr(
             doc,
             r'<meta\s+property="og:image"\s+content="[^"]*"\s*/?>',
-            f'<meta property="og:image" content="{base_clean}/og-card.png" />',
+            f'<meta property="og:image" content="{base_clean}/og-card.png{og_qs}" />',
         )
         doc = _replace_meta_attr(
             doc,
             r'<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*/?>',
-            f'<meta property="og:image:secure_url" content="{base_clean}/og-card.png" />',
+            f'<meta property="og:image:secure_url" content="{base_clean}/og-card.png{og_qs}" />',
         )
         doc = _replace_meta_attr(
             doc,
             r'<meta\s+name="twitter:image"\s+content="[^"]*"\s*/?>',
-            f'<meta name="twitter:image" content="{base_clean}/og-card.png" />',
+            f'<meta name="twitter:image" content="{base_clean}/og-card.png{og_qs}" />',
         )
         root_index.write_text(doc, encoding="utf-8")
 
