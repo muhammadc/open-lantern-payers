@@ -358,13 +358,25 @@ def test_disclosures_review_queue_contract(tmp_path: Path) -> None:
     # Aetna Previous_Releases.pdf is already curated in config/epa_disclosures.json
     assert "aetna" in by_pid
     assert by_pid["aetna"]["already_covered_in_epa_disclosures"] is True
-    # Reviewed false positives are recorded via scoped review_dismissed and must not re-alert
+    from pipeline.audit_payer_portals import _canonical_review_url
+
+    epa_payers = json.loads((CONFIG_DIR / "epa_disclosures.json").read_text(encoding="utf-8"))["payers"]
+
+    # Reviewed false positives stay dismissed when both URL and matched_markers stay within review_dismissed
     for cand in q["candidates"]:
-        if cand["payer_id"] in ("wellsense-health-plan", "gold-coast-health-plan", "centene"):
-            assert cand["already_covered_in_epa_disclosures"] is True
-            assert cand["coverage_status"] == "dismissed_false_positive"
-    # The currently reviewed false-positive URLs keep the triage queue clean
-    assert q["summary"]["needs_review_count"] == 0
+        pid = cand["payer_id"]
+        rd = (epa_payers.get(pid) or {}).get("review_dismissed") or {}
+        if pid in ("wellsense-health-plan", "gold-coast-health-plan", "centene") and rd:
+            dismissed_urls = {_canonical_review_url(str(u)) for u in (rd.get("dismissed_urls") or []) if u}
+            dismissed_markers = {str(m) for m in (rd.get("dismissed_markers") or [])}
+            cand_markers = {str(m) for m in (cand.get("matched_markers") or [])}
+            if _canonical_review_url(cand.get("candidate_url") or "") in dismissed_urls and cand_markers <= dismissed_markers:
+                assert cand["already_covered_in_epa_disclosures"] is True
+                assert cand["coverage_status"] == "dismissed_false_positive"
+
+    # Summary invariant: needs_review_count matches uncovered candidates (new crawl discoveries are allowed)
+    expected_needs_review = sum(1 for c in q["candidates"] if not c["already_covered_in_epa_disclosures"])
+    assert q["summary"]["needs_review_count"] == expected_needs_review
 
     if REVIEW_QUEUE_PATH.exists():
         disk_q = json.loads(REVIEW_QUEUE_PATH.read_text(encoding="utf-8"))

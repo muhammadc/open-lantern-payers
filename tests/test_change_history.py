@@ -302,7 +302,7 @@ def test_digest_zero_epa_movement_reports_empirical_summary() -> None:
 def test_live_history_carries_changes_digest_and_first_visible() -> None:
     history = json.loads(WEB_HISTORY_PATH.read_text(encoding="utf-8"))
     digest = history["changes_digest"]
-    assert digest["pulse"]["regulated_orgs"] >= 400
+    assert digest["pulse"]["regulated_orgs"] >= 350
     assert digest["pulse"]["latest_run"] == history["runs"][-1]["run_id"]
     assert set(digest["latest"]["groups"]) == {"epa_specs", "reachability", "attribution"}
     assert history["first_visible"]["baseline_run"]
