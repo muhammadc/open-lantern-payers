@@ -243,4 +243,13 @@ def test_redesigned_changes_page_structure_and_controls() -> None:
     assert 'hidden data-quiet="true"' in page
     # Dense changelog table
     assert 'class="data-table chg-log-table"' in page
+    # Remote MCP Server section with tools, resources, and client code examples
+    assert 'id="mcp-access"' in page
+    assert "https://payerlantern.org/mcp" in page
+    assert "server-card.json" in page
+    for tool in ("search_payers", "get_payer_dossier", "get_epa_market_summary"):
+        assert tool in page
+    for tab in ("claude", "openai", "gemini", "cursor", "curl", "python"):
+        assert f'data-mcp-tab="{tab}"' in page
+
 
