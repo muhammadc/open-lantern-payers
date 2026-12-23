@@ -531,7 +531,11 @@
 
     const heroH1 = $("#hero-heading");
     if (heroH1 && cfg.hero && cfg.hero.headlineTemplate) {
-      heroH1.textContent = tpl(cfg.hero.headlineTemplate, vars);
+      const renderedHeadline = esc(tpl(cfg.hero.headlineTemplate, vars));
+      heroH1.innerHTML = renderedHeadline.replace(
+        /(\d+\s+are unannounced\.)/,
+        '<span class="hero-callout-pill">$1</span>'
+      );
     }
 
     const heroLead = $("#hero-lead");
