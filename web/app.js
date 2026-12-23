@@ -519,6 +519,7 @@
 
     const vars = {
       fhirDocs: sum.fhir_docs_published,
+      undisclosedCount: Math.max(0, h.total_payers_audited - (sum.fhir_docs_published + (sum.preview_coming_soon || 0) + hubCount)),
       hubCount,
       totalPayers: h.total_payers_audited,
       universeTotal: fmtInt(universeTotal),

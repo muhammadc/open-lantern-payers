@@ -1661,7 +1661,7 @@ def build_og_card_html(m: dict) -> str:
   <div class="main">
     <div class="left">
       <div class="eyebrow">CMS-0057-F PRIOR AUTHORIZATION MONITOR</div>
-      <h1>Only {m['doc_count']} of {m['total_audited']} US health plans publish open FHIR ePA specs. Everyone else routes through hubs, closed EHR pilots, or nowhere at all.</h1>
+      <h1>Only {m['doc_count']} of {m['total_audited']} US health plans publish open FHIR ePA specs. Others route through hubs, closed EHR pilots; {m['undisclosed_count']} are unannounced.</h1>
       <p class="lead">Weekly primary-source CMS-0057-F audits ({m['deep_enrollment_str']} regulated lives) across {m['total_audited']} major plans, {m['total_hubs']} hubs, and {_fmt_int(m['total_parent_orgs'])} parent orgs.</p>
     </div>
 
