@@ -59,7 +59,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="stylesheet" href="styles.css?v=44" />
   <script>
     (function () {
       var saved = null;
@@ -300,13 +300,9 @@
             <div id="overview-hub-partners" hidden></div>
           </div>
 
-          <details class="disclosure-panel" id="blind-spots-drawer">
-            <summary>
-              <span class="disclosure-title">Why do only 3 of 116 public portals show FHIR ePA specs? (What public probes miss &amp; WEDI survey)</span>
-              <span class="disclosure-hint">Readiness context</span>
-            </summary>
-            <div class="disclosure-body" id="blind-spots-body"></div>
-          </details>
+          <p class="muted-caption viz-research-note">
+            Public portal probes track open developer specs only — <a href="#research" id="viz-research-link">see how hubs, private EHR pilots, and delegated UM fill the gap &rarr;</a>
+          </p>
         </div>
       </section>
 
@@ -568,6 +564,8 @@
             </p>
           </div>
 
+          <div class="kpi-strip research-kpi-strip" id="research-kpi-strip" aria-label="Research key findings"></div>
+
           <div class="disclosure-stack">
             <!-- DRAWER 1: NEWS, INDUSTRY SURVEYS & COMPANY ANNOUNCEMENTS -->
             <details class="disclosure-panel" id="research-news-drawer" open>
@@ -577,9 +575,12 @@
               </summary>
               <div class="disclosure-body">
                 <div class="research-context-box" id="research-blindspots-box"></div>
-                <div class="toolbar spaced-top-md">
+                <div class="toolbar research-news-toolbar spaced-top-md">
                   <div class="segmented-control" id="news-category-filters" role="group" aria-label="Filter announcements by category"></div>
-                  <span class="result-count" id="news-result-count"></span>
+                  <div class="filter-controls research-news-controls">
+                    <input type="search" id="news-search-input" class="input-search" placeholder="Filter signals (e.g. JAMA, NPD, Humana, Epic)…" aria-label="Filter market signals" />
+                    <span class="result-count" id="news-result-count"></span>
+                  </div>
                 </div>
                 <div class="signals-list" id="research-signals-list"></div>
                 <div class="signals-toggle-wrap" id="research-signals-toggle-wrap" hidden></div>
@@ -612,7 +613,9 @@
                 <span class="disclosure-hint" id="prov-count-hint">SHA-256 Verified</span>
               </summary>
               <div class="disclosure-body">
-                <div class="table-wrap">
+                <div class="rubric-weight-bar" id="rubric-weight-bar" aria-label="100-point rubric weight breakdown"></div>
+
+                <div class="table-wrap spaced-top-sm">
                   <table class="data-table" id="scorecard-rubric-table">
                     <thead>
                       <tr>
@@ -629,20 +632,25 @@
 
                 <div class="methodology-grid spaced-top-md" id="methodology-grid"></div>
 
-                <div class="table-wrap spaced-top-md">
-                  <table class="data-table" id="provenance-table">
-                    <thead>
-                      <tr>
-                        <th>Artifact</th>
-                        <th>Fetched (UTC)</th>
-                        <th class="num">HTTP</th>
-                        <th>SHA-256</th>
-                        <th>Notes</th>
-                      </tr>
-                    </thead>
-                    <tbody id="provenance-tbody"></tbody>
-                  </table>
-                </div>
+                <details class="sub-disclosure spaced-top-md" id="provenance-sub-drawer">
+                  <summary>
+                    <span class="sub-disclosure-title">View cryptographic SHA-256 artifact manifest (<span id="prov-row-count">0</span> files)</span>
+                  </summary>
+                  <div class="table-wrap spaced-top-sm">
+                    <table class="data-table" id="provenance-table">
+                      <thead>
+                        <tr>
+                          <th>Artifact</th>
+                          <th>Fetched (UTC)</th>
+                          <th class="num">HTTP</th>
+                          <th>SHA-256</th>
+                          <th>Notes</th>
+                        </tr>
+                      </thead>
+                      <tbody id="provenance-tbody"></tbody>
+                    </table>
+                  </div>
+                </details>
               </div>
             </details>
 
@@ -665,6 +673,20 @@
                     </thead>
                     <tbody id="exports-tbody"></tbody>
                   </table>
+                </div>
+
+                <div class="quick-query-box spaced-top-md" id="exports-quick-query">
+                  <div class="chg-code-card">
+                    <div class="chg-code-head">
+                      <span class="chg-code-label mono">Query CSV directly · DuckDB CLI or Python polars</span>
+                      <button type="button" class="chg-copy-btn mono" data-copy-target="code-quick-query">Copy</button>
+                    </div>
+                    <pre class="chg-code-pre" data-lang="bash"><code id="code-quick-query" class="mono"># DuckDB CLI
+duckdb -c "SELECT display_name, score_total, disclosure_tier FROM read_csv('https://payerlantern.org/data/exports/epa_readiness_116_payers.csv') ORDER BY score_total DESC LIMIT 10;"
+
+# Python polars
+python3 -c "import polars as pl; print(pl.read_csv('https://payerlantern.org/data/exports/epa_readiness_116_payers.csv').sort('score_total', descending=True).head(10))"</code></pre>
+                  </div>
                 </div>
 
                 <div class="mcp-drawer-section" id="mcp-access" aria-labelledby="mcp-heading">
@@ -961,6 +983,11 @@ print(call_mcp(&quot;get_payer_dossier&quot;, {&quot;payer_id&quot;: &quot;aetna
               </div>
             </details>
           </div>
+
+          <div class="research-correct-callout" id="research-correct-callout">
+            <span class="research-correct-text">Operate a public payer FHIR ePA endpoint or clearinghouse roster not reflected here?</span>
+            <a href="?correct=1" rel="nofollow" class="btn btn-outline btn-sm" id="research-correct-link">Correct the Record &rarr;</a>
+          </div>
         </div>
       </section>
     </div>
@@ -1005,6 +1032,6 @@ print(call_mcp(&quot;get_payer_dossier&quot;, {&quot;payer_id&quot;: &quot;aetna
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=54" defer></script>
+  <script src="app.js?v=55" defer></script>
 </body>
 </html>

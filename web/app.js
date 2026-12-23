@@ -12,6 +12,7 @@
     overviewChartMode: "epa",
     topPayerFilter: "all",
     newsCategory: "ALL",
+    newsSearch: "",
     showAllSignals: false,
     payersScope: "audited",
     postureFilter: "ALL",
@@ -287,7 +288,57 @@
   }
 
   /* View Switching */
+  function focusResearchSignal(signalId) {
+    if (!signalId) return;
+    const drawer = $("#research-news-drawer");
+    if (drawer) drawer.open = true;
+
+    let needsRender = false;
+    if (state.newsCategory !== "ALL") {
+      state.newsCategory = "ALL";
+      $$("#news-category-filters [data-news-cat]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.newsCat === "ALL");
+      });
+      needsRender = true;
+    }
+    if (state.newsSearch) {
+      state.newsSearch = "";
+      const searchInp = $("#news-search-input");
+      if (searchInp) searchInp.value = "";
+      needsRender = true;
+    }
+    if (!state.showAllSignals) {
+      state.showAllSignals = true;
+      needsRender = true;
+    }
+    if (needsRender) renderResearchSignalsList();
+
+    const targetCard = document.getElementById(`signal-${signalId}`);
+    if (targetCard) {
+      $$("#research-signals-list .signal-card.signal-card-highlight").forEach((el) => {
+        el.classList.remove("signal-card-highlight");
+      });
+      targetCard.classList.add("signal-card-highlight");
+      window.requestAnimationFrame(() => {
+        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+  }
+
   function switchView(viewName, pushHash = true) {
+    const rawView = String(viewName || "");
+    let researchSignalId = null;
+    if (rawView.startsWith("research/")) {
+      const slug = rawView.slice("research/".length).trim();
+      if (slug) {
+        try {
+          researchSignalId = decodeURIComponent(slug);
+        } catch (_) {
+          researchSignalId = slug;
+        }
+      }
+    }
+
     const aliasMap = {
       epa: "payers",
       plannet: "payers",
@@ -300,7 +351,7 @@
       "mcp-access": "research",
       "find-my-payer": "readiness",
     };
-    const normalized = aliasMap[viewName] || viewName;
+    const normalized = researchSignalId ? "research" : aliasMap[rawView] || rawView;
     const valid = ["readiness", "payers", "research"];
     const target = valid.includes(normalized) ? normalized : "readiness";
 
@@ -327,7 +378,7 @@
       panel.classList.toggle("active", isMatch);
     });
 
-    if (viewName === "mcp-access" || viewName === "mcp") {
+    if (rawView === "mcp-access" || rawView === "mcp") {
       const drawer = $("#research-exports-drawer");
       if (drawer) drawer.open = true;
       const mcpEl = $("#mcp-access");
@@ -336,16 +387,19 @@
           mcpEl.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       }
+    } else if (researchSignalId) {
+      focusResearchSignal(researchSignalId);
     }
 
+    const targetHash = researchSignalId ? `#research/${encodeURIComponent(researchSignalId)}` : `#${target}`;
     const url = new URL(window.location.href);
     const hadPayerRoute = Boolean(extractPayerSlugFromLocation(url));
     if (hadPayerRoute) {
       url.searchParams.delete("payer");
-      const nextHref = SITE_ROOT + (url.search || "") + (pushHash ? `#${target}` : "");
+      const nextHref = SITE_ROOT + (url.search || "") + (pushHash ? targetHash : "");
       history.pushState({ view: target }, "", nextHref);
-    } else if (pushHash && window.location.hash !== `#${target}`) {
-      history.replaceState(null, "", url.pathname + (url.search || "") + `#${target}`);
+    } else if (pushHash && window.location.hash !== targetHash) {
+      history.replaceState(null, "", url.pathname + (url.search || "") + targetHash);
     }
   }
 
@@ -4382,6 +4436,20 @@
       const p2pCnt = avPayers.filter((p) => p.payer_to_payer).length;
       const oxPayers = (ox && ox.payers) || [];
       const oxSum = (ox && ox.summary) || {};
+      const partnerScoringTreatment = (pt) => {
+        const id = String(pt.hub_id || "");
+        const vp = String(pt.visibility_posture || "").toLowerCase();
+        if (id === "ehr-networks") {
+          return "Confirmed live EHR launches scored (+20 pts in EHR/Hub); unnamed pilots unscored";
+        }
+        if (id === "bcbsa-hub") {
+          return "Unscored until plan-by-plan public FHIR roster is published";
+        }
+        if (vp.includes("edi 278") || id === "waystar" || id === "experian-health" || id === "trizetto-ssi-inovalon") {
+          return "Unscored (legacy X12 278 / portal rails, not CMS-0057-F FHIR)";
+        }
+        return "Unscored (partner-gated / no public CMS-0057-F payer roster)";
+      };
       hubsEl.innerHTML = `
         <div class="hub-meta-strip">
           <div class="hub-meta-cell">
@@ -4401,18 +4469,41 @@
             <div class="hub-meta-val">OAuth 2.0 / JWKS · <a href="${esc(safeHttpUrl((ox && ox.payer_list_url) || "https://developer.safhir.io/portal/data-providers/list"))}" target="_blank" rel="noopener">Data Providers &nearr;</a></div>
           </div>
         </div>
-        <div class="hub-partners-grid spaced-top-sm">
-          ${partners
-            .map(
-              (pt) => `
-            <div class="hub-partner-card">
-              <div class="blindspot-kicker">${esc(pt.visibility_posture || "Partner-Gated")}</div>
-              <h4>${esc(pt.hub_name || pt.name || "")}</h4>
-              <p>${esc(pt.summary || pt.notes || "")}</p>
-              ${pt.portal_url ? `<a class="signal-link" href="${esc(safeHttpUrl(pt.portal_url))}" target="_blank" rel="noopener">Source &nearr;</a>` : ""}
-            </div>`
-            )
-            .join("")}
+        <div class="table-wrap spaced-top-sm">
+          <table class="data-table partner-hubs-table" id="partner-hubs-table">
+            <thead>
+              <tr>
+                <th>Hub / Clearinghouse</th>
+                <th>ePA Mechanism</th>
+                <th>Public FHIR Roster</th>
+                <th>Open Lantern Scoring Treatment</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${partners
+                .map((pt) => {
+                  const hubId = pt.hub_id || String(pt.hub_name || pt.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                  const confirmedFirst = Array.isArray(pt.confirmed_payers) && pt.confirmed_payers.length ? pt.confirmed_payers[0] : "";
+                  return `
+              <tr data-partner-hub="${esc(hubId)}">
+                <td>
+                  <div class="partner-hub-name">
+                    <strong>${esc(pt.hub_name || pt.name || "")}</strong>
+                    ${pt.portal_url ? `<a class="signal-link partner-hub-src" href="${esc(safeHttpUrl(pt.portal_url))}" target="_blank" rel="noopener">Source &nearr;</a>` : ""}
+                  </div>
+                  ${pt.summary ? `<div class="payer-seg-sub partner-hub-desc">${esc(pt.summary)}</div>` : ""}
+                </td>
+                <td>${esc(pt.hub_type || "Partner-Gated Hub")}</td>
+                <td>
+                  <span class="badge badge-a0">${esc(pt.visibility_posture || "No Public Roster")}</span>
+                  ${confirmedFirst ? `<div class="payer-seg-sub">${esc(confirmedFirst)}</div>` : ""}
+                </td>
+                <td>${esc(partnerScoringTreatment(pt))}</td>
+              </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
         </div>
       `;
     }
@@ -4797,25 +4888,63 @@
     const provHint = $("#prov-count-hint");
     if (provHint) provHint.textContent = `${fmtInt(h.total_provenance_artifacts)} SHA-256 Artifacts`;
 
+    const rubricBar = $("#rubric-weight-bar");
     const rubricBody = $("#scorecard-rubric-tbody");
-    if (rubricBody && state.data.scorecard_rubric) {
-      const totalPts = state.data.scorecard_rubric.reduce((acc, c) => acc + (c.max_pts || 0), 0);
-      rubricBody.innerHTML =
-        state.data.scorecard_rubric
-          .map(
-            (c) => `
+    if (state.data.scorecard_rubric) {
+      const rubricItems = state.data.scorecard_rubric;
+      const totalPts = rubricItems.reduce((acc, c) => acc + (c.max_pts || 0), 0) || 100;
+      if (rubricBar) {
+        const shortLabels = {
+          epa_portal: "FHIR ePA Specs",
+          epa_external: "EHR & Open Hubs",
+          fhir_live: "Plan-Net Baseline",
+          dev_smart: "Portal & Scope",
+        };
+        const segCls = {
+          epa_portal: "rubric-seg-epa",
+          epa_external: "rubric-seg-hub",
+          fhir_live: "rubric-seg-fhir",
+          dev_smart: "rubric-seg-portal",
+        };
+        rubricBar.innerHTML = `
+          <div class="rubric-bar-track" role="img" aria-label="${esc(
+            rubricItems.map((c) => `${shortLabels[c.id] || c.label}: ${c.max_pts} pts`).join(", ")
+          )}">
+            ${rubricItems
+              .map(
+                (c) =>
+                  `<div class="rubric-bar-seg ${segCls[c.id] || "rubric-seg-portal"}" style="flex:${c.max_pts} 1 0%" title="${esc(c.label)} (${c.max_pts} pts)"><span class="mono">${c.max_pts}</span></div>`
+              )
+              .join("")}
+          </div>
+          <div class="rubric-bar-legend">
+            ${rubricItems
+              .map(
+                (c) =>
+                  `<span class="rubric-legend-item"><span class="rubric-legend-dot ${segCls[c.id] || "rubric-seg-portal"}"></span><span>${esc(shortLabels[c.id] || c.label)}</span> <strong class="mono">${c.max_pts} pts</strong></span>`
+              )
+              .join("")}
+          </div>
+        `;
+      }
+      if (rubricBody) {
+        rubricBody.innerHTML =
+          rubricItems
+            .map(
+              (c) => `
           <tr>
             <td><span class="badge badge-a0">${esc(c.cat)}</span></td>
             <td class="payer-name-cell">${esc(c.label)}${c.id === "dev_smart" ? ` <span class="payer-seg-sub">(Plan-Net SMART discovery is unscored telemetry only — 0 pts)</span>` : ""}</td>
             <td class="num mono">${c.max_pts} pts</td>
           </tr>`
-          )
-          .join("") +
-        `<tr>
+            )
+            .join("") +
+          `<tr>
           <td></td>
           <td><strong>Total Deterministic Open Lantern Score</strong></td>
           <td class="num mono"><strong>${totalPts} pts</strong></td>
         </tr>`;
+      }
     }
 
     const pipeEl = $("#methodology-pipeline");
@@ -4948,9 +5077,14 @@
       });
     }
 
-    $("#provenance-tbody").innerHTML = (state.data.provenance_manifest || [])
-      .map(
-        (p) => `
+    const provRows = state.data.provenance_manifest || [];
+    const provCountEl = $("#prov-row-count");
+    if (provCountEl) provCountEl.textContent = String(provRows.length);
+    const provTbody = $("#provenance-tbody");
+    if (provTbody) {
+      provTbody.innerHTML = provRows
+        .map(
+          (p) => `
       <tr>
         <td class="mono">${esc(p.artifact_path)}</td>
         <td class="mono">${esc(p.fetched_at_utc)}</td>
@@ -4959,8 +5093,9 @@
         <td>${esc(p.notes || "")}</td>
       </tr>
     `
-      )
-      .join("");
+        )
+        .join("");
+    }
 
     const snapIso = state.data.telemetry_snapshot_utc || state.data.generated_at_utc;
     const dt = snapIso ? snapIso.replace("T", " ").replace("Z", " UTC") : "—";
@@ -4968,6 +5103,65 @@
     if (footerMeta) {
       footerMeta.innerHTML = `<strong>Open Lantern for Payers</strong> · Snapshot ${esc(dt)} · ${h.total_payers_audited} US Health Plans · ${h.total_provenance_artifacts} SHA-256 Artifacts · CC BY 4.0`;
     }
+  }
+
+  /* View 3: Research KPI Strip */
+  function renderResearchKpiStrip() {
+    const strip = $("#research-kpi-strip");
+    if (!strip || !state.data) return;
+
+    const sum = (state.data.epa_audit && state.data.epa_audit.summary) || {};
+    const h = state.data.headline || {};
+    const totalPayers = h.total_payers_audited || (state.data.payers || []).length || 116;
+    const fhirDocs = sum.fhir_docs_published != null ? sum.fhir_docs_published : 4;
+    const hubActiveCount = getHubAnnouncedPayers().length;
+
+    const hubsSum = state.data.hubs_summary || {};
+    const openHubs = hubsSum.hubs || [];
+    const partnerHubs = hubsSum.partner_gated_intermediaries || [];
+    const totalTrackedHubs = openHubs.length + partnerHubs.length;
+    const av = openHubs.find((x) => x.hub_id === "availity") || null;
+    const ox = openHubs.find((x) => x.hub_id === "onyx-safhir") || null;
+    const avPaCount = av ? ((av.summary && av.summary.prior_auth_count) ?? (av.payers || []).filter((p) => p.prior_auth).length) : 0;
+    const oxPaCount = ox ? ((ox.summary && ox.summary.prior_auth_count) ?? (ox.payers || []).filter((p) => p.prior_auth).length) : 0;
+
+    const cards = [
+      {
+        id: "research-open-specs",
+        label: "Open FHIR ePA Specs",
+        value: `${fhirDocs} <span class="kpi-denom">of ${totalPayers}</span>`,
+        context: `Deep-audited plans · +${hubActiveCount} with active hub, EHR, or CMS Early Adopter signals.`,
+      },
+      {
+        id: "research-cms-npd",
+        label: "CMS Preview NPD (Dec 2026)",
+        value: `2 <span class="kpi-denom">of ${totalPayers}</span>`,
+        context: "Populate FHIR ePA endpoints (UHC/Optum & Aetna); 93 of 116 listed in Preview NPD.",
+      },
+      {
+        id: "research-open-hubs",
+        label: "Open FHIR Hub Rosters",
+        value: `${openHubs.length} <span class="kpi-denom">of ${totalTrackedHubs || 11}</span>`,
+        context: `Tracked hubs · Availity (${avPaCount} PA) & OnyxOS/Safhir (${oxPaCount} ePA) open; ${partnerHubs.length} partner-gated.`,
+      },
+      {
+        id: "research-wedi",
+        label: "Industry Readiness (WEDI)",
+        value: `10%`,
+        context: "Report full readiness · 52% expect online portal reliance (WEDI Oct 2026 survey).",
+      },
+    ];
+
+    strip.innerHTML = cards
+      .map(
+        (c) => `
+      <div class="kpi-card research-kpi-card" data-research-kpi="${esc(c.id)}">
+        <span class="kpi-label">${esc(c.label)}</span>
+        <div class="kpi-value">${c.value}</div>
+        <p class="kpi-context">${esc(c.context)}</p>
+      </div>`
+      )
+      .join("");
   }
 
   /* Supplemental Research: Blind Spots & News / Announcements Feed */
@@ -5003,12 +5197,19 @@
     const linkLabel = article.excludedFromData
       ? (article.linkLabel ? esc(article.linkLabel) : "External Ref (Login Required) &nearr;")
       : (article.linkLabel ? esc(article.linkLabel) : "Source &nearr;");
+    const idAttr = compact ? "" : ` id="signal-${esc(article.id)}"`;
+    const copyBtnHtml = compact
+      ? ""
+      : `<button type="button" class="signal-copy-btn" data-copy-signal="${esc(article.id)}" aria-label="Copy link to ${esc(article.title)}">Copy link</button>`;
 
     return `
-      <article class="signal-card" data-signal-id="${esc(article.id)}">
+      <article class="signal-card"${idAttr} data-signal-id="${esc(article.id)}">
         <div class="signal-meta">
           <span class="badge ${badgeCls}">${esc(article.categoryLabel)}</span>
-          <span class="signal-date">${esc(article.dateLabel)}</span>
+          <div class="signal-meta-right">
+            <span class="signal-date">${esc(article.dateLabel)}</span>
+            ${copyBtnHtml}
+          </div>
         </div>
         <div class="signal-source">${esc(article.source)}</div>
         <h3 class="signal-title">
@@ -5028,6 +5229,43 @@
       btn.addEventListener("click", () => {
         const payer = state.data && state.data.payers.find((p) => p.payer_id === btn.dataset.signalPayer);
         if (payer) openPayerDrawer(payer);
+      });
+    });
+    container.querySelectorAll("[data-copy-signal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sid = btn.dataset.copySignal;
+        if (!sid) return;
+        const link = `${window.location.origin}${window.location.pathname}#research/${encodeURIComponent(sid)}`;
+        const flash = (label) => {
+          const orig = btn.getAttribute("data-orig-label") || btn.textContent;
+          btn.setAttribute("data-orig-label", orig);
+          btn.textContent = label;
+          btn.classList.toggle("is-copied", label === "Copied");
+          window.setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove("is-copied");
+          }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(
+            () => flash("Copied"),
+            () => flash("Copy failed")
+          );
+        } else {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = link;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            flash("Copied");
+          } catch (_) {
+            flash("Copy failed");
+          }
+        }
       });
     });
   }
@@ -5106,23 +5344,42 @@
     const listEl = $("#research-signals-list");
     if (!rf || !listEl) return;
 
+    const payers = (state.data && state.data.payers) || [];
+    const payerNameById = new Map(payers.map((p) => [p.payer_id, p.display_name || p.payer_id]));
+
     const all = [...(rf.articles || [])].sort((a, b) => {
       const exDiff = (a.excludedFromData ? 1 : 0) - (b.excludedFromData ? 1 : 0);
       if (exDiff !== 0) return exDiff;
       return String(b.date).localeCompare(String(a.date));
     });
     const isAll = state.newsCategory === "ALL";
-    const filtered = isAll ? all : all.filter((a) => a.category === state.newsCategory);
-    const shouldTruncate = isAll && !state.showAllSignals && filtered.length > 6;
+    const query = String(state.newsSearch || "").trim().toLowerCase();
+    const byCat = isAll ? all : all.filter((a) => a.category === state.newsCategory);
+    const filtered = !query
+      ? byCat
+      : byCat.filter((a) => {
+          const linkedNames = (a.payerIds || []).map((id) => `${id} ${payerNameById.get(id) || ""}`).join(" ");
+          const hay = [a.id, a.title, a.summary, a.source, a.categoryLabel, a.dateLabel, linkedNames]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(query);
+        });
+    const shouldTruncate = isAll && !query && !state.showAllSignals && filtered.length > 6;
     const visible = shouldTruncate ? filtered.slice(0, 6) : filtered;
 
     const cntEl = $("#news-result-count");
     if (cntEl) {
-      cntEl.textContent = `Showing ${visible.length} of ${all.length} primary-source items`;
+      cntEl.textContent = query
+        ? `Showing ${visible.length} matching of ${all.length} items`
+        : `Showing ${visible.length} of ${all.length} primary-source items`;
     }
 
-    listEl.innerHTML = visible.map((a) => renderSignalCard(a, false)).join("");
-    bindSignalPayerChips(listEl);
+    if (visible.length) {
+      listEl.innerHTML = visible.map((a) => renderSignalCard(a, false)).join("");
+      bindSignalPayerChips(listEl);
+    } else {
+      listEl.innerHTML = `<p class="muted-caption signals-empty">No market signals match &ldquo;${esc(state.newsSearch.trim())}&rdquo;.</p>`;
+    }
 
     let toggleWrap = $("#research-signals-toggle-wrap");
     if (!toggleWrap) {
@@ -5131,7 +5388,7 @@
       toggleWrap.className = "signals-toggle-wrap";
       listEl.insertAdjacentElement("afterend", toggleWrap);
     }
-    if (isAll && all.length > 6) {
+    if (isAll && !query && all.length > 6) {
       toggleWrap.hidden = false;
       const label = state.showAllSignals ? "Show fewer sources" : `Show all ${all.length} sources`;
       toggleWrap.innerHTML = `<button type="button" class="btn btn-outline btn-sm" id="btn-toggle-all-signals">${esc(label)}</button>`;
@@ -5361,6 +5618,33 @@
         const drawer = $("#research-news-drawer");
         if (drawer) drawer.open = true;
         window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const vizResearchLink = $("#viz-research-link");
+    if (vizResearchLink) {
+      vizResearchLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchView("research");
+        const drawer = $("#research-news-drawer");
+        if (drawer) drawer.open = true;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const newsSearchInput = $("#news-search-input");
+    if (newsSearchInput) {
+      newsSearchInput.addEventListener("input", (e) => {
+        state.newsSearch = e.target.value;
+        renderResearchSignalsList();
+      });
+    }
+
+    const researchCorrectLink = $("#research-correct-link");
+    if (researchCorrectLink) {
+      researchCorrectLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        openCorrectRecordModal(null);
       });
     }
 
@@ -5814,6 +6098,7 @@
       renderComplianceCountdowns();
       renderReadinessLanding();
       renderResearchFeed();
+      renderResearchKpiStrip();
       renderResearchHubsAndUm();
       renderMatrix();
       renderEpaView();

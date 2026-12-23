@@ -180,6 +180,12 @@ def run_ui_verification() -> None:
             assert "Plan-Net" in page.locator("#overview-chart-title").inner_text()
             page.click("#seg-chart-epa")
             page.wait_for_timeout(120)
+            assert page.locator("#blind-spots-drawer").count() == 0, "Expected duplicate #blind-spots-drawer removed from View 1"
+            assert page.locator("#viz-research-link").is_visible(), "Expected compact #viz-research-link below chart card"
+            page.click("#viz-research-link")
+            page.wait_for_selector("#view-research:not([hidden])")
+            page.click("#tab-readiness")
+            page.wait_for_selector("#view-readiness:not([hidden])")
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_01b_viz_snapshot.png"), full_page=False)
 
             # Assert favicon.ico and og-image.png return HTTP 200 + social meta tags exist
@@ -465,9 +471,12 @@ def run_ui_verification() -> None:
             page.click("#btn-uni-prev")
             page.click("#btn-scope-audited")
 
-            # Test View 3: ePA Research & Data (News & Signals + Intermediary Hubs & Delegated UM + 100-Pt Rubric + Open ePA Exports)
+            # Test View 3: ePA Research & Data (KPI strip + News & Signals + Intermediary Hubs table & Delegated UM + 100-Pt Rubric + Open ePA Exports & MCP)
             page.click("#tab-research")
             page.wait_for_timeout(150)
+            assert page.locator("#research-kpi-strip .research-kpi-card").count() == 4, "Expected 4 Research KPI cards"
+            rkpi_txt = page.locator("#research-kpi-strip").inner_text()
+            assert "4 of 116" in rkpi_txt and "2 of 116" in rkpi_txt and "2 of 11" in rkpi_txt and "10%" in rkpi_txt, f"Unexpected Research KPI strip: {rkpi_txt}"
             assert page.locator("#view-research details.disclosure-panel").count() == 4, "Expected 4 focused ePA Research drawers"
             assert page.locator("#research-news-drawer").evaluate("el => el.open") is True, "Expected #research-news-drawer open on load"
             assert page.locator("#research-hubs-um-drawer").evaluate("el => el.open") is False, "Expected #research-hubs-um-drawer collapsed on load"
@@ -475,9 +484,24 @@ def run_ui_verification() -> None:
             assert page.locator("#research-signals-list .signal-card").count() == 6, "Expected 6 initial signal cards in ALL"
             assert f"Showing 6 of {total_signals}" in page.locator("#news-result-count").inner_text()
             assert page.locator("#btn-toggle-all-signals").is_visible(), "Expected Show all sources toggle button"
-            page.click("#btn-toggle-all-signals")
+
+            # Verify #news-search-input filters without truncation and hides progressive-disclosure toggle
+            page.fill("#news-search-input", "JAMA")
             page.wait_for_timeout(100)
-            assert page.locator("#research-signals-list .signal-card").count() == total_signals, f"Expected all {total_signals} signal cards after expanding"
+            assert page.locator("#research-signals-list #signal-jama-meps-pa-denials-dec-2026").count() == 1, "Expected JAMA signal card when searching 'JAMA'"
+            assert page.locator("#research-signals-toggle-wrap").is_hidden(), "Expected progressive toggle hidden while searching"
+            page.fill("#news-search-input", "")
+            page.wait_for_timeout(100)
+            assert page.locator("#research-signals-list .signal-card").count() == 6, "Expected 6 cards after clearing search"
+
+            # Verify #research/<signal-id> deep-link routing expands drawer + signals and highlights target card
+            page.evaluate("window.location.hash = '#research/cms-npd-preview-dec-2026'")
+            page.wait_for_timeout(150)
+            assert page.locator("#view-research").is_visible()
+            assert page.locator("#research-news-drawer").evaluate("el => el.open") is True
+            assert page.locator("#research-signals-list .signal-card").count() == total_signals, f"Expected all {total_signals} signal cards after deep-link expansion"
+            assert page.locator("#signal-cms-npd-preview-dec-2026.signal-card-highlight").count() == 1, "Expected highlighted target signal card"
+            assert page.locator("#signal-cms-npd-preview-dec-2026 [data-copy-signal='cms-npd-preview-dec-2026']").is_visible(), "Expected Copy link button on signal card"
             assert f"Showing {total_signals} of {total_signals}" in page.locator("#news-result-count").inner_text()
             assert page.locator("#research-signals-list a[href*='epic.com/epic/post/payers-providers-and-epic-launch']").count() >= 1
             assert page.locator("#research-signals-list [data-signal-id='regence-multicare-davinci-2026']").count() == 1
@@ -494,7 +518,7 @@ def run_ui_verification() -> None:
             page.locator("#research-hubs-um-drawer summary").click()
             page.wait_for_timeout(100)
             assert page.locator("#research-hubs-um-drawer").evaluate("el => el.open") is True, "Expected #research-hubs-um-drawer to open on click"
-            assert page.locator("#research-hubs-landscape .hub-partner-card").count() == 9, "Expected 9 clearinghouse & hub cards in Research"
+            assert page.locator("#partner-hubs-table tbody tr[data-partner-hub]").count() == 9, "Expected 9 partner-gated hub rows in #partner-hubs-table"
             assert page.locator("#research-um-grid .um-vendor-card").count() >= 4, "Expected clickable Delegated UM vendor cards"
             research_txt = page.locator("#view-research").inner_text()
             assert "Waystar" in research_txt and "BCBSA Interoperability Hub" in research_txt and "Experian Health" in research_txt
@@ -504,7 +528,8 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(120)
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03_research.png"), full_page=False)
 
-            page.locator("#research-methodology-drawer summary").click()
+            page.locator("#research-methodology-drawer > summary").click()
+            assert page.locator("#rubric-weight-bar .rubric-bar-seg").count() == 4, "Expected 4-segment visual 45/25/15/15 rubric weight bar"
             assert page.locator("#scorecard-rubric-tbody tr").count() == 5, "Expected 4 criteria + total row"
             rubric_txt = page.locator("#scorecard-rubric-tbody").inner_text()
             assert "45 pts" in rubric_txt and "25 pts" in rubric_txt and "15 pts" in rubric_txt and "unscored telemetry" in rubric_txt.lower()
@@ -514,11 +539,30 @@ def run_ui_verification() -> None:
             meth_txt = page.locator("#methodology-pipeline").inner_text()
             assert "not used" in meth_txt.lower() and "requires a login" in meth_txt.lower()
             assert "OpenLanternForPayers/0.1" in meth_txt and "DNS failures" in meth_txt
+            assert page.locator("#provenance-sub-drawer").evaluate("el => el.open") is False, "Expected #provenance-sub-drawer closed by default"
+            prov_expected = len(ds_json.get("provenance_manifest", []))
+            assert page.locator("#prov-row-count").inner_text().strip() == str(prov_expected)
+            page.locator("#provenance-sub-drawer summary").click()
+            assert page.locator("#provenance-sub-drawer").evaluate("el => el.open") is True
+            assert page.locator("#provenance-tbody tr").count() == prov_expected
             page.locator("#methodology-pipeline").scroll_into_view_if_needed()
             page.wait_for_timeout(120)
             page.screenshot(path=str(SCREENSHOT_DIR / "desktop_03c_methodology_pipeline.png"), full_page=False)
             page.locator("#research-exports-drawer summary").click()
             assert "epa_readiness_116_payers.csv" in page.locator("#exports-tbody").inner_text()
+            assert page.locator("#exports-quick-query #code-quick-query").is_visible(), "Expected DuckDB/polars quick-query snippet"
+            assert page.locator("#mcp-access [data-mcp-tab]").count() == 6, "Expected 6 MCP client tabs intact"
+            page.click("#mcp-tab-openai")
+            assert page.locator("#mcp-panel-openai").is_visible() and page.locator("#mcp-panel-claude").is_hidden()
+            page.click("#mcp-tab-claude")
+            assert page.locator("#mcp-panel-claude").is_visible()
+            assert page.locator("#mcp-access [data-copy-target='mcp-endpoint-url']").is_visible()
+            # Verify Research bottom Correct the Record callout opens the modal
+            page.locator("#research-correct-link").click()
+            page.wait_for_selector("#modal-backdrop:not([hidden])")
+            assert "Correct the Record" in page.locator("#modal-title").inner_text()
+            page.click("#modal-close")
+            page.wait_for_selector("#modal-backdrop[hidden]", state="attached")
 
             # Verify About modal in footer opens with Author, Contact Us, Source Code, License, Built With, References & Prompt
             page.locator("#footer-about-btn").click()
