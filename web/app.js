@@ -705,14 +705,14 @@
           cue: "Inspect FHIR scope →",
         },
         {
-          id: "open-plannet",
-          val: h.open_data_payers,
-          max: h.total_payers_audited || 100,
-          denom: `/${h.total_payers_audited}`,
+          id: "undisclosed",
+          val: vars.undisclosedCount,
+          max: sum.total_payers || 100,
+          denom: `/${sum.total_payers}`,
           tone: "navy",
-          label: (kpiMeta["open-plannet"] || {}).label || "Open Plan-Net FHIR APIs",
-          context: (kpiMeta["open-plannet"] || {}).context || "Health plans serving live unauthenticated provider directory bundles.",
-          cue: `View ${h.open_data_payers} open APIs →`,
+          label: (kpiMeta["undisclosed"] || {}).label || "Unannounced Payers",
+          context: (kpiMeta["undisclosed"] || {}).context || "Plans with no public FHIR ePA spec, preview, hub routing, or EHR pilot disclosed.",
+          cue: "View undisclosed →",
         },
       ];
 
@@ -762,7 +762,7 @@
           const id = btn.dataset.kpiId;
           if (id === "fhir-docs") openFilteredPayers("fhir_documented", "ALL");
           else if (id === "hub-announced") openFilteredPayers("hub_announced", "ALL");
-          else if (id === "open-plannet") openFilteredPayers("ALL", "OPEN");
+          else if (id === "undisclosed") openFilteredPayers("undisclosed", "ALL");
           else openFilteredPayers("ALL", "ALL");
         });
       });

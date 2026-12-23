@@ -142,12 +142,13 @@ def run_ui_verification() -> None:
             )
             page.click("#tab-readiness")
             page.wait_for_timeout(100)
-            page.click("#hero-kpi-strip [data-kpi-id='open-plannet']")
+            page.click("#hero-kpi-strip [data-kpi-id='undisclosed']")
             page.wait_for_timeout(120)
-            import json
-            expected_open = json.loads((WEB_DIR / "data" / "dataset.json").read_text(encoding="utf-8"))["headline"]["open_data_payers"]
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() == expected_open, (
-                f"Expected {expected_open} filtered Open Plan-Net payers"
+            expected_undisclosed = sum(
+                1 for payer in ds_json.get("payers", []) if (payer.get("epa_depth") or {}).get("disclosure_tier") == "undisclosed"
+            )
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == expected_undisclosed, (
+                f"Expected {expected_undisclosed} filtered Undisclosed payers"
             )
             # Reset filters and return to readiness view
             page.select_option("#posture-select", "ALL")
