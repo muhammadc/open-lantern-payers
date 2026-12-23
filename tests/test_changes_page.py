@@ -243,13 +243,27 @@ def test_redesigned_changes_page_structure_and_controls() -> None:
     assert 'hidden data-quiet="true"' in page
     # Dense changelog table
     assert 'class="data-table chg-log-table"' in page
-    # Remote MCP Server section with tools, resources, and client code examples
-    assert 'id="mcp-access"' in page
-    assert "https://payerlantern.org/mcp" in page
-    assert "server-card.json" in page
+    # Remote MCP Server section moved off /changes/ into the Data Page drawer; meta bar links there
+    assert 'id="mcp-access"' not in page
+    assert 'href="../#mcp-access"' in page
+
+
+def test_mcp_section_in_data_page_drawer() -> None:
+    index_html = (Path(__file__).resolve().parents[1] / "web" / "index.html").read_text(encoding="utf-8")
+    drawer_start = index_html.index('id="research-exports-drawer"')
+    drawer_end = index_html.index("</details>", drawer_start)
+    drawer = index_html[drawer_start:drawer_end]
+
+    assert "Download Open Datasets and Connect to Open Lantern MCP" in drawer
+    assert 'id="exports-table"' in drawer
+    assert 'id="mcp-access"' in drawer
+    assert drawer.index('id="exports-table"') < drawer.index('id="mcp-access"')
+    assert "https://payerlantern.org/mcp" in drawer
+    assert "server-card.json" in drawer
     for tool in ("search_payers", "get_payer_dossier", "get_epa_market_summary"):
-        assert tool in page
+        assert tool in drawer
     for tab in ("claude", "openai", "gemini", "cursor", "curl", "python"):
-        assert f'data-mcp-tab="{tab}"' in page
+        assert f'data-mcp-tab="{tab}"' in drawer
+
 
 

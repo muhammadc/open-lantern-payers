@@ -296,6 +296,8 @@
       counties: "research",
       explorer: "research",
       opendata: "research",
+      mcp: "research",
+      "mcp-access": "research",
       "find-my-payer": "readiness",
     };
     const normalized = aliasMap[viewName] || viewName;
@@ -324,6 +326,17 @@
       panel.hidden = !isMatch;
       panel.classList.toggle("active", isMatch);
     });
+
+    if (viewName === "mcp-access" || viewName === "mcp") {
+      const drawer = $("#research-exports-drawer");
+      if (drawer) drawer.open = true;
+      const mcpEl = $("#mcp-access");
+      if (mcpEl) {
+        window.requestAnimationFrame(() => {
+          mcpEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    }
 
     const url = new URL(window.location.href);
     const hadPayerRoute = Boolean(extractPayerSlugFromLocation(url));
@@ -4914,6 +4927,20 @@
       )
       .join("");
 
+    const mcpDeepCount = (state.data.payers || []).length || h.total_payers_audited;
+    const mcpUniSum = (state.data.universe_summary && state.data.universe_summary.summary) || {};
+    const mcpUniCount = mcpUniSum.total_parent_orgs || (state.data.payer_universe || []).length;
+    if (mcpDeepCount) {
+      $$("[data-mcp-deep-count]").forEach((el) => {
+        el.textContent = String(mcpDeepCount);
+      });
+    }
+    if (mcpUniCount) {
+      $$("[data-mcp-uni-count]").forEach((el) => {
+        el.textContent = String(mcpUniCount);
+      });
+    }
+
     $("#provenance-tbody").innerHTML = (state.data.provenance_manifest || [])
       .map(
         (p) => `
@@ -5502,6 +5529,60 @@
       if (extractPayerSlugFromLocation()) return;
       const h = window.location.hash.replace("#", "");
       if (h) switchView(h, false);
+    });
+
+    // Remote MCP Server client tabs + copy-to-clipboard buttons
+    $$("[data-mcp-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const tid = tab.getAttribute("data-mcp-tab");
+        $$("[data-mcp-tab]").forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        $$("[data-mcp-panel]").forEach((p) => {
+          p.hidden = p.getAttribute("data-mcp-panel") !== tid;
+        });
+      });
+    });
+
+    $$("[data-copy-target]").forEach((btnCopy) => {
+      btnCopy.addEventListener("click", () => {
+        const targetId = btnCopy.getAttribute("data-copy-target");
+        const el = targetId ? document.getElementById(targetId) : null;
+        if (!el) return;
+        const txt = el.textContent || "";
+        const flash = (label) => {
+          const orig = btnCopy.getAttribute("data-orig-label") || btnCopy.textContent;
+          btnCopy.setAttribute("data-orig-label", orig);
+          btnCopy.textContent = label;
+          btnCopy.classList.toggle("is-copied", label === "Copied");
+          window.setTimeout(() => {
+            btnCopy.textContent = orig;
+            btnCopy.classList.remove("is-copied");
+          }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(
+            () => flash("Copied"),
+            () => flash("Copy failed")
+          );
+        } else {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            flash("Copied");
+          } catch (e) {
+            flash("Copy failed");
+          }
+        }
+      });
     });
   }
 

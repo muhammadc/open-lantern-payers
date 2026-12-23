@@ -59,7 +59,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=42" />
+  <link rel="stylesheet" href="styles.css?v=43" />
   <script>
     (function () {
       var saved = null;
@@ -646,11 +646,11 @@
               </div>
             </details>
 
-            <!-- DRAWER 4: OPEN ePA DATASETS (CC BY 4.0) -->
+            <!-- DRAWER 4: OPEN ePA DATASETS & REMOTE MCP SERVER -->
             <details class="disclosure-panel" id="research-exports-drawer">
               <summary>
-                <span class="disclosure-title">Download Open Datasets (CC BY 4.0)</span>
-                <span class="disclosure-hint">CC BY 4.0</span>
+                <span class="disclosure-title">Download Open Datasets and Connect to Open Lantern MCP</span>
+                <span class="disclosure-hint">CC BY 4.0 · MCP</span>
               </summary>
               <div class="disclosure-body">
                 <div class="table-wrap">
@@ -665,6 +665,298 @@
                     </thead>
                     <tbody id="exports-tbody"></tbody>
                   </table>
+                </div>
+
+                <div class="mcp-drawer-section" id="mcp-access" aria-labelledby="mcp-heading">
+                  <p class="section-eyebrow">Agent &amp; API Access</p>
+                  <div class="mcp-drawer-header">
+                    <h3 class="sub-section-title" id="mcp-heading">Remote MCP Server</h3>
+                    <a class="chg-window-badge mono chg-inline-link" href="https://payerlantern.org/.well-known/mcp/server-card.json" target="_blank" rel="noopener">server-card.json &#8599;</a>
+                  </div>
+                  <p class="section-lead">Connect Claude, ChatGPT, Gemini, Cursor, or any Model Context Protocol client to query live CMS-0057-F payer readiness across <span class="mono" data-mcp-deep-count>116</span> deep-audited plans and <span class="mono" data-mcp-uni-count>387</span> regulated parent organizations. Read-only, unauthenticated, CC BY 4.0.</p>
+                  <div class="chg-mcp-meta">
+                    <div class="chg-mcp-meta-cell">
+                      <span class="chg-mcp-meta-label">Endpoint URL</span>
+                      <div class="chg-mcp-endpoint-row">
+                        <code class="mono chg-mcp-endpoint" id="mcp-endpoint-url">https://payerlantern.org/mcp</code>
+                        <button type="button" class="chg-copy-btn mono" data-copy-target="mcp-endpoint-url">Copy</button>
+                      </div>
+                    </div>
+                    <div class="chg-mcp-meta-cell">
+                      <span class="chg-mcp-meta-label">Transport</span>
+                      <span class="mono chg-mcp-meta-val">Streamable HTTP · JSON-RPC 2.0</span>
+                    </div>
+                    <div class="chg-mcp-meta-cell">
+                      <span class="chg-mcp-meta-label">Auth / Cache</span>
+                      <span class="mono chg-mcp-meta-val">None (read-only) · 300s edge cache</span>
+                    </div>
+                    <div class="chg-mcp-meta-cell">
+                      <span class="chg-mcp-meta-label">Protocol Versions</span>
+                      <span class="mono chg-mcp-meta-val">2025-03-26 · 2026-07-28</span>
+                    </div>
+                  </div>
+                  <div class="chg-mcp-ref-grid">
+                    <div class="table-wrap">
+                      <table class="data-table chg-mcp-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Tool</th>
+                            <th scope="col">Arguments</th>
+                            <th scope="col">Description</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="mono chg-mcp-name">search_payers</td>
+                            <td class="mono chg-mcp-args">query, state, disclosure_tier, program, um_vendor, min_score, include_universe, limit</td>
+                            <td>Search <span data-mcp-deep-count>116</span> deep-audited plans (or all <span data-mcp-uni-count>387</span> regulated orgs with <code>include_universe: true</code>).</td>
+                          </tr>
+                          <tr>
+                            <td class="mono chg-mcp-name">get_payer_dossier</td>
+                            <td class="mono chg-mcp-args">payer_id <span class="chg-req-tag">required</span></td>
+                            <td>Full readiness dossier + 4-part score breakdown (<code>45/25/15/15</code>) by ID, name, or alias.</td>
+                          </tr>
+                          <tr>
+                            <td class="mono chg-mcp-name">get_epa_market_summary</td>
+                            <td class="mono chg-mcp-args">{}</td>
+                            <td>Snapshot date, disclosure tier &amp; workflow counts, regulated lives share, and Availity/OnyxOS hub totals.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="table-wrap">
+                      <table class="data-table chg-mcp-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Resource</th>
+                            <th scope="col">MIME</th>
+                            <th scope="col">Description</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="mono"><a href="https://payerlantern.org/data/dataset.json" target="_blank" rel="noopener">dataset.json &#8599;</a></td>
+                            <td class="mono muted">application/json</td>
+                            <td>Full live telemetry dataset (edge-cached 300s).</td>
+                          </tr>
+                          <tr>
+                            <td class="mono"><a href="https://payerlantern.org/llms.txt" target="_blank" rel="noopener">llms.txt &#8599;</a></td>
+                            <td class="mono muted">text/markdown</td>
+                            <td>Concise llmstxt.org index and top payer dossiers.</td>
+                          </tr>
+                          <tr>
+                            <td class="mono"><a href="https://payerlantern.org/llms-full.txt" target="_blank" rel="noopener">llms-full.txt &#8599;</a></td>
+                            <td class="mono muted">text/markdown</td>
+                            <td>Single-fetch Markdown reference with rubric and <span data-mcp-deep-count>116</span>-payer table.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="chg-mcp-examples">
+                    <div class="chg-mcp-tablist" role="tablist" aria-label="MCP client setup examples">
+                      <button type="button" role="tab" class="chg-mcp-tab is-active" id="mcp-tab-claude" aria-controls="mcp-panel-claude" aria-selected="true" data-mcp-tab="claude">Claude</button>
+                      <button type="button" role="tab" class="chg-mcp-tab" id="mcp-tab-openai" aria-controls="mcp-panel-openai" aria-selected="false" data-mcp-tab="openai">ChatGPT / OpenAI</button>
+                      <button type="button" role="tab" class="chg-mcp-tab" id="mcp-tab-gemini" aria-controls="mcp-panel-gemini" aria-selected="false" data-mcp-tab="gemini">Gemini</button>
+                      <button type="button" role="tab" class="chg-mcp-tab" id="mcp-tab-cursor" aria-controls="mcp-panel-cursor" aria-selected="false" data-mcp-tab="cursor">Cursor / VS Code</button>
+                      <button type="button" role="tab" class="chg-mcp-tab" id="mcp-tab-curl" aria-controls="mcp-panel-curl" aria-selected="false" data-mcp-tab="curl">cURL</button>
+                      <button type="button" role="tab" class="chg-mcp-tab" id="mcp-tab-python" aria-controls="mcp-panel-python" aria-selected="false" data-mcp-tab="python">Python</button>
+                    </div>
+                    <div role="tabpanel" id="mcp-panel-claude" aria-labelledby="mcp-tab-claude" class="chg-mcp-panel" data-mcp-panel="claude">
+                      <p class="chg-mcp-note"><strong>Claude.ai / Desktop:</strong> Add custom connector URL <code class="mono">https://payerlantern.org/mcp</code> (no auth). For <strong>Claude Code</strong> CLI, run the command below; for older Desktop builds, use <code>mcp-remote</code>.</p>
+                      <div class="chg-code-card">
+                        <div class="chg-code-head">
+                          <span class="chg-code-label mono">Claude Code CLI</span>
+                          <button type="button" class="chg-copy-btn mono" data-copy-target="code-claude-cli">Copy</button>
+                        </div>
+                        <pre class="chg-code-pre" data-lang="bash"><code id="code-claude-cli" class="mono">claude mcp add --transport http open-lantern https://payerlantern.org/mcp</code></pre>
+                      </div>
+                      <div class="chg-code-card">
+                        <div class="chg-code-head">
+                          <span class="chg-code-label mono">claude_desktop_config.json (via mcp-remote)</span>
+                          <button type="button" class="chg-copy-btn mono" data-copy-target="code-claude-json">Copy</button>
+                        </div>
+                        <pre class="chg-code-pre" data-lang="json"><code id="code-claude-json" class="mono">{
+  &quot;mcpServers&quot;: {
+    &quot;open-lantern&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;mcp-remote&quot;,
+        &quot;https://payerlantern.org/mcp&quot;
+      ]
+    }
+  }
+}</code></pre>
+                      </div>
+                      <div class="chg-code-card">
+                        <div class="chg-code-head">
+                          <span class="chg-code-label mono">Anthropic Messages API (Python)</span>
+                          <button type="button" class="chg-copy-btn mono" data-copy-target="code-claude-api">Copy</button>
+                        </div>
+                        <pre class="chg-code-pre" data-lang="python"><code id="code-claude-api" class="mono">import anthropic
+
+client = anthropic.Anthropic()
+resp = client.messages.create(
+    model=&quot;claude-sonnet-4-5&quot;,
+    max_tokens=1024,
+    mcp_servers=[{
+        &quot;type&quot;: &quot;url&quot;,
+        &quot;url&quot;: &quot;https://payerlantern.org/mcp&quot;,
+        &quot;name&quot;: &quot;open-lantern&quot;,
+    }],
+    messages=[{
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: &quot;Which US health plans publish open FHIR ePA specs right now?&quot;
+    }],
+)
+print(resp.content)</code></pre>
+                      </div>
+                    </div>
+                    <div role="tabpanel" id="mcp-panel-openai" aria-labelledby="mcp-tab-openai" class="chg-mcp-panel" data-mcp-panel="openai" hidden>
+                      <p class="chg-mcp-note"><strong>ChatGPT:</strong> Enable Developer Mode &#8594; Connectors &#8594; Create with server URL <code class="mono">https://payerlantern.org/mcp</code> (no authentication). Or call it directly from the OpenAI <strong>Responses API</strong>:</p>
+                      <div class="chg-code-card">
+                        <div class="chg-code-head">
+                          <span class="chg-code-label mono">OpenAI Responses API (Python)</span>
+                          <button type="button" class="chg-copy-btn mono" data-copy-target="code-openai-py">Copy</button>
+                        </div>
+                        <pre class="chg-code-pre" data-lang="python"><code id="code-openai-py" class="mono">from openai import OpenAI
+
+client = OpenAI()
+resp = client.responses.create(
+    model=&quot;gpt-5&quot;,
+    tools=[{
+        &quot;type&quot;: &quot;mcp&quot;,
+        &quot;server_label&quot;: &quot;open_lantern&quot;,
+        &quot;server_url&quot;: &quot;https://payerlantern.org/mcp&quot;,
+        &quot;require_approval&quot;: &quot;never&quot;,
+    }],
+    input=&quot;Compare Aetna and Humana&#x27;s 45/25/15/15 CMS-0057-F readiness scores.&quot;,
+)
+print(resp.output_text)</code></pre>
+                      </div>
+                    </div>
+                    <div role="tabpanel" id="mcp-panel-gemini" aria-labelledby="mcp-tab-gemini" class="chg-mcp-panel" data-mcp-panel="gemini" hidden>
+                      <p class="chg-mcp-note"><strong>Gemini CLI:</strong> Add <code class="mono">https://payerlantern.org/mcp</code> to <code>~/.gemini/settings.json</code>. From the <strong>google-genai</strong> SDK, fetch JSON-RPC tool outputs directly or pass <code>/llms-full.txt</code> as context:</p>
+                      <div class="chg-code-card">
+                        <div class="chg-code-head">
+                          <span class="chg-code-label mono">Gemini CLI (~/.gemini/settings.json)</span>
+                          <button type="button" class="chg-copy-btn mono" data-copy-target="code-gemini-cli">Copy</button>
+                        </div>
+                        <pre class="chg-code-pre" data-lang="json"><code id="code-gemini-cli" class="mono">{
+  &quot;mcpServers&quot;: {
+    &quot;open-lantern&quot;: {
+      &quot;httpUrl&quot;: &quot;https://payerlantern.org/mcp&quot;
+    }
+  }
+}</code></pre>
+                      </div>
+                      <div class="chg-code-card">
+                        <div class="chg-code-head">
+                          <span class="chg-code-label mono">Gemini API (google-genai Python)</span>
+                          <button type="button" class="chg-copy-btn mono" data-copy-target="code-gemini-py">Copy</button>
+                        </div>
+                        <pre class="chg-code-pre" data-lang="python"><code id="code-gemini-py" class="mono">import httpx
+from google import genai
+
+# Fetch live summary or payer dossier from the stateless MCP endpoint
+summary = httpx.post(
+    &quot;https://payerlantern.org/mcp&quot;,
+    json={
+        &quot;jsonrpc&quot;: &quot;2.0&quot;,
+        &quot;id&quot;: 1,
+        &quot;method&quot;: &quot;tools/call&quot;,
+        &quot;params&quot;: {&quot;name&quot;: &quot;get_epa_market_summary&quot;, &quot;arguments&quot;: {}},
+    },
+    timeout=15.0,
+).json()[&quot;result&quot;][&quot;content&quot;][0][&quot;text&quot;]
+
+client = genai.Client()
+resp = client.models.generate_content(
+    model=&quot;gemini-2.5-flash&quot;,
+    contents=f&quot;Summarize CMS-0057-F ePA readiness in 3 bullets:\n{summary}&quot;,
+)
+print(resp.text)</code></pre>
+                      </div>
+                    </div>
+                    <div role="tabpanel" id="mcp-panel-cursor" aria-labelledby="mcp-tab-cursor" class="chg-mcp-panel" data-mcp-panel="cursor" hidden>
+                      <p class="chg-mcp-note">Drop into <code>.cursor/mcp.json</code> (Cursor) or <code>.vscode/mcp.json</code> (VS Code Copilot MCP) to expose all 3 tools and 3 resources in your editor:</p>
+                      <div class="chg-code-card">
+                        <div class="chg-code-head">
+                          <span class="chg-code-label mono">.cursor/mcp.json · .vscode/mcp.json</span>
+                          <button type="button" class="chg-copy-btn mono" data-copy-target="code-cursor-json">Copy</button>
+                        </div>
+                        <pre class="chg-code-pre" data-lang="json"><code id="code-cursor-json" class="mono">{
+  &quot;mcpServers&quot;: {
+    &quot;open-lantern&quot;: {
+      &quot;url&quot;: &quot;https://payerlantern.org/mcp&quot;
+    }
+  }
+}</code></pre>
+                      </div>
+                    </div>
+                    <div role="tabpanel" id="mcp-panel-curl" aria-labelledby="mcp-tab-curl" class="chg-mcp-panel" data-mcp-panel="curl" hidden>
+                      <p class="chg-mcp-note">Stateless JSON-RPC 2.0 over Streamable HTTP — no session ID, API key, or SDK required:</p>
+                      <div class="chg-code-card">
+                        <div class="chg-code-head">
+                          <span class="chg-code-label mono">cURL · JSON-RPC 2.0</span>
+                          <button type="button" class="chg-copy-btn mono" data-copy-target="code-curl">Copy</button>
+                        </div>
+                        <pre class="chg-code-pre" data-lang="bash"><code id="code-curl" class="mono"># Health &amp; discovery (GET)
+curl -s https://payerlantern.org/mcp | jq .
+
+# Market-wide CMS-0057-F summary
+curl -s https://payerlantern.org/mcp \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;get_epa_market_summary&quot;,&quot;arguments&quot;:{}}}&#x27; | jq .
+
+# Search deep-audited payers with open FHIR ePA specs
+curl -s https://payerlantern.org/mcp \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;search_payers&quot;,&quot;arguments&quot;:{&quot;disclosure_tier&quot;:&quot;fhir_documented&quot;}}}&#x27; | jq .
+
+# Fetch a single payer dossier + 45/25/15/15 score breakdown
+curl -s https://payerlantern.org/mcp \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;get_payer_dossier&quot;,&quot;arguments&quot;:{&quot;payer_id&quot;:&quot;humana&quot;}}}&#x27; | jq .</code></pre>
+                      </div>
+                    </div>
+                    <div role="tabpanel" id="mcp-panel-python" aria-labelledby="mcp-tab-python" class="chg-mcp-panel" data-mcp-panel="python" hidden>
+                      <p class="chg-mcp-note">Minimal read-only helper using <code>httpx</code> (or swap for stdlib <code>urllib.request</code>):</p>
+                      <div class="chg-code-card">
+                        <div class="chg-code-head">
+                          <span class="chg-code-label mono">Python (httpx)</span>
+                          <button type="button" class="chg-copy-btn mono" data-copy-target="code-python">Copy</button>
+                        </div>
+                        <pre class="chg-code-pre" data-lang="python"><code id="code-python" class="mono">import httpx
+
+def call_mcp(tool_name: str, arguments: dict | None = None) -&gt; str:
+    res = httpx.post(
+        &quot;https://payerlantern.org/mcp&quot;,
+        json={
+            &quot;jsonrpc&quot;: &quot;2.0&quot;,
+            &quot;id&quot;: 1,
+            &quot;method&quot;: &quot;tools/call&quot;,
+            &quot;params&quot;: {&quot;name&quot;: tool_name, &quot;arguments&quot;: arguments or {}},
+        },
+        timeout=15.0,
+    )
+    res.raise_for_status()
+    return res.json()[&quot;result&quot;][&quot;content&quot;][0][&quot;text&quot;]
+
+print(call_mcp(&quot;search_payers&quot;, {&quot;state&quot;: &quot;CA&quot;, &quot;um_vendor&quot;: &quot;evicore&quot;}))
+print(call_mcp(&quot;get_payer_dossier&quot;, {&quot;payer_id&quot;: &quot;aetna&quot;}))</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chg-mcp-prompts">
+                    <span class="chg-mcp-meta-label">Example prompts once connected</span>
+                    <ul class="chg-prompt-list">
+                      <li>&#8220;Which US health plans publish open FHIR ePA specs, and what changed in their scores?&#8221;</li>
+                      <li>&#8220;Look up Humana&#8217;s 45/25/15/15 readiness score breakdown and delegated UM carve-outs.&#8221;</li>
+                      <li>&#8220;List California plans routing specialty prior auth through EviCore or Carelon.&#8221;</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </details>
@@ -713,6 +1005,6 @@
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=53" defer></script>
+  <script src="app.js?v=54" defer></script>
 </body>
 </html>

@@ -5897,7 +5897,48 @@ body[data-theme="dark"].changes-page {
   }
 }
 
-/* Remote MCP Server section on /changes/ (zero shadows, hairline borders) */
+/* Remote MCP Server section inside Data page drawer (zero shadows, hairline borders) */
+.mcp-drawer-section {
+  --chg-teal: #0f766e;
+  --chg-teal-bg: #f0fdfa;
+  --chg-teal-border: #99f6e4;
+  --chg-amber: #b45309;
+  --chg-amber-bg: #fffbeb;
+  --chg-amber-border: #fde68a;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .mcp-drawer-section {
+  --chg-teal: #2dd4bf;
+  --chg-teal-bg: rgba(20, 184, 166, 0.13);
+  --chg-teal-border: rgba(45, 212, 191, 0.30);
+  --chg-amber: #fbbf24;
+  --chg-amber-bg: rgba(245, 158, 11, 0.14);
+  --chg-amber-border: rgba(251, 191, 36, 0.30);
+}
+
+.mcp-drawer-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 6px;
+}
+
+.mcp-drawer-header .sub-section-title {
+  margin: 0;
+}
+
+.mcp-drawer-section .section-lead {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
 .chg-mcp-meta {
   display: grid;
   grid-template-columns: minmax(250px, 1.45fr) repeat(3, minmax(0, 1fr));
