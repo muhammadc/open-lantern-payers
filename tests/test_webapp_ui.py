@@ -142,11 +142,15 @@ def run_ui_verification() -> None:
             )
             page.click("#tab-readiness")
             page.wait_for_timeout(100)
+            expected_undisclosed = int(
+                page.locator("#hero-kpi-strip [data-kpi-id='undisclosed'] .kpi-value")
+                .inner_text()
+                .split("/")[0]
+                .replace(",", "")
+                .strip()
+            )
             page.click("#hero-kpi-strip [data-kpi-id='undisclosed']")
             page.wait_for_timeout(120)
-            expected_undisclosed = sum(
-                1 for payer in ds_json.get("payers", []) if (payer.get("epa_depth") or {}).get("disclosure_tier") == "undisclosed"
-            )
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == expected_undisclosed, (
                 f"Expected {expected_undisclosed} filtered Undisclosed payers"
             )

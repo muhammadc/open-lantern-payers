@@ -4017,6 +4017,8 @@
         if (!state.payerMix.includes(p.payer_id)) return false;
       } else if (state.epaTierFilter === "hub_announced") {
         if (!hub || epa.disclosure_tier === "fhir_documented" || epa.disclosure_tier === "preview_documented") return false;
+      } else if (state.epaTierFilter === "undisclosed") {
+        if (hub || epa.disclosure_tier === "fhir_documented" || epa.disclosure_tier === "preview_documented") return false;
       } else if (state.epaTierFilter !== "ALL" && epa.disclosure_tier !== state.epaTierFilter) {
         return false;
       }
