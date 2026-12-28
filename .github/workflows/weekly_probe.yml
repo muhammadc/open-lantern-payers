@@ -1,15 +1,49 @@
 name: Weekly Payer Plan-Net Telemetry Probe
 
 on:
+  # Primary trigger is an on-time Monday 3:45 AM America/Los_Angeles (6:45 AM ET) workflow_dispatch
+  # after overnight payer/MMIS maintenance windows close. This 12:45 UTC schedule serves as a
+  # self-healing backup and exits in ~3s via `preflight` if today's snapshot already landed.
   schedule:
-    - cron: "23 6 * * 1"
+    - cron: "45 12 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: "weekly-probe"
+  cancel-in-progress: false
+
 jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      should_run: ${{ steps.guard.outputs.should_run }}
+    steps:
+      - name: Checkout recent commit history for schedule dedup check
+        if: github.event_name == 'schedule'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 25
+
+      - name: Skip delayed cron if today's snapshot already landed
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            TODAY="$(date -u +%Y-%m-%d)"
+            if git log -n 25 --fixed-strings --grep="chore(telemetry): weekly Plan-Net & hub conformance snapshot $TODAY" --oneline | grep -q .; then
+              echo "::notice::Telemetry snapshot for $TODAY already landed on main; skipping backup schedule run."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "should_run=true" >> "$GITHUB_OUTPUT"
+
   weekly-probe:
+    needs: preflight
+    if: needs.preflight.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
