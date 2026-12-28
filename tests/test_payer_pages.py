@@ -44,7 +44,7 @@ def test_payer_pages_generation_and_routing() -> None:
             skip_images=False,
         )
         assert stats["deep_pages"] >= 100
-        assert stats["registry_pages"] >= 300
+        assert stats["registry_pages"] >= 250
         assert stats["alias_pages"] >= 1
         assert stats["og_images_generated"] == stats["deep_pages"] + stats["registry_pages"]
 

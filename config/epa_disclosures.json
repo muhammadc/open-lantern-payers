@@ -2291,7 +2291,21 @@
       "aliases": [
         "BCBSWY",
         "BCBS Wyoming"
-      ]
+      ],
+      "review_dismissed": {
+        "reason": "Educational and policy bulletin summarizing the CMS-0057-F mandate with Highmark affiliate overview PDFs; lacks concrete Da Vinci CRD/DTR/PAS technical specifications or developer endpoints.",
+        "reviewed_utc": "2026-12-28T00:00:00Z",
+        "dismissed_urls": [
+          "https://www.bcbswy.com/interoperability-prior-authorization-rule/"
+        ],
+        "dismissed_markers": [
+          "cms_0057",
+          "hub:availity",
+          "payer_to_payer",
+          "prior_auth_api",
+          "provider_access"
+        ]
+      }
     },
     "la-care-health-plan": {
       "disclosure_tier": "undisclosed",
@@ -4152,13 +4166,13 @@
       ]
     },
     "blue-kc": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
+      "disclosure_tier": "fhir_documented",
+      "disclosure_tier_label": "Public FHIR ePA Specs",
       "workflows": {
-        "crd": "undisclosed",
-        "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
-        "pas_updates_push": "undisclosed",
+        "crd": "documented_auth_gated",
+        "dtr": "documented_auth_gated",
+        "pas_submit": "documented_auth_gated",
+        "pas_updates_push": "documented_auth_gated",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
       },
@@ -4172,8 +4186,9 @@
       "lob_scope_disclosure": "Undisclosed Publicly",
       "specialty_procedure_disclosure": "Undisclosed Publicly",
       "delegated_um_carveouts": "Undisclosed in public FHIR docs",
-      "evidence_url": "https://data.bluekc.com/",
-      "evidence_notes": "Publishes open Zelis/Sapphire FHIR R4 Provider Directory API on data.bluekc.com; provider newsletter invites EHR FHIR ePA testing via account executives without publishing public CRD/DTR/PAS specs. Affiliated with Highmark Inc. (Mar 2026). Hub/EHR signal (scored in hub score, not ePA specs): OnyxOS/Safhir PA hub roster.",
+      "evidence_url": "https://bluekcmemberportal.azureedge.net/pdf/2026/ePA-Implementation-Config-Guide.pdf",
+      "secondary_spec_domain": "data.bluekc.com",
+      "evidence_notes": "Publishes 27-page ePA Implementation & Configuration Guide (SHA-256: aec062c7d1) specifying Da Vinci CRD CDS hooks (order-sign / discovery at /epa/cds-services), DTR $questionnaire-package & adaptive questionnaires, PAS Claim $submit and $inquire, and Subscription push notifications (/epa/subscription-notification) under OAuth 2.0 SLAP scopes. Includes BCBSA Alpha Prefix inter-plan routing. Also operates open Zelis/Sapphire FHIR R4 Provider Directory on data.bluekc.com and participates in OnyxOS/Safhir PA hub roster.",
       "is_top_payer": false,
       "top_rank": null,
       "footprint_label": "Kansas City Metro (MO / KS)",

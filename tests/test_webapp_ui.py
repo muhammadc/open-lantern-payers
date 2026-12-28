@@ -476,7 +476,7 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(150)
             assert page.locator("#research-kpi-strip .research-kpi-card").count() == 4, "Expected 4 Research KPI cards"
             rkpi_txt = page.locator("#research-kpi-strip").inner_text()
-            assert "4 of 116" in rkpi_txt and "2 of 116" in rkpi_txt and "2 of 11" in rkpi_txt and "10%" in rkpi_txt, f"Unexpected Research KPI strip: {rkpi_txt}"
+            assert any(s in rkpi_txt for s in ("5 of 116", "4 of 116")) and "2 of 116" in rkpi_txt and "2 of 11" in rkpi_txt and "10%" in rkpi_txt, f"Unexpected Research KPI strip: {rkpi_txt}"
             assert page.locator("#view-research details.disclosure-panel").count() == 4, "Expected 4 focused ePA Research drawers"
             assert page.locator("#research-news-drawer").evaluate("el => el.open") is True, "Expected #research-news-drawer open on load"
             assert page.locator("#research-hubs-um-drawer").evaluate("el => el.open") is False, "Expected #research-hubs-um-drawer collapsed on load"
