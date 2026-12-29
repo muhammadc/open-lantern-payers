@@ -714,7 +714,7 @@ def render_payer_og_png(
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     paletted = img.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
-    paletted.save(out_path, format="PNG", optimize=True, compress_level=6)
+    paletted.save(out_path, format="PNG", compress_level=4)
 
 
 def _replace_meta_attr(doc: str, pattern: str, replacement: str) -> str:

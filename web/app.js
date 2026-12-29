@@ -6121,10 +6121,10 @@
     initParallaxScroll();
     try {
       const [cfgResp, dataResp, feedResp, geoResp] = await Promise.all([
-        fetch(siteAssetUrl("site-config.json"), { cache: "no-cache" }),
-        fetch(siteAssetUrl("data/dataset.json"), { cache: "no-cache" }),
-        fetch(siteAssetUrl("research-feed.json"), { cache: "no-cache" }),
-        fetch(siteAssetUrl("us-states-map.json"), { cache: "no-cache" }),
+        fetch(siteAssetUrl("site-config.json"), { cache: "default" }),
+        fetch(siteAssetUrl("data/dataset.json"), { cache: "default" }),
+        fetch(siteAssetUrl("research-feed.json"), { cache: "default" }),
+        fetch(siteAssetUrl("us-states-map.json"), { cache: "default" }),
       ]);
       if (!cfgResp.ok) throw new Error(`Config HTTP ${cfgResp.status}`);
       if (!dataResp.ok) throw new Error(`Dataset HTTP ${dataResp.status}`);
