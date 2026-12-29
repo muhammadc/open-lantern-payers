@@ -257,8 +257,9 @@ def _group_rows_html(rows: list[dict[str, Any]], payer_prefix: str, fallback_dat
         score = _score_pill_html(r)
         changes = "".join(_change_line_html(c) for c in r.get("changes") or [])
         extra = ""
-        if r.get("source_url"):
-            extra = f'<a class="chg-source" href="{_e(r["source_url"])}" target="_blank" rel="noopener nofollow">source ↗</a>'
+        src_u = str(r.get("source_url") or "").strip()
+        if src_u.startswith(("https://", "http://")):
+            extra = f'<a class="chg-source" href="{_e(src_u)}" target="_blank" rel="noopener nofollow">source ↗</a>'
         reg_tag = '<span class="chg-kind-tag" title="Registry-tracked organization (not deep-audited)">registry</span>' if r.get("kind") == "registry" else ""
         items.append(
             f'<li class="chg-row" data-payer="{_e((r["name"] + " " + r["slug"]).lower())}" data-dir="{_e(r.get("direction") or "neutral")}">'
@@ -1038,7 +1039,13 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }}
+
+      function safeHttpUrl(u) {{
+        var s = String(u == null ? "" : u).trim();
+        return s.indexOf("https://") === 0 || s.indexOf("http://") === 0 ? s : "";
       }}
 
       function parseDay(s) {{
@@ -1218,7 +1225,8 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
           var rowsHtml = rows.map(function (r) {{
             var dm = dirMeta(r);
             var regTag = r.kind === "registry" ? '<span class="chg-kind-tag" title="Registry-tracked organization (not deep-audited)">registry</span>' : "";
-            var src = r.source_url ? '<a class="chg-source" href="' + esc(r.source_url) + '" target="_blank" rel="noopener nofollow">source ↗</a>' : "";
+            var safeSrc = safeHttpUrl(r.source_url);
+            var src = safeSrc ? '<a class="chg-source" href="' + esc(safeSrc) + '" target="_blank" rel="noopener nofollow">source ↗</a>' : "";
             var chgItems = (r.changes || []).map(function (c) {{
               var suf = "";
               if (c.endpoint_host && (c.kind === "posture" || c.kind === "smart_config" || c.kind === "plannet_resources")) {{

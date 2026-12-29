@@ -468,7 +468,7 @@
           ${milestones
             .map((m) => {
               const linksHtml = (m.links || [])
-                .map((lnk) => `<a href="${esc(lnk.url)}" target="_blank" rel="noopener">${esc(lnk.label)} &nearr;</a>`)
+                .map((lnk) => `<a href="${esc(safeHttpUrl(lnk.url))}" target="_blank" rel="noopener">${esc(lnk.label)} &nearr;</a>`)
                 .join("");
               return `
               <div class="reg-scope-item">
@@ -5971,8 +5971,10 @@
               const q = String(args.query || "").trim().toLowerCase();
               const st = String(args.state || "").trim().toUpperCase();
               const tier = String(args.disclosure_tier || "").trim().toLowerCase();
-              const minScore = Number(args.min_score || 0);
-              const limit = Math.max(1, Math.min(100, Number(args.limit || 20)));
+              const rawMin = args.min_score === undefined || args.min_score === null || args.min_score === "" ? 0 : Number(args.min_score);
+              const minScore = Number.isFinite(rawMin) ? Math.max(0, Math.min(100, rawMin)) : 0;
+              const rawLim = args.limit === undefined || args.limit === null || args.limit === "" ? 20 : Number(args.limit);
+              const limit = Number.isFinite(rawLim) ? Math.max(1, Math.min(100, Math.trunc(rawLim))) : 20;
               const rows = (state.data.payers || [])
                 .filter((p) => {
                   const epa = p.epa_depth || {};

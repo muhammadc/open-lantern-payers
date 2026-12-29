@@ -839,11 +839,13 @@ def build_payer_html(template_html: str, record: dict[str, Any]) -> str:
     else:
         wf_block = ""
     links_html = []
-    if ssr.get("portal_url"):
-        u = html.escape(str(ssr["portal_url"]), quote=True)
+    raw_portal = str(ssr.get("portal_url") or "").strip()
+    if raw_portal.startswith(("https://", "http://")):
+        u = html.escape(raw_portal, quote=True)
         links_html.append(f'<li><strong>Developer / Portal URL:</strong> <a href="{u}" rel="noopener">{u}</a></li>')
-    if ssr.get("fhir_url"):
-        u = html.escape(str(ssr["fhir_url"]), quote=True)
+    raw_fhir = str(ssr.get("fhir_url") or "").strip()
+    if raw_fhir.startswith(("https://", "http://")):
+        u = html.escape(raw_fhir, quote=True)
         links_html.append(f'<li><strong>Plan-Net FHIR Base URL:</strong> <a href="{u}" rel="noopener">{u}</a></li>')
     links_block = f"<h2>Endpoints &amp; References</h2><ul>{''.join(links_html)}</ul>" if links_html else ""
     ssr_html = (
@@ -1049,8 +1051,20 @@ def build_all(
             for sz in sizes:
                 get_font(fk, sz)
 
+    payer_dir_resolved = payer_dir.resolve()
+    safe_slug_re = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+
+    def _resolve_safe_slug_dir(raw_slug: str) -> Path:
+        s = str(raw_slug or "").strip()
+        if not safe_slug_re.fullmatch(s):
+            raise ValueError(f"Unsafe payer slug rejected during static build: {raw_slug!r}")
+        target = (payer_dir_resolved / s).resolve()
+        if target == payer_dir_resolved or not target.is_relative_to(payer_dir_resolved):
+            raise ValueError(f"Payer slug escapes output directory: {raw_slug!r}")
+        return target
+
     def _emit_one(rec: dict[str, Any]) -> int:
-        slug_dir = payer_dir / rec["slug"]
+        slug_dir = _resolve_safe_slug_dir(rec["slug"])
         slug_dir.mkdir(parents=True, exist_ok=True)
         (slug_dir / "index.html").write_text(build_payer_html(template_html, rec), encoding="utf-8")
         if base_canvas is not None:
@@ -1064,7 +1078,7 @@ def build_all(
 
     # Write alias HTML pages pointing canonical/OG URL & image to the canonical deep payer slug
     for alias_slug, canonical_rec in alias_pairs:
-        alias_dir = payer_dir / alias_slug
+        alias_dir = _resolve_safe_slug_dir(alias_slug)
         alias_dir.mkdir(parents=True, exist_ok=True)
         (alias_dir / "index.html").write_text(build_payer_html(template_html, canonical_rec), encoding="utf-8")
 

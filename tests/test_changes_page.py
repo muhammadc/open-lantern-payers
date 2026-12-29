@@ -266,4 +266,14 @@ def test_mcp_section_in_data_page_drawer() -> None:
         assert f'data-mcp-tab="{tab}"' in drawer
 
 
+def test_changes_page_rejects_unsafe_source_url_schemes() -> None:
+    d = _digest(moved=1)
+    d["latest"]["groups"]["epa_specs"][0]["source_url"] = "javascript:alert('xss')"
+    page = render_changes_html(d, "https://payerlantern.org", (WEB / "index.html").read_text(encoding="utf-8"))
+    assert 'href="javascript:' not in page
+    assert "function safeHttpUrl(" in page
+    assert '.replace(/\'/g, "&#39;")' in page
+
+
+
 

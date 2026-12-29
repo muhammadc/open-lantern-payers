@@ -125,6 +125,92 @@ def test_payer_pages_generation_and_routing() -> None:
             httpd.shutdown()
 
 
+def test_static_security_headers_csp_and_ssr_url_sanitization() -> None:
+    from pipeline.build_payer_pages import build_payer_html, build_payer_record
+
+    headers_txt = (WEB_DIR / "_headers").read_text(encoding="utf-8")
+    for required in (
+        "Strict-Transport-Security:",
+        "X-Content-Type-Options: nosniff",
+        "Referrer-Policy: strict-origin-when-cross-origin",
+        "X-Frame-Options: DENY",
+        "Permissions-Policy:",
+        "Content-Security-Policy:",
+        "Cache-Control: public, max-age=300, stale-while-revalidate=3600",
+    ):
+        assert required in headers_txt, f"Missing {required} in web/_headers"
+
+    csp_line = next(
+        line.split("Content-Security-Policy:", 1)[1].strip()
+        for line in headers_txt.splitlines()
+        if "Content-Security-Policy:" in line
+    )
+
+    # Verify SSR fallback strips javascript: portal_url / fhir_url
+    template_html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
+    rec = build_payer_record(
+        kind="registry",
+        raw={
+            "id": "safe-test-org",
+            "name": "Safe Test Org",
+            "score": 10,
+            "s_epa": 0,
+            "s_hub": 0,
+            "s_fhir": 10,
+            "s_dev": 0,
+            "status": "verified_fhir",
+            "portal_url": "javascript:alert(1)",
+            "fhir_url": "data:text/html,<script>alert(1)</script>",
+            "progs": ["FFM QHP"],
+            "enr": 1000,
+        },
+        base_url="https://payerlantern.org",
+        snapshot_date="2026-12-28",
+    )
+    rendered = build_payer_html(template_html, rec)
+    assert 'href="javascript:' not in rendered
+    assert 'href="data:' not in rendered
+
+    # Serve web/ with the live Content-Security-Policy header and verify zero CSP violations in Chromium
+    class CspHandler(http.server.SimpleHTTPRequestHandler):
+        def end_headers(self) -> None:
+            self.send_header("Content-Security-Policy", csp_line)
+            self.send_header("X-Content-Type-Options", "nosniff")
+            super().end_headers()
+
+        def log_message(self, format: str, *args: object) -> None:
+            pass
+
+    handler = functools.partial(CspHandler, directory=str(WEB_DIR))
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    t = threading.Thread(target=httpd.serve_forever, daemon=True)
+    t.start()
+    csp_violations: list[str] = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(viewport={"width": 1280, "height": 800})
+            page.add_init_script(
+                "document.addEventListener('securitypolicyviolation', e => console.error('CSP_VIOLATION:' + e.violatedDirective + ':' + e.blockedURI));"
+            )
+            page.on(
+                "console",
+                lambda m: csp_violations.append(m.text) if "CSP_VIOLATION:" in m.text or "Content Security Policy" in m.text else None,
+            )
+            page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
+            page.wait_for_selector("#top-payers-tbody tr.clickable")
+            if (WEB_DIR / "changes" / "index.html").exists():
+                page.goto(f"http://127.0.0.1:{port}/changes/", wait_until="networkidle")
+                page.wait_for_selector("#chg-payer-filter")
+            browser.close()
+    finally:
+        httpd.shutdown()
+
+    assert not csp_violations, f"CSP violations detected: {csp_violations}"
+
+
 if __name__ == "__main__":
     test_payer_pages_generation_and_routing()
-    print("test_payer_pages_generation_and_routing: PASSED")
+    test_static_security_headers_csp_and_ssr_url_sanitization()
+    print("test_payer_pages: PASSED")

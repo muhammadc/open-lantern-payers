@@ -188,7 +188,13 @@
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeHttpUrl(u) {
+        var s = String(u == null ? "" : u).trim();
+        return s.indexOf("https://") === 0 || s.indexOf("http://") === 0 ? s : "";
       }
 
       function parseDay(s) {
@@ -368,7 +374,8 @@
           var rowsHtml = rows.map(function (r) {
             var dm = dirMeta(r);
             var regTag = r.kind === "registry" ? '<span class="chg-kind-tag" title="Registry-tracked organization (not deep-audited)">registry</span>' : "";
-            var src = r.source_url ? '<a class="chg-source" href="' + esc(r.source_url) + '" target="_blank" rel="noopener nofollow">source ↗</a>' : "";
+            var safeSrc = safeHttpUrl(r.source_url);
+            var src = safeSrc ? '<a class="chg-source" href="' + esc(safeSrc) + '" target="_blank" rel="noopener nofollow">source ↗</a>' : "";
             var chgItems = (r.changes || []).map(function (c) {
               var suf = "";
               if (c.endpoint_host && (c.kind === "posture" || c.kind === "smart_config" || c.kind === "plannet_resources")) {

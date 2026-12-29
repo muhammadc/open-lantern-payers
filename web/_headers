@@ -1,0 +1,51 @@
+# Cloudflare Pages HTTP security & caching headers for Open Lantern for Payers (payerlantern.org)
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://open-lantern-correct-record.muhammadc-3ee.workers.dev https://payerlantern.org https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+
+/index.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/changes/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/payer/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/data/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/*.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/llms.txt
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/llms-full.txt
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/feed.xml
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/app.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/styles.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
