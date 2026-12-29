@@ -217,6 +217,39 @@ globalThis.fetch = async (url) => {
     assert.equal(pRes.status, 400, `Expected 400 for unsafe URL ${badUrl}`);
   }
 }
+
+// 9. MCP isolate cache serves 20-item batch + concurrent calls with only 1 upstream dataset fetch
+{
+  mcpWorker.__resetCacheForTests();
+  fetchCalls = 0;
+  const batch = Array.from({ length: 20 }, (_, i) => ({
+    jsonrpc: "2.0",
+    id: i + 1,
+    method: "tools/call",
+    params:
+      i % 3 === 0
+        ? { name: "search_payers", arguments: { query: "blue", include_universe: true, limit: 5 } }
+        : i % 3 === 1
+        ? { name: "get_payer_dossier", arguments: { payer_id: "humana" } }
+        : { name: "get_epa_market_summary", arguments: {} },
+  }));
+  const res = await mcpWorker.fetch(
+    new Request("https://payerlantern.org/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(batch),
+    })
+  );
+  assert.equal(res.status, 200);
+  const items = await res.json();
+  assert.equal(items.length, 20);
+  assert.equal(fetchCalls, 1, `Expected 1 cached fetch across 20-item batch, got ${fetchCalls}`);
+  const dossierOut = JSON.parse(items[1].result.content[0].text);
+  assert.equal(dossierOut.kind, "deep_audited");
+  assert.equal(dossierOut.payer.payer_id, "humana");
+  const summaryOut = JSON.parse(items[2].result.content[0].text);
+  assert.equal(summaryOut.deep_audited_payers, 116);
+}
 """
     proc = subprocess.run(
         ["node", "--input-type=module", "-e", script],

@@ -187,212 +187,11 @@ function rpcError(id, code, message, data) {
   return { jsonrpc: "2.0", id: id ?? null, error: err };
 }
 
-async function fetchDataset() {
-  const resp = await fetch(PRIMARY_DATASET_URL, {
-    cf: { cacheTtl: 300, cacheEverything: true },
-    headers: { Accept: "application/json" },
-  });
-  if (resp.ok) {
-    const ds = await resp.json();
-    const rubric = (ds.scorecard_rubric || []).map((r) => r.max_pts).join(",");
-    if (rubric === "45,25,15,15") {
-      return ds;
-    }
-  }
-  const fbResp = await fetch(FALLBACK_DATASET_URL, {
-    cf: { cacheTtl: 300, cacheEverything: true },
-    headers: { Accept: "application/json" },
-  });
-  if (!fbResp.ok) {
-    throw new Error(`Failed to fetch dataset.json (primary HTTP ${resp.status}, fallback HTTP ${fbResp.status})`);
-  }
-  return fbResp.json();
-}
+const DATASET_CACHE_TTL_MS = 300_000;
+let cachedBundle = null;
+let inflightDatasetPromise = null;
 
-function norm(s, maxLen = MAX_STRING_ARG_LEN) {
-  return String(s || "").trim().slice(0, maxLen).toLowerCase();
-}
-
-function parseBoundedNumber(val, fallback, min, max, integer = false) {
-  if (val === undefined || val === null || val === "") return fallback;
-  const n = Number(val);
-  if (!Number.isFinite(n)) return fallback;
-  const clamped = Math.max(min, Math.min(max, n));
-  return integer ? Math.trunc(clamped) : clamped;
-}
-
-function runSearchPayers(dataset, args = {}) {
-  const q = norm(args.query);
-  const st = String(args.state || "").trim().slice(0, 16).toUpperCase();
-  const tier = norm(args.disclosure_tier, 40);
-  const prog = norm(args.program, 80);
-  const umVendor = norm(args.um_vendor, 80);
-  const minScore = parseBoundedNumber(args.min_score, 0, 0, 100, false);
-  const includeUniverse = Boolean(args.include_universe);
-  const limit = parseBoundedNumber(args.limit, 20, 1, 100, true);
-
-  if (includeUniverse) {
-    const matches = (dataset.payer_universe || [])
-      .filter((o) => {
-        if (Number(o.score || 0) < minScore) return false;
-        if (st && !(o.states || []).map((x) => String(x).toUpperCase()).includes(st)) return false;
-        if (prog && !(o.progs || []).some((x) => norm(x).includes(prog))) return false;
-        if (q) {
-          const hay = [o.id, o.pid, o.name, ...(o.aliases || [])].filter(Boolean).join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      })
-      .sort((a, b) => Number(b.score || 0) - Number(a.score || 0) || Number(b.enr || 0) - Number(a.enr || 0));
-
-    return {
-      scope: "universe",
-      total_matches: matches.length,
-      returned: Math.min(matches.length, limit),
-      results: matches.slice(0, limit).map((o) => ({
-        org_id: o.id,
-        payer_id: o.pid || null,
-        name: o.name,
-        score: o.score,
-        s_epa: o.s_epa,
-        s_hub: o.s_hub,
-        s_fhir: o.s_fhir,
-        s_dev: o.s_dev,
-        status: o.status,
-        programs: o.progs || [],
-        states: o.states || [],
-        regulated_enrollment: o.enr || 0,
-        availity_prior_auth: Boolean(o.av_pa),
-        onyx_prior_auth: Boolean(o.ox_pa),
-        portal_url: o.portal_url || null,
-      })),
-    };
-  }
-
-  const matches = (dataset.payers || [])
-    .filter((p) => {
-      const epa = p.epa_depth || {};
-      if (Number(p.open_lantern_score || 0) < minScore) return false;
-      if (tier && norm(epa.disclosure_tier) !== tier) return false;
-      if (umVendor && !norm(epa.delegated_um_carveouts).includes(umVendor)) return false;
-      if (st) {
-        const pStates = (epa.states || []).map((x) => String(x).toUpperCase());
-        if (!pStates.includes(st) && !pStates.includes("NATIONAL")) return false;
-      }
-      if (prog) {
-        const lobs = [...(epa.mandated_lobs || []), ...(p.lines_of_business || [])].join(" ").toLowerCase();
-        if (!lobs.includes(prog)) return false;
-      }
-      if (q) {
-        const hay = [
-          p.payer_id,
-          p.org_id,
-          p.display_name,
-          p.parent_org,
-          epa.delegated_um_carveouts,
-          ...(p.plan_aliases || []),
-        ]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    })
-    .sort(
-      (a, b) =>
-        Number(b.open_lantern_score || 0) - Number(a.open_lantern_score || 0) ||
-        Number(b.regulated_enrollment || 0) - Number(a.regulated_enrollment || 0)
-    );
-
-  return {
-    scope: "deep_audited",
-    total_matches: matches.length,
-    returned: Math.min(matches.length, limit),
-    results: matches.slice(0, limit).map((p) => {
-      const epa = p.epa_depth || {};
-      return {
-        payer_id: p.payer_id,
-        org_id: p.org_id || null,
-        display_name: p.display_name,
-        parent_org: p.parent_org || null,
-        score: p.open_lantern_score,
-        score_epa_specs: p.score_epa_specs,
-        score_hub_ehr: p.score_hub_ehr,
-        score_fhir_baseline: p.score_fhir_baseline,
-        score_dev_portal: p.score_dev_portal,
-        disclosure_tier: epa.disclosure_tier || "undisclosed",
-        workflows: epa.workflows || {},
-        delegated_um_carveouts: epa.delegated_um_carveouts || "",
-        access_posture: p.access_posture || "U",
-        regulated_enrollment: p.regulated_enrollment || 0,
-        dossier_url: `https://payerlantern.org/payer/${p.payer_id}/`,
-      };
-    }),
-  };
-}
-
-function runGetPayerDossier(dataset, args = {}) {
-  const raw = String(args.payer_id || "").trim().slice(0, MAX_STRING_ARG_LEN);
-  const q = norm(raw);
-  if (!q) {
-    return { error: "payer_id is required" };
-  }
-
-  const deepPayers = dataset.payers || [];
-  let deep =
-    deepPayers.find((p) => norm(p.payer_id) === q || norm(p.org_id) === q) ||
-    deepPayers.find((p) => norm(p.display_name) === q) ||
-    deepPayers.find(
-      (p) =>
-        norm(p.display_name).includes(q) ||
-        (p.plan_aliases || []).some((a) => norm(a) === q || norm(a).includes(q))
-    );
-
-  if (deep) {
-    return {
-      kind: "deep_audited",
-      dossier_url: `https://payerlantern.org/payer/${deep.payer_id}/`,
-      score_breakdown: {
-        total: deep.open_lantern_score,
-        epa_workflow_specs: `${deep.score_epa_specs}/45`,
-        live_ehr_and_pa_hubs: `${deep.score_hub_ehr}/25`,
-        plannet_fhir_baseline: `${deep.score_fhir_baseline}/15`,
-        portal_quality_and_scope: `${deep.score_dev_portal}/15`,
-      },
-      payer: deep,
-    };
-  }
-
-  const uni = dataset.payer_universe || [];
-  const org =
-    uni.find((o) => norm(o.id) === q || norm(o.pid) === q) ||
-    uni.find((o) => norm(o.name) === q) ||
-    uni.find(
-      (o) =>
-        norm(o.name).includes(q) ||
-        (o.aliases || []).some((a) => norm(a) === q || norm(a).includes(q))
-    );
-
-  if (org) {
-    return {
-      kind: "universe_registry",
-      dossier_url: `https://payerlantern.org/payer/${org.id}/`,
-      score_breakdown: {
-        total: org.score,
-        epa_workflow_specs: `${org.s_epa}/45`,
-        live_ehr_and_pa_hubs: `${org.s_hub}/25`,
-        plannet_fhir_baseline: `${org.s_fhir}/15`,
-        portal_quality_and_scope: `${org.s_dev}/15`,
-      },
-      org,
-    };
-  }
-
-  return { error: `No payer found matching '${raw}'` };
-}
-
-function runGetMarketSummary(dataset) {
+function computeMarketSummary(dataset) {
   const payers = dataset.payers || [];
   const universe = dataset.payer_universe || [];
   const epaSum = (dataset.epa_audit && dataset.epa_audit.summary) || {};
@@ -441,6 +240,278 @@ function runGetMarketSummary(dataset) {
   };
 }
 
+function buildDatasetBundle(dataset) {
+  const deepById = new Map();
+  const deepByName = new Map();
+  const deepOriginal = (dataset.payers || []).map((p) => {
+    const epa = p.epa_depth || {};
+    const idNorm = norm(p.payer_id);
+    const orgIdNorm = norm(p.org_id);
+    const nameNorm = norm(p.display_name);
+    if (idNorm && !deepById.has(idNorm)) deepById.set(idNorm, p);
+    if (orgIdNorm && !deepById.has(orgIdNorm)) deepById.set(orgIdNorm, p);
+    if (nameNorm && !deepByName.has(nameNorm)) deepByName.set(nameNorm, p);
+    return {
+      raw: p,
+      epa,
+      scoreNum: Number(p.open_lantern_score || 0),
+      enrNum: Number(p.regulated_enrollment || 0),
+      tierNorm: norm(epa.disclosure_tier, 40),
+      umNorm: norm(epa.delegated_um_carveouts, 400),
+      statesSet: new Set((epa.states || []).map((x) => String(x).toUpperCase())),
+      lobsLower: [...(epa.mandated_lobs || []), ...(p.lines_of_business || [])].join(" ").toLowerCase(),
+      hay: [
+        p.payer_id,
+        p.org_id,
+        p.display_name,
+        p.parent_org,
+        epa.delegated_um_carveouts,
+        ...(p.plan_aliases || []),
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase(),
+      nameNorm,
+      aliasesNorm: (p.plan_aliases || []).map((a) => norm(a)),
+    };
+  });
+  const deepSorted = [...deepOriginal].sort((a, b) => b.scoreNum - a.scoreNum || b.enrNum - a.enrNum);
+
+  const uniById = new Map();
+  const uniByName = new Map();
+  const uniOriginal = (dataset.payer_universe || []).map((o) => {
+    const idNorm = norm(o.id);
+    const pidNorm = norm(o.pid);
+    const nameNorm = norm(o.name);
+    if (idNorm && !uniById.has(idNorm)) uniById.set(idNorm, o);
+    if (pidNorm && !uniById.has(pidNorm)) uniById.set(pidNorm, o);
+    if (nameNorm && !uniByName.has(nameNorm)) uniByName.set(nameNorm, o);
+    return {
+      raw: o,
+      scoreNum: Number(o.score || 0),
+      enrNum: Number(o.enr || 0),
+      statesSet: new Set((o.states || []).map((x) => String(x).toUpperCase())),
+      progsLower: (o.progs || []).map((x) => norm(x)),
+      hay: [o.id, o.pid, o.name, ...(o.aliases || [])].filter(Boolean).join(" ").toLowerCase(),
+      nameNorm,
+      aliasesNorm: (o.aliases || []).map((a) => norm(a)),
+    };
+  });
+  const uniSorted = [...uniOriginal].sort((a, b) => b.scoreNum - a.scoreNum || b.enrNum - a.enrNum);
+
+  return {
+    dataset,
+    rawJson: null,
+    deepById,
+    deepByName,
+    deepOriginal,
+    deepSorted,
+    uniById,
+    uniByName,
+    uniOriginal,
+    uniSorted,
+    marketSummary: computeMarketSummary(dataset),
+    expiresAt: Date.now() + DATASET_CACHE_TTL_MS,
+  };
+}
+
+async function fetchUpstreamDataset() {
+  const resp = await fetch(PRIMARY_DATASET_URL, {
+    cf: { cacheTtl: 300, cacheEverything: true },
+    headers: { Accept: "application/json" },
+  });
+  if (resp.ok) {
+    const ds = await resp.json();
+    const rubric = (ds.scorecard_rubric || []).map((r) => r.max_pts).join(",");
+    if (rubric === "45,25,15,15") {
+      return ds;
+    }
+  }
+  const fbResp = await fetch(FALLBACK_DATASET_URL, {
+    cf: { cacheTtl: 300, cacheEverything: true },
+    headers: { Accept: "application/json" },
+  });
+  if (!fbResp.ok) {
+    throw new Error(`Failed to fetch dataset.json (primary HTTP ${resp.status}, fallback HTTP ${fbResp.status})`);
+  }
+  return fbResp.json();
+}
+
+async function getDatasetBundle() {
+  const now = Date.now();
+  if (cachedBundle && now < cachedBundle.expiresAt) {
+    return cachedBundle;
+  }
+  if (!inflightDatasetPromise) {
+    inflightDatasetPromise = fetchUpstreamDataset()
+      .then((ds) => {
+        const bundle = buildDatasetBundle(ds);
+        cachedBundle = bundle;
+        inflightDatasetPromise = null;
+        return bundle;
+      })
+      .catch((err) => {
+        inflightDatasetPromise = null;
+        throw err;
+      });
+  }
+  return inflightDatasetPromise;
+}
+
+function norm(s, maxLen = MAX_STRING_ARG_LEN) {
+  return String(s || "").trim().slice(0, maxLen).toLowerCase();
+}
+
+function parseBoundedNumber(val, fallback, min, max, integer = false) {
+  if (val === undefined || val === null || val === "") return fallback;
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  const clamped = Math.max(min, Math.min(max, n));
+  return integer ? Math.trunc(clamped) : clamped;
+}
+
+function runSearchPayers(bundle, args = {}) {
+  const q = norm(args.query);
+  const st = String(args.state || "").trim().slice(0, 16).toUpperCase();
+  const tier = norm(args.disclosure_tier, 40);
+  const prog = norm(args.program, 80);
+  const umVendor = norm(args.um_vendor, 80);
+  const minScore = parseBoundedNumber(args.min_score, 0, 0, 100, false);
+  const includeUniverse = Boolean(args.include_universe);
+  const limit = parseBoundedNumber(args.limit, 20, 1, 100, true);
+
+  if (includeUniverse) {
+    const matches = [];
+    for (const item of bundle.uniSorted) {
+      if (item.scoreNum < minScore) continue;
+      if (st && !item.statesSet.has(st)) continue;
+      if (prog && !item.progsLower.some((x) => x.includes(prog))) continue;
+      if (q && !item.hay.includes(q)) continue;
+      matches.push(item.raw);
+    }
+
+    return {
+      scope: "universe",
+      total_matches: matches.length,
+      returned: Math.min(matches.length, limit),
+      results: matches.slice(0, limit).map((o) => ({
+        org_id: o.id,
+        payer_id: o.pid || null,
+        name: o.name,
+        score: o.score,
+        s_epa: o.s_epa,
+        s_hub: o.s_hub,
+        s_fhir: o.s_fhir,
+        s_dev: o.s_dev,
+        status: o.status,
+        programs: o.progs || [],
+        states: o.states || [],
+        regulated_enrollment: o.enr || 0,
+        availity_prior_auth: Boolean(o.av_pa),
+        onyx_prior_auth: Boolean(o.ox_pa),
+        portal_url: o.portal_url || null,
+      })),
+    };
+  }
+
+  const matches = [];
+  for (const item of bundle.deepSorted) {
+    if (item.scoreNum < minScore) continue;
+    if (tier && item.tierNorm !== tier) continue;
+    if (umVendor && !item.umNorm.includes(umVendor)) continue;
+    if (st && !item.statesSet.has(st) && !item.statesSet.has("NATIONAL")) continue;
+    if (prog && !item.lobsLower.includes(prog)) continue;
+    if (q && !item.hay.includes(q)) continue;
+    matches.push(item.raw);
+  }
+
+  return {
+    scope: "deep_audited",
+    total_matches: matches.length,
+    returned: Math.min(matches.length, limit),
+    results: matches.slice(0, limit).map((p) => {
+      const epa = p.epa_depth || {};
+      return {
+        payer_id: p.payer_id,
+        org_id: p.org_id || null,
+        display_name: p.display_name,
+        parent_org: p.parent_org || null,
+        score: p.open_lantern_score,
+        score_epa_specs: p.score_epa_specs,
+        score_hub_ehr: p.score_hub_ehr,
+        score_fhir_baseline: p.score_fhir_baseline,
+        score_dev_portal: p.score_dev_portal,
+        disclosure_tier: epa.disclosure_tier || "undisclosed",
+        workflows: epa.workflows || {},
+        delegated_um_carveouts: epa.delegated_um_carveouts || "",
+        access_posture: p.access_posture || "U",
+        regulated_enrollment: p.regulated_enrollment || 0,
+        dossier_url: `https://payerlantern.org/payer/${p.payer_id}/`,
+      };
+    }),
+  };
+}
+
+function runGetPayerDossier(bundle, args = {}) {
+  const raw = String(args.payer_id || "").trim().slice(0, MAX_STRING_ARG_LEN);
+  const q = norm(raw);
+  if (!q) {
+    return { error: "payer_id is required" };
+  }
+
+  let deep = bundle.deepById.get(q) || bundle.deepByName.get(q);
+  if (!deep) {
+    const found = bundle.deepOriginal.find(
+      (item) =>
+        item.nameNorm.includes(q) ||
+        item.aliasesNorm.some((a) => a === q || a.includes(q))
+    );
+    if (found) deep = found.raw;
+  }
+
+  if (deep) {
+    return {
+      kind: "deep_audited",
+      dossier_url: `https://payerlantern.org/payer/${deep.payer_id}/`,
+      score_breakdown: {
+        total: deep.open_lantern_score,
+        epa_workflow_specs: `${deep.score_epa_specs}/45`,
+        live_ehr_and_pa_hubs: `${deep.score_hub_ehr}/25`,
+        plannet_fhir_baseline: `${deep.score_fhir_baseline}/15`,
+        portal_quality_and_scope: `${deep.score_dev_portal}/15`,
+      },
+      payer: deep,
+    };
+  }
+
+  let org = bundle.uniById.get(q) || bundle.uniByName.get(q);
+  if (!org) {
+    const found = bundle.uniOriginal.find(
+      (item) =>
+        item.nameNorm.includes(q) ||
+        item.aliasesNorm.some((a) => a === q || a.includes(q))
+    );
+    if (found) org = found.raw;
+  }
+
+  if (org) {
+    return {
+      kind: "universe_registry",
+      dossier_url: `https://payerlantern.org/payer/${org.id}/`,
+      score_breakdown: {
+        total: org.score,
+        epa_workflow_specs: `${org.s_epa}/45`,
+        live_ehr_and_pa_hubs: `${org.s_hub}/25`,
+        plannet_fhir_baseline: `${org.s_fhir}/15`,
+        portal_quality_and_scope: `${org.s_dev}/15`,
+      },
+      org,
+    };
+  }
+
+  return { error: `No payer found matching '${raw}'` };
+}
+
 async function handleRpcMessage(msg) {
   if (!msg || typeof msg !== "object" || Array.isArray(msg) || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
     return rpcError(msg?.id, -32600, "Invalid Request");
@@ -486,9 +557,10 @@ async function handleRpcMessage(msg) {
   if (method === "resources/read") {
     const uri = String(params?.uri || "").slice(0, MAX_STRING_ARG_LEN);
     if (uri === PRIMARY_DATASET_URL) {
-      const ds = await fetchDataset();
+      const bundle = await getDatasetBundle();
+      if (!bundle.rawJson) bundle.rawJson = JSON.stringify(bundle.dataset);
       return rpcResult(id, {
-        contents: [{ uri, mimeType: "application/json", text: JSON.stringify(ds) }],
+        contents: [{ uri, mimeType: "application/json", text: bundle.rawJson }],
       });
     }
     if (uri === LLMS_URL || uri === LLMS_FULL_URL) {
@@ -510,25 +582,24 @@ async function handleRpcMessage(msg) {
       params?.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments)
         ? params.arguments
         : {};
-    const ds = await fetchDataset();
+    const bundle = await getDatasetBundle();
 
     if (name === "search_payers") {
-      const out = runSearchPayers(ds, args);
+      const out = runSearchPayers(bundle, args);
       return rpcResult(id, {
         content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
       });
     }
     if (name === "get_payer_dossier") {
-      const out = runGetPayerDossier(ds, args);
+      const out = runGetPayerDossier(bundle, args);
       return rpcResult(id, {
         content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
         isError: Boolean(out.error),
       });
     }
     if (name === "get_epa_market_summary") {
-      const out = runGetMarketSummary(ds);
       return rpcResult(id, {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        content: [{ type: "text", text: JSON.stringify(bundle.marketSummary, null, 2) }],
       });
     }
   }
@@ -621,5 +692,9 @@ export default {
         500
       );
     }
+  },
+  __resetCacheForTests() {
+    cachedBundle = null;
+    inflightDatasetPromise = null;
   },
 };
