@@ -91,6 +91,11 @@ const RESOURCES = [
   },
 ];
 
+const MAX_BODY_BYTES = 32768;
+const MAX_BATCH_SIZE = 20;
+const MAX_STRING_ARG_LEN = 200;
+const KNOWN_TOOL_NAMES = new Set(TOOLS.map((t) => t.name));
+
 function corsHeaders() {
   return {
     "Access-Control-Allow-Origin": "*",
@@ -98,17 +103,78 @@ function corsHeaders() {
     "Access-Control-Allow-Headers":
       "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, Mcp-Name",
     "Access-Control-Max-Age": "86400",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
   };
 }
 
-function jsonResponse(payload, status = 200) {
+function jsonResponse(payload, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(payload), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       ...corsHeaders(),
+      ...extraHeaders,
     },
   });
+}
+
+async function readBoundedText(request, maxBytes) {
+  const declared = Number(request.headers.get("Content-Length") || 0);
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    return { tooLarge: true, text: "" };
+  }
+  if (!request.body) {
+    return { tooLarge: false, text: "" };
+  }
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel().catch(() => {});
+      return { tooLarge: true, text: "" };
+    }
+    chunks.push(value);
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { tooLarge: false, text: new TextDecoder().decode(merged) };
+}
+
+async function checkRateLimit(request, env) {
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  if (env && env.RATE_LIMITER && typeof env.RATE_LIMITER.limit === "function") {
+    const { success } = await env.RATE_LIMITER.limit({ key: `mcp:${ip || "unknown"}` });
+    return Boolean(success);
+  }
+  if (ip && typeof caches !== "undefined" && caches && caches.default) {
+    const cache = caches.default;
+    const key = new Request(`https://rate-limit.local/mcp/${encodeURIComponent(ip)}`);
+    const cached = await cache.match(key);
+    let count = 0;
+    if (cached) {
+      const parsed = await cached.json().catch(() => ({ count: 0 }));
+      count = Number(parsed.count || 0);
+    }
+    if (count >= 120) {
+      return false;
+    }
+    await cache.put(
+      key,
+      new Response(JSON.stringify({ count: count + 1 }), {
+        headers: { "Cache-Control": "public, max-age=60" },
+      })
+    );
+  }
+  return true;
 }
 
 function rpcResult(id, result) {
@@ -143,19 +209,27 @@ async function fetchDataset() {
   return fbResp.json();
 }
 
-function norm(s) {
-  return String(s || "").trim().toLowerCase();
+function norm(s, maxLen = MAX_STRING_ARG_LEN) {
+  return String(s || "").trim().slice(0, maxLen).toLowerCase();
+}
+
+function parseBoundedNumber(val, fallback, min, max, integer = false) {
+  if (val === undefined || val === null || val === "") return fallback;
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  const clamped = Math.max(min, Math.min(max, n));
+  return integer ? Math.trunc(clamped) : clamped;
 }
 
 function runSearchPayers(dataset, args = {}) {
   const q = norm(args.query);
-  const st = String(args.state || "").trim().toUpperCase();
-  const tier = norm(args.disclosure_tier);
-  const prog = norm(args.program);
-  const umVendor = norm(args.um_vendor);
-  const minScore = Number(args.min_score || 0);
+  const st = String(args.state || "").trim().slice(0, 16).toUpperCase();
+  const tier = norm(args.disclosure_tier, 40);
+  const prog = norm(args.program, 80);
+  const umVendor = norm(args.um_vendor, 80);
+  const minScore = parseBoundedNumber(args.min_score, 0, 0, 100, false);
   const includeUniverse = Boolean(args.include_universe);
-  const limit = Math.max(1, Math.min(100, Number(args.limit || 20)));
+  const limit = parseBoundedNumber(args.limit, 20, 1, 100, true);
 
   if (includeUniverse) {
     const matches = (dataset.payer_universe || [])
@@ -259,7 +333,7 @@ function runSearchPayers(dataset, args = {}) {
 }
 
 function runGetPayerDossier(dataset, args = {}) {
-  const raw = String(args.payer_id || "").trim();
+  const raw = String(args.payer_id || "").trim().slice(0, MAX_STRING_ARG_LEN);
   const q = norm(raw);
   if (!q) {
     return { error: "payer_id is required" };
@@ -368,7 +442,7 @@ function runGetMarketSummary(dataset) {
 }
 
 async function handleRpcMessage(msg) {
-  if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
+  if (!msg || typeof msg !== "object" || Array.isArray(msg) || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
     return rpcError(msg?.id, -32600, "Invalid Request");
   }
   const { id, method, params } = msg;
@@ -410,7 +484,7 @@ async function handleRpcMessage(msg) {
     return rpcResult(id, { resources: RESOURCES });
   }
   if (method === "resources/read") {
-    const uri = String(params?.uri || "");
+    const uri = String(params?.uri || "").slice(0, MAX_STRING_ARG_LEN);
     if (uri === PRIMARY_DATASET_URL) {
       const ds = await fetchDataset();
       return rpcResult(id, {
@@ -425,11 +499,17 @@ async function handleRpcMessage(msg) {
         contents: [{ uri, mimeType: "text/markdown", text }],
       });
     }
-    return rpcError(id, -32002, `Resource not found: ${uri}`);
+    return rpcError(id, -32002, "Resource not found");
   }
   if (method === "tools/call") {
-    const name = String(params?.name || "");
-    const args = params?.arguments && typeof params.arguments === "object" ? params.arguments : {};
+    const name = String(params?.name || "").slice(0, 80);
+    if (!KNOWN_TOOL_NAMES.has(name)) {
+      return rpcError(id, -32601, `Unknown tool: ${name}`);
+    }
+    const args =
+      params?.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments)
+        ? params.arguments
+        : {};
     const ds = await fetchDataset();
 
     if (name === "search_payers") {
@@ -451,14 +531,13 @@ async function handleRpcMessage(msg) {
         content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
       });
     }
-    return rpcError(id, -32601, `Unknown tool: ${name}`);
   }
 
-  return rpcError(id, -32601, `Method not found: ${method}`);
+  return rpcError(id, -32601, `Method not found: ${method.slice(0, 80)}`);
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders() });
     }
@@ -483,19 +562,45 @@ export default {
       return jsonResponse({ ok: false, error: "Method or path not allowed. POST JSON-RPC 2.0 to /mcp." }, 405);
     }
 
+    const withinLimit = await checkRateLimit(request, env);
+    if (!withinLimit) {
+      return jsonResponse(
+        rpcError(null, -32000, "Rate limit exceeded. Please retry shortly."),
+        429,
+        { "Retry-After": "60" }
+      );
+    }
+
+    const bounded = await readBoundedText(request, MAX_BODY_BYTES);
+    if (bounded.tooLarge) {
+      return jsonResponse(rpcError(null, -32600, "Payload too large (max 32 KB)"), 413);
+    }
+
     let payload;
     try {
-      payload = await request.json();
+      payload = JSON.parse(bounded.text);
     } catch {
       return jsonResponse(rpcError(null, -32700, "Parse error: invalid JSON"), 400);
     }
 
     try {
       if (Array.isArray(payload)) {
+        if (payload.length === 0) {
+          return jsonResponse(rpcError(null, -32600, "Invalid Request: empty batch"), 400);
+        }
+        if (payload.length > MAX_BATCH_SIZE) {
+          return jsonResponse(
+            rpcError(null, -32600, `Invalid Request: batch size exceeds maximum (${MAX_BATCH_SIZE})`),
+            400
+          );
+        }
         const responses = [];
         for (const item of payload) {
           const res = await handleRpcMessage(item);
           if (res !== null) responses.push(res);
+        }
+        if (responses.length === 0) {
+          return new Response(null, { status: 202, headers: corsHeaders() });
         }
         return jsonResponse(responses);
       }
@@ -505,8 +610,14 @@ export default {
       }
       return jsonResponse(res);
     } catch (err) {
+      console.error(
+        JSON.stringify({
+          message: "mcp_rpc_internal_error",
+          error: err instanceof Error ? err.message : String(err),
+        })
+      );
       return jsonResponse(
-        rpcError(payload?.id, -32603, err instanceof Error ? err.message : "Internal error"),
+        rpcError(Array.isArray(payload) ? null : payload?.id, -32603, "Internal server error"),
         500
       );
     }

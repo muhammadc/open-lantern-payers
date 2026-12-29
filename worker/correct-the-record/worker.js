@@ -18,20 +18,40 @@ const ALLOWED_CORRECTION_TYPES = new Set([
 
 const MAX_BODY_BYTES = 16384;
 
+function isAllowedOrigin(origin, allowLocalhost) {
+  if (
+    origin === "https://payerlantern.org" ||
+    origin === "https://www.payerlantern.org" ||
+    origin === "https://muhammadc.github.io"
+  ) {
+    return true;
+  }
+  if (!allowLocalhost || !origin) return false;
+  try {
+    const u = new URL(origin);
+    return (
+      !u.username &&
+      !u.password &&
+      u.protocol === "http:" &&
+      (u.hostname === "localhost" || u.hostname === "127.0.0.1") &&
+      u.origin === origin
+    );
+  } catch {
+    return false;
+  }
+}
+
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
   const allowLocalhost = env && env.ALLOW_LOCALHOST_CORS === "true";
-  const allowed =
-    origin === "https://payerlantern.org" ||
-    origin === "https://www.payerlantern.org" ||
-    origin === "https://muhammadc.github.io" ||
-    (allowLocalhost &&
-      (origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:")));
+  const allowed = isAllowedOrigin(origin, allowLocalhost);
   return {
     "Access-Control-Allow-Origin": allowed ? origin : "https://payerlantern.org",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
     Vary: "Origin",
   };
 }
@@ -41,6 +61,7 @@ function jsonResponse(request, env, payload, status = 200) {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
       ...corsHeaders(request, env),
     },
   });
@@ -66,7 +87,13 @@ function isValidPublicHttpUrl(raw) {
     if (u.protocol !== "https:" && u.protocol !== "http:") return false;
     if (u.username || u.password) return false;
     const host = (u.hostname || "").toLowerCase();
-    if (!host || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) {
+    if (
+      !host ||
+      host === "localhost" ||
+      host === "localhost.localdomain" ||
+      host.endsWith(".local") ||
+      host.endsWith(".internal")
+    ) {
       return false;
     }
     if (
@@ -75,14 +102,32 @@ function isValidPublicHttpUrl(raw) {
       /^192\.168\./.test(host) ||
       /^169\.254\./.test(host) ||
       /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
-      /^0\./.test(host) ||
-      host === "::1" ||
-      host.startsWith("[::1]") ||
-      host.startsWith("[fe80:") ||
-      host.startsWith("[fc") ||
-      host.startsWith("[fd")
+      /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(host) ||
+      /^0\./.test(host)
     ) {
       return false;
+    }
+    if (host.includes(":")) {
+      const bare = host.replace(/^\[|\]$/g, "");
+      if (
+        bare === "::" ||
+        bare === "::1" ||
+        /^0*:0*:0*:0*:0*:0*:0*:[01]$/.test(bare) ||
+        bare.startsWith("::ffff:") ||
+        /^0*:0*:0*:0*:0*:ffff:/.test(bare) ||
+        bare.startsWith("fe8") ||
+        bare.startsWith("fe9") ||
+        bare.startsWith("fea") ||
+        bare.startsWith("feb") ||
+        bare.startsWith("fc") ||
+        bare.startsWith("fd") ||
+        bare.startsWith("ff") ||
+        bare.startsWith("2002:") ||
+        bare.startsWith("2001:db8:") ||
+        bare.startsWith("100:")
+      ) {
+        return false;
+      }
     }
     return true;
   } catch {
@@ -156,7 +201,6 @@ export default {
       return jsonResponse(request, env, {
         ok: true,
         service: "open-lantern-correct-record",
-        configured: Boolean(env.GITHUB_ISSUES_TOKEN),
       });
     }
 
