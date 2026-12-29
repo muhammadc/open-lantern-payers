@@ -713,7 +713,8 @@ def render_payer_og_png(
     draw.text((CARD_W - 58 - uw, y_url), display_url_fit, font=f_url, fill=SKY_LINK)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out_path, format="PNG", compress_level=3)
+    paletted = img.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+    paletted.save(out_path, format="PNG", optimize=True, compress_level=6)
 
 
 def _replace_meta_attr(doc: str, pattern: str, replacement: str) -> str:
@@ -723,8 +724,69 @@ def _replace_meta_attr(doc: str, pattern: str, replacement: str) -> str:
     return updated
 
 
+_SLOT_TOKEN_RE = re.compile(r"\x00OLP_SLOT_(\d+)\x00")
+_COMPILED_TEMPLATE_CACHE: dict[int, tuple[str, tuple[str, ...], tuple[int, ...]]] = {}
+
+
+def _compile_payer_template(template_html: str) -> tuple[tuple[str, ...], tuple[int, ...]]:
+    """Pre-parse index.html once into static slices and dynamic slot indices."""
+    cache_key = hash(template_html)
+    cached = _COMPILED_TEMPLATE_CACHE.get(cache_key)
+    if cached is not None and cached[0] == template_html:
+        return cached[1], cached[2]
+
+    doc = template_html
+    slot_patterns = [
+        r"<title>.*?</title>",
+        r'<meta\s+name="description"\s+content="[^"]*"\s*/?>',
+        r'<link\s+rel="canonical"\s+href="[^"]*"\s*/?>',
+        r'<meta\s+property="og:url"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+property="og:image"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+property="og:image:alt"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+property="article:modified_time"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+name="twitter:title"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+name="twitter:description"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+name="twitter:image"\s+content="[^"]*"\s*/?>',
+    ]
+    for idx, pat in enumerate(slot_patterns):
+        doc = _replace_meta_attr(doc, pat, f"\x00OLP_SLOT_{idx}\x00")
+
+    doc, head_cnt = re.subn(r"</head>", lambda _: "\x00OLP_SLOT_13\x00", doc, count=1, flags=re.IGNORECASE)
+    if head_cnt == 0:
+        raise ValueError("Expected </head> tag not found in index.html")
+    doc, shell_cnt = re.subn(
+        r'<div\s+class="dossier-shell"\s+id="dossier-shell">\s*</div>',
+        lambda _: "\x00OLP_SLOT_14\x00",
+        doc,
+        count=1,
+        flags=re.IGNORECASE,
+    )
+    if shell_cnt == 0:
+        raise ValueError("Expected #dossier-shell container not found in index.html")
+
+    # Rewrite relative root assets once on the template slices
+    doc = re.sub(r'href="(favicon\.(?:ico|svg)[^"]*)"', r'href="../../\1"', doc)
+    doc = re.sub(r'href="(styles\.css[^"]*)"', r'href="../../\1"', doc)
+    doc = re.sub(r'src="(app\.js[^"]*)"', r'src="../../\1"', doc)
+    doc = doc.replace('href="changes/"', 'href="../../changes/"')
+    doc = doc.replace('href="feed.xml"', 'href="../../feed.xml"')
+
+    raw_parts = _SLOT_TOKEN_RE.split(doc)
+    static_parts = tuple(raw_parts[0::2])
+    slot_indices = tuple(int(x) for x in raw_parts[1::2])
+    if len(_COMPILED_TEMPLATE_CACHE) >= 8:
+        _COMPILED_TEMPLATE_CACHE.clear()
+    _COMPILED_TEMPLATE_CACHE[cache_key] = (template_html, static_parts, slot_indices)
+    return static_parts, slot_indices
+
+
 def build_payer_html(template_html: str, record: dict[str, Any]) -> str:
     """Create a static payer page HTML with payer-specific OG/Twitter/canonical tags."""
+    static_parts, slot_indices = _compile_payer_template(template_html)
+
     e_html_title = html.escape(record["html_title"], quote=True)
     e_meta_title = html.escape(record["meta_title"], quote=True)
     e_meta_desc = html.escape(record["meta_desc"], quote=True)
@@ -735,69 +797,6 @@ def build_payer_html(template_html: str, record: dict[str, Any]) -> str:
         quote=True,
     )
     e_mod_time = html.escape(f"{record['snapshot_date']}T00:00:00Z", quote=True)
-
-    doc = template_html
-    doc = _replace_meta_attr(doc, r"<title>.*?</title>", f"<title>{e_html_title}</title>")
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+name="description"\s+content="[^"]*"\s*/?>',
-        f'<meta name="description" content="{e_meta_desc}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<link\s+rel="canonical"\s+href="[^"]*"\s*/?>',
-        f'<link rel="canonical" href="{e_page_url}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+property="og:url"\s+content="[^"]*"\s*/?>',
-        f'<meta property="og:url" content="{e_page_url}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>',
-        f'<meta property="og:title" content="{e_meta_title}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>',
-        f'<meta property="og:description" content="{e_meta_desc}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+property="og:image"\s+content="[^"]*"\s*/?>',
-        f'<meta property="og:image" content="{e_image_url}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*/?>',
-        f'<meta property="og:image:secure_url" content="{e_image_url}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+property="og:image:alt"\s+content="[^"]*"\s*/?>',
-        f'<meta property="og:image:alt" content="{e_image_alt}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+property="article:modified_time"\s+content="[^"]*"\s*/?>',
-        f'<meta property="article:modified_time" content="{e_mod_time}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+name="twitter:title"\s+content="[^"]*"\s*/?>',
-        f'<meta name="twitter:title" content="{e_meta_title}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+name="twitter:description"\s+content="[^"]*"\s*/?>',
-        f'<meta name="twitter:description" content="{e_meta_desc}" />',
-    )
-    doc = _replace_meta_attr(
-        doc,
-        r'<meta\s+name="twitter:image"\s+content="[^"]*"\s*/?>',
-        f'<meta name="twitter:image" content="{e_image_url}" />',
-    )
 
     # Per-payer schema.org JSON-LD for non-JS AI and search crawlers
     ssr = record.get("ssr") or {}
@@ -821,7 +820,6 @@ def build_payer_html(template_html: str, record: dict[str, Any]) -> str:
         ],
     }
     ld_script = f'<script type="application/ld+json">{json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")}</script>\n</head>'
-    doc = re.sub(r"</head>", lambda _: ld_script, doc, count=1, flags=re.IGNORECASE)
 
     # Static crawlable semantic dossier fallback inside #dossier-shell (overwritten when app.js boots)
     bk_items = "".join(
@@ -863,22 +861,29 @@ def build_payer_html(template_html: str, record: dict[str, Any]) -> str:
         f'</article>'
         f'</div>'
     )
-    doc = re.sub(
-        r'<div\s+class="dossier-shell"\s+id="dossier-shell">\s*</div>',
-        lambda _: ssr_html,
-        doc,
-        count=1,
-        flags=re.IGNORECASE,
-    )
 
-    # Rewrite relative root assets in <head>/<body> so /payer/<slug>/ loads them cleanly
-    # without needing <base> (which would break relative links after pushState back to root).
-    doc = re.sub(r'href="(favicon\.(?:ico|svg)[^"]*)"', r'href="../../\1"', doc)
-    doc = re.sub(r'href="(styles\.css[^"]*)"', r'href="../../\1"', doc)
-    doc = re.sub(r'src="(app\.js[^"]*)"', r'src="../../\1"', doc)
-    doc = doc.replace('href="changes/"', 'href="../../changes/"')
-    doc = doc.replace('href="feed.xml"', 'href="../../feed.xml"')
-    return doc
+    slots = (
+        f"<title>{e_html_title}</title>",
+        f'<meta name="description" content="{e_meta_desc}" />',
+        f'<link rel="canonical" href="{e_page_url}" />',
+        f'<meta property="og:url" content="{e_page_url}" />',
+        f'<meta property="og:title" content="{e_meta_title}" />',
+        f'<meta property="og:description" content="{e_meta_desc}" />',
+        f'<meta property="og:image" content="{e_image_url}" />',
+        f'<meta property="og:image:secure_url" content="{e_image_url}" />',
+        f'<meta property="og:image:alt" content="{e_image_alt}" />',
+        f'<meta property="article:modified_time" content="{e_mod_time}" />',
+        f'<meta name="twitter:title" content="{e_meta_title}" />',
+        f'<meta name="twitter:description" content="{e_meta_desc}" />',
+        f'<meta name="twitter:image" content="{e_image_url}" />',
+        ld_script,
+        ssr_html,
+    )
+    out: list[str] = [static_parts[0]]
+    for i, slot_idx in enumerate(slot_indices):
+        out.append(slots[slot_idx])
+        out.append(static_parts[i + 1])
+    return "".join(out)
 
 
 def rewrite_root_files_for_base_url(output_dir: Path, base_url: str) -> None:

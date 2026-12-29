@@ -623,17 +623,22 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
     onyx_linked = 0
     if HUBS_SNAPSHOT_PATH.exists():
         hubs_snap = json.loads(HUBS_SNAPSHOT_PATH.read_text(encoding="utf-8"))
+        by_matched_pid: dict[str, dict[str, Any]] = {
+            o["matched_payer_id"]: o for o in orgs.values() if o.get("matched_payer_id")
+        }
         availity_hub = next((h for h in hubs_snap.get("hubs", []) if h.get("hub_id") == "availity"), None)
         if availity_hub:
             for ap in availity_hub.get("payers", []):
                 raw_name = ap["raw_payer_name"]
                 mpid = ap.get("matched_payer_id")
                 if mpid:
-                    # Find org by matched_payer_id
-                    target = next((o for o in orgs.values() if o["matched_payer_id"] == mpid), None)
+                    # Find org by matched_payer_id in O(1)
+                    target = by_matched_pid.get(mpid)
                 else:
                     slug, cname, pid = normalize_parent_org(raw_name)
                     target = _ensure_org(orgs, slug, cname, pid)
+                    if target.get("matched_payer_id"):
+                        by_matched_pid.setdefault(target["matched_payer_id"], target)
                 if target is not None:
                     ca = _clean_alias(raw_name, target["parent_org"])
                     if ca:
@@ -658,7 +663,7 @@ def build_payer_universe(force_download: bool = False) -> dict[str, Any]:
                 morg = op.get("matched_org_id")
                 target = None
                 if mpid:
-                    target = next((o for o in orgs.values() if o["matched_payer_id"] == mpid), None)
+                    target = by_matched_pid.get(mpid)
                 elif morg:
                     target = orgs.get(morg)
                 else:

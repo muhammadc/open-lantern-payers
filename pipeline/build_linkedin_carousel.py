@@ -2143,11 +2143,22 @@ def render_assets(
         )
         page.close()
 
-        # 2. Render 1200x630 Open Graph card PNG
+        # 2. Render 1200x630 Open Graph card PNG (2400x1260 @2x, palette-optimized)
+        def _optimize_og_png(raw_png: bytes) -> bytes:
+            import io
+            from PIL import Image
+
+            with Image.open(io.BytesIO(raw_png)) as im:
+                rgb = im.convert("RGB")
+                pal = rgb.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+                out_buf = io.BytesIO()
+                pal.save(out_buf, format="PNG", optimize=True)
+                return out_buf.getvalue()
+
         og_page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=2)
         og_page.set_content(og_html, wait_until="networkidle")
         og_page.evaluate("() => document.fonts.ready")
-        png_bytes = og_page.screenshot(type="png")
+        png_bytes = _optimize_og_png(og_page.screenshot(type="png"))
         for out_p in og_paths:
             out_p.write_bytes(png_bytes)
         og_page.close()
@@ -2158,7 +2169,7 @@ def render_assets(
             chg_page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=2)
             chg_page.set_content(changes_og_html, wait_until="networkidle")
             chg_page.evaluate("() => document.fonts.ready")
-            changes_og_path.write_bytes(chg_page.screenshot(type="png"))
+            changes_og_path.write_bytes(_optimize_og_png(chg_page.screenshot(type="png")))
             chg_page.close()
 
         browser.close()

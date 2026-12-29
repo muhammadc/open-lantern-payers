@@ -697,18 +697,22 @@ _TEXT_SPECIALTY_PATTERNS = [
 ]
 
 
+_NUCC_PREFIX_GROUPS_SORTED = tuple(sorted(_NUCC_PREFIX_GROUPS, key=lambda kv: -len(kv[0])))
+_TEXT_SPECIALTY_PATTERNS_COMPILED = tuple((re.compile(pat), grp) for pat, grp in _TEXT_SPECIALTY_PATTERNS)
+
+
 def normalize_specialty_group(code: str | None, display_text: str | None = None) -> str:
     """Map NUCC taxonomy code or payer specialty text to a canonical specialty group."""
     c = (code or "").strip().upper()
     if c:
         # Check longer/more-specific prefixes first
-        for prefix, grp in sorted(_NUCC_PREFIX_GROUPS, key=lambda kv: -len(kv[0])):
+        for prefix, grp in _NUCC_PREFIX_GROUPS_SORTED:
             if c.startswith(prefix):
                 return grp
     txt = (display_text or "").upper()
     if txt:
-        for pat, grp in _TEXT_SPECIALTY_PATTERNS:
-            if re.search(pat, txt):
+        for pat_re, grp in _TEXT_SPECIALTY_PATTERNS_COMPILED:
+            if pat_re.search(txt):
                 return grp
     return "Other / Unclassified"
 
