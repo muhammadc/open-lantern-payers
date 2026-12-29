@@ -143,12 +143,28 @@ async def _get_json(
         telemetry["http_errors"] += 1
         return None
     headers = {"Accept": f"{payer.accept_header}, application/json;q=0.9"}
+    redirect_statuses = {301, 302, 303, 307, 308}
     for attempt in range(3):
         await asyncio.sleep(payer.pause_ms / 1000.0)
         telemetry["requests_made"] += 1
         try:
-            resp = await client.get(url, headers=headers)
-            if not is_safe_public_http_url(str(resp.url), allow_http=True):
+            current_url = url
+            resp: httpx.Response | None = None
+            blocked = False
+            for hop in range(6):
+                resp = await client.get(current_url, headers=headers, follow_redirects=False)
+                if resp.status_code in redirect_statuses and resp.headers.get("location"):
+                    if hop >= 5:
+                        blocked = True
+                        break
+                    next_url = urljoin(str(resp.url), resp.headers["location"].strip())
+                    if not is_safe_public_http_url(next_url, allow_http=True):
+                        blocked = True
+                        break
+                    current_url = next_url
+                    continue
+                break
+            if blocked or resp is None or not is_safe_public_http_url(str(resp.url), allow_http=True):
                 telemetry["http_errors"] += 1
                 return None
             if resp.status_code in (429, 502, 503, 504):

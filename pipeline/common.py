@@ -11,7 +11,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import httpx
 import phonenumbers
@@ -178,19 +178,31 @@ def stream_download_with_meta(
     total_bytes = 0
     headers = {"User-Agent": USER_AGENT, "Accept": "*/*"}
 
-    with httpx.Client(follow_redirects=True, timeout=timeout, headers=headers) as client:
-        with client.stream("GET", url) as resp:
-            if not is_safe_public_http_url(str(resp.url), allow_http=False):
-                raise ValueError(f"Blocked unsafe download redirect target: {resp.url}")
-            resp.raise_for_status()
-            status = resp.status_code
-            ctype = resp.headers.get("content-type")
-            with tmp_path.open("wb") as out:
-                for chunk in resp.iter_bytes(chunk_size=1024 * 1024):
-                    if chunk:
-                        out.write(chunk)
-                        h.update(chunk)
-                        total_bytes += len(chunk)
+    with httpx.Client(follow_redirects=False, timeout=timeout, headers=headers) as client:
+        current_url = url
+        redirect_statuses = {301, 302, 303, 307, 308}
+        for hop in range(6):
+            with client.stream("GET", current_url, follow_redirects=False) as resp:
+                if resp.status_code in redirect_statuses and resp.headers.get("location"):
+                    if hop >= 5:
+                        raise ValueError(f"Exceeded maximum download redirects (5) for: {url}")
+                    next_url = urljoin(str(resp.url), resp.headers["location"].strip())
+                    if not is_safe_public_http_url(next_url, allow_http=False):
+                        raise ValueError(f"Blocked unsafe download redirect target: {next_url}")
+                    current_url = next_url
+                    continue
+                if not is_safe_public_http_url(str(resp.url), allow_http=False):
+                    raise ValueError(f"Blocked unsafe download redirect target: {resp.url}")
+                resp.raise_for_status()
+                status = resp.status_code
+                ctype = resp.headers.get("content-type")
+                with tmp_path.open("wb") as out:
+                    for chunk in resp.iter_bytes(chunk_size=1024 * 1024):
+                        if chunk:
+                            out.write(chunk)
+                            h.update(chunk)
+                            total_bytes += len(chunk)
+                break
 
     tmp_path.replace(dest_path)
     latency_ms = int((time.monotonic() - t0) * 1000)
@@ -424,12 +436,16 @@ def is_safe_public_http_url(raw_url: str, *, allow_http: bool = False) -> bool:
             if not ip_obj.is_global:
                 return False
         return True
-    except Exception:
+    except socket.gaierror:
         # Allow DNS failure to be handled/recorded by httpx as dns_failure, while still blocking literal private hosts
         return True
+    except Exception:
+        return False
 
 
 MAX_HTTP_RESPONSE_BYTES = 5 * 1024 * 1024
+MAX_HTTP_REDIRECTS = 5
+_REDIRECT_STATUSES = {301, 302, 303, 307, 308}
 
 
 async def fetch_public_url_async(
@@ -440,7 +456,7 @@ async def fetch_public_url_async(
     allow_http: bool = True,
     max_bytes: int = MAX_HTTP_RESPONSE_BYTES,
 ) -> dict[str, Any]:
-    """Perform an SSRF-guarded, byte-bounded async HTTP GET across redirects."""
+    """Perform an SSRF-guarded, byte-bounded async HTTP GET validating every redirect hop prior to dispatch."""
     t0 = time.monotonic()
     if not is_safe_public_http_url(url, allow_http=allow_http):
         return {
@@ -453,39 +469,72 @@ async def fetch_public_url_async(
             "error": "Blocked unsafe or non-public outbound URL",
         }
     try:
-        async with client.stream("GET", url, headers={"Accept": accept}) as resp:
-            final_url = str(resp.url)
-            if not is_safe_public_http_url(final_url, allow_http=allow_http):
+        current_url = url
+        for hop in range(MAX_HTTP_REDIRECTS + 1):
+            async with client.stream(
+                "GET",
+                current_url,
+                headers={"Accept": accept},
+                follow_redirects=False,
+            ) as resp:
+                if resp.status_code in _REDIRECT_STATUSES and resp.headers.get("location"):
+                    next_url = urljoin(str(resp.url), resp.headers["location"].strip())
+                    ms = int((time.monotonic() - t0) * 1000)
+                    if hop >= MAX_HTTP_REDIRECTS:
+                        return {
+                            "ok": False,
+                            "url": next_url,
+                            "status": None,
+                            "latency_ms": ms,
+                            "content_type": None,
+                            "body": b"",
+                            "error": f"Exceeded maximum redirects ({MAX_HTTP_REDIRECTS})",
+                        }
+                    if not is_safe_public_http_url(next_url, allow_http=allow_http):
+                        return {
+                            "ok": False,
+                            "url": next_url,
+                            "status": None,
+                            "latency_ms": ms,
+                            "content_type": None,
+                            "body": b"",
+                            "error": "Blocked unsafe redirect target",
+                        }
+                    current_url = next_url
+                    continue
+
+                final_url = str(resp.url)
+                if not is_safe_public_http_url(final_url, allow_http=allow_http):
+                    ms = int((time.monotonic() - t0) * 1000)
+                    return {
+                        "ok": False,
+                        "url": final_url,
+                        "status": None,
+                        "latency_ms": ms,
+                        "content_type": None,
+                        "body": b"",
+                        "error": "Blocked unsafe redirect target",
+                    }
+                chunks: list[bytes] = []
+                total = 0
+                async for chunk in resp.aiter_bytes(chunk_size=65536):
+                    if not chunk:
+                        continue
+                    remaining = max_bytes - total
+                    if remaining <= 0:
+                        break
+                    chunks.append(chunk[:remaining])
+                    total += min(len(chunk), remaining)
                 ms = int((time.monotonic() - t0) * 1000)
                 return {
-                    "ok": False,
+                    "ok": True,
                     "url": final_url,
-                    "status": None,
+                    "status": resp.status_code,
                     "latency_ms": ms,
-                    "content_type": None,
-                    "body": b"",
-                    "error": "Blocked unsafe redirect target",
+                    "content_type": resp.headers.get("content-type", ""),
+                    "body": b"".join(chunks),
+                    "error": None,
                 }
-            chunks: list[bytes] = []
-            total = 0
-            async for chunk in resp.aiter_bytes(chunk_size=65536):
-                if not chunk:
-                    continue
-                remaining = max_bytes - total
-                if remaining <= 0:
-                    break
-                chunks.append(chunk[:remaining])
-                total += min(len(chunk), remaining)
-            ms = int((time.monotonic() - t0) * 1000)
-            return {
-                "ok": True,
-                "url": final_url,
-                "status": resp.status_code,
-                "latency_ms": ms,
-                "content_type": resp.headers.get("content-type", ""),
-                "body": b"".join(chunks),
-                "error": None,
-            }
     except Exception as exc:
         ms = int((time.monotonic() - t0) * 1000)
         return {
@@ -497,6 +546,15 @@ async def fetch_public_url_async(
             "body": b"",
             "error": f"{type(exc).__name__}: {str(exc)[:160]}",
         }
+    return {
+        "ok": False,
+        "url": url,
+        "status": None,
+        "latency_ms": int((time.monotonic() - t0) * 1000),
+        "content_type": None,
+        "body": b"",
+        "error": f"Exceeded maximum redirects ({MAX_HTTP_REDIRECTS})",
+    }
 
 
 def fetch_public_url_sync(
@@ -507,36 +565,53 @@ def fetch_public_url_sync(
     allow_http: bool = False,
     max_bytes: int = MAX_HTTP_RESPONSE_BYTES,
 ) -> dict[str, Any]:
-    """Perform an SSRF-guarded, byte-bounded synchronous HTTP GET across redirects."""
+    """Perform an SSRF-guarded, byte-bounded synchronous HTTP GET validating every redirect hop prior to dispatch."""
     t0 = time.monotonic()
     if not is_safe_public_http_url(url, allow_http=allow_http):
         raise ValueError(f"Blocked unsafe or non-public outbound URL: {url}")
-    with client.stream("GET", url, headers={"Accept": accept}) as resp:
-        final_url = str(resp.url)
-        if not is_safe_public_http_url(final_url, allow_http=allow_http):
-            raise ValueError(f"Blocked unsafe redirect target: {final_url}")
-        resp.raise_for_status()
-        chunks: list[bytes] = []
-        total = 0
-        for chunk in resp.iter_bytes(chunk_size=65536):
-            if not chunk:
+    current_url = url
+    for hop in range(MAX_HTTP_REDIRECTS + 1):
+        with client.stream(
+            "GET",
+            current_url,
+            headers={"Accept": accept},
+            follow_redirects=False,
+        ) as resp:
+            if resp.status_code in _REDIRECT_STATUSES and resp.headers.get("location"):
+                next_url = urljoin(str(resp.url), resp.headers["location"].strip())
+                if hop >= MAX_HTTP_REDIRECTS:
+                    raise ValueError(f"Exceeded maximum redirects ({MAX_HTTP_REDIRECTS}) for: {url}")
+                if not is_safe_public_http_url(next_url, allow_http=allow_http):
+                    raise ValueError(f"Blocked unsafe redirect target: {next_url}")
+                current_url = next_url
                 continue
-            remaining = max_bytes - total
-            if remaining <= 0:
-                break
-            chunks.append(chunk[:remaining])
-            total += min(len(chunk), remaining)
-        ms = int((time.monotonic() - t0) * 1000)
-        body = b"".join(chunks)
-        return {
-            "ok": True,
-            "url": final_url,
-            "status": resp.status_code,
-            "latency_ms": ms,
-            "content_type": resp.headers.get("content-type", ""),
-            "body": body,
-            "text": body.decode(resp.encoding or "utf-8", errors="replace"),
-        }
+
+            final_url = str(resp.url)
+            if not is_safe_public_http_url(final_url, allow_http=allow_http):
+                raise ValueError(f"Blocked unsafe redirect target: {final_url}")
+            resp.raise_for_status()
+            chunks: list[bytes] = []
+            total = 0
+            for chunk in resp.iter_bytes(chunk_size=65536):
+                if not chunk:
+                    continue
+                remaining = max_bytes - total
+                if remaining <= 0:
+                    break
+                chunks.append(chunk[:remaining])
+                total += min(len(chunk), remaining)
+            ms = int((time.monotonic() - t0) * 1000)
+            body = b"".join(chunks)
+            return {
+                "ok": True,
+                "url": final_url,
+                "status": resp.status_code,
+                "latency_ms": ms,
+                "content_type": resp.headers.get("content-type", ""),
+                "body": body,
+                "text": body.decode(resp.encoding or "utf-8", errors="replace"),
+            }
+    raise ValueError(f"Exceeded maximum redirects ({MAX_HTTP_REDIRECTS}) for: {url}")
 
 
 def sanitize_csv_cell(val: Any) -> Any:

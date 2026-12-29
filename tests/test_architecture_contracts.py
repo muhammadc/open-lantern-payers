@@ -167,6 +167,84 @@ def test_ssrf_guard_blocks_private_and_unsafe_urls_without_network() -> None:
                 fetch_public_url_sync(sync_client, bad_url, allow_http=True)
 
 
+def test_ssrf_guard_blocks_malicious_redirect_hops_before_dispatch(tmp_path: Path) -> None:
+    from pipeline.audit_payer_portals import (
+        _fetch_and_extract_pdf,
+        _safe_payer_subdir,
+        _sanitize_gha_notice_text,
+    )
+
+    requested_urls: list[str] = []
+
+    def _redirect_to_metadata_handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        requested_urls.append(u)
+        if u == "https://www.google.com/start":
+            return httpx.Response(302, headers={"Location": "http://169.254.169.254/latest/meta-data/iam/"})
+        if u == "https://www.google.com/hop1":
+            return httpx.Response(302, headers={"Location": "https://www.google.com/hop2"})
+        if u == "https://www.google.com/hop2":
+            return httpx.Response(200, content=b'{"resourceType":"CapabilityStatement"}', headers={"Content-Type": "application/fhir+json"})
+        raise AssertionError(f"SSRF guard failed — internal target was actually requested: {u}")
+
+    async def _run_redirect_checks() -> None:
+        transport = httpx.MockTransport(_redirect_to_metadata_handler)
+        # Even when caller passes follow_redirects=True on the client, hop-by-hop validation overrides it
+        async with httpx.AsyncClient(transport=transport, follow_redirects=True) as client:
+            requested_urls.clear()
+            blocked = await fetch_public_url_async(client, "https://www.google.com/start")
+            assert blocked["ok"] is False
+            assert "Blocked unsafe redirect" in (blocked["error"] or "")
+            assert requested_urls == ["https://www.google.com/start"]
+
+            requested_urls.clear()
+            blocked_pdf = await _fetch_and_extract_pdf(
+                client,
+                "test-payer",
+                "https://www.google.com/start",
+                "Spec PDF",
+                "https://www.google.com/",
+                tmp_path,
+            )
+            assert blocked_pdf["http_status"] is None
+            assert "Blocked unsafe PDF redirect" in (blocked_pdf["error"] or "")
+            assert requested_urls == ["https://www.google.com/start"]
+
+            requested_urls.clear()
+            ok = await fetch_public_url_async(client, "https://www.google.com/hop1")
+            assert ok["ok"] is True
+            assert ok["status"] == 200
+            assert ok["url"] == "https://www.google.com/hop2"
+            assert requested_urls == ["https://www.google.com/hop1", "https://www.google.com/hop2"]
+
+    asyncio.run(_run_redirect_checks())
+
+    sync_transport = httpx.MockTransport(_redirect_to_metadata_handler)
+    with httpx.Client(transport=sync_transport, follow_redirects=True) as sync_client:
+        requested_urls.clear()
+        with pytest.raises(ValueError, match="Blocked unsafe redirect target"):
+            fetch_public_url_sync(sync_client, "https://www.google.com/start", allow_http=True)
+        assert requested_urls == ["https://www.google.com/start"]
+
+        requested_urls.clear()
+        ok_sync = fetch_public_url_sync(sync_client, "https://www.google.com/hop1", allow_http=False)
+        assert ok_sync["ok"] is True
+        assert ok_sync["status"] == 200
+        assert requested_urls == ["https://www.google.com/hop1", "https://www.google.com/hop2"]
+
+    # Path traversal containment check for payer_id directories
+    assert _safe_payer_subdir(tmp_path, "horizon-bcbsnj") == (tmp_path / "horizon-bcbsnj").resolve()
+    for bad_slug in ("../etc", "..", "payer/evil", "", ".hidden", "UPPER"):
+        with pytest.raises(ValueError, match="Unsafe payer_id"):
+            _safe_payer_subdir(tmp_path, bad_slug)
+
+    # GitHub Actions workflow command injection neutralization
+    spoofed = "https://evil.example/a.pdf\n::error file=app.py::spoofed\r::add-mask::secret%25"
+    cleaned = _sanitize_gha_notice_text(spoofed)
+    assert "\n" not in cleaned and "\r" not in cleaned
+    assert "::error" not in cleaned and "::add-mask" not in cleaned
+
+
 def test_snapshot_timestamp_tracks_only_live_probe_artifacts() -> None:
     from pipeline.domain import resolve_live_telemetry_snapshot_utc
 

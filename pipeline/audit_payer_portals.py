@@ -47,6 +47,27 @@ HASH_CACHE_PATH = AUDITS_DIR / "portal_hash_cache.json"
 REPORT_PATH = AUDITS_DIR / "portal_audit_report.json"
 REVIEW_QUEUE_PATH = DATA_DIR / "disclosures_review_queue.json"
 RAW_PORTALS_DIR = DATA_DIR / "raw" / "portals"
+_SAFE_PAYER_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+
+
+def _safe_payer_subdir(base_dir: Path, payer_id: str) -> Path:
+    """Resolve payer_id subdirectory under base_dir and reject path traversal or invalid slugs."""
+    slug = str(payer_id or "").strip()
+    if not _SAFE_PAYER_SLUG_RE.fullmatch(slug):
+        raise ValueError(f"Unsafe payer_id slug: {payer_id!r}")
+    base_resolved = base_dir.resolve()
+    target = (base_resolved / slug).resolve()
+    if target == base_resolved or not target.is_relative_to(base_resolved):
+        raise ValueError(f"Unsafe payer_id path escapes base directory: {payer_id!r}")
+    return target
+
+
+def _sanitize_gha_notice_text(val: Any) -> str:
+    """Neutralize GitHub Actions workflow command injection (newlines, %, C0 controls, and :: prefixes)."""
+    s = str(val or "")
+    s = s.replace("%", "%25").replace("\r", " ").replace("\n", " ")
+    s = re.sub(r"[\x00-\x1f\x7f]", "", s)
+    return s.replace("::", ":\u200b:")
 
 GEMINI_ENDPOINT = (
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
@@ -929,103 +950,134 @@ async def _fetch_and_extract_pdf(
             req_headers["If-Modified-Since"] = str(prev_pdf["last_modified"])
 
     t0 = time.monotonic()
+    redirect_statuses = {301, 302, 303, 307, 308}
     try:
-        async with client.stream("GET", pdf_url, headers=req_headers, timeout=PDF_FETCH_TIMEOUT) as resp:
-            final_url = str(resp.url)
-            if not is_safe_public_http_url(final_url, allow_http=False):
-                return {"url": pdf_url, "final_url": final_url, "http_status": None, "error": "Blocked unsafe PDF redirect", "source_kind": "gated_pdf"}
-
-            # Conditional HTTP 304 Not Modified -> zero bytes re-downloaded
-            if resp.status_code == 304 and prev_pdf and prev_pdf.get("sha256"):
-                cached_txt = str(prev_pdf.get("cached_text") or "")
-                return {
-                    "url": pdf_url,
-                    "final_url": prev_pdf.get("final_url") or final_url,
-                    "http_status": 200,
-                    "cache_status": "http_304_not_modified",
-                    "page_title": anchor_text or prev_pdf.get("page_title") or Path(urlparse(pdf_url).path).name,
-                    "visible_text_chars": int(prev_pdf.get("visible_text_chars") or len(cached_txt)),
-                    "visible_text": cached_txt,
-                    "sections": [{"heading": anchor_text or "PDF Document", "text": cached_txt, "is_drug_formulary": False}] if cached_txt else [],
-                    "pdf_total_pages": int(prev_pdf.get("pdf_total_pages") or 0),
-                    "pdf_pages_read": int(prev_pdf.get("pdf_pages_read") or 0),
-                    "pdf_bytes": int(prev_pdf.get("pdf_bytes") or 0),
-                    "pdf_truncated": False,
-                    "extracted_urls": list(prev_pdf.get("extracted_urls") or []),
-                    "technical_markers": dict(prev_pdf.get("technical_markers") or {}),
-                    "pdf_release_notes": dict(prev_pdf.get("pdf_release_notes") or {}),
-                    "origin_url": origin_url,
-                    "artifact_path": prev_pdf.get("artifact_path"),
-                    "sha256": prev_pdf.get("sha256"),
-                    "source_kind": "gated_pdf",
-                    "error": None,
-                }
-
-            cl_header = resp.headers.get("content-length")
-            if cl_header and cl_header.isdigit() and int(cl_header) > PDF_MAX_BYTES:
-                return {
-                    "url": pdf_url,
-                    "final_url": final_url,
-                    "http_status": resp.status_code,
-                    "error": f"PDF exceeds 12 MB Content-Length cap ({int(cl_header)} bytes)",
-                    "source_kind": "gated_pdf",
-                }
-
-            etag = resp.headers.get("etag")
-            last_mod = resp.headers.get("last-modified")
-            # Strong ETag + Content-Length match on servers ignoring If-None-Match -> abort body stream early
-            if (
-                resp.status_code == 200
-                and prev_pdf
-                and etag
-                and not etag.startswith("W/")
-                and etag == prev_pdf.get("etag")
-                and cl_header
-                and cl_header.isdigit()
-                and int(cl_header) == int(prev_pdf.get("pdf_bytes") or -1)
-                and prev_pdf.get("sha256")
-            ):
-                cached_txt = str(prev_pdf.get("cached_text") or "")
-                return {
-                    "url": pdf_url,
-                    "final_url": final_url,
-                    "http_status": 200,
-                    "cache_status": "etag_unchanged_skipped_body",
-                    "page_title": anchor_text or prev_pdf.get("page_title") or Path(urlparse(pdf_url).path).name,
-                    "visible_text_chars": int(prev_pdf.get("visible_text_chars") or len(cached_txt)),
-                    "visible_text": cached_txt,
-                    "sections": [{"heading": anchor_text or "PDF Document", "text": cached_txt, "is_drug_formulary": False}] if cached_txt else [],
-                    "pdf_total_pages": int(prev_pdf.get("pdf_total_pages") or 0),
-                    "pdf_pages_read": int(prev_pdf.get("pdf_pages_read") or 0),
-                    "pdf_bytes": int(prev_pdf.get("pdf_bytes") or 0),
-                    "pdf_truncated": False,
-                    "extracted_urls": list(prev_pdf.get("extracted_urls") or []),
-                    "technical_markers": dict(prev_pdf.get("technical_markers") or {}),
-                    "pdf_release_notes": dict(prev_pdf.get("pdf_release_notes") or {}),
-                    "origin_url": origin_url,
-                    "artifact_path": prev_pdf.get("artifact_path"),
-                    "sha256": prev_pdf.get("sha256"),
-                    "source_kind": "gated_pdf",
-                    "error": None,
-                }
-
-            chunks: list[bytes] = []
-            total = 0
-            truncated = False
-            async for chunk in resp.aiter_bytes(chunk_size=65536):
-                if not chunk:
+        current_url = pdf_url
+        for hop in range(6):
+            async with client.stream(
+                "GET",
+                current_url,
+                headers=req_headers,
+                timeout=PDF_FETCH_TIMEOUT,
+                follow_redirects=False,
+            ) as resp:
+                if resp.status_code in redirect_statuses and resp.headers.get("location"):
+                    next_url = urljoin(str(resp.url), resp.headers["location"].strip())
+                    if hop >= 5:
+                        return {
+                            "url": pdf_url,
+                            "final_url": next_url,
+                            "http_status": None,
+                            "error": "Exceeded maximum PDF redirects (5)",
+                            "source_kind": "gated_pdf",
+                        }
+                    if not is_safe_public_http_url(next_url, allow_http=False):
+                        return {
+                            "url": pdf_url,
+                            "final_url": next_url,
+                            "http_status": None,
+                            "error": "Blocked unsafe PDF redirect",
+                            "source_kind": "gated_pdf",
+                        }
+                    current_url = next_url
                     continue
-                if total + len(chunk) > PDF_MAX_BYTES:
-                    chunks.append(chunk[: PDF_MAX_BYTES - total])
-                    total = PDF_MAX_BYTES
-                    truncated = True
-                    break
-                chunks.append(chunk)
-                total += len(chunk)
-            body = b"".join(chunks)
-            status = resp.status_code
-            ctype = resp.headers.get("content-type", "application/pdf")
-            latency_ms = int((time.monotonic() - t0) * 1000)
+
+                final_url = str(resp.url)
+                if not is_safe_public_http_url(final_url, allow_http=False):
+                    return {"url": pdf_url, "final_url": final_url, "http_status": None, "error": "Blocked unsafe PDF redirect", "source_kind": "gated_pdf"}
+
+                # Conditional HTTP 304 Not Modified -> zero bytes re-downloaded
+                if resp.status_code == 304 and prev_pdf and prev_pdf.get("sha256"):
+                    cached_txt = str(prev_pdf.get("cached_text") or "")
+                    return {
+                        "url": pdf_url,
+                        "final_url": prev_pdf.get("final_url") or final_url,
+                        "http_status": 200,
+                        "cache_status": "http_304_not_modified",
+                        "page_title": anchor_text or prev_pdf.get("page_title") or Path(urlparse(pdf_url).path).name,
+                        "visible_text_chars": int(prev_pdf.get("visible_text_chars") or len(cached_txt)),
+                        "visible_text": cached_txt,
+                        "sections": [{"heading": anchor_text or "PDF Document", "text": cached_txt, "is_drug_formulary": False}] if cached_txt else [],
+                        "pdf_total_pages": int(prev_pdf.get("pdf_total_pages") or 0),
+                        "pdf_pages_read": int(prev_pdf.get("pdf_pages_read") or 0),
+                        "pdf_bytes": int(prev_pdf.get("pdf_bytes") or 0),
+                        "pdf_truncated": False,
+                        "extracted_urls": list(prev_pdf.get("extracted_urls") or []),
+                        "technical_markers": dict(prev_pdf.get("technical_markers") or {}),
+                        "pdf_release_notes": dict(prev_pdf.get("pdf_release_notes") or {}),
+                        "origin_url": origin_url,
+                        "artifact_path": prev_pdf.get("artifact_path"),
+                        "sha256": prev_pdf.get("sha256"),
+                        "source_kind": "gated_pdf",
+                        "error": None,
+                    }
+
+                cl_header = resp.headers.get("content-length")
+                if cl_header and cl_header.isdigit() and int(cl_header) > PDF_MAX_BYTES:
+                    return {
+                        "url": pdf_url,
+                        "final_url": final_url,
+                        "http_status": resp.status_code,
+                        "error": f"PDF exceeds 12 MB Content-Length cap ({int(cl_header)} bytes)",
+                        "source_kind": "gated_pdf",
+                    }
+
+                etag = resp.headers.get("etag")
+                last_mod = resp.headers.get("last-modified")
+                # Strong ETag + Content-Length match on servers ignoring If-None-Match -> abort body stream early
+                if (
+                    resp.status_code == 200
+                    and prev_pdf
+                    and etag
+                    and not etag.startswith("W/")
+                    and etag == prev_pdf.get("etag")
+                    and cl_header
+                    and cl_header.isdigit()
+                    and int(cl_header) == int(prev_pdf.get("pdf_bytes") or -1)
+                    and prev_pdf.get("sha256")
+                ):
+                    cached_txt = str(prev_pdf.get("cached_text") or "")
+                    return {
+                        "url": pdf_url,
+                        "final_url": final_url,
+                        "http_status": 200,
+                        "cache_status": "etag_unchanged_skipped_body",
+                        "page_title": anchor_text or prev_pdf.get("page_title") or Path(urlparse(pdf_url).path).name,
+                        "visible_text_chars": int(prev_pdf.get("visible_text_chars") or len(cached_txt)),
+                        "visible_text": cached_txt,
+                        "sections": [{"heading": anchor_text or "PDF Document", "text": cached_txt, "is_drug_formulary": False}] if cached_txt else [],
+                        "pdf_total_pages": int(prev_pdf.get("pdf_total_pages") or 0),
+                        "pdf_pages_read": int(prev_pdf.get("pdf_pages_read") or 0),
+                        "pdf_bytes": int(prev_pdf.get("pdf_bytes") or 0),
+                        "pdf_truncated": False,
+                        "extracted_urls": list(prev_pdf.get("extracted_urls") or []),
+                        "technical_markers": dict(prev_pdf.get("technical_markers") or {}),
+                        "pdf_release_notes": dict(prev_pdf.get("pdf_release_notes") or {}),
+                        "origin_url": origin_url,
+                        "artifact_path": prev_pdf.get("artifact_path"),
+                        "sha256": prev_pdf.get("sha256"),
+                        "source_kind": "gated_pdf",
+                        "error": None,
+                    }
+
+                chunks: list[bytes] = []
+                total = 0
+                truncated = False
+                async for chunk in resp.aiter_bytes(chunk_size=65536):
+                    if not chunk:
+                        continue
+                    if total + len(chunk) > PDF_MAX_BYTES:
+                        chunks.append(chunk[: PDF_MAX_BYTES - total])
+                        total = PDF_MAX_BYTES
+                        truncated = True
+                        break
+                    chunks.append(chunk)
+                    total += len(chunk)
+                body = b"".join(chunks)
+                status = resp.status_code
+                ctype = resp.headers.get("content-type", "application/pdf")
+                latency_ms = int((time.monotonic() - t0) * 1000)
+                break
     except Exception as exc:
         return {
             "url": pdf_url,
@@ -1097,6 +1149,20 @@ async def _fetch_with_playwright_spa_fallback(
         async with async_playwright() as p:
             browser = await p.chromium.launch(headless=True)
             context = await browser.new_context(user_agent=USER_AGENT, ignore_https_errors=False)
+
+            async def _ssrf_route_guard(route: Any) -> None:
+                req = route.request
+                req_url = str(req.url or "")
+                scheme = urlparse(req_url).scheme.lower()
+                if scheme in ("data", "blob") and req.resource_type in ("image", "font", "stylesheet", "media"):
+                    await route.continue_()
+                    return
+                if not is_safe_public_http_url(req_url, allow_http=False):
+                    await route.abort("blockedbyclient")
+                    return
+                await route.continue_()
+
+            await context.route("**/*", _ssrf_route_guard)
             page = await context.new_page()
 
             async def _on_response(resp: Any) -> None:
@@ -1124,6 +1190,9 @@ async def _fetch_with_playwright_spa_fallback(
             # Brief settle for client-rendered tiles
             await page.wait_for_timeout(1200)
             final_url = page.url
+            if not is_safe_public_http_url(final_url, allow_http=False):
+                await browser.close()
+                return {"ok": False, "url": final_url, "error": "Blocked unsafe final SPA URL"}
             rendered_html = await page.content()
             await browser.close()
     except Exception as exc:
@@ -1490,7 +1559,7 @@ async def audit_secondary_spec_sources(
             seen_urls.add(u)
             queue.append((u, "sitemap_discovered", 0))
 
-    payer_raw_dir = RAW_PORTALS_DIR / payer_id
+    payer_raw_dir = _safe_payer_subdir(RAW_PORTALS_DIR, payer_id)
     payer_raw_dir.mkdir(parents=True, exist_ok=True)
 
     archived_pages: list[dict[str, Any]] = []
@@ -1809,7 +1878,7 @@ async def audit_single_portal(
             title, text = _extract_visible_text(body)
             # Run conditional Playwright SPA fallback on thin dedicated developer portals
             if status == 200 and _should_trigger_spa_fallback(final_url, status, body, text):
-                payer_raw_dir = RAW_PORTALS_DIR / payer_id
+                payer_raw_dir = _safe_payer_subdir(RAW_PORTALS_DIR, payer_id)
                 spa_res = await _fetch_with_playwright_spa_fallback(final_url, payer_id, payer_raw_dir)
                 if spa_res.get("ok"):
                     spa_fallback_used = True
@@ -2416,16 +2485,18 @@ def build_disclosures_review_queue(
         if actionable:
             print(
                 f"::notice::Disclosures triage queue has {len(actionable)} candidate(s) needing review "
-                f"(persisted to {output_path.as_posix()}):"
+                f"(persisted to {_sanitize_gha_notice_text(output_path.as_posix())}):"
             )
             for item in actionable:
                 print(
-                    f"  - {item['payer_id']} [{item['coverage_status']} / {item['signal_classification']}]: "
-                    f"tier={item['current_disclosure_tier']} url={item['candidate_url']} "
-                    f"markers={item['matched_markers'][:8]}"
+                    f"  - {_sanitize_gha_notice_text(item['payer_id'])} "
+                    f"[{_sanitize_gha_notice_text(item['coverage_status'])} / {_sanitize_gha_notice_text(item['signal_classification'])}]: "
+                    f"tier={_sanitize_gha_notice_text(item['current_disclosure_tier'])} "
+                    f"url={_sanitize_gha_notice_text(item['candidate_url'])} "
+                    f"markers={_sanitize_gha_notice_text(item['matched_markers'][:8])}"
                 )
         else:
-            print(f"No unreviewed portal PDF/off-domain signals detected ({len(candidates)} covered items in {output_path.as_posix()}).")
+            print(f"No unreviewed portal PDF/off-domain signals detected ({len(candidates)} covered items in {_sanitize_gha_notice_text(output_path.as_posix())}).")
 
     return queue_doc
 
