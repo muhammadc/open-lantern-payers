@@ -521,3 +521,26 @@ def test_review_dismissed_is_scoped_to_urls_and_markers() -> None:
     )
     assert covered is False
 
+
+def test_github_workflows_enforce_least_privilege_and_pip_upgrade() -> None:
+    deploy_yml = (REPO_ROOT / ".github" / "workflows" / "deploy_pages.yml").read_text(encoding="utf-8")
+    weekly_yml = (REPO_ROOT / ".github" / "workflows" / "weekly_probe.yml").read_text(encoding="utf-8")
+    reqs = (REPO_ROOT / "requirements.txt").read_text(encoding="utf-8")
+
+    # Top-level workflow permissions must default to contents: read only
+    top_deploy = deploy_yml.split("jobs:", 1)[0]
+    assert "contents: read" in top_deploy
+    assert "pages: write" not in top_deploy
+    assert "id-token: write" not in top_deploy
+    assert "-r requirements.txt" in deploy_yml
+    assert "pip>=26.2" in deploy_yml
+
+    top_weekly = weekly_yml.split("jobs:", 1)[0]
+    assert "contents: read" in top_weekly
+    assert "contents: write" not in top_weekly
+    assert "pip>=26.2" in weekly_yml
+    assert "curl -fsS" not in weekly_yml
+
+    assert "<14.0.0" in reqs and "<3.0.0" in reqs
+
+

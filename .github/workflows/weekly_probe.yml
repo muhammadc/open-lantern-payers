@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: "weekly-probe"
@@ -44,6 +44,8 @@ jobs:
   weekly-probe:
     needs: preflight
     if: needs.preflight.outputs.should_run == 'true'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -57,7 +59,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
+          python -m pip install --upgrade "pip>=26.2"
           pip install -e ".[dev]"
 
       - name: Install Playwright Chromium for thin-SPA portal fallback
@@ -122,7 +124,9 @@ jobs:
           CF_PAGES_DEPLOY_HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
         run: |
           if [ -n "$CF_PAGES_DEPLOY_HOOK" ]; then
-            curl -fsS -X POST "$CF_PAGES_DEPLOY_HOOK" > /dev/null && echo "Cloudflare Pages deploy hook triggered."
+            curl -fs -X POST "$CF_PAGES_DEPLOY_HOOK" >/dev/null 2>&1 \
+              && echo "Cloudflare Pages deploy hook triggered." \
+              || echo "::warning::Cloudflare Pages deploy hook request failed."
           else
             echo "CF_PAGES_DEPLOY_HOOK not set; skipping."
           fi

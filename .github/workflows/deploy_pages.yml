@@ -10,8 +10,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -30,7 +28,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Pillow & Pydantic for OG preview cards and domain schema
-        run: python -m pip install --no-cache-dir pillow pydantic
+        run: |
+          python -m pip install --no-cache-dir --upgrade "pip>=26.2"
+          python -m pip install --no-cache-dir -r requirements.txt
       - name: Generate per-payer share pages, OG cards, and sitemap
         run: |
           PYTHONPATH=. python -m pipeline.build_payer_pages \
@@ -46,6 +46,10 @@ jobs:
           path: "_site"
 
   deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
