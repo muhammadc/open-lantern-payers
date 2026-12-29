@@ -42,7 +42,34 @@
     dossierSlug: null,
     dossierKind: null,
     dossierReturn: null,
+    indexes: null,
+    renderedViews: {
+      epa: false,
+      universe: false,
+      matrix: false,
+      research: false,
+    },
+    rafIds: {
+      epaSearch: 0,
+      uniSearch: 0,
+      newsSearch: 0,
+    },
   };
+
+  function cancelRaf(key) {
+    if (state.rafIds[key]) {
+      window.cancelAnimationFrame(state.rafIds[key]);
+      state.rafIds[key] = 0;
+    }
+  }
+
+  function scheduleRaf(key, fn) {
+    cancelRaf(key);
+    state.rafIds[key] = window.requestAnimationFrame(() => {
+      state.rafIds[key] = 0;
+      fn();
+    });
+  }
 
   const DEFAULT_PAGE_TITLE = "Open Lantern for Payers | CMS-0057-F ePA Readiness & FHIR Telemetry";
 
@@ -365,6 +392,13 @@
     }
 
     state.activeView = target;
+    ensureViewRendered(target);
+    if (rawView === "matrix") {
+      const matTable = $("#resource-matrix-table");
+      const matDetails = matTable && matTable.closest ? matTable.closest("details") : null;
+      if (matDetails) matDetails.open = true;
+      ensureMatrixRendered();
+    }
 
     $$(".nav-tab[data-view]").forEach((btn) => {
       const isMatch = btn.dataset.view === target;
@@ -493,19 +527,7 @@
     return fmtInt(n);
   }
 
-  function getLiveAvailityHub(payerId) {
-    const p = ((state.data && state.data.payers) || []).find((x) => x.payer_id === payerId);
-    if (!p || !Array.isArray(p.intermediary_hubs)) return null;
-    return p.intermediary_hubs.find((h) => h.hub_id === "availity") || null;
-  }
-
-  function getLiveOnyxHub(payerId) {
-    const p = ((state.data && state.data.payers) || []).find((x) => x.payer_id === payerId);
-    if (!p || !Array.isArray(p.intermediary_hubs)) return null;
-    return p.intermediary_hubs.find((h) => h.hub_id === "onyx-safhir") || null;
-  }
-
-  function getHubSignal(payerId) {
+  function computeHubSignalUncached(payerId, payer) {
     const map = (state.researchFeed && state.researchFeed.announcedPriorAuthSignals) || {};
     if (map[payerId]) return map[payerId];
     const liveAv = getLiveAvailityHub(payerId);
@@ -526,16 +548,19 @@
         note: `Live scraped from OnyxOS / Safhir public Data Providers roster (${liveOx.raw_payer_name}, status: active): Electronic Prior Authorization (ePA) enabled via OAuth 2.0 / JWKS registration.`,
       };
     }
-    const payer = ((state.data && state.data.payers) || []).find((x) => x.payer_id === payerId);
-    if (payer && payer.live_ehr_signal) {
+    const resolvedPayer =
+      payer ||
+      (state.indexes && state.indexes.payerById.get(payerId)) ||
+      ((state.data && state.data.payers) || []).find((x) => x.payer_id === payerId);
+    if (resolvedPayer && resolvedPayer.live_ehr_signal) {
       return {
         channel: "live_ehr",
-        shortLabel: String(payer.live_ehr_signal),
-        partner: String(payer.live_ehr_signal),
-        note: `Verified live EHR ePA rollout signal from dataset: ${payer.live_ehr_signal}.`,
+        shortLabel: String(resolvedPayer.live_ehr_signal),
+        partner: String(resolvedPayer.live_ehr_signal),
+        note: `Verified live EHR ePA rollout signal from dataset: ${resolvedPayer.live_ehr_signal}.`,
       };
     }
-    if (payer && payer.cms_early_adopter) {
+    if (resolvedPayer && resolvedPayer.cms_early_adopter) {
       return {
         channel: "cms_early_adopter",
         shortLabel: "CMS Early Adopter",
@@ -544,6 +569,115 @@
       };
     }
     return null;
+  }
+
+  function buildDataIndexes() {
+    if (!state.data) return;
+    const payerById = new Map();
+    const payerByOrgId = new Map();
+    const orgById = new Map();
+    const orgByPid = new Map();
+    const availityByPayerId = new Map();
+    const onyxByPayerId = new Map();
+    const hubSignalById = new Map();
+
+    for (const p of state.data.payers || []) {
+      if (p.payer_id) payerById.set(p.payer_id, p);
+      if (p.org_id && !payerByOrgId.has(p.org_id)) payerByOrgId.set(p.org_id, p);
+      if (Array.isArray(p.intermediary_hubs)) {
+        const av = p.intermediary_hubs.find((h) => h.hub_id === "availity");
+        if (av) availityByPayerId.set(p.payer_id, av);
+        const ox = p.intermediary_hubs.find((h) => h.hub_id === "onyx-safhir");
+        if (ox) onyxByPayerId.set(p.payer_id, ox);
+      }
+    }
+
+    for (const o of state.data.payer_universe || []) {
+      if (o.id) orgById.set(o.id, o);
+      if (o.pid && !orgByPid.has(o.pid)) orgByPid.set(o.pid, o);
+      o._nameLower = String(o.name || "").toLowerCase();
+      o._idLower = String(o.id || "").toLowerCase();
+      o._aliasesLower = (o.aliases || []).map((a) => String(a).toLowerCase());
+      o._uniSearchHay = `${o.name} ${o.id} ${(o.aliases || []).join(" ")} ${(o.progs || []).join(" ")} ${(o.states || []).join(" ")} ${o.sig || ""} ${o.cal || ""}`.toLowerCase();
+    }
+
+    state.indexes = {
+      payerById,
+      payerByOrgId,
+      orgById,
+      orgByPid,
+      availityByPayerId,
+      onyxByPayerId,
+      hubSignalById,
+    };
+
+    for (const p of state.data.payers || []) {
+      const epa = p.epa_depth || {};
+      const sig = computeHubSignalUncached(p.payer_id, p);
+      hubSignalById.set(p.payer_id, sig);
+      const aliases = [...(epa.aliases || []), ...(p.plan_aliases || [])];
+      p._aliases = aliases;
+      p._aliasesLower = aliases.map((a) => String(a).toLowerCase());
+      p._displayLower = String(p.display_name || "").toLowerCase();
+      p._parentLower = String(p.parent_org || "").toLowerCase();
+      p._idLower = String(p.payer_id || "").toLowerCase();
+      p._umLower = String(epa.delegated_um_carveouts || "").toLowerCase();
+      p._fpLower = String(epa.footprint_label || "").toLowerCase();
+      const hubTxt = sig ? `${sig.shortLabel} ${sig.partner} ${sig.note}` : "";
+      p._epaSearchHay = `${p.display_name} ${p.parent_org} ${(epa.aliases || []).join(" ")} ${(epa.states || []).join(" ")} ${hubTxt} ${epa.delegated_um_carveouts || ""} ${epa.evidence_notes || ""} ${epa.disclosure_tier_label || ""}`.toLowerCase();
+    }
+  }
+
+  function renderFooterMeta() {
+    if (!state.data || !state.data.headline) return;
+    const h = state.data.headline;
+    const snapIso = state.data.telemetry_snapshot_utc || state.data.generated_at_utc;
+    const dt = snapIso ? snapIso.replace("T", " ").replace("Z", " UTC") : "—";
+    const footerMeta = $("#footer-meta");
+    if (footerMeta) {
+      footerMeta.innerHTML = `<strong>Open Lantern for Payers</strong> · Snapshot ${esc(dt)} · ${h.total_payers_audited} US Health Plans · ${h.total_provenance_artifacts} SHA-256 Artifacts · CC BY 4.0`;
+    }
+  }
+
+  function ensureMatrixRendered() {
+    if (!state.data || state.renderedViews.matrix) return;
+    renderMatrix();
+  }
+
+  function ensureViewRendered(view) {
+    if (!state.data) return;
+    if (view === "payers") {
+      if (!state.renderedViews.epa) renderEpaView();
+      if (state.payersScope === "universe" && !state.renderedViews.universe) renderUniverseView();
+    } else if (view === "research") {
+      if (!state.renderedViews.research) {
+        state.renderedViews.research = true;
+        renderResearchKpiStrip();
+        renderResearchHubsAndUm();
+        renderOpenData();
+      }
+    }
+  }
+
+  function getLiveAvailityHub(payerId) {
+    if (state.indexes) return state.indexes.availityByPayerId.get(payerId) || null;
+    const p = ((state.data && state.data.payers) || []).find((x) => x.payer_id === payerId);
+    if (!p || !Array.isArray(p.intermediary_hubs)) return null;
+    return p.intermediary_hubs.find((h) => h.hub_id === "availity") || null;
+  }
+
+  function getLiveOnyxHub(payerId) {
+    if (state.indexes) return state.indexes.onyxByPayerId.get(payerId) || null;
+    const p = ((state.data && state.data.payers) || []).find((x) => x.payer_id === payerId);
+    if (!p || !Array.isArray(p.intermediary_hubs)) return null;
+    return p.intermediary_hubs.find((h) => h.hub_id === "onyx-safhir") || null;
+  }
+
+  function getHubSignal(payerId) {
+    if (state.indexes && state.indexes.hubSignalById.has(payerId)) {
+      return state.indexes.hubSignalById.get(payerId);
+    }
+    return computeHubSignalUncached(payerId, null);
   }
 
   function getHubAnnouncedPayers() {
@@ -2021,6 +2155,19 @@
     if (!rawId || !state.data) return null;
     const id = String(rawId).trim();
     if (!id) return null;
+    if (state.indexes) {
+      const directDeep = state.indexes.payerById.get(id) || state.indexes.payerByOrgId.get(id);
+      if (directDeep) return { kind: "deep", payer: directDeep };
+      const matchedOrg = state.indexes.orgById.get(id) || state.indexes.orgByPid.get(id);
+      if (matchedOrg) {
+        if (matchedOrg.pid) {
+          const linkedDeep = state.indexes.payerById.get(matchedOrg.pid);
+          if (linkedDeep) return { kind: "deep", payer: linkedDeep };
+        }
+        return { kind: "registry", org: matchedOrg };
+      }
+      return null;
+    }
     const payers = state.data.payers || [];
     const universe = state.data.payer_universe || [];
     const directDeep = payers.find((p) => p.payer_id === id || p.org_id === id);
@@ -3086,6 +3233,7 @@
       if (audPanel) audPanel.hidden = ret.payersScope !== "audited";
       if (uniPanel) uniPanel.hidden = ret.payersScope !== "universe";
     }
+    ensureViewRendered(targetView);
 
     $$(".nav-tab[data-view]").forEach((btn) => {
       const isMatch = btn.dataset.view === targetView;
@@ -3143,7 +3291,7 @@
     savePayerMix();
     renderTopPayers();
     renderStateResults();
-    renderEpaView();
+    if (state.renderedViews.epa) renderEpaView();
     renderPayerMix();
   }
 
@@ -3433,7 +3581,8 @@
 
     for (const p of deepAll) {
       const epa = p.epa_depth || {};
-      const aliases = [...(epa.aliases || []), ...(p.plan_aliases || [])];
+      const aliases = p._aliases || [...(epa.aliases || []), ...(p.plan_aliases || [])];
+      const aliasesL = p._aliasesLower || aliases.map((a) => String(a).toLowerCase());
       const states = payerStates(p);
       let score = 0;
       let matchedAlias = null;
@@ -3446,13 +3595,23 @@
           score = epa.is_top_payer ? 80 - (epa.top_rank || 20) : 20;
         }
       } else {
-        const dn = p.display_name.toLowerCase();
-        const po = (p.parent_org || "").toLowerCase();
-        const pid = p.payer_id.toLowerCase();
-        const aliasStarts = aliases.find((a) => a.toLowerCase().startsWith(q));
-        const aliasHit = aliasStarts || aliases.find((a) => a.toLowerCase().includes(q));
-        const um = (epa.delegated_um_carveouts || "").toLowerCase();
-        const fp = (epa.footprint_label || "").toLowerCase();
+        const dn = p._displayLower != null ? p._displayLower : p.display_name.toLowerCase();
+        const po = p._parentLower != null ? p._parentLower : (p.parent_org || "").toLowerCase();
+        const pid = p._idLower != null ? p._idLower : p.payer_id.toLowerCase();
+        let aliasStarts = null;
+        let aliasHit = null;
+        for (let i = 0; i < aliasesL.length; i++) {
+          if (aliasesL[i].startsWith(q)) {
+            aliasStarts = aliases[i];
+            break;
+          }
+          if (!aliasHit && aliasesL[i].includes(q)) {
+            aliasHit = aliases[i];
+          }
+        }
+        if (aliasStarts) aliasHit = aliasStarts;
+        const um = p._umLower != null ? p._umLower : (epa.delegated_um_carveouts || "").toLowerCase();
+        const fp = p._fpLower != null ? p._fpLower : (epa.footprint_label || "").toLowerCase();
 
         if (dn.startsWith(q) || pid.startsWith(q) || aliasStarts) {
           score += 130;
@@ -3477,11 +3636,22 @@
     if (q) {
       for (const o of uniAll) {
         if (o.pid && seenPids.has(o.pid)) continue;
-        const nameL = (o.name || "").toLowerCase();
-        const idL = (o.id || "").toLowerCase();
+        const nameL = o._nameLower != null ? o._nameLower : (o.name || "").toLowerCase();
+        const idL = o._idLower != null ? o._idLower : (o.id || "").toLowerCase();
         const aliases = o.aliases || [];
-        const aliasStarts = aliases.find((a) => a.toLowerCase().startsWith(q));
-        const aliasHit = aliasStarts || aliases.find((a) => a.toLowerCase().includes(q));
+        const aliasesL = o._aliasesLower || aliases.map((a) => String(a).toLowerCase());
+        let aliasStarts = null;
+        let aliasHit = null;
+        for (let i = 0; i < aliasesL.length; i++) {
+          if (aliasesL[i].startsWith(q)) {
+            aliasStarts = aliases[i];
+            break;
+          }
+          if (!aliasHit && aliasesL[i].includes(q)) {
+            aliasHit = aliases[i];
+          }
+        }
+        if (aliasStarts) aliasHit = aliasStarts;
         let score = 0;
         let matchedAlias = null;
 
@@ -4042,12 +4212,14 @@
   function renderEpaView() {
     const audit = state.data.epa_audit;
     if (!audit) return;
+    cancelRaf("epaSearch");
+    state.renderedViews.epa = true;
 
     const noteEl = $("#epa-methodology-note");
     if (noteEl) noteEl.textContent = audit.methodology_statement;
 
     const wfGrid = $("#epa-workflows-grid");
-    if (wfGrid) {
+    if (wfGrid && !wfGrid.children.length) {
       wfGrid.innerHTML = (audit.workflows_catalog || [])
         .map(
           (w) => `
@@ -4082,10 +4254,9 @@
         return false;
       }
       if (q) {
-        const aliases = (epa.aliases || []).join(" ");
-        const states = (epa.states || []).join(" ");
-        const hubTxt = hub ? `${hub.shortLabel} ${hub.partner} ${hub.note}` : "";
-        const hay = `${p.display_name} ${p.parent_org} ${aliases} ${states} ${hubTxt} ${epa.delegated_um_carveouts || ""} ${epa.evidence_notes || ""} ${epa.disclosure_tier_label || ""}`.toLowerCase();
+        const hay =
+          p._epaSearchHay ||
+          `${p.display_name} ${p.parent_org} ${(epa.aliases || []).join(" ")} ${(epa.states || []).join(" ")} ${hub ? `${hub.shortLabel} ${hub.partner} ${hub.note}` : ""} ${epa.delegated_um_carveouts || ""} ${epa.evidence_notes || ""} ${epa.disclosure_tier_label || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -4216,6 +4387,8 @@
   }
 
   function renderUniverseView() {
+    cancelRaf("uniSearch");
+    state.renderedViews.universe = true;
     const orgs = (state.data && state.data.payer_universe) || [];
     const uniMeta = (state.data && state.data.universe_summary && state.data.universe_summary.summary) || {};
     const statusCounts = uniMeta.status_counts || {};
@@ -4231,7 +4404,9 @@
       if (state.uniProgram !== "ALL" && !(o.progs || []).includes(state.uniProgram)) return false;
       if (state.uniState !== "ALL" && !(o.states || []).includes(state.uniState)) return false;
       if (q) {
-        const hay = `${o.name} ${o.id} ${(o.aliases || []).join(" ")} ${(o.progs || []).join(" ")} ${(o.states || []).join(" ")} ${o.sig || ""} ${o.cal || ""}`.toLowerCase();
+        const hay =
+          o._uniSearchHay ||
+          `${o.name} ${o.id} ${(o.aliases || []).join(" ")} ${(o.progs || []).join(" ")} ${(o.states || []).join(" ")} ${o.sig || ""} ${o.cal || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -4376,6 +4551,7 @@
 
   /* Conformance Matrix & PY2027 QHP Chart */
   function renderMatrix() {
+    state.renderedViews.matrix = true;
     const resCols = state.data.plannet_resources;
     const spCols = state.data.key_search_params;
 
@@ -5340,6 +5516,7 @@
   }
 
   function renderResearchSignalsList() {
+    cancelRaf("newsSearch");
     const rf = state.researchFeed;
     const listEl = $("#research-signals-list");
     if (!rf || !listEl) return;
@@ -5522,7 +5699,7 @@
       uniSearch.addEventListener("input", (e) => {
         state.uniSearch = e.target.value.trim();
         state.uniPage = 1;
-        renderUniverseView();
+        scheduleRaf("uniSearch", renderUniverseView);
       });
     }
 
@@ -5567,7 +5744,17 @@
     if (epaSearch) {
       epaSearch.addEventListener("input", (e) => {
         state.epaSearch = e.target.value.trim();
-        renderEpaView();
+        scheduleRaf("epaSearch", renderEpaView);
+      });
+    }
+
+    const matTable = $("#resource-matrix-table");
+    const matDetails = matTable && matTable.closest ? matTable.closest("details") : null;
+    if (matDetails) {
+      const matSum = matDetails.querySelector("summary");
+      if (matSum) matSum.addEventListener("click", ensureMatrixRendered);
+      matDetails.addEventListener("toggle", () => {
+        if (matDetails.open) ensureMatrixRendered();
       });
     }
 
@@ -5636,7 +5823,7 @@
     if (newsSearchInput) {
       newsSearchInput.addEventListener("input", (e) => {
         state.newsSearch = e.target.value;
-        renderResearchSignalsList();
+        scheduleRaf("newsSearch", renderResearchSignalsList);
       });
     }
 
@@ -5676,14 +5863,14 @@
           if (chosen) {
             if (chosen.dataset.taPayer) {
               const pid = chosen.dataset.taPayer;
-              const payerObj = state.data.payers.find((x) => x.payer_id === pid);
+              const payerObj = (state.indexes && state.indexes.payerById.get(pid)) || state.data.payers.find((x) => x.payer_id === pid);
               findInput.value = payerObj ? payerObj.display_name : "";
               state.typeaheadQuery = findInput.value;
               renderFinderTypeahead(false);
               if (payerObj) openPayerDrawer(payerObj);
             } else if (chosen.dataset.taUni) {
               const uid = chosen.dataset.taUni;
-              const orgObj = (state.data.payer_universe || []).find((x) => x.id === uid);
+              const orgObj = (state.indexes && state.indexes.orgById.get(uid)) || (state.data.payer_universe || []).find((x) => x.id === uid);
               findInput.value = orgObj ? orgObj.name : "";
               state.typeaheadQuery = findInput.value;
               renderFinderTypeahead(false);
@@ -5715,7 +5902,7 @@
         savePayerMix();
         renderTopPayers();
         renderStateResults();
-        renderEpaView();
+        if (state.renderedViews.epa) renderEpaView();
         renderPayerMix();
       });
     }
@@ -5934,10 +6121,10 @@
     initParallaxScroll();
     try {
       const [cfgResp, dataResp, feedResp, geoResp] = await Promise.all([
-        fetch(siteAssetUrl("site-config.json"), { cache: "no-store" }),
-        fetch(siteAssetUrl("data/dataset.json"), { cache: "no-store" }),
-        fetch(siteAssetUrl("research-feed.json"), { cache: "no-store" }),
-        fetch(siteAssetUrl("us-states-map.json"), { cache: "no-store" }),
+        fetch(siteAssetUrl("site-config.json"), { cache: "no-cache" }),
+        fetch(siteAssetUrl("data/dataset.json"), { cache: "no-cache" }),
+        fetch(siteAssetUrl("research-feed.json"), { cache: "no-cache" }),
+        fetch(siteAssetUrl("us-states-map.json"), { cache: "no-cache" }),
       ]);
       if (!cfgResp.ok) throw new Error(`Config HTTP ${cfgResp.status}`);
       if (!dataResp.ok) throw new Error(`Dataset HTTP ${dataResp.status}`);
@@ -5947,6 +6134,7 @@
       state.data = await dataResp.json();
       state.researchFeed = feedResp.ok ? await feedResp.json() : null;
       state.usMapGeo = await geoResp.json();
+      buildDataIndexes();
 
       if (
         typeof navigator !== "undefined" &&
@@ -6100,12 +6288,7 @@
       renderComplianceCountdowns();
       renderReadinessLanding();
       renderResearchFeed();
-      renderResearchKpiStrip();
-      renderResearchHubsAndUm();
-      renderMatrix();
-      renderEpaView();
-      renderUniverseView();
-      renderOpenData();
+      renderFooterMeta();
 
       const initialHash = window.location.hash.replace("#", "");
       if (initialHash) switchView(initialHash, false);
