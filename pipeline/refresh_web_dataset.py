@@ -727,6 +727,127 @@ def write_ai_discovery_artifacts(ds: dict[str, Any]) -> None:
         json.dumps(schema_doc, indent=2) + "\n", encoding="utf-8"
     )
 
+    # 4. web/.well-known/mcp.json and web/.well-known/mcp/server-card.json
+    mcp_card = {
+        "serverInfo": {
+            "name": "open-lantern-payers-mcp",
+            "version": "1.0.0",
+            "title": "Open Lantern for Payers MCP Server",
+            "description": (
+                f"Read-only CMS-0057-F electronic prior authorization (ePA) readiness telemetry "
+                f"from the latest weekly snapshot across {n_payers} major US health plans and "
+                f"{n_uni} regulated parent organizations (CC BY 4.0)."
+            ),
+        },
+        "transport": {
+            "type": "streamable-http",
+            "endpoint": f"{base}/mcp",
+        },
+        "protocolVersion": "2025-03-26",
+        "protocolVersions": ["2026-07-28", "2025-03-26"],
+        "capabilities": {
+            "tools": {"listChanged": False},
+            "resources": {"subscribe": False, "listChanged": False},
+        },
+        "tools": [
+            {
+                "name": "search_payers",
+                "description": (
+                    "Search CMS-0057-F ePA readiness records from the latest weekly telemetry snapshot "
+                    "across deep-audited US health plans (default) or the full regulated parent-organization universe."
+                ),
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string", "description": "Payer name, alias, or UM vendor keyword"},
+                        "state": {"type": "string", "description": "Two-letter US state or territory code (e.g. CA, TX)"},
+                        "disclosure_tier": {
+                            "type": "string",
+                            "enum": ["fhir_documented", "preview_documented", "delegated_only", "undisclosed"],
+                            "description": "Filter by disclosure tier (fhir_documented, preview_documented, delegated_only, undisclosed)",
+                        },
+                        "program": {
+                            "type": "string",
+                            "description": "Filter by regulated program (e.g. Medicare Advantage, Medicaid MCO, Medicaid FFS, FFM QHP)",
+                        },
+                        "um_vendor": {
+                            "type": "string",
+                            "description": "Filter by delegated UM vendor keyword (e.g. evicore, carelon, evolent)",
+                        },
+                        "min_score": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100,
+                            "description": "Minimum Open Lantern readiness score (0-100)",
+                        },
+                        "include_universe": {
+                            "type": "boolean",
+                            "description": "When true, search the full regulated CMS-0057-F parent-organization universe instead of only deep-audited health plans",
+                        },
+                        "limit": {
+                            "type": "number",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "description": "Maximum number of results to return (1-100, default 20)",
+                        },
+                    },
+                },
+            },
+            {
+                "name": "get_payer_dossier",
+                "description": (
+                    "Return the full payer readiness dossier and deterministic 4-part score breakdown "
+                    "(45/25/15/15) by payer_id, org_id, name, or alias."
+                ),
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "payer_id": {"type": "string", "description": "Canonical payer_id, org_id, display name, or plan alias"},
+                    },
+                    "required": ["payer_id"],
+                },
+            },
+            {
+                "name": "get_epa_market_summary",
+                "description": (
+                    "Return aggregate CMS-0057-F market summary including snapshot date, disclosure tier counts, "
+                    "workflow counts, regulated lives share, and Availity & OnyxOS hub counts."
+                ),
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                },
+            },
+        ],
+        "resources": [
+            {
+                "uri": f"{base}/data/dataset.json",
+                "name": "dataset.json",
+                "mimeType": "application/json",
+                "description": "Latest weekly telemetry dataset snapshot for Open Lantern for Payers",
+            },
+            {
+                "uri": f"{base}/llms.txt",
+                "name": "llms.txt",
+                "mimeType": "text/markdown",
+                "description": "Concise llmstxt.org index and top payer dossiers",
+            },
+            {
+                "uri": f"{base}/llms-full.txt",
+                "name": "llms-full.txt",
+                "mimeType": "text/markdown",
+                "description": "Single-fetch Markdown reference with rubric and deep-audited payer table",
+            },
+        ],
+        "license": "CC-BY-4.0",
+        "documentationUrl": f"{base}/llms.txt",
+    }
+    well_known_mcp_dir = web_root / ".well-known" / "mcp"
+    well_known_mcp_dir.mkdir(parents=True, exist_ok=True)
+    mcp_card_json = json.dumps(mcp_card, indent=2) + "\n"
+    (web_root / ".well-known" / "mcp.json").write_text(mcp_card_json, encoding="utf-8")
+    (well_known_mcp_dir / "server-card.json").write_text(mcp_card_json, encoding="utf-8")
+
 
 def refresh_web_dataset() -> dict[str, Any]:
     ds_path = WEB_DATA_DIR / "dataset.json"

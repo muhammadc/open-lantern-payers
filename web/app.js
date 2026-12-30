@@ -6142,47 +6142,90 @@
         typeof navigator.modelContext.registerTool === "function"
       ) {
         try {
+          const nDeep = (state.data.payers || []).length;
+          const nUni = (state.data.payer_universe || []).length;
           navigator.modelContext.registerTool({
             name: "search_payers",
-            description: "Search Open Lantern for Payers CMS-0057-F ePA readiness records across 116 deep-audited payers and 430 regulated organizations.",
+            description: `Search Open Lantern for Payers CMS-0057-F ePA readiness records across ${nDeep} deep-audited payers (default) or all ${nUni} regulated parent organizations.`,
             inputSchema: {
               type: "object",
               properties: {
                 query: { type: "string", description: "Payer name, alias, or UM vendor keyword" },
-                state: { type: "string", description: "Two-letter US state code" },
-                disclosure_tier: { type: "string", description: "ePA disclosure tier (fhir_documented, preview_documented, delegated_only, undisclosed)" },
-                min_score: { type: "number", description: "Minimum Open Lantern score (0-100)" },
-                limit: { type: "number", description: "Maximum results to return (default 20)" },
+                state: { type: "string", description: "Two-letter US state or territory code" },
+                disclosure_tier: {
+                  type: "string",
+                  enum: ["fhir_documented", "preview_documented", "delegated_only", "undisclosed"],
+                  description: "ePA disclosure tier (fhir_documented, preview_documented, delegated_only, undisclosed)",
+                },
+                program: { type: "string", description: "Regulated program (e.g. Medicare Advantage, Medicaid MCO, Medicaid FFS, FFM QHP)" },
+                um_vendor: { type: "string", description: "Delegated UM vendor keyword (e.g. evicore, carelon, evolent)" },
+                min_score: { type: "number", minimum: 0, maximum: 100, description: "Minimum Open Lantern score (0-100)" },
+                include_universe: { type: "boolean", description: "When true, search the full regulated universe instead of only deep-audited payers" },
+                limit: { type: "number", minimum: 1, maximum: 100, description: "Maximum results to return (1-100, default 20)" },
               },
             },
             execute: async (args = {}) => {
               const q = String(args.query || "").trim().toLowerCase();
               const st = String(args.state || "").trim().toUpperCase();
               const tier = String(args.disclosure_tier || "").trim().toLowerCase();
+              const prog = String(args.program || "").trim().toLowerCase();
+              const umVendor = String(args.um_vendor || "").trim().toLowerCase();
+              const includeUniverse = Boolean(args.include_universe);
               const rawMin = args.min_score === undefined || args.min_score === null || args.min_score === "" ? 0 : Number(args.min_score);
               const minScore = Number.isFinite(rawMin) ? Math.max(0, Math.min(100, rawMin)) : 0;
               const rawLim = args.limit === undefined || args.limit === null || args.limit === "" ? 20 : Number(args.limit);
               const limit = Number.isFinite(rawLim) ? Math.max(1, Math.min(100, Math.trunc(rawLim))) : 20;
+              if (includeUniverse) {
+                const payerById = state.indexes && state.indexes.payerById;
+                const rows = (state.data.payer_universe || [])
+                  .filter((o) => {
+                    if (Number(o.score || 0) < minScore) return false;
+                    const linked = o.pid && payerById ? payerById.get(o.pid) : null;
+                    const linkedEpa = (linked && linked.epa_depth) || {};
+                    const oTier = String(linkedEpa.disclosure_tier || "undisclosed").toLowerCase();
+                    if (tier && oTier !== tier) return false;
+                    if (umVendor && !(linked ? linked._umLower || "" : "").includes(umVendor)) return false;
+                    if (st) {
+                      const oStates = (o.states || []).map((s) => String(s).toUpperCase());
+                      if (!oStates.includes(st) && !oStates.includes("NATIONAL")) return false;
+                    }
+                    if (prog && !(o.progs || []).some((pr) => String(pr).toLowerCase().includes(prog))) return false;
+                    if (q && !(o._uniSearchHay || "").includes(q) && !(linked ? linked._umLower || "" : "").includes(q)) return false;
+                    return true;
+                  })
+                  .slice(0, limit)
+                  .map((o) => ({
+                    org_id: o.id,
+                    payer_id: o.pid || null,
+                    name: o.name,
+                    score: o.score,
+                    s_epa: o.s_epa,
+                    s_hub: o.s_hub,
+                    s_fhir: o.s_fhir,
+                    s_dev: o.s_dev,
+                    status: o.status,
+                    programs: o.progs || [],
+                    states: o.states || [],
+                    regulated_enrollment: o.enr || 0,
+                  }));
+                return { content: [{ type: "text", text: JSON.stringify({ scope: "universe", count: rows.length, results: rows }) }] };
+              }
               const rows = (state.data.payers || [])
                 .filter((p) => {
                   const epa = p.epa_depth || {};
                   if (tier && String(epa.disclosure_tier || "").toLowerCase() !== tier) return false;
+                  if (umVendor && !(p._umLower || "").includes(umVendor)) return false;
                   if (Number(p.open_lantern_score || 0) < minScore) return false;
                   if (st) {
                     const pStates = (epa.states || []).map((s) => String(s).toUpperCase());
                     if (!pStates.includes(st) && !pStates.includes("NATIONAL")) return false;
                   }
+                  if (prog) {
+                    const lobs = [...(epa.mandated_lobs || []), ...(p.lines_of_business || [])].join(" ").toLowerCase();
+                    if (!lobs.includes(prog)) return false;
+                  }
                   if (q) {
-                    const hay = [
-                      p.payer_id,
-                      p.display_name,
-                      p.parent_org,
-                      epa.delegated_um_carveouts,
-                      ...(p.plan_aliases || []),
-                    ]
-                      .filter(Boolean)
-                      .join(" ")
-                      .toLowerCase();
+                    const hay = `${p._idLower || ""} ${p.org_id || ""} ${p._epaSearchHay || ""} ${(p._aliasesLower || []).join(" ")}`.toLowerCase();
                     if (!hay.includes(q)) return false;
                   }
                   return true;
@@ -6199,16 +6242,16 @@
                   disclosure_tier: (p.epa_depth || {}).disclosure_tier || null,
                   regulated_enrollment: p.regulated_enrollment || 0,
                 }));
-              return { content: [{ type: "text", text: JSON.stringify({ count: rows.length, payers: rows }) }] };
+              return { content: [{ type: "text", text: JSON.stringify({ scope: "deep_audited", count: rows.length, payers: rows }) }] };
             },
           });
           navigator.modelContext.registerTool({
             name: "get_payer_dossier",
-            description: "Retrieve the full CMS-0057-F ePA readiness dossier and 4-part score breakdown for a payer by payer_id, org_id, or name.",
+            description: "Retrieve the full CMS-0057-F ePA readiness dossier and 4-part score breakdown for a payer by payer_id, org_id, name, or alias.",
             inputSchema: {
               type: "object",
               properties: {
-                payer_id: { type: "string", description: "Canonical payer_id, org_id, or display name" },
+                payer_id: { type: "string", description: "Canonical payer_id, org_id, display name, or plan alias" },
               },
               required: ["payer_id"],
             },

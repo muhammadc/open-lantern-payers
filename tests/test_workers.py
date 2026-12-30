@@ -250,6 +250,49 @@ globalThis.fetch = async (url) => {
   const summaryOut = JSON.parse(items[2].result.content[0].text);
   assert.equal(summaryOut.deep_audited_payers, 116);
 }
+
+// 10. MCP search_payers with include_universe=true honors disclosure_tier and um_vendor filters
+{
+  const tierRes = await mcpWorker.fetch(
+    new Request("https://payerlantern.org/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 30,
+        method: "tools/call",
+        params: {
+          name: "search_payers",
+          arguments: { include_universe: true, disclosure_tier: "fhir_documented", limit: 50 },
+        },
+      }),
+    })
+  );
+  const tierOut = JSON.parse((await tierRes.json()).result.content[0].text);
+  assert.equal(tierOut.scope, "universe");
+  assert.ok(tierOut.total_matches >= 4 && tierOut.total_matches <= 20);
+  assert.ok(tierOut.results.every((r) => Boolean(r.payer_id)), "Every fhir_documented universe org must link a deep payer_id");
+
+  const umRes = await mcpWorker.fetch(
+    new Request("https://payerlantern.org/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 31,
+        method: "tools/call",
+        params: {
+          name: "search_payers",
+          arguments: { include_universe: true, state: "NJ", um_vendor: "evicore", limit: 50 },
+        },
+      }),
+    })
+  );
+  const umOut = JSON.parse((await umRes.json()).result.content[0].text);
+  assert.equal(umOut.scope, "universe");
+  assert.ok(umOut.total_matches >= 1);
+  assert.ok(umOut.results.some((r) => r.payer_id === "horizon-bcbsnj"));
+}
 """
     proc = subprocess.run(
         ["node", "--input-type=module", "-e", script],

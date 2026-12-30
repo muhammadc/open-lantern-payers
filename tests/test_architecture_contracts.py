@@ -544,3 +544,75 @@ def test_github_workflows_enforce_least_privilege_and_pip_upgrade() -> None:
     assert "<14.0.0" in reqs and "<3.0.0" in reqs
 
 
+def test_mcp_worker_and_well_known_server_cards_in_sync() -> None:
+    import subprocess
+
+    ds = json.loads((WEB_DATA_DIR / "dataset.json").read_text(encoding="utf-8"))
+    n_payers = len(ds.get("payers") or [])
+    n_uni = len(ds.get("payer_universe") or [])
+
+    mcp_root = (WEB_DIR / ".well-known" / "mcp.json").read_text(encoding="utf-8")
+    mcp_card_txt = (WEB_DIR / ".well-known" / "mcp" / "server-card.json").read_text(encoding="utf-8")
+    assert mcp_root == mcp_card_txt, "web/.well-known/mcp.json and server-card.json must stay byte-identical"
+
+    card = json.loads(mcp_card_txt)
+    assert f"{n_payers} major US health plans" in card["serverInfo"]["description"]
+    assert f"{n_uni} regulated parent organizations" in card["serverInfo"]["description"]
+    assert "430" not in mcp_card_txt, "Stale 430 universe count found in .well-known MCP Server Card"
+
+    # Query worker/mcp/worker.js directly via Node 22 and verify exact schema/resource/version parity
+    node_probe = r"""
+import mcpWorker from "./worker/mcp/worker.js";
+async function rpc(method) {
+  const res = await mcpWorker.fetch(
+    new Request("https://payerlantern.org/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method }),
+    })
+  );
+  return (await res.json()).result;
+}
+console.log(JSON.stringify({
+  discover: await rpc("server/discover"),
+  tools: (await rpc("tools/list")).tools,
+  resources: (await rpc("resources/list")).resources,
+}));
+"""
+    proc = subprocess.run(
+        ["node", "--input-type=module", "-e", node_probe],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    live = json.loads(proc.stdout)
+    assert live["discover"]["serverInfo"]["name"] == card["serverInfo"]["name"]
+    assert live["discover"]["protocolVersions"] == card["protocolVersions"]
+    assert live["tools"] == card["tools"]
+    assert live["resources"] == card["resources"]
+
+
+def test_agents_md_and_workspace_skills_hygiene() -> None:
+    agents_md = (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    assert len(agents_md.encode("utf-8")) < 4096, "AGENTS.md should stay concise (<4 KB always-on budget)"
+
+    # Verify AGENTS.md references exact wrangler.toml Worker names rather than drifted names
+    mcp_wrangler = (REPO_ROOT / "worker" / "mcp" / "wrangler.toml").read_text(encoding="utf-8")
+    ctr_wrangler = (REPO_ROOT / "worker" / "correct-the-record" / "wrangler.toml").read_text(encoding="utf-8")
+    mcp_name = re.search(r'^name\s*=\s*"([^"]+)"', mcp_wrangler, re.M)
+    ctr_name = re.search(r'^name\s*=\s*"([^"]+)"', ctr_wrangler, re.M)
+    assert mcp_name and mcp_name.group(1) in agents_md
+    assert ctr_name and ctr_name.group(1) in agents_md
+    assert "Known Pending Test Update" not in agents_md
+
+    skills_root = REPO_ROOT / ".agents" / "skills"
+    skill_files = sorted(skills_root.glob("*/SKILL.md"))
+    assert len(skill_files) >= 2, "Expected workspace progressive-disclosure skills under .agents/skills/"
+    for sf in skill_files:
+        txt = sf.read_text(encoding="utf-8")
+        assert txt.startswith("---\n"), f"{sf} must begin with YAML frontmatter"
+        frontmatter = txt.split("---\n", 2)[1]
+        m_name = re.search(r"^name:\s*([a-z0-9-]+)\s*$", frontmatter, re.M)
+        assert m_name and m_name.group(1) == sf.parent.name, f"{sf} frontmatter name must match folder name"
+        assert re.search(r"^description:\s*\S", frontmatter, re.M), f"{sf} must define a non-empty description"
