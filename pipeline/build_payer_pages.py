@@ -209,9 +209,11 @@ def build_payer_record(
     raw: dict[str, Any],
     base_url: str,
     snapshot_date: str,
+    og_version: str = "",
 ) -> dict[str, Any]:
     """Normalize a deep-audited payer or registry-only org for HTML + OG rendering."""
     base_clean = normalize_base_url(base_url)
+    ver_tag = (og_version or snapshot_date.replace("-", "") or "light").strip()
 
     if kind == "deep":
         slug = str(raw["payer_id"])
@@ -237,7 +239,7 @@ def build_payer_record(
 
         page_url = f"{base_clean}/payer/{slug}/"
         display_url = strip_scheme(page_url)
-        image_url = f"{base_clean}/payer/{slug}/og.png"
+        image_url = f"{base_clean}/payer/{slug}/og.png?v={ver_tag}-s{score}"
 
         # Concise editorial summary for og:description and OG card subtitle
         if epa.get("disclosure_tier") in ("fhir_documented", "preview_documented") and hub_labels:
@@ -340,7 +342,7 @@ def build_payer_record(
 
     page_url = f"{base_clean}/payer/{slug}/"
     display_url = strip_scheme(page_url)
-    image_url = f"{base_clean}/payer/{slug}/og.png"
+    image_url = f"{base_clean}/payer/{slug}/og.png?v={ver_tag}-s{score}"
 
     parts = [st_label]
     if hub_labels:
@@ -746,6 +748,8 @@ def _compile_payer_template(template_html: str) -> tuple[tuple[str, ...], tuple[
         r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>',
         r'<meta\s+property="og:image"\s+content="[^"]*"\s*/?>',
         r'<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+property="og:image:width"\s+content="[^"]*"\s*/?>',
+        r'<meta\s+property="og:image:height"\s+content="[^"]*"\s*/?>',
         r'<meta\s+property="og:image:alt"\s+content="[^"]*"\s*/?>',
         r'<meta\s+property="article:modified_time"\s+content="[^"]*"\s*/?>',
         r'<meta\s+name="twitter:title"\s+content="[^"]*"\s*/?>',
@@ -755,12 +759,12 @@ def _compile_payer_template(template_html: str) -> tuple[tuple[str, ...], tuple[
     for idx, pat in enumerate(slot_patterns):
         doc = _replace_meta_attr(doc, pat, f"\x00OLP_SLOT_{idx}\x00")
 
-    doc, head_cnt = re.subn(r"</head>", lambda _: "\x00OLP_SLOT_13\x00", doc, count=1, flags=re.IGNORECASE)
+    doc, head_cnt = re.subn(r"</head>", lambda _: "\x00OLP_SLOT_15\x00", doc, count=1, flags=re.IGNORECASE)
     if head_cnt == 0:
         raise ValueError("Expected </head> tag not found in index.html")
     doc, shell_cnt = re.subn(
         r'<div\s+class="dossier-shell"\s+id="dossier-shell">\s*</div>',
-        lambda _: "\x00OLP_SLOT_14\x00",
+        lambda _: "\x00OLP_SLOT_16\x00",
         doc,
         count=1,
         flags=re.IGNORECASE,
@@ -872,6 +876,8 @@ def build_payer_html(template_html: str, record: dict[str, Any]) -> str:
         f'<meta property="og:description" content="{e_meta_desc}" />',
         f'<meta property="og:image" content="{e_image_url}" />',
         f'<meta property="og:image:secure_url" content="{e_image_url}" />',
+        f'<meta property="og:image:width" content="{CARD_W}" />',
+        f'<meta property="og:image:height" content="{CARD_H}" />',
         f'<meta property="og:image:alt" content="{e_image_alt}" />',
         f'<meta property="article:modified_time" content="{e_mod_time}" />',
         f'<meta name="twitter:title" content="{e_meta_title}" />',
@@ -1012,6 +1018,8 @@ def build_all(
     snapshot_date = gen_ts[:10] if len(gen_ts) >= 10 else datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     template_html = (output_dir / "index.html").read_text(encoding="utf-8")
+    m_og_v = re.search(r"og-card\.png\?v=([A-Za-z0-9_.-]+)", template_html)
+    og_version = m_og_v.group(1) if m_og_v else snapshot_date.replace("-", "")
     base_canvas = None if skip_images else _create_base_canvas()
 
     payer_dir = output_dir / "payer"
@@ -1022,7 +1030,13 @@ def build_all(
     sitemap_entries: list[tuple[str, str]] = []
 
     for p in dataset.get("payers") or []:
-        rec = build_payer_record(kind="deep", raw=p, base_url=base_url, snapshot_date=snapshot_date)
+        rec = build_payer_record(
+            kind="deep",
+            raw=p,
+            base_url=base_url,
+            snapshot_date=snapshot_date,
+            og_version=og_version,
+        )
         deep_by_id[rec["slug"]] = rec
         records.append(rec)
         sitemap_entries.append((rec["slug"], "deep"))
@@ -1040,7 +1054,13 @@ def build_all(
             continue
         if not uid or uid in seen_slugs:
             continue
-        rec = build_payer_record(kind="registry", raw=u, base_url=base_url, snapshot_date=snapshot_date)
+        rec = build_payer_record(
+            kind="registry",
+            raw=u,
+            base_url=base_url,
+            snapshot_date=snapshot_date,
+            og_version=og_version,
+        )
         records.append(rec)
         sitemap_entries.append((rec["slug"], "registry"))
         seen_slugs.add(uid)

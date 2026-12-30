@@ -48,22 +48,25 @@ def test_payer_pages_generation_and_routing() -> None:
         assert stats["alias_pages"] >= 1
         assert stats["og_images_generated"] == stats["deep_pages"] + stats["registry_pages"]
 
-        # 1. Verify deep-audited payer HTML meta tags & OG image
+        # 1. Verify deep-audited payer HTML meta tags & light-theme OG image
         bcbsri_html = (out_dir / "payer" / "bcbs-rhode-island" / "index.html").read_text(encoding="utf-8")
         assert '<link rel="canonical" href="https://payerlantern.org/payer/bcbs-rhode-island/" />' in bcbsri_html
         assert '<meta property="og:url" content="https://payerlantern.org/payer/bcbs-rhode-island/" />' in bcbsri_html
-        assert '<meta property="og:image" content="https://payerlantern.org/payer/bcbs-rhode-island/og.png" />' in bcbsri_html
+        assert '<meta property="og:image" content="https://payerlantern.org/payer/bcbs-rhode-island/og.png?v=' in bcbsri_html
+        assert '<meta property="og:image:width" content="1200" />' in bcbsri_html
+        assert '<meta property="og:image:height" content="630" />' in bcbsri_html
         assert "payerlantern.org/payer/bcbs-rhode-island" in bcbsri_html
         assert 'href="../../styles.css' in bcbsri_html
         assert 'src="../../app.js' in bcbsri_html
 
         with Image.open(out_dir / "payer" / "bcbs-rhode-island" / "og.png") as im:
             assert im.size == (1200, 630)
+            assert im.convert("RGB").getpixel((10, 10))[0] >= 245
 
         # 2. Verify alias page points canonical & OG image to canonical deep payer slug
         alias_html = (out_dir / "payer" / "unitedhealth-group" / "index.html").read_text(encoding="utf-8")
         assert '<meta property="og:url" content="https://payerlantern.org/payer/uhc-optum/" />' in alias_html
-        assert '<meta property="og:image" content="https://payerlantern.org/payer/uhc-optum/og.png" />' in alias_html
+        assert '<meta property="og:image" content="https://payerlantern.org/payer/uhc-optum/og.png?v=' in alias_html
 
         # 3. Verify sitemap contains root + payer URLs and robots.txt points to payerlantern.org
         sitemap = (out_dir / "sitemap.xml").read_text(encoding="utf-8")
