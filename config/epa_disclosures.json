@@ -1100,30 +1100,39 @@
       ]
     },
     "blue-shield-ca": {
-      "disclosure_tier": "undisclosed",
-      "disclosure_tier_label": "Undisclosed Publicly",
+      "disclosure_tier": "fhir_documented",
+      "disclosure_tier_label": "Public FHIR ePA Specs",
       "workflows": {
-        "crd": "undisclosed",
-        "dtr": "undisclosed",
-        "pas_submit": "undisclosed",
-        "pas_updates_push": "undisclosed",
+        "crd": "documented_auth_gated",
+        "dtr": "documented_auth_gated",
+        "pas_submit": "documented_auth_gated",
+        "pas_updates_push": "documented_auth_gated",
         "portal_x12_fallback": "active_portal",
         "pharmacy_rx_epa": "separate_pbm_ncpdp"
+      },
+      "epa_ig_versions": {
+        "crd": "2.1.0",
+        "dtr": "2.1.0 (2.2 in QA)",
+        "pas_submit": "2.1.0",
+        "pas_updates_push": "R4 Backport"
       },
       "mandated_lobs": [
         "Medicare Advantage",
         "Medicaid MCO (Promise)"
       ],
       "exempt_lobs": [
-        "Covered CA State Exchange (SBM \u2014 exempt from FFM QHP rule unless state-mandated)",
-        "Commercial / ERISA",
-        "Rx Drugs"
+        "Self-Funded Commercial / ERISA (ASO excluded)",
+        "Rx Drugs (NCPDP SCRIPT)"
       ],
-      "lob_scope_disclosure": "Undisclosed Publicly",
-      "specialty_procedure_disclosure": "Portal / PDF Only",
-      "delegated_um_carveouts": "Delegated California medical groups / IPAs (capitated risk delegation) fragment PA routing across hundreds of IPAs",
-      "evidence_url": "https://developer.blueshieldca.com/",
-      "evidence_notes": "No public CRD/DTR/PAS FHIR specification disclosed publicly; California delegated IPA/medical-group UM further fragments prior authorization routing by member group. Hub/EHR signal (scored in hub score, not ePA specs): CMS early adopter.",
+      "lob_scope_disclosure": "Blue Shield of California & Blue Shield Promise (Dec 22, 2026 Provider Bulletin); all fully-insured LOBs incl. Medicare, Medi-Cal, IFP / Covered CA Exchange & Commercial Group per CA HSC \u00a7 1374.196 (self-funded ASO excluded; omitted from FHIR IG pages)",
+      "specialty_procedure_disclosure": "Portal / PDF Only (No public machine-readable FHIR CPT list)",
+      "delegated_um_carveouts": "Delegated California medical groups / IPAs (capitated risk delegation) fragment PA routing across hundreds of IPAs; Evolent (RadMD imaging/spine & CarePro oncology)",
+      "spec_caveats": [
+        "auth_gated_gateway"
+      ],
+      "spec_caveat_notes": "IBM API Connect sandbox catalog (devportal-dev.blueshieldca.com/bsc/fhir-sandbox/) displays placeholder hosts (esbndp-api2.bsc.bscal.com); actual BSC_BASE_URL and Microsoft Identity v2 OAuth2 client_credentials endpoints are issued privately via Interop-PriorAuth@blueshieldca.com behind Akamai WAF source-IP allowlisting. DTR OAS explorer pane is blank (documented via /pa-dtr-implementation) and local ValueSet/$expand returns HTTP 501.",
+      "evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "evidence_notes": "Linked Dec 22, 2026 from Provider Connection News (blueshieldca.com/en/provider/news-education/news) to devportal-dev.blueshieldca.com/bsc/fhir-sandbox/: publishes Prior Authorization v0.1.8 (built on Stellarus, urn:stellarus:pas:...) with public Onboarding Guide (rev 0.1.10 \u00b7 Dec 11, 2026, /pa-onboarding), Da Vinci CRD 2.1.0 (/pa-crd-implementation, OAS3 GET/POST /api/v1/crd/ig-2.1/cds-services, order-dispatch, order-sign, appointment-book), Da Vinci DTR 2.1.0 (/pa-dtr-implementation, POST /api/v1/dtr/ig-2.1/fhir/Questionnaire/$questionnaire-package, $next-question, $log-questionnaire-errors; DTR 2.2 in QA through Q1 2027; local ValueSet/$expand HTTP 501), and Da Vinci PAS 2.1.0 (/pa-pas-implementation, OAS3 Claim/$submit, Claim/$inquire, CDex 2.1 Claim/$submit-attachment, and R4 Backport Subscription webhook notifications + BlueCard alpha-prefix routing). Gateway base URLs and Microsoft Identity v2 client_credentials tokens are privately issued behind Akamai WAF source-IP allowlisting (1 MiB body limit); PA technical pages do not map delegated California IPAs or Evolent carve-outs. Also publishes Smile Digital Health Payer-to-Payer OAS3 (2026.11.PRE, /product/1182), mock Provider Access OAS3 (/product/1209), Broker CMS-0057-F Mandates/FAQs (Dec 1, 2026; all fully-insured LOBs incl. MA, Medi-Cal, IFP/Covered CA & Commercial Group per CA SB 1419 / AB 2198 / HSC \u00a7 1374.196; ASO excluded), and member data-sharing notice (blueshieldca.com/datasharing, Dec 23, 2026). Hub/EHR signal (scored in hub score, not ePA specs): CMS early adopter.",
       "is_top_payer": false,
       "top_rank": 16,
       "footprint_label": "California (CA)",
@@ -1134,10 +1143,12 @@
         "Blue Shield of California",
         "BSC",
         "Blue Shield CA",
-        "Blue Shield Promise"
+        "Blue Shield Promise",
+        "Stellarus"
       ],
       "delegated_um_short": [
-        "CA Capitated IPAs"
+        "CA Capitated IPAs",
+        "Evolent (Imaging/Spine/Onc)"
       ]
     },
     "carefirst": {
