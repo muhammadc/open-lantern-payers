@@ -15,7 +15,7 @@
       "label": "Open Anonymous",
       "badge_label": "Plan-Net A3 · Open FHIR",
       "badge_class": "badge-a3",
-      "og_color": [52, 211, 153],
+      "og_color": [16, 185, 129],
       "points": 15,
       "desc": "Valid FHIR R4 /metadata HTTP 200 plus live unauthenticated FHIR Bundles."
     },
@@ -24,7 +24,7 @@
       "label": "Open w/ Quirk",
       "badge_label": "Plan-Net A2 · Open w/ Quirk",
       "badge_class": "badge-a2",
-      "og_color": [52, 211, 153],
+      "og_color": [16, 185, 129],
       "points": 10,
       "desc": "Live unauthenticated FHIR Bundles, while /metadata returns HTTP 400/404."
     },
@@ -33,7 +33,7 @@
       "label": "Metadata Only",
       "badge_label": "Plan-Net A1 · Metadata Only",
       "badge_class": "badge-a1",
-      "og_color": [251, 191, 36],
+      "og_color": [217, 119, 6],
       "points": 6,
       "desc": "Public /metadata HTTP 200, while unauthenticated resource search returns 401/404/5xx."
     },
@@ -42,7 +42,7 @@
       "label": "Portal-Gated / Unavail",
       "badge_label": "Plan-Net A0 · Portal-Gated",
       "badge_class": "badge-a0",
-      "og_color": [148, 163, 184],
+      "og_color": [100, 116, 139],
       "points": 0,
       "desc": "Known Plan-Net base URL confirmed portal/auth-gated (401/403), returning 5xx, or unreachable."
     },
@@ -51,7 +51,7 @@
       "label": "Not Cataloged",
       "badge_label": "Plan-Net · Not Cataloged",
       "badge_class": "badge-u",
-      "og_color": [148, 163, 184],
+      "og_color": [100, 116, 139],
       "points": 0,
       "desc": "Plan-Net FHIR base URL not yet indexed by Open Lantern — submit via Correct the Record."
     }
@@ -60,27 +60,27 @@
     "fhir_documented": {
       "rank": 3,
       "label": "Public FHIR ePA Specs",
-      "og_color": [52, 211, 153]
+      "og_color": [16, 185, 129]
     },
     "preview_documented": {
       "rank": 2,
       "label": "Portal FHIR ePA Preview",
-      "og_color": [251, 191, 36]
+      "og_color": [217, 119, 6]
     },
     "hub_announced": {
       "rank": 1,
       "label": "Hub / EHR / Early Adopter",
-      "og_color": [96, 165, 250]
+      "og_color": [37, 99, 235]
     },
     "delegated_only": {
       "rank": 0,
       "label": "Delegated UM Only",
-      "og_color": [251, 191, 36]
+      "og_color": [217, 119, 6]
     },
     "undisclosed": {
       "rank": 0,
       "label": "ePA Specs Undisclosed",
-      "og_color": [148, 163, 184]
+      "og_color": [100, 116, 139]
     }
   },
   "operational_statuses": {
@@ -88,43 +88,43 @@
       "label": "Verified FHIR",
       "badge_class": "badge-a3",
       "og_label": "Verified Plan-Net FHIR",
-      "og_color": [52, 211, 153]
+      "og_color": [16, 185, 129]
     },
     "epa_documented": {
       "label": "FHIR ePA Docs",
       "badge_class": "wf-doc",
       "og_label": "Public FHIR ePA Specs",
-      "og_color": [52, 211, 153]
+      "og_color": [16, 185, 129]
     },
     "hub_signal": {
       "label": "Hub / EHR Signal",
       "badge_class": "wf-rx",
       "og_label": "Hub / EHR / Early Adopter",
-      "og_color": [96, 165, 250]
+      "og_color": [37, 99, 235]
     },
     "metadata_qhp": {
       "label": "Metadata / QHP Live",
       "badge_class": "badge-a2",
       "og_label": "Metadata / QHP Live",
-      "og_color": [251, 191, 36]
+      "og_color": [217, 119, 6]
     },
     "portal_gated": {
       "label": "Portal-Gated",
       "badge_class": "badge-a1",
       "og_label": "Portal-Gated FHIR",
-      "og_color": [148, 163, 184]
+      "og_color": [100, 116, 139]
     },
     "unmapped": {
       "label": "Plan-Net API: Not Cataloged",
       "badge_class": "badge-u",
       "og_label": "Plan-Net Not Cataloged",
-      "og_color": [148, 163, 184]
+      "og_color": [100, 116, 139]
     },
     "registry_only": {
       "label": "Registry Only",
       "badge_class": "badge-a0",
       "og_label": "CMS-0057-F Registry Tracked",
-      "og_color": [148, 163, 184]
+      "og_color": [100, 116, 139]
     }
   },
   "scorecard": {

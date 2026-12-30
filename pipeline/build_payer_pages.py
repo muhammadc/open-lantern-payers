@@ -42,23 +42,29 @@ DEFAULT_WEB_DIR = ROOT / "web"
 CARD_W = 1200
 CARD_H = 630
 
-# Visual palette matching web/og-card.png
-BG_NAVY = (8, 17, 36)
-CARD_BG = (13, 25, 48)
-CARD_BORDER = (30, 51, 86)
-DIVIDER = (27, 42, 71)
-TEXT_WHITE = (248, 250, 252)
-TEXT_LIGHT = (203, 213, 225)
-TEXT_MUTED = (148, 163, 184)
-TEXT_DIM = (100, 116, 139)
-BLUE_ACCENT = (96, 165, 250)
-SKY_LINK = (125, 211, 252)
-BRAND_BLUE = (29, 78, 216)
+# Editorial Minimalist Light Theme palette matching web/styles.css & web/og-card.png
+BG_LIGHT = (250, 250, 250)
+CARD_BG = (255, 255, 255)
+CARD_SHADOW = (239, 243, 248)
+CARD_BORDER = (226, 232, 240)
+CHIP_BG = (255, 255, 255)
+DIVIDER = (226, 232, 240)
+TEXT_INK = (15, 23, 42)
+TEXT_SECONDARY = (71, 85, 105)
+TEXT_MUTED = (100, 116, 139)
+TEXT_DIM = (148, 163, 184)
+BLUE_ACCENT = (37, 99, 235)
+SKY_LINK = (147, 197, 253)
+BRAND_NAVY = (15, 23, 42)
 GOLD = (251, 191, 36)
 GOLD_SOFT = (254, 243, 199)
-EMERALD = (52, 211, 153)
-AMBER = (251, 191, 36)
-SLATE_RING = (51, 65, 85)
+EMERALD = (16, 185, 129)
+AMBER = (217, 119, 6)
+SLATE_RING = (226, 232, 240)
+
+BADGE_STYLE_OK = ((240, 253, 244), (187, 247, 208), (22, 101, 52))
+BADGE_STYLE_WARN = ((255, 251, 235), (253, 230, 138), (146, 64, 14))
+BADGE_STYLE_INFO = ((239, 246, 255), (191, 219, 254), (30, 64, 175))
 
 FONT_CANDIDATES = {
     "serif_bold": [
@@ -234,7 +240,9 @@ def build_payer_record(
         image_url = f"{base_clean}/payer/{slug}/og.png"
 
         # Concise editorial summary for og:description and OG card subtitle
-        if hub_labels:
+        if epa.get("disclosure_tier") in ("fhir_documented", "preview_documented") and hub_labels:
+            card_summary = f"{disc_label} · {hub_labels[0]}"
+        elif hub_labels:
             card_summary = " · ".join(hub_labels[:2])
         else:
             card_summary = f"{disc_label} · {plannet_label}"
@@ -267,21 +275,22 @@ def build_payer_record(
             eyebrow_parts.append(footprint.upper())
         eyebrow = " · ".join(eyebrow_parts)
 
+        is_doc = epa.get("disclosure_tier") == "fhir_documented"
         return {
             "kind": "deep",
             "slug": slug,
             "name": name,
             "eyebrow": eyebrow,
             "top_badge": "PUBLIC FHIR EPA SPECS · VERIFIED"
-            if (epa.get("disclosure_tier") == "fhir_documented")
+            if is_doc
             else "DEEP AUDITED · CMS-0057-F TELEMETRY",
-            "top_badge_color": EMERALD if (epa.get("disclosure_tier") == "fhir_documented") else GOLD,
+            "top_badge_style": BADGE_STYLE_OK if is_doc else BADGE_STYLE_WARN,
             "score": score,
             "breakdown": [
                 ("ePA Workflow Specs", f"{s_epa}/45", EMERALD if s_epa > 0 else TEXT_DIM),
                 ("Live EHR & PA Hubs", f"{s_hub}/25", BLUE_ACCENT if s_hub > 0 else TEXT_DIM),
                 ("Plan-Net FHIR", f"{s_fhir}/15", EMERALD if s_fhir >= 10 else (AMBER if s_fhir > 0 else TEXT_DIM)),
-                ("Portal & Scope", f"{s_dev}/15", SKY_LINK if s_dev > 0 else TEXT_DIM),
+                ("Portal & Scope", f"{s_dev}/15", BLUE_ACCENT if s_dev > 0 else TEXT_DIM),
             ],
             "lives": lives,
             "secondary_label": "Delegated UM" if um_short else "Programs",
@@ -368,14 +377,14 @@ def build_payer_record(
         "slug": slug,
         "name": name,
         "eyebrow": eyebrow,
-        "top_badge": "CMS-0057-F REGISTRY · 430-ORG DIRECTORY",
-        "top_badge_color": SKY_LINK,
+        "top_badge": "CMS-0057-F REGISTRY · 387-ORG DIRECTORY",
+        "top_badge_style": BADGE_STYLE_INFO,
         "score": score,
         "breakdown": [
             ("ePA Workflow Specs", f"{s_epa}/45", EMERALD if s_epa > 0 else TEXT_DIM),
             ("Live EHR & PA Hubs", f"{s_hub}/25", BLUE_ACCENT if s_hub > 0 else TEXT_DIM),
             ("Plan-Net FHIR", f"{s_fhir}/15", EMERALD if s_fhir >= 10 else (AMBER if s_fhir > 0 else TEXT_DIM)),
-            ("Portal & Scope", f"{s_dev}/15", SKY_LINK if s_dev > 0 else TEXT_DIM),
+            ("Portal & Scope", f"{s_dev}/15", BLUE_ACCENT if s_dev > 0 else TEXT_DIM),
         ],
         "lives": lives,
         "secondary_label": "Programs",
@@ -405,35 +414,17 @@ def build_payer_record(
 
 
 def _create_base_canvas() -> Image.Image:
-    """Create the shared 1200x630 dark navy background with subtle radial lantern glow."""
-    # Render glow at 1/4 resolution for speed and smooth gradient, then upscale
-    sw, sh = CARD_W // 4, CARD_H // 4
-    bg = Image.new("RGB", (sw, sh), BG_NAVY)
-    px = bg.load()
-    assert px is not None
-    # Subtle warm lantern glow top-right and cool indigo glow bottom-left
-    gx1, gy1 = sw * 0.84, sh * 0.14
-    gx2, gy2 = sw * 0.14, sh * 0.88
-    for y in range(sh):
-        for x in range(sw):
-            d1 = ((x - gx1) ** 2 + (y - gy1) ** 2) ** 0.5 / (sw * 0.55)
-            d2 = ((x - gx2) ** 2 + (y - gy2) ** 2) ** 0.5 / (sw * 0.65)
-            g1 = max(0.0, 1.0 - d1) ** 2.2
-            g2 = max(0.0, 1.0 - d2) ** 2.0
-            r = min(255, int(BG_NAVY[0] + 38 * g1 + 6 * g2))
-            g = min(255, int(BG_NAVY[1] + 28 * g1 + 14 * g2))
-            b = min(255, int(BG_NAVY[2] + 10 * g1 + 36 * g2))
-            px[x, y] = (r, g, b)
-    return bg.resize((CARD_W, CARD_H), Image.Resampling.BICUBIC)
+    """Create the shared 1200x630 editorial light background (#FAFAFA)."""
+    return Image.new("RGB", (CARD_W, CARD_H), BG_LIGHT)
 
 
 def _draw_lantern_icon(base: Image.Image, x: int, y: int, size: int = 38) -> None:
-    """Draw a crisp supersampled Open Lantern brand mark matching web/og-card.png."""
+    """Draw a crisp supersampled Open Lantern brand mark matching favicon.svg & light site header."""
     s = size * 3
     icon = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(icon)
     r = int(s * 0.22)
-    d.rounded_rectangle((0, 0, s - 1, s - 1), radius=r, fill=BRAND_BLUE + (255,))
+    d.rounded_rectangle((0, 0, s - 1, s - 1), radius=r, fill=BRAND_NAVY + (255,))
     # Top ring
     cx = s / 2
     d.ellipse(
@@ -445,7 +436,7 @@ def _draw_lantern_icon(base: Image.Image, x: int, y: int, size: int = 38) -> Non
     d.rounded_rectangle(
         (s * 0.30, s * 0.31, s * 0.70, s * 0.38),
         radius=s // 24,
-        fill=TEXT_WHITE + (255,),
+        fill=(248, 250, 252, 255),
     )
     # Glass chamber
     d.rounded_rectangle(
@@ -462,12 +453,12 @@ def _draw_lantern_icon(base: Image.Image, x: int, y: int, size: int = 38) -> Non
     d.rounded_rectangle(
         (s * 0.30, s * 0.66, s * 0.70, s * 0.73),
         radius=s // 24,
-        fill=TEXT_WHITE + (255,),
+        fill=(248, 250, 252, 255),
     )
     d.rounded_rectangle(
         (s * 0.27, s * 0.78, s * 0.73, s * 0.84),
         radius=s // 24,
-        fill=TEXT_WHITE + (255,),
+        fill=(248, 250, 252, 255),
     )
     icon_small = icon.resize((size, size), Image.Resampling.LANCZOS)
     base.paste(icon_small, (x, y), icon_small)
@@ -481,7 +472,7 @@ def _draw_score_ring(
     score: int,
     accent: tuple[int, int, int],
 ) -> None:
-    """Draw a crisp 2x-supersampled circular score gauge."""
+    """Draw a crisp 2x-supersampled circular score gauge on light card surface."""
     scale = 2
     s = diameter * scale
     ring = Image.new("RGBA", (s, s), (0, 0, 0, 0))
@@ -549,7 +540,7 @@ def render_payer_og_png(
     base_canvas: Image.Image,
     out_path: Path,
 ) -> None:
-    """Render a 1200x630 payer-specific Open Graph preview card."""
+    """Render a 1200x630 payer-specific Open Graph preview card in Editorial Minimalist light theme."""
     img = base_canvas.copy()
     draw = ImageDraw.Draw(img)
 
@@ -557,25 +548,25 @@ def render_payer_og_png(
     _draw_lantern_icon(img, 58, 42, size=38)
     f_brand_b = get_font("sans_bold", 26)
     f_brand_r = get_font("sans_regular", 26)
-    draw.text((110, 46), "Open Lantern", font=f_brand_b, fill=TEXT_WHITE)
+    draw.text((110, 46), "Open Lantern", font=f_brand_b, fill=TEXT_INK)
     w_ol = draw.textlength("Open Lantern ", font=f_brand_b)
-    draw.text((110 + w_ol, 46), "for Payers", font=f_brand_r, fill=SKY_LINK)
+    draw.text((110 + w_ol, 46), "for Payers", font=f_brand_r, fill=TEXT_SECONDARY)
 
-    # Top-right status badge pill
-    f_top_pill = get_font("mono_regular", 15)
+    # Top-right status badge pill (semantic soft light surface)
+    f_top_pill = get_font("mono_bold", 14)
     top_badge = record["top_badge"]
-    badge_color = record["top_badge_color"]
+    pill_bg, pill_border, pill_ink = record.get("top_badge_style", BADGE_STYLE_WARN)
     bw = draw.textlength(top_badge, font=f_top_pill)
     px2 = CARD_W - 58
     px1 = int(px2 - bw - 38)
     draw.rounded_rectangle(
         (px1, 44, px2, 82),
         radius=19,
-        fill=(15, 27, 50),
-        outline=badge_color,
+        fill=pill_bg,
+        outline=pill_border,
         width=1,
     )
-    draw.text((px1 + 19, 55), top_badge, font=f_top_pill, fill=badge_color)
+    draw.text((px1 + 19, 55), top_badge, font=f_top_pill, fill=pill_ink)
 
     # ── Left column (editorial identity) ──
     left_x = 58
@@ -593,7 +584,7 @@ def render_payer_og_png(
     line_h = int(title_font_size * 1.16)
     ty = 172
     for line in title_lines:
-        draw.text((left_x, ty), line, font=f_title, fill=TEXT_WHITE)
+        draw.text((left_x, ty), line, font=f_title, fill=TEXT_INK)
         ty += line_h
 
     # Verdict / summary copy under title
@@ -601,7 +592,7 @@ def render_payer_og_png(
     sy = max(ty + 18, 290)
     sub1 = _truncate_text(draw, record["summary_line1"], f_sub, left_w)
     sub2 = _truncate_text(draw, record["summary_line2"], f_sub, left_w)
-    draw.text((left_x, sy), sub1, font=f_sub, fill=TEXT_LIGHT)
+    draw.text((left_x, sy), sub1, font=f_sub, fill=TEXT_SECONDARY)
     draw.text((left_x, sy + 32), sub2, font=f_sub, fill=TEXT_MUTED)
 
     # Signal chips row
@@ -609,24 +600,34 @@ def render_payer_og_png(
     chip_x = left_x
     f_chip = get_font("sans_bold", 15)
     for label, col in record["pills"]:
-        cw = int(draw.textlength(label, font=f_chip)) + 34
+        cw = int(draw.textlength(label, font=f_chip)) + 36
         if chip_x + cw > left_x + left_w:
             break
         draw.rounded_rectangle(
+            (chip_x, chip_y + 2, chip_x + cw, chip_y + 38),
+            radius=18,
+            fill=CARD_SHADOW,
+        )
+        draw.rounded_rectangle(
             (chip_x, chip_y, chip_x + cw, chip_y + 36),
             radius=18,
-            fill=(16, 30, 56),
+            fill=CHIP_BG,
             outline=CARD_BORDER,
             width=1,
         )
         # Colored status dot
         draw.ellipse((chip_x + 12, chip_y + 13, chip_x + 22, chip_y + 23), fill=col)
-        draw.text((chip_x + 28, chip_y + 9), label, font=f_chip, fill=TEXT_WHITE)
+        draw.text((chip_x + 28, chip_y + 9), label, font=f_chip, fill=TEXT_INK)
         chip_x += cw + 12
 
     # ── Right column (telemetry card) ──
     card_x1, card_y1 = 708, 134
     card_x2, card_y2 = CARD_W - 58, 494
+    draw.rounded_rectangle(
+        (card_x1, card_y1 + 3, card_x2, card_y2 + 3),
+        radius=18,
+        fill=CARD_SHADOW,
+    )
     draw.rounded_rectangle(
         (card_x1, card_y1, card_x2, card_y2),
         radius=18,
@@ -645,7 +646,7 @@ def render_payer_og_png(
     # Score gauge ring
     score = record["score"]
     ring_accent = (
-        EMERALD if score >= 60 else (BLUE_ACCENT if score >= 30 else (AMBER if score >= 15 else TEXT_MUTED))
+        EMERALD if score >= 60 else (BLUE_ACCENT if score >= 30 else (AMBER if score >= 15 else TEXT_DIM))
     )
     ring_cx = card_x1 + 98
     ring_cy = card_y1 + 144
@@ -655,7 +656,7 @@ def render_payer_og_png(
     f_score_sub = get_font("mono_regular", 14)
     score_str = str(score)
     w_sc = draw.textlength(score_str, font=f_score_big)
-    draw.text((ring_cx - w_sc / 2, ring_cy - 28), score_str, font=f_score_big, fill=TEXT_WHITE)
+    draw.text((ring_cx - w_sc / 2, ring_cy - 28), score_str, font=f_score_big, fill=TEXT_INK)
     w_outof = draw.textlength("/ 100", font=f_score_sub)
     draw.text((ring_cx - w_outof / 2, ring_cy + 18), "/ 100", font=f_score_sub, fill=TEXT_MUTED)
 
@@ -666,9 +667,9 @@ def render_payer_og_png(
     f_bk_val = get_font("mono_bold", 16)
     for lbl, val, col in record["breakdown"]:
         draw.ellipse((bx, by + 6, bx + 8, by + 14), fill=col)
-        draw.text((bx + 16, by), lbl, font=f_bk_lbl, fill=TEXT_LIGHT)
+        draw.text((bx + 16, by), lbl, font=f_bk_lbl, fill=TEXT_SECONDARY)
         vw = draw.textlength(val, font=f_bk_val)
-        draw.text((card_x2 - 26 - vw, by), val, font=f_bk_val, fill=TEXT_WHITE)
+        draw.text((card_x2 - 26 - vw, by), val, font=f_bk_val, fill=TEXT_INK)
         by += 36
 
     # Card inner divider
@@ -681,11 +682,11 @@ def render_payer_og_png(
     col1_x = card_x1 + 26
     col2_x = card_x1 + 186
     draw.text((col1_x, div_y + 18), "REGULATED LIVES", font=f_kv_lbl, fill=TEXT_MUTED)
-    draw.text((col1_x, div_y + 40), record["lives"], font=f_kv_val, fill=TEXT_WHITE)
+    draw.text((col1_x, div_y + 40), record["lives"], font=f_kv_val, fill=TEXT_INK)
 
     draw.text((col2_x, div_y + 18), record["secondary_label"].upper(), font=f_kv_lbl, fill=TEXT_MUTED)
     sec_val = _truncate_text(draw, record["secondary_value"], f_kv_val, card_x2 - col2_x - 24)
-    draw.text((col2_x, div_y + 40), sec_val, font=f_kv_val, fill=TEXT_WHITE)
+    draw.text((col2_x, div_y + 40), sec_val, font=f_kv_val, fill=TEXT_INK)
 
     # Compliance window row
     cal_txt = _truncate_text(draw, f"Target: {record['calendar']}", get_font("mono_regular", 13), card_x2 - card_x1 - 52)
@@ -710,7 +711,7 @@ def render_payer_og_png(
     display_url_fit = _truncate_text(draw, display_url, f_url, max_url_w)
     uw = draw.textlength(display_url_fit, font=f_url)
     y_url = 570 + (20 - url_font_size) // 2
-    draw.text((CARD_W - 58 - uw, y_url), display_url_fit, font=f_url, fill=SKY_LINK)
+    draw.text((CARD_W - 58 - uw, y_url), display_url_fit, font=f_url, fill=BLUE_ACCENT)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     paletted = img.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)

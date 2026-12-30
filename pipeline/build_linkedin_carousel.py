@@ -42,6 +42,8 @@ def _short_payer_name(display_name: str, payer_id: str) -> str:
         "caresource": "CareSource",
         "bcbs-nc": "Blue Cross NC",
         "bcbs-rhode-island": "BCBSRI",
+        "blue-kc": "Blue KC",
+        "blue-shield-ca": "Blue Shield CA",
         "humana": "Humana",
         "horizon-bcbsnj": "Horizon BCBS NJ",
     }
@@ -124,22 +126,22 @@ def load_metrics() -> dict:
     payer_by_id = {p["payer_id"]: p for p in payers}
     illustrative = [
         (
-            "CareSource",
-            "Open portal specs + live API",
-            int(payer_by_id["caresource"]["open_lantern_score"]),
+            "BCBS Rhode Island",
+            "Open portal specs + live Plan-Net API",
+            int(payer_by_id["bcbs-rhode-island"]["open_lantern_score"]),
             "#2563EB",
         ),
         (
             "UnitedHealthcare",
-            "2027 preview + Epic CRD + live API",
+            "Auth-gated specs + Epic CRD + live API",
             int(payer_by_id["uhc-optum"]["open_lantern_score"]),
             "#2563EB",
         ),
         (
-            "Humana",
-            "athenahealth/Availity + live API",
-            int(payer_by_id["humana"]["open_lantern_score"]),
-            "#60A5FA",
+            "Blue Shield of CA",
+            "Auth-gated specs + CMS Early Adopter",
+            int(payer_by_id["blue-shield-ca"]["open_lantern_score"]),
+            "#3B82F6",
         ),
         (
             "Horizon BCBS NJ",
@@ -154,8 +156,8 @@ def load_metrics() -> dict:
     snapshot_date = str(dataset.get("generated_at_utc", ""))[:10]
     live_probes = uni_summary.get("live_probes", {})
 
-    # Order previews cleanly for readability: UHC, Aetna, Wellmark, HealthSpring, Sharp
-    preview_order = ["uhc-optum", "aetna", "wellmark-bcbs", "healthspring", "sharp-health-plan"]
+    # Order previews cleanly for readability: Wellmark, HealthSpring, Sharp
+    preview_order = ["wellmark-bcbs", "healthspring", "sharp-health-plan"]
     prev_names = [
         _short_payer_name(payer_by_id[pid]["display_name"], pid)
         for pid in preview_order
@@ -167,7 +169,7 @@ def load_metrics() -> dict:
         if sn not in prev_names:
             prev_names.append(sn)
 
-    doc_order = ["caresource", "bcbs-nc", "bcbs-rhode-island"]
+    doc_order = ["bcbs-rhode-island", "uhc-optum", "blue-kc", "aetna", "blue-shield-ca", "bcbs-nc"]
     doc_names = [
         _short_payer_name(payer_by_id[pid]["display_name"], pid)
         for pid in doc_order
@@ -1495,16 +1497,14 @@ def build_og_card_html(m: dict) -> str:
   <meta charset="UTF-8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
       width: 1200px;
       height: 630px;
-      background: radial-gradient(circle at 86% 12%, rgba(245, 158, 11, 0.14), transparent 38%),
-                  radial-gradient(circle at 18% 92%, rgba(37, 99, 235, 0.16), transparent 44%),
-                  #091122;
-      color: #F8FAFC;
+      background: #FAFAFA;
+      color: #0F172A;
       font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
       padding: 44px 56px 38px 56px;
       display: flex;
@@ -1523,15 +1523,15 @@ def build_og_card_html(m: dict) -> str:
       gap: 14px;
       font-size: 23px;
     }}
-    .brand strong {{ font-weight: 700; color: #F8FAFC; }}
-    .brand span {{ font-weight: 400; color: #93C5FD; }}
+    .brand strong {{ font-weight: 700; color: #0F172A; }}
+    .brand span {{ font-weight: 400; color: #475569; }}
     .pill {{
       font-family: "JetBrains Mono", monospace;
-      font-size: 14px;
-      font-weight: 500;
-      color: #FCD34D;
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      background: rgba(251, 191, 36, 0.08);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      background: #FFFBEB;
       padding: 9px 18px;
       border-radius: 999px;
       letter-spacing: 0.01em;
@@ -1548,7 +1548,7 @@ def build_og_card_html(m: dict) -> str:
       font-family: "JetBrains Mono", monospace;
       font-size: 13.5px;
       font-weight: 600;
-      color: #60A5FA;
+      color: #2563EB;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       margin-bottom: 16px;
@@ -1559,22 +1559,23 @@ def build_og_card_html(m: dict) -> str:
       font-weight: 500;
       line-height: 1.12;
       letter-spacing: -0.02em;
-      color: #F8FAFC;
+      color: #0F172A;
       margin-bottom: 18px;
     }}
     .lead {{
       font-size: 18.5px;
       line-height: 1.48;
-      color: #94A3B8;
+      color: #475569;
       max-width: 560px;
     }}
     .card {{
       width: 462px;
       flex-shrink: 0;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
       border-radius: 18px;
       padding: 24px 26px 22px 26px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 26px -12px rgba(15, 23, 42, 0.08);
     }}
     .card-head {{
       display: flex;
@@ -1585,18 +1586,18 @@ def build_og_card_html(m: dict) -> str:
       margin-bottom: 18px;
     }}
     .card-eyebrow {{
-      color: #60A5FA;
+      color: #2563EB;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       font-weight: 600;
     }}
-    .card-badge {{ color: #94A3B8; }}
+    .card-badge {{ color: #64748B; font-weight: 500; }}
     .card-body {{
       display: flex;
       align-items: center;
       gap: 22px;
       padding-bottom: 18px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid #E2E8F0;
     }}
     .legend {{
       flex: 1;
@@ -1609,27 +1610,30 @@ def build_og_card_html(m: dict) -> str:
       align-items: center;
       justify-content: space-between;
       font-size: 15px;
-      color: #E2E8F0;
+      color: #0F172A;
+      font-weight: 500;
     }}
-    .row.muted {{ color: #94A3B8; }}
+    .row.muted {{ color: #64748B; font-weight: 400; }}
     .row-l {{ display: flex; align-items: center; gap: 10px; }}
     .dot {{ width: 8px; height: 8px; border-radius: 999px; }}
     .row-n {{
       font-family: "JetBrains Mono", monospace;
       font-weight: 600;
       font-size: 16px;
+      color: #0F172A;
     }}
+    .row.muted .row-n {{ color: #64748B; }}
     .card-foot {{
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-top: 15px;
       font-size: 13px;
-      color: #94A3B8;
+      color: #64748B;
     }}
     .card-foot strong {{
       font-family: "JetBrains Mono", monospace;
-      color: #F8FAFC;
+      color: #0F172A;
       font-weight: 600;
     }}
     .foot {{
@@ -1637,22 +1641,22 @@ def build_og_card_html(m: dict) -> str:
       align-items: center;
       justify-content: space-between;
       padding-top: 16px;
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      border-top: 1px solid #E2E8F0;
       font-size: 15px;
-      color: #94A3B8;
+      color: #64748B;
     }}
     .foot-url {{
       font-family: "JetBrains Mono", monospace;
       font-size: 16.5px;
-      font-weight: 500;
-      color: #93C5FD;
+      font-weight: 600;
+      color: #2563EB;
     }}
   </style>
 </head>
 <body>
   <div class="top">
     <div class="brand">
-      {lantern_logo_svg("#1E3A8A")}
+      {lantern_logo_svg("#0F172A")}
       <div><strong>Open Lantern</strong> <span>for Payers</span></div>
     </div>
     <div class="pill">{m['deep_share_pct']}% US Regulated Lives · Snapshot {m['snapshot_date']}</div>
@@ -1672,32 +1676,32 @@ def build_og_card_html(m: dict) -> str:
       </div>
       <div class="card-body">
         <svg viewBox="0 0 164 164" width="156" height="156" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="82" cy="82" r="{r:.0f}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="11" />
+          <circle cx="82" cy="82" r="{r:.0f}" fill="none" stroke="#E2E8F0" stroke-width="11" />
           <circle cx="82" cy="82" r="{r:.0f}" fill="none" stroke="#10B981" stroke-width="11" stroke-linecap="butt"
             stroke-dasharray="{seg_doc:.2f} {c:.2f}" stroke-dashoffset="{off_doc:.2f}" transform="rotate(-90 82 82)" />
           <circle cx="82" cy="82" r="{r:.0f}" fill="none" stroke="#F59E0B" stroke-width="11" stroke-linecap="butt"
             stroke-dasharray="{seg_prev:.2f} {c:.2f}" stroke-dashoffset="{off_prev:.2f}" transform="rotate(-90 82 82)" />
-          <circle cx="82" cy="82" r="{r:.0f}" fill="none" stroke="#60A5FA" stroke-width="11" stroke-linecap="butt"
+          <circle cx="82" cy="82" r="{r:.0f}" fill="none" stroke="#2563EB" stroke-width="11" stroke-linecap="butt"
             stroke-dasharray="{seg_hub:.2f} {c:.2f}" stroke-dashoffset="{off_hub:.2f}" transform="rotate(-90 82 82)" />
-          <circle cx="82" cy="82" r="53" fill="rgba(15,23,42,0.8)" stroke="rgba(148,163,184,0.16)" stroke-width="1" />
+          <circle cx="82" cy="82" r="53" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
           <g transform="translate(69, 44) scale(0.8)">
-            <circle cx="16" cy="4.2" r="2.1" fill="none" stroke="#93C5FD" stroke-width="1.5" />
-            <path d="M10.5 10.2C10.5 7.2 12.8 6 16 6C19.2 6 21.5 7.2 21.5 10.2" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" />
-            <path d="M11.5 11H20.5L21.5 13H10.5L11.5 11Z" fill="#F8FAFC" />
-            <path d="M11.2 13H20.8C21.8 16.8 21.8 21.2 20.8 25H11.2C10.2 21.2 10.2 16.8 11.2 13Z" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.2" />
+            <circle cx="16" cy="4.2" r="2.1" fill="none" stroke="#2563EB" stroke-width="1.5" />
+            <path d="M10.5 10.2C10.5 7.2 12.8 6 16 6C19.2 6 21.5 7.2 21.5 10.2" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M11.5 11H20.5L21.5 13H10.5L11.5 11Z" fill="#0F172A" />
+            <path d="M11.2 13H20.8C21.8 16.8 21.8 21.2 20.8 25H11.2C10.2 21.2 10.2 16.8 11.2 13Z" fill="#1E3A8A" stroke="#2563EB" stroke-width="1.2" />
             <path d="M16 15.1C17.7 17.3 18.4 18.9 18.4 20.4C18.4 21.9 17.3 23.1 16 23.1C14.7 23.1 13.6 21.9 13.6 20.4C13.6 18.9 14.3 17.3 16 15.1Z" fill="#FBBF24" />
             <path d="M16 17.6C16.8 18.7 17.2 19.5 17.2 20.4C17.2 21.2 16.7 21.8 16 21.8C15.3 21.8 14.8 21.2 14.8 20.4C14.8 19.5 15.2 18.7 16 17.6Z" fill="#FEF3C7" />
-            <rect x="9.8" y="25" width="12.4" height="2.3" rx="1" fill="#F8FAFC" />
-            <path d="M11 27.3H21L22.3 30.2H9.7L11 27.3Z" fill="#93C5FD" />
+            <rect x="9.8" y="25" width="12.4" height="2.3" rx="1" fill="#0F172A" />
+            <path d="M11 27.3H21L22.3 30.2H9.7L11 27.3Z" fill="#2563EB" />
           </g>
-          <text x="82" y="96" text-anchor="middle" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="14.5" font-weight="600">{m['active_signals']}/{m['total_audited']} active</text>
-          <text x="82" y="111" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="500" letter-spacing="0.4">CMS-0057-F SIGNALS</text>
+          <text x="82" y="96" text-anchor="middle" fill="#0F172A" font-family="'JetBrains Mono', monospace" font-size="14.5" font-weight="700">{m['active_signals']}/{m['total_audited']} active</text>
+          <text x="82" y="111" text-anchor="middle" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="600" letter-spacing="0.4">CMS-0057-F SIGNALS</text>
         </svg>
         <div class="legend">
           <div class="row"><span class="row-l"><span class="dot" style="background:#10B981;"></span>Portal FHIR Specs</span><span class="row-n">{m['doc_count']}</span></div>
           <div class="row"><span class="row-l"><span class="dot" style="background:#F59E0B;"></span>Portal Preview</span><span class="row-n">{m['prev_count']}</span></div>
-          <div class="row"><span class="row-l"><span class="dot" style="background:#60A5FA;"></span>Hub / EHR / EA</span><span class="row-n">{m['hub_count']}</span></div>
-          <div class="row muted"><span class="row-l"><span class="dot" style="background:#64748B;"></span>Undisclosed</span><span class="row-n">{m['undisclosed_count']}</span></div>
+          <div class="row"><span class="row-l"><span class="dot" style="background:#2563EB;"></span>Hub / EHR / EA</span><span class="row-n">{m['hub_count']}</span></div>
+          <div class="row muted"><span class="row-l"><span class="dot" style="background:#94A3B8;"></span>Undisclosed</span><span class="row-n">{m['undisclosed_count']}</span></div>
         </div>
       </div>
       <div class="card-foot">
@@ -1718,7 +1722,7 @@ def build_og_card_html(m: dict) -> str:
 
 
 def _build_changes_signal_chart_svg(series: list[dict], width: int = 410, height: int = 166) -> str:
-    """Render a crisp stacked-column SVG showing active CMS-0057-F ePA signal progression."""
+    """Render a crisp light-theme stacked-column SVG showing active CMS-0057-F ePA signal progression."""
     epa_pts = [s for s in (series or []) if s.get("has_epa")]
     if not epa_pts:
         return ""
@@ -1751,7 +1755,7 @@ def _build_changes_signal_chart_svg(series: list[dict], width: int = 410, height
         gy = pad_top + plot_h * (1.0 - frac)
         parts.append(
             f'<line x1="{pad_left}" y1="{gy:.1f}" x2="{width - pad_right}" y2="{gy:.1f}" '
-            f'stroke="rgba(148,163,184,0.14)" stroke-width="1" />'
+            f'stroke="#E2E8F0" stroke-width="1" />'
         )
 
     for i, s in enumerate(pts):
@@ -1763,7 +1767,7 @@ def _build_changes_signal_chart_svg(series: list[dict], width: int = 410, height
         bx = cx - bar_w / 2.0
         is_latest = i == n - 1
 
-        # Bottom-to-top stack: Hub/EHR (blue), Portal Preview (amber), Public FHIR Specs (emerald)
+        # Bottom-to-top stack: Hub/EHR (cobalt), Portal Preview (amber), Public FHIR Specs (emerald)
         h_hub = (hub_n / y_max) * plot_h
         h_prev = (prev_n / y_max) * plot_h
         h_doc = (doc_n / y_max) * plot_h
@@ -1778,15 +1782,15 @@ def _build_changes_signal_chart_svg(series: list[dict], width: int = 410, height
             halo_top = max(4.0, y_doc - 24.0)
             parts.append(
                 f'<rect x="{bx - 7:.1f}" y="{halo_top:.1f}" width="{bar_w + 14:.1f}" '
-                f'height="{y_base - halo_top:.1f}" rx="8" fill="rgba(96,165,250,0.08)" '
-                f'stroke="rgba(96,165,250,0.24)" stroke-width="1" />'
+                f'height="{y_base - halo_top:.1f}" rx="8" fill="#EFF6FF" '
+                f'stroke="#BFDBFE" stroke-width="1" />'
             )
 
-        opacity = "1" if is_latest else "0.78"
+        opacity = "1" if is_latest else "0.74"
         if h_hub > 0:
             parts.append(
                 f'<rect x="{bx:.1f}" y="{y_hub:.1f}" width="{bar_w:.1f}" height="{h_hub:.1f}" '
-                f'fill="#60A5FA" fill-opacity="{opacity}" />'
+                f'fill="#2563EB" fill-opacity="{opacity}" />'
             )
         if h_prev > 0:
             parts.append(
@@ -1800,7 +1804,7 @@ def _build_changes_signal_chart_svg(series: list[dict], width: int = 410, height
             )
 
         # Total label above bar
-        tot_fill = "#F8FAFC" if is_latest else "#94A3B8"
+        tot_fill = "#0F172A" if is_latest else "#64748B"
         tot_wt = "700" if is_latest else "500"
         parts.append(
             f'<text x="{cx:.1f}" y="{y_doc - 7:.1f}" text-anchor="middle" fill="{tot_fill}" '
@@ -1810,7 +1814,7 @@ def _build_changes_signal_chart_svg(series: list[dict], width: int = 410, height
         # Short MM-DD date label below baseline
         run_id = str(s.get("run_id") or "")
         short_dt = run_id[5:] if len(run_id) >= 10 else run_id
-        dt_fill = "#93C5FD" if is_latest else "#64748B"
+        dt_fill = "#2563EB" if is_latest else "#64748B"
         dt_wt = "600" if is_latest else "400"
         parts.append(
             f'<text x="{cx:.1f}" y="{height - 7}" text-anchor="middle" fill="{dt_fill}" '
@@ -1822,7 +1826,7 @@ def _build_changes_signal_chart_svg(series: list[dict], width: int = 410, height
 
 
 def build_changes_og_card_html(digest: dict) -> str:
-    """Build 1200x630 Open Graph / Twitter social card HTML for /changes/."""
+    """Build 1200x630 Open Graph / Twitter social card HTML for /changes/ in Editorial Minimalist light theme."""
     pulse = digest.get("pulse") or {}
     latest = digest.get("latest") or {}
     series = digest.get("series") or []
@@ -1889,10 +1893,8 @@ def build_changes_og_card_html(digest: dict) -> str:
     body {{
       width: 1200px;
       height: 630px;
-      background: radial-gradient(circle at 86% 12%, rgba(245, 158, 11, 0.14), transparent 38%),
-                  radial-gradient(circle at 18% 92%, rgba(37, 99, 235, 0.16), transparent 44%),
-                  #091122;
-      color: #F8FAFC;
+      background: #FAFAFA;
+      color: #0F172A;
       font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
       padding: 44px 56px 38px 56px;
       display: flex;
@@ -1911,15 +1913,15 @@ def build_changes_og_card_html(digest: dict) -> str:
       gap: 14px;
       font-size: 23px;
     }}
-    .brand strong {{ font-weight: 700; color: #F8FAFC; }}
-    .brand span {{ font-weight: 400; color: #93C5FD; }}
+    .brand strong {{ font-weight: 700; color: #0F172A; }}
+    .brand span {{ font-weight: 400; color: #475569; }}
     .pill {{
       font-family: "JetBrains Mono", monospace;
       font-size: 13.5px;
-      font-weight: 500;
-      color: #FCD34D;
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      background: rgba(251, 191, 36, 0.08);
+      font-weight: 600;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      background: #FFFBEB;
       padding: 9px 18px;
       border-radius: 999px;
       letter-spacing: 0.01em;
@@ -1936,7 +1938,7 @@ def build_changes_og_card_html(digest: dict) -> str:
       font-family: "JetBrains Mono", monospace;
       font-size: 13.5px;
       font-weight: 600;
-      color: #60A5FA;
+      color: #2563EB;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       margin-bottom: 16px;
@@ -1947,13 +1949,13 @@ def build_changes_og_card_html(digest: dict) -> str:
       font-weight: 500;
       line-height: 1.1;
       letter-spacing: -0.02em;
-      color: #F8FAFC;
+      color: #0F172A;
       margin-bottom: 18px;
     }}
     .lead {{
       font-size: 18.5px;
       line-height: 1.48;
-      color: #94A3B8;
+      color: #475569;
       max-width: 560px;
       margin-bottom: 24px;
     }}
@@ -1966,26 +1968,28 @@ def build_changes_og_card_html(digest: dict) -> str:
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
       border-radius: 10px;
       padding: 9px 14px;
       font-size: 14px;
-      color: #CBD5E1;
+      color: #475569;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }}
     .diff-chip strong {{
       font-family: "JetBrains Mono", monospace;
       font-size: 15px;
       font-weight: 700;
-      color: #F8FAFC;
+      color: #0F172A;
     }}
     .card {{
       width: 462px;
       flex-shrink: 0;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
       border-radius: 18px;
       padding: 22px 26px 20px 26px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 26px -12px rgba(15, 23, 42, 0.08);
     }}
     .card-head {{
       display: flex;
@@ -1996,14 +2000,14 @@ def build_changes_og_card_html(digest: dict) -> str:
       margin-bottom: 10px;
     }}
     .card-eyebrow {{
-      color: #60A5FA;
+      color: #2563EB;
       letter-spacing: 0.08em;
       font-weight: 600;
     }}
     .card-delta {{
-      color: #34D399;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #166534;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
       padding: 3px 9px;
       border-radius: 999px;
       font-weight: 600;
@@ -2013,16 +2017,16 @@ def build_changes_og_card_html(digest: dict) -> str:
       display: flex;
       justify-content: center;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid #E2E8F0;
     }}
     .legend-row {{
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 13px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid #E2E8F0;
       font-size: 13px;
-      color: #CBD5E1;
+      color: #475569;
     }}
     .leg-item {{
       display: inline-flex;
@@ -2031,7 +2035,7 @@ def build_changes_og_card_html(digest: dict) -> str:
     }}
     .leg-item strong {{
       font-family: "JetBrains Mono", monospace;
-      color: #F8FAFC;
+      color: #0F172A;
       font-weight: 600;
     }}
     .dot {{ width: 8px; height: 8px; border-radius: 999px; display: inline-block; }}
@@ -2041,11 +2045,11 @@ def build_changes_og_card_html(digest: dict) -> str:
       justify-content: space-between;
       padding-top: 13px;
       font-size: 13px;
-      color: #94A3B8;
+      color: #64748B;
     }}
     .card-foot strong {{
       font-family: "JetBrains Mono", monospace;
-      color: #F8FAFC;
+      color: #0F172A;
       font-weight: 600;
     }}
     .foot {{
@@ -2053,22 +2057,22 @@ def build_changes_og_card_html(digest: dict) -> str:
       align-items: center;
       justify-content: space-between;
       padding-top: 16px;
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      border-top: 1px solid #E2E8F0;
       font-size: 15px;
-      color: #94A3B8;
+      color: #64748B;
     }}
     .foot-url {{
       font-family: "JetBrains Mono", monospace;
       font-size: 16.5px;
-      font-weight: 500;
-      color: #93C5FD;
+      font-weight: 600;
+      color: #2563EB;
     }}
   </style>
 </head>
 <body>
   <div class="top">
     <div class="brand">
-      {lantern_logo_svg("#1E3A8A")}
+      {lantern_logo_svg("#0F172A")}
       <div><strong>Open Lantern</strong> <span>for Payers</span></div>
     </div>
     <div class="pill">{pill_text}</div>
@@ -2081,7 +2085,7 @@ def build_changes_og_card_html(digest: dict) -> str:
       <p class="lead">Longitudinal CMS-0057-F diffs tracking FHIR ePA specs, live endpoints, and hub rosters across {deep_n} major plans and {_fmt_int(uni_n)} regulated parent orgs.</p>
       <div class="diff-strip">
         <div class="diff-chip"><span class="dot" style="background:#10B981;"></span><strong>{epa_moved}</strong> ePA spec</div>
-        <div class="diff-chip"><span class="dot" style="background:#60A5FA;"></span><strong>{reach_moved}</strong> endpoint</div>
+        <div class="diff-chip"><span class="dot" style="background:#2563EB;"></span><strong>{reach_moved}</strong> endpoint</div>
         <div class="diff-chip"><span class="dot" style="background:#F59E0B;"></span><strong>{attr_moved}</strong> hub / UM</div>
       </div>
     </div>
@@ -2097,7 +2101,7 @@ def build_changes_og_card_html(digest: dict) -> str:
       <div class="legend-row">
         <span class="leg-item"><span class="dot" style="background:#10B981;"></span>Specs <strong>{doc_n}</strong></span>
         <span class="leg-item"><span class="dot" style="background:#F59E0B;"></span>Preview <strong>{prev_n}</strong></span>
-        <span class="leg-item"><span class="dot" style="background:#60A5FA;"></span>Hub / EHR <strong>{hub_n}</strong></span>
+        <span class="leg-item"><span class="dot" style="background:#2563EB;"></span>Hub / EHR <strong>{hub_n}</strong></span>
       </div>
       <div class="card-foot">
         <span><strong>{deep_n}</strong> deep audited</span>

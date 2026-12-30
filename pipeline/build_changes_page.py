@@ -654,6 +654,7 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
     dl = deadline_status(latest_run or date.today().isoformat(), pulse.get("deadline_utc") or "2027-01-01")
     css_v = _asset_version(template_html, "styles.css")
     favicon_v = _asset_version(template_html, "favicon.svg")
+    og_v = _asset_version(template_html, "og-card.png") or f"?v={_e(latest_run.replace('-', ''))}"
     pp = "../"
 
     deep_n = int(pulse.get("deep_payers") or 0)
@@ -884,8 +885,8 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
   <meta property="og:url" content="{_e(canonical)}" />
   <meta property="og:title" content="Payer ePA Endpoint &amp; Telemetry Changelog · Open Lantern for Payers" />
   <meta property="og:description" content="{_e(desc)}" />
-  <meta property="og:image" content="{_e(base)}/changes/og-card.png?v={_e(latest_run.replace('-', ''))}" />
-  <meta property="og:image:secure_url" content="{_e(base)}/changes/og-card.png?v={_e(latest_run.replace('-', ''))}" />
+  <meta property="og:image" content="{_e(base)}/changes/og-card.png{og_v}" />
+  <meta property="og:image:secure_url" content="{_e(base)}/changes/og-card.png{og_v}" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="2400" />
   <meta property="og:image:height" content="1260" />
@@ -894,7 +895,7 @@ def render_changes_html(digest: dict[str, Any], base_url: str, template_html: st
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Payer ePA Endpoint &amp; Telemetry Changelog · Open Lantern for Payers" />
   <meta name="twitter:description" content="{_e(desc)}" />
-  <meta name="twitter:image" content="{_e(base)}/changes/og-card.png?v={_e(latest_run.replace('-', ''))}" />
+  <meta name="twitter:image" content="{_e(base)}/changes/og-card.png{og_v}" />
   <script type="application/ld+json">{ld_json}</script>
   <link rel="icon" href="../favicon.ico{favicon_v}" sizes="any" />
   <link rel="icon" href="../favicon.svg{favicon_v}" type="image/svg+xml" />
