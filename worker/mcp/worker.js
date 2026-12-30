@@ -20,7 +20,7 @@ const TOOLS = [
   {
     name: "search_payers",
     description:
-      "Search CMS-0057-F ePA readiness records across 116 deep-audited US health plans and optionally all 430 regulated parent organizations.",
+      "Search CMS-0057-F ePA readiness records from the latest weekly telemetry snapshot across deep-audited US health plans (default) or the full regulated parent-organization universe.",
     inputSchema: {
       type: "object",
       properties: {
@@ -28,7 +28,8 @@ const TOOLS = [
         state: { type: "string", description: "Two-letter US state or territory code (e.g. CA, TX)" },
         disclosure_tier: {
           type: "string",
-          description: "Filter deep payers by disclosure tier (fhir_documented, preview_documented, delegated_only, undisclosed)",
+          enum: ["fhir_documented", "preview_documented", "delegated_only", "undisclosed"],
+          description: "Filter by disclosure tier (fhir_documented, preview_documented, delegated_only, undisclosed)",
         },
         program: {
           type: "string",
@@ -36,14 +37,24 @@ const TOOLS = [
         },
         um_vendor: {
           type: "string",
-          description: "Filter deep payers by delegated UM vendor keyword (e.g. evicore, carelon, evolent)",
+          description: "Filter by delegated UM vendor keyword (e.g. evicore, carelon, evolent)",
         },
-        min_score: { type: "number", description: "Minimum Open Lantern readiness score (0-100)" },
+        min_score: {
+          type: "number",
+          minimum: 0,
+          maximum: 100,
+          description: "Minimum Open Lantern readiness score (0-100)",
+        },
         include_universe: {
           type: "boolean",
-          description: "When true, search all 430 regulated universe organizations instead of only the 116 deep-audited payers",
+          description: "When true, search the full regulated CMS-0057-F parent-organization universe instead of only deep-audited health plans",
         },
-        limit: { type: "number", description: "Maximum number of results to return (1-100, default 20)" },
+        limit: {
+          type: "number",
+          minimum: 1,
+          maximum: 100,
+          description: "Maximum number of results to return (1-100, default 20)",
+        },
       },
     },
   },
@@ -75,7 +86,7 @@ const RESOURCES = [
     uri: PRIMARY_DATASET_URL,
     name: "dataset.json",
     mimeType: "application/json",
-    description: "Full live telemetry dataset for Open Lantern for Payers",
+    description: "Latest weekly telemetry dataset snapshot for Open Lantern for Payers",
   },
   {
     uri: LLMS_URL,
@@ -87,7 +98,7 @@ const RESOURCES = [
     uri: LLMS_FULL_URL,
     name: "llms-full.txt",
     mimeType: "text/markdown",
-    description: "Single-fetch Markdown reference with rubric and 116-payer table",
+    description: "Single-fetch Markdown reference with rubric and deep-audited payer table",
   },
 ];
 
@@ -286,13 +297,20 @@ function buildDatasetBundle(dataset) {
     if (idNorm && !uniById.has(idNorm)) uniById.set(idNorm, o);
     if (pidNorm && !uniById.has(pidNorm)) uniById.set(pidNorm, o);
     if (nameNorm && !uniByName.has(nameNorm)) uniByName.set(nameNorm, o);
+    const linkedDeep = pidNorm ? deepById.get(pidNorm) : null;
+    const linkedEpa = (linkedDeep && linkedDeep.epa_depth) || {};
     return {
       raw: o,
       scoreNum: Number(o.score || 0),
       enrNum: Number(o.enr || 0),
+      tierNorm: norm(linkedEpa.disclosure_tier || "undisclosed", 40),
+      umNorm: norm(linkedEpa.delegated_um_carveouts, 400),
       statesSet: new Set((o.states || []).map((x) => String(x).toUpperCase())),
       progsLower: (o.progs || []).map((x) => norm(x)),
-      hay: [o.id, o.pid, o.name, ...(o.aliases || [])].filter(Boolean).join(" ").toLowerCase(),
+      hay: [o.id, o.pid, o.name, linkedEpa.delegated_um_carveouts, ...(o.aliases || [])]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase(),
       nameNorm,
       aliasesNorm: (o.aliases || []).map((a) => norm(a)),
     };
@@ -384,7 +402,9 @@ function runSearchPayers(bundle, args = {}) {
     const matches = [];
     for (const item of bundle.uniSorted) {
       if (item.scoreNum < minScore) continue;
-      if (st && !item.statesSet.has(st)) continue;
+      if (tier && item.tierNorm !== tier) continue;
+      if (umVendor && !item.umNorm.includes(umVendor)) continue;
+      if (st && !item.statesSet.has(st) && !item.statesSet.has("NATIONAL")) continue;
       if (prog && !item.progsLower.some((x) => x.includes(prog))) continue;
       if (q && !item.hay.includes(q)) continue;
       matches.push(item.raw);

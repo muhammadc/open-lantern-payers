@@ -3,13 +3,17 @@
     "name": "open-lantern-payers-mcp",
     "version": "1.0.0",
     "title": "Open Lantern for Payers MCP Server",
-    "description": "Read-only CMS-0057-F electronic prior authorization (ePA) readiness telemetry across 116 major US health plans and 430 regulated parent organizations (CC BY 4.0)."
+    "description": "Read-only CMS-0057-F electronic prior authorization (ePA) readiness telemetry from the latest weekly snapshot across 116 major US health plans and 387 regulated parent organizations (CC BY 4.0)."
   },
   "transport": {
     "type": "streamable-http",
     "endpoint": "https://payerlantern.org/mcp"
   },
   "protocolVersion": "2025-03-26",
+  "protocolVersions": [
+    "2026-07-28",
+    "2025-03-26"
+  ],
   "capabilities": {
     "tools": {
       "listChanged": false
@@ -22,18 +26,52 @@
   "tools": [
     {
       "name": "search_payers",
-      "description": "Search CMS-0057-F ePA readiness records across 116 deep-audited US health plans and optionally all 430 regulated parent organizations.",
+      "description": "Search CMS-0057-F ePA readiness records from the latest weekly telemetry snapshot across deep-audited US health plans (default) or the full regulated parent-organization universe.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "query": { "type": "string", "description": "Payer name, alias, or UM vendor keyword" },
-          "state": { "type": "string", "description": "Two-letter US state or territory code (e.g. CA, TX)" },
-          "disclosure_tier": { "type": "string", "description": "Filter deep payers by disclosure tier (fhir_documented, preview_documented, delegated_only, undisclosed)" },
-          "program": { "type": "string", "description": "Filter by regulated program (e.g. Medicare Advantage, Medicaid MCO, Medicaid FFS, FFM QHP)" },
-          "um_vendor": { "type": "string", "description": "Filter deep payers by delegated UM vendor keyword (e.g. evicore, carelon, evolent)" },
-          "min_score": { "type": "number", "description": "Minimum Open Lantern readiness score (0-100)" },
-          "include_universe": { "type": "boolean", "description": "When true, search all 430 regulated universe organizations instead of only the 116 deep-audited payers" },
-          "limit": { "type": "number", "description": "Maximum number of results to return (1-100, default 20)" }
+          "query": {
+            "type": "string",
+            "description": "Payer name, alias, or UM vendor keyword"
+          },
+          "state": {
+            "type": "string",
+            "description": "Two-letter US state or territory code (e.g. CA, TX)"
+          },
+          "disclosure_tier": {
+            "type": "string",
+            "enum": [
+              "fhir_documented",
+              "preview_documented",
+              "delegated_only",
+              "undisclosed"
+            ],
+            "description": "Filter by disclosure tier (fhir_documented, preview_documented, delegated_only, undisclosed)"
+          },
+          "program": {
+            "type": "string",
+            "description": "Filter by regulated program (e.g. Medicare Advantage, Medicaid MCO, Medicaid FFS, FFM QHP)"
+          },
+          "um_vendor": {
+            "type": "string",
+            "description": "Filter by delegated UM vendor keyword (e.g. evicore, carelon, evolent)"
+          },
+          "min_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Minimum Open Lantern readiness score (0-100)"
+          },
+          "include_universe": {
+            "type": "boolean",
+            "description": "When true, search the full regulated CMS-0057-F parent-organization universe instead of only deep-audited health plans"
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Maximum number of results to return (1-100, default 20)"
+          }
         }
       }
     },
@@ -43,9 +81,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "payer_id": { "type": "string", "description": "Canonical payer_id, org_id, display name, or plan alias" }
+          "payer_id": {
+            "type": "string",
+            "description": "Canonical payer_id, org_id, display name, or plan alias"
+          }
         },
-        "required": ["payer_id"]
+        "required": [
+          "payer_id"
+        ]
       }
     },
     {
@@ -62,7 +105,7 @@
       "uri": "https://payerlantern.org/data/dataset.json",
       "name": "dataset.json",
       "mimeType": "application/json",
-      "description": "Full live telemetry dataset for Open Lantern for Payers"
+      "description": "Latest weekly telemetry dataset snapshot for Open Lantern for Payers"
     },
     {
       "uri": "https://payerlantern.org/llms.txt",
@@ -74,7 +117,7 @@
       "uri": "https://payerlantern.org/llms-full.txt",
       "name": "llms-full.txt",
       "mimeType": "text/markdown",
-      "description": "Single-fetch Markdown reference with rubric and 116-payer table"
+      "description": "Single-fetch Markdown reference with rubric and deep-audited payer table"
     }
   ],
   "license": "CC-BY-4.0",
