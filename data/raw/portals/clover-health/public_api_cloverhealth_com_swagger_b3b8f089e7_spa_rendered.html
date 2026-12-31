@@ -130,7 +130,7 @@ const requestInterceptor = (request, ...args) => {
   }
   // selectively omit adding headers to mitigate CORS issues.
   if (!["GET", undefined].includes(request.method) && request.credentials === "same-origin") {
-    request.headers["X-CSRFTOKEN"] = "A3pcyk8ZmuZpGasDVO5vY0Fbsaowi5H1LJ07EfLjDa8fbSSoRBWndamsb5rNZ8JO";
+    request.headers["X-CSRFTOKEN"] = "BSjaBS8q2LJx1l8Dp0bRMCGCDdBv4DuN6eFhr2D3GDUyys1rztGwSiXfJ7RPlsCU";
   }
   return request;
 };

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DaVinci ATR Consumer - OpenAPI Specification</title>
+<link rel="stylesheet" type="text/css" href="/v1/api/static/content/fite.css" />
+<link rel="stylesheet" type="text/css" href="/v1/api/static/content/fite-json.css" />
+
+<script>
+try { if (localStorage.getItem("fite-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+</script>
+</head>
+<body>
+  
+<header class="topbar">
+  <a class="brand" href="https://api-chgsd-prd.safhir.io/v1/api/">FHIR IG <em>Template Engine</em></a>
+  <div class="topbar-right">
+  <nav aria-label="Breadcrumb">
+    <ol class="crumbs">
+      <li><a href="https://api-chgsd-prd.safhir.io/v1/api/">Home</a></li>
+      
+      
+      <li>atr-consumer</li>
+      
+      
+      
+      <li aria-current="page">OpenAPI Specification</li>
+      
+      
+    </ol>
+  </nav>
+  
+<div class="theme-switch" role="group" aria-label="Page theme">
+  <button type="button" data-theme-set="light" aria-pressed="true" title="Light theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/v1/api/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/v1/api/></svg><span>Light</span>
+  </button>
+  <button type="button" data-theme-set="dark" aria-pressed="false" title="Dark theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/v1/api/></svg><span>Dark</span>
+  </button>
+</div>
+  </div>
+</header>
+
+  <main class="view">
+    <div class="kicker">OpenAPI Specification</div>
+    <h1>DaVinci ATR Consumer</h1>
+    
+    <p class="endpoint">GET <a href="https://api-chgsd-prd.safhir.io/v1/api/atr-consumer/openapi.json">https://api-chgsd-prd.safhir.io/v1/api/<b>atr-consumer</b>/openapi.json</a></p>
+
+    <div class="jv-toolbar" id="jvToolbar"></div>
+    <div id="jvCode"></div>
+  </main>
+
+  
+  <script type="application/json" id="jvData">{"openapi": "3.0.3", "info": {"title": "DaVinci ATR Consumer", "description": "This Section describes the expected capabilities of the DaVinci ATR Consumer, which is responsible for retrieving and using the Member Attribution List.", "license": {"name": "Creative Commons Zero v1.0 Universal", "url": "http://spdx.org/licenses/CC0-1.0.html"}, "version": "2.0.0", "contact": {"email": "fm@lists.HL7.org", "url": "http://www.hl7.org/Special/committees/fm"}}, "externalDocs": {"url": "http://hl7.org/fhir/us/davinci-atr/ImplementationGuide/hl7.fhir.us.davinci-atr", "description": "External Docs Description"}, "paths": {"/v1/api/atr-consumer/metadata": {"summary": "Access to the Server\u0027s Capability Statement", "description": "All FHIR Servers return a CapabilityStatement that describes what services they perform", "get": {"tags": ["Metadata"], "summary": "Return the server\u0027s capability statement", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "the capbility statement", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/CapabilityStatement"}}}}}}}}, "/v1/api/atr-consumer/Coverage/{rid}": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a specified Coverage resource with a given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Coverage with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Coverage.read", "user/Coverage.read"]}]}}, "/v1/api/atr-consumer/Coverage/{rid}/_history": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a bundle of all versions for the Coverage resource with given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Coverage with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Coverage.read", "user/Coverage.read"]}]}}, "/v1/api/atr-consumer/Group": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a bundle of the Group resource that match provided search parameters", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Group with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "identifier", "in": "query", "required": false, "schema": {"type": "token"}}, {"name": "characteristic", "in": "query", "required": false, "schema": {"type": "token"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Group.read", "user/Group.read"]}]}}, "/v1/api/atr-consumer/Group/{rid}": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a specified Group resource with a given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Group with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Group.read", "user/Group.read"]}]}}, "/v1/api/atr-consumer/Group/{rid}": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a specified Group resource with a given resource id and a specific historical version", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Group with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}, {"name": "hid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Group.read", "user/Group.read"]}]}}, "/v1/api/atr-consumer/Group/{rid}/_history": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a bundle of all versions for the Group resource with given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Group with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Group.read", "user/Group.read"]}]}}, "/v1/api/atr-consumer/Group/_history": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a bundle of all versions for the Group resource that match provided search parameters", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Group with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "identifier", "in": "query", "required": false, "schema": {"type": "token"}}, {"name": "characteristic", "in": "query", "required": false, "schema": {"type": "token"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Group.read", "user/Group.read"]}]}}, "/v1/api/atr-consumer/Location/{rid}": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a specified Location resource with a given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Location with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Location.read", "user/Location.read"]}]}}, "/v1/api/atr-consumer/Location/{rid}/_history": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a bundle of all versions for the Location resource with given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Location with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Location.read", "user/Location.read"]}]}}, "/v1/api/atr-consumer/Organization/{rid}": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a specified Organization resource with a given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Organization with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Organization.read", "user/Organization.read"]}]}}, "/v1/api/atr-consumer/Organization/{rid}/_history": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a bundle of all versions for the Organization resource with given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Organization with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Organization.read", "user/Organization.read"]}]}}, "/v1/api/atr-consumer/Patient/{rid}": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a specified Patient resource with a given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Patient with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Patient.read", "user/Patient.read"]}]}}, "/v1/api/atr-consumer/Patient/{rid}/_history": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a bundle of all versions for the Patient resource with given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Patient with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Patient.read", "user/Patient.read"]}]}}, "/v1/api/atr-consumer/Practitioner/{rid}": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a specified Practitioner resource with a given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Practitioner with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Practitioner.read", "user/Practitioner.read"]}]}}, "/v1/api/atr-consumer/Practitioner/{rid}/_history": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a bundle of all versions for the Practitioner resource with given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A Practitioner with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/Practitioner.read", "user/Practitioner.read"]}]}}, "/v1/api/atr-consumer/PractitionerRole/{rid}": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a specified PractitionerRole resource with a given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A PractitionerRole with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/PractitionerRole.read", "user/PractitionerRole.read"]}]}}, "/v1/api/atr-consumer/PractitionerRole/{rid}/_history": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a bundle of all versions for the PractitionerRole resource with given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A PractitionerRole with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/PractitionerRole.read", "user/PractitionerRole.read"]}]}}, "/v1/api/atr-consumer/RelatedPerson/{rid}": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a specified RelatedPerson resource with a given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A RelatedPerson with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/RelatedPerson.read", "user/RelatedPerson.read"]}]}}, "/v1/api/atr-consumer/RelatedPerson/{rid}/_history": {"get": {"tags": ["DaVinci ATR Consumer"], "description": "Returns a bundle of all versions for the RelatedPerson resource with given resource id", "responses": {"default": {"description": "Error, with details", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}, "200": {"description": "A RelatedPerson with specified resource id.", "content": {"application/fhir+json": {"schema": {"type": "object", "externalDocs": {"url": "https://hl7.org/fhir/R4/fhir.schema.json#/definitions/OperationOutcome"}}}}}}, "parameters": [{"name": "rid", "in": "path", "required": true, "schema": {"type": "string"}}], "security": [{"smart_on_fhir_oauth2": ["patient/RelatedPerson.read", "user/RelatedPerson.read"]}]}}}, "components": {"securitySchemes": {"smart_on_fhir_oauth2": {"type": "oauth2", "description": "Smart on FHIR implementation of OAuth2", "flows": {"authorizationCode": {"authorizationUrl": "https://api-chgsd-prd.safhir.io/v1/authorize?aud=https://api-chgsd-prd.safhir.io/v1/api", "tokenUrl": "https://api-chgsd-prd.safhir.io/v1/token", "refreshUrl": "https://api-chgsd-prd.safhir.io/v1/refresh", "scopes": {"openid": "Permission to retrieve information about the current logged-in user", "fhirUser": "FHIR id of the logged in user", "launch/patient": "When launching outside the EHR, ask for a patient to be selected at launch time", "offline_access": "Request a refresh_token that can be used to obtain a new access token to replace an expired one, even after the end-user no long is online after the access token rexpire", "patient/Coverage.read": "read a single patient\u0027s resources of type Coverage", "user/Coverage.read": "read multiple patient\u0027s resources of type Coverage", "patient/Group.read": "read a single patient\u0027s resources of type Group", "user/Group.read": "read multiple patient\u0027s resources of type Group", "patient/Location.read": "read a single patient\u0027s resources of type Location", "user/Location.read": "read multiple patient\u0027s resources of type Location", "patient/Organization.read": "read a single patient\u0027s resources of type Organization", "user/Organization.read": "read multiple patient\u0027s resources of type Organization", "patient/Patient.read": "read a single patient\u0027s resources of type Patient", "user/Patient.read": "read multiple patient\u0027s resources of type Patient", "patient/Practitioner.read": "read a single patient\u0027s resources of type Practitioner", "user/Practitioner.read": "read multiple patient\u0027s resources of type Practitioner", "patient/PractitionerRole.read": "read a single patient\u0027s resources of type PractitionerRole", "user/PractitionerRole.read": "read multiple patient\u0027s resources of type PractitionerRole", "patient/RelatedPerson.read": "read a single patient\u0027s resources of type RelatedPerson", "user/RelatedPerson.read": "read multiple patient\u0027s resources of type RelatedPerson"}}}}}}}</script>
+
+
+<script>
+/* Light/Dark page theme (partials/theme_switch.html). The choice is saved in
+   localStorage "fite-theme" and shared by every FITE page;
+   partials/theme_head.html applies it before first paint. */
+(function () {
+  "use strict";
+
+  var KEY = "fite-theme";
+  var root = document.documentElement;
+
+  function current() {
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function apply(theme) {
+    if (theme === "dark") root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+    var buttons = document.querySelectorAll("[data-theme-set]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", String(buttons[i].getAttribute("data-theme-set") === theme));
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-theme-set]") : null;
+    if (!btn) return;
+    var theme = btn.getAttribute("data-theme-set");
+    apply(theme);
+    try { localStorage.setItem(KEY, theme); } catch (err) { /* storage blocked: applies to this page only */ }
+  });
+
+  // keep several open tabs in step
+  window.addEventListener("storage", function (e) {
+    if (e.key === KEY) apply(e.newValue === "dark" ? "dark" : "light");
+  });
+
+  apply(current());
+})();
+</script>
+<script>
+/* JSON viewer shared by json_view.html (Capability Statement / OpenAPI) and
+   the manifest.json popup on manifests.html.
+   FiteJson.create(toolbarEl, codeEl, { filename }) -> viewer; viewer.show(data).
+   Opens fully expanded with the dark code box; Pretty (foldable, coloured) or
+   Raw view, Light/Dark (choice kept in localStorage), Copy and Download. */
+(function () {
+  "use strict";
+
+  var THEME_KEY = "fite-json-theme";
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var ICONS = {
+    raw: ["M8 6l-5 6 5 6", "M16 6l5 6-5 6"],
+    expand: ["M7 9l5-5 5 5", "M7 15l5 5 5-5"],
+    collapse: ["M7 4l5 5 5-5", "M7 20l5-5 5 5"],
+    copy: ["M9 9h11v11H9z", "M5 15V6a2 2 0 0 1 2-2h9"],
+    download: ["M12 4v11", "M7 10l5 5 5-5", "M5 20h14"]
+  };
+
+  function el(tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function icon(name) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    ICONS[name].forEach(function (d) {
+      var p = document.createElementNS(SVG_NS, "path");
+      p.setAttribute("d", d);
+      svg.appendChild(p);
+    });
+    return svg;
+  }
+
+  function button(label, iconName) {
+    var b = el("button", "jv-btn");
+    b.type = "button";
+    if (iconName) b.appendChild(icon(iconName));
+    b.appendChild(document.createTextNode(label));
+    return b;
+  }
+
+  function sep() {
+    var s = el("span", "jv-sep");
+    s.setAttribute("aria-hidden", "true");
+    return s;
+  }
+
+  function readTheme() {
+    // dark unless the user picked Light before
+    try { return localStorage.getItem(THEME_KEY) !== "light"; } catch (e) { return true; }
+  }
+
+  function saveTheme(dark) {
+    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (e) { /* storage blocked */ }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        if (!legacyCopy(text)) throw new Error("copy failed");
+      });
+    }
+    return legacyCopy(text) ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  // ---- pretty tree ------------------------------------------------------
+  // Built with DOM nodes (never innerHTML), so keys/values are always text.
+  // Each object/array is a .jv-group: its opening line, then a .jv-body with
+  // the children and the closing line. Folding = one class on the group.
+
+  function punct(text) { return el("span", "jv-p", text); }
+
+  function valueNode(v) {
+    if (v === null) return el("span", "jv-nl", "null");
+    if (typeof v === "boolean") return el("span", "jv-b", String(v));
+    if (typeof v === "number") return el("span", "jv-n", String(v));
+    var text = JSON.stringify(v);
+    if (/^https?:\/\/[^\s"]+$/.test(v)) {
+      var a = el("a", "jv-s", text);
+      a.href = v;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    }
+    return el("span", "jv-s", text);
+  }
+
+  function Tree(root) {
+    this.root = root;
+    this.lineNo = 0;
+  }
+
+  Tree.prototype.line = function (parent, depth, foldable) {
+    var line = el("div", "jv-line");
+    line.appendChild(el("span", "jv-ln", String(++this.lineNo)));
+    var tw = el("span", "jv-tw");
+    if (foldable) {
+      tw.setAttribute("role", "button");
+      tw.setAttribute("aria-label", "Fold");
+    }
+    line.appendChild(tw);
+    var code = el("span", "jv-code");
+    code.style.paddingLeft = (depth * 2) + "ch";
+    line.appendChild(code);
+    parent.appendChild(line);
+    return code;
+  };
+
+  Tree.prototype.key = function (code, key) {
+    if (key === undefined) return;
+    code.appendChild(el("span", "jv-k", JSON.stringify(String(key))));
+    code.appendChild(punct(": "));
+  };
+
+  Tree.prototype.walk = function (parent, v, key, depth, last) {
+    var comma = last ? "" : ",";
+    if (v === null || typeof v !== "object") {
+      var code = this.line(parent, depth, false);
+      this.key(code, key);
+      code.appendChild(valueNode(v));
+      if (comma) code.appendChild(punct(comma));
+      return;
+    }
+    var isArr = Array.isArray(v);
+    var entries = isArr ? v.map(function (x) { return [undefined, x]; }) : Object.keys(v).map(function (k) { return [k, v[k]]; });
+    var open = isArr ? "[" : "{";
+    var close = isArr ? "]" : "}";
+    if (!entries.length) {
+      var empty = this.line(parent, depth, false);
+      this.key(empty, key);
+      empty.appendChild(punct(open + close + comma));
+      return;
+    }
+    var group = el("div", "jv-group");
+    group.dataset.depth = String(depth);
+    parent.appendChild(group);
+    var head = this.line(group, depth, true);
+    this.key(head, key);
+    head.appendChild(punct(open));
+    head.appendChild(el("span", "jv-sum", entries.length + (isArr ? (entries.length === 1 ? " item" : " items") : (entries.length === 1 ? " key" : " keys"))));
+    head.appendChild(el("span", "jv-fold-close", close + comma));
+    var body = el("div", "jv-body");
+    group.appendChild(body);
+    var self = this;
+    entries.forEach(function (e, i) { self.walk(body, e[1], e[0], depth + 1, i === entries.length - 1); });
+    var end = this.line(body, depth, false);
+    end.appendChild(punct(close + comma));
+  };
+
+  function renderTree(container, data, collapseDepth) {
+    while (container.firstChild) container.removeChild(container.firstChild);
+    var tree = new Tree(container);
+    tree.walk(container, data, undefined, 0, true);
+    if (collapseDepth !== undefined) {
+      var groups = container.querySelectorAll(".jv-group");
+      for (var i = 0; i < groups.length; i++) {
+        if (Number(groups[i].dataset.depth) >= collapseDepth) groups[i].classList.add("folded");
+      }
+    }
+  }
+
+  // ---- viewer -----------------------------------------------------------
+
+  function create(toolbarEl, codeEl, opts) {
+    opts = opts || {};
+    var data = null;
+    var collapseDepth = opts.collapseDepth; // undefined = everything expanded
+
+    var prettyBtn = button("Pretty");
+    var rawBtn = button("Raw", "raw");
+    var expandBtn = button("Expand all", "expand");
+    var collapseBtn = button("Collapse all", "collapse");
+    var foldSep = sep();
+    var themeGroup = el("span", "jv-theme");
+    themeGroup.setAttribute("role", "group");
+    themeGroup.setAttribute("aria-label", "Code colours");
+    var lightBtn = el("button", "", "Light");
+    var darkBtn = el("button", "", "Dark");
+    lightBtn.type = darkBtn.type = "button";
+    themeGroup.appendChild(lightBtn);
+    themeGroup.appendChild(darkBtn);
+    var copyBtn = button("Copy", "copy");
+    var downloadBtn = button("Download", "download");
+
+    [prettyBtn, rawBtn, foldSep, expandBtn, collapseBtn, sep(), themeGroup, sep(), copyBtn, downloadBtn]
+      .forEach(function (n) { toolbarEl.appendChild(n); });
+
+    codeEl.classList.add("jv-code-box");
+    var treeEl = el("div", "jv-tree");
+    var rawEl = el("pre", "jv-raw");
+    rawEl.hidden = true;
+    codeEl.appendChild(treeEl);
+    codeEl.appendChild(rawEl);
+
+    function setRaw(raw) {
+      rawEl.hidden = !raw;
+      treeEl.hidden = raw;
+      // fold controls do nothing in Raw view
+      expandBtn.hidden = collapseBtn.hidden = foldSep.hidden = raw;
+      rawBtn.classList.toggle("on", raw);
+      prettyBtn.classList.toggle("on", !raw);
+      rawBtn.setAttribute("aria-pressed", String(raw));
+      prettyBtn.setAttribute("aria-pressed", String(!raw));
+    }
+
+    function setDark(dark) {
+      codeEl.classList.toggle("dark", dark);
+      darkBtn.classList.toggle("on", dark);
+      lightBtn.classList.toggle("on", !dark);
+      darkBtn.setAttribute("aria-pressed", String(dark));
+      lightBtn.setAttribute("aria-pressed", String(!dark));
+    }
+
+    function setAll(folded) {
+      var groups = treeEl.querySelectorAll(".jv-group");
+      // keep the outermost object open so the view never collapses to one line
+      for (var i = 1; i < groups.length; i++) groups[i].classList.toggle("folded", folded);
+      if (groups[0]) groups[0].classList.remove("folded");
+    }
+
+    function flash(btn, text) {
+      var label = btn.lastChild;
+      var old = label.textContent;
+      label.textContent = text;
+      setTimeout(function () { label.textContent = old; }, 1400);
+    }
+
+    treeEl.addEventListener("click", function (e) {
+      var target = e.target;
+      if (!target.classList) return;
+      if (target.classList.contains("jv-tw") || target.classList.contains("jv-sum")) {
+        var group = target.closest(".jv-group");
+        if (group && target.closest(".jv-line").parentNode === group) group.classList.toggle("folded");
+      }
+    });
+
+    prettyBtn.addEventListener("click", function () { setRaw(false); });
+    rawBtn.addEventListener("click", function () { setRaw(true); });
+    expandBtn.addEventListener("click", function () { setAll(false); });
+    collapseBtn.addEventListener("click", function () { setAll(true); });
+    lightBtn.addEventListener("click", function () { setDark(false); saveTheme(false); });
+    darkBtn.addEventListener("click", function () { setDark(true); saveTheme(true); });
+
+    copyBtn.addEventListener("click", function () {
+      if (data === null) return;
+      var text = JSON.stringify(data, null, 2);
+      copyText(text).then(function () { flash(copyBtn, "Copied"); })
+        .catch(function () { window.prompt("Copy the JSON:", text); });
+    });
+
+    downloadBtn.addEventListener("click", function () {
+      if (data === null) return;
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = viewer.filename || "data.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+
+    setRaw(false);
+    setDark(readTheme());
+
+    var viewer = {
+      filename: opts.filename,
+      show: function (value) {
+        data = value;
+        renderTree(treeEl, value, collapseDepth);
+        rawEl.textContent = JSON.stringify(value);
+      }
+    };
+    return viewer;
+  }
+
+  window.FiteJson = { create: create };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var viewer = FiteJson.create(document.getElementById("jvToolbar"), document.getElementById("jvCode"),
+                               { filename: "atr-consumer-openapi.json" });
+  viewer.show(JSON.parse(document.getElementById("jvData").textContent));
+})();
+</script>
+</body>
+</html>

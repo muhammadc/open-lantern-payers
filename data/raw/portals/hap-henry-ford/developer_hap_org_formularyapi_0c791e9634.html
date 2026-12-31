@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>
+      
+        HAP Developer Portal | Formulary API
+      
+    </title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Health Alliance Plan Developer Portal">
+    <meta name="author" content="">
+    
+
+    
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="fmGxtxPpcnEdXxaFmdNdNY2aiRz8gEtC_c0EDUjIRBVE9eHMMDwTcN4Y6qxPL1p2_UnkB4jCq6GXqMB2Hgy-5g" />
+    <link rel="stylesheet" type="text/css" media="screen" href="/fonts/icomoon/style.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="/fonts/fonts.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="/fonts/font-awesome/css/all.min.css" />    
+    <link rel="stylesheet" type="text/css" media="screen" href="/css/bootstrap.min.css" />
+  
+    <link rel="stylesheet" type="text/css" media="screen" href="/css/sidebar.css" />        
+    
+    <link rel="stylesheet" type="text/css" media="screen" href="/css/styles_developer.css" />
+        
+    <script src="/javascripts/jquery.min.js"></script>
+    <script src="/javascripts/popper.min.js"></script>
+    <script src="/javascripts/bootstrap.min.js"></script>
+    <script src="/javascripts/3scale.js"></script>
+    <script src="/javascripts/excanvas.compiled.js"></script>
+    <script>
+        $(document).ready(function() {
+            $(".hd-header__nav-btns").click(function() {
+                //                $(".hd-header__nav-btns").removeClass('active');
+                var thishref = $(this).attr('href');
+                //                console.log(thishref);
+                $(".hd-header__nav-btns").each(function() {
+                    var thishref2 = $(this).attr('href');
+                    if (thishref2 != thishref) {
+                        $(this).removeClass('active');
+                    }
+                });
+            });
+        });
+
+    </script>
+  </head>
+
+  <body>
+    
+	<nav class="navbar fixed-top navbar-expand-lg navbar-light bg-light hd-navbar">
+        <a class="navbar-brand" href="/"><img src="../images/HAP_logo_new.png" class="hap-logo-nav" alt=""> <span class="hap-api-logo">API</span></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="d-none d-lg-block">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="https://developer.hap.org/signup">Register</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://developer.hap.org/login">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <nav class="navbar fixed-top navbar-expand-lg navbar-light bg-light hd-navbar-sub">
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="https://developer.hap.org">How to Register to Access the Developer portal</a>
+                </li>
+             <!--   <li class="nav-item">
+                    <a class="nav-link" href="#">How to Interact with Health Alliance Plan APIs</a>
+                </li>-->
+          <!-- 	<li class="nav-item">
+                    <a class="nav-link" href="/patientaccessapi">Patient Access API</a>
+                </li> -->
+              	<li class="nav-item">
+                    <a class="nav-link" href="/formularyapi">Pharmacy Formulary API</a>
+                </li>              
+                <li class="nav-item">
+                    <a class="nav-link" href="/providerdirectoryapi">Provider Directory API</a>
+                </li>
+              <!--
+              	<li class="nav-item">
+                    <a class="nav-link" href="docs">API Documentation</a>
+                </li>-->
+                <li class="nav-item">
+                    <a class="nav-link" href="/legalrequirements">Legal Requirements</a>
+                </li>
+                            
+              <li class="nav-item d-block d-lg-none">
+                    <a class="nav-link" href="https://developer.hap.org/signup">Register</a>
+                </li>
+                <li class="nav-item d-block d-lg-none">
+                    <a class="nav-link" href="https://developer.hap.org/login">Login</a>
+                </li>
+              
+            </ul>
+        </div>
+    </nav>
+
+
+      
+
+        
+    
+    <main id="main-content" role="main">
+      
+      	<section class="hd-content-wrapper loggedin mt40">
+        <div class="row marginrl0 justify-content-center">
+            <div class="col-12">
+                <div class="row marginrl0">
+                    <div class="col-12 col-md-12 paddingrl0">
+                        <div class="color-black heading-text">
+                            Pharmacy Formulary API
+                        </div>
+                        <div class="col-12 light-wrapper common-wrap mt8">
+                            <div class="row marginrl0">
+                              
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Overview</b></div>
+                                <div class="para-text color-grey-light mt24"><br><br>The Pharmacy Formulary API Provides access to prescription drug formulary information to support medication coverage and benefit inquiries.
+                                  </div>
+                                <div class="para-text color-grey-light mt24">Below you will find the FHIR profiles, resource, and RESTful capabilities the Pharmacy Formulary API supports. A <a href="http://hl7.org/fhir/profiling.html">profile</a> is a set of rules which allows a resource to be constrained, or to include extensions, so the resource can add additional attributes. The RESTful capabilities are discussed in further detail below.</div>
+                            </div>
+                            <div class="para-text color-grey-light mt24">
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Conformance Language</b></div>
+                                <div class="para-text color-grey-light mt24">This specification uses the conformance verbs <b> SHALL, SHOULD,</b> and <b> MAY </b>:</div>
+                            </div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul>
+                                    <li>SHALL: An absolute requirement for all implementations. The FHIR server must return this data.</li>
+                                    <li>SHOULD: A best practice or recommendation for the implementation. The FHIR server is recommended to return this data.</li>
+                                    <li>MAY: An optional inclusion for the implementation; not a requirement. The FHIR server may return the data, but there is no requirement to do so.</li>
+                                </ul>
+                            </div>
+                      <br>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">FHIR RESTful API Capabilities</b></div>
+                            <div class="para-text color-grey-light mt24">Health Alliance Plan has implemented and supports RESTful behaviors according to the FHIR specification.</div>
+                            <div class="para-text color-grey-light mt24">The Health Alliance Plan FHIR server supports JSON source formats for all US Core interactions.</div>
+                            <div class="para-text color-grey-light mt24">The Health Alliance Plan FHIR server returns the following http status codes:</div>
+                            <div class="para-text color-grey-light mt24">
+                                <table class="table table-striped custom-table ct2">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col"><b class="color-black">HTTP Status Code</b></th>
+                                            <th scope="col"><b class="color-black">Description</b></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">200</th>
+                                            <td>Successful Request</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">400</th>
+                                            <td>Invalid Parameter</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">401</th>
+                                            <td>Not Authorized</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">403</th>
+                                            <td>Insufficient Scope</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">404</th>
+                                            <td>Unknown Resource</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">410</th>
+                                            <td>Deleted Resource</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="para-text color-grey-light mt24"><b>Note:</b> For more information please refer to the <a href="http://hl7.org/fhir/R4/http.html">HL7® FHIR® RESTful API</a> guides</div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">RESTful Capability by Resource, with Alignment to Profiles</b></div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Read (Fetch) Syntax</b></div>
+                            <div class="para-text color-grey-light mt24">To fetch resource interactions, use the following syntax:</div>
+                            <div class="para-text color-grey-light mt24">GET [base]/[Resource-type]/[id] {parameters}</div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul>
+                                    <li>GET: the HTTP verb used to fetch the resource</li>
+                                    <li>Content surrounded by " " are mandatory for the client to supply, and will be replaced by the string literal identified.</li>
+                                    <ul>
+                                        <li>base: The Service Root URL</li>
+                                        <li>Resource-type: The name of the resource type (e.g "MedicationKnowledge")</li>
+                                        <li>id: The logical ID for a resource (e.g. "24342")</li>
+                                    </ul>
+                                    <li>Content surrounded by "{ }" is optional for the client to supply, and will be replaced by the string literal identified.</li>
+                                    <ul>
+                                        <li>
+                                            parameters: optional - definition for the particular interaction
+                                        </li>
+                                    </ul>
+                                </ul>
+                            </div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Search Syntax</b></div>
+                            <div class="para-text color-grey-light mt24">To search resource interactions, use the following syntax:</div>
+                            <div class="para-text color-grey-light mt24">GET [base]/[Resource-type]?[parameter1]{:m1|m2|...}={c1|c2|...}[value1{,value2,...}]{&[parameter2]{:m1|m2|...}={c1|c2|...}[value1{,value2,...}]&....}</div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul>
+                                    <li>GET: the HTTP verb used to fetch the resource</li>
+                                    <li>Variables surrounded by " " are mandatory for the client to supply, and will be replaced by the string literal identified.</li>
+                                    <li>Variables surrounded by "{ }" are optional for the client to supply, and will be replaced by the string literal identified.</li>
+                                    <ul>
+                                        <li>base: The Service Root URL</li>
+                                        <li>Resource-type: The name of a resource type (e.g "MedicationKnowledge")</li>
+                                        <li>parameter: The search parameters as defined for the particular interaction (e.g. "?patient=Patient/[patientguid]")</li>
+                                        <li>value: the search parameter value for a particular search</li>
+                                    </ul>
+                                </ul>
+                            </div>
+                  <div class="para-text color-grey-light mt24"><b>Note:</b> For values of type Token, the syntax {system|}[code] means that the system value is optional for the client to supply.</div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul>
+                                    <li>{:m1|m2|...}: The list of supported search parameter modifiers</li>
+                                    <li>{c1|c2|...}: The list of supported search parameter comparators</li>
+                                    <li>{,value2,...}: Optional multiple "OR" values</li>
+                                    <li>{&amp;parameter2={:m1 m2 ...}={c1 c2 ...}[value1{,value2,...}&...}: Optional multiple "AND" search parameters</li>
+                                </ul>
+                            </div>
+                            <div class="para-text color-grey-light mt24">In the simplest case, a search is executed by performing a GET operation in the RESTful framework:</div>
+                            <div class="para-text color-grey-light mt24">GET [base]/[Resource-type]?name=value&...</div>
+                            <div class="para-text color-grey-light mt24">For this RESTful search, the parameters are a series of name=[value] pairs encoded in the URL. The search parameter names are defined for each resource. For example, the Observation resource the name "code" for search on the LOINC code.</div>
+                            <div class="para-text color-grey-light mt24"><b>Note:</b> For more information about how the search resource interactions are handled, refer to the <a href="http://hl7.org/fhir/R4/search.html">HL7® FHIR® Search</a> topic.</div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Pharmacy Formulary Resources</b></div>
+                            <div class="para-text color-grey-light mt24">Below you will find the resources and endpoints supported by the Health Alliance Plan Formulary API. The API supports the following FHIR approved implementation guide and profiles:</div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Implementation Guide</b></div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul>
+                                    <li><a href="http://hl7.org/fhir/us/core/index.html">US Core Implementation Guide Version 3.1.1</a></li>
+                                    <li><a href="http://hl7.org/fhir/us/carin-bb/index.html">CARIN Consumer Directed Payer Data Exchange Implementation Guide Version 1.0.0</a></li>
+                                    <li><a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/">DaVinci Payer Data Exchange US Drug Formulary Implementation Guide Version 1.0.0</a></li>
+                                </ul>
+                            </div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Supported Profiles</b></div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul>
+                                    <li><a href="https://www.hl7.org/fhir/us/core/index.html#us-core-profiles">US Core Profiles</a></li>
+                                    <li><a href="http://hl7.org/fhir/us/carin-bb/artifacts.html#structures-resource-profiles">CARIN BB Profiles</a></li>
+                                    <li><a href="http://hl7.org/fhir/us/davinci-drug-formulary/StructureDefinition-usdf-CoveragePlan.html">DaVinci PDex CoveragePlan Profile</a></li>
+                                    <li><a href="http://hl7.org/fhir/us/davinci-drug-formulary/StructureDefinition-usdf-FormularyDrug.html">DaVinci PDex FormularyDrug Profile</a></li>
+                                </ul>
+                            </div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Base URL</b></div>
+                            <div class="para-text color-grey-light mt24">
+                                Use the following base URLs to access the Health Alliance Plan Pharmacy Formulary API:
+                            </div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul>
+                                    <li>Production: <a href="https://provider-directory-r4.api.hap.org">https://provider-directory-r4.api.hap.org</a></li>
+                                  
+                                    <li>Sandbox: <a href="https://provider-directory-r4.sandbox.hap.org">https://provider-directory-r4.sandbox.hap.org</a> <br>
+                                  </li>
+                                </ul>
+                              
+                            </div>
+                            <div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">List</b></div>
+                                <div class="para-text color-grey-light mt24">The <a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-CoveragePlan.html">DaVinci PDex CoveragePlan profile</a> is based on the core <a href="http://hl7.org/fhir/R4/list.html">FHIR List resource</a> and represents a health plan’s prescription benefits, containing links to administrative information, a list of formulary drugs covered under that plan, and a definition of drug tiers and their associated cost-sharing models.</div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Extensions:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li><a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-DrugTierDefinition-extension.html">Drug Tier Definition</a></li>
+                                        <li><a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-Network-extension.html">Network</a></li>
+                                        <li><a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-FormularyURL-extension.html">Formulary URL</a></li>
+                                        <li><a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-EmailPlanContact-extension.html">Email Plan Contact</a></li>
+                                        <li><a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-PlanIDType-extension.html">Plan ID Type</a></li>
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Search Parameters</b></div>
+                                <div class="para-text color-grey-light mt24">There are no Search Parameters for List.</div>
+                                                                  <ul>
+                                        <li>
+                                            The Health Alliance Plan FHIR Server SHALL be capable of returning a CoveragePlan List resource using:<br>
+                                            GET [base]/List
+                                        </li>
+                                    </ul>
+                              <br>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">MedicationKnowledge</b></div>
+                                <div class="para-text color-grey-light mt24">The <a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-FormularyDrug.html">DaVinci PDex FormularyDrug profile</a> is based on the core FHIR <a href="http://hl7.org/fhir/R4/medicationknowledge.html">MedicationKnowledge resource</a> and provides plan-specific information about a prescription drug identified by an RxNORM identifier. The resource describes drugs by providing the RxNorm code, the PlanID of the formulary, and information on prescription limits.</div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Fetch and Search Criteria:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li>
+                                            The Health Alliance Plan FHIR Server SHALL be capable of returning a MedicationKnowledge resource using:<br>
+                                            GET [base]/MedicationKnowledge/[id]
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Extensions:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li>
+                                            <a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-PriorAuthorization-extension.html">Prior Authorization</a>
+                                        </li>
+                                        <li>
+                                            <a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-StepTherapyLimit-extension.html">Step Therapy Limit</a>
+                                        </li>
+                                        <li>
+                                            <a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-QuantityLimit-extension.html">Quantity Limit</a>
+                                        </li>
+                                        <li>
+                                            <a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-PlanID-extension.html">Plan ID </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://hl7.org/fhir/us/davinci-drug-formulary/STU1/StructureDefinition-usdf-DrugTierID-extension.html">Drug Tier ID</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Search Parameters:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <table class="table table-striped custom-table ct2">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col"><b class="color-black">Conformance</b></th>
+                                                <th scope="col"><b class="color-black">Parameter</b></th>
+                                                <th scope="col"><b class="color-black">Type</b></th>
+                                                <th scope="col"><b class="color-black">Example</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                          <!--
+                                            <tr>
+                                                <th scope="row"><b>SHALL</b></th>
+                                                <td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-formulary/SearchParameter-DrugName.html">DrugName</a></td>
+                                                <td>string</td>
+                                                <td>GET [base]/MedicationKnowledge?DrugName=[DrugName]</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row"><b>SHALL</b></th>
+                                                <td><a href="http://hl7.org/fhir/R4/search.html">DrugTier</a></td>
+                                                <td>string</td>
+                                                <td>GET [base]/MedicationKnowledge?DrugTier=[system]|[code]</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row"><b>SHALL</b></th>
+                                                <td><a href="http://hl7.org/fhir/R4/search.html">DrugPlan</a></td>
+                                                <td>string</td>
+                                                <td>GET [base]/MedicationKnowledge?DrugPlan=[DrugPlan]</td>
+                                            </tr>
+-->
+                                            <tr>
+                                                <th scope="row"><b>SHALL</b></th>
+                                                <td><a href="http://hl7.org/fhir/R4/search.html">code</a></td>
+                                                <td>string</td>
+                                                <td>GET [base]/MedicationKnowledge?code=[system]|[code]  /* NOTE: this is the RxCUI code */</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row"><b>SHALL</b></th>
+                                                <td><a href="http://hl7.org/fhir/R4/search.html">_id</a></td>
+                                                <td>string</td>
+                                                <td>GET [base]/MedicationKnowledge?_id=[id]</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <!--<div class="full">
+          <div class="container">
+            
+          </div>
+        </div>-->
+      
+    </main>
+    
+	<section class="hd-contactus text-left">
+        <div class="row marginrl0 justify-content-center">
+            <div class="col-12 col-md-11">
+                <div class="hd-contactus__menu text-left">
+                    <a href="/contactus">
+                        <h3>Contact Us</h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer footer20">
+        <div class="row marginrl0">
+            <div class="col-12 paddingrl0 hd-footer-wrapper">
+                <div class="row marginrl0 justify-content-center">
+                    <div class="col-12 col-md-11">
+                       <ul class="footer-menuwrapper text-left">
+                            <li class="footer-menu-items"><a href="https://developer.hap.org/" target="_blank" title="Developer Home"><span>Developer Home</span></a></li>
+                            <li class="footer-menu-items"><a href="https://www.hap.org/" target="_blank" title="Health Alliance Plan Home"><span>Health Alliance Plan Home</span></a></li>
+                            <li class="footer-menu-items"><a href="https://www.hap.org/privacy" target="_blank" title="Privacy Statement"><span>Privacy Statement</span></a></li>
+                      <!--      <li class="footer-menu-items"><a href="https://www.hap.org/legal-notice" target="_blank" title="Legal Statement"><span>Legal Statement</span></a></li>  -->
+                        </ul>
+                        <div class="copyright-wrapper text-left">
+                            <div>&copy; 2026 - Health Alliance Plan Of Michigan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS and analytics only. -->
+    
+
+  </body>
+</html>

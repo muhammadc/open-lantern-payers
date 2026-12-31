@@ -1,0 +1,514 @@
+
+
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+<head>
+    <!-- Analytics Info Paremeters-->
+        
+    <!-- Analytics Info Paremeters-->
+  <meta charset="utf-8">
+<script type="text/javascript" src="//use.typekit.com/iki6jrd.js"></script>
+<script type="text/javascript">    try { Typekit.load(); } catch (e) { }</script>
+  <!-- Use the .htaccess and remove these lines to avoid edge case issues.
+       More info: h5bp.com/b/378 -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+  <!-- sitecore meta -->
+  <meta name="CODE_LANGUAGE" content="C#" />
+  <meta name="vs_defaultClientScript" content="JavaScript" />
+  <meta name="vs_targetSchema" content="http://schemas.microsoft.com/intellisense/ie5" />
+  <meta name="description" content="" />
+  <meta name="keywords" content="" />
+   <link href="https://plus.google.com/101496952371659944266/"; rel="publisher" />
+
+  
+  <!-- /sitecore meta -->
+
+
+
+    
+  <!-- Mobile viewport optimized: j.mp/bplateviewport -->
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <!-- CSS: implied media=all -->
+  <!-- CSS concatenated and minified via ant build script-->  
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="stylesheet" href="/css/jquery.ui.core.css">
+  <link rel="stylesheet" href="/css/jquery.ui.theme.css">
+  <link rel="stylesheet" href="/css/jquery.ui.selectmenu.css">
+
+  <script src="/js/libs/modernizr-2.0.6.min.js"></script>
+
+  <script>
+      window.onLoad = [];
+  </script>
+
+
+
+      
+</head>
+
+<body>
+    <!-- Google Tag Manager -->
+    <noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-KZ222Mheight="0" width="0" style="display: none; visibility: hidden"></iframe></noscript><script>(function (w, d, s, l, i) {w[l] = w[l] || []; w[l].push({'gtm.start':new Date().getTime(), event: 'gtm.js'}); var f = d.getElementsByTagName(s)[0],j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src ='//www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);})(window, document, 'script', 'dataLayer', 'GTM-KZ222M');</script>'
+    <!-- End Google Tag Manager -->
+  <form method="post" action="/404-page" id="mainform">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="Mx05BgqmWhNs/qxeprPbrKqolHRRn+Xln6V6icPZegraF+aeu8LBjHhnBXpGrey6rQJSfmnkq1hC4CjnrTx8rMiW+RMi7/VyeAIOV4lAcUybPkQajn7+rI2GyNCJng1Zzhag+1Ki5xZF/ZlyHp6y+AsRye8EeXoJkHRbq/2GcJ8tgjwTceWXA2oGE3sGxugG8AlXL0X8A+IkIrRhOEt0JCD47dViYr+NAJefVtZHo1SrDPt+Enaj2ikvH21U6soKRlOaEJBO9D1Lu1XAiEm0ds/KeWSBLGO1qjekdzW8YUJUhx+lDpGBZOt35ziyEPksb6OpfFQzf+97vNKx+Cumjo/vuqNasU/14DBkAcRPgTcS/tFESOIqLDrI48MjYCQtZyMWQWiBcgose/o79RVOB9lV/KsXbA6lOXfZdkOmKAZEMDt27qh+Bq5tx6QJoT08O1+5FFAO3sJEWJ4NsQCbVA28nBq3CfBOr04ovlMHUNSCQP3eHfHF6lPe2vs7X8DxBk4/oy+1L3g1ZU/9nKEvdlfh4EXqrmZZfNQFZotEwqhHNmaCKyCXRYRA/nRXrJjATtsTN5KEeCw+s89s0X+D84DvCTT4Hvj8THilNMXu1JqIPXH6L5bc59lWJnucuP/OCX3JS/pZy4nTvZpum87JCr0Pr5sngWUeewa/sMWpf9cITesOkVM21zyRr4XqiT/rVJplBm/YiErTrC7ZL8y7BPeT/PAmmb6B4vTv8lQbftMGkyYoOJiFAe4k5nyHfxCrvz4glHdL8Kj9uWIPDYIezIX0WqjSwi6zKA/kvJYG6gFimkUkunZCcInBsYRmErGyNX51DsbsoVJpjxzFVYFqlYzn3gKWH5XVGZad7DgJDEL2kF4tyH5T+KMx0UIkOEQEBuUlEILz2EBGXcpCS6UHh1JUp04TiY4wFd8VtN4WPh+rIgsOh15R4jgzPb4OrNkUhpEHmooMDyGRsAdwkQkblkkzQTZFipruNJiFxOKFiBxdnFdHpTOcoUnMcrpwOjDE/TwhlRBP3ccABgjDmYqmpDy62DRIHd1yndvUWRMoF7qmEYZm2W9rFUHA2Jpzv5hHIZHEZy9I0ttQXSfN9ZVYtH/zrZiQ+D7Hq5jrGTGkz9eAwZQpUqZ68XOZ10hOTCPMiJkuUpzYejxQAeMTNkNySyUjZW/T0aFel+/1C6FcWn1T3M5k/s4LMZVAUDFDpWiG/qb1pjJ+lAnX8Sz4KIWkI1XAd2N0G677JAzJ6h+wKuG3amchpE9IMkD1ww0lYWDf091m+PJ4KhkZvRU1edR4wKczaQliJulL42npiFfWqQYoA4Zzi1BRRuoIhR9Igp+4m0J9KosVBiTHiz3g9kPTpngrym0idEc/3ZyEDwVPAGxw3MIgTCSqzlpoqLeVVvrXJcmLbFL8xHB5gHRX3IInWw==" />
+</div>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="6A7D5A8B" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="CuJLyb09AOVeZeDrQs2c0slrTtk01ns4M3tD1+bGRrgMh7dapBDqDtg1VX3yAyJ290bMEqOikfG2OwLkYZtgfa3X3LrGeKa1y+tPmUDjywlS9kWwSVYW388G8oRCMDBpnQrW3nDAcUQ9Go4y7EyP6VjSQKyfDi+9nSAW3fBoGgm0AeiXArkXdNc54BSL/Q4rdUDf7u+jJ8bLEbKpifvUszyGOgGhLrRXGrZtXaU6A+V6DZ7m/XJh1moANOzpJBqv" />
+</div>
+    <div id="container">
+      
+
+<script type="text/javascript">
+  
+
+    function validateLoginHeaderForm() {
+        var txtLoginId = document.getElementById('header$husername');
+        if (txtLoginId == null)
+            txtLoginId = document.getElementById('header_husername');
+        var txtPassword = document.getElementById('header$hpassword');
+        if (txtPassword == null)
+            txtPassword = document.getElementById('header_hpassword');
+
+        if (txtLoginId.value == "Enter Member ID + Suffix") {
+            //alert('Please enter your Login ID.');
+            txtLoginId.focus();
+            return true;
+        }
+
+        if (txtLoginId.value == "Enter Login ID") {
+            //alert('Please enter your Login ID.');
+            txtLoginId.focus();
+            return true;
+        }
+
+        if (txtLoginId.value.length == 0) {
+            //alert('Please enter your username.');
+            txtLoginId.focus();
+            return true;
+        }
+
+        if (txtPassword.value.length == 0) {
+            //alert('Please enter your password to continue.');
+            txtPassword.focus();
+            return true;
+        }
+
+        var strURL = document.URL.toLowerCase();
+
+        if (strURL.indexOf("#", 0) >= 0) {
+            if (strURL.indexOf("?", 0) > strURL.indexOf("#", 0)) {
+                strURL = strURL.substring(0, strURL.indexOf("#", 0)) + strURL.substring(strURL.indexOf("?", 0));
+            }
+            else {
+                strURL = strURL.substring(0, strURL.indexOf("#", 0));
+            }
+        }
+
+        if (strURL.indexOf("https://", 0) == -1) {
+            strURL = strURL.replace("http://", "https://");
+            if (strURL.indexOf("login=true") == -1) {
+                if (strURL.indexOf("?") == -1) {
+                    strURL += "?login=true";
+                } else strURL += "&login=true";
+            }
+            document.forms[0].action = strURL.replace("http://", "https://");
+        }
+
+        return true;
+    }
+    function checkForHeaderEnterKeyPress(e) {
+        var characterCode;
+        if (e && e.which) { // NN4 specific code
+            e = e;
+            characterCode = e.which;
+        }
+        else {
+            e = event;
+            characterCode = e.keyCode;  // IE specific code
+        }
+        if (characterCode == 13) {
+            
+            var btnSubmit = document.getElementById('header$Submit1');
+            if (btnSubmit == null)
+                btnSubmit = document.getElementById('header_Submit1');
+            btnSubmit.click();
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+</script>
+<header class="clearfix">
+
+    <a href="/">
+        <img src="/img/cdphp-logo.gif" alt="CDPHP" title="CDPHP" width="160" height="90" /></a>
+
+    <div class="utility">
+
+        
+            
+            <div class="audience-chooser">
+
+                
+                <span>I am a: </span>
+                <ul>
+                    
+                        <li><a href="/Members">Member</a></li>
+                    
+                        <li><a href="/Employers">Employer</a></li>
+                    
+                        <li ><a href="/Providers">Provider</a></li>
+                    
+                        <li ><a href="/Brokers">Broker</a></li>
+                    
+                </ul>
+            </div>
+        
+        <ul class="quick-help">
+            
+            
+
+            <li id="header_signInArea" class="my-account" style="display: none !important"><a href="#">Sign In</a>
+                <div class="sign-in">
+                    <div id="header_HSignInCtrls">
+                        <h2 style="height: 15px; float:none;">Sign In</h2>
+                                                
+                        <span id="header_lblHLogin" name="lblHLogin" style="font-weight: bold;">User ID:</span><br />
+                        <input name="header$husername" type="text" id="header_husername" name="username" onkeydown="return checkForHeaderEnterKeyPress(event);" style="padding: 1px; height: 18px; width: 95%;" />
+                        <!--<input type="text" name="husername" id="husername" placeholder="Username" />-->
+                        <span id="header_lblHPassword" name="lblHPassword" style="font-weight: bold;">Password:</span><br />
+                        <input name="header$hpassword" type="password" autocomplete="off" id="header_hpassword" name="password" onkeydown="return checkForHeaderEnterKeyPress(event);" style="padding: 1px; height: 18px; width: 95%;" /><br />
+                        <!--<input type="password" name="hpassword" id="hpassword" placeholder="Password" />-->
+                        <a id="header_fgtPasswordBtnH" href="javascript:__doPostBack(&#39;header$fgtPasswordBtnH&#39;,&#39;&#39;)">Forgot Password?</a>
+                        <a id="header_fgtUserIDBtn" href="javascript:__doPostBack(&#39;header$fgtUserIDBtn&#39;,&#39;&#39;)">Forgot User ID?</a>
+                        <div>
+                            <input name="header$Submit1" type="submit" id="header_Submit1" style="display: inline-block; float: left; margin-right: 10px;" value="Sign In" onclick="return validateForm();" />
+                            <a class="om-register-button" style="display: inline-block; float: left;" href="/create-account">Register</a>
+                        </div>
+                        <div id="header_divError" style="margin: 10px 0px 10px 0px; color: Red; font-weight: bold; text-align: center; padding: 10px;"></div>
+                    </div>
+                    
+                    
+            </li>
+
+
+            
+            <li class="languages"><a href="/legal/languages">Languages</a></li>
+			<li class="support"><a href="/Customer-Support/Call-CDPHP.aspx">Contact Us</a></li>
+			
+
+            <!-- <li class="support-phone"><span>(888) 258-0477</span></li> -->
+        </ul>
+
+
+        
+
+        
+
+        <div class="search" role="search">
+            <!-- is this the right place for role? -->
+            <label for="header_search" class="visuallyhidden">Site Search</label>
+            <input name="header$header_search" type="text" id="header_search" placeholder="search" onKeyPress="javascript:if (event.keyCode == 13) __doPostBack(&#39;header$header_search_button&#39;,&#39;&#39;)" />
+            <button onclick="__doPostBack('header$header_search_button','')" id="header_search_button" type="button" tabindex="0">
+                Search</button>
+        </div>
+
+    </div>
+    <!--end .utility-->
+
+    
+
+<nav>
+  
+  
+  
+  
+  
+  
+    
+    <ul class="global">
+	
+	  <li id="header_sectionNavigation_Li21">
+        <h3><a href="/about-us" id="header_sectionNavigation_A20">About Us</a></h3>
+      </li><li id="header_sectionNavigation_Li22">
+        <h3><a href="/newsroom" id="header_sectionNavigation_A21">Newsroom</a></h3>
+      </li><li id="header_sectionNavigation_Li23">
+        <h3><a href="/corporate-giving" id="header_sectionNavigation_A22">Corporate Giving</a></h3>
+      </li><li id="header_sectionNavigation_Li25">
+        <h3><a href="/commitment-to-quality" id="header_sectionNavigation_A24">Commitment to Quality</a></h3>
+      </li><li id="header_sectionNavigation_Li26">
+        <h3><a href="/customer-support" id="header_sectionNavigation_A25">Customer Support</a></h3>
+      </li>
+    </ul>
+  
+   
+     
+       
+         
+  
+  
+  
+</nav>
+</header>
+
+
+      <div id="main" role="main">
+        
+<div class="content-header">
+<!-- this seems to be on all lower-level content pages but not the homepage  -->
+
+
+    
+    
+
+  <!-- this seems to be on all lower-level content pages but not the homepage  -->
+  <ol class="breadcrumbs">
+      
+
+           <li><a href="/">CDPHP Home | Health Insurance for Individuals, Medicare, Business & Medicaid > </a></li>
+
+        
+
+      <li class="active">404</li>
+
+  </ol>
+
+
+
+
+    
+    
+
+
+    <h1>404</h1>
+    
+<div class="page-controls">
+
+    <div class="widget resize">
+        <h3>Resize text</h3>
+        <ul>
+            <li class="active small"><a href="#" title="Default text size">A</a></li>
+            <li class="medium"><a href="#" title="One size larger">A</a></li>
+            <li class="large"><a href="#" title="Two sizes larger">A</a></li>
+        </ul>
+    </div>
+    <!-- end .widget.resize -->
+</div>
+<!-- end .page-controls -->
+
+
+
+</div><!-- end .content-header -->
+
+<div class="clearfix wireframe-error">
+  <div class="content">
+	<h2>We're sorry, but an error has occurred.</h2>
+	<p>We strive to provide the best Web experience possible for our visitors, and we are very interested in correcting any problems you may encounter. We apologize for any inconvenience this may have caused you.</p>
+	
+	<p>Our development team has been notified of the error you experienced and will address the issue as soon as possible. Please check back soon.</p>
+
+    <p>Thank you for your assistance.</p>
+
+	  <div class="suggested-links ">
+		  <h3>Choose the area that best fits your needs</h3>
+		  <ul class="clearfix">
+			  
+			  <li><a href="/Members">Members</a></li>
+			  <li><a href="/Employers">Employers</a></li>
+			  <li><a href="/Providers">Providers</a></li>
+			  <li><a href="/Brokers">Brokers</a></li>
+			  <li><a href="/about-us">About CDPHP</a></li>
+			  <li><a href="/Careers">Careers</a></li>
+			  <li><a href="/Customer-Support">Customer Support</a></li>
+			  <li><a href="https://findadoc.cdphp.com/">Find a Doctor</a></li>
+		  </ul>
+	  </div> <!-- end .suggested-links -->
+
+  </div> <!-- end .content -->
+</div>
+
+ 
+        
+      </div> <!-- end #main -->
+      
+      
+      
+
+    </div> <!--! end of #container -->
+    
+
+<!-- CodeBehind="GreenFooter.ascx.cs" Inherits="CustomControls_GreenFooter" %>--->
+
+<!-- this hangs over the green body color outside the container -->
+<div class="legal">
+    <ul class="clearfix">
+
+
+
+         <li><a href="/legal/non-discrimination">Non-Discrimination</a></li>
+
+                            
+
+                                <li><a href="/legal/privacy-practices">Privacy Practices</a></li>
+
+                            
+
+                                <li><a href="/interoperability">Accessing Health Data</a></li>
+
+                            
+
+                                <li><a href="/legal/terms-of-use">Terms of Use</a></li>
+
+                            
+
+                                <li><a href="/legal/terms-conditions">SMS Terms &amp; Conditions</a></li>
+
+                            
+
+                                <li><a href="/legal/privacy-policy">Privacy Policy</a></li>
+
+                            
+
+                                <li><a href="/legal/rate-request-notice">Rate Request</a></li>
+
+                            
+
+                                <li><a href="/annual-health-equity-analysis">Annual Health Equity Analysis</a></li>
+
+
+
+    </ul>
+
+    <p>
+        &#169; 2026 CDPHP. All Rights Reserved | Capital District Physicians&#39; Health Plan, Inc. | 6 Wellness Way | Latham, NY 12110</p>
+    <!-- START Google Tracking Code -->
+    <script type="text/javascript">
+        var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+        document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+    </script>
+    <script type="text/javascript">
+        var pageTracker = _gat._getTracker("UA-5649910-1");
+        pageTracker._initData();
+        pageTracker._trackPageview();
+    </script>
+    <script type="text/javascript">
+        /* <![CDATA[ */
+        var google_conversion_id = 1064405625;
+        var google_custom_params = window.google_tag_params;
+        var google_remarketing_only = true;
+        /* ]]> */
+    </script>
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+    </script>
+    <noscript>
+        <div style="display: inline;">
+            <img height="1" width="1" style="border-style: none;" alt="" src="//googleads.g.doubleclick.net/pagead/viewthroughconversion/1064405625/?value=0&amp;guid=ON&amp;script=0" />
+        </div>
+    </noscript>
+
+    <script type="text/javascript">
+        adroll_adv_id = "5QYTUHTHXFDH3O23ATLXMV";
+        adroll_pix_id = "JHFIE26DL5AZFIKEA3ONJB";
+        (function () {
+            var oldonload = window.onload;
+            window.onload = function () {
+                __adroll_loaded = true;
+                var scr = document.createElement("script");
+                var host = (("https:" == document.location.protocol) ? "https://s.adroll.com" : "http://a.adroll.com");
+                scr.setAttribute('async', 'true');
+                scr.type = "text/javascript";
+                scr.src = host + "/j/roundtrip.js";
+                ((document.getElementsByTagName('head') || [null])[0] ||
+                 document.getElementsByTagName('script')[0].parentNode).appendChild(scr);
+                if (oldonload) { oldonload() }
+            };
+        }());
+    </script>
+
+    <!-- END Google Tracking Code -->
+</div>
+
+     
+
+  </form>
+
+  <!-- JavaScript at the bottom for fast page loading -->
+  <!-- Grab Google CDN's jQuery, with a protocol relative URL; fall back to local if offline -->
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/1.6.3/jquery.min.js"></script>
+  <script>      window.jQuery || document.write('<script src="/js/libs/jquery-1.6.3.min.js"><\/script>')</script>
+
+
+  <script type="text/javascript" src="//maps.google.com/maps/api/js?sensor=false"></script> 
+  <script type="text/javascript" src="/js/jquery.gomap-1.3.2.js"></script>
+    
+  <!-- scripts concatenated and minified via ant build script-->
+  <script src="/js/libs/jquery.ui.core.js"></script>
+  <script src="/js/libs/jquery.ui.widget.js"></script>
+  <script src="/js/libs/jquery.ui.position.js"></script>
+  <script src="/js/libs/jquery.ui.selectmenu.js"></script>
+
+   <script src="/js/libs/jquery.cookie.js"></script>
+  
+  <script src="/js/libs/underscore.js"></script>
+  <script src="/js/libs/json2.js"></script>
+  <script src="/js/libs/backbone.js"></script>
+  <script src="/js/libs/mustache.js"></script>
+  <script src="/js/libs/ICanHaz.js"></script>
+
+  <script src="/js/libs/ba-linkify.min.js"></script>
+  <script src="/js/plugins.js"></script>
+  <script src="/js/script.js"></script>
+  <script src="/js/faqItems.js"></script>
+  <script src="/js/googleSearch.js"></script>
+  <script src="/js/documents.js"></script>
+  <script src="/js/master.js"></script>
+  
+  <!-- TODO concat to plugins on launch -->
+  <script src="/js/jquery.tools.min.js"></script>
+
+  <script>
+      jQuery(function ($) {
+          _.each(window.onLoad, function (item) {
+              item();
+          });
+      });
+  </script>
+  
+  <script type="text/javascript">
+      piAId = '53752';
+      piCId = '1456';
+
+      (function () {
+          function async_load() {
+              var s = document.createElement('script'); s.type = 'text/javascript';
+              s.src = ('https:' == document.location.protocol ? 'https://pi' : 'http://cdn') + '.pardot.com/pd.js';
+              var c = document.getElementsByTagName('script')[0]; c.parentNode.insertBefore(s, c);
+          }
+          if (window.attachEvent) { window.attachEvent('onload', async_load); }
+          else { window.addEventListener('load', async_load, false); }
+      })();
+</script>
+
+  <!-- end scripts-->
+
+  <!-- Prompt IE 6 users to install Chrome Frame. -->
+  <!--[if lt IE 7 ]>
+    <script src="//ajax.googleapis.com/ajax/libs/chrome-frame/1.0.3/CFInstall.min.js"></script>
+    <script>window.attachEvent('onload',function(){CFInstall.check({mode:'overlay'})})</script>
+  <![endif]-->
+  
+</body>
+</html>

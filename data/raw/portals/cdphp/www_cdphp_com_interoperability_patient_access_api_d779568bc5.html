@@ -1,0 +1,901 @@
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <!-- Analytics Info Paremeters-->
+    
+    <!-- Analytics Info Paremeters-->
+
+    <title>
+	Patient Access API - CDPHP
+</title><link rel="shortcut icon" href="/img/favicon.ico" /><meta id="metaKeywords" name="keywords" /><meta id="metaDescription" name="description" content="CDPHP FHIR Directory API is meant for developers who are familiar with HL7 APIs and assumes understanding of how APIs work." /><meta http-equiv="X-UA-Compatible" content="IE=Edge" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta id="metaOGTitle" property="og:title" content="Patient Access API" /><meta id="metaOGUrl" property="og:url" content="/interoperability/patient-access-api" /><meta id="metaOGDescription" property="og:description" content="CDPHP FHIR Directory API is meant for developers who are familiar with HL7 APIs and assumes understanding of how APIs work." /><style>span.step {
+  font-family:arial, helvetica,verdana, sans-serif;
+  font-size:13px;
+  font-weight:bolder;
+}
+span.apihead {
+  font-family:arial, helvetica,verdana, sans-serif;
+  font-size:16px;
+  font-weight:bolder;
+}
+.center {
+  text-align: center;
+}
+img.centered {
+    display: block;
+    margin: 0 auto;
+}</style><link href="/AssetsBundles/Styles/Corporate?v=Cs0-5i2idVhnKkjzEZeT-ANdF6O6Z6WKuV-dIJFw4OQ1" rel="stylesheet"/>
+<link media="print" type="text/css" href="../Assets/Corporate/Styles/CorporatePrint.css" rel="stylesheet" />
+    <!--[if lt IE 10]>
+    <script type="text/javascript" src="/Assets/Corporate/Scripts/Pie/PIE.js"></script>
+    <![endif]-->
+    <script src="//fast.wistia.com/assets/external/E-v1.js" async></script> 
+<script src="https://use.typekit.net/qbj0vsz.js"></script>
+<script>try{Typekit.load({ async: true });}catch(e){}</script>
+
+<link href="https://plus.google.com/101496952371659944266/"; rel="publisher" />
+<script  type="text/javascript">
+    (function (i, s, o, g, r, a, m) {
+        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+            (i[r].q = i[r].q || []).push(arguments)
+        }, i[r].l = 1 * new Date(); a = s.createElement(o),
+  m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+    })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+    ga('create', 'UA-5649910-1', 'cdphp.com');
+    ga('send', 'pageview');
+
+</script>
+
+    <script src="../../js/Registration/jquery-3.0.0.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.scfSectionBorderAsFieldSet :input').each(function (i) {
+                this.id = 'input' + i;
+            });
+
+            $('#input8').attr('placeholder', 'Enter a 10 digit numeric phone number');
+
+            $('.scfSubmitButton').addClass('btn btn-secondary');
+            $('.scfSubmitButton').removeClass('scfSubmitButton');
+        })
+    </script>
+</head>
+<body>
+    <!-- Google Tag Manager -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-KZ222M"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KZ222M');</script>
+<!-- End Google Tag Manager -->
+    <form method="post" action="/interoperability/patient-access-api" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="A1A8FA58" />
+</div>
+    <div class="container">
+        
+<script type="text/javascript" src="/js/vendor/jquery-1.8.1.min.js"></script>
+
+
+
+<div class="row header">
+    <div class="col-md-12">
+        <header class="row">
+
+            <div class="utility col-md-12">
+
+
+                <div id="ctl06_divAudienceSelector" class="audience-chooser">
+                   
+
+                    
+
+                        
+
+                        
+
+                        
+
+                        
+
+                        
+                    <span>I am a:</span>
+                    
+                            <ul>
+                                
+                            <li><a href="/members">
+            Member
+    </a></li>
+                        
+                            <li><a href="/employers">
+            Employer
+    </a></li>
+                        
+                            <li><a href="/providers">
+            Provider
+    </a></li>
+                        
+                            <li><a href="/brokers">
+            Broker
+    </a></li>
+                        
+                            <li><a href="/medicare"></a></li>
+                        
+                            </ul>
+                        
+                </div>
+
+                <ul class="quick-help">
+                    
+                    
+                    <li class="languages"><a href="/legal/languages">Languages</a></li>
+                    
+                            <li class="support"><a href="/customer-support/call-cdphp">
+            Call CDPHP
+    </a></li>
+                        
+                    <li>
+                        <div class="search" role="search">
+                            <label for="header_search" class="visuallyhidden">Site Search</label>
+                            <input type="text" id="header_search" placeholder="search" class="GlobalSiteSearchTextField" data-url="/search">
+                            <button id="header_search_button" class="GlobalSiteSearchButon" type="button" tabindex="0">Search</button>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <!--end .utility-->
+            
+
+<script>
+    $(document).ready(function () {
+        var signIn = $('.navbar__login-container .sign-in_new');
+        $(document).bind('click', function (event) {
+            if (($(event.target).hasClass(':not(sign-in_new)') || $(event.target).parents('.sign-in_new').length == 0) && signIn.is(':visible')) {
+                signIn.hide('fast');
+            }
+        });
+        $('.navbar__login-container > .btn').on('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (signIn.is(':visible')) {
+                signIn.hide('fast');
+            } else {
+                signIn.show('fast');
+            }
+        });
+    });
+</script>
+
+
+        <div class="col-md-12">
+            <nav class="navbar navbar-default secondary">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                        <span class="sr-only">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a href="/" class="logo">
+                      <img src="https://www.cdphp.com/-/media/corporate/images/fpo/logos/cdphp-logo.gif?h=90&amp;iar=0&amp;w=160" alt="CDPHP logo" width="160" height="90" title=" Capital District Physicians&#x27; Health Plan, Inc. " />
+                    </a>
+                    <h2 class="bold"></h2>
+                </div>
+                <div class="navbar__login-container">
+                         
+<script>
+
+    $(document).ready(function () {
+        $('.sign-in_new__eye1').on('click', function (event) {
+			var passInput = $(event.target).prev();
+            var passInputType = passInput.attr('type');
+            if (passInputType === 'password') {
+                passInput.prop('type', 'text');
+                $(this).addClass('sign-in_new__eye_shown');
+            } else {
+                passInput.prop('type', 'password');
+                $(this).removeClass('sign-in_new__eye_shown');
+            }
+        })
+    });
+</script>
+
+<script type="text/javascript">
+    function checkForEnterKeyPressBroker3(e) {
+        var characterCode;
+        if (e && e.which) { // NN4 specific code
+            e = e;
+            characterCode = e.which;
+        }
+        else {
+            e = event;
+            characterCode = e.keyCode;  // IE specific code
+        }
+        if (characterCode == 13) {
+            //RTC#592496 
+            var btnSubmit = document.getElementsByName('ctl06$ctl00$ctl00$btnLoginBr3')[0];
+			
+
+            //Added for JIRA Issue RXMWMP -106 Wellness classes Login Popup - Hitting Enter - 8-31 Release
+            var btnSubmitWellness = $("[id*=wellnessPopUpPanel]").find('[id*=btnLogin]');
+
+            var widgetBtnSubmit = $("[id*=header_signInArea]").find('[id*=btnLogin]');
+
+            var hastxtUsernameFocus = $("[id*=header_signInArea]").find('[id*=txtUsername]').is(':focus');
+            var hastxtPasswordFocus = $("[id*=header_signInArea]").find('[id*=txtPassword]').is(':focus');
+            if (hastxtUsernameFocus || hastxtPasswordFocus) {
+                widgetBtnSubmit.click();
+            }
+            else if (hastxtPasswordFocus && hastxtUsernameFocus) {
+                widgetBtnSubmit.click();
+            }
+            else {
+                //Added for JIRA Issue RXMWMP -106 Wellness classes Login Popup - Hitting Enter 8-31 Release
+                if (btnSubmit === undefined) {
+                    btnSubmitWellness.click();
+                }
+                else {
+                    btnSubmit.click();
+                }
+            }
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+
+</script>
+
+<script type="text/javascript">
+    function checkForEnterKeyPressEmp3(e) {
+        var characterCode;
+        if (e && e.which) { // NN4 specific code
+            e = e;
+            characterCode = e.which;
+        }
+        else {
+            e = event;
+            characterCode = e.keyCode;  // IE specific code
+        }
+        if (characterCode == 13) {
+            //RTC#592496 
+            var btnSubmit = document.getElementsByName('ctl06$ctl00$ctl00$btnLoginEmp3')[0];
+		
+
+            //Added for JIRA Issue RXMWMP -106 Wellness classes Login Popup - Hitting Enter - 8-31 Release
+            var btnSubmitWellness = $("[id*=wellnessPopUpPanel]").find('[id*=btnLogin]');
+
+            var widgetBtnSubmit = $("[id*=header_signInArea]").find('[id*=btnLogin]');
+
+            var hastxtUsernameFocus = $("[id*=header_signInArea]").find('[id*=txtUsername]').is(':focus');
+            var hastxtPasswordFocus = $("[id*=header_signInArea]").find('[id*=txtPassword]').is(':focus');
+            if (hastxtUsernameFocus || hastxtPasswordFocus) {
+                widgetBtnSubmit.click();
+            }
+            else if (hastxtPasswordFocus && hastxtUsernameFocus) {
+                widgetBtnSubmit.click();
+            }
+            else {
+                //Added for JIRA Issue RXMWMP -106 Wellness classes Login Popup - Hitting Enter 8-31 Release
+                if (btnSubmit === undefined) {
+                    btnSubmitWellness.click();
+                }
+                else {
+                    btnSubmit.click();
+                }
+            }
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+</script>
+
+
+
+<button id="ctl06_ctl00_ctl00_btnsignin3_new" class="btn btn-secondary">Sign in</button>
+<div id="ctl06_ctl00_ctl00_accordion_new" class="sign-in_new sign-in_new3">
+    
+    <h2 id="ctl06_ctl00_ctl00_H1">Sign In</h2>
+    <div>
+        <div class="accordion__item">
+            <div class="accordion__title">
+                <a href="https://member.cdphp.com">Members</a>
+            </div>
+        </div>
+        <div id="ctl06_ctl00_ctl00_Div17" class="accordion__item">
+            <div class="accordion__title">
+                <a href="https://employer.cdphp.com">Employers</a>
+            </div>
+        </div>
+        <div class="accordion__item">
+            <div class="accordion__title">
+                <a href="https://provider.cdphp.com">Providers</a>
+            </div>
+        </div>
+        <div id="ctl06_ctl00_ctl00_Div18" class="accordion__item">
+            <div class="accordion__title">
+                <a href="https://broker.cdphp.com">Brokers</a>
+            </div>
+        </div>
+    </div>
+        
+</div>
+
+
+
+
+
+
+
+
+
+                </div>
+                 
+            </nav>
+        </div>
+    
+        </header>
+    </div>
+</div>
+<script type="text/javascript">
+    //RTC#593635 - added below logic.
+    $(window).resize(function () {
+        $('#SignInLink').click(function () {
+            $("[id*=header_signInArea]").toggleClass("open");
+        });
+    });
+
+</script>
+        
+<div class="row">
+    <div class="col-lg-12">
+        
+
+<div class="content-header">
+    
+        <ol class="breadcrumb">
+            
+        <li><a href="/">
+            
+            CDPHP Home
+    
+            </a></li>
+    
+        <li><a href="/interoperability">
+            
+            Interoperability
+    
+            </a></li>
+    
+        <li class="active">
+            Patient Access API
+    </li>
+    
+        </ol>
+    
+    <div class="row row-float">
+        <div class="col-sm-12 col-md-8 col-lg-7">
+
+
+            <h1>
+                
+            Patient Access API
+    
+            </h1>
+
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-5 col-float">
+            <div class="page-utilities-container">
+                <div class="page-utilities">
+
+                    <div class="widget resize hidden-sm hidden-xs">
+                        <h3>Resize text</h3>
+                        <ul>
+                            <li class="active small" data-size="small"><a href="#" title="Default text size">A</a></li>
+                            <li class="medium" data-size="medium"><a href="#" title="One size larger">A</a></li>
+                            <li class="large" data-size="large"><a href="#" title="Two sizes larger">A</a></li>
+                        </ul>
+                    </div>
+                    <!-- end .widget.resize -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+<div class="row main">
+    <div class="col-lg-2">
+         
+
+
+
+<nav class="sub-nav">
+    <h3><a href="/interoperability">Accessing Health Data</a></h3>
+
+    
+            <ul>
+                
+
+            <li class="expanded active">
+                <a href="/interoperability/patient-access-api">Patient Access API</a>
+
+
+                
+
+
+            </li>
+
+        
+
+            <li class="">
+                <a href="/interoperability/app-developers">App Developers</a>
+
+
+                
+
+
+            </li>
+
+        
+
+            <li class="">
+                <a href="/interoperability/machine-readable-pricing-data-files">Machine Readable Pricing Data Files</a>
+
+
+                
+
+
+            </li>
+
+        
+
+            <li class="">
+                <a href="/interoperability/prior-authorization-metrics">Prior Authorization Metrics</a>
+
+
+                
+
+
+            </li>
+
+        
+            </ul>
+        
+</nav>
+
+    </div>
+    <div class="col-lg-10">
+        
+
+<div class="page-description img-respond">
+    <h2>
+        Access all your health information.<br />Take control of your health care.
+    </h2>
+    <p><p><span class="apihead" style="color:#853D87;">Want to have your health information at your fingertips? Well, now you can.</span></p>
+<p>View details about your health history, such as labs or prescriptions, in one easy-to-access place online. Get a full picture of your health when and where you want it &ndash; all by looking on your phone, computer, or tablet.</p>
+<p>CDPHP<sup>&reg;</sup> has teamed with 1upHealth to help you store, view, print, download, and share health data how you choose. 1upHealth, an industry leader in health care data, allows you to connect your information with a third-party app of your choice. </p><br />
+<p><span class="apihead">When you allow a third-party app to connect to your CDPHP member account, you can:</span> </p>
+<ul>
+    <li>
+    <p>Access all of your clinical and claim information, including labs, in one centralized place online</p>
+    </li>
+    <li>
+    <p>Choose health care that makes sense for you based on your medical history</p>
+    </li>
+    <li>
+    <p>More easily coordinate your benefits between multiple parties</p>
+    </li>
+    <li>
+    <p>Make more informed decisions when choosing a health plan</p>
+    </li>
+    <li>
+    <p>Share data with new health insurers, providers, and more</p>
+    </li>
+</ul>
+<br />
+<p><span class="apihead">How it works</span></p>
+<p><span class="step">STEP 1:</span> Go to the <a rel="noopener noreferrer" href="https://docs.1up.health/help-center/Content/en-US/get-started/cms-patient-access/third-party-apps.html" target="_blank">1upHealth App Gallery</a></p>
+<p><span class="step">STEP 2:</span> Select the third party app of your choice.
+</p>
+<p><em>While CDPHP does not endorse individual apps that will be made available through 1upHealth, we hope you will find the gallery is a convenient way to learn about options to better use your health data. Visit the app gallery from time to time to check for new app options.</em></p>
+<p><span class="step">STEP 3:</span> Follow the registration steps in the app and then connect your CDPHP member account information. </p>
+<p><em><strong>What’s your CDPHP member account?</strong> This is the online account where you access your health care benefits and view your claims.</em></p>
+<p><span class="step">STEP 4:</span> Review and approve the data-sharing privacy statement.</p>
+<p>Once the steps above are completed, CDPHP will share your health care data with the third-party application you have chosen through the 1upHealth platform.</p>
+<br />
+<p><span class="apihead">Accessing and sharing your health data using 1upHealth </span></p>
+<p>The 1upHealth App Gallery will be your home base to access, share, and use your health data. New apps will continue to be added to the 1upHealth gallery, and the choices you have available will expand over time.</p>
+<br />
+<div class="center">
+<p><a rel="noopener noreferrer" href="https://docs.1up.health/help-center/Content/en-US/get-started/cms-patient-access/third-party-apps.html" target="_blank" class="btn btn-primary">1upHealth App Gallery</a></p>
+</div>
+<br />
+<p><em>Note: Your initial consent to an app will last for 90 days before expiring. App consent is set to expire 90 days from the time of your last access. Third party applications are required to provide you with the option to revoke your consent for the application to access your CDPHP health data. CDPHP members are able to connect their information to a third-party app on or after the plan effective date and up to 90 days after medical eligibility ends.</em></p>
+<br />
+<p><span class="apihead">Why share your data?</span></p>
+<p>When you have all of your health data from multiple places (like your health plan and different doctors, for example), it will help you create a complete a full picture of your health. This information can even be combined with data from personal devices like glucose meters, pedometers, or heart rate monitors. Other common uses include: prescription drug management, chronic disease management, nutrition tracking, and care coordination.</p>
+<p>Data sharing empowers you to have greater ownership of and visibility into your health data, and has the potential to improve both your health and the quality of care you receive from the health care system.</p>
+<br />
+<p><span class="apihead">Always use caution when sharing data</span></p>
+<p>CDPHP takes your privacy and the security of your health information seriously. Your data will never be shared without your permission. CDPHP safeguards your data throughout the process of sharing it, including using multi-factor authentication to confirm only you can access and share your data. However, it is important to understand that once your data is shared with a third-party application, CDPHP is no longer responsible for the security of that data. This is why it is important to read the privacy and security policies for any application you choose to share your data with in order to understand how your data is protected and used by the application. It's up to you to choose the apps or other services you want to use.</p>
+<br /></p>
+</div>
+
+    </div>
+</div>
+        
+    </div>
+        <div class="footer">
+            
+
+
+<div class="footer-nav">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <footer>
+                    <div class="row">
+
+                        
+
+                                
+
+
+                                <div class="col-md-3">
+                                    <h2>
+                                        <a href="/about-us/jobs">Join Our Team</a>
+                                    </h2>
+                                    <p>We’re looking for well-qualified, talented individuals who can complement our growing CDPHP family and reflect our core values. Check out our available positions.</p>
+
+
+                                    
+                                            <ul>
+                                                
+
+                                            <li>
+                                                
+                                                <a  href="https://careers.cdphp.com/us/en"> Careers at CDPHP</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=3855e55d-e174-4da5-a122-c47176711350&ccId=19000101_000001&type=MP&lang=en_US"> Careers at ConnectRx Pharmacy</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/providers/programs/pharmacy-residency"> Pharmacy Residency Program</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="https://www.cdphp.com/members/classes-and-events/community-events#cdphp-wellness-consultant"> Become a CDPHP Wellness Consultant</a>
+                                                
+                                            </li>
+
+                                        
+                                            </ul>
+                                        
+
+                                </div>
+
+                            
+
+
+                                <div class="col-md-3">
+                                    <h2>
+                                        <a href="/customer-support">Contact Us</a>
+                                    </h2>
+                                    
+
+
+                                    
+                                            <ul>
+                                                
+
+                                            <li>
+                                                
+                                                <a  href="/customer-support/pay-my-bill"> Bill Payment</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/customer-support/call-cdphp/members"> Call CDPHP</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/customer-support/customer-connect"> Meet with CDPHP</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/about-us/insurance-fraud"> Fraud & Compliance:</a>
+                                                (800) 280-6885
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/search"> Forms & Documents</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/customer-support/faqs"> Frequently Asked Questions</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a class="btn btn-default" href="/customer-support/email-cdphp"> Email CDPHP</a>
+                                                
+                                            </li>
+
+                                        
+                                            </ul>
+                                        
+
+                                </div>
+
+                            
+
+
+                                <div class="col-md-3">
+                                    <h2>
+                                        <a href="/about-us">About Us</a>
+                                    </h2>
+                                    
+
+
+                                    
+                                            <ul>
+                                                
+
+                                            <li>
+                                                
+                                                <a  href="/about-us/cdphp-company-overview"> Company Overview</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/commitment-to-quality"> Commitment to Quality</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/corporate-giving"> Corporate Giving</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/corporate-giving/the-foundation"> The Foundation</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/newsroom"> Newsroom</a>
+                                                
+                                            </li>
+
+                                        
+                                            </ul>
+                                        
+
+                                </div>
+
+                            
+
+
+                                <div class="col-md-3">
+                                    <h2>
+                                        <a href="/members/use-your-benefits/secure-member-site">Follow CDPHP</a>
+                                    </h2>
+                                    
+
+
+                                    
+                                            <ul>
+                                                
+
+                                            <li>
+                                                
+                                                <a  href="https://blog.cdphp.com?intlink=main-home-footertextlink-blog"><img src="https://www.cdphp.com/-/media/corporate/images/icons/rss-icon.png?h=14&amp;iar=0&amp;w=14" class="float-left margin-right-5" alt="Blog Logo" width="14" height="14" /> Blog</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="https://www.facebook.com/CDPHP/"><img src="https://www.cdphp.com/-/media/corporate/images/icons/facebook-icon.png?h=14&amp;iar=0&amp;w=14" class="float-left margin-right-5" alt="Facebook Logo" width="14" height="14" /> Facebook</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="https://www.instagram.com/cdphp/"><img src="https://www.cdphp.com/-/media/corporate/images/icons/instagram-icon.png?h=14&amp;iar=0&amp;w=14" class="float-left margin-right-5" alt="Instagram Logo" width="14" height="14" /> Instagram</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="https://www.linkedin.com/company/cdphp"><img src="https://www.cdphp.com/-/media/corporate/images/icons/in-icon.png?h=14&amp;iar=0&amp;w=14" class="float-left margin-right-5" alt="Linkedin Logo" width="14" height="14" /> LinkedIn</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="/newsroom"><img src="https://www.cdphp.com/-/media/corporate/images/icons/news-icon.png?h=12&amp;iar=0&amp;w=14" class="float-left margin-right-5" alt="Press release icon" width="14" height="12" /> Press Releases</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="https://twitter.com/CDPHP"><img src="https://www.cdphp.com/-/media/corporate/images/icons/x-icon.png?h=14&amp;iar=0&amp;w=14" class="float-left margin-right-5" alt="" width="14" height="14" /> X</a>
+                                                
+                                            </li>
+
+                                        
+
+                                            <li>
+                                                
+                                                <a  href="https://www.youtube.com/user/CDPHPvideo/"><img src="https://www.cdphp.com/-/media/corporate/images/icons/youtube-icon.png?h=14&amp;iar=0&amp;w=14" class="float-left margin-right-5" alt="YouTube Logo" width="14" height="14" /> YouTube</a>
+                                                
+                                            </li>
+
+                                        
+                                            </ul>
+                                        
+
+                                </div>
+
+                            
+
+                            
+
+                        
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+            
+<div class="footer-utility">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="legal">
+                    <ul class="clearfix">
+                        
+                                
+
+                                <li><a href="/legal/non-discrimination">Non-Discrimination</a></li>
+
+                            
+
+                                <li><a href="/legal/privacy-practices">Privacy Practices</a></li>
+
+                            
+
+                                <li><a href="/interoperability">Accessing Health Data</a></li>
+
+                            
+
+                                <li><a href="/legal/terms-of-use">Terms of Use</a></li>
+
+                            
+
+                                <li><a href="/legal/terms-conditions">SMS Terms & Conditions</a></li>
+
+                            
+
+                                <li><a href="/legal/privacy-policy">Privacy Policy</a></li>
+
+                            
+
+                                <li><a href="/legal/rate-request-notice">Rate Request</a></li>
+
+                            
+
+                                <li><a href="/annual-health-equity-analysis">Annual Health Equity Analysis</a></li>
+
+                            
+                            
+                    </ul>
+                    <!--<p>©<span id="greenfooter_0_copyRightYearLbl" class="legal">2015</span> CDPHP. All Rights Reserved.</p>-->
+                    <p><span id="greenfooter_0_copyRightYearLbl" class="legal">
+                        &#169; 2026 CDPHP. All Rights Reserved | Capital District Physicians&#39; Health Plan, Inc. | 6 Wellness Way | Latham, NY 12110
+                       </span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </form>   
+     <link href="/Assets/Corporate/Styles/webFormsDefault.css" rel="stylesheet" />
+     <link href="/Assets/Corporate/Styles/webFormsCustom.css" rel="stylesheet" />
+    <script src="/AssetsBundles/Scripts/Corporate/jquery?v=9ktsOtIo0upvJP7-7FiXuOoOJe58RLFJ__wIRPL2vGo1"></script>
+
+    <script src="/AssetsBundles/Scripts/Corporate?v=HZUOaATZwzr7b-PfM9Ew9vQbEIq1VbDIqDl2u_wtTpM1"></script>
+
+     
+             <script type="text/javascript">
+                 
+             </script>
+         
+     <!--[if lt IE 9]>
+
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    
+</body>
+</html>

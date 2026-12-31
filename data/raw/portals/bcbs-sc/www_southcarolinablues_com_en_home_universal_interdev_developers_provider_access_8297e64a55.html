@@ -1,0 +1,1370 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8"/>
+    <title>Provider Access API | BlueCross BlueShield of South Carolina</title>
+    
+    <meta name="description" content="Access member health data securely with the Provider Access API. Explore FHIR resources, authorization requirements, and production endpoints."/>
+    
+    <meta name="template" content="content-page"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    
+
+    
+    
+<script defer="defer" type="text/javascript" src="https://rum.hlx.page/.rum/@adobe/helix-rum-js@%5E2/dist/rum-standalone.js" data-routing="env=prod,tier=publish,ams=Blue Cross and Blue Shield of South Carolina"></script>
+<link rel="canonical" href="https://www.southcarolinablues.com/en/home/universal/interdev/developers/provider-access-api.html"/>
+
+
+    
+
+
+
+<meta class="swiftype" name="title" data-type="string" content="Provider Access API"/>
+<meta class="swiftype" name="branding" data-type="string" content="sc_blues"/>
+<meta class="swiftype" name="language" data-type="string" content="en"/>
+<meta class="swiftype" name="constituent" data-type="string"/>
+<meta property="public:stylesheet" content="south-carolina-blues"/>
+
+
+
+<link rel="shortcut icon" href="/etc.clientlibs/commercial-web-public/clientlibs/clientlib-favicon/resources/sc/blues/favicon.ico"/>
+<link href="https://myhealthtoolkit.com/secure-client/commercial-web-client-css/latest/south-carolina-blues.css" rel="preload" as="style" data-main-stylesheet/>
+<link href="https://myhealthtoolkit.com/secure-client/commercial-web-client-css/latest/south-carolina-blues.css" rel="stylesheet" type="text/css" data-main-stylesheet/>
+<link href="https://myhealthtoolkit.com/secure-client/commercial-web-client-css/latest/assets/fonts/fontawesome-pro-6.7.2/css/all.css" rel="stylesheet" type="text/css"/>
+
+
+    
+    <link rel="stylesheet" href="/etc.clientlibs/commercial-web-public/clientlibs/clientlib-base.min.55f858e004c40b7f983300d4523ac394.css" type="text/css">
+
+
+    
+    <link rel="stylesheet" href="/etc.clientlibs/commercial-web-public/components/modal/clientlibs.min.d41d8cd98f00b204e9800998ecf8427e.css" type="text/css">
+
+
+    
+    <link rel="stylesheet" href="/etc.clientlibs/commercial-web-public/components/vue-component-container/clientlibs.min.067341a8f316496a7435b56740ad6819.css" type="text/css">
+
+
+
+
+
+    
+    <script src="/etc.clientlibs/commercial-web-public/clientlibs/clientlib-frontend-swapper.min.379a9f404455968236d5a3f73eaef901.js"></script>
+
+
+
+
+
+    
+    <script src="/etc.clientlibs/commercial-web-public/clientlibs/clientlib-disable-granite-csrf.min.36aaa81f568bc07d08c3309ba43fe2d9.js"></script>
+
+
+
+
+    
+    
+    
+
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    <script async src="/etc.clientlibs/core/wcm/components/commons/datalayer/v2/clientlibs/core.wcm.components.commons.datalayer.v2.min.1e0136bad0acfb78be509234578e44f9.js"></script>
+
+
+    
+    <script async src="/etc.clientlibs/core/wcm/components/commons/datalayer/acdl/core.wcm.components.commons.datalayer.acdl.min.bf921af342fd2c40139671dbf0920a1f.js"></script>
+
+
+
+    
+    
+</head>
+    <body class="page basicpage" id="page-ea969306f7" data-cmp-link-accessibility-enabled data-cmp-link-accessibility-text="opens in a new tab" data-cmp-data-layer-enabled data-cmp-data-layer-name="adobeDataLayer">
+        <script>
+          var dataLayerName = 'adobeDataLayer' || 'adobeDataLayer';
+          window[dataLayerName] = window[dataLayerName] || [];
+          window[dataLayerName].push({
+              page: JSON.parse("{\x22page\u002Dea969306f7\x22:{\x22@type\x22:\x22commercial\u002Dweb\u002Dpublic\/components\/page\x22,\x22repo:modifyDate\x22:\x222026\u002D11\u002D06T16:06:13Z\x22,\x22dc:title\x22:\x22Provider Access API\x22,\x22dc:description\x22:\x22Access member health data securely with the Provider Access API. Explore FHIR resources, authorization requirements, and production endpoints.\x22,\x22xdm:template\x22:\x22\/conf\/commercial\u002Dweb\u002Dpublic\/settings\/wcm\/templates\/content\u002Dpage\x22,\x22xdm:language\x22:\x22en\x22,\x22xdm:tags\x22:[],\x22repo:path\x22:\x22\/content\/commercial\u002Dweb\u002Dpublic\/sc\/blues\/en\/home\/universal\/interdev\/developers\/provider\u002Daccess\u002Dapi.html\x22}}"),
+              event:'cmp:show',
+              eventInfo: {
+                  path: 'page.page\u002Dea969306f7'
+              }
+          });
+        </script>
+        
+        
+            
+
+
+
+
+            
+<div class="root container responsivegrid">
+
+    
+    
+    
+    <div id="container-4fa632a3dd" class="cmp-container">
+        
+        <header class="header-wrapper" data-swiftype-index="false">
+    
+
+    <div class="xfpage page basicpage">
+
+
+    
+    <div id="container-8f755710c3" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="header aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--12 aem-GridColumn--offset--default--0">
+
+<a href="#main" class="header__skip-to-content">
+    Skip to Content
+</a>
+
+<input id="mobile-nav-toggle" type="checkbox" class="header__mobile-nav-toggle"/>
+<label for="mobile-nav-toggle" class="header__mobile-nav-toggle-label">
+    <span class="header__mobile-nav-icon-open fa-solid fa-bars" aria-hidden="true"></span>
+    <span class="header__mobile-nav-icon-close fa-solid fa-xmark" aria-hidden="true"></span>
+    <span class="header__mobile-nav-toggle-label__text">Toggle Navigation</span>
+</label>
+
+<div class="header__branding-container">
+    <a href="/en/home.html">
+        <img class="header__logo" src="/content/dam/commercial-web-public/sc/blues/en/logo/light/logo-sc-light.svg" alt="BlueCross BlueShield of South Carolina"/>
+    </a>
+    <nav class="header__quick-links" aria-label="Quick Links">
+        <ul>
+            <li>
+                <a href="/en/home/members/find-care.html" target="_blank" class="header__quick-link">
+                    <span class="header__quick-link-icon fa-solid fa-stethoscope" aria-hidden="true"></span>
+                    Find Care
+                </a>
+            </li>
+
+            <li>
+                <nav data-cmp-is="header-quick-link-popover" class="header__quick-link-popover-container header__quick-link--no-js" tabindex="0">
+                    <span class="header__quick-link header__quick-link--login">
+                        <span class="header__quick-link-icon fa-solid fa-sign-in-alt" aria-hidden="true"></span>
+                        Login <span class="fa-solid fa-caret-down" aria-hidden="true"></span>
+                    </span>
+                    <div class="header__quick-link-popover" role="dialog">
+                        <ul role="menu">
+                            <li role="presentation">
+                                <a href="https://www.myhealthtoolkit.com/web/mobile/#/login" role="menuitem">Member Login</a>
+                            </li>
+                            <li role="presentation">
+                                <a href="https://provider.bcbssc.com/wps/portal/hcp/providers/home/" role="menuitem">Provider Login</a>
+                            </li>
+                            <li role="presentation">
+                                <a href="https://employer.southcarolinablues.com/wps/portal/sce/employers/login/login-aem/" role="menuitem">Employer Login</a>
+                            </li>
+                            <li role="presentation">
+                                <a href="https://enrollment.bcbssc.com/enroll/Enroll.Logon.jsp" role="menuitem">Agent Login</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+<div class="header__navbar-backdrop" data-cmp-is="header-navbar-backdrop"></div>
+
+<nav class="header__navbar header__navbar--disable-transitions" data-cmp-is="header-navbar" aria-label="Site Navigation">
+    <ul class="header__navbar-container" role="presentation" data-cmp-is="header-navbar-container">
+        <li role="presentation" class="header__mobile-login-links" data-cmp-is="header-mobile-login-links">
+            <a href="https://www.myhealthtoolkit.com/web/mobile/#/login" class="header__navbar-link" role="button" aria-haspopup="menu" aria-expanded="false">
+                <span class="fa-solid fa-sign-in-alt" aria-hidden="true"></span><span class="header__navbar-link-text">Login</span>
+                <span class="fa-solid fa-chevron-right" aria-hidden="true"></span>
+            </a>
+            <div class="header__navbar-popover" role="dialog">
+                <div tabindex="-1" data-cmp-dialog-focus></div>
+                <div class="header__navbar-popover-container">
+                    <button data-cmp-is="header-nav-back-button" class="header__navbar-popover-section__mobile-back-button" aria-label="Back">
+                        <span class="fa-solid fa-chevron-left" aria-hidden="true"></span>Back
+                    </button>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--promo">
+                        <h2>Login</h2>
+                    </div>
+                    <div class="header__navbar-popover-section">
+                        <ul role="menu" class="header__navbar-popover-link-list">
+                            <li role="presentation">
+                                <a href="https://www.myhealthtoolkit.com/web/mobile/#/login" role="menuitem">Member Login</a>
+                            </li>
+                            <li role="presentation">
+                                <a href="https://provider.bcbssc.com/wps/portal/hcp/providers/home/" role="menuitem">Provider Login</a>
+                            </li>
+                            <li role="presentation">
+                                <a href="https://employer.southcarolinablues.com/wps/portal/sce/employers/login/login-aem/" role="menuitem">Employer Login</a>
+                            </li>
+                            <li role="presentation">
+                                <a href="https://enrollment.bcbssc.com/enroll/Enroll.Logon.jsp" role="menuitem">Agent Login</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li role="presentation" class="header__mobile-quick-link-item">
+            <a href="/en/home/members/find-care.html" target="_blank" class="header__quick-link">
+                <span class="header__quick-link-icon fa-solid fa-stethoscope" aria-hidden="true"></span>
+                Find Care
+            </a>
+        </li>
+
+        <li role="presentation">
+            <a href="/en/home.html" class="header__navbar-link" role="button">
+                <span class="header__navbar-link-text">Home</span>
+            </a>
+        </li>
+        <li role="presentation">
+            <a href="/en/home/shop-plans.html" class="header__navbar-link" role="button" aria-haspopup="menu" aria-expanded="false">
+                <span class="header__navbar-link-text">Shop Plans</span>
+                <span class="fa-solid fa-caret-down" aria-hidden="true"></span>
+                <span class="fa-solid fa-chevron-right" aria-hidden="true"></span>
+            </a>
+            <div class="header__navbar-popover" role="dialog">
+                <div tabindex="-1" data-cmp-dialog-focus></div>
+                <div class="header__navbar-popover-container">
+                    <button data-cmp-is="header-nav-back-button" class="header__navbar-popover-section__mobile-back-button" aria-label="Back">
+                        <span class="fa-solid fa-chevron-left" aria-hidden="true"></span>Back
+                    </button>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--promo">
+                        <h2>Shop Plans</h2>
+                        <p>We have plan options for you. Learn about our new plans and get coverage today. </p>
+                    </div>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--overview">
+                        <h3>Shop Plans Overview</h3>
+                        <ul class="header__navbar-popover-link-list">
+                            <li>
+                                <a href="/en/home/shop-plans.html">
+                                    Shop Plans Home
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/en/home/shop-plans/individual-family-plans.html">
+                                    Individual &amp; Family Plans
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/shop-plans/medicare-options.html">
+                                    Medicare Options
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/shop-plans/group-health-plans.html">
+                                    Group Health Plans
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/shop-plans/individual-family-plans/add-on-plan-options/international-health-plans.html">
+                                    International Travel Health Insurance
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/shop-plans/find-an-agent.html">
+                                    Find an Agent
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div class="header__navbar-popover-section">
+                        <h3>Quick Links</h3>
+                        <ul class="header__navbar-popover-link-list">
+                            <li data-href="/content/commercial-web-public/sc/blues/en/home/shop-plans/find-an-agent.html" data-target="_blank">
+                                <a href="/en/home/shop-plans/find-an-agent.html" target="_blank">
+                                    Find an Agent
+                                </a>
+                            </li>
+<li data-href="https://enroll.bluecrosssc.com/?_agent_id=bonnie-levkoff&amp;amp;utm_campaign=SCBOEP26&amp;amp;utm_source=SCB%20Shop&amp;amp;utm_medium=Web" data-target="_blank">
+                                <a href="https://enroll.bluecrosssc.com/?_agent_id=bonnie-levkoff&amp;utm_campaign=SCBOEP26&amp;utm_source=SCB%20Shop&amp;utm_medium=Web" target="_blank">
+                                    Get a Quote
+                                </a>
+                            </li>
+<li data-href="https://www.healthybluesc.com/" data-target="_blank">
+                                <a href="https://www.healthybluesc.com/" target="_blank">
+                                    Medicaid
+                                </a>
+                            </li>
+<li data-href="https://www.scblueretailcenters.com/" data-target="_blank">
+                                <a href="https://www.scblueretailcenters.com/" target="_blank">
+                                    Visit a Store
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+<li role="presentation">
+            <a href="/en/home/members.html" class="header__navbar-link" role="button" aria-haspopup="menu" aria-expanded="false">
+                <span class="header__navbar-link-text">For Members</span>
+                <span class="fa-solid fa-caret-down" aria-hidden="true"></span>
+                <span class="fa-solid fa-chevron-right" aria-hidden="true"></span>
+            </a>
+            <div class="header__navbar-popover" role="dialog">
+                <div tabindex="-1" data-cmp-dialog-focus></div>
+                <div class="header__navbar-popover-container">
+                    <button data-cmp-is="header-nav-back-button" class="header__navbar-popover-section__mobile-back-button" aria-label="Back">
+                        <span class="fa-solid fa-chevron-left" aria-hidden="true"></span>Back
+                    </button>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--promo">
+                        <h2>For Members</h2>
+                        <p>Make the most of your BCBS plan—explore all it offers.</p>
+                    </div>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--overview">
+                        <h3>For Members Overview</h3>
+                        <ul class="header__navbar-popover-link-list">
+                            <li>
+                                <a href="/en/home/members.html">
+                                    For Members Home
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/en/home/members/manage-your-plan.html">
+                                    Manage Your Plan
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/members/find-forms-and-documents.html">
+                                    Find Forms and Documents
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/members/prescription-drugs.html">
+                                    Prescription Drugs
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/members/see-plan-perks.html">
+                                    See Plan Perks
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/members/covid-19-updates.html">
+                                    COVID-19 Updates
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/members/find-care.html">
+                                    Find Care
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/members/Get-Started.html">
+                                    Get Started
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div class="header__navbar-popover-section">
+                        <h3>Quick Links</h3>
+                        <ul class="header__navbar-popover-link-list">
+                            <li data-href="/content/commercial-web-public/sc/blues/en/home/members/find-care/find-a-doctor.html" data-target="_self">
+                                <a href="/en/home/members/find-care/find-a-doctor.html" target="_self">
+                                    Find a Doctor
+                                </a>
+                            </li>
+<li data-href="/content/commercial-web-public/sc/blues/en/home/members/find-care/find-a-dentist.html" data-target="_self">
+                                <a href="/en/home/members/find-care/find-a-dentist.html" target="_self">
+                                    Find a Dentist
+                                </a>
+                            </li>
+<li data-href="/content/commercial-web-public/sc/blues/en/home/members/manage-your-plan/my-health-toolkit.html" data-target="_self">
+                                <a href="/en/home/members/manage-your-plan/my-health-toolkit.html" target="_self">
+                                    My Health Toolkit
+                                </a>
+                            </li>
+<li data-href="/content/commercial-web-public/sc/blues/en/home/members/manage-your-plan/pay-your-bill.html" data-target="_self">
+                                <a href="/en/home/members/manage-your-plan/pay-your-bill.html" target="_self">
+                                    Pay Your Bill
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+<li role="presentation">
+            <a href="/en/home/providers.html" class="header__navbar-link" role="button" aria-haspopup="menu" aria-expanded="false">
+                <span class="header__navbar-link-text">For Providers</span>
+                <span class="fa-solid fa-caret-down" aria-hidden="true"></span>
+                <span class="fa-solid fa-chevron-right" aria-hidden="true"></span>
+            </a>
+            <div class="header__navbar-popover" role="dialog">
+                <div tabindex="-1" data-cmp-dialog-focus></div>
+                <div class="header__navbar-popover-container">
+                    <button data-cmp-is="header-nav-back-button" class="header__navbar-popover-section__mobile-back-button" aria-label="Back">
+                        <span class="fa-solid fa-chevron-left" aria-hidden="true"></span>Back
+                    </button>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--promo">
+                        <h2>For Providers</h2>
+                        <p>Access tools, policies and the latest information to help you care for our members. </p>
+                    </div>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--overview">
+                        <h3>For Providers Overview</h3>
+                        <ul class="header__navbar-popover-link-list">
+                            <li>
+                                <a href="/en/home/providers.html">
+                                    For Providers Home
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/en/home/providers/provider-enrollment.html">
+                                    Provider Enrollment
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/providers/policies-and-authorizations.html">
+                                    Policies and Authorizations
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/providers/medicare-advantage.html">
+                                    Medicare Advantage
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/providers/contact-us.html">
+                                    Contact Us
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/providers/news-and-events.html">
+                                    News and Events
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/providers/prescribing-nonspecialty-and-specialty-drugs.html">
+                                    Prescribing Nonspecialty and Specialty Drugs
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/providers/claims-and-payments.html">
+                                    Claims and Payments
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/providers/tools-and-resources.html">
+                                    Tools and Resources
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div class="header__navbar-popover-section">
+                        <h3>Quick Links</h3>
+                        <ul class="header__navbar-popover-link-list">
+                            <li data-href="https://provider.bcbssc.com/wps/portal/hcp/providers/home/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zig40MDAyMQMgvwNXAM9AjNMw9yMvI3cRUPxysINQswMfbxczEwMLDEqjA2dPFK9jEydjAwFA_ihj9BjiAowFx-vEoiMJvfLh-FFgJPh8QMqMgNzQ0wiDTEQAB4oB_/dz/d5/L2dBISEvZ0FBIS9nQSEh/" data-target="_blank">
+                                <a href="https://provider.bcbssc.com/wps/portal/hcp/providers/home/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zig40MDAyMQMgvwNXAM9AjNMw9yMvI3cRUPxysINQswMfbxczEwMLDEqjA2dPFK9jEydjAwFA_ihj9BjiAowFx-vEoiMJvfLh-FFgJPh8QMqMgNzQ0wiDTEQAB4oB_/dz/d5/L2dBISEvZ0FBIS9nQSEh/" target="_blank">
+                                    My Insurance Manager
+                                </a>
+                            </li>
+<li data-href="/content/commercial-web-public/sc/blues/en/home/providers/policies-and-authorizations/medical-policies.html" data-target="_self">
+                                <a href="/en/home/providers/policies-and-authorizations/medical-policies.html" target="_self">
+                                    Medical Policies
+                                </a>
+                            </li>
+<li data-href="/content/commercial-web-public/sc/blues/en/home/providers/news-and-events.html" data-target="_self">
+                                <a href="/en/home/providers/news-and-events.html" target="_self">
+                                    News and Events
+                                </a>
+                            </li>
+<li data-href="/content/commercial-web-public/sc/blues/en/home/providers/policies-and-authorizations/prior-authorization.html" data-target="_self">
+                                <a href="/en/home/providers/policies-and-authorizations/prior-authorization.html" target="_self">
+                                    Prior Authorization
+                                </a>
+                            </li>
+<li data-href="/content/commercial-web-public/sc/blues/en/home/providers/tools-and-resources.html" data-target="_self">
+                                <a href="/en/home/providers/tools-and-resources.html" target="_self">
+                                    Tools and Resources
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+<li role="presentation">
+            <a href="/en/home/employers.html" class="header__navbar-link" role="button" aria-haspopup="menu" aria-expanded="false">
+                <span class="header__navbar-link-text">For Employers</span>
+                <span class="fa-solid fa-caret-down" aria-hidden="true"></span>
+                <span class="fa-solid fa-chevron-right" aria-hidden="true"></span>
+            </a>
+            <div class="header__navbar-popover" role="dialog">
+                <div tabindex="-1" data-cmp-dialog-focus></div>
+                <div class="header__navbar-popover-container">
+                    <button data-cmp-is="header-nav-back-button" class="header__navbar-popover-section__mobile-back-button" aria-label="Back">
+                        <span class="fa-solid fa-chevron-left" aria-hidden="true"></span>Back
+                    </button>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--promo">
+                        <h2>For Employers</h2>
+                        <p>Learn about our coverage options for employers, and access tools and resources for your group.</p>
+                    </div>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--overview">
+                        <h3>For Employers Overview</h3>
+                        <ul class="header__navbar-popover-link-list">
+                            <li>
+                                <a href="/en/home/employers.html">
+                                    For Employers Home
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/en/home/employers/livelifeblue.html">
+                                    LiveLifeBlue
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/employers/current-employers.html">
+                                    Current Employers
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/employers/products-and-services.html">
+                                    Products and Services
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/employers/blue365.html">
+                                    Blue365
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/employers/this-is-how.html">
+                                    This Is How
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div class="header__navbar-popover-section">
+                        <h3>Quick Links</h3>
+                        <ul class="header__navbar-popover-link-list">
+                            <li data-href="https://employer.southcarolinablues.com/wps/portal/sce/employers/login/login-aem/!ut/p/z1/hY_JDoIwEIafxQNXOywiesMNqAZxx15MIQgkQElbfH7rcnSZzGVmvi9_BhEUI9LQW5lTWbKGVmo-E_uyMwDAeHQYzSHY-Iejt8WGZw3Q6R9A1Bm-lAvKJ09kGI1c3Z_Cej3QF2DvrTDEBjYBzDdwsKPVcmZb4PgjFTENZnhnTRSgv4EfIRiRvGLJ6x-3SUwnR4Rn14xnvN9xtS6kbMVYAw0E62SRUs6qsqFJ1WWin7Jag09qwYRE8WcDtXUMZVSfHOH27m9rAhQ!/dz/d5/L2dBISEvZ0FBIS9nQSEh/" data-target="_blank">
+                                <a href="https://employer.southcarolinablues.com/wps/portal/sce/employers/login/login-aem/!ut/p/z1/hY_JDoIwEIafxQNXOywiesMNqAZxx15MIQgkQElbfH7rcnSZzGVmvi9_BhEUI9LQW5lTWbKGVmo-E_uyMwDAeHQYzSHY-Iejt8WGZw3Q6R9A1Bm-lAvKJ09kGI1c3Z_Cej3QF2DvrTDEBjYBzDdwsKPVcmZb4PgjFTENZnhnTRSgv4EfIRiRvGLJ6x-3SUwnR4Rn14xnvN9xtS6kbMVYAw0E62SRUs6qsqFJ1WWin7Jag09qwYRE8WcDtXUMZVSfHOH27m9rAhQ!/dz/d5/L2dBISEvZ0FBIS9nQSEh/" target="_blank">
+                                    Employer Login
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+<li role="presentation">
+            <a href="/en/home/agents.html" class="header__navbar-link" role="button" aria-haspopup="menu" aria-expanded="false">
+                <span class="header__navbar-link-text">For Agents</span>
+                <span class="fa-solid fa-caret-down" aria-hidden="true"></span>
+                <span class="fa-solid fa-chevron-right" aria-hidden="true"></span>
+            </a>
+            <div class="header__navbar-popover" role="dialog">
+                <div tabindex="-1" data-cmp-dialog-focus></div>
+                <div class="header__navbar-popover-container">
+                    <button data-cmp-is="header-nav-back-button" class="header__navbar-popover-section__mobile-back-button" aria-label="Back">
+                        <span class="fa-solid fa-chevron-left" aria-hidden="true"></span>Back
+                    </button>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--promo">
+                        <h2>For Agents</h2>
+                        <p>Learn about our coverage options for employers, and access tools and resources for your group.</p>
+                    </div>
+                    <div class="header__navbar-popover-section header__navbar-popover-section--overview">
+                        <h3>For Agents Overview</h3>
+                        <ul class="header__navbar-popover-link-list">
+                            <li>
+                                <a href="/en/home/agents.html">
+                                    For Agents Home
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/en/home/agents/individuals-and-small-groups.html">
+                                    Agents for Individuals and Small Businesses (2–50 Lives)
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/agents/large-groups.html">
+                                    Agents for Large Groups (51+ Lives)
+                                </a>
+                            </li>
+<li>
+                                <a href="/en/home/agents/chamber-program.html">
+                                    Agents for Chamber Program
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div class="header__navbar-popover-section">
+                        <h3>Quick Links</h3>
+                        <ul class="header__navbar-popover-link-list">
+                            <li data-href="https://acprod6005.workzone.cfapps.us10.hana.ondemand.com/site#workzone-home&amp;/home" data-target="_blank">
+                                <a href="https://acprod6005.workzone.cfapps.us10.hana.ondemand.com/site#workzone-home&/home" target="_blank">
+                                    Agent Login
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        <li class="header__navbar-search-item">
+            <form class="header__search" action="/en/home/search-results.html" method="get">
+                <input data-cmp-is="search-results-current-constituent-value-output" type="hidden" name="constituent" value=""/>
+                <input data-cmp-is="search-query-input" class="header__search-input" name="q" aria-label="Search" placeholder="Search"/>
+                <button class="header__search-submit" type="submit" aria-label="Submit">
+                    <span class="fa-solid fa-magnifying-glass" aria-hidden="true"></span>
+                </button>
+            </form>
+        </li>
+    </ul>
+    <form class="header__mobile-search" action="/en/home/search-results.html" method="get">
+        <input data-cmp-is="search-results-current-constituent-value-output" type="hidden" name="constituent" value=""/>
+        <input data-cmp-is="search-query-input" class="header__mobile-search-input" name="q" aria-label="Search" placeholder="Search"/>
+        <button class="header__mobile-search-submit" type="submit" aria-label="Submit">
+            <span class="fa-solid fa-magnifying-glass" aria-hidden="true"></span>
+        </button>
+    </form>
+</nav>
+
+<div class="modal">
+    <dialog id="site-header-login-dialog" class="cmp-modal-dialog" data-cmp-is="modal-dialog" aria-modal="true">
+        <div tabindex="0" data-focus-trap-edge></div>
+        <header class="modal__header">
+            <h2 class="sr-only">Site Logins</h2>
+            
+                <a href="https://provider.bcbssc.com/wps/portal/hcp/providers/home/">Provider login</a>
+            
+            
+                <a href="https://employer.southcarolinablues.com/wps/portal/sce/employers/login/login-aem/">Employer login</a>
+            
+            
+                <a href="https://enrollment.bcbssc.com/enroll/Enroll.Logon.jsp">Agent login</a>
+            
+            <form method="dialog">
+                <button class="modal__close" aria-label="Close">
+                    <span class="fa-solid fa-times" aria-hidden="true"/>
+                </button>
+            </form>
+        </header>
+        <div class="modal__body">
+            <div id="header-275c630dc2-login-container" class="cmp-vue-component cmp-vue-component--loading" data-vue-cmp-is="commercial-web-my-health-toolkit/components/member-login" data-vue-cmp-props="{&quot;aemSiteIdentifier&quot;:&quot;sc_mg&quot;}"></div>
+        </div>
+        <div tabindex="0" data-focus-trap-edge></div>
+    </dialog>
+</div></div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+</header><main class="container responsivegrid">
+
+    
+    
+    
+    <div id="container-1459944fc7" class="cmp-container">
+        
+        <div class="breadcrumb">
+<nav id="breadcrumb-158be627ed" class="cmp-breadcrumb" aria-label="Breadcrumb" data-cmp-data-layer="{&#34;breadcrumb-158be627ed&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/breadcrumb&#34;}}" role="navigation">
+    <ol class="cmp-breadcrumb__list" itemscope itemtype="http://schema.org/BreadcrumbList">
+        
+        <li class="cmp-breadcrumb__item" data-cmp-data-layer="{&#34;breadcrumb-158be627ed-item-73bfde8ea2&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/breadcrumb/item&#34;,&#34;repo:modifyDate&#34;:&#34;2026-07-10T10:53:16Z&#34;,&#34;dc:title&#34;:&#34;Interoperability&#34;,&#34;xdm:linkURL&#34;:&#34;/en/home/universal/interdev.html&#34;}}" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a class="cmp-breadcrumb__item-link" itemprop="item" data-cmp-clickable href="/en/home/universal/interdev.html">
+                <span itemprop="name">Interoperability</span>
+            </a>
+            <meta itemprop="position" content="1"/>
+        </li>
+    
+        
+        <li class="cmp-breadcrumb__item" data-cmp-data-layer="{&#34;breadcrumb-158be627ed-item-f6ab9b0553&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/breadcrumb/item&#34;,&#34;repo:modifyDate&#34;:&#34;2026-07-10T10:53:16Z&#34;,&#34;dc:title&#34;:&#34;Developers&#34;,&#34;xdm:linkURL&#34;:&#34;/en/home/universal/interdev/developers.html&#34;}}" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a class="cmp-breadcrumb__item-link" itemprop="item" data-cmp-clickable href="/en/home/universal/interdev/developers.html">
+                <span itemprop="name">Developers</span>
+            </a>
+            <meta itemprop="position" content="2"/>
+        </li>
+    
+        
+        <li class="cmp-breadcrumb__item cmp-breadcrumb__item--active" aria-current="page" data-cmp-data-layer="{&#34;breadcrumb-158be627ed-item-ea969306f7&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/breadcrumb/item&#34;,&#34;repo:modifyDate&#34;:&#34;2026-12-18T18:46:40Z&#34;,&#34;dc:title&#34;:&#34;Provider Access API&#34;,&#34;xdm:linkURL&#34;:&#34;/en/home/universal/interdev/developers/provider-access-api.html&#34;}}" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            
+                <span itemprop="name">Provider Access API</span>
+            
+            <meta itemprop="position" content="3"/>
+        </li>
+    </ol>
+</nav>
+
+    
+
+</div>
+<div class="container responsivegrid aem-Grid--gap-medium aem-Grid--page-centered">
+
+    
+    <div id="container-8cc1f26ecf" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="page-title title aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;page-title-2a430e70f9&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/page-title&#34;,&#34;dc:title&#34;:&#34;Provider Access API&#34;}}" id="page-title-2a430e70f9" class="cmp-title">
+    <h1 class="cmp-title__text">Provider Access API</h1>
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;text-2defbc6f20&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-06T16:06:13Z&#34;,&#34;xdm:text&#34;:&#34;&lt;p>The Provider Access API enables access to member health information for treating providers who have an established treatment relationship with a member. The API supports secure exchange of payer-maintained claims, encounter, coverage, clinical, and prior authorization information in accordance with CMS-0057-F requirements..&lt;/p>\r\n&lt;p>The Provider Access API is based on HL7 Fast Healthcare Interoperability Resources (FHIR) standards and utilizes OAuth 2.0 and SMART on FHIR standards for secure authorization and access.&amp;nbsp;&lt;/p>\r\n&#34;}}" id="text-2defbc6f20" class="cmp-text">
+    <p>The Provider Access API enables access to member health information for treating providers who have an established treatment relationship with a member. The API supports secure exchange of payer-maintained claims, encounter, coverage, clinical, and prior authorization information in accordance with CMS-0057-F requirements..</p>
+<p>The Provider Access API is based on HL7 Fast Healthcare Interoperability Resources (FHIR) standards and utilizes OAuth 2.0 and SMART on FHIR standards for secure authorization and access. </p>
+
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;text-7fa7beacda&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-06T16:06:13Z&#34;,&#34;xdm:text&#34;:&#34;&lt;p>On this page:&amp;nbsp;&lt;/p>\r\n&lt;ul>\r\n&lt;li>&lt;a title=\&#34;Implementation Guides Supported\&#34; href=\&#34;#implementation-guides-supported\&#34;>Implementation Guides Supported&lt;/a>&amp;nbsp;&lt;/li>\r\n&lt;li>&lt;a title=\&#34;Provider resources\&#34; href=\&#34;#provider-resources\&#34;>Provider resources&lt;/a>&amp;nbsp;&lt;/li>\r\n&lt;li>&lt;a title=\&#34;Member attribution\&#34; href=\&#34;#member-attribution\&#34;>Member attribution&lt;/a>&amp;nbsp;&lt;/li>\r\n&lt;li>&lt;a title=\&#34;Provider authorization\&#34; href=\&#34;#provider-authorization\&#34;>Provider authorization&lt;/a>&amp;nbsp;&lt;/li>\r\n&lt;li>&lt;a title=\&#34;Production endpoints\&#34; href=\&#34;#production-endpoints\&#34;>Production endpoints&lt;/a>&amp;nbsp;&lt;/li>\r\n&lt;li>&lt;a title=\&#34;Software and Configuration Requirements\&#34; href=\&#34;#software-configuration-requirements\&#34;>Software and Configuration Requirements&amp;nbsp;&lt;/a>&lt;/li>\r\n&lt;li>&lt;a title=\&#34;Supported Operations and Behavior\&#34; href=\&#34;#supported-operations-behavior\&#34;>Supported Operations and Behavior&amp;nbsp;&lt;/a>&lt;/li>\r\n&lt;li>&lt;a title=\&#34;Error handling\&#34; href=\&#34;#error-handling\&#34;>Error Handling&lt;/a>&amp;nbsp;&lt;/li>\r\n&lt;/ul>\r\n&#34;}}" id="text-7fa7beacda" class="cmp-text">
+    <p>On this page: </p>
+<ul>
+<li><a title="Implementation Guides Supported" href="#implementation-guides-supported">Implementation Guides Supported</a> </li>
+<li><a title="Provider resources" href="#provider-resources">Provider resources</a> </li>
+<li><a title="Member attribution" href="#member-attribution">Member attribution</a> </li>
+<li><a title="Provider authorization" href="#provider-authorization">Provider authorization</a> </li>
+<li><a title="Production endpoints" href="#production-endpoints">Production endpoints</a> </li>
+<li><a title="Software and Configuration Requirements" href="#software-configuration-requirements">Software and Configuration Requirements </a></li>
+<li><a title="Supported Operations and Behavior" href="#supported-operations-behavior">Supported Operations and Behavior </a></li>
+<li><a title="Error handling" href="#error-handling">Error Handling</a> </li>
+</ul>
+
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;implementation-guides-supported&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-06T16:06:13Z&#34;,&#34;xdm:text&#34;:&#34;&lt;h2>Implementation Guides Supported&amp;nbsp;&lt;/h2>\r\n&lt;p>The following table shows the current FHIR Implementation Guides supported by our Provider Access API.&amp;nbsp;&lt;/p>\r\n&lt;table cellpadding=\&#34;1\&#34; cellspacing=\&#34;0\&#34; border=\&#34;1\&#34; width=\&#34;300\&#34; height=\&#34;50\&#34;>\r\n&lt;tbody>&lt;tr>&lt;th scope=\&#34;col\&#34;>Implementation Guide&lt;/th>\r\n&lt;th scope=\&#34;col\&#34;>Version&lt;/th>\r\n&lt;/tr>&lt;tr>&lt;td>US Core&lt;/td>\r\n&lt;td>6.1.0&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>CARIN Blue Button&lt;/td>\r\n&lt;td>2.0.1&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>HL7 Da Vinci PDex&lt;/td>\r\n&lt;td>2.1.0&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>HL7 Da Vinci Member Attribution&lt;/td>\r\n&lt;td>1.0.0&lt;/td>\r\n&lt;/tr>&lt;/tbody>&lt;/table>\r\n&#34;}}" id="implementation-guides-supported" class="cmp-text">
+    <h2>Implementation Guides Supported </h2>
+<p>The following table shows the current FHIR Implementation Guides supported by our Provider Access API. </p>
+<table cellpadding="1" cellspacing="0" border="1" width="300" height="50">
+<tbody><tr><th scope="col">Implementation Guide</th>
+<th scope="col">Version</th>
+</tr><tr><td>US Core</td>
+<td>6.1.0</td>
+</tr><tr><td>CARIN Blue Button</td>
+<td>2.0.1</td>
+</tr><tr><td>HL7 Da Vinci PDex</td>
+<td>2.1.0</td>
+</tr><tr><td>HL7 Da Vinci Member Attribution</td>
+<td>1.0.0</td>
+</tr></tbody></table>
+
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;provider-resources&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-06T16:06:13Z&#34;,&#34;xdm:text&#34;:&#34;&lt;h2>Provider resources&lt;/h2>\r\n&lt;p>The Provider Access API supports search using certain data elements. See the table below for a detailed list of supported search parameters and links to implementation guides. We only support the resources mentioned here; wildcards are unsupported. This API provides access to the same member health data available through the Patient Access API, except where disclosure is limited by CMS-0057-F requirements.&amp;nbsp;&lt;/p>\r\n&lt;table cellpadding=\&#34;1\&#34; cellspacing=\&#34;0\&#34; border=\&#34;1\&#34; width=\&#34;450\&#34; height=\&#34;50\&#34;>\r\n&lt;tbody>&lt;tr>&lt;th scope=\&#34;col\&#34; width=\&#34;125\&#34;>Provider Resource&lt;/th>\r\n&lt;th scope=\&#34;col\&#34;>Search Parameter(s) Supported&lt;/th>\r\n&lt;th scope=\&#34;col\&#34;>Link to Implementation Guide&lt;/th>\r\n&lt;/tr>&lt;tr>&lt;td>Patient&lt;/td>\r\n&lt;td>_id, _lastUpdated, birthdate, family, gender, given, identifier, name&amp;nbsp;&lt;/td>\r\n&lt;td>HL7 US Core IG&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Coverage&lt;/td>\r\n&lt;td>_id, _lastUpdated, identifier, payor, subscriber, beneficiary, patient, class-type, class-value&lt;/td>\r\n&lt;td>CARIN Blue Button&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>ExplanationofBenefit&lt;/td>\r\n&lt;td>_id, _lastUpdated, identifier, patient, service_date, service-start-date, billable-period-start&amp;nbsp;&lt;/td>\r\n&lt;td>CARIN Blue Button&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Organization&lt;/td>\r\n&lt;td>_id, _lastUpdated, identifier, name, address&lt;/td>\r\n&lt;td>CARIN Blue Button&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Practitioner&lt;/td>\r\n&lt;td>_id, _lastUpdated, name, identifier&lt;/td>\r\n&lt;td>HL7 US Core IG&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Observation&lt;/td>\r\n&lt;td>_id, _lastUpdated, status, category, code, date, patient&lt;/td>\r\n&lt;td>US Core, PDex&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Procedure&lt;/td>\r\n&lt;td>_id, _lastUpdated, status, patient, date, code&lt;/td>\r\n&lt;td>US Core, PDex&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>AllergyIntolerance&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, clinical-status&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>CarePlan&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, category, date, status&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>CareTeam&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, status, role&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Condition&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, category, clinical-status, encounter, code, onset-date, asserted-date, recorded-date, abatement-date&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Device&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, type, status&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>DiagnosticReport&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, category, code, date, status&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Encounter&lt;/td>\r\n&lt;td>_id, _lastUpdated, identifier, patient, date, class, type, location, status, discharge-disposition&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Goal&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, lifecycle-status, target-date, description&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Medication&lt;/td>\r\n&lt;td>_id, _lastUpdated&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>MedicationRequest&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, intent, status, encounter, authoredon&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>MedicationDispense&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, status, type&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Immunization&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, date, status&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Location&lt;/td>\r\n&lt;td>_id, _lastUpdated, name, address, address-city, address-state, address-postalcode&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Provenance&lt;/td>\r\n&lt;td>_id, _lastUpdated, target&lt;/td>\r\n&lt;td>PDex&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>RelatedPerson&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, name&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>QuestionnaireResponse&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, status, authored, questionnaire&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>ServiceRequest&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, category, code, authored, status&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>Specimen&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;tr>&lt;td>DocumentReference&lt;/td>\r\n&lt;td>_id, _lastUpdated, patient, category, date, type, status, period&lt;/td>\r\n&lt;td>US Core&lt;/td>\r\n&lt;/tr>&lt;/tbody>&lt;/table>\r\n&#34;}}" id="provider-resources" class="cmp-text">
+    <h2>Provider resources</h2>
+<p>The Provider Access API supports search using certain data elements. See the table below for a detailed list of supported search parameters and links to implementation guides. We only support the resources mentioned here; wildcards are unsupported. This API provides access to the same member health data available through the Patient Access API, except where disclosure is limited by CMS-0057-F requirements. </p>
+<table cellpadding="1" cellspacing="0" border="1" width="450" height="50">
+<tbody><tr><th scope="col" width="125">Provider Resource</th>
+<th scope="col">Search Parameter(s) Supported</th>
+<th scope="col">Link to Implementation Guide</th>
+</tr><tr><td>Patient</td>
+<td>_id, _lastUpdated, birthdate, family, gender, given, identifier, name </td>
+<td>HL7 US Core IG</td>
+</tr><tr><td>Coverage</td>
+<td>_id, _lastUpdated, identifier, payor, subscriber, beneficiary, patient, class-type, class-value</td>
+<td>CARIN Blue Button</td>
+</tr><tr><td>ExplanationofBenefit</td>
+<td>_id, _lastUpdated, identifier, patient, service_date, service-start-date, billable-period-start </td>
+<td>CARIN Blue Button</td>
+</tr><tr><td>Organization</td>
+<td>_id, _lastUpdated, identifier, name, address</td>
+<td>CARIN Blue Button</td>
+</tr><tr><td>Practitioner</td>
+<td>_id, _lastUpdated, name, identifier</td>
+<td>HL7 US Core IG</td>
+</tr><tr><td>Observation</td>
+<td>_id, _lastUpdated, status, category, code, date, patient</td>
+<td>US Core, PDex</td>
+</tr><tr><td>Procedure</td>
+<td>_id, _lastUpdated, status, patient, date, code</td>
+<td>US Core, PDex</td>
+</tr><tr><td>AllergyIntolerance</td>
+<td>_id, _lastUpdated, patient, clinical-status</td>
+<td>US Core</td>
+</tr><tr><td>CarePlan</td>
+<td>_id, _lastUpdated, patient, category, date, status</td>
+<td>US Core</td>
+</tr><tr><td>CareTeam</td>
+<td>_id, _lastUpdated, patient, status, role</td>
+<td>US Core</td>
+</tr><tr><td>Condition</td>
+<td>_id, _lastUpdated, patient, category, clinical-status, encounter, code, onset-date, asserted-date, recorded-date, abatement-date</td>
+<td>US Core</td>
+</tr><tr><td>Device</td>
+<td>_id, _lastUpdated, patient, type, status</td>
+<td>US Core</td>
+</tr><tr><td>DiagnosticReport</td>
+<td>_id, _lastUpdated, patient, category, code, date, status</td>
+<td>US Core</td>
+</tr><tr><td>Encounter</td>
+<td>_id, _lastUpdated, identifier, patient, date, class, type, location, status, discharge-disposition</td>
+<td>US Core</td>
+</tr><tr><td>Goal</td>
+<td>_id, _lastUpdated, patient, lifecycle-status, target-date, description</td>
+<td>US Core</td>
+</tr><tr><td>Medication</td>
+<td>_id, _lastUpdated</td>
+<td>US Core</td>
+</tr><tr><td>MedicationRequest</td>
+<td>_id, _lastUpdated, patient, intent, status, encounter, authoredon</td>
+<td>US Core</td>
+</tr><tr><td>MedicationDispense</td>
+<td>_id, _lastUpdated, patient, status, type</td>
+<td>US Core</td>
+</tr><tr><td>Immunization</td>
+<td>_id, _lastUpdated, patient, date, status</td>
+<td>US Core</td>
+</tr><tr><td>Location</td>
+<td>_id, _lastUpdated, name, address, address-city, address-state, address-postalcode</td>
+<td>US Core</td>
+</tr><tr><td>Provenance</td>
+<td>_id, _lastUpdated, target</td>
+<td>PDex</td>
+</tr><tr><td>RelatedPerson</td>
+<td>_id, _lastUpdated, patient, name</td>
+<td>US Core</td>
+</tr><tr><td>QuestionnaireResponse</td>
+<td>_id, _lastUpdated, patient, status, authored, questionnaire</td>
+<td>US Core</td>
+</tr><tr><td>ServiceRequest</td>
+<td>_id, _lastUpdated, patient, category, code, authored, status</td>
+<td>US Core</td>
+</tr><tr><td>Specimen</td>
+<td>_id, _lastUpdated, patient</td>
+<td>US Core</td>
+</tr><tr><td>DocumentReference</td>
+<td>_id, _lastUpdated, patient, category, date, type, status, period</td>
+<td>US Core</td>
+</tr></tbody></table>
+
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;member-attribution&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-06T16:06:13Z&#34;,&#34;xdm:text&#34;:&#34;&lt;h2>Member attribution &lt;/h2>\r\n&lt;p>Access to member information is restricted to providers with an established treatment relationship. &lt;/p>\r\n&lt;p>BlueCross BlueShield of South Carolina utilizes a member attribution process to determine provider eligibility for access to member health information. Provider organizations may only access information for members who have been attributed through approved attribution processes. &lt;/p>\r\n&lt;p>Members may opt out of Provider Access API data sharing. If a member has elected to opt out, information will not be returned through the Provider Access API regardless of attribution status. &lt;/p>\r\n&lt;p>The attribution process conforms to CMS-0057-F requirements and supported Member Attribution implementation guides. Internal attribution decisions and member privacy preferences are evaluated prior to data disclosure. &lt;/p>\r\n&#34;}}" id="member-attribution" class="cmp-text">
+    <h2>Member attribution </h2>
+<p>Access to member information is restricted to providers with an established treatment relationship. </p>
+<p>BlueCross BlueShield of South Carolina utilizes a member attribution process to determine provider eligibility for access to member health information. Provider organizations may only access information for members who have been attributed through approved attribution processes. </p>
+<p>Members may opt out of Provider Access API data sharing. If a member has elected to opt out, information will not be returned through the Provider Access API regardless of attribution status. </p>
+<p>The attribution process conforms to CMS-0057-F requirements and supported Member Attribution implementation guides. Internal attribution decisions and member privacy preferences are evaluated prior to data disclosure. </p>
+
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;provider-authorization&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-06T16:06:13Z&#34;,&#34;xdm:text&#34;:&#34;&lt;h2>Provider authorization&amp;nbsp;&lt;/h2>\r\n&lt;p>The Provider Access API supports OAuth 2.0 and SMART on FHIR backend authorization flows.&amp;nbsp;&lt;/p>\r\n&lt;p>Access to these endpoints requires onboarding with BlueCross BlueShield of South Carolina and obtaining the X-IBM-Client-id required for API access.&amp;nbsp;&lt;/p>\r\n&lt;p>Applications must be registered before production access is granted. Upon successful onboarding, developers will receive configuration information and client credentials required for authorization.&amp;nbsp;&lt;/p>\r\n&lt;p>Provider Access API authorization supports:&amp;nbsp;&lt;/p>\r\n&lt;ul>\r\n&lt;li>OAuth 2.0&amp;nbsp;&lt;/li>\r\n&lt;li>SMART on FHIR Backend Services&amp;nbsp;&lt;/li>\r\n&lt;li>TLS 1.2 or higher&amp;nbsp;&lt;/li>\r\n&lt;li>Client Credentials Grant&amp;nbsp;&lt;/li>\r\n&lt;/ul>\r\n&lt;p>Unlike the Patient Access API, member-directed authorization is not used. Authorization is based on provider identity, application registration, and attribution eligibility. This API is intended for provider-to-payer information exchange and does not require member authentication during transaction processing.&amp;nbsp;&lt;/p>\r\n&#34;}}" id="provider-authorization" class="cmp-text">
+    <h2>Provider authorization </h2>
+<p>The Provider Access API supports OAuth 2.0 and SMART on FHIR backend authorization flows. </p>
+<p>Access to these endpoints requires onboarding with BlueCross BlueShield of South Carolina and obtaining the X-IBM-Client-id required for API access. </p>
+<p>Applications must be registered before production access is granted. Upon successful onboarding, developers will receive configuration information and client credentials required for authorization. </p>
+<p>Provider Access API authorization supports: </p>
+<ul>
+<li>OAuth 2.0 </li>
+<li>SMART on FHIR Backend Services </li>
+<li>TLS 1.2 or higher </li>
+<li>Client Credentials Grant </li>
+</ul>
+<p>Unlike the Patient Access API, member-directed authorization is not used. Authorization is based on provider identity, application registration, and attribution eligibility. This API is intended for provider-to-payer information exchange and does not require member authentication during transaction processing. </p>
+
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;production-endpoints&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-06T16:06:13Z&#34;,&#34;xdm:text&#34;:&#34;&lt;h2>Production endpoints&lt;/h2>\r\n&lt;p>Access to these endpoints requires onboarding with BCBSSC and obtaining the X-IBM-Client-id which is required to pass in headers.&amp;nbsp;&lt;/p>\r\n&lt;p>&lt;b>SMART Configuration&amp;nbsp;&lt;/b>&lt;/p>\r\n&lt;p>https://api.bcbssc.com/interoperability/provider-access/.well-known/smart-configuration&amp;nbsp;&lt;/p>\r\n&lt;p>&lt;b>Capability Statement&amp;nbsp;&lt;/b>&lt;/p>\r\n&lt;p>https://api.bcbssc.com/interoperability/provider-access/metadata&amp;nbsp;&lt;/p>\r\n&lt;p>&lt;b>Provider Access API&amp;nbsp;&lt;/b>&lt;/p>\r\n&lt;p>https://api.bcbssc.com/interoperability/provider-access&amp;nbsp;&lt;/p>\r\n&#34;}}" id="production-endpoints" class="cmp-text">
+    <h2>Production endpoints</h2>
+<p>Access to these endpoints requires onboarding with BCBSSC and obtaining the X-IBM-Client-id which is required to pass in headers. </p>
+<p><b>SMART Configuration </b></p>
+<p>https://api.bcbssc.com/interoperability/provider-access/.well-known/smart-configuration </p>
+<p><b>Capability Statement </b></p>
+<p>https://api.bcbssc.com/interoperability/provider-access/metadata </p>
+<p><b>Provider Access API </b></p>
+<p>https://api.bcbssc.com/interoperability/provider-access </p>
+
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;software-configuration-requirements&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-06T16:06:13Z&#34;,&#34;xdm:text&#34;:&#34;&lt;h2>Software and Configuration Requirements&amp;nbsp;&lt;/h2>\r\n&lt;p>Applications integrating with these APIs must:&amp;nbsp;&lt;/p>\r\n&lt;ul>\r\n&lt;li>Support HL7 FHIR Release 4 (R4)&amp;nbsp;&lt;/li>\r\n&lt;li>Support OAuth 2.0 and SMART on FHIR Backend Services Authorization&amp;nbsp;&lt;/li>\r\n&lt;li>Use HTTPS (TLS 1.2 or higher)&amp;nbsp;&lt;/li>\r\n&lt;li>Send required HTTP headers:&amp;nbsp;&amp;nbsp;&lt;ul>\r\n&lt;li>Authorization: Bearer &amp;lt;access_token&amp;gt;&amp;nbsp;&lt;/li>\r\n&lt;li>X-IBM-Client-id:&amp;nbsp;&amp;nbsp;&lt;/li>\r\n&lt;li>Accept: application/fhir+json&amp;nbsp;&lt;/li>\r\n&lt;/ul>\r\n&lt;/li>\r\n&lt;li>Support secure storage and handling of access tokens&amp;nbsp;&lt;/li>\r\n&lt;/ul>\r\n&#34;}}" id="software-configuration-requirements" class="cmp-text">
+    <h2>Software and Configuration Requirements </h2>
+<p>Applications integrating with these APIs must: </p>
+<ul>
+<li>Support HL7 FHIR Release 4 (R4) </li>
+<li>Support OAuth 2.0 and SMART on FHIR Backend Services Authorization </li>
+<li>Use HTTPS (TLS 1.2 or higher) </li>
+<li>Send required HTTP headers:  <ul>
+<li>Authorization: Bearer &lt;access_token&gt; </li>
+<li>X-IBM-Client-id:  </li>
+<li>Accept: application/fhir+json </li>
+</ul>
+</li>
+<li>Support secure storage and handling of access tokens </li>
+</ul>
+
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;supported-operations-behavior&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-06T16:06:13Z&#34;,&#34;xdm:text&#34;:&#34;&lt;h2>Supported Operations and Behavior&amp;nbsp;&lt;/h2>\r\n&lt;ul>\r\n&lt;li>Standard FHIR RESTful operations are supported where applicable&amp;nbsp;&lt;/li>\r\n&lt;li>Pagination is supported through FHIR Bundle links&amp;nbsp;&lt;/li>\r\n&lt;li>Search functionality is limited to the parameters listed above&amp;nbsp;&lt;/li>\r\n&lt;li>Access is restricted to attributed members&amp;nbsp;&lt;/li>\r\n&lt;li>Member opt-out preferences are enforced for all data requests&amp;nbsp;&lt;/li>\r\n&lt;li>Prior authorization information includes active prior authorizations and prior authorizations with status changes during the previous year&amp;nbsp;&lt;/li>\r\n&lt;li>Structured prior authorization documentation may be returned when available and authorized&amp;nbsp;&lt;/li>\r\n&lt;/ul>\r\n&#34;}}" id="supported-operations-behavior" class="cmp-text">
+    <h2>Supported Operations and Behavior </h2>
+<ul>
+<li>Standard FHIR RESTful operations are supported where applicable </li>
+<li>Pagination is supported through FHIR Bundle links </li>
+<li>Search functionality is limited to the parameters listed above </li>
+<li>Access is restricted to attributed members </li>
+<li>Member opt-out preferences are enforced for all data requests </li>
+<li>Prior authorization information includes active prior authorizations and prior authorizations with status changes during the previous year </li>
+<li>Structured prior authorization documentation may be returned when available and authorized </li>
+</ul>
+
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;error-handling&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-06T16:06:13Z&#34;,&#34;xdm:text&#34;:&#34;&lt;h2>Error Handling&lt;/h2>\r\n&lt;p>HTTP status codes indicate success or failure.&amp;nbsp;&lt;/p>\r\n&lt;p>Error details are returned using FHIR OperationOutcome resources.&amp;nbsp;&amp;nbsp;&lt;/p>\r\n&lt;p>Additional Provider Access API-specific OperationOutcome responses may occur when:&amp;nbsp;&lt;/p>\r\n&lt;ul>\r\n&lt;li>A provider is not attributed to the requested member.&amp;nbsp;&lt;/li>\r\n&lt;li>A member has opted out of Provider Access API data sharing.&amp;nbsp;&lt;/li>\r\n&lt;li>The requesting organization is not authorized for the requested member.&amp;nbsp;&lt;/li>\r\n&lt;li>Required authorization information is missing or invalid.&amp;nbsp;&lt;/li>\r\n&lt;/ul>\r\n&lt;p>This API returns FHIR OperationOutcome resources for all error conditions.&amp;nbsp;&lt;/p>\r\n&#34;}}" id="error-handling" class="cmp-text">
+    <h2>Error Handling</h2>
+<p>HTTP status codes indicate success or failure. </p>
+<p>Error details are returned using FHIR OperationOutcome resources.  </p>
+<p>Additional Provider Access API-specific OperationOutcome responses may occur when: </p>
+<ul>
+<li>A provider is not attributed to the requested member. </li>
+<li>A member has opted out of Provider Access API data sharing. </li>
+<li>The requesting organization is not authorized for the requested member. </li>
+<li>Required authorization information is missing or invalid. </li>
+</ul>
+<p>This API returns FHIR OperationOutcome resources for all error conditions. </p>
+
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+        
+    </div>
+
+</main>
+<footer class="footer-wrapper" data-swiftype-index="false">
+    
+
+    <div class="xfpage page basicpage">
+
+
+    
+    <div id="site-footer" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-Grid--gap-medium aem-Grid--page-centered aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-b2d5d62c2d" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--tablet--12 aem-Grid--default--12 aem-Grid--phone--12 ">
+    
+    <div class="container responsivegrid aem-Grid--gap-medium aem-Grid--page-centered aem-GridColumn--offset--tablet--0 aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn--tablet--none aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--offset--phone--0 aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-7b325ae80a" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--tablet--6 aem-Grid--default--3 aem-Grid--phone--12 ">
+    
+    <div class="title title--h4 aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--default--3">
+<div data-cmp-data-layer="{&#34;title-545a17c9dc&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/title&#34;,&#34;repo:modifyDate&#34;:&#34;2025-08-04T22:28:22Z&#34;,&#34;dc:title&#34;:&#34;Quick Links&#34;}}" id="title-545a17c9dc" class="cmp-title">
+    <h2 class="cmp-title__text">Quick Links</h2>
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--default--3">
+<div data-cmp-data-layer="{&#34;text-a3d6b5793a&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-11-16T14:21:52Z&#34;,&#34;xdm:text&#34;:&#34;&lt;p>&lt;b>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/shop-plans.html\&#34; target=\&#34;_self\&#34;>Shop Plans&lt;/a>&lt;/b>&lt;/p>\r\n&lt;p>&lt;b>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/members.html\&#34; target=\&#34;_self\&#34;>Members&lt;/a>&lt;/b>&lt;/p>\r\n&lt;p>&lt;b>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/providers.html\&#34; target=\&#34;_self\&#34;>Providers&lt;/a>&lt;/b>&lt;/p>\r\n&lt;p>&lt;b>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/employers.html\&#34; target=\&#34;_self\&#34;>Employers&lt;/a>&lt;/b>&lt;/p>\r\n&lt;p>&lt;b>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/agents.html\&#34; target=\&#34;_self\&#34;>Agents&lt;/a>&lt;/b>&lt;/p>\r\n&lt;p>&lt;b>&lt;a href=\&#34;https://statesc.southcarolinablues.com/en/home.html\&#34; target=\&#34;_blank\&#34;>State Health Plan&lt;/a>&lt;/b>&lt;/p>\r\n&lt;p>&amp;nbsp;&lt;/p>\r\n&#34;}}" id="text-a3d6b5793a" class="cmp-text">
+    <p><b><a href="/en/home/shop-plans.html" target="_self">Shop Plans</a></b></p>
+<p><b><a href="/en/home/members.html" target="_self">Members</a></b></p>
+<p><b><a href="/en/home/providers.html" target="_self">Providers</a></b></p>
+<p><b><a href="/en/home/employers.html" target="_self">Employers</a></b></p>
+<p><b><a href="/en/home/agents.html" target="_self">Agents</a></b></p>
+<p><b><a href="https://statesc.southcarolinablues.com/en/home.html" target="_blank">State Health Plan</a></b></p>
+<p> </p>
+
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-Grid--gap-medium aem-Grid--page-centered aem-GridColumn--offset--tablet--0 aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn--tablet--none aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--offset--phone--0 aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-1870d248ae" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--tablet--6 aem-Grid--default--3 aem-Grid--phone--12 ">
+    
+    <div class="title title--h4 aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--default--3">
+<div data-cmp-data-layer="{&#34;title-6a9346f21d&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/title&#34;,&#34;repo:modifyDate&#34;:&#34;2025-08-04T22:49:18Z&#34;,&#34;dc:title&#34;:&#34;About Us&#34;}}" id="title-6a9346f21d" class="cmp-title">
+    <h2 class="cmp-title__text">About Us</h2>
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--default--3">
+<div data-cmp-data-layer="{&#34;text-dae97c87be&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-07-01T17:16:30Z&#34;,&#34;xdm:text&#34;:&#34;&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/about-us.html\&#34;>About Us&lt;/a>&lt;/p>\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/about-us/careers.html\&#34;>Careers&lt;/a>&lt;/p>\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/about-us/media-center.html\&#34;>Media Center&lt;/a>&lt;/p>\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/blog.html\&#34; title=\&#34;Blog page link\&#34;>Blog&lt;/a>&lt;/p>\n&lt;p>&amp;nbsp;&lt;/p>\n&#34;}}" id="text-dae97c87be" class="cmp-text">
+    <p><a href="/en/home/about-us.html">About Us</a></p>
+<p><a href="/en/home/about-us/careers.html">Careers</a></p>
+<p><a href="/en/home/about-us/media-center.html">Media Center</a></p>
+<p><a href="/en/home/blog.html" title="Blog page link">Blog</a></p>
+<p> </p>
+
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-Grid--gap-medium aem-Grid--page-centered aem-GridColumn--offset--tablet--0 aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn--tablet--none aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--offset--phone--0 aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-3e20190a76" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--tablet--6 aem-Grid--default--3 aem-Grid--phone--12 ">
+    
+    <div class="title title--h4 aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--default--3">
+<div data-cmp-data-layer="{&#34;title-2e1b861d3d&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/title&#34;,&#34;repo:modifyDate&#34;:&#34;2025-08-04T22:49:40Z&#34;,&#34;dc:title&#34;:&#34;Rights and Privacy&#34;}}" id="title-2e1b861d3d" class="cmp-title">
+    <h2 class="cmp-title__text">Rights and Privacy</h2>
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--default--3">
+<div data-cmp-data-layer="{&#34;text-19056cc5c5&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-09-15T20:42:24Z&#34;,&#34;xdm:text&#34;:&#34;&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/about-us/privacy-and-legal.html\&#34;>Privacy &amp;amp; Legal&lt;/a>&lt;/p>\r\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/universal/interdev.html\&#34;>Interoperability&lt;/a>&lt;/p>\r\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/about-us/customer-justification-notices.html\&#34;>Rate Justification&lt;/a>&lt;/p>\r\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/about-us/urac-accreditation.html\&#34;>URAC Accreditation&lt;/a>&lt;/p>\r\n&lt;p>&lt;a href=\&#34;https://bcbs.widen.net/s/nb9q5ph2hj/non-discrimination-statement-and-taglines\&#34; target=\&#34;_blank\&#34;>Non-Discrimination Statement &amp;amp; Foreign Language Access&lt;/a>&lt;/p>\r\n&lt;p>&amp;nbsp;&lt;/p>\r\n&#34;}}" id="text-19056cc5c5" class="cmp-text">
+    <p><a href="/en/home/about-us/privacy-and-legal.html">Privacy &amp; Legal</a></p>
+<p><a href="/en/home/universal/interdev.html">Interoperability</a></p>
+<p><a href="/en/home/about-us/customer-justification-notices.html">Rate Justification</a></p>
+<p><a href="/en/home/about-us/urac-accreditation.html">URAC Accreditation</a></p>
+<p><a href="https://bcbs.widen.net/s/nb9q5ph2hj/non-discrimination-statement-and-taglines" target="_blank">Non-Discrimination Statement &amp; Foreign Language Access</a></p>
+<p> </p>
+
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-Grid--gap-medium aem-Grid--page-centered aem-GridColumn--offset--tablet--0 aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--12 aem-GridColumn--tablet--none aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--offset--phone--0 aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-28604bb5d0" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--tablet--6 aem-Grid--default--3 aem-Grid--phone--12 ">
+    
+    <div class="title title--h4 aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--default--3">
+<div data-cmp-data-layer="{&#34;title-42a9a595eb&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/title&#34;,&#34;repo:modifyDate&#34;:&#34;2025-08-04T22:50:04Z&#34;,&#34;dc:title&#34;:&#34;Assistance&#34;}}" id="title-42a9a595eb" class="cmp-title">
+    <h2 class="cmp-title__text">Assistance</h2>
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn--phone--12 aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--default--3">
+<div data-cmp-data-layer="{&#34;text-ce1f3244fc&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-06-05T16:08:12Z&#34;,&#34;xdm:text&#34;:&#34;&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/assistance/contact-us.html\&#34;>Contact Us&lt;/a>&lt;/p>\r\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/shop-plans/find-an-agent.html\&#34;>Find an Agent&lt;/a>&lt;/p>\r\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/assistance/technical-support.html\&#34;>Technical Support&lt;/a>&lt;/p>\r\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/assistance/become-a-supplier.html\&#34;>Become a Supplier&lt;/a>&lt;/p>\r\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/assistance/accessibility.html\&#34;>Accessibility&lt;/a>&lt;/p>\r\n&lt;p>&lt;a href=\&#34;/content/commercial-web-public/sc/blues/en/home/assistance/report-fraud.html\&#34;>Report Fraud&lt;/a>&lt;/p>\r\n&lt;p>&lt;a href=\&#34;https://bcbs.widen.net/content/vqlrwatrzl/original/COCO_214626_21_Your-Rights-and-Protections-Against-Surprise-Medical-Bills.pdf?u=twjobu&amp;amp;download=true\&#34;>Surprise Billing Protection&lt;/a>&lt;/p>\r\n&lt;p>&amp;nbsp;&lt;/p>\r\n&#34;}}" id="text-ce1f3244fc" class="cmp-text">
+    <p><a href="/en/home/assistance/contact-us.html">Contact Us</a></p>
+<p><a href="/en/home/shop-plans/find-an-agent.html">Find an Agent</a></p>
+<p><a href="/en/home/assistance/technical-support.html">Technical Support</a></p>
+<p><a href="/en/home/assistance/become-a-supplier.html">Become a Supplier</a></p>
+<p><a href="/en/home/assistance/accessibility.html">Accessibility</a></p>
+<p><a href="/en/home/assistance/report-fraud.html">Report Fraud</a></p>
+<p><a href="https://bcbs.widen.net/content/vqlrwatrzl/original/COCO_214626_21_Your-Rights-and-Protections-Against-Surprise-Medical-Bills.pdf?u=twjobu&amp;download=true">Surprise Billing Protection</a></p>
+<p> </p>
+
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="spacer spacer--height-3 aem-GridColumn aem-GridColumn--default--12"><div class="spacer__block"></div></div>
+<div class="container responsivegrid aem-Grid--gap-medium aem-Grid--page-centered aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--6 aem-GridColumn--offset--default--3">
+
+    
+    <div id="container-b1263a1fa5" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--6 aem-Grid--tablet--6 aem-Grid--default--6 aem-Grid--phone--6 ">
+    
+    <div class="image aem-GridColumn--offset--tablet--0 aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--phone--6 aem-GridColumn--tablet--none aem-GridColumn aem-GridColumn--tablet--6 aem-GridColumn--offset--phone--0 aem-GridColumn--default--4 aem-GridColumn--offset--default--1">
+
+
+<div data-cmp-is="image" data-cmp-dmimage data-cmp-src="https://s7d9.scene7.com/is/content/southcarolinabluesstage/logo-sc-dark-10?ts=1786103106885&amp;dpr=off" data-cmp-filereference="/content/dam/commercial-web-public/sc/blues/en/logo/dark/logo-sc-dark.svg" id="image-b1907ac3b9" data-cmp-data-layer="{&#34;image-b1907ac3b9&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/image&#34;,&#34;repo:modifyDate&#34;:&#34;2026-01-06T23:28:08Z&#34;,&#34;image&#34;:{&#34;repo:id&#34;:&#34;e6f2f6f4-b07f-41ec-af2f-94695eb1b0bf&#34;,&#34;repo:modifyDate&#34;:&#34;2026-08-07T11:45:06Z&#34;,&#34;@type&#34;:&#34;image/svg+xml&#34;,&#34;repo:path&#34;:&#34;/content/dam/commercial-web-public/sc/blues/en/logo/dark/logo-sc-dark.svg&#34;}}}" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    
+        <img src="https://s7d9.scene7.com/is/content/southcarolinabluesstage/logo-sc-dark-10?ts=1786103106885&dpr=off" loading="lazy" class="cmp-image__image" itemprop="contentUrl" alt="BlueCross BlueShield of South Carolina"/>
+    
+    
+    
+</div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-Grid--gap-medium aem-Grid--page-centered aem-Grid--vertical-align-top aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--tablet--none aem-GridColumn--phone--10 aem-GridColumn aem-GridColumn--offset--default--4 aem-GridColumn--tablet--8 aem-GridColumn--offset--phone--2 aem-GridColumn--default--5 aem-GridColumn--offset--tablet--3">
+
+    
+    <div id="container-489766c451" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--5 aem-Grid--tablet--8 aem-Grid--default--5 aem-Grid--phone--10 ">
+    
+    <div class="image aem-GridColumn--tablet--1 aem-GridColumn--offset--tablet--0 aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--tablet--none aem-GridColumn aem-GridColumn--phone--2 aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--1">
+
+
+<div data-cmp-is="image" data-cmp-dmimage data-cmp-src="https://s7d9.scene7.com/is/content/southcarolinabluesstage/facebook-icon-white_12px?ts=1786553742286&amp;$responsive$&amp;dpr=off" data-cmp-filereference="/content/dam/commercial-web-public/sc/blues/en/logo/social-media-logos/facebook-icon-white_12px.svg" id="image-1e7d2bf30c" data-cmp-data-layer="{&#34;image-1e7d2bf30c&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/image&#34;,&#34;repo:modifyDate&#34;:&#34;2026-08-12T16:55:42Z&#34;,&#34;xdm:linkURL&#34;:&#34;https://www.facebook.com/bcbssc&#34;,&#34;image&#34;:{&#34;repo:id&#34;:&#34;aca3b192-96a4-410e-91b9-e54037b08c28&#34;,&#34;repo:modifyDate&#34;:&#34;2026-08-12T16:39:08Z&#34;,&#34;@type&#34;:&#34;image/svg+xml&#34;,&#34;repo:path&#34;:&#34;/content/dam/commercial-web-public/sc/blues/en/logo/social-media-logos/facebook-icon-white_12px.svg&#34;}}}" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    <a class="cmp-image__link" data-cmp-clickable href="https://www.facebook.com/bcbssc" target="_blank">
+        <img src="https://s7d9.scene7.com/is/content/southcarolinabluesstage/facebook-icon-white_12px?ts=1786553742286&$responsive$&dpr=off" loading="lazy" class="cmp-image__image" itemprop="contentUrl" alt="Facebook link"/>
+    </a>
+    
+    
+</div>
+
+    
+</div>
+<div class="image aem-GridColumn--tablet--1 aem-GridColumn--offset--tablet--0 aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--tablet--none aem-GridColumn aem-GridColumn--phone--2 aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--1">
+
+
+<div data-cmp-is="image" data-cmp-dmimage data-cmp-src="https://s7d9.scene7.com/is/content/southcarolinabluesstage/Instagram_Glyph_white_12px?ts=1786553762278&amp;$responsive$&amp;dpr=off" data-cmp-filereference="/content/dam/commercial-web-public/sc/blues/en/logo/social-media-logos/Instagram_Glyph_white_12px.svg" id="image-b5cffc102f" data-cmp-data-layer="{&#34;image-b5cffc102f&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/image&#34;,&#34;repo:modifyDate&#34;:&#34;2026-08-12T16:56:02Z&#34;,&#34;xdm:linkURL&#34;:&#34;https://www.instagram.com/scbluecross/&#34;,&#34;image&#34;:{&#34;repo:id&#34;:&#34;d5dd6572-3be8-4ac8-9730-e8f049b5a026&#34;,&#34;repo:modifyDate&#34;:&#34;2026-08-12T16:39:07Z&#34;,&#34;@type&#34;:&#34;image/svg+xml&#34;,&#34;repo:path&#34;:&#34;/content/dam/commercial-web-public/sc/blues/en/logo/social-media-logos/Instagram_Glyph_white_12px.svg&#34;}}}" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    <a class="cmp-image__link" data-cmp-clickable href="https://www.instagram.com/scbluecross/" target="_blank">
+        <img src="https://s7d9.scene7.com/is/content/southcarolinabluesstage/Instagram_Glyph_white_12px?ts=1786553762278&$responsive$&dpr=off" loading="lazy" class="cmp-image__image" itemprop="contentUrl" alt="Instagram link"/>
+    </a>
+    
+    
+</div>
+
+    
+</div>
+<div class="image aem-GridColumn--tablet--1 aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn aem-GridColumn--phone--2 aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--1">
+
+
+<div data-cmp-is="image" data-cmp-dmimage data-cmp-src="https://s7d9.scene7.com/is/content/southcarolinabluesstage/linkedin-white-icon_12px?ts=1786553773658&amp;$responsive$&amp;dpr=off" data-cmp-filereference="/content/dam/commercial-web-public/sc/blues/en/logo/social-media-logos/linkedin-white-icon_12px.svg" id="image-136abc5dfa" data-cmp-data-layer="{&#34;image-136abc5dfa&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/image&#34;,&#34;repo:modifyDate&#34;:&#34;2026-08-12T16:56:13Z&#34;,&#34;xdm:linkURL&#34;:&#34;https://www.linkedin.com/company/bluecross-blueshield-of-sc&#34;,&#34;image&#34;:{&#34;repo:id&#34;:&#34;42f9242f-929d-4db3-85ee-9044c0404fd6&#34;,&#34;repo:modifyDate&#34;:&#34;2026-08-12T16:39:05Z&#34;,&#34;@type&#34;:&#34;image/svg+xml&#34;,&#34;repo:path&#34;:&#34;/content/dam/commercial-web-public/sc/blues/en/logo/social-media-logos/linkedin-white-icon_12px.svg&#34;}}}" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    <a class="cmp-image__link" data-cmp-clickable href="https://www.linkedin.com/company/bluecross-blueshield-of-sc" target="_blank">
+        <img src="https://s7d9.scene7.com/is/content/southcarolinabluesstage/linkedin-white-icon_12px?ts=1786553773658&$responsive$&dpr=off" loading="lazy" class="cmp-image__image" itemprop="contentUrl" alt="LinkedIn Link"/>
+    </a>
+    
+    
+</div>
+
+    
+</div>
+<div class="image aem-GridColumn--tablet--1 aem-GridColumn--offset--tablet--0 aem-GridColumn--default--none aem-GridColumn--phone--none aem-GridColumn--tablet--none aem-GridColumn aem-GridColumn--phone--2 aem-GridColumn--offset--phone--0 aem-GridColumn--offset--default--0 aem-GridColumn--default--1">
+
+
+<div data-cmp-is="image" data-cmp-dmimage data-cmp-src="https://s7d9.scene7.com/is/content/southcarolinabluesstage/youtube-white-icon_12px?ts=1786554448207&amp;$responsive$&amp;dpr=off" data-cmp-filereference="/content/dam/commercial-web-public/sc/blues/en/logo/social-media-logos/youtube-white-icon_12px.svg" id="image-4501024ddb" data-cmp-data-layer="{&#34;image-4501024ddb&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/image&#34;,&#34;repo:modifyDate&#34;:&#34;2026-08-12T17:07:28Z&#34;,&#34;xdm:linkURL&#34;:&#34;https://www.youtube.com/user/BCBSofSouthCarolina&#34;,&#34;image&#34;:{&#34;repo:id&#34;:&#34;24d23500-96dd-4cd0-b5e7-ebb72ae26b79&#34;,&#34;repo:modifyDate&#34;:&#34;2026-08-12T16:39:04Z&#34;,&#34;@type&#34;:&#34;image/svg+xml&#34;,&#34;repo:path&#34;:&#34;/content/dam/commercial-web-public/sc/blues/en/logo/social-media-logos/youtube-white-icon_12px.svg&#34;}}}" data-cmp-hook-image="imageV3" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    <a class="cmp-image__link" data-cmp-clickable href="https://www.youtube.com/user/BCBSofSouthCarolina" target="_blank">
+        <img src="https://s7d9.scene7.com/is/content/southcarolinabluesstage/youtube-white-icon_12px?ts=1786554448207&$responsive$&dpr=off" loading="lazy" class="cmp-image__image" itemprop="contentUrl" alt="YouTube Link"/>
+    </a>
+    
+    
+</div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-Grid--gap-medium aem-Grid--page-centered aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-5de35a92cf" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12">
+<div data-cmp-data-layer="{&#34;text-8081ea8d98&#34;:{&#34;@type&#34;:&#34;commercial-web-public/components/text&#34;,&#34;repo:modifyDate&#34;:&#34;2026-06-04T17:59:32Z&#34;,&#34;xdm:text&#34;:&#34;&lt;p style=\&#34;text-align: center;\&#34;>Copyright © 2026 All rights reserved.&lt;br>\nBlueCross BlueShield of South Carolina is an independent licensee of the Blue Cross Blue Shield Association.&lt;/p>\n&#34;}}" id="text-8081ea8d98" class="cmp-text">
+    <p style="text-align: center;">Copyright © 2026 All rights reserved.<br />
+BlueCross BlueShield of South Carolina is an independent licensee of the Blue Cross Blue Shield Association.</p>
+
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+</footer>
+        
+    </div>
+
+</div>
+
+
+            
+    
+    <script src="/etc.clientlibs/commercial-web-public/components/search-results/clientlibs.min.5d62b4c685e7c9e7695fb1f8ea4791e2.js"></script>
+<script src="/etc.clientlibs/commercial-web-public/components/modal/clientlibs.min.94568053818e706230c79bffbe1d7b48.js"></script>
+<script src="/etc.clientlibs/commercial-web-public/components/header/clientlibs.min.073a7e175b80eee4da61b94e44b70689.js"></script>
+<script src="/etc.clientlibs/commercial-web-public/components/embed/clientlibs.min.c48014d4f294eec8ef2f78e6c78c6b82.js"></script>
+
+
+    
+    
+    <script async src="/etc.clientlibs/core/wcm/components/commons/site/clientlibs/container.min.0a6aff292f5cc42142779cde92054524.js"></script>
+<script async src="/etc.clientlibs/clientlibs/granite/jquery/granite/csrf.min.56934e461ff6c436f962a5990541a527.js"></script>
+<script async src="/etc.clientlibs/commercial-web-public/clientlibs/clientlib-base.min.1af5b6621d8f3f36d15a47f16badd2d6.js"></script>
+
+
+    
+    <script async src="/etc.clientlibs/commercial-web-public/clientlibs/clientlib-copy-to-clipboard.min.d13f0aa930c9397d6a9d3eda4dc71c8e.js"></script>
+
+
+
+
+
+    <script src="https://assets.adobedtm.com/d8dc9d5a0edc/02890755e31f/launch-a2874adc3265.min.js" async></script>
+
+
+    
+
+    
+
+    
+    
+
+        
+    </body>
+</html>

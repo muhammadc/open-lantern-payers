@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>
+      
+        HAP Developer Portal | Provider Directory API
+      
+    </title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Health Alliance Plan Developer Portal">
+    <meta name="author" content="">
+    
+
+    
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="O4jb1z7ButwpCjG9wepsKaudpcXMEP6hLCJ9fuqMXicBHIusHRTb3epNzZQXFmtq207I3rhSHkJGR7kFvEik1A" />
+    <link rel="stylesheet" type="text/css" media="screen" href="/fonts/icomoon/style.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="/fonts/fonts.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="/fonts/font-awesome/css/all.min.css" />    
+    <link rel="stylesheet" type="text/css" media="screen" href="/css/bootstrap.min.css" />
+  
+    <link rel="stylesheet" type="text/css" media="screen" href="/css/sidebar.css" />        
+    
+    <link rel="stylesheet" type="text/css" media="screen" href="/css/styles_developer.css" />
+        
+    <script src="/javascripts/jquery.min.js"></script>
+    <script src="/javascripts/popper.min.js"></script>
+    <script src="/javascripts/bootstrap.min.js"></script>
+    <script src="/javascripts/3scale.js"></script>
+    <script src="/javascripts/excanvas.compiled.js"></script>
+    <script>
+        $(document).ready(function() {
+            $(".hd-header__nav-btns").click(function() {
+                //                $(".hd-header__nav-btns").removeClass('active');
+                var thishref = $(this).attr('href');
+                //                console.log(thishref);
+                $(".hd-header__nav-btns").each(function() {
+                    var thishref2 = $(this).attr('href');
+                    if (thishref2 != thishref) {
+                        $(this).removeClass('active');
+                    }
+                });
+            });
+        });
+
+    </script>
+  </head>
+
+  <body>
+    
+	<nav class="navbar fixed-top navbar-expand-lg navbar-light bg-light hd-navbar">
+        <a class="navbar-brand" href="/"><img src="../images/HAP_logo_new.png" class="hap-logo-nav" alt=""> <span class="hap-api-logo">API</span></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="d-none d-lg-block">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="https://developer.hap.org/signup">Register</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://developer.hap.org/login">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <nav class="navbar fixed-top navbar-expand-lg navbar-light bg-light hd-navbar-sub">
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="https://developer.hap.org">How to Register to Access the Developer portal</a>
+                </li>
+             <!--   <li class="nav-item">
+                    <a class="nav-link" href="#">How to Interact with Health Alliance Plan APIs</a>
+                </li>-->
+          <!-- 	<li class="nav-item">
+                    <a class="nav-link" href="/patientaccessapi">Patient Access API</a>
+                </li> -->
+              	<li class="nav-item">
+                    <a class="nav-link" href="/formularyapi">Pharmacy Formulary API</a>
+                </li>              
+                <li class="nav-item">
+                    <a class="nav-link" href="/providerdirectoryapi">Provider Directory API</a>
+                </li>
+              <!--
+              	<li class="nav-item">
+                    <a class="nav-link" href="docs">API Documentation</a>
+                </li>-->
+                <li class="nav-item">
+                    <a class="nav-link" href="/legalrequirements">Legal Requirements</a>
+                </li>
+                            
+              <li class="nav-item d-block d-lg-none">
+                    <a class="nav-link" href="https://developer.hap.org/signup">Register</a>
+                </li>
+                <li class="nav-item d-block d-lg-none">
+                    <a class="nav-link" href="https://developer.hap.org/login">Login</a>
+                </li>
+              
+            </ul>
+        </div>
+    </nav>
+
+
+      
+
+        
+    
+    <main id="main-content" role="main">
+      
+      	<section class="hd-content-wrapper loggedin mt40">
+        <div class="row marginrl0 justify-content-center">
+            <div class="col-12">
+                <div class="row marginrl0">
+                    <div class="col-12 col-md-12 paddingrl0">
+                        <div class="color-black heading-text">
+                            Provider Directory API
+                        </div>
+                        <div class="col-12 light-wrapper common-wrap mt8">
+                            <div class="row marginrl0">
+
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Overview</b></div>
+                                <div class="para-text color-grey-light mt24">The Provider Directory API accesses the HAP FHIR server Provider and Pharmacy Directories. You can create an application to access data about providers and pharmacies using read-only RESTful API GET calls (PUT and POST are not currently supported).</div>
+                                <div class="para-text color-grey-light mt24">Below you will find the FHIR profiles, resources, and RESTful capabilities the HAP Provider Directory API supports. A <a href="http://hl7.org/fhir/profiling.html">profile</a> is a set of rules which allows a resource to be constrained, or to include extensions, so the resource can add additional attributes. The RESTful capabilities are discussed in further detail below.</div>
+                            </div>
+                            <div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Conformance Language</b></div>
+                                <div class="para-text color-grey-light mt24">This specification uses the conformance verbs <b class="color-black">SHALL, SHOULD,</b> and <b class="color-black">MAY</b>:</div>
+                            </div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul>
+                                    <li>SHALL: An absolute requirement for all implementations. The FHIR server must return this data.</li>
+                                    <li>SHOULD: A best practice or recommendation for the implementation. The FHIR server is recommended to return this data.</li>
+                                    <li>MAY: An optional inclusion for the implementation; not a requirement. The FHIR server may return the data, but there is no requirement to do so.</li>
+                                </ul>
+                            </div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Security</b></div>
+                            <div class="para-text color-grey-light mt24">HAP’s Provider Directory FHIR server does not maintain any records that can be associated with a consumer. The Provider Directory API does not require third-party applications to send consumer identifying information and does not require authentication.</div>
+                          <div class="para-text color-grey-light mt24">However, we do throttle access to the unauthenticated endpoint.  If you wish to call this API more frequently than a few times a minute, you must register with us.
+                          </div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">FHIR RESTful API Capabilities</b></div>
+                            <div class="para-text color-grey-light mt24">HAP has implemented and supports RESTful behaviors according to the FHIR specification.</div>
+                            <div class="para-text color-grey-light mt24">Returns the following http status codes:</div>
+                            <div class="para-text color-grey-light mt24">
+                                <table class="table table-striped custom-table ct2">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col"><b class="color-black">HTTP Status Code</b></th>
+                                            <th scope="col"><b class="color-black">Description</b></th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><th scope="row">200</th><td>Successful Request</td></tr>
+                                        <tr><th scope="row">400</th><td>Invalid Parameter</td></tr>
+                                        <tr><th scope="row">401</th><td>Not Authorized</td></tr>
+                                        <tr><th scope="row">403</th><td>Insufficient Scope</td></tr>
+                                        <tr><th scope="row">404</th><td>Unknown Resource</td></tr>
+                                        <tr><th scope="row">410</th><td>Deleted Resource</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="para-text color-grey-light mt24">Note: For more information please refer to the <a href="http://hl7.org/fhir/R4/http.html">HL7® FHIR® RESTful API</a> guides</div>
+
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">RESTful Capability by Resource, with Alignment to Profiles</b></div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Read (Fetch) Syntax</b></div>
+                            <div class="para-text color-grey-light mt24">To fetch resource interactions, use the following syntax:</div>
+                            <div class="para-text color-grey-light mt24">GET [base]/[Resource-type]/[id] {parameters}</div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul>
+                                    <li>GET: the HTTP verb used to fetch the resource</li>
+                                    <li>
+                                        Content surrounded by " " are mandatory for the client to supply, and will be replaced by the string literal identified.
+                                        <ul>
+                                            <li>base: The Service Root URL</li>
+                                            <li>Resource-type: The name of the resource type (e.g "Practitioner")</li>
+                                            <li>id: The logical ID for a resource (e.g. "24342")</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        Content surrounded by "{ }" is optional for the client to supply, and will be replaced by the string literal identified.
+                                        <ul>
+                                            <li>parameters: optional - definition for the particular interaction</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Search Syntax</b></div>
+                            <div class="para-text color-grey-light mt24">To search resource interactions, use the following syntax:</div>
+                            <div class="para-text color-grey-light mt24">GET [base]/[Resource-type]?[parameter1]{:m1|m2|...}={c1|c2|...}[value1{,value2,...}]{&[parameter2]{:m1|m2|...}={c1|c2|...}[value1{,value2,...}]&....}</div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul>
+                                    <li>GET: the HTTP verb used to fetch the resource</li>
+                                    <li>Variables surrounded by " " are mandatory for the client to supply, and will be replaced by the string literal identified.</li>
+                                    <li>Variables surrounded by "{ }" are optional for the client to supply, and will be replaced by the string literal identified.</li>
+                                    <ul>
+                                        <li>base: The Service Root URL</li>
+                                        <li>Resource-type: The name of a resource type (e.g "Practitioner")</li>
+                                        <li>parameter: The search parameters as defined for the particular interaction (e.g. "?patient=Patient/123")</li>
+                                        <li>value: the search parameter value for a particular search</li>
+                                        <b>Note:</b> For values of type Token, the syntax {system|}[code] means that the system value is optional for the client to supply.
+                                        <li>{:m1|m2|...}: The list of supported search parameter modifiers</li>
+                                        <li>{c1|c2|...}: The list of supported search parameter comparators</li>
+                                        <li>{,value2,...}: Optional multiple "OR" values</li>
+                                        <li>{&parameter2={:m1 m2 ...}={c1 c2 ...}[value1{,value2,...}&...}: Optional multiple "AND" search parameters</li>
+                                    </ul>
+                                </ul>
+                            </div>
+                            <div class="para-text color-grey-light mt24">In the simplest case, a search is executed by performing a GET operation in the RESTful framework:</div>
+                            <div class="para-text color-grey-light mt24">GET [base]/[Resource-type]?name=value&...</div>
+                            <div class="para-text color-grey-light mt24">For this RESTful search, the parameters are a series of name=[value] pairs encoded in the URL. The search parameter names are defined for each resource. For example, the Observation resource the name "code" for search on the LOINC code.</div>
+                            <div class="para-text color-grey-light mt24"><b>Note:</b> For more information about how the search resource interactions are handled, refer to the <a href="http://hl7.org/fhir/R4/search.html"><b>HL7® FHIR® Search</b></a> topic.</div>
+
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Provider Directory Resources</b></div>
+                            <div class="para-text color-grey-light mt24">Below you will find the resources and endpoints supported by the HAP Provider Directory API. The API supports the following FHIR approved implementation guide and profiles:</div>
+                            <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Implementation Guide</b></div>
+                            <div class="para-text color-grey-light mt24">
+                                <ul><li><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/index.html">HL7® FHIR® DaVinci PDEX Payer Network (Plan-Net) Implementation Guide Version 1.0.0</a></li></ul>
+                            </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Supported Profiles</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul><li><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/profiles.html">HL7® FHIR® DaVinci PDEX Plan-Net Profiles</a></li></ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Base URL</b></div>
+                                <div class="para-text color-grey-light mt24">Use the following base URLs to access the HAP Provider Directory API:</div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li>Production: <a href="https://provider-directory-r4.api.hap.org">
+                                          https://provider-directory-r4.api.hap.org</a></br>
+                                      </li>
+                                        <li>Sandbox: <a href="https://provider-directory-r4.sandbox.hap.org">https://provider-directory-r4.sandbox.hap.org</a> </br>
+                      <ul><li>Click on <b>Provider Directory API</b> in <a href="https://developer.hap.org/docs">documentation</a> page to view API Specifications </li></ul>
+                                      </li>
+                                      
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">InsurancePlan</b></div>
+                                <div class="para-text color-grey-light mt24">InsurancePlan describes a health insurance offering comprised of a list of covered benefits (i.e. the product), costs associated with those benefits (i.e. the plan), and additional information about the offering, such as who it is owned and administered by, a coverage area, contact information, etc.</div>
+                                <div class="para-text color-grey-light mt24"><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/StructureDefinition-plannet-InsurancePlan.html">The DaVinci PDEX Plan-Net InsurancePlan profile</a> is based on the core <a href="http://hl7.org/fhir/R4/insuranceplan.html">FHIR InsurancePlan resource</a>.</div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Fetch and Search Criteria:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of returning a InsurancePlan resource using:<br />
+                                            GET [base]/InsurancePlan/[id]
+                                        <li>
+                                            The HAP FHIR server <b>SHOULD</b> be capable of returning a InsurancePlan resource using:<br />
+                                            GET [base]/InsurancePlan/[id]/_history/vid
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of supporting the following _includes:<br />
+                                            GET [base]/InsurancePlan?[parameter=value]&_include=InsurancePlan:administered-by<br />
+                                            GET [base]/InsurancePlan?[parameter=value]&_include=InsurancePlan:owned-by<br />
+                                            GET [base]/InsurancePlan?[parameter=value]&_include=InsurancePlan:coverage-area<br />
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24">
+                                    <b class="color-black medium-heading-text">
+                                        Search Parameters:
+                                    </b>
+                                </div>
+                                <div class="para-text color-grey-light mt24">
+                                    <table class="table table-striped custom-table ct2">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col"><b class="color-black">Conformance</b></th>
+                                                <th scope="col"><b class="color-black">Parameter</b></th>
+                                                <th scope="col"><b class="color-black">Type</b></th>
+                                                <th scope="col"><b class="color-black">Example</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-insuranceplan-administered-by.html">aadministered-by</a></td><td>reference</td><td>GET [base]/InsurancePlan?administered-by=[administered-by]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-insuranceplan-owned-by.html">owned-by</a></td><td>reference</td><td>GET [base]/InsurancePlan?owned-by=[owned-by]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-insuranceplan-coverage-area.html">coverage-area</a></td><td>reference</td><td>GET [base]/InsurancePlan?coverage-area=[coverage-area]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-insuranceplan-name.html">name</a></td><td>string</td><td>GET [base]/InsurancePlan?name=[name]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-insuranceplan-plan-type.html">plan-type</a></td><td>token</td><td>GET [base]/InsurancePlan?plan-type=[system]|[code]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-insuranceplan-identifier.html">identifier</a></td><td>token</td><td>GET [base]/InsurancePlan?identifier=[system]|[code]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://hl7.org/fhir/R4/search.html">_id</a></td><td>token</td><td>GET [base]/InsurancePlan?_id=[id]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://hl7.org/fhir/R4/search.html">_lastUpdated</a></td><td>date</td><td>GET [base]/InsurancePlan?_lastUpdated=[_lastUpdated]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-insuranceplan-type.html">type</a></td><td>token</td><td>GET [base]/InsurancePlan?type=[system]|[code]</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Location</b></div>
+                                <div class="para-text color-grey-light mt24">A Location is the physical place where healthcare services are provided, practitioners are employed, organizations are based, etc. Locations can range in scope from a room in a building to a geographic region/area.</div>
+                                The <a href="http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition-plannet-Location.html">DaVinci PDEX Plan-Net Location profile</a> is based on the core <a href="http://hl7.org/fhir/us/core/STU3.1/StructureDefinition-us-core-location.html">FHIR US Core Location resource</a>.
+
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Fetch and Search Criteria:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of returning a Location resource using:<br />
+                                            GET [base]/Location/[id]
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHOULD</b> be capable of returning a Location resource using:<br />
+                                            GET [base]/Location/[id]/_history/vid
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of supporting the following _includes:<br />
+                                            GET [base]/Location?[parameter=value]&_include=Location:organization<br />
+                                            GET [base]/Location?[parameter=value]&_include=Location:partof<br />
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of supporting the following _revincludes:<br />
+                                            GET [base]/Location?[parameter=value]&_revinclude=HealthcareService:location<br />
+                                            GET [base]/Location?[parameter=value]&_revinclude=InsurancePlan:coverage-area<br />
+                                            GET [base]/Location?[parameter=value]&_revinclude=OrganizationAffiliation:location<br />
+                                            GET [base]/Location?[parameter=value]&_revinclude=PractitionerRole:location<br />
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Extensions:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul><li><a href="http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition-accessibility.html">Accessibility</a></li></ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Search Parameters:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <table class="table table-striped custom-table ct2">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col"><b class="color-black">Conformance</b></th>
+                                                <th scope="col"><b class="color-black">Parameter</b></th>
+                                                <th scope="col"><b class="color-black">Type</b></th>
+                                                <th scope="col"><b class="color-black">Example</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-location-partof.html">partof</a></td><td>reference</td><td>GET [base]/Location?partof=[partof]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-location-organization.html">organization</a></td><td>reference</td><td>GET [base]/Location?organization=[organization]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-location-address-city.html">address-city</a></td><td>string</td><td>GET [base]/Location?address-city=[address-city]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-location-address-state.html">address-state</a></td><td>string</td><td>GET [base]/Location?address-state=[address-state]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-location-address-postalcode.html">address-postalcode</a></td><td>string</td><td>GET [base]/Location?address-postalcode=[address-postalcode]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-location-address.html">address</a></td><td>string</td><td>GET [base]/Location?address=[address]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-location-type.html">type</a></td><td>token</td><td>GET [base]/Location?type=[system]|[code]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://hl7.org/fhir/R4/search.html">_id</a></td><td>token</td><td>GET [base]/Location?_id=[id]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://hl7.org/fhir/R4/search.html">_lastUpdated</a></td><td>date</td><td>GET [base]/Location?_lastUpdated=[_lastUpdated]</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Organization</b></div>
+                                <div class="para-text color-grey-light mt24">A Network refers to a healthcare provider insurance network. A healthcare provider insurance network is an aggregation of organizations and individuals that deliver a set of services across a geography through health insurance products/plans. A network is typically owned by a payer.</div>
+                                <div class="para-text color-grey-light mt24">An Organization refers to a formally or informally recognized grouping of people or organizations formed for the purpose of achieving some form of collective action. Includes companies, institutions, corporations, departments, community groups, healthcare practice groups, payer/insurer, etc.</div>
+                                <div class="para-text color-grey-light mt24">
+                                    The <a href="http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition-plannet-Network.html">DaVinci PDEX Plan-Net Network profile</a> is based on the core <a href="http://hl7.org/fhir/R4/organization.html">FHIR Organization resource</a>. The <a href="http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition-plannet-Organization.html">DaVinci PDEX Plan-Net Organization profile</a> is based on the core <a href="http://hl7.org/fhir/us/core/STU3.1/StructureDefinition-us-core-organization.html">FHIR US Core Organization resource                            </a>.
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Fetch and Search Criteria:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of returning a Organization resource using:<br />
+                                            GET [base]/Organization/[id]
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHOULD</b> be capable of returning a Organization resource using:<br />
+                                            GET [base]/Organization/[id]/_history/vid
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of supporting the following _includes:<br />
+                                            GET [base]/Organization?[parameter=value]&_include=Organization:partof<br />
+                                            GET [base]/Organization?[parameter=value]&_include=Organization:coverage-area
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of supporting the following _revincludes:<br />
+                                            GET [base]/Organization?[parameter=value]&_revinclude=HealthcareService:organization<br />
+                                            GET [base]/Organization?[parameter=value]&_revinclude=InsurancePlan:administered-by<br />
+                                            GET [base]/Organization?[parameter=value]&_revinclude=InsurancePlan:owned-by<br />
+                                            GET [base]/Organization?[parameter=value]&_revinclude=OrganizationAffiliation:primary-organization<br />
+                                            GET [base]/Organization?[parameter=value]&_revinclude=PractitionerRole:organization<br />
+                                            GET [base]/Organization?[parameter=value]&_revinclude=PractitionerRole:network<br />
+                                            GET [base]/Organization?[parameter=value]&_revinclude=OrganizationAffiliation:participating-organization
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Extensions:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li>
+                                            <a href="http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition-contactpoint-availabletime.html">Contactpoint Availabletime</a> (Organization only)
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Search Parameters:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <table class="table table-striped custom-table ct2">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col"><b class="color-black">Conformance</b></th>
+                                                <th scope="col"><b class="color-black">Parameter</b></th>
+                                                <th scope="col"><b class="color-black">Type</b></th>
+                                                <th scope="col"><b class="color-black">Example</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-organization-partof.html">partof</a></td><td>reference</td><td>GET [base]/Organization?partof=[partof]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-organization-address.html">address</a></td><td>string</td><td>GET [base]/Organization?address=[address]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-organization-name.html">name</a></td><td>string</td><td>GET [base]/Organization?name=[name]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://hl7.org/fhir/R4/search.html">_id</a></td><td>token</td><td>GET [base]/Organization?_id=[id]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://hl7.org/fhir/R4/search.html">_lastUpdated</a></td><td>date</td><td>GET [base]/Organization?_lastUpdated=[_lastUpdated]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-organization-type.html">type</a></td><td>token</td><td>GET [base]/Organization?type=[system]|[code]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-organization-coverage-area.html">coverage-area</a></td><td>reference</td><td>GET [base]/Organization?coverage-area=[coverage-area]</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Practitioner</b></div>
+                                <div></div>
+                                <div class="para-text color-grey-light mt24">A Practitioner is a person who is directly or indirectly involved in the provisioning of healthcare.</div>
+                                <div class="para-text color-grey-light mt24">The <a href="http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition-plannet-Practitioner.html">DaVinci PDEX Plan-Net Practitioner profile</a> is based on the core <a href="http://hl7.org/fhir/us/core/STU3.1/StructureDefinition-us-core-practitioner.html">FHIR US Core Practitioner resource</a>.</div>
+                                <div class="para-text color-grey-light mt24">
+                                    <b class="color-black medium-heading-text">Fetch and Search Criteria:</b>
+                                </div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of returning a Practitioner resource using:<br />
+                                            GET [base]/Practitioner/[id]
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHOULD</b> be capable of returning a Practitioner resource using:<br />
+                                            GET [base]/Practitioner/[id]/_history/vid
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of supporting the following _revincludes:<br />
+                                            GET [base]/Practitioner?[parameter=value]&_revinclude=PractitionerRole:practitioner
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Search Parameters:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <table class="table table-striped custom-table ct2">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col"><b class="color-black">Conformance</b></th>
+                                                <th scope="col"><b class="color-black">Parameter</b></th>
+                                                <th scope="col"><b class="color-black">Type</b></th>
+                                                <th scope="col"><b class="color-black">Example</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-practitioner-name.html">name</a></td><td>string</td><td>GET [base]/Practitioner?name=[name]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://hl7.org/fhir/R4/search.html">_id</a></td><td>token</td><td>GET [base]/Practitioner?_id=[id]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://hl7.org/fhir/R4/search.html">_lastUpdated</a></td><td>date</td><td>GET [base]/Practitioner?_lastUpdated=[_lastUpdated]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-practitioner-family-name.html">family</a></td><td>string</td><td>GET [base]/Practitioner?family=[family]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-practitioner-given-name.html">given</a></td><td>string</td><td>GET [base]/Practitioner?given=[given]</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">PractitionerRole</b></div>
+                                <div class="para-text color-grey-light mt24">A specific set of Roles/Locations/specialties/services that a practitioner may perform at an organization for a period of time.</div>
+                                <div class="para-text color-grey-light mt24">The <a href="http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition-plannet-PractitionerRole.html">DaVinci PDEX Plan-Net PractitionerRole profile</a>  is based on the core <a href="http://hl7.org/fhir/R4/practitionerrole.html">FHIR PractitionerRole resource</a>.</div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Fetch and Search Criteria:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of returning a PractitionerRole resource using:<br />
+                                            GET [base]/PractitionerRole/[id]
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHOULD</b> be capable of returning a PractitionerRole resource using:<br />
+                                            GET [base]/PractitionerRole/[id]/_history/vid
+                                        </li>
+                                        <li>
+                                            The HAP FHIR server <b>SHALL</b> be capable of supporting the following _includes:<br />
+                                            GET [base]/PractitionerRole?[parameter=value]&_include=PractitionerRole:practitioner<br />
+                                            GET [base]/PractitionerRole?[parameter=value]&_include=PractitionerRole:organization<br />
+                                            GET [base]/PractitionerRole?[parameter=value]&_include=PractitionerRole:location<br />
+                                            GET [base]/PractitionerRole?[parameter=value]&_include=PractitionerRole:service<br />
+                                            GET [base]/PractitionerRole?[parameter=value]&_include=PractitionerRole:network<br />
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Extensions:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <ul>
+                                        <li><a href="http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition-newpatients.html"><b>New Patients</b></a></li>
+                                        <li><a href="http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition-network-reference.html"><b>Network Reference</b></a></li>
+                                    </ul>
+                                </div>
+                                <div class="para-text color-grey-light mt24"><b class="color-black medium-heading-text">Search Parameters:</b></div>
+                                <div class="para-text color-grey-light mt24">
+                                    <table class="table table-striped custom-table ct2">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col"><b class="color-black">Conformance</b></th>
+                                                <th scope="col"><b class="color-black">Parameter</b></th>
+                                                <th scope="col"><b class="color-black">Type</b></th>
+                                                <th scope="col"><b class="color-black">Example</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-practitionerrole-practitioner.html">practitioner</a></td><td>reference</td><td>GET [base]/PractitionerRole?practitioner=[practitioner]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-practitionerrole-organization.html">organization</a></td><td>reference</td><td>GET [base]/PractitionerRole?organization=[organization]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-practitionerrole-location.html">location</a></td><td>reference</td><td>GET [base]/PractitionerRole?location=[location]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-practitionerrole-service.html">service</a></td><td>reference</td><td>GET [base]/PractitionerRole?service=[service]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-practitionerrole-network.html">network</a></td><td>reference</td><td>GET [base]/PractitionerRole?network=[network]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-practitionerrole-role.html">role</a></td><td>token</td><td>GET [base]/PractitionerRole?role=[system]|[code]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://build.fhir.org/ig/HL7/davinci-pdex-plan-net/SearchParameter-practitionerrole-specialty.html">specialty</a></td><td>token</td><td>GET [base]/PractitionerRole?specialty=[system]|[code]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://hl7.org/fhir/R4/search.html">_id</a></td><td>token</td><td>GET [base]/PractitionerRole?_id=[id]</td></tr>
+                                            <tr><th scope="row">SHALL</th><td><a href="http://hl7.org/fhir/R4/search.html">_lastUpdated</a></td><td>date</td><td>GET [base]/PractitionerRole?_lastUpdated=[_lastUpdated]</td></tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <!--<div class="full">
+          <div class="container">
+            
+          </div>
+        </div>-->
+      
+    </main>
+    
+	<section class="hd-contactus text-left">
+        <div class="row marginrl0 justify-content-center">
+            <div class="col-12 col-md-11">
+                <div class="hd-contactus__menu text-left">
+                    <a href="/contactus">
+                        <h3>Contact Us</h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer footer20">
+        <div class="row marginrl0">
+            <div class="col-12 paddingrl0 hd-footer-wrapper">
+                <div class="row marginrl0 justify-content-center">
+                    <div class="col-12 col-md-11">
+                       <ul class="footer-menuwrapper text-left">
+                            <li class="footer-menu-items"><a href="https://developer.hap.org/" target="_blank" title="Developer Home"><span>Developer Home</span></a></li>
+                            <li class="footer-menu-items"><a href="https://www.hap.org/" target="_blank" title="Health Alliance Plan Home"><span>Health Alliance Plan Home</span></a></li>
+                            <li class="footer-menu-items"><a href="https://www.hap.org/privacy" target="_blank" title="Privacy Statement"><span>Privacy Statement</span></a></li>
+                      <!--      <li class="footer-menu-items"><a href="https://www.hap.org/legal-notice" target="_blank" title="Legal Statement"><span>Legal Statement</span></a></li>  -->
+                        </ul>
+                        <div class="copyright-wrapper text-left">
+                            <div>&copy; 2026 - Health Alliance Plan Of Michigan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS and analytics only. -->
+    
+
+  </body>
+</html>

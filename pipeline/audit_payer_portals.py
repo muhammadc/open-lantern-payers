@@ -18,12 +18,14 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import email.utils
 import io
 import json
 import os
 import re
 import time
+import warnings
 import weakref
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -32,7 +34,9 @@ from typing import Any
 from urllib.parse import urldefrag, urljoin, urlparse
 
 import httpx
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, Tag, XMLParsedAsHTMLWarning
+
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 from pipeline.common import (
     AUDITS_DIR,
@@ -284,8 +288,9 @@ SPA_ROOT_MARKER_RE = re.compile(
     r"(?:id=[\"']root[\"']|<app-root|__NEXT_DATA__|auraConfig|/lwr/|data-reactroot|id=[\"']app[\"'])",
     re.I,
 )
-_SPA_MAX_CONCURRENCY = 3
+_SPA_MAX_CONCURRENCY = 6
 _SPA_SEM_BY_LOOP: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore] = weakref.WeakKeyDictionary()
+_SPA_BROWSER_BY_LOOP: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, Any] = weakref.WeakKeyDictionary()
 
 COMING_SOON_PROXIMITY_RE = re.compile(r"coming\s+soon|future\s+release|planned\s+for|target\s+date", re.I)
 CONCRETE_ENDPOINT_RE = re.compile(
@@ -1382,6 +1387,37 @@ def _should_trigger_spa_fallback(
     return False
 
 
+@contextlib.asynccontextmanager
+async def _shared_spa_browser_scope() -> Any:
+    """Launch a single shared headless Chromium instance for the duration of a portal audit run."""
+    loop = asyncio.get_running_loop()
+    pw_cm = None
+    browser = None
+    try:
+        from playwright.async_api import async_playwright
+
+        pw_cm = async_playwright()
+        pw = await pw_cm.__aenter__()
+        browser = await pw.chromium.launch(headless=True)
+        _SPA_BROWSER_BY_LOOP[loop] = browser
+    except Exception:
+        browser = None
+    try:
+        yield browser
+    finally:
+        _SPA_BROWSER_BY_LOOP.pop(loop, None)
+        if browser is not None:
+            try:
+                await browser.close()
+            except Exception:
+                pass
+        if pw_cm is not None:
+            try:
+                await pw_cm.__aexit__(None, None, None)
+            except Exception:
+                pass
+
+
 async def _fetch_with_playwright_spa_fallback(
     url: str,
     payer_id: str,
@@ -1398,65 +1434,105 @@ async def _fetch_with_playwright_spa_fallback(
         return {"ok": False, "url": url, "error": "playwright not installed"}
 
     spa_sem = _get_spa_semaphore()
+    loop = asyncio.get_running_loop()
+    shared_browser = _SPA_BROWSER_BY_LOOP.get(loop)
     t0 = time.monotonic()
     xhr_catalog_payloads: list[dict[str, Any]] = []
     rendered_html = ""
     final_url = url
+    host_safety_cache: dict[str, bool] = {}
+
+    async def _is_safe_url_async(candidate_url: str) -> bool:
+        parsed = urlparse(candidate_url)
+        scheme = parsed.scheme.lower()
+        host = (parsed.hostname or "").lower()
+        if scheme != "https" or not host:
+            return False
+        cached = host_safety_cache.get(host)
+        if cached is not None:
+            return cached
+        safe = await asyncio.to_thread(is_safe_public_http_url, candidate_url, allow_http=False)
+        host_safety_cache[host] = safe
+        return safe
+
     try:
-        async with spa_sem, async_playwright() as p:
-            browser = await p.chromium.launch(headless=True)
+        async with spa_sem:
+            own_pw_cm = None
+            browser = shared_browser
+            if browser is None:
+                own_pw_cm = async_playwright()
+                pw = await own_pw_cm.__aenter__()
+                browser = await pw.chromium.launch(headless=True)
             context = await browser.new_context(user_agent=USER_AGENT, ignore_https_errors=False)
-
-            async def _ssrf_route_guard(route: Any) -> None:
-                try:
-                    req = route.request
-                    req_url = str(req.url or "")
-                    scheme = urlparse(req_url).scheme.lower()
-                    if scheme in ("data", "blob") and req.resource_type in ("image", "font", "stylesheet", "media"):
+            try:
+                async def _ssrf_route_guard(route: Any) -> None:
+                    try:
+                        req = route.request
+                        req_url = str(req.url or "")
+                        scheme = urlparse(req_url).scheme.lower()
+                        if scheme in ("data", "blob") and req.resource_type in ("image", "font", "stylesheet", "media"):
+                            await route.continue_()
+                            return
+                        if not await _is_safe_url_async(req_url):
+                            await route.abort("blockedbyclient")
+                            return
                         await route.continue_()
+                    except Exception:
                         return
-                    if not is_safe_public_http_url(req_url, allow_http=False):
-                        await route.abort("blockedbyclient")
+
+                await context.route("**/*", _ssrf_route_guard)
+                page = await context.new_page()
+
+                async def _on_response(resp: Any) -> None:
+                    try:
+                        ctype = (resp.headers or {}).get("content-type", "")
+                        if "application/json" not in ctype.lower():
+                            return
+                        r_url = str(resp.url)
+                        if not await _is_safe_url_async(r_url):
+                            return
+                        if resp.status != 200:
+                            return
+                        body = await resp.body()
+                        if len(body) > 2 * 1024 * 1024:
+                            return
+                        parsed_json = json.loads(body.decode("utf-8", errors="ignore"))
+                        raw_str = json.dumps(parsed_json)
+                        if re.search(r"(?:prior\s*auth|cms[- ]?0057|fhir|crd|dtr|pas|api[-_ ]?name|endpoints?)", raw_str, re.I):
+                            xhr_catalog_payloads.append({"url": r_url, "payload_chars": len(raw_str), "snippet": raw_str[:8000]})
+                    except Exception:
                         return
-                    await route.continue_()
-                except Exception:
-                    return
 
-            await context.route("**/*", _ssrf_route_guard)
-            page = await context.new_page()
-
-            async def _on_response(resp: Any) -> None:
+                page.on("response", _on_response)
+                await page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
                 try:
-                    ctype = (resp.headers or {}).get("content-type", "")
-                    if "application/json" not in ctype.lower():
-                        return
-                    r_url = str(resp.url)
-                    if not is_safe_public_http_url(r_url, allow_http=False):
-                        return
-                    if resp.status != 200:
-                        return
-                    body = await resp.body()
-                    if len(body) > 2 * 1024 * 1024:
-                        return
-                    parsed_json = json.loads(body.decode("utf-8", errors="ignore"))
-                    raw_str = json.dumps(parsed_json)
-                    if re.search(r"(?:prior\s*auth|cms[- ]?0057|fhir|crd|dtr|pas|api[-_ ]?name|endpoints?)", raw_str, re.I):
-                        xhr_catalog_payloads.append({"url": r_url, "payload_chars": len(raw_str), "snippet": raw_str[:8000]})
+                    await page.wait_for_load_state("networkidle", timeout=min(4500, timeout_ms))
                 except Exception:
-                    return
-
-            page.on("response", _on_response)
-            await page.goto(url, wait_until="networkidle", timeout=timeout_ms)
-            # Brief settle for client-rendered tiles
-            await page.wait_for_timeout(1200)
-            final_url = page.url
-            if not is_safe_public_http_url(final_url, allow_http=False):
-                await context.unroute_all(behavior="ignoreErrors")
-                await browser.close()
-                return {"ok": False, "url": final_url, "error": "Blocked unsafe final SPA URL"}
-            rendered_html = await page.content()
-            await context.unroute_all(behavior="ignoreErrors")
-            await browser.close()
+                    pass
+                # Brief settle for client-rendered tiles
+                await page.wait_for_timeout(1200)
+                final_url = page.url
+                if not await _is_safe_url_async(final_url):
+                    return {"ok": False, "url": final_url, "error": "Blocked unsafe final SPA URL"}
+                rendered_html = await page.content()
+            finally:
+                try:
+                    await context.unroute_all(behavior="ignoreErrors")
+                except Exception:
+                    pass
+                try:
+                    await context.close()
+                except Exception:
+                    pass
+                if own_pw_cm is not None:
+                    try:
+                        await browser.close()
+                    except Exception:
+                        pass
+                    try:
+                        await own_pw_cm.__aexit__(None, None, None)
+                    except Exception:
+                        pass
     except Exception as exc:
         return {
             "ok": False,
@@ -1729,59 +1805,84 @@ async def discover_sitemap_spec_urls(
     max_sitemaps: int = 12,
     max_urls: int = 40,
     allowed_hosts: set[str] | None = None,
+    visited_sitemaps: set[str] | None = None,
+    checked_robots_origins: set[str] | None = None,
+    dead_origins: set[str] | None = None,
 ) -> tuple[list[str], list[dict[str, Any]]]:
     """Fetch sub-path/root /sitemap.xml, robots.txt Sitemap: directives, and RSS/Atom feeds on domain_url."""
     base = domain_url if domain_url.startswith(("http://", "https://")) else f"https://{domain_url}"
     parsed_base = urlparse(base)
     origin = f"{parsed_base.scheme}://{parsed_base.netloc}"
+    if dead_origins is not None and origin in dead_origins:
+        return [], []
     permitted_hosts = set(allowed_hosts) if allowed_hosts else _normalize_host_variants(origin)
     permitted_hosts.update(_normalize_host_variants(origin))
 
+    shared_visited = visited_sitemaps if visited_sitemaps is not None else set()
     queue: list[str] = []
     base_path = (parsed_base.path or "").strip("/")
     is_direct_xml_or_feed = base_path.lower().endswith((".xml", "feed", "rss"))
 
     if is_direct_xml_or_feed:
-        queue.append(base)
+        if base not in shared_visited:
+            queue.append(base)
     else:
         # 1. If domain_url includes a sub-path (e.g. /bsc/fhir-sandbox), probe sub-path sitemap first!
         if base_path and "." not in Path(base_path).name:
             sub_sm = urljoin(base.rstrip("/") + "/", "sitemap.xml")
-            queue.append(sub_sm)
+            if sub_sm not in shared_visited:
+                queue.append(sub_sm)
         # 2. Root /sitemap.xml
         root_sitemap = f"{origin}/sitemap.xml"
-        if root_sitemap not in queue:
+        if root_sitemap not in queue and root_sitemap not in shared_visited:
             queue.append(root_sitemap)
-        # 3. Inspect /robots.txt for Sitemap: directives (catches custom/CMS sitemap paths)
-        robots_url = f"{origin}/robots.txt"
-        if is_safe_public_http_url(robots_url, allow_http=False):
-            rob_res = await fetch_public_url_async(
-                client,
-                robots_url,
-                accept="text/plain,*/*;q=0.5",
-                allow_http=False,
-            )
-            rob_body = rob_res.get("body") or b""
-            if rob_res.get("ok") and rob_res.get("status") == 200 and rob_body:
-                rob_txt = rob_body[:65536].decode("utf-8", errors="ignore")
-                rob_sms: list[str] = []
-                for m_sm in re.finditer(r"(?im)^\s*Sitemap:\s*(https?://\S+)", rob_txt):
-                    cand_sm = m_sm.group(1).strip()
-                    sm_host = (urlparse(cand_sm).hostname or "").lower()
-                    if sm_host in permitted_hosts and cand_sm not in queue and cand_sm not in rob_sms:
-                        rob_sms.append(cand_sm)
-                rob_sms.sort(key=lambda u: (0 if SITEMAP_CHILD_PRIORITY_RE.search(u) else 1))
-                queue.extend(rob_sms[:4])
+        # 3. Inspect /robots.txt once per origin for Sitemap: directives (catches custom/CMS sitemap paths)
+        should_check_robots = checked_robots_origins is None or origin not in checked_robots_origins
+        if should_check_robots:
+            if checked_robots_origins is not None:
+                checked_robots_origins.add(origin)
+            robots_url = f"{origin}/robots.txt"
+            if is_safe_public_http_url(robots_url, allow_http=False):
+                rob_res = await fetch_public_url_async(
+                    client,
+                    robots_url,
+                    accept="text/plain,*/*;q=0.5",
+                    allow_http=False,
+                )
+                if not rob_res.get("ok") and rob_res.get("status") is None:
+                    if dead_origins is not None:
+                        dead_origins.add(origin)
+                    return [], []
+                rob_body = rob_res.get("body") or b""
+                if rob_res.get("ok") and rob_res.get("status") == 200 and rob_body:
+                    rob_txt = rob_body[:65536].decode("utf-8", errors="ignore")
+                    rob_sms: list[str] = []
+                    for m_sm in re.finditer(r"(?im)^\s*Sitemap:\s*(https?://\S+)", rob_txt):
+                        cand_sm = m_sm.group(1).strip()
+                        sm_host = (urlparse(cand_sm).hostname or "").lower()
+                        if (
+                            sm_host in permitted_hosts
+                            and cand_sm not in queue
+                            and cand_sm not in rob_sms
+                            and cand_sm not in shared_visited
+                        ):
+                            rob_sms.append(cand_sm)
+                    rob_sms.sort(key=lambda u: (0 if SITEMAP_CHILD_PRIORITY_RE.search(u) else 1))
+                    queue.extend(rob_sms[:4])
 
-    visited: set[str] = set()
+    local_visited = 0
     matched_urls: list[str] = []
     sitemap_meta: list[dict[str, Any]] = []
 
-    while queue and len(visited) < max_sitemaps:
+    while queue and local_visited < max_sitemaps:
         sm_url = queue.pop(0)
-        if sm_url in visited:
+        if sm_url in shared_visited:
             continue
-        visited.add(sm_url)
+        sm_origin = f"{urlparse(sm_url).scheme}://{urlparse(sm_url).netloc}"
+        if dead_origins is not None and sm_origin in dead_origins:
+            continue
+        shared_visited.add(sm_url)
+        local_visited += 1
         if not is_safe_public_http_url(sm_url, allow_http=False):
             continue
         res = await fetch_public_url_async(
@@ -1790,6 +1891,9 @@ async def discover_sitemap_spec_urls(
             accept="application/xml,text/xml,application/rss+xml,application/atom+xml;q=0.9,*/*;q=0.8",
             allow_http=False,
         )
+        if not res.get("ok") and res.get("status") is None:
+            if dead_origins is not None:
+                dead_origins.add(sm_origin)
         body = res.get("body") or b""
         sitemap_meta.append(
             {
@@ -1804,7 +1908,7 @@ async def discover_sitemap_spec_urls(
             continue
         child_sms, cand_urls = _parse_sitemap_or_feed_candidates(body)
         for child in child_sms:
-            if child not in visited and child not in queue and len(visited) + len(queue) < max_sitemaps * 2:
+            if child not in shared_visited and child not in queue and local_visited + len(queue) < max_sitemaps * 2:
                 queue.append(child)
         for u in cand_urls:
             if u not in matched_urls:
@@ -2054,8 +2158,18 @@ async def audit_secondary_spec_sources(
                     seen_sm_targets.add(sub_root)
                     sitemap_targets.append(sub_root)
 
+    visited_sitemaps: set[str] = set()
+    checked_robots_origins: set[str] = set()
+    dead_origins: set[str] = set()
     for target in sitemap_targets:
-        found, meta_list = await discover_sitemap_spec_urls(client, target, allowed_hosts=permitted_hosts or None)
+        found, meta_list = await discover_sitemap_spec_urls(
+            client,
+            target,
+            allowed_hosts=permitted_hosts or None,
+            visited_sitemaps=visited_sitemaps,
+            checked_robots_origins=checked_robots_origins,
+            dead_origins=dead_origins,
+        )
         sitemap_records.extend(meta_list)
         for u in found:
             if u not in sitemap_urls_all:
@@ -3125,11 +3239,16 @@ async def run_portal_audit(
 
     pdf_cache: dict[str, Any] = cache.setdefault("_pdf_cache", {})
 
-    async with httpx.AsyncClient(follow_redirects=True, timeout=timeout, headers=headers) as client:
+    done_count = 0
+    total_target = len(target_payers)
+
+    async with _shared_spa_browser_scope(), httpx.AsyncClient(follow_redirects=True, timeout=timeout, headers=headers) as client:
         async def _guarded(p: Any) -> dict[str, Any]:
+            nonlocal done_count
             async with sem:
+                t_start = time.monotonic()
                 surf = resolve_payer_surfaces(p, epa_disclosures_by_payer)
-                return await audit_single_portal(
+                res_p = await audit_single_portal(
                     client,
                     p.payer_id,
                     p.display_name,
@@ -3142,11 +3261,20 @@ async def run_portal_audit(
                     use_gemini=use_gemini,
                     force=force,
                 )
+                done_count += 1
+                dt_s = time.monotonic() - t_start
+                if done_count % 20 == 0 or done_count == total_target or dt_s >= 30.0:
+                    print(f"[portal-audit] {done_count}/{total_target} completed (last={p.payer_id}, {dt_s:.1f}s)", flush=True)
+                return res_p
 
         new_results = list(await asyncio.gather(*[_guarded(p) for p in target_payers]))
 
-        # Audit referenced multi-payer shared surfaces (Availity, OnyxOS, Carelon, EviCore, 1upHealth, EHRs) once per run
+        # Audit referenced multi-payer shared surfaces (and all shared surfaces on an unfiltered full sweep or if missing)
         needed_surface_ids: set[str] = set()
+        if not requested_ids:
+            needed_surface_ids.update(aff_cfg.shared_surfaces.keys())
+        else:
+            needed_surface_ids.update(set(aff_cfg.shared_surfaces.keys()) - set(existing_shared_surfaces.keys()))
         for r in new_results:
             needed_surface_ids.update(r.get("shared_surface_ids") or [])
 

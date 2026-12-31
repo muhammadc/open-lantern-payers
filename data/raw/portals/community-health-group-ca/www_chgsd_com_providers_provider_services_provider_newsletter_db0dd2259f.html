@@ -1,0 +1,1030 @@
+ <!DOCTYPE html> <html lang="en" > <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <link href="/ResourcePackages/Bootstrap5/assets/dist/css/main.min.css?package=Bootstrap5" rel="stylesheet" type="text/css" /> <title>
+	Community Health Group | Provider Newsletter
+</title> <script type="text/javascript" src="/Scripts/bootstrap.bundle.min.js"></script><script type="text/javascript" src="/Scripts/jquery-3.5.0.min.js"></script><script type="text/javascript" src="/Scripts/jquery-ui-1.13.2.js"></script><script type="text/javascript">
+<!-- begin User Way code -->
+  (function(d){var s = d.createElement("script");s.setAttribute("data-account", "fiT3z7fzT1");s.setAttribute("src", "https://cdn.userway.org/widget.js");(d.body || d.head).appendChild(s);})(document)
+  
+<!-- end User Way code -->
+</script><style type="text/css" media="all">@media print {
+  .userway_buttons_wrapper {
+    display: none !important
+  }
+  
+  .offcanvas-backdrop {
+    	display: none !important
+  }
+}</style><link href="/Scripts/jquery-ui.theme.min.css" media="all" rel="stylesheet" type="text/css" /><link href="/Scripts/jquery-ui.structure.min.css" media="all" rel="stylesheet" type="text/css" /><style type="text/css" media="all">body >.skiptranslate  {
+    	display: none !important;
+    }
+body {
+  top: 0px !important;
+}
+    
+    div[name="google_translate_element"] {
+    	display: none !important;
+    }
+      
+      .show-pointer span {
+        cursor: pointer;
+      }
+	
+.active-item {
+  color: #8e1a82 !important;
+}
+
+.input-wrapper {
+    position: relative;
+  /*display: flex;*/
+}
+
+.input-wrapper input {
+    /*padding-right: 50px;*/
+}
+
+.input-wrapper button {
+    position: absolute;
+    right: 0;
+  height: 42px;
+}</style><style type="text/css" media="all">.dropdown-menu .dropdown-item h4,
+.dropdown-menu .dropdown-item p,
+.dropdown-menu .dropdown-item span,
+.dropdown-menu .dropdown-item div {
+    color: inherit !important;
+}</style><link href="/ResourcePackages/Bootstrap5/nd-theme-all.css" media="all" rel="stylesheet" type="text/css" /><script type="text/javascript">
+function googleTranslateElementInit() {
+      if ($(location).attr("href").includes("translate-website")) {
+		$("[name='google_translate_element']").eq(0).attr("id", "nav_google_translate_element");
+		$("[name='google_translate_element']").eq(1).attr("id", "google_translate_element");
+		$("[name='google_translate_element']").eq(1).attr("name", "tran_google_translate_element");
+      } else {
+		$("[name='google_translate_element']").eq(0).attr("id", "google_translate_element");
+	}
+        
+       new google.translate.TranslateElement(
+              {pageLanguage: 'en'},
+              'google_translate_element'
+         );
+          
+      addOnClickToLanguageDropdown();
+      
+      resetActiveItem();
+    }
+
+function addOnClickToLanguageDropdown() {
+	$("li[data-lang]").off("click").on("click", function (e) {
+		e.preventDefault();
+
+		var languageCode = $(this).data("lang");
+
+		resetActiveItem();
+
+		if (languageCode === "en") {
+			$(".skiptranslate").find("iframe:first").contents().find("[id*='restore']").click();
+			setTimeout(function () {window.location.reload();}, 50);
+		} else {
+			changeLanguage(languageCode);
+		}
+
+		$("[data-lang='" + languageCode + "']").find(".dropdown-item").addClass("active-item");
+	});
+}
+
+function changeLanguage(newValue) {
+	$(".goog-te-combo").val(newValue);
+	$(".goog-te-combo").get(0).dispatchEvent(new Event('change'));
+}
+
+function resetActiveItem() {
+	$("li[data-lang] .dropdown-item").removeClass("active-item");
+}
+
+$(document).on('click', '#goog-gt-', function () {
+    if ($('#goog-gt- div.parameters').length > 0) {
+        $('#goog-gt- div.parameters > input[type=hidden]').each(function () {
+            let label_id = "lblhidden_" + this.name;
+            $(this).attr("id", label_id);//Adding id to the hidden input in order to be able to add the label for
+            $(this).attr("aria-hidden", true);//Adding aria-hidden = true attr
+
+            //Adding label for each input
+            let forLabel = document.createElement('label');
+            forLabel.htmlFor = label_id;
+            forLabel.innerHTML = this.name;
+            $(forLabel).css("display", "none");
+            $(this).after(forLabel);
+        });
+    }
+});
+
+$(function() {
+    
+	$(".search-box-lg, .search-box-sm").find("button").html(`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+      <title>Search</title>
+      <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+    </svg>`);
+	
+	$(".search-box-lg-parent").append($(".search-box-lg"));
+	$(".search-box-sm-parent").append($(".search-box-sm"));
+	$(".search-box-lg, .search-box-sm").removeClass("d-none");
+  
+  setTimeout(function () {
+    $('#goog-gt-votingForm > input[type=text]').each(function () {
+        if ($('label[for="' + this.id + '"]').length < 1) {//If label for does not exist we add it to the html
+            $(this).attr("aria-hidden", true);//Adding aria-hidden = true attr
+
+            //Adding label for each input
+            let forLabel = document.createElement('label');
+            forLabel.htmlFor = this.id;
+            forLabel.innerHTML = this.name;
+            $(forLabel).css("display", "none");
+            $(this).after(forLabel);
+        }
+    });
+}, 500);
+
+const input = document.getElementById('languageFilter');
+    const items = document.querySelectorAll('#languageDropdownList li');
+
+    if (!input) return;
+
+    input.addEventListener('input', function () {
+      const term = this.value.trim().toLowerCase();
+
+      items.forEach(function (item) {
+        const label = item.dataset.label || item.textContent.toLowerCase();
+        item.style.display = label.includes(term) ? '' : 'none';
+      });
+    });
+});
+</script><script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script><script type="text/javascript" src="https://www.googletagmanager.com/gtag/js?id=G-F919NHESDG"></script><script type="text/javascript">
+window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+
+	gtag('config', 'G-F919NHESDG');
+	$(function(){$(".font-sizes").parent().parent().parent().addClass('header-top-right');});
+</script><meta name="Generator" content="Sitefinity 15.0.8227.0 DX" /><link rel="canonical" href="https://www.chgsd.com/providers/provider-services/provider-newsletter" /><meta name="description" content="Provider Newsletter and Provider Alerts" /></head> <body>  <div> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="search-box-lg input-wrapper d-none">
+<div class="d-flex gap-3 my-3" role="search">
+
+    <input type="search" title="Search input" placeholder="Search" id="cf0d55f0-a016-4d83-b8bf-41f559ca4448" class="form-control" value="" aria-autocomplete="both" aria-describedby='SearchInfo-1' />
+
+    <button type="button" class="btn btn-primary" id="3a4af72e-dcd8-441a-be37-5b89f657c0bf" >Search</button>
+    <span id='SearchInfo-1' aria-hidden="true" hidden>When autocomplete results are available use up and down arrows to review and enter to select.</span>
+
+
+    <input type="hidden" data-sf-role="resultsUrl" value="/search-results" />
+    <input type="hidden" data-sf-role="indexCatalogue" value="chg" />
+    <input type="hidden" data-sf-role="disableSuggestions" value='false' />
+    <input type="hidden" data-sf-role="minSuggestionLength" value="3" />
+    <input type="hidden" data-sf-role="suggestionFields" value="Title,Content" />
+    <input type="hidden" data-sf-role="language" value="en" />
+    <input type="hidden" data-sf-role="siteId" value="eb22740b-f21e-4cb6-bcd5-07e7856ac5e2" />
+    <input type="hidden" data-sf-role="suggestionsRoute" value="/restapi/search/suggestions" />
+    <input type="hidden" data-sf-role="searchTextBoxId" value='#cf0d55f0-a016-4d83-b8bf-41f559ca4448' />
+    <input type="hidden" data-sf-role="searchButtonId" value='#3a4af72e-dcd8-441a-be37-5b89f657c0bf' />
+    <input type="hidden" data-sf-role="scoringSettings" value='' />
+    <input type="hidden" data-sf-role="searchInAllSitesInTheIndex" value='' />
+</div>
+</div>
+
+
+
+
+
+<div class="search-box-sm input-wrapper d-none">
+<div class="d-flex gap-3 my-3" role="search">
+
+    <input type="search" title="Search input" placeholder="Search" id="eb060415-d1ac-4023-9e0c-db94bdec6277" class="form-control" value="" aria-autocomplete="both" aria-describedby='SearchInfo-2' />
+
+    <button type="button" class="btn btn-primary" id="5fe34266-7f84-47d3-84e1-70ca7bf95f28" >Search</button>
+    <span id='SearchInfo-2' aria-hidden="true" hidden>When autocomplete results are available use up and down arrows to review and enter to select.</span>
+
+
+    <input type="hidden" data-sf-role="resultsUrl" value="/search-results" />
+    <input type="hidden" data-sf-role="indexCatalogue" value="chg" />
+    <input type="hidden" data-sf-role="disableSuggestions" value='false' />
+    <input type="hidden" data-sf-role="minSuggestionLength" value="3" />
+    <input type="hidden" data-sf-role="suggestionFields" value="Title,Content" />
+    <input type="hidden" data-sf-role="language" value="en" />
+    <input type="hidden" data-sf-role="siteId" value="eb22740b-f21e-4cb6-bcd5-07e7856ac5e2" />
+    <input type="hidden" data-sf-role="suggestionsRoute" value="/restapi/search/suggestions" />
+    <input type="hidden" data-sf-role="searchTextBoxId" value='#eb060415-d1ac-4023-9e0c-db94bdec6277' />
+    <input type="hidden" data-sf-role="searchButtonId" value='#5fe34266-7f84-47d3-84e1-70ca7bf95f28' />
+    <input type="hidden" data-sf-role="scoringSettings" value='' />
+    <input type="hidden" data-sf-role="searchInAllSitesInTheIndex" value='' />
+</div>
+</div>
+
+
+
+
+
+
+
+<div >
+    <div ><div></div><div class="modal fade" id="externalLinkModal" tabindex="-1" role="dialog" aria-labelledby="externalLinkModalTitle" aria-hidden="true"><div class="modal-dialog" role="document"><div class="modal-content"><div class="modal-header"><h4 class="modal-title" id="externalLinkModalTitle">You are leaving the CHG website</h4><button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" id="externalLinkClose"><span aria-hidden="true">&times;</span>
+ </button></div><div class="modal-body"><p id="externalLinkModalMessage">&nbsp;</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="externalLinkCancel">Cancel
+ </button><button type="button" class="btn btn-primary" id="externalLinkContinue">Continue
+ </button></div></div></div></div></div>    
+</div>
+<div >
+    <div ><div class="d-print-none"><div name="google_translate_element"></div><div class="container g-0"><div class="justify-content-end d-none d-lg-flex d-xl-flex d-xxl-flex"><div class="search-box-lg-parent"></div><div class="align-self-center p-2"><a href="/members/chg-benefits/member-services" role="button" class="nav-link"><svg viewBox="0 0 16 16" class="bi bi-telephone-outbound" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><title>Contact Us</title>
+ <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877zM11 .5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V1.707l-4.146 4.147a.5.5 0 0 1-.708-.708L14.293 1H11.5a.5.5 0 0 1-.5-.5"></path></svg>
+ <span class="ps-2">Contact Us</span>
+ </a>
+ </div><div class="align-self-center p-2">|</div><div class="align-self-center p-2 dropdown"><a aria-expanded="false" data-bs-toggle="dropdown" role="button" href="" class="nav-link" data-sf-ec-immutable=""><svg viewBox="0 0 16 16" class="bi bi-globe-americas" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><title>Language</title>
+ <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M2.04 4.326c.325 1.329 2.532 2.54 3.717 3.19.48.263.793.434.743.484q-.121.12-.242.234c-.416.396-.787.749-.758 1.266.035.634.618.824 1.214 1.017.577.188 1.168.38 1.286.983.082.417-.075.988-.22 1.52-.215.782-.406 1.48.22 1.48 1.5-.5 3.798-3.186 4-5 .138-1.243-2-2-3.5-2.5-.478-.16-.755.081-.99.284-.172.15-.322.279-.51.216-.445-.148-2.5-2-1.5-2.5.78-.39.952-.171 1.227.182.078.099.163.208.273.318.609.304.662-.132.723-.633.039-.322.081-.671.277-.867.434-.434 1.265-.791 2.028-1.12.712-.306 1.365-.587 1.579-.88A7 7 0 1 1 2.04 4.327Z"></path></svg>
+ <span translate="no" class="notranslate">Select Language </span>
+ <span class="ms-sm-auto ms-md-2">
+ <svg viewBox="0 0 16 16" class="bi bi-chevron-down" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" fill-rule="evenodd"></path></svg>
+ </span>
+ </a>
+
+ <ul id="languageDropdownList" class="dropdown-menu" style="max-height:360px;overflow-y:auto;"><div class="p-2 border-bottom"><input id="languageFilter" type="text" class="form-control" placeholder="Search language..." aria-label="Search language" /></div><li class="show-pointer" id="lEnglish" data-lang="en" data-label="english"><span translate="no" class="dropdown-item notranslate" data-sf-ec-immutable="">English</span></li><li class="show-pointer" id="lSpanish" data-lang="es" data-label="spanish"><span translate="no" data-sf-ec-immutable="" class="dropdown-item notranslate">Spanish</span></li><li class="show-pointer" id="lVietnamese" data-lang="vi" data-label="vietnamese"><span translate="no" data-sf-ec-immutable="" class="dropdown-item notranslate">Vietnamese</span></li><li class="show-pointer" id="lArabic" data-lang="ar" data-label="arabic"><span translate="no" data-sf-ec-immutable="" class="dropdown-item notranslate">Arabic</span></li><li class="show-pointer" id="lTagalog" data-lang="tl" data-label="tagalog"><span translate="no" data-sf-ec-immutable="" class="dropdown-item notranslate">Tagalog</span></li><li class="show-pointer" id="lFarsie" data-lang="fa" data-label="farsie"><span translate="no" type="button" class="dropdown-item notranslate">Farsi</span></li><li class="show-pointer" id="lChinese" data-lang="zh-TW" data-label="chinese"><span translate="no" data-sf-ec-immutable="" class="dropdown-item notranslate">Chinese/Mandarin</span></li><li></li><li class="show-pointer" id="lRussian" data-lang="ru" data-label="russian"><span translate="no" class="dropdown-item">Russian</span></li><hr /><li class="show-pointer" id="lAbkhaz" data-lang="ab" data-label="abkhaz"><span translate="no" class="dropdown-item">Abkhaz</span></li><li class="show-pointer" id="lAcehnese" data-lang="ace" data-label="acehnese"><span translate="no" class="dropdown-item">Acehnese</span></li><li class="show-pointer" id="lAcholi" data-lang="ach" data-label="acholi"><span translate="no" class="dropdown-item">Acholi</span></li><li class="show-pointer" id="lAfar" data-lang="aa" data-label="afar"><span translate="no" class="dropdown-item">Afar</span></li><li class="show-pointer" id="lAfrikaans" data-lang="af" data-label="afrikaans"><span translate="no" class="dropdown-item">Afrikaans</span></li><li class="show-pointer" id="lAlbanian" data-lang="sq" data-label="albanian"><span translate="no" class="dropdown-item">Albanian</span></li><li class="show-pointer" id="lAlur" data-lang="alz" data-label="alur"><span translate="no" class="dropdown-item">Alur</span></li><li class="show-pointer" id="lAmharic" data-lang="am" data-label="amharic"><span translate="no" class="dropdown-item">Amharic</span></li><li class="show-pointer" id="lArmenian" data-lang="hy" data-label="armenian"><span translate="no" class="dropdown-item">Armenian</span></li><li class="show-pointer" id="lAssamese" data-lang="as" data-label="assamese"><span translate="no" class="dropdown-item">Assamese</span></li><li class="show-pointer" id="lAvar" data-lang="av" data-label="avar"><span translate="no" class="dropdown-item">Avar</span></li><li class="show-pointer" id="lAwadhi" data-lang="awa" data-label="awadhi"><span translate="no" class="dropdown-item">Awadhi</span></li><li class="show-pointer" id="lAymara" data-lang="ay" data-label="aymara"><span translate="no" class="dropdown-item">Aymara</span></li><li class="show-pointer" id="lAzerbaijani" data-lang="az" data-label="azerbaijani"><span translate="no" class="dropdown-item">Azerbaijani</span></li><li class="show-pointer" id="lBalinese" data-lang="ban" data-label="balinese"><span translate="no" class="dropdown-item">Balinese</span></li><li class="show-pointer" id="lBaluchi" data-lang="bal" data-label="baluchi"><span translate="no" class="dropdown-item">Baluchi</span></li><li class="show-pointer" id="lBambara" data-lang="bm" data-label="bambara"><span translate="no" class="dropdown-item">Bambara</span></li><li class="show-pointer" id="lBaoule" data-lang="bci" data-label="baoule"><span translate="no" class="dropdown-item">Baoule</span></li><li class="show-pointer" id="lBashkir" data-lang="ba" data-label="bashkir"><span translate="no" class="dropdown-item">Bashkir</span></li><li class="show-pointer" id="lBasque" data-lang="eu" data-label="basque"><span translate="no" class="dropdown-item">Basque</span></li><li class="show-pointer" id="lBatakKaro" data-lang="btx" data-label="batak karo"><span translate="no" class="dropdown-item">Batak Karo</span></li><li class="show-pointer" id="lBatakSimalungun" data-lang="bts" data-label="batak simalungun"><span translate="no" class="dropdown-item">Batak Simalungun</span></li><li class="show-pointer" id="lBatakToba" data-lang="bbc" data-label="batak toba"><span translate="no" class="dropdown-item">Batak Toba</span></li><li class="show-pointer" id="lBelarusian" data-lang="be" data-label="belarusian"><span translate="no" class="dropdown-item">Belarusian</span></li><li class="show-pointer" id="lBemba" data-lang="bem" data-label="bemba"><span translate="no" class="dropdown-item">Bemba</span></li><li class="show-pointer" id="lBengali" data-lang="bn" data-label="bengali"><span translate="no" class="dropdown-item">Bengali</span></li><li class="show-pointer" id="lBetawi" data-lang="bew" data-label="betawi"><span translate="no" class="dropdown-item">Betawi</span></li><li class="show-pointer" id="lBhojpuri" data-lang="bho" data-label="bhojpuri"><span translate="no" class="dropdown-item">Bhojpuri</span></li><li class="show-pointer" id="lBikol" data-lang="bik" data-label="bikol"><span translate="no" class="dropdown-item">Bikol</span></li><li class="show-pointer" id="lBosnian" data-lang="bs" data-label="bosnian"><span translate="no" class="dropdown-item">Bosnian</span></li><li class="show-pointer" id="lBreton" data-lang="br" data-label="breton"><span translate="no" class="dropdown-item">Breton</span></li><li class="show-pointer" id="lBulgarian" data-lang="bg" data-label="bulgarian"><span translate="no" class="dropdown-item">Bulgarian</span></li><li class="show-pointer" id="lBuryat" data-lang="bua" data-label="buryat"><span translate="no" class="dropdown-item">Buryat</span></li><li class="show-pointer" id="lCantonese" data-lang="yue" data-label="cantonese"><span translate="no" class="dropdown-item">Cantonese</span></li><li class="show-pointer" id="lCatalan" data-lang="ca" data-label="catalan"><span translate="no" class="dropdown-item">Catalan</span></li><li class="show-pointer" id="lCebuano" data-lang="ceb" data-label="cebuano"><span translate="no" class="dropdown-item">Cebuano</span></li><li class="show-pointer" id="lChamorro" data-lang="ch" data-label="chamorro"><span translate="no" class="dropdown-item">Chamorro</span></li><li class="show-pointer" id="lChechen" data-lang="ce" data-label="chechen"><span translate="no" class="dropdown-item">Chechen</span></li><li class="show-pointer" id="lChichewa" data-lang="ny" data-label="chichewa"><span translate="no" class="dropdown-item">Chichewa</span></li><li class="show-pointer" id="lChuukese" data-lang="chk" data-label="chuukese"><span translate="no" class="dropdown-item">Chuukese</span></li><li class="show-pointer" id="lChuvash" data-lang="cv" data-label="chuvash"><span translate="no" class="dropdown-item">Chuvash</span></li><li class="show-pointer" id="lCorsican" data-lang="co" data-label="corsican"><span translate="no" class="dropdown-item">Corsican</span></li><li class="show-pointer" id="lCrimeanTatarCyrillic" data-lang="crh" data-label="crimean tatar cyrillic"><span translate="no" class="dropdown-item">Crimean Tatar (Cyrillic)</span></li><li class="show-pointer" id="lCrimeanTatarLatin" data-lang="crh-Latn" data-label="crimean tatar latin"><span translate="no" class="dropdown-item">Crimean Tatar (Latin)</span></li><li class="show-pointer" id="lCroatian" data-lang="hr" data-label="croatian"><span translate="no" class="dropdown-item">Croatian</span></li><li class="show-pointer" id="lCzech" data-lang="cs" data-label="czech"><span translate="no" class="dropdown-item">Czech</span></li><li class="show-pointer" id="lDanish" data-lang="da" data-label="danish"><span translate="no" class="dropdown-item">Danish</span></li><li class="show-pointer" id="lDari" data-lang="fa-AF" data-label="dari"><span translate="no" class="dropdown-item">Dari</span></li><li class="show-pointer" id="lDhivehi" data-lang="dv" data-label="dhivehi"><span translate="no" class="dropdown-item">Dhivehi</span></li><li class="show-pointer" id="lDinka" data-lang="din" data-label="dinka"><span translate="no" class="dropdown-item">Dinka</span></li><li class="show-pointer" id="lDogri" data-lang="doi" data-label="dogri"><span translate="no" class="dropdown-item">Dogri</span></li><li class="show-pointer" id="lDombe" data-lang="dov" data-label="dombe"><span translate="no" class="dropdown-item">Dombe</span></li><li class="show-pointer" id="lDutch" data-lang="nl" data-label="dutch"><span translate="no" class="dropdown-item">Dutch</span></li><li class="show-pointer" id="lDyula" data-lang="dyu" data-label="dyula"><span translate="no" class="dropdown-item">Dyula</span></li><li class="show-pointer" id="lDzongkha" data-lang="dz" data-label="dzongkha"><span translate="no" class="dropdown-item">Dzongkha</span></li><li class="show-pointer" id="lEsperanto" data-lang="eo" data-label="esperanto"><span translate="no" class="dropdown-item">Esperanto</span></li><li class="show-pointer" id="lEstonian" data-lang="et" data-label="estonian"><span translate="no" class="dropdown-item">Estonian</span></li><li class="show-pointer" id="lEwe" data-lang="ee" data-label="ewe"><span translate="no" class="dropdown-item">Ewe</span></li><li class="show-pointer" id="lFaroese" data-lang="fo" data-label="faroese"><span translate="no" class="dropdown-item">Faroese</span></li><li class="show-pointer" id="lFijian" data-lang="fj" data-label="fijian"><span translate="no" class="dropdown-item">Fijian</span></li><li class="show-pointer" id="lFinnish" data-lang="fi" data-label="finnish"><span translate="no" class="dropdown-item">Finnish</span></li><li class="show-pointer" id="lFon" data-lang="fon" data-label="fon"><span translate="no" class="dropdown-item">Fon</span></li><li class="show-pointer" id="lFrench" data-lang="fr" data-label="french"><span translate="no" class="dropdown-item">French</span></li><li class="show-pointer" id="lFrenchCanada" data-lang="fr-CA" data-label="french canada"><span translate="no" class="dropdown-item">French (Canada)</span></li><li class="show-pointer" id="lFrisian" data-lang="fy" data-label="frisian"><span translate="no" class="dropdown-item">Frisian</span></li><li class="show-pointer" id="lFriulian" data-lang="fur" data-label="friulian"><span translate="no" class="dropdown-item">Friulian</span></li><li class="show-pointer" id="lFulani" data-lang="ff" data-label="fulani"><span translate="no" class="dropdown-item">Fulani</span></li><li class="show-pointer" id="lGa" data-lang="gaa" data-label="ga"><span translate="no" class="dropdown-item">Ga</span></li><li class="show-pointer" id="lGalician" data-lang="gl" data-label="galician"><span translate="no" class="dropdown-item">Galician</span></li><li class="show-pointer" id="lGeorgian" data-lang="ka" data-label="georgian"><span translate="no" class="dropdown-item">Georgian</span></li><li class="show-pointer" id="lGerman" data-lang="de" data-label="german"><span translate="no" class="dropdown-item">German</span></li><li class="show-pointer" id="lGreek" data-lang="el" data-label="greek"><span translate="no" class="dropdown-item">Greek</span></li><li class="show-pointer" id="lGuarani" data-lang="gn" data-label="guarani"><span translate="no" class="dropdown-item">Guarani</span></li><li class="show-pointer" id="lGujarati" data-lang="gu" data-label="gujarati"><span translate="no" class="dropdown-item">Gujarati</span></li><li class="show-pointer" id="lHaitianCreole" data-lang="ht" data-label="haitian creole"><span translate="no" class="dropdown-item">Haitian Creole</span></li><li class="show-pointer" id="lHakhaChin" data-lang="cnh" data-label="hakha chin"><span translate="no" class="dropdown-item">Hakha Chin</span></li><li class="show-pointer" id="lHausa" data-lang="ha" data-label="hausa"><span translate="no" class="dropdown-item">Hausa</span></li><li class="show-pointer" id="lHawaiian" data-lang="haw" data-label="hawaiian"><span translate="no" class="dropdown-item">Hawaiian</span></li><li class="show-pointer" id="lHebrew" data-lang="iw" data-label="hebrew"><span translate="no" class="dropdown-item">Hebrew</span></li><li class="show-pointer" id="lHiligaynon" data-lang="hil" data-label="hiligaynon"><span translate="no" class="dropdown-item">Hiligaynon</span></li><li class="show-pointer" id="lHindi" data-lang="hi" data-label="hindi"><span translate="no" class="dropdown-item">Hindi</span></li><li class="show-pointer" id="lHmong" data-lang="hmn" data-label="hmong"><span translate="no" class="dropdown-item">Hmong</span></li><li class="show-pointer" id="lHungarian" data-lang="hu" data-label="hungarian"><span translate="no" class="dropdown-item">Hungarian</span></li><li class="show-pointer" id="lHunsrik" data-lang="hrx" data-label="hunsrik"><span translate="no" class="dropdown-item">Hunsrik</span></li><li class="show-pointer" id="lIban" data-lang="iba" data-label="iban"><span translate="no" class="dropdown-item">Iban</span></li><li class="show-pointer" id="lIcelandic" data-lang="is" data-label="icelandic"><span translate="no" class="dropdown-item">Icelandic</span></li><li class="show-pointer" id="lIgbo" data-lang="ig" data-label="igbo"><span translate="no" class="dropdown-item">Igbo</span></li><li class="show-pointer" id="lIlocano" data-lang="ilo" data-label="ilocano"><span translate="no" class="dropdown-item">Ilocano</span></li><li class="show-pointer" id="lIndonesian" data-lang="id" data-label="indonesian"><span translate="no" class="dropdown-item">Indonesian</span></li><li class="show-pointer" id="lInuktutLatin" data-lang="iu-Latn" data-label="inuktut latin"><span translate="no" class="dropdown-item">Inuktut (Latin)</span></li><li class="show-pointer" id="lInuktutSyllabics" data-lang="iu" data-label="inuktut syllabics"><span translate="no" class="dropdown-item">Inuktut (Syllabics)</span></li><li class="show-pointer" id="lIrish" data-lang="ga" data-label="irish"><span translate="no" class="dropdown-item">Irish</span></li><li class="show-pointer" id="lItalian" data-lang="it" data-label="italian"><span translate="no" class="dropdown-item">Italian</span></li><li class="show-pointer" id="lJamaicanPatois" data-lang="jam" data-label="jamaican patois"><span translate="no" class="dropdown-item">Jamaican Patois</span></li><li class="show-pointer" id="lJapanese" data-lang="ja" data-label="japanese"><span translate="no" class="dropdown-item">Japanese</span></li><li class="show-pointer" id="lJavanese" data-lang="jw" data-label="javanese"><span translate="no" class="dropdown-item">Javanese</span></li><li class="show-pointer" id="lJingpo" data-lang="kac" data-label="jingpo"><span translate="no" class="dropdown-item">Jingpo</span></li><li class="show-pointer" id="lKalaallisut" data-lang="kl" data-label="kalaallisut"><span translate="no" class="dropdown-item">Kalaallisut</span></li><li class="show-pointer" id="lKannada" data-lang="kn" data-label="kannada"><span translate="no" class="dropdown-item">Kannada</span></li><li class="show-pointer" id="lKanuri" data-lang="kr" data-label="kanuri"><span translate="no" class="dropdown-item">Kanuri</span></li><li class="show-pointer" id="lKapampangan" data-lang="pam" data-label="kapampangan"><span translate="no" class="dropdown-item">Kapampangan</span></li><li class="show-pointer" id="lKazakh" data-lang="kk" data-label="kazakh"><span translate="no" class="dropdown-item">Kazakh</span></li><li class="show-pointer" id="lKhasi" data-lang="kha" data-label="khasi"><span translate="no" class="dropdown-item">Khasi</span></li><li class="show-pointer" id="lKhmer" data-lang="km" data-label="khmer"><span translate="no" class="dropdown-item">Khmer</span></li><li class="show-pointer" id="lKiga" data-lang="cgg" data-label="kiga"><span translate="no" class="dropdown-item">Kiga</span></li><li class="show-pointer" id="lKikongo" data-lang="kg" data-label="kikongo"><span translate="no" class="dropdown-item">Kikongo</span></li><li class="show-pointer" id="lKinyarwanda" data-lang="rw" data-label="kinyarwanda"><span translate="no" class="dropdown-item">Kinyarwanda</span></li><li class="show-pointer" id="lKituba" data-lang="ktu" data-label="kituba"><span translate="no" class="dropdown-item">Kituba</span></li><li class="show-pointer" id="lKokborok" data-lang="trp" data-label="kokborok"><span translate="no" class="dropdown-item">Kokborok</span></li><li class="show-pointer" id="lKomi" data-lang="kv" data-label="komi"><span translate="no" class="dropdown-item">Komi</span></li><li class="show-pointer" id="lKonkani" data-lang="gom" data-label="konkani"><span translate="no" class="dropdown-item">Konkani</span></li><li class="show-pointer" id="lKorean" data-lang="ko" data-label="korean"><span translate="no" class="dropdown-item">Korean</span></li><li class="show-pointer" id="lKrio" data-lang="kri" data-label="krio"><span translate="no" class="dropdown-item">Krio</span></li><li class="show-pointer" id="lKurdishKurmanji" data-lang="ku" data-label="kurdish kurmanji"><span translate="no" class="dropdown-item">Kurdish (Kurmanji)</span></li><li class="show-pointer" id="lKurdishSorani" data-lang="ckb" data-label="kurdish sorani"><span translate="no" class="dropdown-item">Kurdish (Sorani)</span></li><li class="show-pointer" id="lKyrgyz" data-lang="ky" data-label="kyrgyz"><span translate="no" class="dropdown-item">Kyrgyz</span></li><li class="show-pointer" id="lLao" data-lang="lo" data-label="lao"><span translate="no" class="dropdown-item">Lao</span></li><li class="show-pointer" id="lLatgalian" data-lang="ltg" data-label="latgalian"><span translate="no" class="dropdown-item">Latgalian</span></li><li class="show-pointer" id="lLatin" data-lang="la" data-label="latin"><span translate="no" class="dropdown-item">Latin</span></li><li class="show-pointer" id="lLatvian" data-lang="lv" data-label="latvian"><span translate="no" class="dropdown-item">Latvian</span></li><li class="show-pointer" id="lLigurian" data-lang="lij" data-label="ligurian"><span translate="no" class="dropdown-item">Ligurian</span></li><li class="show-pointer" id="lLimburgish" data-lang="li" data-label="limburgish"><span translate="no" class="dropdown-item">Limburgish</span></li><li class="show-pointer" id="lLingala" data-lang="ln" data-label="lingala"><span translate="no" class="dropdown-item">Lingala</span></li><li class="show-pointer" id="lLithuanian" data-lang="lt" data-label="lithuanian"><span translate="no" class="dropdown-item">Lithuanian</span></li><li class="show-pointer" id="lLombard" data-lang="lmo" data-label="lombard"><span translate="no" class="dropdown-item">Lombard</span></li><li class="show-pointer" id="lLuganda" data-lang="lg" data-label="luganda"><span translate="no" class="dropdown-item">Luganda</span></li><li class="show-pointer" id="lLuo" data-lang="luo" data-label="luo"><span translate="no" class="dropdown-item">Luo</span></li><li class="show-pointer" id="lLuxembourgish" data-lang="lb" data-label="luxembourgish"><span translate="no" class="dropdown-item">Luxembourgish</span></li><li class="show-pointer" id="lMacedonian" data-lang="mk" data-label="macedonian"><span translate="no" class="dropdown-item">Macedonian</span></li><li class="show-pointer" id="lMadurese" data-lang="mad" data-label="madurese"><span translate="no" class="dropdown-item">Madurese</span></li><li class="show-pointer" id="lMaithili" data-lang="mai" data-label="maithili"><span translate="no" class="dropdown-item">Maithili</span></li><li class="show-pointer" id="lMakassar" data-lang="mak" data-label="makassar"><span translate="no" class="dropdown-item">Makassar</span></li><li class="show-pointer" id="lMalagasy" data-lang="mg" data-label="malagasy"><span translate="no" class="dropdown-item">Malagasy</span></li><li class="show-pointer" id="lMalay" data-lang="ms" data-label="malay"><span translate="no" class="dropdown-item">Malay</span></li><li class="show-pointer" id="lMalayJawi" data-lang="ms-Arab" data-label="malay jawi"><span translate="no" class="dropdown-item">Malay (Jawi)</span></li><li class="show-pointer" id="lMalayalam" data-lang="ml" data-label="malayalam"><span translate="no" class="dropdown-item">Malayalam</span></li><li class="show-pointer" id="lMaltese" data-lang="mt" data-label="maltese"><span translate="no" class="dropdown-item">Maltese</span></li><li class="show-pointer" id="lMam" data-lang="mam" data-label="mam"><span translate="no" class="dropdown-item">Mam</span></li><li class="show-pointer" id="lManx" data-lang="gv" data-label="manx"><span translate="no" class="dropdown-item">Manx</span></li><li class="show-pointer" id="lMaori" data-lang="mi" data-label="maori"><span translate="no" class="dropdown-item">Maori</span></li><li class="show-pointer" id="lMarathi" data-lang="mr" data-label="marathi"><span translate="no" class="dropdown-item">Marathi</span></li><li class="show-pointer" id="lMarshallese" data-lang="mh" data-label="marshallese"><span translate="no" class="dropdown-item">Marshallese</span></li><li class="show-pointer" id="lMarwadi" data-lang="mwr" data-label="marwadi"><span translate="no" class="dropdown-item">Marwadi</span></li><li class="show-pointer" id="lMauritianCreole" data-lang="mfe" data-label="mauritian creole"><span translate="no" class="dropdown-item">Mauritian Creole</span></li><li class="show-pointer" id="lMeadowMari" data-lang="chm" data-label="meadow mari"><span translate="no" class="dropdown-item">Meadow Mari</span></li><li class="show-pointer" id="lMeiteilonManipuri" data-lang="mni-Mtei" data-label="meiteilon manipuri"><span translate="no" class="dropdown-item">Meiteilon (Manipuri)</span></li><li class="show-pointer" id="lMinang" data-lang="min" data-label="minang"><span translate="no" class="dropdown-item">Minang</span></li><li class="show-pointer" id="lMizo" data-lang="lus" data-label="mizo"><span translate="no" class="dropdown-item">Mizo</span></li><li class="show-pointer" id="lMongolian" data-lang="mn" data-label="mongolian"><span translate="no" class="dropdown-item">Mongolian</span></li><li class="show-pointer" id="lMyanmarBurmese" data-lang="my" data-label="myanmar burmese"><span translate="no" class="dropdown-item">Myanmar (Burmese)</span></li><li class="show-pointer" id="lNahuatlEasternHuasteca" data-lang="nhe" data-label="nahuatl eastern huasteca"><span translate="no" class="dropdown-item">Nahuatl (Eastern Huasteca)</span></li><li class="show-pointer" id="lNdau" data-lang="ndc-ZW" data-label="ndau"><span translate="no" class="dropdown-item">Ndau</span></li><li class="show-pointer" id="lNdebeleSouth" data-lang="nr" data-label="ndebele south"><span translate="no" class="dropdown-item">Ndebele (South)</span></li><li class="show-pointer" id="lNepalbhasaNewari" data-lang="new" data-label="nepalbhasa newari"><span translate="no" class="dropdown-item">Nepalbhasa (Newari)</span></li><li class="show-pointer" id="lNepali" data-lang="ne" data-label="nepali"><span translate="no" class="dropdown-item">Nepali</span></li><li class="show-pointer" id="lNKo" data-lang="bm-Nkoo" data-label="nko"><span translate="no" class="dropdown-item">NKo</span></li><li class="show-pointer" id="lNorwegian" data-lang="no" data-label="norwegian"><span translate="no" class="dropdown-item">Norwegian</span></li><li class="show-pointer" id="lNuer" data-lang="nus" data-label="nuer"><span translate="no" class="dropdown-item">Nuer</span></li><li class="show-pointer" id="lOccitan" data-lang="oc" data-label="occitan"><span translate="no" class="dropdown-item">Occitan</span></li><li class="show-pointer" id="lOdiaOriya" data-lang="or" data-label="odia oriya"><span translate="no" class="dropdown-item">Odia (Oriya)</span></li><li class="show-pointer" id="lOromo" data-lang="om" data-label="oromo"><span translate="no" class="dropdown-item">Oromo</span></li><li class="show-pointer" id="lOssetian" data-lang="os" data-label="ossetian"><span translate="no" class="dropdown-item">Ossetian</span></li><li class="show-pointer" id="lPangasinan" data-lang="pag" data-label="pangasinan"><span translate="no" class="dropdown-item">Pangasinan</span></li><li class="show-pointer" id="lPapiamento" data-lang="pap" data-label="papiamento"><span translate="no" class="dropdown-item">Papiamento</span></li><li class="show-pointer" id="lPashto" data-lang="ps" data-label="pashto"><span translate="no" class="dropdown-item">Pashto</span></li><li class="show-pointer" id="lPolish" data-lang="pl" data-label="polish"><span translate="no" class="dropdown-item">Polish</span></li><li class="show-pointer" id="lPortugueseBrazil" data-lang="pt" data-label="portuguese brazil"><span translate="no" class="dropdown-item">Portuguese (Brazil)</span></li><li class="show-pointer" id="lPortuguesePortugal" data-lang="pt-PT" data-label="portuguese portugal"><span translate="no" class="dropdown-item">Portuguese (Portugal)</span></li><li class="show-pointer" id="lPunjabiGurmukhi" data-lang="pa" data-label="punjabi gurmukhi"><span translate="no" class="dropdown-item">Punjabi (Gurmukhi)</span></li><li class="show-pointer" id="lPunjabiShahmukhi" data-lang="pa-Arab" data-label="punjabi shahmukhi"><span translate="no" class="dropdown-item">Punjabi (Shahmukhi)</span></li><li class="show-pointer" id="lQuechua" data-lang="qu" data-label="quechua"><span translate="no" class="dropdown-item">Quechua</span></li><li class="show-pointer" id="lQeqchi" data-lang="kek" data-label="qeqchi"><span translate="no" class="dropdown-item">Qʼeqchiʼ</span></li><li class="show-pointer" id="lRomani" data-lang="rom" data-label="romani"><span translate="no" class="dropdown-item">Romani</span></li><li class="show-pointer" id="lRomanian" data-lang="ro" data-label="romanian"><span translate="no" class="dropdown-item">Romanian</span></li><li class="show-pointer" id="lRundi" data-lang="rn" data-label="rundi"><span translate="no" class="dropdown-item">Rundi</span></li><li class="show-pointer" id="lSamiNorth" data-lang="se" data-label="sami north"><span translate="no" class="dropdown-item">Sami (North)</span></li><li class="show-pointer" id="lSamoan" data-lang="sm" data-label="samoan"><span translate="no" class="dropdown-item">Samoan</span></li><li class="show-pointer" id="lSango" data-lang="sg" data-label="sango"><span translate="no" class="dropdown-item">Sango</span></li><li class="show-pointer" id="lSanskrit" data-lang="sa" data-label="sanskrit"><span translate="no" class="dropdown-item">Sanskrit</span></li><li class="show-pointer" id="lSantaliLatin" data-lang="sat-Latn" data-label="santali latin"><span translate="no" class="dropdown-item">Santali (Latin)</span></li><li class="show-pointer" id="lSantaliOlChiki" data-lang="sat" data-label="santali ol chiki"><span translate="no" class="dropdown-item">Santali (Ol Chiki)</span></li><li class="show-pointer" id="lScotsGaelic" data-lang="gd" data-label="scots gaelic"><span translate="no" class="dropdown-item">Scots Gaelic</span></li><li class="show-pointer" id="lSepedi" data-lang="nso" data-label="sepedi"><span translate="no" class="dropdown-item">Sepedi</span></li><li class="show-pointer" id="lSerbian" data-lang="sr" data-label="serbian"><span translate="no" class="dropdown-item">Serbian</span></li><li class="show-pointer" id="lSesotho" data-lang="st" data-label="sesotho"><span translate="no" class="dropdown-item">Sesotho</span></li><li class="show-pointer" id="lSeychelloisCreole" data-lang="crs" data-label="seychellois creole"><span translate="no" class="dropdown-item">Seychellois Creole</span></li><li class="show-pointer" id="lShan" data-lang="shn" data-label="shan"><span translate="no" class="dropdown-item">Shan</span></li><li class="show-pointer" id="lShona" data-lang="sn" data-label="shona"><span translate="no" class="dropdown-item">Shona</span></li><li class="show-pointer" id="lSicilian" data-lang="scn" data-label="sicilian"><span translate="no" class="dropdown-item">Sicilian</span></li><li class="show-pointer" id="lSilesian" data-lang="szl" data-label="silesian"><span translate="no" class="dropdown-item">Silesian</span></li><li class="show-pointer" id="lSindhi" data-lang="sd" data-label="sindhi"><span translate="no" class="dropdown-item">Sindhi</span></li><li class="show-pointer" id="lSinhala" data-lang="si" data-label="sinhala"><span translate="no" class="dropdown-item">Sinhala</span></li><li class="show-pointer" id="lSlovak" data-lang="sk" data-label="slovak"><span translate="no" class="dropdown-item">Slovak</span></li><li class="show-pointer" id="lSlovenian" data-lang="sl" data-label="slovenian"><span translate="no" class="dropdown-item">Slovenian</span></li><li class="show-pointer" id="lSomali" data-lang="so" data-label="somali"><span translate="no" class="dropdown-item">Somali</span></li><li class="show-pointer" id="lSundanese" data-lang="su" data-label="sundanese"><span translate="no" class="dropdown-item">Sundanese</span></li><li class="show-pointer" id="lSusu" data-lang="sus" data-label="susu"><span translate="no" class="dropdown-item">Susu</span></li><li class="show-pointer" id="lSwahili" data-lang="sw" data-label="swahili"><span translate="no" class="dropdown-item">Swahili</span></li><li class="show-pointer" id="lSwati" data-lang="ss" data-label="swati"><span translate="no" class="dropdown-item">Swati</span></li><li class="show-pointer" id="lSwedish" data-lang="sv" data-label="swedish"><span translate="no" class="dropdown-item">Swedish</span></li><li class="show-pointer" id="lTahitian" data-lang="ty" data-label="tahitian"><span translate="no" class="dropdown-item">Tahitian</span></li><li class="show-pointer" id="lTajik" data-lang="tg" data-label="tajik"><span translate="no" class="dropdown-item">Tajik</span></li><li class="show-pointer" id="lTamazight" data-lang="ber-Latn" data-label="tamazight"><span translate="no" class="dropdown-item">Tamazight</span></li><li class="show-pointer" id="lTamazightTifinagh" data-lang="ber" data-label="tamazight tifinagh"><span translate="no" class="dropdown-item">Tamazight (Tifinagh)</span></li><li class="show-pointer" id="lTamil" data-lang="ta" data-label="tamil"><span translate="no" class="dropdown-item">Tamil</span></li><li class="show-pointer" id="lTatar" data-lang="tt" data-label="tatar"><span translate="no" class="dropdown-item">Tatar</span></li><li class="show-pointer" id="lTelugu" data-lang="te" data-label="telugu"><span translate="no" class="dropdown-item">Telugu</span></li><li class="show-pointer" id="lTetum" data-lang="tet" data-label="tetum"><span translate="no" class="dropdown-item">Tetum</span></li><li class="show-pointer" id="lThai" data-lang="th" data-label="thai"><span translate="no" class="dropdown-item">Thai</span></li><li class="show-pointer" id="lTibetan" data-lang="bo" data-label="tibetan"><span translate="no" class="dropdown-item">Tibetan</span></li><li class="show-pointer" id="lTigrinya" data-lang="ti" data-label="tigrinya"><span translate="no" class="dropdown-item">Tigrinya</span></li><li class="show-pointer" id="lTiv" data-lang="tiv" data-label="tiv"><span translate="no" class="dropdown-item">Tiv</span></li><li class="show-pointer" id="lTokPisin" data-lang="tpi" data-label="tok pisin"><span translate="no" class="dropdown-item">Tok Pisin</span></li><li class="show-pointer" id="lTongan" data-lang="to" data-label="tongan"><span translate="no" class="dropdown-item">Tongan</span></li><li class="show-pointer" id="lTshiluba" data-lang="lua" data-label="tshiluba"><span translate="no" class="dropdown-item">Tshiluba</span></li><li class="show-pointer" id="lTsonga" data-lang="ts" data-label="tsonga"><span translate="no" class="dropdown-item">Tsonga</span></li><li class="show-pointer" id="lTswana" data-lang="tn" data-label="tswana"><span translate="no" class="dropdown-item">Tswana</span></li><li class="show-pointer" id="lTulu" data-lang="tcy" data-label="tulu"><span translate="no" class="dropdown-item">Tulu</span></li><li class="show-pointer" id="lTumbuka" data-lang="tum" data-label="tumbuka"><span translate="no" class="dropdown-item">Tumbuka</span></li><li class="show-pointer" id="lTurkish" data-lang="tr" data-label="turkish"><span translate="no" class="dropdown-item">Turkish</span></li><li class="show-pointer" id="lTurkmen" data-lang="tk" data-label="turkmen"><span translate="no" class="dropdown-item">Turkmen</span></li><li class="show-pointer" id="lTuvan" data-lang="tyv" data-label="tuvan"><span translate="no" class="dropdown-item">Tuvan</span></li><li class="show-pointer" id="lTwi" data-lang="ak" data-label="twi"><span translate="no" class="dropdown-item">Twi</span></li><li class="show-pointer" id="lUdmurt" data-lang="udm" data-label="udmurt"><span translate="no" class="dropdown-item">Udmurt</span></li><li class="show-pointer" id="lUkrainian" data-lang="uk" data-label="ukrainian"><span translate="no" class="dropdown-item">Ukrainian</span></li><li class="show-pointer" id="lUrdu" data-lang="ur" data-label="urdu"><span translate="no" class="dropdown-item">Urdu</span></li><li class="show-pointer" id="lUyghur" data-lang="ug" data-label="uyghur"><span translate="no" class="dropdown-item">Uyghur</span></li><li class="show-pointer" id="lUzbek" data-lang="uz" data-label="uzbek"><span translate="no" class="dropdown-item">Uzbek</span></li><li class="show-pointer" id="lVenda" data-lang="ve" data-label="venda"><span translate="no" class="dropdown-item">Venda</span></li><li class="show-pointer" id="lVenetian" data-lang="vec" data-label="venetian"><span translate="no" class="dropdown-item">Venetian</span></li><li class="show-pointer" id="lWaray" data-lang="war" data-label="waray"><span translate="no" class="dropdown-item">Waray</span></li><li class="show-pointer" id="lWelsh" data-lang="cy" data-label="welsh"><span translate="no" class="dropdown-item">Welsh</span></li><li class="show-pointer" id="lWolof" data-lang="wo" data-label="wolof"><span translate="no" class="dropdown-item">Wolof</span></li><li class="show-pointer" id="lXhosa" data-lang="xh" data-label="xhosa"><span translate="no" class="dropdown-item">Xhosa</span></li><li class="show-pointer" id="lYakut" data-lang="sah" data-label="yakut"><span translate="no" class="dropdown-item">Yakut</span></li><li class="show-pointer" id="lYiddish" data-lang="yi" data-label="yiddish"><span translate="no" class="dropdown-item">Yiddish</span></li><li class="show-pointer" id="lYoruba" data-lang="yo" data-label="yoruba"><span translate="no" class="dropdown-item">Yoruba</span></li><li class="show-pointer" id="lYucatecMaya" data-lang="yua" data-label="yucatec maya"><span translate="no" class="dropdown-item">Yucatec Maya</span></li><li class="show-pointer" id="lZapotec" data-lang="zap" data-label="zapotec"><span translate="no" class="dropdown-item">Zapotec</span></li><li class="show-pointer" id="lZulu" data-lang="zu" data-label="zulu"><span translate="no" class="dropdown-item">Zulu</span></li></ul><div style="display:none;"><div name="google_translate_element"></div></div></div></div></div><div class="container g-0 d-none d-lg-block d-xl-block d-xxl-block"><div class="d-flex"><div><a href="/" class="navbar-brand"><img src="/images/default-source/logo/logo/logo.png?sfvrsn=5feeb351_1" alt="Community Health Group" /></a>
+ </div><div class="ms-auto align-self-center"><a href="/providers/authorizations/after-hours-on-call-request" class="btn btn-outline-primary mx-2">After Hours On-Call Request</a>
+ <a class="btn btn-outline-primary mx-2" target="_blank" href="https://extra.chgsd.com/Login.aspx?ReturnUrl=%2f" data-sf-ec-immutable="">Provider Login</a>
+ <a class="btn btn-primary" target="_blank" href="https://memberportal.chgsd.com/" data-sf-ec-immutable="">Member Login</a>
+ </div></div></div><div class="d-none d-lg-block d-xl-block d-xxl-block"><hr class="nav-divider" /></div><nav class="navbar navbar-expand-lg"><div class="container-fluid g-0"><a class="navbar-brand d-block d-lg-none" href="/"><img src="/images/default-source/logo/logo/logo-small.png?sfvrsn=d4dfc6a3_1" alt="" /></a>
+ <button aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbarNavDropdown" data-bs-target="#navbarNavDropdown" data-bs-toggle="collapse" type="button" class="navbar-toggler">
+ <span class="navbar-toggler-icon"></span></button><div id="navbarNavDropdown" class="collapse navbar-collapse container g-0"><div class="d-flex navbar-nav me-auto mb-2 mb-lg-0"><div class="nav-item p-2"><div class="dropdown"><a aria-expanded="false" aria-haspopup="true" data-bs-toggle="dropdown" role="button" id="navbarDropdown" href="" class="nav-link d-flex align-items-center" data-sf-ec-immutable="">Become a Member<span class="ms-auto">
+ <svg viewBox="0 0 16 16" class="bi bi-chevron-down" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" fill-rule="evenodd"></path></svg>
+ </span>
+ </a>
+ <div aria-labelledby="navbarDropdown" class="dropdown-menu dropdown-menu-md"><a href="/chg-plans/marketing-referral" class="dropdown-item mb-3"><div class="d-flex align-items-center"><div class="ms-1 lh-1"><h4 class="mb-1">Get Help Enrolling</h4><p class="mb-0 fs-6">Find the right plan with personalized help</p></div></div></a>
+ <div class="dropdown-divider"></div><a href="/chg-plans/medi-cal" class="dropdown-item mb-3"><div class="d-flex align-items-center"><div class="ms-1 lh-1"><h4 class="mb-1">Medi-Cal</h4><p class="mb-0 fs-6">California's public health insurance program</p></div></div></a>
+ <div class="dropdown-divider"></div><a href="/chg-plans/communicare-advantage" class="dropdown-item mb-3"><div class="d-flex align-items-center"><div class="ms-1 lh-1"><h4 class="mb-1">CommuniCare Advantage</h4><p class="mb-1 fs-6">(HMO D-SNP)</p><p class="mb-0 fs-6">Combines Medicare and Medi-Cal benefits</p></div></div></a>
+ <div class="dropdown-divider"></div><a href="/chg-plans/community-y-mas" class="dropdown-item mb-3"><div class="d-flex align-items-center"><div class="ms-1 lh-1"><h4 class="mb-1">Community y M&aacute;s</h4><p class="mb-1 fs-6">(HMO C-SNP)</p><p class="mb-0 fs-6">Medicare plan for chronic care needs</p></div></div></a>
+ </div></div></div><div class="nav-item p-2"><div class="dropdown"><a aria-expanded="false" aria-haspopup="true" data-bs-toggle="dropdown" role="button" id="navbarDropdown" href="" class="nav-link d-flex align-items-center" data-sf-ec-immutable="">For Members
+                                <span class="ms-auto">
+ <svg viewBox="0 0 16 16" class="bi bi-chevron-down" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" fill-rule="evenodd"></path></svg>
+ </span>
+ </a>
+ <div aria-labelledby="navbarDropdown" class="dropdown-menu dropdown-menu-md"><a href="/members/my-health-plan" class="dropdown-item mb-3"><div class="d-flex align-items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" height="32" width="32"><title>Heart</title>
+ <path fill="currentColor" d="M6 18.7241C6 12.6409 10.0359 7 15.5625 7C19.3976 7 22.2434 9.53088 24 13.1211C25.7565 9.53111 28.6022 7 32.4375 7C37.9647 7 42 12.6419 42 18.7241C42 31.7444 24 41 24 41C24 41 6 32.3045 6 18.7241Z"></path></svg>
+ <div class="ms-3 lh-1"><h4 class="mb-1">My Health Plan</h4><p class="mb-0 fs-6">Benefits, access care and plan information</p></div></div></a>
+ <a href="/members/healthy-living" class="dropdown-item mb-3">
+ <div class="d-flex align-items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" height="32" width="32"><title>Stretch</title>
+ <path fill="currentColor" d="M28.3003 0.000152446C30.2693 -0.0167476 31.9998 0.868555 31.0003 2.90005C29.7338 5.16655 28.4669 7.43375 27.2003 9.70025C27.5335 10.9334 27.8669 12.167 28.2003 13.4002C28.4101 14.1806 28.3162 15.2915 28.8003 15.8002C30.6667 16.9002 32.5338 18.0003 34.4002 19.1002C35.8503 20.2119 36.6888 22.2374 37.8003 23.7001C38.5131 24.6384 40.728 26.2465 40.0003 28.1002C39.0161 30.3637 33.3716 30.5318 31.3003 32.0001C32.8668 33.4334 34.4339 34.867 36.0003 36.3001C36.0003 39.7664 36.0003 43.2338 36.0003 46.7002C35.6337 47.0668 35.2669 47.4335 34.9002 47.8001C29.5495 50.5439 32.3714 40.8039 31.3003 38.3001C28.8043 37.0948 25.1204 31.5566 22.1002 31.8003C21.3909 33.8544 19.4857 35.8613 18.3003 37.6003C15.9879 40.9925 14.2394 44.9281 11.5003 47.9002C10.6266 47.9737 9.75272 47.9808 9.00026 47.8001C8.54069 47.2142 7.56655 46.4116 8.00026 45.0002C9.56675 42.5003 11.1338 39.9999 12.7003 37.5002C16.0605 33.0714 18.5757 28.1052 21.5003 23.2001C22.6669 21.2338 23.8337 19.2666 25.0003 17.3002C24.4004 14.9005 23.8003 12.4999 23.2003 10.1002C22.8192 8.26535 27.2794 0.910352 28.3003 0.000152446ZM33.3003 8.80015C38.591 9.30545 38.7547 15.9024 33.9002 16.8002C30.9133 17.3527 28.5507 14.2381 29.6003 11.4001C30.2744 9.57715 31.4148 9.48475 33.3003 8.80015ZM33.0003 23.9002C32.2671 25.2334 31.5336 26.567 30.8003 27.9002C30.8337 27.9002 30.867 27.9002 30.9002 27.9002C32.2334 27.4002 33.567 26.9002 34.9002 26.4002C34.8003 26.3003 34.7004 26.2002 34.6003 26.1002C34.067 25.367 33.5336 24.6335 33.0003 23.9002Z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+
+ <div class="ms-3 lh-1"><h4 class="mb-1">Healthy Living</h4><p class="mb-0 fs-6">Health topics and classes at no cost</p></div></div></a>
+ <a href="/members/materials-and-resources/authorization-request" class="dropdown-item mb-3">
+ <div class="d-flex align-items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" height="32" width="32"><title>Book</title>
+ <path fill="currentColor" d="M36.9896 29.0025C33.3205 28.9646 31.2731 29.3354 27.378 30.9258L26.622 29.0742C30.7491 27.389 33.0599 26.9618 37.0103 27.0027L36.9896 29.0025Z"></path><path fill="currentColor" d="M27.378 26.9258C31.2731 25.3354 33.3205 24.9646 36.9896 25.0025L37.0103 23.0027C33.0599 22.9618 30.7491 23.389 26.622 25.0742L27.378 26.9258Z"></path><path fill="currentColor" d="M36.9896 21.0025C33.3205 20.9646 31.2731 21.3354 27.378 22.9258L26.622 21.0742C30.7491 19.389 33.0599 18.9618 37.0103 19.0027L36.9896 21.0025Z"></path><path fill="currentColor" d="M34.5 16V13H36.5V16H34.5Z"></path><path fill="currentColor" d="M31 14V17H33V14H31Z"></path><path fill="currentColor" d="M27.5 18V15H29.5V18H27.5Z"></path><path fill="currentColor" d="M11.0104 29.0025C14.6795 28.9646 16.7269 29.3354 20.622 30.9258L21.378 29.0742C17.2509 27.389 14.9401 26.9618 10.9896 27.0027L11.0104 29.0025Z"></path><path fill="currentColor" d="M20.622 26.9258C16.7269 25.3354 14.6795 24.9646 11.0104 25.0025L10.9896 23.0027C14.9401 22.9618 17.2509 23.389 21.378 25.0742L20.622 26.9258Z"></path><path fill="currentColor" d="M11.0104 21.0025C14.6795 20.9646 16.7269 21.3354 20.622 22.9258L21.378 21.0742C17.2509 19.389 14.9401 18.9618 10.9896 19.0027L11.0104 21.0025Z"></path><path fill="currentColor" d="M13.5 16V13H11.5V16H13.5Z"></path><path fill="currentColor" d="M17 14V17H15V14H17Z"></path><path fill="currentColor" d="M20.5 18V15H18.5V18H20.5Z"></path><path fill="currentColor" d="M42 10.9838C42.4057 11.073 42.8198 11.1686 43.2434 11.2707C43.6888 11.378 44 11.7783 44 12.2365V37.7749C44 38.4077 43.4173 38.8804 42.7957 38.7618C36.5832 37.5766 32.3951 37.4936 26.6742 38.3611C26.1781 39.3339 25.1669 40 24 40C22.8331 40 21.8219 39.3339 21.3258 38.3611C15.6049 37.4936 11.4168 37.5766 5.20425 38.7618C4.58268 38.8804 4 38.4077 4 37.7749V12.2365C4 11.7783 4.31119 11.378 4.75659 11.2707C5.18022 11.1686 5.59433 11.073 6 10.9838V10.524C6 9.63895 6.589 8.83011 7.48401 8.60493C13.6344 7.0576 18.1123 8.69563 23.2406 11.0814C23.4904 11.1326 23.7435 11.1855 24 11.2401C24.2565 11.1855 24.5096 11.1326 24.7594 11.0814C29.8877 8.69563 34.3656 7.0576 40.516 8.60493C41.411 8.83011 42 9.63895 42 10.524V10.9838ZM40 33.9681L40 33.967V10.5375C34.3416 9.12233 30.3169 10.6723 25 13.1762V36.4187L25.0028 36.4209C25.0034 36.4213 25.0041 36.4217 25.0047 36.4221C25.009 36.4244 25.0125 36.4251 25.0139 36.4252L25.015 36.4252L25.0173 36.4246C25.0186 36.4242 25.0204 36.4236 25.0227 36.4225C29.9319 34.2006 34.2143 32.9404 39.9457 33.9865C39.9564 33.9884 39.9645 33.9877 39.9714 33.9859C39.9795 33.9838 39.9871 33.9798 39.9932 33.9749C39.997 33.9719 39.999 33.9694 40 33.9681ZM22.9972 36.4209L23 36.4189V13.1772C17.6831 10.6732 13.6584 9.12233 8 10.5375V33.967L8.00001 33.9681C8.00095 33.9694 8.003 33.9719 8.00678 33.9749C8.01286 33.9798 8.02054 33.9838 8.02856 33.9859C8.03554 33.9877 8.04358 33.9884 8.05429 33.9865C13.7857 32.9404 18.0681 34.2006 22.9773 36.4225C22.9823 36.4248 22.9847 36.4252 22.985 36.4252L22.9861 36.4252C22.9877 36.4251 22.9921 36.4242 22.9972 36.4209Z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+
+ <div class="ms-3 lh-1"><h4 class="mb-1">Resources &amp; Materials</h4><p class="mb-0 fs-6">Forms, documents and other resources</p></div></div></a>
+ <div><div class="dropdown-divider"></div><div class="dropdown-header">Quick Links</div><a href="/members/chg-benefits/member-services" class="dropdown-item">Member Services</a>
+ <a href="/members/chg-benefits/interpreter-services" class="dropdown-item">Interpretation &amp; Translation</a>
+ <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasMemberHandbook" aria-controls="offcanvas" href="" class="dropdown-item" data-sf-ec-immutable="">Member Handbook</a>
+ <a href="/members/materials-and-resources/file-a-complaint" class="dropdown-item">GRIEVANCE FORM</a>
+ </div></div></div></div><div class="nav-item p-2"><div class="dropdown"><a aria-expanded="false" aria-haspopup="true" data-bs-toggle="dropdown" role="button" id="navbarDropdown" href="" class="nav-link d-flex align-items-center" data-sf-ec-immutable="">Find a Doctor &amp; More
+                                <span class="ms-auto">
+ <svg viewBox="0 0 16 16" class="bi bi-chevron-down" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" fill-rule="evenodd"></path></svg>
+ </span>
+ </a>
+ <div aria-labelledby="navbarDropdown" class="dropdown-menu dropdown-menu-md" target="_blank"><a href="https://providerdirectory.chgsd.com/SearchDirectoryPhy.aspx" class="dropdown-item mb-2" data-sf-ec-immutable=""><div class="d-flex align-items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" height="32" width="32"><title>Doctor</title>
+ <path fill="currentColor" d="M17.9135 23.7587C15.9528 23.238 12 21.7771 12 18.4633C12 14.0565 17.3781 8 17.3781 8C17.3781 8 19.1294 5 24.0547 5C28.9801 5 31.4975 8 31.4975 8C31.4975 8 35 11.9266 35 18.4633C35 21.8311 33.0243 23.1983 31.1087 23.7325C29.5532 25.5835 27.1541 26.7561 24.5 26.7561C21.8585 26.7561 19.4695 25.5946 17.9135 23.7587ZM18.4952 20.9173C19.4188 23.1409 21.727 24.7561 24.5 24.7561C25.6398 24.7561 26.701 24.4832 27.6199 24.0074C27.5789 24.0029 27.5572 24 27.5572 24C27.5572 24 33.5348 18.2316 28.5 11C27.9527 9.98305 19.6219 12.5 18.5 14C17.8264 14.9006 18.1383 18.3247 18.4952 20.9173Z" clip-rule="evenodd" fill-rule="evenodd"></path><path fill="currentColor" d="M14.4326 33.4416C13.5732 33.9692 13 34.9177 13 36C13 37.6569 14.3431 39 16 39C17.6569 39 19 37.6569 19 36C19 34.476 17.8636 33.2174 16.3919 33.0254C16.3591 32.9079 16.3249 32.7725 16.2901 32.6206C16.1703 32.0972 16.056 31.4332 15.9709 30.7512C15.8856 30.0679 15.8327 29.3904 15.8292 28.8375C15.8279 28.6348 15.8334 28.4582 15.8446 28.3101C16.2293 28.1997 16.6151 28.1003 17 28.0126C17.4413 27.9121 17.7025 28.433 17.9141 28.8551C17.9178 28.8624 17.9215 28.8698 17.9252 28.8771C17.9507 28.9281 17.9756 28.9774 18 29.0237H22.0639C22.9727 29.0235 23.4254 29.0236 23.8797 29.0237H23.898C24.3428 29.0238 24.7957 29.0239 25.6851 29.0237H29.7493C29.9775 28.5902 30.4972 27.8981 31 28.0126C31.5363 28.1348 32.0745 28.2798 32.6089 28.4456L32.6056 28.4472C32.6044 28.4449 32.6045 28.4453 32.6057 28.4487C32.6104 28.4627 32.6324 28.5281 32.6542 28.6699C32.6791 28.8313 32.6964 29.0411 32.7035 29.2937C32.7177 29.798 32.6894 30.411 32.6297 31.0287C32.5699 31.6456 32.4811 32.2429 32.3811 32.7144C32.359 32.8188 32.3369 32.9141 32.3152 33H31C30.6212 33 30.275 33.214 30.1056 33.5528L29.1056 35.5528C29.0361 35.6916 29 35.8448 29 36V38C29 38.5523 29.4477 39 30 39H32V37H31V36.2361L31.618 35H34.382L35 36.2361V37H34V39H36C36.5523 39 37 38.5523 37 38V36C37 35.8448 36.9639 35.6916 36.8944 35.5528L35.8944 33.5528C35.725 33.214 35.3788 33 35 33H34.3643C34.4711 32.4673 34.56 31.8448 34.6203 31.2213C34.6856 30.5473 34.7198 29.8478 34.7027 29.2376L34.7019 29.2101C38.6895 30.8949 42 33.6661 42 36.5699V42H6V36.5699C6 33.5376 9.60993 30.6499 13.831 28.993C13.8424 29.6146 13.9013 30.3182 13.9862 30.9988C14.0779 31.7335 14.2029 32.4653 14.3406 33.0669C14.3701 33.1958 14.4008 33.3213 14.4326 33.4416Z"></path><path fill="currentColor" d="M16 37.0147C16.5384 37.0147 17 36.5742 17 36C17 35.4258 16.5384 34.9853 16 34.9853C15.4616 34.9853 15 35.4258 15 36C15 36.5742 15.4616 37.0147 16 37.0147Z"></path></svg>
+
+ <div class="ms-3 lh-1"><h4 class="mb-1">Doctors</h4></div></div></a>
+ <a href="https://providerdirectory.chgsd.com/SearchDirectoryHosp.aspx" class="dropdown-item mb-2" data-sf-ec-immutable="" target="_blank">
+ <div class="d-flex align-items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" height="32" width="32"><title>Hospitals</title>
+ <path fill="currentColor" d="M16 20H20V23H16V20Z"></path><path fill="currentColor" d="M20 25H16V28H20V25Z"></path><path fill="currentColor" d="M16 30H20V33H16V30Z"></path><path fill="currentColor" d="M26 20H22V23H26V20Z"></path><path fill="currentColor" d="M22 25H26V28H22V25Z"></path><path fill="currentColor" d="M26 30H22V33H26V30Z"></path><path fill="currentColor" d="M28 20H32V23H28V20Z"></path><path fill="currentColor" d="M32 25H28V28H32V25Z"></path><path fill="currentColor" d="M28 30H32V33H28V30Z"></path><path fill="currentColor" d="M31 6C31 4.89543 30.1046 4 29 4H19C17.8954 4 17 4.89543 17 6L10 6V8H12V42H9C8.44772 42 8 42.4477 8 43C8 43.5523 8.44772 44 9 44H39C39.5523 44 40 43.5523 40 43C40 42.4477 39.5523 42 39 42H36V8H38V6H31ZM29 18C30.1046 18 31 17.1046 31 16V11H34V42H31V38H32V36H16V38H17V42H14V11H17V16C17 17.1046 17.8954 18 19 18H29ZM23 42H25V38H23V42ZM34 8V9H31V8H34ZM14 9H17V8H14V9ZM20 10H23V7H25V10H28V12H25V15H23V12H20V10Z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+
+ <div class="ms-3 lh-1"><h4 class="mb-1">Hospitals</h4></div></div></a>
+ <a href="https://providerdirectory.chgsd.com/SearchDirectoryDXC.aspx" class="dropdown-item mb-2" data-sf-ec-immutable="" target="_blank">
+ <div class="d-flex align-items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" height="32" width="32"><title>Ray X</title>
+ <path fill="currentColor" d="M28.5 8.5C28.5 10.9853 26.4853 13 24 13C21.5147 13 19.5 10.9853 19.5 8.5C19.5 6.01472 21.5147 4 24 4C26.4853 4 28.5 6.01472 28.5 8.5ZM30 34H25.2645L26.0082 42.1811C26.105 43.246 27.0224 44.0464 28.0906 43.998C29.1589 43.9495 30 43.0693 30 42V34ZM22.7355 34H18V42C18 43.0693 18.8412 43.9495 19.9094 43.998C20.9776 44.0464 21.895 43.246 21.9918 42.1811L22.7355 34ZM35.9555 14H36.0463C36.0161 13.9993 35.9859 13.9993 35.9555 14ZM11.954 14C11.9839 13.9993 12.0138 13.9993 12.0438 14H11.954Z" clip-rule="evenodd" fill-rule="evenodd"></path><path fill="currentColor" d="M11 15C10.4477 15 10 15.4477 10 16V31C10 31.5523 10.4477 32 11 32H37C37.5523 32 38 31.5523 38 31V16C38 15.4477 37.5523 15 37 15H11ZM23 17V18.5H22.5C21.5691 18.5 20.5591 18.8008 19.8458 19.0602C19.4755 19.1948 19.1567 19.3291 18.9298 19.4299C18.816 19.4805 18.7245 19.5231 18.6601 19.5536C18.6279 19.5689 18.6025 19.5812 18.5844 19.59L18.5629 19.6006L18.5564 19.6038L18.5542 19.6049L18.5531 19.6054C18.5529 19.6055 18.5528 19.6056 19 20.5C19.4472 21.3944 19.4471 21.3945 19.447 21.3945L19.4487 21.3937L19.4613 21.3875C19.4732 21.3817 19.4922 21.3725 19.5176 21.3605C19.5685 21.3363 19.6449 21.3007 19.7421 21.2576C19.937 21.1709 20.212 21.0552 20.5292 20.9398C21.1909 20.6992 21.9309 20.5 22.5 20.5H23V22.5H22.2C21.0027 22.5 19.7465 23.1358 18.9067 23.6448C18.4612 23.9148 18.0788 24.1833 17.8079 24.3839C17.6719 24.4847 17.5627 24.5693 17.4863 24.6297C17.448 24.66 17.4179 24.6843 17.3966 24.7016L17.3713 24.7223L17.3638 24.7285L17.3614 24.7305L17.3605 24.7312C17.3603 24.7314 17.3598 24.7318 18 25.5C18.6402 26.2682 18.6401 26.2683 18.6399 26.2684L18.6426 26.2663L18.6582 26.2535C18.673 26.2415 18.6961 26.2228 18.727 26.1984C18.7888 26.1495 18.8812 26.0778 18.9984 25.9911C19.2337 25.8167 19.5638 25.5852 19.9433 25.3552C20.7535 24.8642 21.5973 24.5 22.2 24.5H23V26.6678C22.2986 26.865 21.6252 27.2103 21.0794 27.6016C20.6796 27.8883 20.3086 28.2276 20.0276 28.6006C19.7591 28.9572 19.5 29.4424 19.5 30H21.5C21.5 30.0043 21.4999 30.008 21.4998 30.0109C21.4997 30.0135 21.4995 30.0155 21.4995 30.0171C21.4993 30.0192 21.4993 30.0204 21.4994 30.0204C21.4995 30.0204 21.4999 30.0193 21.5007 30.0171C21.5059 30.0015 21.5297 29.9307 21.6252 29.8038C21.7556 29.6307 21.9657 29.4272 22.2449 29.227C22.8052 28.8252 23.4877 28.5464 24.032 28.5004C24.4937 28.5117 25.1478 28.7645 25.7243 29.1837C26.0071 29.3894 26.2259 29.6033 26.3641 29.7875C26.4653 29.9224 26.4921 29.9988 26.4987 30.0174L26.4995 30.0198C26.5 30.0212 26.5003 30.0219 26.5005 30.0219C26.501 30.0218 26.5 30.0145 26.5 30H28.5C28.5 29.4379 28.2324 28.9452 27.9641 28.5875C27.6803 28.2092 27.3054 27.8606 26.9007 27.5663C26.3675 27.1785 25.6989 26.8257 25 26.6391V24.5H26.1C26.8489 24.5 27.6186 24.8663 28.2631 25.3186C28.5735 25.5364 28.8285 25.7556 29.0048 25.9197C29.0925 26.0012 29.1594 26.0679 29.2026 26.1122C29.2241 26.1343 29.2397 26.1507 29.2488 26.1605L29.2571 26.1694C29.2569 26.1692 29.2567 26.169 30 25.5C30.7433 24.831 30.7431 24.8308 30.7429 24.8306L30.7414 24.829L30.7389 24.8262L30.7318 24.8184L30.7097 24.7946C30.6915 24.7751 30.6663 24.7485 30.6346 24.716C30.5711 24.6509 30.4809 24.5613 30.367 24.4553C30.1403 24.2444 29.814 23.9636 29.4119 23.6814C28.6314 23.1337 27.4511 22.5 26.1 22.5H25V20.5H25.75C26.4443 20.5 27.1193 20.7011 27.6432 20.9216C27.9003 21.0299 28.1092 21.1378 28.2509 21.2169C28.3215 21.2564 28.3747 21.2882 28.408 21.3087C28.4247 21.3189 28.4363 21.3263 28.4427 21.3304L28.4457 21.3323C28.4455 21.3322 28.4453 21.3321 29 20.5C29.5547 19.6679 29.5545 19.6678 29.5542 19.6676L29.5527 19.6666L29.5501 19.6649L29.5432 19.6604L29.5228 19.6472C29.5063 19.6366 29.484 19.6225 29.4562 19.6054C29.4007 19.5712 29.323 19.5249 29.2256 19.4706C29.0315 19.3622 28.7559 19.2201 28.4193 19.0784C27.7557 18.7989 26.8057 18.5 25.75 18.5H25.0009L25 17H23Z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+
+
+ <div class="ms-3 lh-1"><h4 class="mb-1">Imaging &amp; Tests</h4></div></div></a>
+ <a href="https://providerdirectory.chgsd.com/SearchDirectoryPharm.aspx" class="dropdown-item mb-2" data-sf-ec-immutable="" target="_blank">
+ <div class="d-flex align-items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" height="32" width="32"><title>Farmacy</title>
+ <path fill="currentColor" d="M27 15V4H10C9.44772 4 9 4.44772 9 5V43C9 43.5523 9.44772 44 10 44H38C38.5523 44 39 43.5523 39 43V16H28C27.4477 16 27 15.5523 27 15ZM29 14V4.58579L38.4142 14H29ZM17 19C17 18.4477 17.4477 18 18 18H23C25.2091 18 27 19.7909 27 22C27 24.0759 25.4186 25.7825 23.3948 25.9808L27 29.5859L30.2929 26.293L31.7072 27.7072L28.4142 31.0001L31.7071 34.293L30.2928 35.7072L27 32.4143L23.7072 35.7072L22.2929 34.293L25.5858 31.0001L20.5857 26H19V33H17V25V19ZM23 24H19V20H23C24.1046 20 25 20.8954 25 22C25 23.1046 24.1046 24 23 24Z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+ <div class="ms-3 lh-1"><h4 class="mb-1">Pharmacies</h4></div></div></a>
+ <a data-sf-ec-immutable="" class="dropdown-item mb-2" href="https://providerdirectory.chgsd.com/SearchDirectoryBHT.aspx" target="_blank">
+ <div class="d-flex align-items-center"><svg viewBox="0 0 16 16" fill="currentColor" height="32" width="32" xmlns="http://www.w3.org/2000/svg"><title>Cloudy</title>
+ <path d="M11.473 11a4.5 4.5 0 0 0-8.72-.99A3 3 0 0 0 3 16h8.5a2.5 2.5 0 0 0 0-5z"></path><path d="M10.5 1.5a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zm3.743 1.964a.5.5 0 1 0-.707-.707l-.708.707a.5.5 0 0 0 .708.708zm-7.779-.707a.5.5 0 0 0-.707.707l.707.708a.5.5 0 1 0 .708-.708zm1.734 3.374a2 2 0 1 1 3.296 2.198q.3.423.516.898a3 3 0 1 0-4.84-3.225q.529.017 1.028.129m4.484 4.074c.6.215 1.125.59 1.522 1.072a.5.5 0 0 0 .039-.742l-.707-.707a.5.5 0 0 0-.854.377M14.5 6.5a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z"></path></svg>
+ <div class="ms-3 lh-1"><h4 class="mb-1">Behavioral Health</h4></div></div></a>
+ <a href="https://providerdirectory.chgsd.com/SearchDirectoryUrg.aspx" class="dropdown-item mb-2" data-sf-ec-immutable="" target="_blank">
+ <div class="d-flex align-items-center"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 640 512"><title>Ambulance</title>
+ <path d="M224 0a128 128 0 1 1 0 256A128 128 0 1 1 224 0zM178.3 304l91.4 0c20.6 0 40.4 3.5 58.8 9.9C323 331 320 349.1 320 368c0 59.5 29.5 112.1 74.8 144L29.7 512C13.3 512 0 498.7 0 482.3C0 383.8 79.8 304 178.3 304zM352 368a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-80c-8.8 0-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-48c0-8.8-7.2-16-16-16z"></path></svg>
+ <div class="ms-3 lh-1"><h4 class="mb-1">Urgent Care Centers</h4></div></div></a>
+ </div></div></div><div class="nav-item p-2"><div class="dropdown"><a data-sf-ec-immutable="" aria-expanded="false" role="button" data-bs-auto-close="outside" data-bs-toggle="dropdown" class="nav-link d-flex align-items-center" id="aboutUsDropdown" href="#">About Us
+
+                                <span class="ms-auto">
+ <svg aria-hidden="true" viewBox="0 0 16 16" class="bi bi-chevron-down" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" fill-rule="evenodd"></path></svg>
+ </span>
+ </a>
+
+ <ul aria-labelledby="aboutUsDropdown" class="dropdown-menu dropdown-menu-md"><li><a href="/about-us/about-chg" class="dropdown-item">About CHG
+                                    </a>
+ </li><li><a href="/about-us/message-from-the-ceo" class="dropdown-item">Message from the CEO
+                                    </a>
+ </li><li><a href="/about-us/affiliations" class="dropdown-item">Affiliations
+ </a>
+ </li><li><a href="/about-us/career" class="dropdown-item">Careers
+ </a>
+ </li><li><a href="/about-us/chg-rideshare-privacy-policy" class="dropdown-item">CHG Rideshare Privacy Policy
+                                    </a>
+ </li><li><a href="/about-us/community-reinvestment-and-community-reinvestment-report" class="dropdown-item">Community Reinvestment &amp; Report
+                                    </a>
+ </li><li><a href="/about-us/compliance" class="dropdown-item">Compliance
+ </a>
+ </li><li><a href="/about-us/fdr-portal" class="dropdown-item">FDR Portal
+                                    </a>
+ </li><li class="dropdown dropdown-submenu dropend"><a href="#" class="dropdown-item dropdown-list-group-item d-flex align-items-center" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" data-sf-ec-immutable=""><span>FHIR Developer API</span>
+
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="ms-auto" viewBox="0 0 256 512" aria-hidden="true"><path d="M17.525 36.465l-7.071 7.07c-4.686 4.686-4.686 12.284 0 16.971L205.947 256 10.454 451.494c-4.686 4.686-4.686 12.284 0 16.971l7.071 7.07c4.686 4.686 12.284 4.686 16.97 0l211.051-211.05c4.686-4.686 4.686-12.284 0-16.97L34.495 36.465c-4.686-4.687-12.284-4.687-16.97 0z"></path></svg>
+ </a>
+
+ <ul class="dropdown-menu pt-0"><li><a href="/about-us/fhir-developer-api" class="dropdown-item">FHIR Developer API
+                                            </a>
+ </li><li><a href="/about-us/fhir-developer-api/p2p-API" class="dropdown-item">Payer to Payer Information and Education
+                                            </a>
+ </li></ul></li><li><a href="/about-us/mission-vision-statement" class="dropdown-item">Mission &amp; Vision
+                                    </a>
+ </li><li><a href="/about-us/mou-memorandum-of-understanding" class="dropdown-item">Memoranda of Understanding
+                                    </a>
+ </li><li><a href="/about-us/population-health" class="dropdown-item">Population Health
+                                    </a>
+ </li><li><a href="/about-us/quality" class="dropdown-item">Quality
+ </a>
+ </li></ul></div></div><div class="nav-item p-2"><div class="dropdown"><a aria-expanded="false" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" href="#" class="nav-link d-flex align-items-center" data-sf-ec-immutable="">For Providers
+                                <span class="ms-auto">
+ <svg viewBox="0 0 16 16" class="bi bi-chevron-down" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" fill-rule="evenodd"></path></svg>
+ </span>
+ </a>
+
+ <ul class="dropdown-menu dropdown-menu-md"><li class="dropdown dropdown-submenu dropend"><a href="#" class="dropdown-list-group-item" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" data-sf-ec-immutable=""><div class="ms-1 lh-1"><h5 class="mb-1 dropdown-item d-flex"><span>Most Used</span>
+ <span class="ms-auto">
+ <svg fill="currentColor" height="16" viewBox="0 0 256 512" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M17.525 36.465l-7.071 7.07c-4.686 4.686-4.686 12.284 0 16.971L205.947 256 10.454 451.494c-4.686 4.686-4.686 12.284 0 16.971l7.071 7.07c4.686 4.686 12.284 4.686 16.97 0l211.051-211.05c4.686-4.686 4.686-12.284 0-16.971L34.495 36.465c-4.686-4.687-12.284-4.687-16.97 0z"></path></svg>
+ </span>
+ </h5></div></a>
+ <ul class="dropdown-menu pt-0"><li class="dropdown-item"><a href="/providers/authorizations/modify-service-authorization-request" class="dropdown-item">Modify an Authorization</a></li><li class="dropdown-item"><a href="/providers/claims/claim-status" class="dropdown-item">Check a Claim Status</a></li><li class="dropdown-item"><a href="/providers/provider-services/provider-disputes" class="dropdown-item">Provider Disputes</a></li><li class="dropdown-item"><a href="https://providerdirectory.chgsd.com/SearchDirectoryPhy.aspx" class="dropdown-item" data-sf-ec-immutable="">Search Provider Directory</a></li><li class="dropdown-item"><a href="https://extra.chgsd.com/Login.aspx?ReturnUrl=%2f" class="dropdown-item" data-sf-ec-immutable="" target="_blank">Provider Portal Sign in</a></li></ul></li><li class="dropdown dropdown-submenu dropend"><a href="#" class="dropdown-list-group-item" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" data-sf-ec-immutable=""><div class="ms-1 lh-1"><h5 class="mb-1 dropdown-item d-flex"><span>Claims</span>
+ <span class="ms-auto">
+ <svg fill="currentColor" height="16" viewBox="0 0 256 512" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M17.525 36.465l-7.071 7.07c-4.686 4.686-4.686 12.284 0 16.971L205.947 256 10.454 451.494c-4.686 4.686-4.686 12.284 0 16.971l7.071 7.07c4.686 4.686 12.284 4.686 16.97 0l211.051-211.05c4.686-4.686 4.686-12.284 0-16.971L34.495 36.465c-4.686-4.687-12.284-4.687-16.97 0z"></path></svg>
+ </span>
+ </h5></div></a>
+ <ul class="dropdown-menu pt-0"><li class="dropdown-item"><a href="/providers/claims/submit-a-claim" class="dropdown-item">Submitting a Claim</a>
+ </li><li class="dropdown-item"><a href="/providers/claims/claim-status" class="dropdown-item">Check a Claim Status</a>
+ </li></ul></li><li class="dropdown dropdown-submenu dropend"><a href="#" class="dropdown-list-group-item" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" data-sf-ec-immutable=""><div class="ms-1 lh-1"><h5 class="mb-1 dropdown-item d-flex"><span>Authorizations</span>
+ <span class="ms-auto">
+ <svg fill="currentColor" height="16" viewBox="0 0 256 512" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M17.525 36.465l-7.071 7.07c-4.686 4.686-4.686 12.284 0 16.971L205.947 256 10.454 451.494c-4.686 4.686-4.686 12.284 0 16.971l7.071 7.07c4.686 4.686 12.284 4.686 16.97 0l211.051-211.05c4.686-4.686 4.686-12.284 0-16.971L34.495 36.465c-4.686-4.687-12.284-4.687-16.97 0z"></path></svg>
+ </span>
+ </h5></div></a>
+ <ul class="dropdown-menu pt-0"><li class="dropdown-item"><a href="/providers/authorizations/service-authorization-request" class="dropdown-item">Service Authorization Request</a>
+ </li><li class="dropdown-item"><a href="/providers/authorizations/modify-service-authorization-request" class="dropdown-item">Modify Service Authorization Request</a>
+ </li><li class="dropdown-item"><a href="/providers/authorizations/referral-request-resources" class="dropdown-item">Referral Request</a>
+ </li><li class="dropdown-item"><a href="/providers/authorizations/after-hours-on-call-request" class="dropdown-item">After Hours On-Call Request</a>
+ </li><li class="dropdown-header">Forms</li><li class="dropdown-item"><a href="/providers/forms/request-to-update-rendering-refer-to-provider" class="dropdown-item">Request to update <br data-sf-ec-immutable="" />rendering/refer to provider</a>
+ </li><li class="dropdown-item"><a href="/providers/forms/request-to-change-the-facility" class="dropdown-item">Request to Change the Facility</a>
+ </li><li class="dropdown-item"><a href="/providers/forms/add-or-change-cpt-codes-in-existing-authorization" class="dropdown-item">Add or change CPT codes <br data-sf-ec-immutable="" />in existing authorization</a>
+ </li><li class="dropdown-item"><a href="/providers/forms/add-change-diagnosis-code" class="dropdown-item">Add/Change Diagnosis Code</a>
+ </li><li class="dropdown-item"><a href="/providers/forms/provider-dispute-resolution-request" class="dropdown-item">Provider Dispute Resolution</a>
+ </li></ul></li><li class="dropdown dropdown-submenu dropend"><a href="#" class="dropdown-list-group-item" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" data-sf-ec-immutable=""><div class="ms-1 lh-1"><h5 class="mb-1 dropdown-item d-flex"><span>Provider Services</span>
+ <span class="ms-auto">
+ <svg fill="currentColor" height="16" viewBox="0 0 256 512" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M17.525 36.465l-7.071 7.07c-4.686 4.686-4.686 12.284 0 16.971L205.947 256 10.454 451.494c-4.686 4.686-4.686 12.284 0 16.971l7.071 7.07c4.686 4.686 12.284 4.686 16.97 0l211.051-211.05c4.686-4.686 4.686-12.284 0-16.971L34.495 36.465c-4.686-4.687-12.284-4.687-16.97 0z"></path></svg>
+ </span>
+ </h5></div></a>
+ <ul class="dropdown-menu pt-0"><li class="dropdown-item"><a href="/providers/provider-services/provider-disputes" class="dropdown-item">Provider Disputes</a>
+ </li><li class="dropdown-item"><a href="/providers/provider-services/provider-newsletter" class="dropdown-item">Provider Newsletter</a>
+ </li><li class="dropdown-item"><a href="/providers/provider-services/provider-alerts" class="dropdown-item">Provider Alerts</a>
+ </li><li class="dropdown-item"><a href="/providers/provider-services/provider-office-hours" class="dropdown-item">Provider Office Hours</a>
+ </li><li class="dropdown-item"><a href="/providers/provider-services/join-our-network" class="dropdown-item">Join Our Network</a>
+ </li><li class="dropdown-item"><a href="/providers/provider-services/skilled-nursing-facility-quality-payments" class="dropdown-item">Skilled Nursing Facility<br data-sf-ec-immutable="" />Quality Payments</a>
+ </li><li class="dropdown-item"><a href="/providers/provider-services/provider-API" class="dropdown-item">Provider API Information and Education<br data-sf-ec-immutable="" /></a>
+ </li></ul></li><li class="dropdown dropdown-submenu dropend"><a href="#" class="dropdown-list-group-item" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" data-sf-ec-immutable=""><div class="ms-1 lh-1"><h5 class="mb-1 dropdown-item d-flex"><span>Pharmacy</span>
+ <span class="ms-auto">
+ <svg fill="currentColor" height="16" viewBox="0 0 256 512" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M17.525 36.465l-7.071 7.07c-4.686 4.686-4.686 12.284 0 16.971L205.947 256 10.454 451.494c-4.686 4.686-4.686 12.284 0 16.971l7.071 7.07c4.686 4.686 12.284 4.686 16.97 0l211.051-211.05c4.686-4.686 4.686-12.284 0-16.971L34.495 36.465c-4.686-4.687-12.284-4.687-16.97 0z"></path></svg>
+ </span>
+ </h5></div></a>
+ <ul class="dropdown-menu pt-0"><li class="dropdown-item"><a href="/providers/pharmacy/formularies" class="dropdown-item">Formularies</a>
+ </li></ul></li><li class="dropdown dropdown-submenu dropend"><a href="#" class="dropdown-list-group-item" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" data-sf-ec-immutable=""><div class="ms-1 lh-1"><h5 class="mb-1 dropdown-item d-flex"><span>Resources</span>
+ <span class="ms-auto">
+ <svg fill="currentColor" height="16" viewBox="0 0 256 512" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M17.525 36.465l-7.071 7.07c-4.686 4.686-4.686 12.284 0 16.971L205.947 256 10.454 451.494c-4.686 4.686-4.686 12.284 0 16.971l7.071 7.07c4.686 4.686 12.284 4.686 16.97 0l211.051-211.05c4.686-4.686 4.686-12.284 0-16.971L34.495 36.465c-4.686-4.687-12.284-4.687-16.97 0z"></path></svg>
+ </span>
+ </h5></div></a>
+ <ul class="dropdown-menu pt-0"><li class="dropdown-item"><a href="/providers/resources/clinical-guidelines" class="dropdown-item">Clinical Guidelines</a>
+ </li><li class="dropdown-item"><a href="/providers/resources/enhanced-care-management-and-community-supports-services" class="dropdown-item">Enhanced Care Management and <br data-sf-ec-immutable="" />Community Supports Services</a>
+ </li><li class="dropdown-item"><a href="/providers/resources/covid-19-postcards" class="dropdown-item">COVID-19 Postcards</a>
+ </li><li class="dropdown-item"><a href="/providers/resources/anti-fraud" class="dropdown-item">Anti Fraud</a>
+ </li><li class="dropdown-item"><a href="/providers/resources/cultural-humility---linguistic-resources" class="dropdown-item">Cultural Humility &amp; Linguistic Resources</a>
+ </li><li class="dropdown-item"><a href="/providers/resources/delegation" class="dropdown-item">Delegation</a>
+ </li><li class="dropdown-item"><a href="/providers/resources/provider-emergency-factsheet" class="dropdown-item">Provider Emergency Factsheet</a>
+ </li><li class="dropdown-item"><a href="/providers/resources/new-provider-orientation" class="dropdown-item">New Provider Orientation</a>
+ </li><li class="dropdown-item"><a href="/providers/resources/resource-list" class="dropdown-item">More Provider Resources</a>
+ </li><li class="dropdown-item"><hr class="dropdown-divider" /></li><li class="dropdown-header">Resources for Members</li><li class="dropdown-item"><a href="/providers/resources/resources-for-members/stay-healthy" class="dropdown-item">Stay Healthy</a>
+ </li><li class="dropdown-item"><a href="/providers/resources/resources-for-members/prenatal-risk-assessment-tool" class="dropdown-item">Prenatal Risk Assessment Tool</a>
+ </li></ul></li></ul></div></div><div class="nav-item p-2 d-block d-lg-none"><div class="dropdown"><a aria-expanded="false" aria-haspopup="true" data-bs-toggle="dropdown" role="button" id="navbarDropdown" href="" class="nav-link d-flex" data-sf-ec-immutable=""><svg viewBox="0 0 16 16" class="bi bi-globe-americas" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><title>Globe</title>
+ <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M2.04 4.326c.325 1.329 2.532 2.54 3.717 3.19.48.263.793.434.743.484q-.121.12-.242.234c-.416.396-.787.749-.758 1.266.035.634.618.824 1.214 1.017.577.188 1.168.38 1.286.983.082.417-.075.988-.22 1.52-.215.782-.406 1.48.22 1.48 1.5-.5 3.798-3.186 4-5 .138-1.243-2-2-3.5-2.5-.478-.16-.755.081-.99.284-.172.15-.322.279-.51.216-.445-.148-2.5-2-1.5-2.5.78-.39.952-.171 1.227.182.078.099.163.208.273.318.609.304.662-.132.723-.633.039-.322.081-.671.277-.867.434-.434 1.265-.791 2.028-1.12.712-.306 1.365-.587 1.579-.88A7 7 0 1 1 2.04 4.327Z"></path></svg>
+ <span class="ps-2">Select Language </span>
+ <span class="ms-auto">
+ <svg viewBox="0 0 16 16" class="bi bi-chevron-down" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><title>Expand</title>
+ <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" fill-rule="evenodd"></path></svg>
+ </span>
+ </a>
+
+ <ul id="languageDropdownListNav" class="dropdown-menu" style="max-height:24rem;overflow-y:auto;"><li data-lang="en" class="dropdown dropdown-submenu dropend" id="lEnglishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">English</h4></li><li data-lang="es" class="dropdown dropdown-submenu dropend" id="lSpanishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Spanish</h4></li><li data-lang="vi" class="dropdown dropdown-submenu dropend" id="lVietnameseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Vietnamese</h4></li><li data-lang="ar" class="dropdown dropdown-submenu dropend" id="lArabicNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Arabic</h4></li><li data-lang="tl" class="dropdown dropdown-submenu dropend" id="lTagalogNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tagalog</h4></li><li data-lang="fa" class="dropdown dropdown-submenu dropend" id="lFarsiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Farsi</h4></li><li data-lang="zh-TW" class="dropdown dropdown-submenu dropend" id="lChineseTraditionalNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Chinese (Traditional)</h4></li><li><hr class="m-0" /></li><li data-lang="ab" class="dropdown dropdown-submenu dropend" id="lAbkhazNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Abkhaz</h4></li><li data-lang="ace" class="dropdown dropdown-submenu dropend" id="lAcehneseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Acehnese</h4></li><li data-lang="ach" class="dropdown dropdown-submenu dropend" id="lAcholiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Acholi</h4></li><li data-lang="aa" class="dropdown dropdown-submenu dropend" id="lAfarNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Afar</h4></li><li data-lang="af" class="dropdown dropdown-submenu dropend" id="lAfrikaansNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Afrikaans</h4></li><li data-lang="sq" class="dropdown dropdown-submenu dropend" id="lAlbanianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Albanian</h4></li><li data-lang="alz" class="dropdown dropdown-submenu dropend" id="lAlurNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Alur</h4></li><li data-lang="am" class="dropdown dropdown-submenu dropend" id="lAmharicNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Amharic</h4></li><li data-lang="hy" class="dropdown dropdown-submenu dropend" id="lArmenianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Armenian</h4></li><li data-lang="as" class="dropdown dropdown-submenu dropend" id="lAssameseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Assamese</h4></li><li data-lang="av" class="dropdown dropdown-submenu dropend" id="lAvarNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Avar</h4></li><li data-lang="awa" class="dropdown dropdown-submenu dropend" id="lAwadhiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Awadhi</h4></li><li data-lang="ay" class="dropdown dropdown-submenu dropend" id="lAymaraNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Aymara</h4></li><li data-lang="az" class="dropdown dropdown-submenu dropend" id="lAzerbaijaniNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Azerbaijani</h4></li><li data-lang="ban" class="dropdown dropdown-submenu dropend" id="lBalineseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Balinese</h4></li><li data-lang="bal" class="dropdown dropdown-submenu dropend" id="lBaluchiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Baluchi</h4></li><li data-lang="bm" class="dropdown dropdown-submenu dropend" id="lBambaraNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Bambara</h4></li><li data-lang="bci" class="dropdown dropdown-submenu dropend" id="lBaouleNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Baoul&eacute;</h4></li><li data-lang="ba" class="dropdown dropdown-submenu dropend" id="lBashkirNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Bashkir</h4></li><li data-lang="eu" class="dropdown dropdown-submenu dropend" id="lBasqueNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Basque</h4></li><li data-lang="btx" class="dropdown dropdown-submenu dropend" id="lBatakKaroNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Batak Karo</h4></li><li data-lang="bts" class="dropdown dropdown-submenu dropend" id="lBatakSimalungunNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Batak Simalungun</h4></li><li data-lang="bbc" class="dropdown dropdown-submenu dropend" id="lBatakTobaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Batak Toba</h4></li><li data-lang="be" class="dropdown dropdown-submenu dropend" id="lBelarusianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Belarusian</h4></li><li data-lang="bem" class="dropdown dropdown-submenu dropend" id="lBembaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Bemba</h4></li><li data-lang="bn" class="dropdown dropdown-submenu dropend" id="lBengaliNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Bengali</h4></li><li data-lang="bew" class="dropdown dropdown-submenu dropend" id="lBetawiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Betawi</h4></li><li data-lang="bho" class="dropdown dropdown-submenu dropend" id="lBhojpuriNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Bhojpuri</h4></li><li data-lang="bik" class="dropdown dropdown-submenu dropend" id="lBikolNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Bikol</h4></li><li data-lang="bs" class="dropdown dropdown-submenu dropend" id="lBosnianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Bosnian</h4></li><li data-lang="br" class="dropdown dropdown-submenu dropend" id="lBretonNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Breton</h4></li><li data-lang="bg" class="dropdown dropdown-submenu dropend" id="lBulgarianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Bulgarian</h4></li><li data-lang="bua" class="dropdown dropdown-submenu dropend" id="lBuryatNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Buryat</h4></li><li data-lang="yue" class="dropdown dropdown-submenu dropend" id="lCantoneseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Cantonese</h4></li><li data-lang="ca" class="dropdown dropdown-submenu dropend" id="lCatalanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Catalan</h4></li><li data-lang="ceb" class="dropdown dropdown-submenu dropend" id="lCebuanoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Cebuano</h4></li><li data-lang="ch" class="dropdown dropdown-submenu dropend" id="lChamorroNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Chamorro</h4></li><li data-lang="ce" class="dropdown dropdown-submenu dropend" id="lChechenNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Chechen</h4></li><li data-lang="ny" class="dropdown dropdown-submenu dropend" id="lChichewaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Chichewa</h4></li><li data-lang="zh-CN" class="dropdown dropdown-submenu dropend" id="lChineseSimplifiedNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Chinese (Simplified)</h4></li><li data-lang="chk" class="dropdown dropdown-submenu dropend" id="lChuukeseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Chuukese</h4></li><li data-lang="cv" class="dropdown dropdown-submenu dropend" id="lChuvashNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Chuvash</h4></li><li data-lang="co" class="dropdown dropdown-submenu dropend" id="lCorsicanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Corsican</h4></li><li data-lang="crh" class="dropdown dropdown-submenu dropend" id="lCrimeanTatarCyrillicNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Crimean Tatar (Cyrillic)</h4></li><li data-lang="crh-Latn" class="dropdown dropdown-submenu dropend" id="lCrimeanTatarLatinNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Crimean Tatar (Latin)</h4></li><li data-lang="hr" class="dropdown dropdown-submenu dropend" id="lCroatianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Croatian</h4></li><li data-lang="cs" class="dropdown dropdown-submenu dropend" id="lCzechNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Czech</h4></li><li data-lang="da" class="dropdown dropdown-submenu dropend" id="lDanishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Danish</h4></li><li data-lang="fa-AF" class="dropdown dropdown-submenu dropend" id="lDariNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Dari</h4></li><li data-lang="dv" class="dropdown dropdown-submenu dropend" id="lDhivehiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Dhivehi</h4></li><li data-lang="din" class="dropdown dropdown-submenu dropend" id="lDinkaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Dinka</h4></li><li data-lang="doi" class="dropdown dropdown-submenu dropend" id="lDogriNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Dogri</h4></li><li data-lang="dov" class="dropdown dropdown-submenu dropend" id="lDombeNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Dombe</h4></li><li data-lang="nl" class="dropdown dropdown-submenu dropend" id="lDutchNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Dutch</h4></li><li data-lang="dyu" class="dropdown dropdown-submenu dropend" id="lDyulaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Dyula</h4></li><li data-lang="dz" class="dropdown dropdown-submenu dropend" id="lDzongkhaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Dzongkha</h4></li><li data-lang="eo" class="dropdown dropdown-submenu dropend" id="lEsperantoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Esperanto</h4></li><li data-lang="et" class="dropdown dropdown-submenu dropend" id="lEstonianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Estonian</h4></li><li data-lang="ee" class="dropdown dropdown-submenu dropend" id="lEweNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Ewe</h4></li><li data-lang="fo" class="dropdown dropdown-submenu dropend" id="lFaroeseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Faroese</h4></li><li data-lang="fj" class="dropdown dropdown-submenu dropend" id="lFijianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Fijian</h4></li><li data-lang="tl" class="dropdown dropdown-submenu dropend" id="lFilipinoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Filipino</h4></li><li data-lang="fi" class="dropdown dropdown-submenu dropend" id="lFinnishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Finnish</h4></li><li data-lang="fon" class="dropdown dropdown-submenu dropend" id="lFonNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Fon</h4></li><li data-lang="fr" class="dropdown dropdown-submenu dropend" id="lFrenchNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">French</h4></li><li data-lang="fr-CA" class="dropdown dropdown-submenu dropend" id="lFrenchCanadaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">French (Canada)</h4></li><li data-lang="fy" class="dropdown dropdown-submenu dropend" id="lFrisianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Frisian</h4></li><li data-lang="fur" class="dropdown dropdown-submenu dropend" id="lFriulianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Friulian</h4></li><li data-lang="ff" class="dropdown dropdown-submenu dropend" id="lFulaniNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Fulani</h4></li><li data-lang="gaa" class="dropdown dropdown-submenu dropend" id="lGaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Ga</h4></li><li data-lang="gl" class="dropdown dropdown-submenu dropend" id="lGalicianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Galician</h4></li><li data-lang="ka" class="dropdown dropdown-submenu dropend" id="lGeorgianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Georgian</h4></li><li data-lang="de" class="dropdown dropdown-submenu dropend" id="lGermanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">German</h4></li><li data-lang="el" class="dropdown dropdown-submenu dropend" id="lGreekNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Greek</h4></li><li data-lang="gn" class="dropdown dropdown-submenu dropend" id="lGuaraniNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Guarani</h4></li><li data-lang="gu" class="dropdown dropdown-submenu dropend" id="lGujaratiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Gujarati</h4></li><li data-lang="ht" class="dropdown dropdown-submenu dropend" id="lHaitianCreoleNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Haitian Creole</h4></li><li data-lang="cnh" class="dropdown dropdown-submenu dropend" id="lHakhaChinNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Hakha Chin</h4></li><li data-lang="ha" class="dropdown dropdown-submenu dropend" id="lHausaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Hausa</h4></li><li data-lang="haw" class="dropdown dropdown-submenu dropend" id="lHawaiianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Hawaiian</h4></li><li data-lang="iw" class="dropdown dropdown-submenu dropend" id="lHebrewNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Hebrew</h4></li><li data-lang="hil" class="dropdown dropdown-submenu dropend" id="lHiligaynonNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Hiligaynon</h4></li><li data-lang="hi" class="dropdown dropdown-submenu dropend" id="lHindiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Hindi</h4></li><li data-lang="hmn" class="dropdown dropdown-submenu dropend" id="lHmongNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Hmong</h4></li><li data-lang="hu" class="dropdown dropdown-submenu dropend" id="lHungarianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Hungarian</h4></li><li data-lang="hrx" class="dropdown dropdown-submenu dropend" id="lHunsrikNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Hunsrik</h4></li><li data-lang="iba" class="dropdown dropdown-submenu dropend" id="lIbanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Iban</h4></li><li data-lang="is" class="dropdown dropdown-submenu dropend" id="lIcelandicNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Icelandic</h4></li><li data-lang="ig" class="dropdown dropdown-submenu dropend" id="lIgboNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Igbo</h4></li><li data-lang="ilo" class="dropdown dropdown-submenu dropend" id="lIlocanoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Ilocano</h4></li><li data-lang="id" class="dropdown dropdown-submenu dropend" id="lIndonesianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Indonesian</h4></li><li data-lang="iu-Latn" class="dropdown dropdown-submenu dropend" id="lInuktutLatinNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Inuktut (Latin)</h4></li><li data-lang="iu" class="dropdown dropdown-submenu dropend" id="lInuktutSyllabicsNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Inuktut (Syllabics)</h4></li><li data-lang="ga" class="dropdown dropdown-submenu dropend" id="lIrishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Irish</h4></li><li data-lang="it" class="dropdown dropdown-submenu dropend" id="lItalianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Italian</h4></li><li data-lang="jam" class="dropdown dropdown-submenu dropend" id="lJamaicanPatoisNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Jamaican Patois</h4></li><li data-lang="ja" class="dropdown dropdown-submenu dropend" id="lJapaneseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Japanese</h4></li><li data-lang="jw" class="dropdown dropdown-submenu dropend" id="lJavaneseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Javanese</h4></li><li data-lang="kac" class="dropdown dropdown-submenu dropend" id="lJingpoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Jingpo</h4></li><li data-lang="kl" class="dropdown dropdown-submenu dropend" id="lKalaallisutNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kalaallisut</h4></li><li data-lang="kn" class="dropdown dropdown-submenu dropend" id="lKannadaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kannada</h4></li><li data-lang="kr" class="dropdown dropdown-submenu dropend" id="lKanuriNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kanuri</h4></li><li data-lang="pam" class="dropdown dropdown-submenu dropend" id="lKapampanganNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kapampangan</h4></li><li data-lang="kk" class="dropdown dropdown-submenu dropend" id="lKazakhNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kazakh</h4></li><li data-lang="kha" class="dropdown dropdown-submenu dropend" id="lKhasiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Khasi</h4></li><li data-lang="km" class="dropdown dropdown-submenu dropend" id="lKhmerNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Khmer</h4></li><li data-lang="cgg" class="dropdown dropdown-submenu dropend" id="lKigaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kiga</h4></li><li data-lang="kg" class="dropdown dropdown-submenu dropend" id="lKikongoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kikongo</h4></li><li data-lang="rw" class="dropdown dropdown-submenu dropend" id="lKinyarwandaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kinyarwanda</h4></li><li data-lang="ktu" class="dropdown dropdown-submenu dropend" id="lKitubaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kituba</h4></li><li data-lang="trp" class="dropdown dropdown-submenu dropend" id="lKokborokNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kokborok</h4></li><li data-lang="kv" class="dropdown dropdown-submenu dropend" id="lKomiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Komi</h4></li><li data-lang="gom" class="dropdown dropdown-submenu dropend" id="lKonkaniNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Konkani</h4></li><li data-lang="ko" class="dropdown dropdown-submenu dropend" id="lKoreanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Korean</h4></li><li data-lang="kri" class="dropdown dropdown-submenu dropend" id="lKrioNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Krio</h4></li><li data-lang="ku" class="dropdown dropdown-submenu dropend" id="lKurdishKurmanjiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kurdish (Kurmanji)</h4></li><li data-lang="ckb" class="dropdown dropdown-submenu dropend" id="lKurdishSoraniNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kurdish (Sorani)</h4></li><li data-lang="ky" class="dropdown dropdown-submenu dropend" id="lKyrgyzNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Kyrgyz</h4></li><li data-lang="lo" class="dropdown dropdown-submenu dropend" id="lLaoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Lao</h4></li><li data-lang="ltg" class="dropdown dropdown-submenu dropend" id="lLatgalianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Latgalian</h4></li><li data-lang="la" class="dropdown dropdown-submenu dropend" id="lLatinNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Latin</h4></li><li data-lang="lv" class="dropdown dropdown-submenu dropend" id="lLatvianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Latvian</h4></li><li data-lang="lij" class="dropdown dropdown-submenu dropend" id="lLigurianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Ligurian</h4></li><li data-lang="li" class="dropdown dropdown-submenu dropend" id="lLimburgishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Limburgish</h4></li><li data-lang="ln" class="dropdown dropdown-submenu dropend" id="lLingalaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Lingala</h4></li><li data-lang="lt" class="dropdown dropdown-submenu dropend" id="lLithuanianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Lithuanian</h4></li><li data-lang="lmo" class="dropdown dropdown-submenu dropend" id="lLombardNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Lombard</h4></li><li data-lang="lg" class="dropdown dropdown-submenu dropend" id="lLugandaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Luganda</h4></li><li data-lang="luo" class="dropdown dropdown-submenu dropend" id="lLuoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Luo</h4></li><li data-lang="lb" class="dropdown dropdown-submenu dropend" id="lLuxembourgishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Luxembourgish</h4></li><li data-lang="mk" class="dropdown dropdown-submenu dropend" id="lMacedonianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Macedonian</h4></li><li data-lang="mad" class="dropdown dropdown-submenu dropend" id="lMadureseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Madurese</h4></li><li data-lang="mai" class="dropdown dropdown-submenu dropend" id="lMaithiliNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Maithili</h4></li><li data-lang="mak" class="dropdown dropdown-submenu dropend" id="lMakassarNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Makassar</h4></li><li data-lang="mg" class="dropdown dropdown-submenu dropend" id="lMalagasyNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Malagasy</h4></li><li data-lang="ms" class="dropdown dropdown-submenu dropend" id="lMalayNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Malay</h4></li><li data-lang="ms-Arab" class="dropdown dropdown-submenu dropend" id="lMalayJawiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Malay (Jawi)</h4></li><li data-lang="ml" class="dropdown dropdown-submenu dropend" id="lMalayalamNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Malayalam</h4></li><li data-lang="mt" class="dropdown dropdown-submenu dropend" id="lMalteseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Maltese</h4></li><li data-lang="mam" class="dropdown dropdown-submenu dropend" id="lMamNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Mam</h4></li><li data-lang="gv" class="dropdown dropdown-submenu dropend" id="lManxNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Manx</h4></li><li data-lang="mi" class="dropdown dropdown-submenu dropend" id="lMaoriNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Maori</h4></li><li data-lang="mr" class="dropdown dropdown-submenu dropend" id="lMarathiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Marathi</h4></li><li data-lang="mh" class="dropdown dropdown-submenu dropend" id="lMarshalleseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Marshallese</h4></li><li data-lang="mwr" class="dropdown dropdown-submenu dropend" id="lMarwadiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Marwadi</h4></li><li data-lang="mfe" class="dropdown dropdown-submenu dropend" id="lMauritianCreoleNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Mauritian Creole</h4></li><li data-lang="chm" class="dropdown dropdown-submenu dropend" id="lMeadowMariNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Meadow Mari</h4></li><li data-lang="mni-Mtei" class="dropdown dropdown-submenu dropend" id="lMeiteilonManipuriNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Meiteilon (Manipuri)</h4></li><li data-lang="min" class="dropdown dropdown-submenu dropend" id="lMinangNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Minang</h4></li><li data-lang="lus" class="dropdown dropdown-submenu dropend" id="lMizoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Mizo</h4></li><li data-lang="mn" class="dropdown dropdown-submenu dropend" id="lMongolianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Mongolian</h4></li><li data-lang="my" class="dropdown dropdown-submenu dropend" id="lMyanmarBurmeseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Myanmar (Burmese)</h4></li><li data-lang="nhe" class="dropdown dropdown-submenu dropend" id="lNahuatlEasternHuastecaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Nahuatl (Eastern Huasteca)</h4></li><li data-lang="ndc-ZW" class="dropdown dropdown-submenu dropend" id="lNdauNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Ndau</h4></li><li data-lang="nr" class="dropdown dropdown-submenu dropend" id="lNdebeleSouthNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Ndebele (South)</h4></li><li data-lang="new" class="dropdown dropdown-submenu dropend" id="lNepalbhasaNewariNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Nepalbhasa (Newari)</h4></li><li data-lang="ne" class="dropdown dropdown-submenu dropend" id="lNepaliNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Nepali</h4></li><li data-lang="bm-Nkoo" class="dropdown dropdown-submenu dropend" id="lNKoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">NKo</h4></li><li data-lang="no" class="dropdown dropdown-submenu dropend" id="lNorwegianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Norwegian</h4></li><li data-lang="nus" class="dropdown dropdown-submenu dropend" id="lNuerNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Nuer</h4></li><li data-lang="oc" class="dropdown dropdown-submenu dropend" id="lOccitanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Occitan</h4></li><li data-lang="or" class="dropdown dropdown-submenu dropend" id="lOdiaOriyaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Odia (Oriya)</h4></li><li data-lang="om" class="dropdown dropdown-submenu dropend" id="lOromoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Oromo</h4></li><li data-lang="os" class="dropdown dropdown-submenu dropend" id="lOssetianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Ossetian</h4></li><li data-lang="pag" class="dropdown dropdown-submenu dropend" id="lPangasinanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Pangasinan</h4></li><li data-lang="pap" class="dropdown dropdown-submenu dropend" id="lPapiamentoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Papiamento</h4></li><li data-lang="ps" class="dropdown dropdown-submenu dropend" id="lPashtoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Pashto</h4></li><li data-lang="fa" class="dropdown dropdown-submenu dropend" id="lPersianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Persian</h4></li><li data-lang="pl" class="dropdown dropdown-submenu dropend" id="lPolishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Polish</h4></li><li data-lang="pt" class="dropdown dropdown-submenu dropend" id="lPortugueseBrazilNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Portuguese (Brazil)</h4></li><li data-lang="pt-PT" class="dropdown dropdown-submenu dropend" id="lPortuguesePortugalNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Portuguese (Portugal)</h4></li><li data-lang="pa" class="dropdown dropdown-submenu dropend" id="lPunjabiGurmukhiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Punjabi (Gurmukhi)</h4></li><li data-lang="pa-Arab" class="dropdown dropdown-submenu dropend" id="lPunjabiShahmukhiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Punjabi (Shahmukhi)</h4></li><li data-lang="qu" class="dropdown dropdown-submenu dropend" id="lQuechuaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Quechua</h4></li><li data-lang="kek" class="dropdown dropdown-submenu dropend" id="lQeqchiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Qʼeqchiʼ</h4></li><li data-lang="rom" class="dropdown dropdown-submenu dropend" id="lRomaniNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Romani</h4></li><li data-lang="ro" class="dropdown dropdown-submenu dropend" id="lRomanianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Romanian</h4></li><li data-lang="rn" class="dropdown dropdown-submenu dropend" id="lRundiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Rundi</h4></li><li data-lang="ru" class="dropdown dropdown-submenu dropend" id="lRussianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Russian</h4></li><li data-lang="se" class="dropdown dropdown-submenu dropend" id="lSamiNorthNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Sami (North)</h4></li><li data-lang="sm" class="dropdown dropdown-submenu dropend" id="lSamoanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Samoan</h4></li><li data-lang="sg" class="dropdown dropdown-submenu dropend" id="lSangoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Sango</h4></li><li data-lang="sa" class="dropdown dropdown-submenu dropend" id="lSanskritNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Sanskrit</h4></li><li data-lang="sat-Latn" class="dropdown dropdown-submenu dropend" id="lSantaliLatinNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Santali (Latin)</h4></li><li data-lang="sat" class="dropdown dropdown-submenu dropend" id="lSantaliOlChikiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Santali (Ol Chiki)</h4></li><li data-lang="gd" class="dropdown dropdown-submenu dropend" id="lScotsGaelicNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Scots Gaelic</h4></li><li data-lang="nso" class="dropdown dropdown-submenu dropend" id="lSepediNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Sepedi</h4></li><li data-lang="sr" class="dropdown dropdown-submenu dropend" id="lSerbianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Serbian</h4></li><li data-lang="st" class="dropdown dropdown-submenu dropend" id="lSesothoNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Sesotho</h4></li><li data-lang="crs" class="dropdown dropdown-submenu dropend" id="lSeychelloisCreoleNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Seychellois Creole</h4></li><li data-lang="shn" class="dropdown dropdown-submenu dropend" id="lShanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Shan</h4></li><li data-lang="sn" class="dropdown dropdown-submenu dropend" id="lShonaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Shona</h4></li><li data-lang="scn" class="dropdown dropdown-submenu dropend" id="lSicilianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Sicilian</h4></li><li data-lang="szl" class="dropdown dropdown-submenu dropend" id="lSilesianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Silesian</h4></li><li data-lang="sd" class="dropdown dropdown-submenu dropend" id="lSindhiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Sindhi</h4></li><li data-lang="si" class="dropdown dropdown-submenu dropend" id="lSinhalaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Sinhala</h4></li><li data-lang="sk" class="dropdown dropdown-submenu dropend" id="lSlovakNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Slovak</h4></li><li data-lang="sl" class="dropdown dropdown-submenu dropend" id="lSlovenianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Slovenian</h4></li><li data-lang="so" class="dropdown dropdown-submenu dropend" id="lSomaliNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Somali</h4></li><li data-lang="su" class="dropdown dropdown-submenu dropend" id="lSundaneseNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Sundanese</h4></li><li data-lang="sus" class="dropdown dropdown-submenu dropend" id="lSusuNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Susu</h4></li><li data-lang="sw" class="dropdown dropdown-submenu dropend" id="lSwahiliNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Swahili</h4></li><li data-lang="ss" class="dropdown dropdown-submenu dropend" id="lSwatiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Swati</h4></li><li data-lang="sv" class="dropdown dropdown-submenu dropend" id="lSwedishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Swedish</h4></li><li data-lang="ty" class="dropdown dropdown-submenu dropend" id="lTahitianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tahitian</h4></li><li data-lang="tg" class="dropdown dropdown-submenu dropend" id="lTajikNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tajik</h4></li><li data-lang="ber-Latn" class="dropdown dropdown-submenu dropend" id="lTamazightNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tamazight</h4></li><li data-lang="ber" class="dropdown dropdown-submenu dropend" id="lTamazightTifinaghNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tamazight (Tifinagh)</h4></li><li data-lang="ta" class="dropdown dropdown-submenu dropend" id="lTamilNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tamil</h4></li><li data-lang="tt" class="dropdown dropdown-submenu dropend" id="lTatarNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tatar</h4></li><li data-lang="te" class="dropdown dropdown-submenu dropend" id="lTeluguNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Telugu</h4></li><li data-lang="tet" class="dropdown dropdown-submenu dropend" id="lTetumNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tetum</h4></li><li data-lang="th" class="dropdown dropdown-submenu dropend" id="lThaiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Thai</h4></li><li data-lang="bo" class="dropdown dropdown-submenu dropend" id="lTibetanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tibetan</h4></li><li data-lang="ti" class="dropdown dropdown-submenu dropend" id="lTigrinyaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tigrinya</h4></li><li data-lang="tiv" class="dropdown dropdown-submenu dropend" id="lTivNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tiv</h4></li><li data-lang="tpi" class="dropdown dropdown-submenu dropend" id="lTokPisinNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tok Pisin</h4></li><li data-lang="to" class="dropdown dropdown-submenu dropend" id="lTonganNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tongan</h4></li><li data-lang="lua" class="dropdown dropdown-submenu dropend" id="lTshilubaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tshiluba</h4></li><li data-lang="ts" class="dropdown dropdown-submenu dropend" id="lTsongaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tsonga</h4></li><li data-lang="tn" class="dropdown dropdown-submenu dropend" id="lTswanaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tswana</h4></li><li data-lang="tcy" class="dropdown dropdown-submenu dropend" id="lTuluNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tulu</h4></li><li data-lang="tum" class="dropdown dropdown-submenu dropend" id="lTumbukaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tumbuka</h4></li><li data-lang="tr" class="dropdown dropdown-submenu dropend" id="lTurkishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Turkish</h4></li><li data-lang="tk" class="dropdown dropdown-submenu dropend" id="lTurkmenNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Turkmen</h4></li><li data-lang="tyv" class="dropdown dropdown-submenu dropend" id="lTuvanNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Tuvan</h4></li><li data-lang="ak" class="dropdown dropdown-submenu dropend" id="lTwiNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Twi</h4></li><li data-lang="udm" class="dropdown dropdown-submenu dropend" id="lUdmurtNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Udmurt</h4></li><li data-lang="uk" class="dropdown dropdown-submenu dropend" id="lUkrainianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Ukrainian</h4></li><li data-lang="ur" class="dropdown dropdown-submenu dropend" id="lUrduNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Urdu</h4></li><li data-lang="ug" class="dropdown dropdown-submenu dropend" id="lUyghurNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Uyghur</h4></li><li data-lang="uz" class="dropdown dropdown-submenu dropend" id="lUzbekNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Uzbek</h4></li><li data-lang="ve" class="dropdown dropdown-submenu dropend" id="lVendaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Venda</h4></li><li data-lang="vec" class="dropdown dropdown-submenu dropend" id="lVenetianNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Venetian</h4></li><li data-lang="war" class="dropdown dropdown-submenu dropend" id="lWarayNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Waray</h4></li><li data-lang="cy" class="dropdown dropdown-submenu dropend" id="lWelshNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Welsh</h4></li><li data-lang="wo" class="dropdown dropdown-submenu dropend" id="lWolofNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Wolof</h4></li><li data-lang="xh" class="dropdown dropdown-submenu dropend" id="lXhosaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Xhosa</h4></li><li data-lang="sah" class="dropdown dropdown-submenu dropend" id="lYakutNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Yakut</h4></li><li data-lang="yi" class="dropdown dropdown-submenu dropend" id="lYiddishNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Yiddish</h4></li><li data-lang="yo" class="dropdown dropdown-submenu dropend" id="lYorubaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Yoruba</h4></li><li data-lang="yua" class="dropdown dropdown-submenu dropend" id="lYucatecMayaNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Yucatec Maya</h4></li><li data-lang="zap" class="dropdown dropdown-submenu dropend" id="lZapotecNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Zapotec</h4></li><li data-lang="zu" class="dropdown dropdown-submenu dropend" id="lZuluNav"><h4 class="mb-1 dropdown-item" data-sf-ec-immutable="" translate="no">Zulu</h4></li></ul></div></div><div class="nav-item p-2 d-block d-lg-none"><a aria-expanded="false" aria-haspopup="false" data-bs-toggle="dropdown" role="button" id="navbarDropdown" href="" class="nav-link d-flex" data-sf-ec-immutable=""><svg viewBox="0 0 16 16" class="bi bi-telephone-outbound" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><title>Contact us</title>
+ <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877zM11 .5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V1.707l-4.146 4.147a.5.5 0 0 1-.708-.708L14.293 1H11.5a.5.5 0 0 1-.5-.5"></path></svg>
+ <span class="ps-2">Contact Us</span>
+ </a>
+ </div><div class="nav-item p-2 d-block d-lg-none search-box-sm-parent"></div><div class="nav-item p-2 d-block d-lg-none"><div class="d-grid gap-2"><a class="btn btn-outline-primary" target="_blank" href="https://extra.chgsd.com/Login.aspx?ReturnUrl=%2f" data-sf-ec-immutable="">Provider Login </a>
+ <a class="btn btn-primary" target="_blank" href="https://memberportal.chgsd.com/" data-sf-ec-immutable="">Member Login</a>
+ </div></div></div></div></div></nav></div><div aria-labelledby="offcanvasMemberHandbookLabel d-print-none" id="offcanvasMemberHandbook" tabindex="-1" class="offcanvas offcanvas-start d-print-none"><div class="offcanvas-header"><h4 id="offcanvasMemberHandbookLabel" class="offcanvas-title">Member Handbook (EOC)</h4><button aria-label="Close" data-bs-dismiss="offcanvas" class="btn-close" type="button"></button></div><div class="offcanvas-body bg-light"><p class="mb-4">Select your health plan to view the Member Handbook (EOC)</p><div class="row gy-4 mx-0"><div class="col-10 col-12"><div class="card card-lift mb-lg-0 mb-5 h-100"><div class="card-body p-lg-3 pb-1"><div class="mb-4"><h4 class="h3 card-title">Medi-Cal</h4><p class="card-text">Public program for low income people</p></div><a href="/chg-plans/medi-cal/plan-materials-and-resources/member-handbook" class="icon-link icon-link-hover card-link text-inherit stretched-link float-end">Select plan
+                            <svg viewBox="0 0 16 16" class="bi bi-arrow-right" fill="currentColor" height="14" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" fill-rule="evenodd"></path></svg>
+ </a>
+ </div></div></div><div class="col-10 col-12"><div class="card card-lift  mb-lg-0 mb-5 h-100"><div class="card-body p-lg-3 pb-1"><div class="mb-4"><h4 class="h3 card-title">CommuniCare Advantage</h4><p class="card-text">Medicare and Medi-Cal benefits</p></div><a href="/chg-plans/communicare-advantage/member-handbook" class="icon-link icon-link-hover card-link text-inherit stretched-link float-end">Select plan
+                            <svg viewBox="0 0 16 16" class="bi bi-arrow-right" fill="currentColor" height="14" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" fill-rule="evenodd"></path></svg>
+ </a>
+ </div></div></div><div class="col-10 col-12"><div class="card card-lift  mb-lg-0 mb-5 h-100"><div class="card-body p-lg-3 pb-1"><div class="mb-4"><h4 class="h3 card-title">Community y M&aacute;s</h4><p class="card-text">Medicare plan for chronic care needs</p></div><a href="/chg-plans/community-y-mas/member-handbook" class="icon-link icon-link-hover card-link text-inherit stretched-link float-end">Select plan
+                            <svg viewBox="0 0 16 16" class="bi bi-arrow-right" fill="currentColor" height="14" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" fill-rule="evenodd"></path></svg>
+ </a>
+ </div></div></div></div></div></div></div>    
+</div><div id="Contentplaceholder1_T8FE6C1C7015_Col00" class="sf_colsIn" data-sf-element="Container" data-placeholder-label="container with no class">
+<div >
+    <div ><section class="py-3 py-lg-5 bg-info-blue"><div class="container"><div class="row"><div class="col-lg-12 col-md-12 col-12"><div><h1 class="mb-3 text-white-stable">Provider Newsletter</h1><p class="mb-0 lead text-white-stable">Resources for Providers</p></div></div></div></div></section></div>    
+</div><div id="Contentplaceholder1_TE68D0B80008_Col00" class="sf_colsIn container" data-sf-element="Container" data-placeholder-label="Container"><div class="row pb-lg-6 pb-3 pt-lg-5 pt-2" data-sf-element="Row">
+    <div id="Contentplaceholder1_TE68D0B80012_Col00" class="sf_colsIn col-lg-3" data-sf-element="Column 1" data-placeholder-label="Column 1">
+<div >
+    <div ><div class="card"><div class="card-body p-xs-1"><div class="d-md-none text-center d-grid"><button class="btn btn-light mb-3 d-flex align-items-center justify-content-between" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProvidersMenu" aria-expanded="false" aria-controls="collapseProvidersMenu">Providers
+ <span class="chevron-arrow">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16"><title>Expand</title>
+ <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"></path></svg>
+ </span>
+ </button></div><div class="d-none d-lg-block"><h2 class="h4">Providers</h2><hr /></div><div class="collapse d-md-block" id="collapseProvidersMenu"><ul class="nav flex-column nav-account"><li class="nav-item fw-bold"><span>Most Used</span>
+ <ul class="nav flex-column nav-account ps-md-3"><li class="nav-item"><a href="/providers/authorizations/service-authorization-request" class="nav-link"><span>Modify an Authorization</span></a></li><li class="nav-item"><a href="/providers/claims/claim-status" class="nav-link"><span>Check a Claim Status</span></a></li><li class="nav-item"><a href="/providers/provider-services/provider-disputes" class="nav-link"><span>Submit a Dispute</span></a></li><li class="nav-item"><a class="nav-link" href="https://providerdirectory.chgsd.com/SearchDirectory.aspx" target="_blank" data-sf-ec-immutable=""><span>Search Provider Directory</span></a></li><li class="nav-item"><a href="/providers/forms/request-to-update-rendering-refer-to-provider" class="nav-link"><span>Forms</span></a></li><li class="nav-item"><a target="_blank" class="nav-link" href="https://extra.chgsd.com/Login.aspx?ReturnUrl=%2f" data-sf-ec-immutable=""><span>Provider Portal Sign in</span></a></li></ul></li><li class="nav-item fw-bold"><span>Claims</span>
+ <ul class="nav flex-column nav-account ps-md-3"><li class="nav-item"><a href="/providers/claims/submit-a-claim" class="nav-link"><span>Submitting a Claim</span></a></li><li class="nav-item"><a href="/providers/claims/claim-status" class="nav-link"><span>Check a Claim Status</span></a></li></ul></li><li class="nav-item fw-bold"><span>Authorizations</span>
+ <ul class="nav flex-column nav-account ps-md-3"><li class="nav-item"><a href="/providers/authorizations/service-authorization-request" class="nav-link"><span>Service Authorization Request</span></a></li><li class="nav-item"><a href="/providers/authorizations/modify-service-authorization-request" class="nav-link"><span>Modify Service Authorization Request</span></a></li><li class="nav-item"><a href="/providers/authorizations/referral-request-resources" class="nav-link"><span>Referral Request</span></a></li><li class="nav-item"><a href="/providers/authorizations/after-hours-on-call-request" class="nav-link"><span>After Hours On-Call Request</span></a></li></ul><hr /><ul class="nav flex-column nav-account ps-md-5"><li class="nav-item fw-bold text-uppercase ls-md">Forms</li><li class="nav-item"><a href="/providers/forms/request-to-update-rendering-refer-to-provider" class="nav-link"><span>Request to update rendering/refer to provider</span></a></li><li class="nav-item"><a href="/providers/forms/request-to-change-the-facility" class="nav-link"><span>Request to Change the Facility</span></a></li><li class="nav-item"><a href="/providers/forms/add-or-change-cpt-codes-in-existing-authorization" class="nav-link"><span>Add or change CPT codes in existing authorization</span></a></li><li class="nav-item"><a href="/providers/forms/add-change-diagnosis-code" class="nav-link"><span>Add/Change Diagnosis Code</span></a></li></ul></li><li class="nav-item fw-bold"><span>Provider Services</span>
+ <ul class="nav flex-column nav-account ps-md-3"><li class="nav-item"><a href="/providers/provider-services/provider-disputes" class="nav-link"><span>Provider Disputes</span></a></li><li class="nav-item"><a href="/providers/provider-services/provider-newsletter" class="nav-link"><span>Provider Newsletter</span></a></li><li class="nav-item"><a href="/providers/provider-services/provider-alerts" class="nav-link"><span>Provider Alerts</span></a></li><li class="nav-item"><a href="/providers/provider-services/provider-office-hours" class="nav-link"><span>Provider Office Hours</span></a></li><li class="nav-item"><a href="/providers/provider-services/join-our-network" class="nav-link"><span>Join Our Network</span></a></li><li class="nav-item"><a href="/providers/provider-services/skilled-nursing-facility-quality-payments" class="nav-link"><span>Skilled Nursing Facility Quality Payments</span></a></li><li class="nav-item"><a href="/providers/provider-services/provider-API" class="nav-link"><span>Payer to Payer Information and education</span></a></li></ul></li><li class="nav-item fw-bold"><span>Pharmacy</span>
+ <ul class="nav flex-column nav-account ps-md-3"><li class="nav-item"><a href="/providers/pharmacy/formularies" class="nav-link"><span>Formularies</span></a></li></ul></li><li class="nav-item fw-bold"><span>Resources</span>
+ <ul class="nav flex-column nav-account ps-md-3"><li class="nav-item"><a href="/providers/resources/clinical-guidelines" class="nav-link"><span>Clinical Guidelines</span></a></li><li class="nav-item"><a href="/providers/resources/enhanced-care-management-and-community-supports-services" class="nav-link"><span>Enhanced Care Management and Community Supports Services</span></a></li><li class="nav-item"><a href="/providers/resources/covid-19-postcards" class="nav-link"><span>COVID-19 Postcards</span></a></li><li class="nav-item"><a href="/providers/resources/anti-fraud" class="nav-link"><span>Anti Fraud</span></a></li><li class="nav-item"><a href="/providers/resources/cultural-humility---linguistic-resources" class="nav-link"><span>Cultural Competency &amp; Linguistic Resources</span></a></li><li class="nav-item"><a href="/providers/resources/delegation" class="nav-link"><span>Delegation</span></a></li><li class="nav-item"><a href="/providers/resources/provider-emergency-factsheet" class="nav-link"><span>Provider Emergency Factsheet</span></a></li><li class="nav-item"><a href="/providers/resources/new-provider-orientation" class="nav-link"><span>New Provider Orientation</span></a></li><li class="nav-item"><a href="/providers/resources/resource-list" class="nav-link"><span>More Provider Resources</span></a></li><hr /><li class="nav-item fw-bold text-uppercase ls-md">Resources for Members</li><li class="nav-item"><a href="/providers/resources/resources-for-members/stay-healthy" class="nav-link"><span>Stay Healthy</span></a></li><li class="nav-item"><a href="/providers/resources/resources-for-members/prenatal-risk-assessment-tool" class="nav-link"><span>Prenatal Risk Assessment Tool</span></a></li></ul></li></ul></div></div></div></div>    
+</div>
+    </div>
+    <div id="Contentplaceholder1_TE68D0B80012_Col01" class="sf_colsIn col-lg-6" data-sf-element="Column 2" data-placeholder-label="Column 2">
+<div >
+    <div ><p>Community Health Group shares provider alerts and a quarterly newsletter publication to keep
+    providers informed.</p><div class="row"><div class="col-6 col-lg-12 d-flex justify-content-center"><div class="mb-3 d-flex align-items-stretch"><div class="card border-2"><div class="card-body d-flex flex-column"><h3 class="card-title">Provider Update Newsletter
+                    </h3><a class="btn btn-primary" href="/docs/default-source/providers/provider-newsletters/2026/provider-newsletter-fall.pdf?sfvrsn=e49e6ad_1">Fall 2026 Newsletter</a>
+ <a class="btn btn-secondary mt-2" href="/docs/default-source/providers/provider-newsletters/2026/provider-newsletter-spring.pdf?sfvrsn=5f9f5a48_1">Spring 2026 Newsletter </a>
+ </div></div></div></div></div></div>    
+</div>
+<div >
+    <div ><section class="mb-xl-9 my-4"><div class="container-fluid"><div class="row mt-lg-6 mt-2"><div class="mt-4 accordion" id="accordion2025"><div class="border-top p-3"><h3 class="mb-0"><a data-sf-ec-immutable="" href="" class="text-reset d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#collapse2025" aria-expanded="false" aria-controls="collapse2025"><span class="mx-2 chevron-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"></path></svg></span>
+ 2025 Newsletters
+                        </a>
+ </h3><div id="collapse2025" class="accordion-collapse collapse  bg-light bg-opacity-50" data-bs-parent="#accordion2025"><div class="mt-3"><div class="list-group list-group-flush"><a href="/docs/default-source/providers/provider-newsletters/2025/2025-spring-provider-update-newsletter.pdf?sfvrsn=e34f2cb5_3" title="Spring Newsletter" class="list-group-item list-group-item-action d-flex aligh-items-center justify-content-between border-top px-lg-6 px-2 py-3"><div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-laptop" viewBox="0 0 16 16"><path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"></path></svg>
+ Spring Newsletter
+                                    </div><span class="icon-link icon-link-hover link-primary">View
+ <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"></path></svg>
+ </span>
+ </a>
+
+
+
+ </div></div></div></div></div><div class="mt-4 accordion" id="accordion2024"><div class="border-top p-3"><h3 class="mb-0"><a data-sf-ec-immutable="" href="" class="text-reset d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#collapse2024" aria-expanded="false" aria-controls="collapse2024"><span class="mx-2 chevron-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"></path></svg></span>
+ 2024 Newsletters
+                        </a>
+ </h3><div id="collapse2024" class="accordion-collapse collapse bg-light bg-opacity-50" data-bs-parent="#accordion2024"><div class="mt-3"><div class="list-group list-group-flush"><div class="row"><div class="col-6 col-lg-12"><div class="mb-3 d-flex align-items-stretch"><div class="card border-2"><img src="/images/default-source/nd-providers/nd-providers/providernewsletter_2024-fall.jpg?sfvrsn=7db3c450_3" alt="Card Image" class="card-img-top" /><div class="card-body d-flex flex-column"><h5 class="card-title">2024 Fall Provider Update Newsletter</h5><a href="/docs/default-source/providers/provider-newsletters/2024/fall-newsletter.pdf?sfvrsn=f68fd2c_3" class="btn btn-primary">Open Newsletter</a>
+ </div></div></div></div><div class="col-6 col-lg-12"><div class="mb-3 d-flex align-items-stretch"><div class="card border-2"><img src="/images/default-source/nd-providers/nd-providers/providernewsletter-2024-spring.jpg?sfvrsn=c1b654f_3" alt="Card Image" class="card-img-top" /><div class="card-body d-flex flex-column"><h5 class="card-title">2024 Spring Provider Update Newsletter</h5><a href="/docs/default-source/providers/provider-newsletters/2024/chg-provider-nl--q1-2024-web.pdf?sfvrsn=7a5042ab_1" class="btn btn-primary">Open Newsletter</a>
+ </div></div></div></div></div></div></div></div></div></div><div class="mt-4 accordion" id="accordion2023"><div class="border-top p-3"><h3 class="mb-0"><a data-sf-ec-immutable="" href="" class="text-reset d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#collapse2023" aria-expanded="false" aria-controls="collapse2023"><span class="mx-2 chevron-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"></path></svg></span>
+ 2023 Newsletters
+                        </a>
+ </h3><div id="collapse2023" class="accordion-collapse collapse  bg-light bg-opacity-50" data-bs-parent="#accordion2023"><div class="mt-3"><div class="list-group list-group-flush"><a href="/docs/default-source/providers/provider-newsletters/2023/web---chg-provider-q4-nl-2023-winter.pdf?sfvrsn=b85854d6_1" title="Fourth Quarter Newsletter" class="list-group-item list-group-item-action d-flex aligh-items-center justify-content-between border-top px-lg-6 px-2 py-3"><div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-laptop" viewBox="0 0 16 16"><path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"></path></svg>
+ Fourth Quarter Newsletter
+                                    </div><span class="icon-link icon-link-hover link-primary">View
+ <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"></path></svg>
+ </span>
+ </a>
+
+ <a href="/docs/default-source/providers/provider-newsletters/2023/69958-chg-provider-q3-nl-2023-fall-new-hyperlink.pdf?sfvrsn=edff165f_1" title="Third Quarter Newsletter" class="list-group-item list-group-item-action d-flex aligh-items-center justify-content-between border-top px-lg-6 px-2 py-3">
+ <div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-laptop" viewBox="0 0 16 16"><path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"></path></svg>
+ Third Quarter Newsletter
+                                    </div><span class="icon-link icon-link-hover link-primary">View
+ <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"></path></svg>
+ </span>
+ </a>
+
+ <a href="/docs/default-source/providers/provider-newsletters/2023/chg-providernlq2summer-2023-web.pdf?sfvrsn=1c88f265_1" title="Second Quarter Newsletter" class="list-group-item list-group-item-action d-flex aligh-items-center justify-content-between border-top px-lg-6 px-2 py-3">
+ <div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-laptop" viewBox="0 0 16 16"><path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"></path></svg>
+ Second Quarter Newsletter
+                                    </div><span class="icon-link icon-link-hover link-primary">View
+ <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"></path></svg>
+ </span>
+ </a>
+
+ <a href="/docs/default-source/providers/provider-newsletters/2023/chg-providernewsletter-q1-spring.pdf?sfvrsn=9de191f5_13" title="First Quarter Newsletter" class="list-group-item list-group-item-action d-flex aligh-items-center justify-content-between border-top px-lg-6 px-2 py-3">
+ <div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-laptop" viewBox="0 0 16 16"><path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"></path></svg>
+ First Quarter Newsletter
+                                    </div><span class="icon-link icon-link-hover link-primary">View
+ <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"></path></svg>
+ </span>
+ </a>
+
+ </div></div></div></div></div></div></div></section></div>    
+</div><div id="Contentplaceholder1_TE68D0B80005_Col00" class="sf_colsIn container-fluid" data-sf-element="Container" data-placeholder-label="Body">
+</div>
+
+    </div>
+    <div id="Contentplaceholder1_TE68D0B80012_Col02" class="sf_colsIn col-lg-3" data-sf-element="Column 3" data-placeholder-label="Column 3"><div id="Contentplaceholder1_TE68D0B80013_Col00" class="sf_colsIn container pt-2" data-sf-element="Container" data-placeholder-label="Container">
+<div >
+    <div ><div class="card bg-light align-items-center text-center bg-opacity-50 px-5 pt-5 pb-7 mb-2 rounded-3 mb-4"><div class="icon-shape bg-info-dark icon-xl rounded-circle mb-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="36" width="36" class="text-white-stable"><path fill="currentColor" d="M6 20.5C6 12.4919 12.4919 6 20.5 6H27.5C35.5081 6 42 12.4919 42 20.5C42 28.5081 35.5081 35 27.5 35H26.8V42C26.8 42 6 38.5 6 20.5ZM27.6914 12.4815C28.7211 13.1664 29.4977 14.2754 29.4977 15.7611C29.4977 17.3398 28.8609 18.4998 27.8298 19.2103C27.4025 19.5047 26.9427 19.6971 26.5 19.8236V21.3559C26.5 22.1844 25.8284 22.8559 25 22.8559C24.1716 22.8559 23.5 22.1844 23.5 21.3559V18.5586C23.5 17.769 24.1121 17.1147 24.8999 17.062C25.4539 17.0249 25.8743 16.9146 26.1276 16.74C26.2342 16.6665 26.3107 16.5823 26.3681 16.4677C26.4278 16.3486 26.4977 16.1339 26.4977 15.7611C26.4977 15.4485 26.3747 15.2088 26.0299 14.9794C25.6378 14.7186 25.0078 14.5265 24.2513 14.5025C23.5028 14.4787 22.776 14.625 22.2418 14.884C21.7049 15.1443 21.5087 15.4358 21.4533 15.6513C21.2472 16.4537 20.4297 16.9371 19.6273 16.731C18.825 16.5249 18.3416 15.7074 18.5476 14.905C18.8921 13.5637 19.8955 12.6875 20.9331 12.1845C21.9733 11.6802 23.1959 11.4674 24.3467 11.504C25.4895 11.5403 26.7089 11.828 27.6914 12.4815ZM25 29C26.1046 29 27 28.1046 27 27C27 25.8954 26.1046 25 25 25C23.8954 25 23 25.8954 23 27C23 28.1046 23.8954 29 25 29Z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+ </div><div class="mb-4"><h4>Provider Services Specialists</h4><p>We're glad to help you!</p><p class="lead"><strong><a data-sf-ec-immutable="" class="text-reset" href="tel:1-619-240-8933">1-619-240-8933</a></strong></p><p>or</p><p class="lead"><a class="text-reset" href="mailto:ooaprov@chgsd.com">ooaprov@chgsd.com</a></p></div></div></div>    
+</div>
+</div>
+
+    </div>
+</div>
+
+</div>
+
+</div>
+<div id="Contentplaceholder1_T8FE6C1C7010_Col00" class="sf_colsIn container my-lg-4 my-2" data-sf-element="Container" data-placeholder-label="Container">
+</div>
+
+<div >
+    <div ><footer class="d-print-none"><section class="bg-primary-blend-gradient"><div class="container g-0"><div class="row mx-0"><div class="col-lg-8"><div class="row mx-0"><div class="mt-6 mb-4 text-center text-lg-start"><h3 class="mb-3">Do you have more questions? Get in touch</h3></div><div class="col-md-6 col-12"><div class="mb-lg-8 mb-5 text-center text-lg-start px-3 px-lg-0"><div class="mb-4"><h4 class="h5 mb-0">Medi-Cal Member Services</h4><small><a data-sf-ec-immutable="" href="tel: 1 800 224-7766">1-800-224-7766</a></small>
+ </div><div class="mb-4"><h4 class="h5 mb-0">CommuniCare Advantage Member Services</h4><small><a data-sf-ec-immutable="" href="tel: 1 888 244-4430">1-888-244-4430</a></small>
+ </div><div class="mb-4"><h4 class="h5 mb-0">Community y M&aacute;s Member Services</h4><small><a data-sf-ec-immutable="" href="tel:18002323133">1-800-232-3133</a></small>
+ </div></div></div><div class="col-md-6 col-12"><div class="mb-lg-8 mb-5 text-center text-lg-start px-3 px-lg-0"><div class="mb-4"><h4 class="h5 mb-0">TTY</h4><small><a data-sf-ec-immutable="" href="tel: 855 266-4584">1-855-266-4584</a></small>
+ </div><div class="mb-4"><h4 class="h5 mb-0">Telephone Advice Nurse</h4><small><a data-sf-ec-immutable="" href="tel: 800 647-6966">1-800-647-6966</a></small>
+ </div><div class="mb-4"><h4 class="h5 mb-0">Email</h4><small><a href="mailto:info@chgsd.com">info@chgsd.com</a>
+ </small>
+ </div></div></div></div></div><div class="col-lg-4 col-md-12 col-12 align-self-center"><div class="d-flex justify-content-center"><img src="/images/default-source/logo/logo/logo-extralarge.png?sfvrsn=eba140a0_1" aria-label="Community Health Group Logo" alt="Community Health Group logo" class="img-fluid" /></div><div class="mt-4 d-flex justify-content-center"><img src="/images/default-source/chg-org/chg-org/ncqa-accreditation.png?sfvrsn=6fca5f6a_1" alt="NCQA accreditation" class="img-fluid" /></div></div></div></div></section><div class="container g-0"><div class="row mx-0"><div class="col-lg-9 col-12"><div id="ft-links" class="row mx-0"><div class="col-lg-3 col-12"><div class="position-relative"><div class="mb-3 pb-2 d-flex justify-content-between border-bottom border-bottom-lg-0"><h4>For Members</h4><a aria-controls="collapseLanding" aria-expanded="false" aria-label="Open For Members menu" role="button" href="#collapseLanding" data-bs-toggle="collapse" class="d-block d-lg-none stretched-link text-body" data-sf-ec-immutable=""><em class="bi bi-chevron-down"></em></a>
+ </div><div data-bs-parent="#ft-links" id="collapseLanding" class="collapse d-lg-block"><ul class="list-unstyled mb-0 py-3 py-lg-0"><li class="mb-2"><a class="text-decoration-none text-reset" data-sf-ec-immutable="" data-bs-toggle="modal" data-bs-target="#getMemberCardModal">Get my member ID card</a>
+ </li><li class="mb-2"><a class="text-decoration-none text-reset" target="_blank" href="https://providerdirectory.chgsd.com/SearchDirectoryPhy.aspx" data-sf-ec-immutable="">Find an In-Network doctor</a>
+ </li><li class="mb-2"><a class="text-decoration-none text-reset" data-sf-ec-immutable="" aria-controls="offcanvas" data-bs-target="#offcanvasPlanCoverage" data-bs-toggle="offcanvas">Check coverage for my plan</a>
+ </li><li class="mb-2"><a class="text-decoration-none text-reset" target="_blank" href="https://memberportal.chgsd.com/Login.aspx?ReturnUrl=%2f" data-sf-ec-immutable="">Member Portal login</a>
+ </li><li class="mb-2"></li><a class="text-decoration-none text-reset" target="_blank" href="https://memberportal.chgsd.com/Register.aspx/" data-sf-ec-immutable="">Create an online account</a>
+ </ul></div></div></div><div class="col-lg-3 col-12"><div><div class="mb-3 pb-2 d-flex justify-content-between border-bottom border-bottom-lg-0 position-relative"><h4>Member Support</h4><a aria-controls="collapseAccounts" aria-expanded="false" aria-label="Open Member Support menu" role="button" href="#collapseAccounts" data-bs-toggle="collapse" class="d-block d-lg-none stretched-link text-body" data-sf-ec-immutable=""><em class="bi bi-chevron-down"></em></a>
+ </div><div data-bs-parent="#ft-links" id="collapseAccounts" class="collapse d-lg-block"><ul class="list-unstyled mb-0 py-3 py-lg-0"><li class="mb-2"><a href="/members/chg-benefits/member-services" class="text-decoration-none text-reset">Contact us</a>
+ </li><li class="mb-2"><a href="/members/materials-and-resources/file-a-complaint" class="text-decoration-none text-reset">GRIEVANCE FORM</a>
+ </li><li class="mb-2"><a href="/members/chg-benefits/interpreter-services" class="text-decoration-none text-reset">Interpreter Services</a>
+ </li></ul></div></div></div><div class="col-lg-3 col-12"><div class="mb-3 pb-2 d-flex justify-content-between border-bottom border-bottom-lg-0 position-relative"><h4>CHG Plans</h4><a aria-controls="collapseResources" aria-expanded="false" aria-label="Open CHG Plans menu" role="button" href="#collapseResources" data-bs-toggle="collapse" class="d-block d-lg-none stretched-link text-body" data-sf-ec-immutable=""><em class="bi bi-chevron-down"></em></a>
+ </div><div data-bs-parent="#ft-links" id="collapseResources" class="collapse d-lg-block"><ul class="list-unstyled mb-0 py-3 py-lg-0"><li class="mb-2"><a href="/chg-plans/medi-cal" class="text-decoration-none text-reset">Medi-Cal</a>
+ </li><li class="mb-2"><a href="/chg-plans/communicare-advantage" class="text-decoration-none text-reset">CommuniCare Advantage</a>
+ </li><li class="mb-2"><a href="/chg-plans/community-y-mas" class="text-decoration-none text-reset">Community y M&aacute;s</a>
+ </li></ul></div></div><div class="col-lg-3 col-12"><div class="mb-3 pb-2 d-flex justify-content-between border-bottom border-bottom-lg-0 position-relative"><h4>About Us</h4><a aria-controls="collapseLocations" aria-expanded="false" aria-label="Open About us menu" role="button" href="#collapseLocations" data-bs-toggle="collapse" class="d-block d-lg-none stretched-link text-body" data-sf-ec-immutable=""><em class="bi bi-chevron-down"></em></a>
+ </div><div data-bs-parent="#ft-links" id="collapseLocations" class="collapse d-lg-block"><ul class="list-unstyled mb-0 py-3 py-lg-0"><li class="mb-2"><a href="/about-us/about-chg" class="text-decoration-none text-reset">About CHG</a>
+ </li><li class="mb-2"><a href="/about-us/mission-vision-statement" class="text-decoration-none text-reset">Mission, Vision Statement</a>
+ </li><li class="mb-2"><a href="/about-us/career" class="text-decoration-none text-reset">Careers</a>
+ </li><li class="mb-2"><a href="/about-us/compliance" class="text-decoration-none text-reset">Compliance</a>
+
+ </li></ul></div></div></div></div><div class="col-lg-3 col-12"><div class="mb-3 pb-2 d-flex justify-content-between border-bottom border-bottom-lg-0 position-relative"><h4>For Providers</h4><a aria-controls="collapseForProviders" aria-expanded="false" aria-label="Open for Providers menu" role="button" href="#collapseForProviders" data-bs-toggle="collapse" class="d-block d-lg-none stretched-link text-body" data-sf-ec-immutable=""><em class="bi bi-chevron-down"></em></a>
+ </div><div data-bs-parent="#ft-links" id="collapseForProviders" class="collapse d-lg-block"><ul class="list-unstyled mb-0 py-3 py-lg-0"><li class="mb-2"><a target="_blank" class="text-decoration-none text-reset" href="https://extra.chgsd.com/Login.aspx?ReturnUrl=%2f" data-sf-ec-immutable="">Provider Portal</a>
+ </li><li class="mb-2"><a href="/providers/authorizations/modify-service-authorization-request" class="text-decoration-none text-reset">Modify an authorization</a>
+ </li><li class="mb-2"><a href="/providers/claims/claim-status" class="text-decoration-none text-reset">Check a claim status</a>
+ </li><li class="mb-2"><a href="/providers/provider-services/join-our-network" class="text-decoration-none text-reset">Join our network</a>
+ </li></ul></div></div></div></div><div class="mt-7 pt-lg-7 pb-4"><div class="row mx-0"><div class="col-lg-2 small mb-3 mb-lg-0 text-lg-center">Copyright 2026</div><div class="col-lg-2 small mb-3 mb-lg-0 text-lg-center"><a href="/privacy-toc/privacy-practices">Privacy Practices</a></div><div class="col-lg-2 small mb-3 mb-lg-0 text-lg-center"><a href="/about-us/chg-rideshare-privacy-policy">CHG Rideshare Privacy Policy</a></div><div class="col-lg-2 small mb-3 mb-lg-0 text-lg-center"><a href="/docs/default-source/about-us/compliance/chg_nondiscrimination_notice.pdf?sfvrsn=94078d9e_13">Non-Discrimination Notice</a></div><div class="col-lg-2 small mb-3 mb-lg-0 text-lg-center"><a href="/docs/default-source/chg-plans/medi-cal/medi-cal-forms/final-chg_confidential_communication_request_fillable_-(003).pdf?sfvrsn=f4a7e9af_6">Confidential Communication Request Form</a></div><div class="col-lg-2 small mb-3 mb-lg-0 text-lg-center"><a href="/forms/grievance-form">Online Grievance Form</a></div></div></div><div aria-hidden="true" tabindex="-1" id="getMemberCardModal" class="modal fade"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h4 class="modal-title">Get my Member ID Card</h4><button aria-label="Close" data-bs-dismiss="modal" class="btn-close" type="button"></button></div><div class="modal-body"><div><p>Follow these steps to print your Member ID Card</p><ol><li>Log into your Member
+                                portal</li><li>Select <em>&lsquo;Choosing a new PCP&rsquo;</em></li></ol><div class="text-center"><a data-sf-ec-immutable="" class="btn btn-primary" aria-label="login member portal" href="https://memberportal.chgsd.com/Login.aspx?ReturnUrl=%2f" target="_blank">Log in to your Member Portal </a>
+ </div></div></div><div class="modal-footer"><button data-bs-dismiss="modal" class="btn btn-secondary" type="button">Close</button></div></div></div></div><div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasPlanCoverage"><div class="offcanvas-header"><h4 class="offcanvas-title" id="offcanvasPlanCoverageLabel">Check coverage for my plan</h4><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body bg-light"><p class="mb-4">Select your health plan to see coverage.</p><div class="row mx-0 gy-4"><div class="col-10 col-12"><div class="card card-lift mb-lg-0 mb-5 h-100"><div class="card-body p-lg-3 pb-1"><div class="mb-4"><h4 class="h3 card-title">Medi-Cal</h4><p class="card-text">Public program for low income people</p></div><a href="/chg-plans/medi-cal/benefits-and-care" class="icon-link icon-link-hover card-link text-inherit stretched-link float-end">Select plan
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"></path></svg>
+ </a>
+ </div></div></div><div class="col-10 col-12"><div class="card card-lift  mb-lg-0 mb-5 h-100"><div class="card-body p-lg-3 pb-1"><div class="mb-4"><h4 class="h3 card-title">CommuniCare Advantage</h4><p class="card-text">Medicare and Medi-Cal benefits</p></div><a href="/chg-plans/communicare-advantage/2025-plan-information/plan-information" class="icon-link icon-link-hover card-link text-inherit stretched-link float-end">Select plan
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"></path></svg>
+ </a>
+ </div></div></div><div class="col-10 col-12"><div class="card card-lift  mb-lg-0 mb-5 h-100"><div class="card-body p-lg-3 pb-1"><div class="mb-4"><h4 class="h3 card-title">Community y M&aacute;s</h4><p class="card-text">Medicare plan for chronic care needs</p></div><a href="/chg-plans/community-y-mas/2025-plan-information/summary-of-benefits" class="icon-link icon-link-hover card-link text-inherit stretched-link float-end">Select plan
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"></path></svg>
+ </a>
+ </div></div></div></div></div></div></footer></div>    
+</div>
+
+
+
+
+
+
+
+ </div>  <script src="/ScriptResource.axd?d=agwj-qG4Oi7k9hkvkRq2GbAo5oTF_YF8BEyku0lEFrv8MwohC6vNzWlf1OAtpYIfXeysPi4FXk_5ISF49X94iL7vETfwwU3lRhCjWMtVElJeuqf7yejoat0YNbwLqgCiy1Mhzx714uQYVWpKP00-ohXIgVMo2lpCV1cvkV-B3RmVZ0p4LpFUw-sC7fQ9O4W-0&amp;t=30117d3c" type="text/javascript"></script><script src="/ScriptResource.axd?d=ePnjFy9PuY6CB3GWMX-b_9aLpAQEl0xOVkXgkUyVCRPs470yKGyocqIRWspwD6mlZtiBmLjMD_lCP1NvcxiZDnbIJsbZy9NFqthUB-bLtgz7Il4PE7UpuIxwl0p6wbaUdnZ2SXd8mUQfEpS6-w_ybvOoxQJzU-4wgiWxSH5w2-zdmdIloJN8uiLCrI3O3Tz70&amp;t=30117d3c" type="text/javascript"></script><script src="/ScriptResource.axd?d=Uf8BQcxRshYGUr_fjsqPCD84qdJSXo80zGUlqiVo5zV5ep-txjdHhI_IL1ofly617FC7prNL_yQPvA0g9976fb_C9fyLx7qFHZvmbPAoe28nXNgqQNPgd54fnJNYqJXs1F3j5_-Xk6RLB0HaBxPqbYnNJfgUuqsoJtO0TzRgs_hzM5GJOA7nEXVd1muYGwo20&amp;t=30117d3c" type="text/javascript"></script>   <script src="/Frontend-Assembly/Telerik.Sitefinity.Frontend.Search/Mvc/Scripts/SearchBox/Search-box.js?package=Bootstrap5&amp;v=MTUuMC44MjI3LjA%3d" type="text/javascript"></script><script type="text/javascript">
+$(document).ready(function() {
+    $(".ui-dialog-titlebar-close").addClass("ui-button ui-corner-all ui-widget ui-button-icon-only ui-dialog-titlebar-close");
+ 
+	$(".ui-dialog-titlebar-close").attr("title", "Close");
+	 
+	$(".ui-dialog-titlebar-close").html("<span class='ui-button-icon ui-icon ui-icon-closethick'></span><span class='ui-button-icon-space'> </span> Close");
+});
+</script><script type="text/javascript">
+(function () {
+  'use strict';
+
+  var terms = [
+    'Medi-Cal',
+    'CommuniCare Advantage',
+    'Community y Más',
+    'Community Health Group',
+    'Medicare',
+    'Language Assistance',
+    'Language Access Services'
+  ];
+
+  var escaped = terms.map(function (term) {
+    return term
+      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/ /g, '\\s+')
+      .replace(/-/g, '[-\\u2010\\u2011\\u2013]');
+  });
+
+  var marks =
+    '(?:\\s*(?:[\\u00AE\\u2122\\u2120]|\\(R\\)|\\(TM\\)))?';
+
+  var termRE = new RegExp(
+    '\\s?(?:' + escaped.join('|') + ')' + marks + '\\s?',
+    'gi'
+  );
+
+  var NBSP = '\u00A0';
+
+  // Entire content pages and their sidebar links.
+  var skipSelectors = [
+    '#page-intro-languages',
+    '#chapterTree a[data-page="intro-languages"]',
+    '#page-mc-5-language-access-services',
+    '#chapterTree a[data-page="mc-5-language-access-services"]'
+  ];
+
+  function markUntranslated(element, leftToRight) {
+    element.setAttribute('translate', 'no');
+    element.classList.add('notranslate');
+
+    if (leftToRight) {
+      element.setAttribute('dir', 'ltr');
+    }
+  }
+
+  function markSkipped() {
+    skipSelectors.forEach(function (selector) {
+      document.querySelectorAll(selector).forEach(function (element) {
+        markUntranslated(element, false);
+      });
+    });
+  }
+
+  // Collect matching text nodes before modifying the document.
+  function matchingTextNodes(pattern) {
+    var walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function (node) {
+          var parent = node.parentElement;
+
+          if (!parent || parent.closest(
+            'script, style, noscript, textarea, title, ' +
+            'input, select, option, [contenteditable], ' +
+            '.notranslate, [translate="no"]'
+          )) {
+            return NodeFilter.FILTER_REJECT;
+          }
+
+          pattern.lastIndex = 0;
+
+          return pattern.test(node.nodeValue)
+            ? NodeFilter.FILTER_ACCEPT
+            : NodeFilter.FILTER_REJECT;
+        }
+      }
+    );
+
+    var nodes = [];
+
+    while (walker.nextNode()) {
+      nodes.push(walker.currentNode);
+    }
+
+    return nodes;
+  }
+
+  // Wrap matching text in an untranslated, left-to-right BDI element.
+  function protectTextMatches(pattern, trimMatch) {
+    matchingTextNodes(pattern).forEach(function (node) {
+      var text = node.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var last = 0;
+      var match;
+
+      pattern.lastIndex = 0;
+
+      while ((match = pattern.exec(text)) !== null) {
+        var value = trimMatch ? trimMatch(match[0]) : match[0];
+
+        fragment.appendChild(
+          document.createTextNode(text.slice(last, match.index))
+        );
+
+        var element = document.createElement('bdi');
+        markUntranslated(element, true);
+        element.textContent = value;
+        fragment.appendChild(element);
+
+        last = match.index + value.length;
+      }
+
+      fragment.appendChild(
+        document.createTextNode(text.slice(last))
+      );
+
+      node.parentNode.replaceChild(fragment, node);
+    });
+  }
+
+  // 1. Protect visible URLs without excluding descriptive link labels.
+  function skipURLs() {
+    // Optional explicit markup for URLs split across multiple elements.
+    document.querySelectorAll('[data-url]').forEach(function (element) {
+      markUntranslated(element, true);
+    });
+
+    var urlRE = /(?:https?:\/\/|www\.)[^\s<>"\u00A0]+/gi;
+
+    protectTextMatches(urlRE, function (value) {
+      // Leave trailing sentence punctuation outside the protected URL.
+      return value.replace(/[.,;:!?]+$/, '');
+    });
+  }
+
+  // Protect common phone number formats and keep them left-to-right.
+  function skipPhoneNumbers() {
+    var phoneRE = /\b(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}\b/g;
+    protectTextMatches(phoneRE);
+  }
+
+  // 2. Protect mailing addresses and keep them left-to-right.
+  function skipMailingAddresses() {
+    // Explicit markup reliably protects complete multiline addresses.
+    document.querySelectorAll(
+      'address, [data-postal-address]'
+    ).forEach(function (element) {
+      markUntranslated(element, true);
+    });
+
+    var addressPatterns = [
+      // Street number and street name, plus optional suite/unit.
+      String.raw`\b\d{1,6}(?:-\d+)?[ \t]+(?:[A-Z0-9][A-Z0-9.'’\-]*[ \t]+){0,7}(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Court|Ct|Circle|Cir|Parkway|Pkwy|Highway|Hwy|Way|Place|Pl|Terrace|Ter)\b\.?(?:[ \t]+(?:NE|NW|SE|SW|N|S|E|W)\b)?(?:[ \t]*,?[ \t]+(?:Suite|Ste|Unit|Floor|Fl|Building|Bldg|#)\.?[ \t]*[A-Z0-9-]+)?`,
+
+      // P.O. Box.
+      String.raw`\bP\.?[ \t]*O\.?[ \t]*Box[ \t]+\d+\b`,
+
+      // City, two-letter U.S. state abbreviation, and ZIP code.
+      String.raw`\b[A-Z][A-Z.'’\-]*(?:[ \t]+[A-Z][A-Z.'’\-]*){0,4},[ \t]*(?:AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)[ \t]+\d{5}(?:-\d{4})?\b`
+    ];
+
+    var addressRE = new RegExp(addressPatterns.join('|'), 'gi');
+
+    protectTextMatches(addressRE);
+  }
+
+  // Preserve surrounding spaces for protected names.
+  function pullSpace(span, direction) {
+    var text = span.textContent;
+
+    if (
+      direction === 'prev'
+        ? /^\u00A0/.test(text)
+        : /\u00A0$/.test(text)
+    ) {
+      return;
+    }
+
+    var element = span;
+    var hops = 0;
+
+    function siblingOf(node) {
+      return direction === 'prev'
+        ? node.previousSibling
+        : node.nextSibling;
+    }
+
+    while (
+      hops < 3 &&
+      element.parentNode &&
+      element.parentNode !== document.body &&
+      !siblingOf(element)
+    ) {
+      element = element.parentNode;
+      hops++;
+    }
+
+    var sibling = siblingOf(element);
+
+    if (
+      !sibling ||
+      sibling.nodeType !== Node.TEXT_NODE ||
+      !sibling.nodeValue.trim()
+    ) {
+      return;
+    }
+
+    var display = window.getComputedStyle(element).display;
+    var parentDisplay = element.parentElement
+      ? window.getComputedStyle(element.parentElement).display
+      : '';
+
+    if (
+      !/^inline/.test(display) &&
+      !/flex|grid/.test(parentDisplay)
+    ) {
+      return;
+    }
+
+    var value = sibling.nodeValue;
+
+    if (direction === 'prev' && /\s$/.test(value)) {
+      sibling.nodeValue = value.replace(/\s$/, '');
+      span.textContent = NBSP + text;
+    } else if (direction === 'next' && /^\s/.test(value)) {
+      sibling.nodeValue = value.replace(/^\s/, '');
+      span.textContent = text + NBSP;
+    }
+  }
+
+  function protectTerms() {
+    var spans = [];
+
+    matchingTextNodes(termRE).forEach(function (node) {
+      var text = node.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var last = 0;
+      var match;
+
+      termRE.lastIndex = 0;
+
+      while ((match = termRE.exec(text)) !== null) {
+        if (match.index > last) {
+          fragment.appendChild(
+            document.createTextNode(text.slice(last, match.index))
+          );
+        }
+
+        var span = document.createElement('span');
+        markUntranslated(span, false);
+
+        span.textContent = match[0]
+          .replace(/^\s/, NBSP)
+          .replace(/\s$/, NBSP);
+
+        fragment.appendChild(span);
+        spans.push(span);
+
+        last = match.index + match[0].length;
+      }
+
+      if (last < text.length) {
+        fragment.appendChild(
+          document.createTextNode(text.slice(last))
+        );
+      }
+
+      node.parentNode.replaceChild(fragment, node);
+    });
+
+    spans.forEach(function (span) {
+      pullSpace(span, 'prev');
+      pullSpace(span, 'next');
+    });
+  }
+
+  function run() {
+    if (!document.body) return;
+
+    markSkipped();
+    skipURLs();
+    skipPhoneNumbers();
+    skipMailingAddresses();
+    protectTerms();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run, { once: true });
+  } else {
+    run();
+  }
+})();
+</script><script type="text/javascript">
+let pendingExternalUrl = null;
+let pendingExternalTarget = null;
+
+$('body').on('click', 'a', function (e) {
+    const href = $(this).attr('href');
+
+    if (
+        !href ||
+        href.startsWith('#') ||
+        href.startsWith('mailto:') ||
+        href.startsWith('tel:') ||
+        href.startsWith('javascript:')
+    ) {
+        return;
+    }
+
+    const hostname = this.hostname.toLowerCase();
+    const pathname = this.pathname;
+
+    // Treat the CHG Service Desk and its subpages as approved links.
+    const isCHGServiceDesk =
+        hostname === 'chgsd.atlassian.net' &&
+        (
+            pathname === '/servicedesk' ||
+            pathname.startsWith('/servicedesk/')
+        );
+  
+  // Treat the Zoom Registration link as approved. Zoom link located on /providers/provider-services/provider-office-hours.
+  
+  const isApprovedZoomRegistration =
+    hostname === 'us06web.zoom.us' &&
+    pathname === '/meeting/register/0nAWE7QXQvuEYbbAop696A';
+  
+  
+    const isCHGWebsite =
+        hostname === 'chgsd.com' ||
+        hostname.endsWith('.chgsd.com') ||
+        hostname === 'webtest02';
+
+    const isExternal =
+    hostname &&
+    !isCHGWebsite &&
+    !isCHGServiceDesk &&
+    !isApprovedZoomRegistration;
+
+    const customMessage = $(this).data('externalMessage');
+
+    if (!isExternal && !customMessage) {
+        return;
+    }
+
+    e.preventDefault();
+
+    pendingExternalUrl = href;
+    pendingExternalTarget = $(this).attr('target');
+
+    $('#externalLinkModalMessage').text(
+        customMessage ||
+        'You are leaving the Community Health Group (CHG) website and being redirected to an external website. CHG is not responsible for the content or privacy practices of external websites.'
+    );
+
+    $('#externalLinkModal').modal('show');
+});
+
+$('#externalLinkContinue').on('click', function () {
+    if (!pendingExternalUrl) {
+        return;
+    }
+
+    if (pendingExternalTarget === '_blank') {
+        window.open(pendingExternalUrl, '_blank', 'noopener,noreferrer');
+    } else {
+        window.location.href = pendingExternalUrl;
+    }
+
+    pendingExternalUrl = null;
+    pendingExternalTarget = null;
+
+    $('#externalLinkModal').modal('hide');
+});
+
+$('#externalLinkCancel, #externalLinkClose').on('click', function (e) {
+    e.preventDefault();
+
+    pendingExternalUrl = null;
+    pendingExternalTarget = null;
+
+    $('#externalLinkModal').modal('hide');
+});
+</script><script type="text/javascript">
+document.addEventListener("click", function(event) {
+  if (event.target.tagName === "A") {
+    gtag('event', 'link_click', {
+      'link_text': event.target.innerText,
+      'link_url': event.target.href,
+      'link_id': event.target.id,
+      'link_classes': event.target.className
+    });
+  
+  }
+});
+</script> </body> </html>

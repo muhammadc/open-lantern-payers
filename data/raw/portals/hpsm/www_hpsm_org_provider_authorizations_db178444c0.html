@@ -1,0 +1,749 @@
+
+
+<!DOCTYPE html>
+<html id="html" class="shell-drawer" lang="en">
+<!--suppress HtmlRequiredTitleElement -->
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script data-sf-tracking-consent-dialog-script="true" id="sf-tracking-consent-manager" type="text/html"><div id="tracking-consent-dialog" style="padding:20px;position:relative;z-index:10000000;border:1px solid #ccc;background:#fff;"> 
+    
+	<p><strong>This site uses cookies</strong><br/>
+		Our site uses cookies to improve usability by measuring how users interact with website content. Learn more about our <a title="Privacy Policy" href="https://www.hpsm.org/privacy-policy#privacy-policy">privacy policy</a> and <a title="Terms of Use" href="https://www.hpsm.org/privacy-policy#terms-of-use">website terms of use</a>.</p>
+    <button type="button" onclick="TrackingConsentManager.updateUserConsent(true)" id="tracking-consent-dialog-accept" class="btn hpsm-dgreen btn-default">Accept</button>
+    <button type="button" onclick="TrackingConsentManager.updateUserConsent(false)" id="tracking-consent-dialog-reject" class="btn hpsm-red btn-default">Decline</button>
+</div></script><script data-sf-tracking-consent-script="true" src="/WebResource.axd?d=DzHrpQl5URXarFHAtrmzFkHq3ap5BgZZa_i_wIb3eMWhlTgX4wIOnWv1GQBIbgnQxRCkcBqyllG8L6uVjlmWh_wQMWvix2NvXv2hKArmxAG9UDL4oiUoEbm9l1go8Ln7JjyoLvFYEZu3G5cpDkxZH6AiLRNMMf1daBb5u0E6O8wr1KMUNzthThr3WETuN0bi0&amp;t=639318960580000000" type="text/javascript"></script><script id="sf-insight-settings" type="application/json">{"apiServerUrl":"https://api.insight.sitefinity.com","apiKey":"8fb8a6ce-edaf-3f5c-6917-aef4597697ba","applicationName":"Website","trackingCookieDomain":"","keepDecTrackingCookieOnTrackingConsentRejection":false,"slidingExpirationForTrackingCookie":false,"maxAgeForTrackingCookieInDays":365,"trackYouTubeVideos":true,"crossDomainTrackingEntries":["www.hpsm.org"],"strategy":"Persist|False","docsHrefTestExpressions":[".*\\/docs\\/.+\\.{1}.+((\\?|\\\u0026)sfvrsn=.+){1}$",".+((\\?|\\\u0026)sf_dm_key=.+){1}$"],"sessionLengthInMinutes":30,"trackVimeoVideos":true,"useSecureCookies":true}</script><script id="sf-insight-metadata" type="application/json">{"contentMetadata":"{\"Id\":\"98d53406-40bd-40aa-87e0-0db3f5347735\",\"ContentType\":\"Page\",\"SfClrType\":\"Telerik.Sitefinity.Pages.Model.PageNode\",\"Title\":\"Prior Authorizations\",\"CanonicalTitle\":\"Prior Authorizations\",\"CanonicalUrl\":\"https://www.hpsm.org/provider/authorizations\",\"Language\":\"en\",\"CreatedOn\":\"2017-12-13T16:08:18.307Z\",\"ModifiedOn\":\"2026-12-01T08:00:08.537Z\",\"SiteId\":\"093e1cde-d48d-4f18-ab47-ac5cddd8c090\",\"SiteName\":\"HPSM\",\"PageId\":\"98d53406-40bd-40aa-87e0-0db3f5347735\"}","videosMetadata":"[]"}</script><script src="/WebResource.axd?d=HtQyXelCu6mzSPcVcvK_Bs2pAgXC2Syiq0wUH03P7c7QpAM5yIS0riNst3EJpS4r-0Cnyx-oAcOI--HFMJCF8jTnuxki8yD6geR4oTPcnU8eOh_mB8M2Q4LFuVc2gGYzGBRTc_9XV7-zorMh_kp0WrCI4eFL2iVCXOooFgqhvtnCgjhAuxGUUsMBMl946EF-ZwKu19pKhWJL21PhmhtIrIPGv3s0oopv_PYhEcaRqLo1&amp;t=639318960800000000" type="text/javascript"></script><script async="async" crossorigin="" src="https://cdn.insight.sitefinity.com/sdk/sitefinity-insight-client.min.3.1.44.js" type="text/javascript"></script><title>Prior Authorizations | HPSM Providers</title><meta property="og:title" content="Prior Authorizations | HPSM Providers"><meta property="og:description" content="Prior Authorization information for all providers with patients who are HPSM members."><meta name="description" content="Prior Authorization information for all providers with patients who are HPSM members."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://www.hpsm.org/provider/authorizations" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MDPME99LW6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'G-MDPME99LW6');
+    </script>
+
+    <link rel="stylesheet"
+          href="/sfrenderer/styles/main.css"
+          type="text/css"/>
+
+    <link rel="stylesheet" href="/sfrenderer/styles/hpsm.css?v=Up2g_rlclJ4zky_Q1P5XsMxLWtQ7esw2YKq1ZrNgE6U" />
+    <link rel="stylesheet" href="/assets/_css/legacy-drawer.css?v=xXfeGEKIPoyslXG7CmOi_13TtDwKQOfV5a4hM8-7Ty4" />
+
+    <script src="https://kit.fontawesome.com/035434d4ff.js" crossorigin="anonymous"></script>
+<script type="text/javascript">!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{
+src: "https://js.monitor.azure.com/scripts/b/ai.2.min.js", // The SDK URL Source
+crossOrigin: "anonymous", 
+cfg: { // Application Insights Configuration
+    connectionString: 'InstrumentationKey=7d513b54-7810-491f-af0a-527eb495074c;IngestionEndpoint=https://westus-0.in.applicationinsights.azure.com/;LiveEndpoint=https://westus.livediagnostics.monitor.azure.com/;ApplicationId=b27fec07-4dbc-4f3f-a845-f094e2ee365b'
+}});</script></head>
+<body class="content-layout">
+<a href="#" id="scroll" style="display: none;" role="button" aria-label="Back to Top">
+    <img alt="Top" src="/assets/_img/up-arrow.svg" role="presentation"/><span>Top</span>
+</a>
+
+<div id="popLocation"></div>
+
+<header>
+    <div>
+
+
+<div class="site-search">
+    <div class="site-search-wrapper">
+        <p>Search</p>
+    </div>
+    <div class="form-group position-relative "
+         role="search"
+         data-sf-search-autocomplete-item-class="dropdown-item text-truncate"
+         data-sf-visibility-hidden="d-none"
+         data-sf-active-class="active">
+        <label for="searchBoxInput" class="visually-hidden">Search HPSM.org</label>
+        <div class="d-flex">
+            <input id="searchBoxInput"
+                   value=""
+                   type="text"
+                   class="form-control ui-autocomplete-input"
+                   placeholder="Search HPSM.org"
+                   autocomplete="off"
+                   data-sf-role="search-box"
+                   data-sf-results-url="https://www.hpsm.org/search"
+                   data-sf-search-catalogue="global-site-search"
+                   data-sf-scoring-setting=""
+                   data-sf-suggestions-length="3"
+                   data-sf-site-id="093e1cde-d48d-4f18-ab47-ac5cddd8c090"
+                   data-sf-culture="en"
+                   data-sf-suggestions-fields="Title, Content"
+                   data-sf-results-all="0"
+                   data-sf-service-path="/api/default" />
+            <button data-sf-role="search-button"
+                    class="global-search-btn btn btn-primary ms-2 flex-shrink-0"
+                    aria-label="Perform search">
+                Search
+            </button>
+        </div>
+        <ul data-sf-role="search-box-autocomplete"
+            class="list-unstyled position-absolute d-none"
+            role="listbox"></ul>
+    </div>
+</div>
+
+
+
+    
+
+</div>
+    <nav>
+        <div class="drawer-nav">
+            <button type="button" class="drawer-close" aria-label="Close Main Navigation">
+                <img alt="close" src="/assets/_img/close.svg" role="presentation"/>
+            </button>
+            <div class="audience-menu">
+                <div class="list-group panel">
+                    <a id="MemberNavBtn1" href="/member" class="list-group-item strong">Members</a>
+                    <a id="ProviderNavBtn1" href="/provider" class="list-group-item strong notranslate">Medical Providers</a>
+                    <a id="ProviderNavBtn2" href="/provider/hpsm-dental" class="list-group-item strong notranslate">Dental Providers</a>
+                    <a id="CareerNavBtn1" href="/job-seeker" class="list-group-item strong">Career Opportunities</a>
+                </div>
+            </div>
+            <ul class="nav drawer-nav-list global-links">
+                <li><a id="FindaProviderNavBtn1" href="/member/choose-a-provider/find-a-provider"><span class="fas fa-search-location fa-fw"></span> Find a Provider</a></li>
+                <li><a id="MemberPortalNavBtn1" href="/member-portal-login"><span class="fas fa-sign-in-alt fa-fw"></span> Member Login</a></li>
+                <li><a id="ProviderPortalNavBtn1" href="/provider/portal"><span class="fas fa-sign-in-alt fa-fw"></span> <span class="notranslate">Provider Login</span></a></li>
+                <li><a id="AboutUsNavBtn1" href="/about-us"><span class="fas fa-user-friends fa-fw"></span> About HPSM</a></li>
+                <li><a id="CommissionNavBtn1" href="/about-us/governance/commission/meeting-agendas"><span class="far fa-calendar fa-fw"></span> <span class="notranslate">Commission meetings</span></a></li>
+            </ul>
+        </div>
+        <div class="overlay-background" role="presentation"></div>
+    </nav>
+    <div class="drawer-canvas">
+        <div class="navbar drawer-topbar">
+            <a class="navbar-brand" href="/"><img src="/assets/_img/hpsm-logo.svg" alt="HPSM"/></a>
+            <ul class="nav navbar-nav">
+                <li class="menu-button">
+                    <button type="button" class="drawer-toggle" aria-label="Open Main Navigation">
+                        <span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </span>
+                        <span class="menu-label">Menu</span>
+                    </button>
+                </li>
+                <li id="EnterSearchBtn1" class="search-button">
+                    <a class="nav-link" href="#" data-text-swap="Close" data-text-original="Search"> Search</a>
+                </li>
+                <li class="portal-button">
+                    <a id="FindMedicineMenu" class="nav-link" href="/member/view-my-medication-benefits">Find a Medicine</a>
+                </li>
+                <li id="ProviderSearchBtn1" class="provider-search-button">
+                    <a class="nav-link" href="/member/choose-a-provider/find-a-provider">Find a Provider</a>
+                </li>
+                <li id="ProviderPortalBtn1" class="portal-button">
+                    <a class="nav-link" href="/provider/portal">Provider Login</a>
+                </li>
+                <li id="MemberPortalBtn1" class="portal-button">
+                    <a class="nav-link" href="/member-portal-login">Member Login</a>
+                </li>
+            </ul>
+            <div id="google_translate_element"></div>
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-sm-4 col-sm-push-8">
+                <div class="page-navigation">
+                    <div>
+
+            <span>
+                <img  width=425 height=590 loading="lazy" class="img-fluid" src="https://www.hpsm.org/images/default-source/banners/providers.jpg?sfvrsn=7d171421_8" title="provider-banner" alt="provider-banner">
+            </span>
+</div>
+                    <div>
+<div class="accordian-menu PMS376" role="navigation" aria-labelledby="pageNav">
+    <span id="pageNav">
+            <a href="/provider"><span class="Providers">Providers</span></a>
+        <i class="fa fa-caret-down collapsed"></i>
+    </span>
+    <div class="list-group panel" id="sideNav">
+            <a href="/provider/authorizations" class="list-group-item dropdown-item collapsed active">
+                Prior Authorizations
+                <i class="fa fa-caret-down collapsed" data-target="#group-198D53406-40BD-40AA-87E0-0DB3F5347735"></i>
+            </a>
+            <div class="collapse" id="group-198D53406-40BD-40AA-87E0-0DB3F5347735">
+            <a href="/provider/authorizations/submitting-prior-authorization-requests" class="list-group-item strong">Submitting Prior Authorization Requests</a>
+            <a href="/provider/authorizations/referrals" class="list-group-item strong">Referrals</a>
+            <a href="/provider/authorizations/prescription-drugs" class="list-group-item dropdown-item collapsed">
+                Prescription Authorization Requests
+                <i class="fa fa-caret-down collapsed" data-target="#group-218AE6B77-5995-4A37-BFD5-197D629766B3"></i>
+            </a>
+            <div class="collapse" id="group-218AE6B77-5995-4A37-BFD5-197D629766B3">
+            <a href="/provider/authorizations/prescription-drugs/medi-cal-rx-transition-provider-guide" class="list-group-item strong">Medi-Cal Rx Transition: Provider Guide</a>
+            </div>
+            <a href="/provider/authorizations/specialty-provider" class="list-group-item strong">Specialty Provider Authorizations</a>
+            <a href="/provider/authorizations/par-list-changes" class="list-group-item strong">PAR List Changes</a>
+            <a href="/provider/authorizations/glucose-monitors" class="list-group-item strong">Glucose Monitors</a>
+            </div>
+            <a href="/provider/claims" class="list-group-item dropdown-item collapsed">
+                Claims
+                <i class="fa fa-caret-down collapsed" data-target="#group-18EB62825-F4C4-4657-9DD0-F1FCACB37450"></i>
+            </a>
+            <div class="collapse" id="group-18EB62825-F4C4-4657-9DD0-F1FCACB37450">
+            <a href="/provider/claims/submit-claims" class="list-group-item strong">Submit Claims</a>
+            <a href="/provider/claims/update-claims" class="list-group-item strong">Rebill, Correct or Update Claims</a>
+            <a href="/provider/claims/disputes-and-appeals" class="list-group-item strong">Submit a Claims Dispute or Appeal</a>
+            <a href="/provider/claims/get-paid-faster-with-eft-era" class="list-group-item strong">Get Paid Faster with EFT/ERA</a>
+            <a href="/provider/claims/refund-instructions" class="list-group-item strong">Refund Instructions</a>
+            <a href="/provider/claims/contact-claims" class="list-group-item strong">Contact Claims Services</a>
+            </div>
+            <a href="/provider/resources" class="list-group-item dropdown-item collapsed">
+                Provider Resources
+                <i class="fa fa-caret-down collapsed" data-target="#group-149FC1852-DB3D-4A9D-B8EF-A398DD5EDC32"></i>
+            </a>
+            <div class="collapse" id="group-149FC1852-DB3D-4A9D-B8EF-A398DD5EDC32">
+            <a href="/provider/resources/manual" class="list-group-item dropdown-item collapsed">
+                Provider Manual
+                <i class="fa fa-caret-down collapsed" data-target="#group-236BD343D-C19B-4F7A-843C-6DFACD5CE75B"></i>
+            </a>
+            <div class="collapse" id="group-236BD343D-C19B-4F7A-843C-6DFACD5CE75B">
+            <a href="/provider/resources/manual/section-1-about-the-provider-manual" class="list-group-item strong">Section 1: About HPSM</a>
+            <a href="/provider/resources/manual/customer-support" class="list-group-item strong">Section 2: Customer Support</a>
+            <a href="/provider/resources/manual/member-complaints" class="list-group-item strong">Section 3: Member Complaints</a>
+            <a href="/provider/resources/manual/claims" class="list-group-item strong">Section 4: Claims</a>
+            <a href="/provider/resources/manual/provider-disputes" class="list-group-item strong">Section 5: Provider Disputes</a>
+            <a href="/provider/resources/manual/ancillary-services" class="list-group-item strong">Section 6: Ancillary Services</a>
+            <a href="/provider/resources/manual/utilization-management" class="list-group-item strong">Section 7: Utilization Management</a>
+            <a href="/provider/resources/manual/provider-services" class="list-group-item strong">Section 8: Provider Services</a>
+            <a href="/provider/resources/manual/quality-improvement" class="list-group-item strong">Section 9: Quality Improvement</a>
+            <a href="/provider/resources/manual/health-education" class="list-group-item strong">Section 10: Health Education</a>
+            <a href="/provider/resources/manual/fraud-waste-and-abuse" class="list-group-item strong">Section 11: Fraud Waste and Abuse</a>
+            <a href="/provider/resources/manual/privacy" class="list-group-item strong">Section 12: Privacy</a>
+            </div>
+            <a href="/provider/resources/guidelines" class="list-group-item dropdown-item collapsed">
+                Clinical Guidelines
+                <i class="fa fa-caret-down collapsed" data-target="#group-2F8DF306C-1D26-42A0-B5FD-331E9D7D1505"></i>
+            </a>
+            <div class="collapse" id="group-2F8DF306C-1D26-42A0-B5FD-331E9D7D1505">
+            <a href="/provider/resources/guidelines/prescribing-controlled-substances" class="list-group-item strong">Prescribing Controlled Substances</a>
+            <a href="/provider/resources/guidelines/improving-medication-adherence-for-better-outcomes" class="list-group-item strong">Improving Medication Adherence for Better Outcomes</a>
+            </div>
+            <a href="/provider/resources/cultural-competency" class="list-group-item dropdown-item collapsed">
+                Cultural Competency
+                <i class="fa fa-caret-down collapsed" data-target="#group-2C6B1F100-2700-48B1-BDDD-D5CF02A47050"></i>
+            </a>
+            <div class="collapse" id="group-2C6B1F100-2700-48B1-BDDD-D5CF02A47050">
+            <a href="/provider/resources/cultural-competency/tips-for-supporting-lgbtqia-patients" class="list-group-item strong">Supporting LGBTQIA&#x2B; Patients</a>
+            <a href="/provider/resources/cultural-competency/health-literacy" class="list-group-item strong">Health Literacy</a>
+            </div>
+            <a href="/provider/resources/language-services" class="list-group-item dropdown-item collapsed">
+                Language Assistance Services
+                <i class="fa fa-caret-down collapsed" data-target="#group-2684AF506-F6EA-4AB4-AC8E-967EF8805735"></i>
+            </a>
+            <div class="collapse" id="group-2684AF506-F6EA-4AB4-AC8E-967EF8805735">
+            <a href="/provider/resources/language-services/language-interpreter-services" class="list-group-item strong">Language Interpreter Services</a>
+            <a href="/provider/resources/language-services/get-translated-member-materials" class="list-group-item strong">Translated &amp; Alternative Format Member Materials</a>
+            <a href="/provider/resources/language-services/language-documentation-requirements" class="list-group-item strong">Language Documentation Requirements</a>
+            <a href="/provider/resources/language-services/language-training-resources" class="list-group-item strong">Language Training and Resources</a>
+            </div>
+            <a href="/provider/resources/forms" class="list-group-item dropdown-item collapsed">
+                Provider Forms
+                <i class="fa fa-caret-down collapsed" data-target="#group-2CC4A9FCF-89A8-400D-8861-036FFF50A4A7"></i>
+            </a>
+            <div class="collapse" id="group-2CC4A9FCF-89A8-400D-8861-036FFF50A4A7">
+            <a href="/update-my-information" class="list-group-item strong">Update My Information</a>
+            </div>
+            <a href="/provider/directory-search" class="list-group-item strong">Directory Search</a>
+            <a href="/provider/formulary-search" class="list-group-item strong">Formulary Search</a>
+            <a href="/provider/resources/diabetes-prevention-program" class="list-group-item dropdown-item collapsed">
+                Diabetes Prevention Program
+                <i class="fa fa-caret-down collapsed" data-target="#group-256465877-C942-4D46-AC8E-5DDD06CCEA2C"></i>
+            </a>
+            <div class="collapse" id="group-256465877-C942-4D46-AC8E-5DDD06CCEA2C">
+            <a href="/provider/resources/diabetes-prevention-program/dpp-patient-referral-form" class="list-group-item strong">DPP Patient Referral Form</a>
+            <a href="/provider/resources/diabetes-prevention-program/smmc-diabetes-program" class="list-group-item strong">SMMC Diabetes Program</a>
+            </div>
+            <a href="/provider/resources/end-of-life-care" class="list-group-item strong">End of Life Care</a>
+            <a href="/provider/resources/grievance-appeals-process" class="list-group-item dropdown-item collapsed">
+                Grievance &amp; Appeals Process
+                <i class="fa fa-caret-down collapsed" data-target="#group-2B3455AC9-2DBE-49D9-8122-E8AA4896B81A"></i>
+            </a>
+            <div class="collapse" id="group-2B3455AC9-2DBE-49D9-8122-E8AA4896B81A">
+            <a href="/provider/resources/grievance-appeals-process/what-is-a-complaint" class="list-group-item strong">What is a complaint?</a>
+            <a href="/provider/resources/grievance-appeals-process/providers-responsibilities" class="list-group-item strong">Providers&#x2019; responsibilities</a>
+            <a href="/provider/resources/grievance-appeals-process/response-timeframes" class="list-group-item strong">Response timeframes</a>
+            <a href="/provider/resources/grievance-appeals-process/contact-g-a-unit" class="list-group-item strong">Contact HPSM&#x27;s G&amp;A Unit</a>
+            </div>
+            <a href="/provider/resources/healthcare-effectiveness-data-and-information-set" class="list-group-item strong">Healthcare Effectiveness Data and Information Set</a>
+            <a href="/provider/resources/home-health-care" class="list-group-item strong">Home Health Care</a>
+            <a href="/provider/resources/initial-health-assessment" class="list-group-item dropdown-item collapsed">
+                Initial Health Appointment
+                <i class="fa fa-caret-down collapsed" data-target="#group-26A1FA7EE-3BB9-43C0-9906-A87E96F3A1A2"></i>
+            </a>
+            <div class="collapse" id="group-26A1FA7EE-3BB9-43C0-9906-A87E96F3A1A2">
+            <a href="/provider/resources/initial-health-assessment/2023-iha-changes" class="list-group-item strong">2023 IHA Changes</a>
+            </div>
+            <a href="/provider/resources/maternal-health" class="list-group-item strong">Maternal Care</a>
+            <a href="/provider/resources/medical-record-and-facility-site-reviews" class="list-group-item strong">Medical Record and Facility Site Reviews</a>
+            <a href="/provider/resources/member-handbooks" class="list-group-item strong">Member Handbooks</a>
+            <a href="/provider/resources/pediatric-care" class="list-group-item strong">Pediatric Care</a>
+            <a href="/provider/resources/potential-quality-issues" class="list-group-item strong">Potential Quality Issues</a>
+            <a href="/provider/resources/urgent-care" class="list-group-item strong">Urgent Care</a>
+            <a href="/provider/resources/tobacco-cessation-resources" class="list-group-item dropdown-item collapsed">
+                Tobacco Cessation Information and Resources
+                <i class="fa fa-caret-down collapsed" data-target="#group-2A2E64E2F-647C-4816-96EF-61C922E9F031"></i>
+            </a>
+            <div class="collapse" id="group-2A2E64E2F-647C-4816-96EF-61C922E9F031">
+            <a href="/provider/resources/tobacco-cessation-resources/identifying-tobacco-users" class="list-group-item strong">Identifying Tobacco Users</a>
+            <a href="/provider/resources/tobacco-cessation-resources/treating-patients-who-use-tobacco" class="list-group-item strong">Treating Patients Who Use Tobacco</a>
+            <a href="/provider/resources/tobacco-cessation-resources/provider-education-and-trainings" class="list-group-item strong">Provider Education and Trainings</a>
+            <a href="/provider/resources/tobacco-cessation-resources/vulnerable-populations" class="list-group-item strong">Vulnerable Populations</a>
+            </div>
+            <a href="/provider/resources/older-adults-and-persons-with-disabilities" class="list-group-item strong">Older Adults and People with Disabilities</a>
+            <a href="/provider/videos" class="list-group-item strong">Provider Videos</a>
+            <a href="/provider/resources/remote-patient-monitoring" class="list-group-item strong">Remote Patient Monitoring</a>
+            </div>
+            <a href="/provider/care-coordination" class="list-group-item strong">Care Coordination</a>
+            <a href="/provider/behavioral-health" class="list-group-item dropdown-item collapsed">
+                Behavioral Health
+                <i class="fa fa-caret-down collapsed" data-target="#group-148C187D2-EA0D-4445-BF69-A2F598228BBA"></i>
+            </a>
+            <div class="collapse" id="group-148C187D2-EA0D-4445-BF69-A2F598228BBA">
+            <a href="/provider/behavioral-health/mental-health-and-substance-use-treatment" class="list-group-item strong">Mental Health and Substance Use Treatment</a>
+            <a href="/provider/behavioral-health/behavioral-health-treatment-applied-behavioral-health-analysis" class="list-group-item strong">Behavioral Health Treatment/Applied Behavioral Health Analysis</a>
+            </div>
+            <a href="/provider/incentive-payments" class="list-group-item dropdown-item collapsed">
+                Provider Incentive Programs
+                <i class="fa fa-caret-down collapsed" data-target="#group-120D1DCB7-63C0-4F34-80C4-9114C53527ED"></i>
+            </a>
+            <div class="collapse" id="group-120D1DCB7-63C0-4F34-80C4-9114C53527ED">
+            <a href="/provider/incentive-payments/incentive-payments-for-primary-care-providers" class="list-group-item strong">Incentives for Primary Care Providers</a>
+            <a href="/provider/incentive-payments/incentive-payments-for-nursing-facilities" class="list-group-item dropdown-item collapsed">
+                Incentives for Nursing Facilities
+                <i class="fa fa-caret-down collapsed" data-target="#group-2F50186DC-7A4B-4203-AD3D-085D8D4946BB"></i>
+            </a>
+            <div class="collapse" id="group-2F50186DC-7A4B-4203-AD3D-085D8D4946BB">
+            <a href="/provider/incentive-payments/incentive-payments-for-nursing-facilities/workforce-quality-incentive" class="list-group-item strong">Workforce Quality Incentive</a>
+            </div>
+            </div>
+            <a href="/provider/learning-lab" class="list-group-item strong">Learning Lab</a>
+            <a href="/provider/sb855-training-request" class="list-group-item strong">SB855 Training Request</a>
+            <a href="/provider/hpsm-dental" class="list-group-item dropdown-item collapsed">
+                HPSM Dental Providers
+                <i class="fa fa-caret-down collapsed" data-target="#group-174F36575-3241-48B1-9E76-4B1C1D28F8CF"></i>
+            </a>
+            <div class="collapse" id="group-174F36575-3241-48B1-9E76-4B1C1D28F8CF">
+            <a href="/provider/hpsm-dental/join-hpsm-dental" class="list-group-item strong">Join HPSM Dental</a>
+            <a href="/provider/hpsm-dental/payments" class="list-group-item strong">Dental Provider Payments</a>
+            <a href="/provider/hpsm-dental/covered-dental-services" class="list-group-item strong">Covered Dental Services</a>
+            <a href="/provider/hpsm-dental/benefits-of-dental-integration" class="list-group-item strong">Benefits of Dental Integration</a>
+            <a href="/provider/hpsm-dental/mission" class="list-group-item strong">HPSM Dental Mission</a>
+            <a href="/provider/hpsm-dental/an-innovative-pilot-program" class="list-group-item strong">An Innovative Pilot Program</a>
+            </div>
+            <a href="/provider/patient-experience" class="list-group-item dropdown-item collapsed">
+                Patient Experience
+                <i class="fa fa-caret-down collapsed" data-target="#group-14796C813-89D5-457A-B717-557ED7328DA7"></i>
+            </a>
+            <div class="collapse" id="group-14796C813-89D5-457A-B717-557ED7328DA7">
+            <a href="/provider/patient-experience/cahps-survey" class="list-group-item strong">CAHPS Survey</a>
+            </div>
+            <a href="/provider/calaim-at-hpsm" class="list-group-item dropdown-item collapsed">
+                CalAIM at HPSM
+                <i class="fa fa-caret-down collapsed" data-target="#group-167F12E56-7522-48B7-AAA7-68B7A007B163"></i>
+            </a>
+            <div class="collapse" id="group-167F12E56-7522-48B7-AAA7-68B7A007B163">
+            <a href="/provider/calaim-at-hpsm/enhanced-care-management-(ecm)" class="list-group-item strong">Enhanced Care Management (ECM)</a>
+            <a href="/provider/calaim-at-hpsm/community-supports-(cs)" class="list-group-item strong">Community Supports (CS)</a>
+            </div>
+            <a href="/provider/hpsm-provider-news" class="list-group-item dropdown-item collapsed">
+                HPSM Provider News
+                <i class="fa fa-caret-down collapsed" data-target="#group-130B1CE36-B831-495D-8F13-838598DFFED2"></i>
+            </a>
+            <div class="collapse" id="group-130B1CE36-B831-495D-8F13-838598DFFED2">
+            <a href="/provider/hpsm-provider-news/provider-notifications" class="list-group-item dropdown-item collapsed">
+                Provider Notifications
+                <i class="fa fa-caret-down collapsed" data-target="#group-205815731-FCB2-433A-AEF0-28990B62FF97"></i>
+            </a>
+            <div class="collapse" id="group-205815731-FCB2-433A-AEF0-28990B62FF97">
+            <a href="/provider/hpsm-provider-news/provider-notifications/archive" class="list-group-item strong">Notifications Archive</a>
+            </div>
+            <a href="/provider/hpsm-provider-news/healthmatters-md" class="list-group-item dropdown-item collapsed">
+                HEALTHmatters MD
+                <i class="fa fa-caret-down collapsed" data-target="#group-2D14F87BD-A03D-43FE-A11C-BB7BBDA4FBB3"></i>
+            </a>
+            <div class="collapse" id="group-2D14F87BD-A03D-43FE-A11C-BB7BBDA4FBB3">
+            <a href="/provider/hpsm-provider-news/healthmatters-md/newsletters" class="list-group-item strong">Newsletter Archive</a>
+            </div>
+            </div>
+            <a href="/provider/portal" class="list-group-item strong">Provider Portal / eReports</a>
+            <a href="/provider/join-the-network" class="list-group-item strong">Join Our Provider Network</a>
+            <a href="/provider/contact-provider-services" class="list-group-item dropdown-item collapsed">
+                Provider Contacts
+                <i class="fa fa-caret-down collapsed" data-target="#group-1E0265F57-F2DE-4917-B33C-849C70BC8164"></i>
+            </a>
+            <div class="collapse" id="group-1E0265F57-F2DE-4917-B33C-849C70BC8164">
+            <a href="/provider/contact/nomination-form" class="list-group-item strong">Nominate a Colleague</a>
+            </div>
+            <a href="/provider/all-tasks" class="list-group-item strong">All Provider Tasks</a>
+    </div>
+</div>
+
+</div>
+                </div>
+                <div class="related-items">
+                    <div class="card">
+                        <h3>
+                            <div></div>
+                        </h3>
+                        <div class="name-and-phone-list">
+                            <h5>
+                                <div></div>
+                            </h5>
+                            <div>
+
+
+
+<div class="">
+<h3 class="mt-3">Authorization Request Forms</h3></div>
+
+
+<div class="hpsm-table" >
+        <div class="media">
+            <div class="media-left">
+                <span class="fa fa-file-pdf-o">&nbsp;</span>
+            </div>
+            <div class="media-body notranslate">
+                <a class="sf-title" href="https://www.hpsm.org/docs/default-source/provider-forms/prior_authorization_request_form.pdf?sfvrsn=cb754ab6_25" target="_blank">Prior Authorization Request Form</a>
+                <span class="small nowrap">(1108 KB)</span>
+            </div>
+        </div>
+</div>
+
+
+
+
+
+<div class="">
+<h3 style="font-size: 1.3em">Authorizations Updates</h3></div>
+
+
+<div class="hpsm-table" >
+        <div class="media">
+            <div class="media-left">
+                <span class="fa fa-file-pdf-o">&nbsp;</span>
+            </div>
+            <div class="media-body notranslate">
+                <a class="sf-title" href="https://www.hpsm.org/docs/default-source/provider-notices/provider-notice-1-15-21_-noncontracted-hospitals-pa.pdf?sfvrsn=4aa4f0c2_6" target="_blank">California Hospitals Not Contracted with HPSM</a>
+                <span class="small nowrap">(129 KB)</span>
+            </div>
+        </div>
+</div>
+
+</div>
+                        </div>
+                        <div class="name-and-phone-list">
+                            <h5>
+                                <div></div>
+                            </h5>
+                            <div></div>
+                        </div>
+                        <div class="name-and-phone-list">
+                            <h5>
+                                <div></div>
+                            </h5>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-8 col-sm-pull-4">
+                <div class="content-area container-fluid-margin">
+<section style="" class="row sf_cols">
+        <div style="" class="col-md-12 sf_1col_1in_100">
+
+
+
+<div class="">
+<h1>Prior Authorizations</h1><div class="row"><div class="col-md-6 col-sm-12"><p>Before providing treatment or prescribing medication for an HPSM member, you may need to get prior authorization from HPSM to ensure that the treatment or medication is covered. HPSM expects providers to obtain authorization for services requiring
+            prior authorization before they provide the service (with the exception of urgent and emergency services).</p></div><div class="col-md-6 col-sm-12 order-1 pt-3"><div class="jump-links py-3"><ul class="fa-ul"><li><span class="fa-li far fa-arrow-alt-circle-down">&nbsp;</span><a data-sf-ec-immutable="" href="#a1">Use the search tool</a></li><li><span class="fa-li far fa-arrow-alt-circle-down">&nbsp;</span><a data-sf-ec-immutable="" href="#a2">Prior Authorization Required Code Lists</a></li><li><span class="fa-li far fa-arrow-alt-circle-down">&nbsp;</span><a data-sf-ec-immutable="" href="#a3">Prior Authorization Request Forms</a></li><li><span class="fa-li far fa-arrow-alt-circle-down">&nbsp;</span><a data-sf-ec-immutable="" href="#aguidelines">Clinical Guidelines</a></li><li><span class="fa-li far fa-arrow-alt-circle-down">&nbsp;</span><a data-sf-ec-immutable="" href="#aresponses">Response Times</a></li><li><span class="fa-li far fa-arrow-alt-circle-down">&nbsp;</span><a data-sf-ec-immutable="" href="#a4">Frequently Asked Questions</a></li><li><span class="fa-li far fa-arrow-alt-circle-down">&nbsp;</span><a data-sf-ec-immutable="" href="#a5">Prior Authorizations 101 video</a></li></ul></div></div></div><p>HPSM decides which services need prior authorization based on medical necessity. That is, the requested service must be safe, effective, reasonable and necessary to protect a person’s life, keep them from becoming seriously ill or disabled, or alleviate
+    severe pain</p><div class="callout callout-secondary"><p>HPSM generally does not require prior authorization for secondary claims that have been successfully processed and paid for by a member’s primary carrier, even for codes that are on HPSM’s prior authorization required list – learn
+        more.
+    </p></div><h2 class="mt-4" id="a1">Use the search tool</h2><p class="mb-4">This search tool includes all current CPT codes that require prior authorization. If the code you look up appears in the search results, you must complete and submit a <a href="/docs/default-source/provider-forms/prior_authorization_request_form.pdf?sfvrsn=cb754ab6_25" sfref="[documents%7COpenAccessDataProvider]ad1b0635-f66e-4c91-b8dd-907371ca7e12">Prior Authorizations Request Form</a>. Wait for authorization approval from HPSM before providing the service to the member. Codes are updated quarterly</p></div>
+
+
+
+
+<div class="py-2 px-3 card card-frame">     <div class="card-body">       <hpsm-code-lookup section-title="" form-title="" query-placeholder="Enter a keyword, description, or 5-digit service code">         <template shadowrootmode="open">           <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">           <style>         #hpsm-app {           margin: 0 auto;           max-width: 600px;           padding: 1em;         }                  form {           position: relative;         }          .card-subtitle {           color: #6c757d;         }                  .typeahead {           position: absolute;           background-color: white;           border: 1px solid #ccc;           width: 100%;           height: auto;           max-height: 250px;           overflow: scroll;           z-index: 99;         }                  .typeahead li:first-child {           border-top: none !important;         }                  .typeahead li a {           color: black;           text-decoration: none;           display: block;           padding: 0.4em;           white-space: nowrap;           overflow: hidden;           text-overflow: ellipsis;         }                  .typeahead li a:hover {           background-color: #f0f0f0;         }                  [v-cloak] {           display: none;         }       </style>           <div id="hpsm-app">             <main part="hpsm-app-container">               <section class="py-3">                 <form>                   <input type="search" placeholder="Enter a keyword, description, or 5-digit service code" autocomplete="off" tabindex="0" part="search-input" class="form-control">                   <!---->                 </form>               </section>               <section></section>             </main>           </div>           <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script><script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-storage.js"></script><script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js"></script></template>       </hpsm-code-lookup>     </div>   </div>
+
+
+
+<div class="">
+<div class="bg-light rounded mx-n2 py-2 px-2 mt-4"><p class="my-1">Log in to our provider portal to check the status of an authorization request. <a href="https://www.hpsm.org/provider/portal" type="button" class="mx-sm-auto ml-md-4 mr-md-auto btn btn-primary" target="_blank">Provider Portal</a></p></div><div id="current-list"><h2 id="a2" class="mt-4">Prior Authorization Required Code Lists</h2><p class="mb-4"><em>Only</em> CPT codes that require prior authorization are listed in these PDFs. Codes that are not on these lists do not require prior authorization. To use these lists offline, download and save the PDFs to your computer or device.</p></div><div class="py-2"><div class="bg-light rounded py-2 px-3"><div class="row justify-content-lg-between align-items-lg-center text-center text-lg-left"><div class="col-md-5 col-sm-12"><p class="my-1 lead">Medical PAR list</p></div><div class="col-md-7 col-sm-12"><div class="btn-group"><a href="https://www.hpsm.org/docs/default-source/provider-services/authorizations/2026-q4-par-list.pdf?sfvrsn=aea51da0_2" class="btn btn-sm btn-success transition-3d-hover my-1" target="_blank">View</a> <a href="https://www.hpsm.org/docs/default-source/provider-services/authorizations/2026-q4-par-list612a0b258fd1422fbc88aa72b3c68b81.xlsx?sfvrsn=44fb498b_2" class="btn btn-sm btn-secondary transition-3d-hover my-1" target="_blank">Download</a> <a href="https://www.hpsm.org/docs/default-source/provider-notices/20261030---changes-to-prior-authorization-required-list-effective-12-1-2026.pdf?sfvrsn=96beb16a_3" class="btn btn-sm btn-white transition-3d-hover my-1" target="_blank">Notification of changes</a> </div></div></div></div></div><h2 class="mb-2" id="a3">Prior Authorization Request Forms</h2><ul class="mt-2 mb-4"><li><a href="https://www.hpsm.org/docs/default-source/provider-forms/prior_authorization_request_form.pdf?sfvrsn=cb754ab6_25">Medical Authorizations Request Form</a></li><li><a sfref="[documents%7COpenAccessDataProvider%7C093e1cde-d48d-4f18-ab47-ac5cddd8c090%7Clng:en]50f66aee-95da-4533-a572-5f153d2e6048" data-sf-ec-immutable="">Dental Authorizations Request Form</a></li></ul><h3>Medical authorizations</h3><p>Please make sure you complete our prior authorization form and that it meets the following requirements – failure to do so will result in a rejected request:</p><ol class="ml-3"><li>Use the current <a href="https://www.hpsm.org/docs/default-source/provider-forms/prior_authorization_request_form.pdf?sfvrsn=cb754ab6_25" title="Prior Authorization Request Form">Prior Authorization Request Form</a> <span class="text-danger">(version 5.0 January 2023)</span></li><li>Use the fillable form <span class="text-danger">(typed, not hand-written).</span></li><li>Do not select “Urgent” unless it’s truly an urgent matter. Most requests will be “Routine” requests. </li><li>Do not check the “LTC” box unless you are truly a long-term care provider or facility.</li><li>Please make sure Prior Authorization form is the first page when faxing your request. Clinicals should be attached after the Prior Authorization form. Also: no coversheet is needed.</li></ol><h3>Physician Administered Drug (PAD) authorizations</h3><p>Physician administrated drugs may require prior authorization request. For more information, please refer to the <a data-sf-ec-immutable="" href="#a2">Medical Authorization lists</a>.</p><h3>Dental authorizations</h3><p>Primary care dental providers and specialty dental providers who identify a need for dental services that require prior authorization for an eligible HPSM member should complete an&nbsp;<a href="https://www.hpsm.org/docs/default-source/provider-services/ada-dental-claim-form-2019-version.pdf?sfvrsn=9a2c2f95_7">American Dental Association 2019 dental claim form</a>&nbsp;(any ADA form version after 2012 will also be accepted, as well as Medi-Cal Dental TAR form). The prior authorization
+    is used to determine a member’s eligibility for services requested. </p><p>Additional information is requested to make determination which can include but not limited to: dental x-rays, dental images, periodontal chart, and/or a narrative. </p><p>All dental prior authorizations can be sent electronically or by mail.</p><div class="ml-3"><h4>Mailed authorizations</h4><div class="ml-5"><p>HPSM Dental <br>PO Box 1798 <br>San Leandro, California 94577 </p></div><h4>Electronic authorizations</h4><div class="ml-5"><p>Clearinghouse information: <br>Payer Name: Health Plan of San Mateo Dental <br>Payer ID: HPSMD </p></div></div></div>
+
+
+
+
+<div class="">
+<h3>Response times</h3>
+<p>For authorization requests submitted prior to the date of service, expect a response from HPSM:</p>
+<ul class="ml-3">
+      <li><span class="text-secondary font-size-2">72 hours</span> for urgent (a delay in care could seriously jeopardize the life or health of the patient or the patient's ability to regain maximum function and/or a delay in care would subject the member to
+            severe pain that cannot be adequately managed without the care or treatment requested in the prior authorization).</li>
+      <li class="mt-3"><span class="text-secondary font-size-2">5 business days</span> for routine (all other requests).</li>
+      <li class="mt-3">Percentage of standard prior authorization requests approved after appeal (aggregated across all items and services) <span class="text-secondary font-size-2">0.22 %</span></li>
+      <li class="mt-3">Percentage of prior authorization requests where the review timeframe was extended and the request was approved (aggregated across all items and services) <span class="text-secondary font-size-2">1.23 %</span></li>
+</ul>
+<h3>Your PAR will be rejected if you submit: </h3>
+<ul>
+      <li>An outdated version of the form.</li>
+      <li>An incomplete form.</li>
+      <li>Inaccurate information.</li>
+      <li>A form filled out in handwriting.</li>
+      <li>A PAR with multiple patients’ information.</li>
+</ul>
+<p>Before submitting a request form, search HPSM's prior authorization list by code or service name to see if prior authorization is required. <a href="https://www.hpsm.org/provider-covid-resources">Learn more</a> about the temporary changes to authorization requirements due to COVID-19. </p>
+<p>HPSM regularly updates our list of authorization codes to reflect current clinical guidelines. Archived lists are published on our <a href="https://www.hpsm.org/provider/authorizations/par-list-changes">PAR List Changes page</a>.</p>
+<h3>Inpatient Authorizations </h3>
+<ul>
+      <li>For all inpatient admissions, HPSM should be notified within 24 hours or the next business day.</li>
+      <li>For admission notification, fax face sheet to <span class="phone">650-829-2060</span>. When attaching clinical information, please place the face sheet before the clinicals. </li>
+      <li>Do not submit notification for admissions to observation status. Observation status is direct billable. </li>
+      <li>Do not submit requests for services delivered in the emergency room. Emergency room services are direct billable. </li>
+      <li>Clinical information for concurrent review should be faxed to <span class="phone">650-829-2068</span></li>
+</ul>
+<h3>Authorization Fax Numbers</h3>
+<p>HPSM has several direct fax lines dedicated to specific form submissions:</p>
+<table class="hpsm-table k-table" style="width: 100%; vertical-align: top; margin-top: 10px">
+      <tbody>
+            <tr style="border-top: 1px solid rgba(78, 195, 224, 1)">
+                  <td style="width: 70%">
+                        <p><span>In-patient admissions with facesheet&nbsp;</span>for all lines of business (including in-patient retros and corrections):&nbsp;</p>
+                  </td>
+                  <td>
+                        <p><span class="phone">650-829-2060</span></p>
+                  </td>
+            </tr>
+            <tr>
+                  <td>
+                        <p><span>In-patient admissions, clinicals only&nbsp;</span>(without facesheet)</p>
+                  </td>
+                  <td>
+                        <p><span class="phone">650-829-2068</span></p>
+                  </td>
+            </tr>
+            <tr>
+                  <td>
+                        <p><span>Out-patient retro authorizations and corrections</span></p>
+                  </td>
+                  <td>
+                        <p><span class="phone">650-829-2079</span></p>
+                  </td>
+            </tr>
+            <tr>
+                  <td>
+                        <p>PCP referrals for Behavioral Health and Recovery Services</p>
+                  </td>
+                  <td>
+                        <p><span class="phone">650-596-8065</span></p>
+                  </td>
+            </tr>
+            <tr>
+                  <td>
+                        <p>Pharmacy authorizations and modifications to formulary</p>
+                  </td>
+                  <td>
+                        <p><span class="phone">650-829-2045</span></p>
+                  </td>
+            </tr>
+            <tr>
+                  <td>
+                        <p>CBAS and MSSP referrals, Care Coordination</p>
+                  </td>
+                  <td>
+                        <p><span class="phone">650-829-2047</span></p>
+                  </td>
+            </tr>
+      </tbody>
+</table>
+<h5>When including clinicals:</h5>
+<ul>
+      <li>Place the facesheet before any clinical information</li>
+      <li>Do not submit observation requests: observation status is direct billable</li>
+      <li>Do not submit requests for services delivered in the emergency room: these are direct billable</li>
+</ul>
+<h2 id="aguidelines">Clinical Guidelines</h2>
+<p>MCG care guidelines are used to help review medical necessity for health service requests. These guidelines are the protected intellectual property of MCG. HPSM is not able to distribute them without the permission of MCG. MCG has provided an external tool that allows HPSM members and prospective members to view relevant MCG care guidelines, however they cannot be printed.<br></p>
+<h3>Follow the steps below for access to MCG care guidelines.</h3>
+<ol>
+      <li>Visit the <a href="https://hpsm.access.mcg.com/index" target="_blank" rel="nofollow" class="external">MCG care guidelines web page</a>, read the declaimer and accept the terms and conditions.</li>
+      <li>Complete the User Information form.<br></li>
+      <li>Complete the verification process to continue.<br></li>
+      <li>Select the arrow icon to expand the list of guidelines in the content group.<br></li>
+      <li>Select the guideline you wish to view.&nbsp;</li>
+</ol></div>
+
+
+
+
+<div class="">
+<h2 id="aresponses">Response Times</h2><p>We are committed to reviewing prior authorization requests as quickly as possible. The information below shows how we processed prior authorization requests last year and provides transparency about our performance in supporting our members' access to care.</p><h3>Standard Prior Authorization Requests</h3><p>Responses to standard (non-urgent) prior authorization are due to providers within seven (7) calendar days. In 2025 we received a total of 8677 standard prior authorization requests for our covered patients. 96.1% of those requests were approved. The following are the results broken down for CareAdvantage and HPSM Medi-Cal.</p><h4>CareAdvantage</h4><div class="row"><div class="col-md-4"><img src="https://www.hpsm.org/images/default-source/charts/standard.png?sfvrsn=a2f5ff9_3" style="max-width: 100%; height: auto" title="Standard" alt="Standard Authorizations" class="mx-sm-auto mr-md-2 max-h-3rem"></div><div class="col-md-8"><ul><li>Total requests received: 8536</li><li>Percentage approved: 96.1%</li><li>Mean (average) time to make decisions: <span class="text-info lead">2.9 days</span></li><li>Median (middle) time to make decision: <span class="text-info lead">2 days</span></li></ul></div></div><h4>HPSM Medi-Cal</h4><div class="row"><div class="col-md-4"><img src="https://www.hpsm.org/images/default-source/charts/mc-standard-chart.png?Status=Master&amp;sfvrsn=f83b9569_1" style="max-width: 100%; height: auto" title="Standard" alt="Standard Authorizations" class="mx-sm-auto mr-md-2 max-h-3rem"></div><div class="col-md-8"><ul><li>Total requests received: 31,623</li><li>Percentage approved: 97.7%</li><li>Mean (average) time to make decisions: <span class="text-info lead">1.9 days</span></li><li>Median (middle) time to make decision: <span class="text-info lead">1 day</span></li></ul></div></div><h3 class="mt-4">Expedited Prior Authorization Requests</h3><p>Responses to expedited (urgent) prior authorization are due to providers within three (3) days. In 2025 we received a total of 589 expedited prior authorization requests for our covered patients. 93.7% of those requests were approved. The following are the results broken down for CareAdvantage and HPSM Medi-Cal.</p><h4>CareAdvantage</h4><div class="row"><div class="col-md-4"><img src="https://www.hpsm.org/images/default-source/charts/expedited.png?sfvrsn=996d4a7c_3" style="max-width: 100%; height: auto" title="Expedited" alt="Expedited Authorizations" class="mx-sm-auto mr-md-2 max-h-3rem"></div><div class="col-md-8"><ul><li>Total requests received: 589</li><li>Percentage approved: 93.9%</li><li>Mean (average) time to make decisions: <span class="text-info lead">1.4 days</span></li><li>Median (middle) time to make decision: <span class="text-info lead">1 day</span></li></ul></div></div><h4>HPSM Medi-Cal</h4><div class="row"><div class="col-md-4"><img src="https://www.hpsm.org/images/default-source/charts/mc-expedited-chart.png?Status=Master&amp;sfvrsn=48e03b11_3" style="max-width: 100%; height: auto" title="Expedited" alt="Expedited Authorizations" class="mx-sm-auto mr-md-2 max-h-3rem"></div><div class="col-md-8"><ul><li>Total requests received: 1752</li><li>Percentage approved: 96.5%</li><li>Mean (average) time to make decisions: <span class="text-info lead">1.3 days</span></li><li>Median (middle) time to make decision: <span class="text-info lead">1 day</span></li></ul></div></div></div>
+
+
+
+
+<div class="">
+<h2 id="a4" class="mt-4">Frequently Asked Questions</h2><div class="faq-content"><div id="faq-cat-1" class="faq-pane active"><div id="accordion-cat-1" class="panel-group"><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-sf-ec-immutable="" href="#faq-cat-1-sub-1" data-toggle="collapse" data-parent="#accordion-cat-1"><h4 class="panel-title">Who should submit prior authorization request? <span class="pull-right"><em class="glyphicon glyphicon-plus"></em></span> </h4></a> </div><div style="" id="faq-cat-1-sub-1" class="panel-collapse collapse"><div class="panel-body"><p>The servicing provider should submit the prior authorization.</p></div></div></div><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-sf-ec-immutable="" href="#faq-cat-1-sub-2" data-toggle="collapse" data-parent="#accordion-cat-1"><h4 class="panel-title">What is HPSM's policy on retroactive authorization requests? <span class="pull-right"><em class="glyphicon glyphicon-plus"></em></span> </h4></a> </div><div id="faq-cat-1-sub-2" class="panel-collapse collapse"><div class="panel-body"><p>Retrospective authorization requests are reviewed to determine if the service was medically necessary using the clinical information submitted by the provider. Providers must also submit documentation about why the request was
+                            unable to be submitted prospectively.</p><p>Retrospective reviews for inpatient services with appropriate documentation will be accepted up to six months from the date of admission. Retrospective reviews for outpatient services must be submitted, with appropriate documentation,
+                            no later than 1 year from the beginning date of service.</p><p>Retrospective authorization decisions shall be communicated to the member who received the services, or the member’s designee, within 30 days of the receipt of information that is reasonably necessary to make the determination,
+                            and shall be communicated to the provider in a manner that is consistent with current regulations.</p></div></div></div><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-sf-ec-immutable="" href="#faq-cat-1-sub-3" data-toggle="collapse" data-parent="#accordion-cat-1"><h4 class="panel-title">Can I email prior authorization requests? <span class="pull-right"><em class="glyphicon glyphicon-plus"></em></span> </h4></a> </div><div id="faq-cat-1-sub-3" class="panel-collapse collapse"><div class="panel-body"><p>No.</p></div></div></div><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-sf-ec-immutable="" href="#faq-cat-1-sub-4" data-toggle="collapse" data-parent="#accordion-cat-1"><h4 class="panel-title">Does this CPT code require authorization? <span class="pull-right"><em class="glyphicon glyphicon-plus"></em></span> </h4></a> </div><div id="faq-cat-1-sub-4" class="panel-collapse collapse"><div class="panel-body"><p>Please check our Prior Authorization Required list above. </p></div></div></div><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-sf-ec-immutable="" href="#faq-cat-1-sub-5" data-toggle="collapse" data-parent="#accordion-cat-1"><h4 class="panel-title">Can I check the status of my prior authorization request? <span class="pull-right"><em class="glyphicon glyphicon-plus"></em></span> </h4></a> </div><div id="faq-cat-1-sub-5" class="panel-collapse collapse"><div class="panel-body"><p>Yes, the status of your authorization requests can be viewed in the Provider Portal.</p><p>Existing users <a target="_blank" href="https://www.hpsm.org/provider-portal-login">login here</a>.</p><p><em>New user?</em> Register <a href="https://hpsm.healthtrioconnect.com/register/nonmember/userinfo/UserInformation?payor=1060&amp;portal=Provider&amp;referringUrl=https://www.hpsm.org/provider-portal-login" target="_blank">here</a> or by calling <span class="phone">650-616-2106.</span></p></div></div></div><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-sf-ec-immutable="" href="#faq-cat-1-sub-6" data-toggle="collapse" data-parent="#accordion-cat-1"><h4 class="panel-title">How do I submit a correction? <span class="pull-right"><em class="glyphicon glyphicon-plus"></em></span> </h4></a> </div><div id="faq-cat-1-sub-6" class="panel-collapse collapse"><div class="panel-body"><p>Please complete a <a title="Authorization Correction Form" href="https://www.hpsm.org/docs/default-source/provider-forms/authorization_correction_form.pdf?sfvrsn=15e42aff_30">Authorization Correction Form</a>.</p></div></div></div><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-sf-ec-immutable="" href="#faq-cat-1-sub-8" data-toggle="collapse" data-parent="#accordion-cat-1"><h4 class="panel-title">How do I obtain a Letter of Agreement (LOA)? <span class="pull-right"><em class="glyphicon glyphicon-plus"></em></span> </h4></a> </div><div id="faq-cat-1-sub-8" class="panel-collapse collapse"><div class="panel-body"><p>In the comment box on the prior authorization form, include a note indicating that a Letter of Agreement (LOA) is needed.</p></div></div></div><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-sf-ec-immutable="" href="#faq-cat-1-sub-7" data-toggle="collapse" data-parent="#accordion-cat-1"><h4 class="panel-title">How do I obtain a copy of my letter? <span class="pull-right"><em class="glyphicon glyphicon-plus"></em></span> </h4></a> </div><div id="faq-cat-1-sub-7" class="panel-collapse collapse"><div class="panel-body"><p>Please check your fax machine. If you have not received your letter within two days after our turnaround times, please contact the Prior Authorization Department at <span class="phone">650-616-2070</span> to have one faxed to you.</p></div></div></div><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-sf-ec-immutable="" href="#faq-cat-1-sub-9" data-toggle="collapse" data-parent="#accordion-cat-1"><h4 class="panel-title">Where do I fax a facesheet? <span class="pull-right"><em class="glyphicon glyphicon-plus"></em></span> </h4></a> </div><div id="faq-cat-1-sub-9" class="panel-collapse collapse"><div class="panel-body"><p>Facesheets should be faxed to <span class="phone">650-829-2060</span>.</p></div></div></div></div></div></div></div>
+</div>
+</section>
+
+
+
+
+<div class="">
+<h2 class="mt-4 mb-2" id="a5">Prior Authorizations 101</h2><div class="mt-2 embed-responsive embed-responsive-4by3"><video src="https://www.hpsm.org/videos/default-source/provider-education/authorizations-101.mp4" controls="true" class="embed-responsive-item"></video></div></div>
+
+
+
+
+
+
+<div class="">
+</div>
+</div>
+                <div class="container-fluid-margin">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <style media="all">hpsm-code-lookup::part(card-body) {
+      background-color: #f8f9fa;
+      color: #000000;
+    }
+    hpsm-code-lookup::part(code) {
+      font-size: 1.4rem;
+      color: #298338;
+  font-weight:bold;
+    }
+    hpsm-code-lookup::part(code-status) {
+      font-size: 1.4rem;
+      color: #298338;
+  font-weight:bold;
+    }
+    hpsm-code-lookup::part(card-subtitle) {
+      color: #005878;
+    }</style>
+
+
+
+
+<script src="/assets/_js/hpsm-code-lookup.js"></script></div>
+            </div>
+        </div>
+    </div>
+    <div></div>
+    <div class="pre-footer reveal-fade-in">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="row pb-3">
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <img style="width:150px;" role="presentation" src="/assets/_img/hpsm-logo.png" alt="HPSM"/>
+                <p class="notranslate"><span class="block">801 Gateway Blvd., Suite 100</span><span class="block">South San Francisco, CA 94080</span></p>
+                <p>
+                    Phone:&nbsp;<span style="color:#2e9947;">650-616-0050</span>
+                    <br/>Fax:&nbsp;<span style="color:#2e9947;">650-616-0060</span>
+                    <br/>TTY:&nbsp;<span style="color:#2e9947;">1-800-735-2929</span>
+                    <br/>or&nbsp;dial&nbsp;<span style="color:#2e9947;">7-1-1</span>
+                </p>
+                <p class="mt-3">
+                    <a style="margin-left:0.5rem;margin-right:1.0rem;" rel="noreferrer" target="_blank" href="https://www.facebook.com/healthplanofsanmateo">
+                        <img style="display: inline;" width="24" height="24" src="https://www.hpsm.org/images/default-source/logos/facebook.svg?Status=Temp&sfvrsn=ac66c4ba_2" role="presentation" alt="facebook"/>
+                    </a>
+                    <a style="margin-left:1.0rem;" target="_blank" rel="noreferrer" href="https://www.instagram.com/healthplanofsanmateo/">
+                        <img style="display: inline;" width="24" height="24" src="https://www.hpsm.org/images/default-source/logos/instagram.svg?Status=Temp&sfvrsn=d4ddac80_2" role="presentation" alt="instagram"/>
+                    </a>
+                </p>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <a id="MemberFooterLink" class="text-lg text-capitalize" title="Members" href="/member">Members</a>
+                <a id="ProviderFooterLink" class="text-lg notranslate" title="Providers" href="/provider">Providers</a>
+                <a id="HealthTipsFooterLink" class="text-lg" title="Health Tips" href="/health-tips">Health Tips</a>
+                <a id="CareerFooterLink" class="text-lg" title="Careers" href="/job-seeker">Careers</a>
+                <a id="AboutUsFooterLink" class="text-lg" title="About HPSM" href="/about-us">About HPSM</a>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <ul style="line-height:1.5rem;">
+                    <li class="nav-item"><a id="ContactFooterLink" href="/contact-us">Contact Us</a></li>
+                    <li class="nav-item"><a id="LanguageFooterLink" href="https://www.hpsm.org/docs/default-source/member-notices/language-assistance-tagline.pdf">Language Assistance</a></li>
+                    <li class="nav-item"><a id="PrivacyFooterLink" href="/privacy-policy">Privacy Policy</a></li>
+                    <li class="nav-item"><a id="NDNFooterLink" href="/non-discrimination-notice">Non-Discrimination Notice</a></li>
+                    <li class="nav-item"><a id="AccessibilityFooterLink" href="/help/accessibility">Accessibility Statement</a></li>
+                    <li class="nav-item"><a id="ComplianceFooterLink" href="/about-us/governance/compliance">Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <div id="tagline">
+                    <p>Helping San Mateo County’s vulnerable and underinsured residents live the healthiest lives possible.</p>
+                </div>
+                <br/><br/>
+                <small class="notranslate">&#x24B8; 2025 Health Plan of San Mateo</small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="/sfrenderer/scripts/hpsm.js?v=PEGtkUu-D0c8y2xSA67X5LlK_hFj7CnRt3U-mHVHr50"></script>
+
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,es,zh-TW,tl',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+
+
+
+
+<script id="-1000563934" src="/sfrenderer/Scripts/SearchWidgets/search-box.min.js?assembly_name=Progress.Sitefinity.AspNetCore.Widgets&amp;version=-1104876236" type="text/javascript"></script></body>
+</html>

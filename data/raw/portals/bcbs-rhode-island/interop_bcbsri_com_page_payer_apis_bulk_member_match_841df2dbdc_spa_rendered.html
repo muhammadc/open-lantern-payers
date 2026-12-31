@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="en" data-beasties-container=""><head><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <meta charset="utf-8">
+    <title>BCBSRI Provider Onboarding Guide</title>
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="BCBSRI EHR and Provider Onboarding Guide for CMS-0057 APIs">
+    <link rel="icon" type="image/jpeg" href="assets/interopx_icon.jpg">
+    <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');unicode-range:U+1F00-1FFF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');unicode-range:U+1F00-1FFF;}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');unicode-range:U+1F00-1FFF;}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');unicode-range:U+1F00-1FFF;}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
+  <style>@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background-color:#fff;color:#111827;font-size:16px;-webkit-font-smoothing:antialiased}</style><link rel="stylesheet" href="styles-RZRVQKBR.css" media="all" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-RZRVQKBR.css"></noscript><style>.layout[_ngcontent-ng-c749884321]{display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 60px)}.side-nav-panel[_ngcontent-ng-c749884321]{background-color:#f8fafc;border-right:1px solid #e2e8f0;overflow-y:auto;padding:1.25rem .75rem;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}.side-nav-panel[_ngcontent-ng-c749884321]::-webkit-scrollbar{width:5px}.side-nav-panel[_ngcontent-ng-c749884321]::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}.content-panel[_ngcontent-ng-c749884321]{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}.content-panel[_ngcontent-ng-c749884321]::-webkit-scrollbar{width:6px}.content-panel[_ngcontent-ng-c749884321]::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}.state-container[_ngcontent-ng-c749884321]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:calc(100vh - 60px);gap:1rem;color:#6b7280;font-size:.95rem}.state-container.error[_ngcontent-ng-c749884321]{color:#b91c1c;padding:2rem;text-align:center}.state-container[_ngcontent-ng-c749884321]   p[_ngcontent-ng-c749884321]   code[_ngcontent-ng-c749884321]{background:#fee2e2;padding:.1rem .3rem;border-radius:3px;font-size:.85rem}.page-loading[_ngcontent-ng-c749884321]{display:flex;align-items:center;justify-content:center;padding:4rem}.spinner[_ngcontent-ng-c749884321]{width:36px;height:36px;border:3px solid #e2e8f0;border-top-color:#0e1139;border-radius:50%;animation:_ngcontent-ng-c749884321_spin .8s linear infinite}@keyframes _ngcontent-ng-c749884321_spin{to{transform:rotate(360deg)}}</style><style>.nav-bar[_ngcontent-ng-c2462016684]{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:60px;background-color:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 1px 4px #0000000f;position:sticky;top:0;z-index:100}.nav-bar-brand[_ngcontent-ng-c2462016684]{display:flex;align-items:center;align-self:stretch;gap:1rem}.nav-logo[_ngcontent-ng-c2462016684]{height:40px;width:auto}.nav-guides[_ngcontent-ng-c2462016684]{display:flex;align-items:stretch;align-self:stretch;gap:.25rem}.nav-guides[_ngcontent-ng-c2462016684]:before{content:"";align-self:center;height:24px;border-left:1px solid #d1d5db;margin-right:.5rem}.nav-title[_ngcontent-ng-c2462016684]{display:flex;align-items:center;padding:0 .5rem;font-size:1rem;font-weight:500;color:#64748b;letter-spacing:-.01em;text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap;transition:color .15s ease,border-color .15s ease}.nav-title[_ngcontent-ng-c2462016684]:hover{color:#0e1139;border-bottom-color:#cbd5e1}.nav-title.active[_ngcontent-ng-c2462016684]{font-weight:600;color:#0e1139;border-bottom-color:#0e1139}.nav-bar-right[_ngcontent-ng-c2462016684]{display:flex;align-items:center}.nav-badge[_ngcontent-ng-c2462016684]{background-color:#0e1139;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.08em;padding:.25rem .6rem;border-radius:4px}</style><style>.nav-item[_ngcontent-ng-c2840093766]{cursor:pointer;font-size:.875rem;color:#374151;padding:.4rem .75rem;border-radius:5px;margin-bottom:.15rem;line-height:1.4;transition:background-color .15s ease,color .15s ease;word-wrap:break-word;overflow-wrap:break-word}.nav-item[_ngcontent-ng-c2840093766]:hover{background-color:#f1f5f9;color:#0e1139}.nav-item.active[_ngcontent-ng-c2840093766]{background-color:#e8eaf6;color:#0e1139;font-weight:600}.lvl-0[_ngcontent-ng-c2840093766]{font-weight:500;margin-top:.5rem;display:flex;align-items:center;justify-content:space-between}.nav-label[_ngcontent-ng-c2840093766]{flex:1}.nav-chevron[_ngcontent-ng-c2840093766]{flex-shrink:0;width:1rem;height:1rem;display:inline-flex;align-items:center;justify-content:center;margin-left:.25rem;color:#9ca3af;transition:transform .2s ease,color .15s ease}.nav-chevron[_ngcontent-ng-c2840093766]:before{content:"";display:block;width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-top:2px}.nav-chevron.expanded[_ngcontent-ng-c2840093766]:before{transform:rotate(45deg);margin-top:-2px}.nav-item[_ngcontent-ng-c2840093766]:hover   .nav-chevron[_ngcontent-ng-c2840093766]{color:#0e1139}.lvl-1[_ngcontent-ng-c2840093766]{font-size:.83rem;padding-left:1.25rem}.lvl-1.has-children[_ngcontent-ng-c2840093766]{display:flex;align-items:center;justify-content:space-between}.lvl-2[_ngcontent-ng-c2840093766]{font-size:.8rem;padding-left:2rem;color:#4b5563}.lvl-2.has-children[_ngcontent-ng-c2840093766]{display:flex;align-items:center;justify-content:space-between}.lvl-3[_ngcontent-ng-c2840093766]{font-size:.78rem;padding-left:2.75rem;color:#6b7280}</style><style>@charset "UTF-8";.content-body[_ngcontent-ng-c1541713633]{padding:2rem 2.5rem;line-height:1.7}.content-body[_ngcontent-ng-c1541713633]   h1[_ngcontent-ng-c1541713633]{font-size:1.75rem;font-weight:700;color:#0e1139;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid #e8eaf6;letter-spacing:-.02em}.content-body[_ngcontent-ng-c1541713633]   h2[_ngcontent-ng-c1541713633]{font-size:1.2rem;font-weight:600;color:#1a237e;margin-top:1.75rem;margin-bottom:.5rem}.content-body[_ngcontent-ng-c1541713633]   h3[_ngcontent-ng-c1541713633]{font-size:1rem;font-weight:600;color:#283593;margin-top:1.25rem;margin-bottom:.4rem}.content-body[_ngcontent-ng-c1541713633]   p[_ngcontent-ng-c1541713633]{color:#374151;margin:.6rem 0;font-size:.95rem}[_nghost-ng-c1541713633]     .content-body ul, [_nghost-ng-c1541713633]     .content-body ol{margin:.5rem 0 1rem 4rem;color:#374151;font-size:.95rem}[_nghost-ng-c1541713633]     .content-body li{margin:.3rem 0;line-height:1.6}[_nghost-ng-c1541713633]     .content-body li ul, [_nghost-ng-c1541713633]     .content-body li ol{margin-top:.3rem}[_nghost-ng-c1541713633]     .table-wrapper{overflow-x:auto;margin:1rem 0;border-radius:6px;border:1px solid #c5cae9;box-shadow:0 1px 4px #0e113914}[_nghost-ng-c1541713633]     .guide-table{width:100%;border-collapse:collapse;font-size:.9rem}[_nghost-ng-c1541713633]     .guide-table th{background-color:#0e1139;color:#fff;text-align:left;padding:.7rem 1rem;font-weight:600;font-size:.85rem;letter-spacing:.02em;border-right:1px solid rgba(255,255,255,.15)}[_nghost-ng-c1541713633]     .guide-table th:last-child{border-right:none}[_nghost-ng-c1541713633]     .guide-table td{padding:.65rem 1rem;border-bottom:1px solid #c5cae9;border-right:1px solid #c5cae9;color:#374151;vertical-align:top;word-wrap:break-word}[_nghost-ng-c1541713633]     .guide-table td:last-child{border-right:none}[_nghost-ng-c1541713633]     .guide-table tr:last-child td{border-bottom:none}[_nghost-ng-c1541713633]     .guide-table tr:nth-child(2n) td{background-color:#f3f4f9}[_nghost-ng-c1541713633]     .guide-table tbody tr:hover td{background-color:#e8eaf6}[_nghost-ng-c1541713633]     .guide-table tbody td.resource-cell, [_nghost-ng-c1541713633]     .guide-table tbody tr:hover td.resource-cell{background-color:#fff;font-weight:600;border-bottom:1px solid #c5cae9;text-align:center;vertical-align:middle}[_nghost-ng-c1541713633]     pre{background-color:#1e293b;color:#e2e8f0;padding:1.25rem 1.5rem;border-radius:8px;overflow-x:auto;font-family:Fira Code,Cascadia Code,Courier New,monospace;font-size:.85rem;line-height:1.6;margin:.75rem 0;white-space:pre-wrap;word-wrap:break-word}[_nghost-ng-c1541713633]     code{background-color:#f1f5f9;color:#0e1139;padding:.15rem .35rem;border-radius:4px;font-family:Fira Code,Cascadia Code,Courier New,monospace;font-size:.85em}[_nghost-ng-c1541713633]     pre code{background-color:transparent;color:inherit;padding:0}[_nghost-ng-c1541713633]     a{color:#1a56db;text-decoration:none}[_nghost-ng-c1541713633]     a:hover{text-decoration:underline}[_nghost-ng-c1541713633]     .download-link{display:inline-flex;align-items:center;gap:.4rem;margin:.75rem 0;padding:.55rem 1.1rem;background-color:#0e1139;color:#fff;border-radius:4px;font-size:.9rem;font-weight:600;text-decoration:none;transition:background-color .2s ease}[_nghost-ng-c1541713633]     .download-link:before{content:"\2b73";font-size:1rem}[_nghost-ng-c1541713633]     .download-link:hover{background-color:#1a237e;text-decoration:none}[_nghost-ng-c1541713633]     .guide-image{margin:1.25rem 0}[_nghost-ng-c1541713633]     .guide-image img{max-width:100%;height:auto;border-radius:8px;border:1px solid #e5e7eb;display:block}[_nghost-ng-c1541713633]     .guide-table td ul, [_nghost-ng-c1541713633]     .guide-table td ol{margin:.25rem 0;padding-left:1.2rem}[_nghost-ng-c1541713633]     .guide-table td li{margin:.2rem 0}[_nghost-ng-c1541713633]     .tbd{display:inline-block;padding:0 .45rem;background-color:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:4px;font-size:.85em;font-weight:600;white-space:nowrap}[_nghost-ng-c1541713633]     .flow-diagram{margin:1.25rem 0 .5rem;padding:1rem;border:1px solid #e5e7eb;border-radius:8px;background-color:#fff;overflow-x:auto}[_nghost-ng-c1541713633]     .flow-diagram svg{display:block;width:100%;min-width:640px;height:auto}[_nghost-ng-c1541713633]     .figure-caption{font-size:.875rem;color:#6b7280;margin-bottom:1.5rem}[_nghost-ng-c1541713633]     .content-body [id]{scroll-margin-top:1.5rem}[_nghost-ng-c1541713633]     pre.code-panel{max-height:32rem;overflow:auto}[_nghost-ng-c1541713633]     .example-link{background:none;border:none;padding:0;color:#1a56db;font:inherit;text-decoration:underline;cursor:pointer;text-align:left}[_nghost-ng-c1541713633]     .example-link:hover, [_nghost-ng-c1541713633]     .example-link:focus-visible{color:#0e1139}.example-backdrop[_ngcontent-ng-c1541713633]{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:2rem;background-color:#0e11398c}.example-dialog[_ngcontent-ng-c1541713633]{display:flex;flex-direction:column;width:min(90vw,1100px);max-height:85vh;background-color:#fff;border-radius:8px;box-shadow:0 20px 50px #0000004d}.example-dialog-header[_ngcontent-ng-c1541713633]{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.25rem;background-color:#0e1139;color:#fff;border-radius:8px 8px 0 0}.example-dialog-header[_ngcontent-ng-c1541713633]   h2[_ngcontent-ng-c1541713633]{margin:0;font-size:1.1rem;color:#fff;border:none;padding:0}.example-close[_ngcontent-ng-c1541713633]{background:none;border:none;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 .25rem}.example-dialog-body[_ngcontent-ng-c1541713633]{overflow-y:auto;padding:1rem 1.25rem 1.25rem}.example-dialog-body[_ngcontent-ng-c1541713633]   h3[_ngcontent-ng-c1541713633]{margin:.5rem 0}</style></head>
+  <body>
+    <app-root ng-version="20.3.36"><router-outlet></router-outlet><app-guide _nghost-ng-c749884321=""><app-nav-bar _ngcontent-ng-c749884321="" _nghost-ng-c2462016684=""><header _ngcontent-ng-c2462016684="" class="nav-bar"><div _ngcontent-ng-c2462016684="" class="nav-bar-brand"><img _ngcontent-ng-c2462016684="" src="assets/bcbsri-logo.svg" alt="Blue Cross Blue Shield of Rhode Island" class="nav-logo"><nav _ngcontent-ng-c2462016684="" aria-label="Onboarding guides" class="nav-guides"><a _ngcontent-ng-c2462016684="" routerlink="/" class="nav-title" href="/?page=provider-onboarding">EHR / Provider Onboarding Guide</a><a _ngcontent-ng-c2462016684="" routerlink="/" class="nav-title active" href="/?page=payer-onboarding" aria-current="page">Payer Onboarding Guide</a></nav></div><div _ngcontent-ng-c2462016684="" class="nav-bar-right"><span _ngcontent-ng-c2462016684="" class="nav-badge">CMS-0057</span></div></header></app-nav-bar><!----><!----><div _ngcontent-ng-c749884321="" class="layout"><aside _ngcontent-ng-c749884321="" class="side-nav-panel"><app-side-nav _ngcontent-ng-c749884321="" _nghost-ng-c2840093766=""><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0"><span _ngcontent-ng-c2840093766="" class="nav-label">About This Guide</span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 has-children"><span _ngcontent-ng-c2840093766="" class="nav-label">1. Eligibility &amp; Prerequisites</span><span _ngcontent-ng-c2840093766="" class="nav-chevron"></span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 has-children"><span _ngcontent-ng-c2840093766="" class="nav-label">2. Your Payer Onboarding Journey</span><span _ngcontent-ng-c2840093766="" class="nav-chevron"></span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 has-children"><span _ngcontent-ng-c2840093766="" class="nav-label">3. Coordinating with BCBSRI</span><span _ngcontent-ng-c2840093766="" class="nav-chevron"></span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 has-children"><span _ngcontent-ng-c2840093766="" class="nav-label">4. Authorization &amp; Security</span><span _ngcontent-ng-c2840093766="" class="nav-chevron"></span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 has-children"><span _ngcontent-ng-c2840093766="" class="nav-label">5. Payer-to-Payer API Overview &amp; Workflow</span><span _ngcontent-ng-c2840093766="" class="nav-chevron"></span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 active"><span _ngcontent-ng-c2840093766="" class="nav-label">6. Bulk Member Match API ($bulk-member-match)</span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0"><span _ngcontent-ng-c2840093766="" class="nav-label">7. Da Vinci Data Export API ($davinci-data-export)</span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 has-children"><span _ngcontent-ng-c2840093766="" class="nav-label">8. Testing, Certification &amp; Go-Live</span><span _ngcontent-ng-c2840093766="" class="nav-chevron"></span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 has-children"><span _ngcontent-ng-c2840093766="" class="nav-label">9. Troubleshooting</span><span _ngcontent-ng-c2840093766="" class="nav-chevron"></span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 has-children"><span _ngcontent-ng-c2840093766="" class="nav-label">10. Frequently Asked Questions</span><span _ngcontent-ng-c2840093766="" class="nav-chevron"></span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 has-children"><span _ngcontent-ng-c2840093766="" class="nav-label">11. Support &amp; Contacts</span><span _ngcontent-ng-c2840093766="" class="nav-chevron"></span><!----></p><!----><p _ngcontent-ng-c2840093766="" class="nav-item lvl-0 has-children"><span _ngcontent-ng-c2840093766="" class="nav-label">12. Appendices</span><span _ngcontent-ng-c2840093766="" class="nav-chevron"></span><!----></p><!----><!----></app-side-nav></aside><main _ngcontent-ng-c749884321="" id="content-area" class="content-panel"><!----><app-content-renderer _ngcontent-ng-c749884321="" _nghost-ng-c1541713633=""><div _ngcontent-ng-c1541713633="" class="content-body"><h1>6. Bulk Member Match API ($bulk-member-match)</h1>
+
+<h2>6.1 Purpose</h2>
+
+<p>Match a batch of members submitted by the requesting payer against BCBSRI's Patient records, evaluate consent per member, and return the results grouped into up to three Groups: <code>MatchedMembers</code>, <code>NonMatchedMembers</code>, and <code>ConsentConstrainedMembers</code>. The <code>MatchedMembers</code> Group ID is the input for <code>$davinci-data-export</code>.</p>
+
+<h2>6.2 Preconditions</h2>
+
+<ul>
+  <li>Your organization has received a Client ID for the target environment (lower environment or production) and holds a valid bearer token with scopes for the PDex bulk-member-match operation (<a href="?page=payer/authorization-security/authorization-security%23authorization-security-scopes">Section 4.7</a>).</li>
+  <li>The member has affirmatively opted in with your organization and you can produce the attestation required by CMS-0057-F.</li>
+  <li>Each member entry in the request bundle is populated with the required HRex resources.</li>
+</ul>
+
+<h2>6.3 Endpoint</h2>
+
+<pre><code>POST {baseUrl}/Group/$bulk-member-match
+Authorization: Bearer &lt;token&gt;
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+Prefer: respond-async</code></pre>
+
+<h3>Notes</h3>
+
+<ul>
+  <li>BCBSRI implements this operation asynchronously per the PDex 2.1.0 specification; the <code>Prefer: respond-async</code> header is required.</li>
+  <li>The path uses the Group resource type. In PDex 2.1.0 the operation is defined as <code>BulkMemberMatch</code> at the canonical URL <code>http://hl7.org/fhir/us/davinci-pdex/OperationDefinition/BulkMemberMatch</code>.</li>
+</ul>
+
+<h2>6.4 Request - Parameters</h2>
+
+<p>The request body is a FHIR <code>Parameters</code> resource conforming to the PDex <code>$multi-member-match</code> request profile (<code>http://hl7.org/fhir/us/davinci-pdex/StructureDefinition/pdex-parameters-multi-member-match-bundle-in</code>). It contains one or more <code>MemberBundle</code> parameters, each with the following parts.</p>
+
+<div class="table-wrapper">
+  <table class="guide-table">
+    <thead>
+      <tr>
+        <th>Use</th>
+        <th>Name</th>
+        <th>Cardinality</th>
+        <th>Type</th>
+        <th>Profile</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>IN</td>
+        <td><code>MemberBundle</code></td>
+        <td>1..*</td>
+        <td>(grouping)</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td>IN</td>
+        <td><code>MemberBundle.MemberPatient</code></td>
+        <td>1..1</td>
+        <td>Patient</td>
+        <td>HRex Patient Demographics</td>
+      </tr>
+      <tr>
+        <td>IN</td>
+        <td><code>MemberBundle.CoverageToMatch</code></td>
+        <td>1..1</td>
+        <td>Coverage</td>
+        <td>HRex Coverage (the member's BCBSRI coverage)</td>
+      </tr>
+      <tr>
+        <td>IN</td>
+        <td><code>MemberBundle.CoverageToLink</code></td>
+        <td>0..1</td>
+        <td>Coverage</td>
+        <td>HRex Coverage (the member's coverage at your organization)</td>
+      </tr>
+      <tr>
+        <td>IN</td>
+        <td><code>MemberBundle.Consent</code></td>
+        <td>1..1</td>
+        <td>Consent</td>
+        <td>HRex Consent Profile</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Required data elements (aligned with PDex 2.1.0 and HRex 1.1.0):</p>
+
+<ul>
+  <li><code>MemberPatient.name.family</code>, <code>MemberPatient.name.given</code>, <code>MemberPatient.birthDate</code>, <code>MemberPatient.gender</code>.</li>
+  <li><code>CoverageToMatch.subscriberId</code> (the BCBSRI member ID), <code>beneficiary</code>, <code>relationship</code> and <code>payor</code>.</li>
+  <li><code>CoverageToMatch.period</code> (<code>start</code> / <code>end</code>) as known. BCBSRI matches members whose BCBSRI coverage is active or ended within the last 3 months. Members whose BCBSRI coverage ended more than 3 months before the request are returned in <code>NonMatchedMembers</code>.</li>
+  <li><code>Consent</code> per the HRex 1.1.0 Consent profile: <code>status</code> active, <code>category</code> IDSCL, <code>patient</code>, <code>performer</code>, <code>sourceReference</code> to the signed opt-in, <code>policy.uri</code>, <code>provision.period</code> (<code>start</code> and <code>end</code>), a source actor (BCBSRI, role <code>performer</code>) and a recipient actor (your organization, role <code>IRCP</code>), and <code>provision.action</code> <code>disclose</code>. The policy is <code>…hrex-consent.html#sensitive</code> for all data, including sensitive data, or <code>…hrex-consent.html#regular</code> for non-sensitive data only.</li>
+</ul>
+
+<h2>6.5 Synthetic Example - Request</h2>
+
+<pre class="code-panel"><code>POST {baseUrl}/Group/$bulk-member-match
+Content-Type: application/fhir+json
+Prefer: respond-async
+{
+  "resourceType": "Parameters",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/davinci-pdex/StructureDefinition/pdex-parameters-multi-member-match-bundle-in"
+    ]
+  },
+  "parameter": [
+    {
+      "name": "MemberBundle",
+      "part": [
+        {
+          "name": "MemberPatient",
+          "resource": {
+            "resourceType": "Patient",
+            "id": "patient-1",
+            "name": [{ "family": "Person", "given": ["Patricia", "Ann"] }],
+            "birthDate": "1974-12-25",
+            "gender": "female",
+            "address": [{ "postalCode": "02886" }]
+          }
+        },
+        {
+          "name": "CoverageToMatch",
+          "resource": {
+            "resourceType": "Coverage",
+            "id": "coverage-to-match-1",
+            "status": "cancelled",
+            "subscriberId": "ZBM123456789",
+            "beneficiary": { "reference": "Patient/patient-1" },
+            "relationship": {
+              "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship", "code": "self" }]
+            },
+            "period": { "start": "2022-01-01", "end": "2026-10-31" },
+            "payor": [{
+              "identifier": { "system": "BCBSRI-PAYER-ID-SYSTEM-TBD", "value": "BCBSRI-PAYER-ID-TBD" },
+              "display": "BCBSRI"
+            }]
+          }
+        },
+        {
+          "name": "CoverageToLink",
+          "resource": {
+            "resourceType": "Coverage",
+            "id": "coverage-to-link-1",
+            "status": "active",
+            "subscriberId": "NEWPAYER-SYN-001",
+            "beneficiary": { "reference": "Patient/patient-1" },
+            "relationship": {
+              "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship", "code": "self" }]
+            },
+            "period": { "start": "2026-11-01" },
+            "payor": [{
+              "identifier": { "system": "http://example.org/payer-id", "value": "NEWPAYER-SYN" },
+              "display": "Requesting Payer (New Plan)"
+            }]
+          }
+        },
+        {
+          "name": "Consent",
+          "resource": {
+            "resourceType": "Consent",
+            "id": "consent-1",
+            "status": "active",
+            "scope": {
+              "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/consentscope", "code": "patient-privacy" }]
+            },
+            "category": [{
+              "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "IDSCL" }]
+            }],
+            "patient": { "reference": "Patient/patient-1" },
+            "performer": [{ "reference": "Patient/patient-1" }],
+            "sourceReference": { "reference": "https://fhir.newpayer.example.org/DocumentReference/opt-in-SYN-001" },
+            "policy": [{ "uri": "http://hl7.org/fhir/us/davinci-hrex/StructureDefinition-hrex-consent.html#sensitive" }],
+            "provision": {
+              "type": "permit",
+              "period": { "start": "2026-11-01", "end": "2027-10-31" },
+              "actor": [
+                {
+                  "role": {
+                    "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type", "code": "performer" }]
+                  },
+                  "reference": {
+                    "identifier": { "system": "BCBSRI-PAYER-ID-SYSTEM-TBD", "value": "BCBSRI-PAYER-ID-TBD" },
+                    "display": "BCBSRI"
+                  }
+                },
+                {
+                  "role": {
+                    "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "code": "IRCP" }]
+                  },
+                  "reference": {
+                    "identifier": { "system": "http://example.org/payer-id", "value": "NEWPAYER-SYN" },
+                    "display": "Requesting Payer (New Plan)"
+                  }
+                }
+              ],
+              "action": [{
+                "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/consentaction", "code": "disclose" }]
+              }]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}</code></pre>
+
+<p>All member identifiers, subscriber IDs, and names above are synthetic and do not correspond to any real member. </p>
+
+<h2>6.6 Response Behavior</h2>
+
+<p>Because the operation is asynchronous, BCBSRI returns <code>202 Accepted</code> with a <code>Content-Location</code> header per the FHIR Bulk Data async pattern; your client polls that URL until BCBSRI returns the completed <code>Parameters</code> response containing up to three Groups.</p>
+
+<h3>Response Parameters (Output Profile: PDex $multi-member-match response)</h3>
+
+<div class="table-wrapper">
+  <table class="guide-table">
+    <thead>
+      <tr>
+        <th>Use</th>
+        <th>Name</th>
+        <th>Cardinality</th>
+        <th>Type</th>
+        <th>Profile</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>OUT</td>
+        <td><code>MatchedMembers</code></td>
+        <td>1..1</td>
+        <td>Group</td>
+        <td>PDex Member Match Group</td>
+      </tr>
+      <tr>
+        <td>OUT</td>
+        <td><code>NonMatchedMembers</code></td>
+        <td>0..1</td>
+        <td>Group</td>
+        <td>PDex Member No Match Group</td>
+      </tr>
+      <tr>
+        <td>OUT</td>
+        <td><code>ConsentConstrainedMembers</code></td>
+        <td>0..1</td>
+        <td>Group</td>
+        <td>PDex Member No Match Group</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Each Group's <code>code</code> element uses the PDex Multi-Member Match Result Code System with one of the values below:</p>
+
+<div class="table-wrapper">
+  <table class="guide-table">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Display</th>
+        <th>Definition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>match</code></td>
+        <td>Matched</td>
+        <td>Group of successfully matched members from a multi-member match operation.</td>
+      </tr>
+      <tr>
+        <td><code>nomatch</code></td>
+        <td>Not Matched</td>
+        <td>Group of submitted members that failed to result in a match.</td>
+      </tr>
+      <tr>
+        <td><code>consentconstraint</code></td>
+        <td>Consent Constraint</td>
+        <td>Group of successfully matched members but consent request cannot be complied with.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>6.7 Synthetic Example - Response (excerpt)</h2>
+
+<pre class="code-panel"><code>{
+  "resourceType": "Parameters",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/davinci-pdex/StructureDefinition/pdex-parameters-multi-member-match-bundle-out"
+    ]
+  },
+  "parameter": [
+    {
+      "name": "MatchedMembers",
+      "resource": {
+        "resourceType": "Group",
+        "id": "07e72a15407547bf9d03f522aa536a72",
+        "meta": {
+          "profile": ["http://hl7.org/fhir/us/davinci-pdex/StructureDefinition/pdex-member-match-group"]
+        },
+        "type": "person",
+        "actual": true,
+        "code": {
+          "coding": [{
+            "system": "http://hl7.org/fhir/us/davinci-pdex/CodeSystem/PdexMultiMemberMatchResultCS",
+            "code": "match",
+            "display": "Matched"
+          }]
+        },
+        "managingEntity": { "display": "BCBSRI" },
+        "member": [
+          { "entity": { "reference": "Patient/SYN-1001" } },
+          { "entity": { "reference": "Patient/SYN-2002" } }
+        ]
+      }
+    },
+    {
+      "name": "NonMatchedMembers",
+      "resource": {
+        "resourceType": "Group",
+        "id": "syn-nomatch-7f3a",
+        "meta": {
+          "profile": ["http://hl7.org/fhir/us/davinci-pdex/StructureDefinition/pdex-member-no-match-group"]
+        },
+        "type": "person",
+        "actual": true,
+        "code": {
+          "coding": [{
+            "system": "http://hl7.org/fhir/us/davinci-pdex/CodeSystem/PdexMultiMemberMatchResultCS",
+            "code": "nomatch",
+            "display": "Not Matched"
+          }]
+        },
+        "managingEntity": { "display": "BCBSRI" },
+        "member": [
+          { "entity": { "reference": "Patient/SYN-3003" } }
+        ]
+      }
+    },
+    {
+      "name": "ConsentConstrainedMembers",
+      "resource": {
+        "resourceType": "Group",
+        "id": "syn-consent-9c1e",
+        "meta": {
+          "profile": ["http://hl7.org/fhir/us/davinci-pdex/StructureDefinition/pdex-member-no-match-group"]
+        },
+        "type": "person",
+        "actual": true,
+        "code": {
+          "coding": [{
+            "system": "http://hl7.org/fhir/us/davinci-pdex/CodeSystem/PdexMultiMemberMatchResultCS",
+            "code": "consentconstraint",
+            "display": "Consent Constraint"
+          }]
+        },
+        "managingEntity": { "display": "BCBSRI" },
+        "member": [
+          { "entity": { "reference": "Patient/SYN-4004" } }
+        ]
+      }
+    }
+  ]
+}</code></pre>
+
+<p>Illustrative; synthetic IDs. Aligned with the PDex 2.1.0 published example.</p>
+
+<h2>6.8 Processing Rules</h2>
+
+<ul>
+  <li><strong>Match decision.</strong> BCBSRI matches on demographics and coverage submitted, aligned with the general PDex/HRex match decision flow.</li>
+  <li><strong>Ambiguous matches.</strong> When a submitted member matches more than one BCBSRI record, or cannot be matched unambiguously, the member is returned in <code>NonMatchedMembers</code>. Only unambiguous matches are included in <code>MatchedMembers</code>.</li>
+  <li><strong>Terminated coverage.</strong> Members whose BCBSRI coverage ended within the last 3 months are eligible to match; older terminations are returned in <code>NonMatchedMembers</code>.</li>
+  <li><strong>Consent evaluation.</strong> For each matched member, BCBSRI evaluates whether it can comply with the consent scope (all vs. non-sensitive) and validity period. If it cannot comply - for example, non-sensitive-only was requested but BCBSRI cannot tag/exclude sensitive data - the member is placed in the <code>ConsentConstrainedMembers</code> Group and no downstream data will be released for that member.</li>
+  <li><strong>Group persistence.</strong> Matched Groups are persisted with a characteristic referencing the requesting payer identifier and the match date, enabling search by the requesting payer.</li>
+  <li><strong>Group validity.</strong> A <code>MatchedMembers</code> Group can be used for <code>$davinci-data-export</code> for upto 24 hours after the match; after that, re-run <code>$bulk-member-match</code>.</li>
+  <li><strong>Idempotency.</strong> A payer may send multiple requests over time; each request produces a new set of Groups. Groups are searchable using the standard FHIR R4 Group search parameters.</li>
+  <li><strong>Data window.</strong> The <code>MatchedMembers</code> Group ID is scoped to allow the requesting payer to retrieve data with service dates within 5 years of the request via <code>$davinci-data-export</code>.</li>
+</ul>
+
+<h2>6.9 Error Reference</h2>
+
+<div class="table-wrapper">
+  <table class="guide-table">
+    <thead>
+      <tr>
+        <th>HTTP</th>
+        <th>Cause</th>
+        <th>How to resolve</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>400 Bad Request</td>
+        <td>Bundle format invalid; missing required parameters.</td>
+        <td>Confirm the request conforms to the <code>PDexMultiMemberMatchRequestParameterBundle</code> profile with <code>MemberPatient</code>, <code>CoverageToMatch</code>, and <code>Consent</code> present per member.</td>
+      </tr>
+      <tr>
+        <td>401 Unauthorized</td>
+        <td>Missing or expired bearer token.</td>
+        <td>Re-authenticate (<a href="?page=payer/authorization-security/authorization-security">Section 4</a>) and retry.</td>
+      </tr>
+      <tr>
+        <td>403 Forbidden</td>
+        <td>Client is authenticated but not authorized for the bulk-member-match operation or scope.</td>
+        <td>Confirm scopes were approved during onboarding (<a href="?page=payer/authorization-security/authorization-security%23authorization-security-scopes">Section 4.7</a>).</td>
+      </tr>
+      <tr>
+        <td>422 Unprocessable Entity</td>
+        <td>Bundle-format error, or per-member consent constraint that cannot be honored at match time.</td>
+        <td>Correct the bundle; if the failure is a consent-only issue for individual members, review the <code>ConsentConstrained</code> Group entries in the response.</td>
+      </tr>
+      <tr>
+        <td>429 Too Many Requests</td>
+        <td>Polling status URL too frequently.</td>
+        <td>Honor <code>Retry-After</code> and use exponential backoff.</td>
+      </tr>
+      <tr>
+        <td>500 Internal Server Error</td>
+        <td>Unexpected server-side failure.</td>
+        <td>Retry once; if persistent, contact <a href="mailto:cms0057-support@bcbsri.org">cms0057-support@bcbsri.org</a> with the request/correlation ID.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>6.10 Retry &amp; Idempotency Guidance</h2>
+
+<ul>
+  <li>Retry safely on 429 and transient 5xx errors after <code>Retry-After</code>.</li>
+  <li>Do not re-submit the same batch until the prior job is complete or has failed; each new call creates new Group records.</li>
+  <li>Reuse tokens through the token's <code>expires_in</code> window.</li>
+</ul>
+</div><!----></app-content-renderer><!----></main></div><!----></app-guide><!----></app-root>
+  <link rel="modulepreload" href="chunk-2NFLSA4Y.js"><script src="polyfills-5CFQRCPP.js" type="module"></script><script src="main-5JZFNUXE.js" type="module"></script>
+
+</body></html>

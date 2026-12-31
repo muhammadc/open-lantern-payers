@@ -1,0 +1,403 @@
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=10" />
+	<meta name="google" content="notranslate">
+	<title>My Apps - Epic on FHIR</title>
+	<link rel="SHORTCUT ICON" href="/Content/Images/favicon.ico" />
+	<link href="/Content/css?v=pxWObm5z_l_8yrX0dpJ307WjQ0b60HukO3lIzgFHYhI1" rel="stylesheet"/>
+
+	<script src="/bundles/head?v=6BKR4J-o-fiwEZxr09YE7R5aGuVvKR6mH02jSNZBNiE1"></script>
+
+	<script type="text/javascript" src="https://userweb.epic.com/Scripts/UserWeb.QuickSignin.js"></script>
+	<link rel="stylesheet" type="text/css" href="https://userweb.epic.com/Styles/UserWeb.QuickSignIn.css">
+</head>
+<body>
+	<script>
+		function QuickSignInShow(completeUrl, onSuccess, onAbort, onFailure, noWindow) {
+			UserWeb.QuickSignIn.Show(completeUrl, onSuccess, onAbort, onFailure, noWindow);
+		}
+	</script>
+
+	
+
+
+<nav class="navbar navbar-expand-lg">
+	
+<div id="IEStopSupportWarning" role="alert" class="ie-warning-notification-bar" style="display: none;">
+	<span class="icon-general" style="width: 16px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+    <path fill="#fff" d="M24.99,147.2c-5.82,.23-10.77-4.19-11.2-10,.29-2.9,1.44-5.65,3.3-7.9L68.39,22.5c1.2-5.53,5.95-9.58,11.6-9.9,5.44,.24,10.08,4.02,11.4,9.3l51.5,106.2h0c2.1,1.82,3.21,4.53,3,7.3-.25,6.13-5.17,11.05-11.3,11.3l-109.6,.5Z"/>
+    <path fill="currentColor" d="M79.99,16.4c3.79,.18,6.99,2.89,7.8,6.6v1.2l51,105,.5,1.1,.9,.9c1.32,1.18,1.99,2.93,1.8,4.7-.15,4.08-3.42,7.35-7.5,7.5H24.99c-3.85,.23-7.18-2.66-7.5-6.5,.27-2.19,1.13-4.27,2.5-6h0v-.5L71.79,24.2v-1.2c.85-3.85,4.26-6.6,8.2-6.6m0-7.5c-7.12,.19-13.25,5.09-15,12L13.99,126.9c-2.33,2.84-3.73,6.33-4,10,.27,8,6.98,14.27,14.98,14h110.02c8.2-.21,14.79-6.8,15-15,.2-3.76-1.26-7.42-4-10L94.99,20.9c-1.75-6.91-7.88-11.81-15-12Z"/>
+    <path fill="currentColor" d="M79.99,40.9c-10,0-10,8-10,19v10l10,31,10-31v-10c0-11,0-19-10-19Zm0,70c-5.52,0-10,4.48-10,10s4.48,10,10,10,10-4.48,10-10-4.48-10-10-10Z"/>
+</svg>
+</span><span>Internet Explorer is no longer supported. To avoid issues, switch to Chrome, Edge, or Firefox.</span>
+</div>
+
+<script type="text/javascript">
+	Epic.USCDI.PageLoad.AddToPageLoad(function () {
+		Epic.USCDI.Util.ShowIESupportWarningIfNeeded();
+	});
+</script>
+	<div class="container-fluid">
+		<a href="https://open.epic.com/" title="Go back to open.epic" class="header-logo-link navbar-brand">
+			<img src="/Content/images/Logo.png" class="header-logo" />
+		</a>
+		<div class="nav-spacer-xs"></div>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#headerContainer" aria-controls="headerContainer" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div id="headerContainer" class="collapse navbar-collapse">
+				<ul class="navbar-nav navbar-padding">
+					<li class="nav-item"><a href='/' title="Return to welcome page" class="nav-link">FHIR</a></li>
+
+					<li class="nav-item"><a class="nav-link mobile-link-box-btn" href="/Specifications" id="Specifications">API Specifications</a></li>
+
+					<li class="nav-item">
+						<a id="SignUpToBuildApps" class="nav-link mobile-link-box-btndev active" style="cursor: pointer;" onclick="window.open(Epic.USCDI.Util.GetFullUrl('Developer/Apps'), '_self');" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">
+							Build Apps
+						</a>
+					</li>
+
+					
+
+
+	<script>
+		ShowDocument: function Epic$USCDI$Dev$ShowDocument(documentId, section, pageLoad) {
+			documentId = documentId.toLowerCase();
+
+			var urlQueryString = "docId=" + documentId + (section ? "&section=" + section : "");
+			window.open(Epic.USCDI.Util.GetFullUrl("/Documentation?" + urlQueryString), "_self");
+		}
+	</script>
+<li class="nav-item dropdown">
+		<a class="nav-link dropdown-toggle" href="#" id="DocumentationDropdown" role="button" data-bs-toggle="dropdown" data-bs-target="DocumentationDropdown" aria-haspopup="true" aria-expanded="false">Documentation&nbsp;<span class="icon-general icon-nav" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor">
+	<path d="M136 59L122 45L80 87L38 45L24 59L80 115L136 59Z" />
+</svg></span></a>
+		<ul id="DocumentationDropdown" class="dropdown-menu" aria-labelledby="DocumentationDropdown" style="width: 100%;">
+				<li id="mnumcp" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("mcp")' role="menuitem">open.epic MCP</li>
+				<li id="mnuagent-factory-connectors" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("agent-factory-connectors")' role="menuitem">Agent Factory Connectors</li>
+				<li id="mnuchangelog" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("changelog")' role="menuitem">API Change Log</li>
+				<li id="mnuappfhirversion" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("appfhirversion")' role="menuitem">App Default FHIR Version</li>
+				<li id="mnuepiconfhirrequestprocess" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("epiconfhirrequestprocess")' role="menuitem">App Creation &amp; Request Process Overview</li>
+				<li id="mnudeveloperguidelines" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("developerguidelines")' role="menuitem">App Developer Guidelines</li>
+				<li id="mnueofcollaborate" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("eofcollaborate")' role="menuitem">Collaborate with Epic Community Members</li>
+				<li id="mnucds-hooks" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("cds-hooks")' role="menuitem">CDS Hooks Tutorial</li>
+				<li id="mnufhircast-developer-tutorial" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("fhircast-developer-tutorial")' role="menuitem">FHIRcast Tutorial</li>
+				<li id="mnudesigning_an_efficient_application" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("designing_an_efficient_application")' role="menuitem">Designing an Efficient Application</li>
+				<li id="mnuincreasingoauthsuccess" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("increasingoauthsuccess")' role="menuitem">Design Strategies to Increase Patient Data Sharing</li>
+				<li id="mnutestingguide" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("testingguide")' role="menuitem">Developer Testing Guide</li>
+				<li id="mnuepicidtypes" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("epicidtypes")' role="menuitem">ID Types for FHIR APIs</li>
+				<li id="mnufhir_bulk_data" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("fhir_bulk_data")' role="menuitem">FHIR Bulk Data Access Tutorial</li>
+				<li id="mnuimplementing" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("implementing")' role="menuitem">Implementing Apps at Epic Customers</li>
+				<li id="mnuinterfaces" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("interfaces")' role="menuitem">Interfaces (HL7v2)</li>
+				<li id="mnupatientfacingfhirapps" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("patientfacingfhirapps")' role="menuitem">Patient-Facing Apps Using FHIR</li>
+				<li id="mnuchlistingrequest" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("chlistingrequest")' role="menuitem">Requesting a Listing on Showroom</li>
+				<li id="mnusharing_web_resources" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("sharing_web_resources")' role="menuitem">Sharing Your App&#39;s Web Resources</li>
+				<li id="mnuepic_as_client_oauth" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("epic_as_client_oauth")' role="menuitem">Epic as a Backend OAuth 2.0 Client</li>
+				<li id="mnufhir" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("fhir")' role="menuitem">FHIR Tutorial</li>
+				<li id="mnuoauth2" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("oauth2")' role="menuitem">OAuth 2.0 Specification</li>
+				<li id="mnuoauth2tutorial" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("oauth2tutorial")' role="menuitem">OAuth 2.0 Tutorial</li>
+				<li id="mnueof_patientsearching" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("eof_patientsearching")' role="menuitem">Patient Searching and Matching</li>
+				<li id="mnusearchparameters" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("searchparameters")' role="menuitem">Search Parameters</li>
+				<li id="mnusgn" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("sgn")' role="menuitem">Sex, Gender, &amp; Names</li>
+				<li id="mnutestpatients" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("testpatients")' role="menuitem">Sandbox Test Data</li>
+				<li id="mnutroubleshooting_eof" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("troubleshooting_eof")' role="menuitem">Troubleshooting</li>
+				<li id="mnuusercontext" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("usercontext")' role="menuitem">User Context</li>
+		</ul>
+</li>
+
+
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" id="JumpToDropdown" role="button" data-bs-toggle="dropdown" data-bs-target="JumpToDropdown" aria-haspopup="true" aria-expanded="false">Jump To&nbsp;<span class="icon-general icon-nav" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor">
+	<path d="M136 59L122 45L80 87L38 45L24 59L80 115L136 59Z" />
+</svg></span></a>
+
+						<ul id="JumpToDropdown" class="dropdown-menu" aria-labelledby="JumpToDropdown" style="width: 100%;">
+								<li tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="window.open('https://showroom.epic.com/');" role="menuitem">Showroom</li>
+							<li tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="window.open('https://open.epic.com/');" role="menuitem">open.epic</li>
+							<li tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="window.open('https://open.epic.com/Conference');" role="menuitem">Open@Epic Conference</li>
+						</ul>
+					</li>
+				</ul>
+				<div class="nav-spacer-lg"></div>
+				<ul class="navbar-nav navbar-padding" style="align-self: start;">
+					<li>
+						<button id="divLearnMoreAndSignup" type="button" class="link-box-btn link-box-btn-dev cursorHand invert-link-box-btn-dev" onclick="window.open(Epic.USCDI.Util.GetFullUrl('Developer/Index'), '_self');" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">
+							Sign Up
+						</button>
+					</li>
+					<li class="loginListItem" data-bind="css: {menuselected: 'My Apps' == 'Login'}">
+						<a class="link-box-btn link-box-btn-dev cursorHand" title="Login" id="userLoginMenu" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event, true);" onclick="return Epic.USCDI.PageLoad.ShowLoginContextMenu(false);">Login&nbsp;<span class="icon-general icon-nav" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor">
+	<path d="M136 59L122 45L80 87L38 45L24 59L80 115L136 59Z" />
+</svg></span></a>
+						<div class="position-relative">
+	<div class="loginContextMenu" style="z-index:2;">
+		<div id="LoginContextMenuChoose">
+			<span class="log-in-header" id="LogInHeader">Log in with</span>
+			<div id="loginContextUserWebLogin" class="link-btn" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="return Epic.USCDI.Login.CustomerLoginClicked('%2fDeveloper%2fApps');" aria-label="Log in with your Epic UserWeb account" tabindex="0">
+				<span style="display: none;">Epic UserWeb</span><img src="/Content/images/UserWeb.png" alt="Epic UserWeb" aria-label="Log in with your Epic UserWeb account" />
+			</div>
+			<div style="height: 1em; text-align: center; margin: 0.5em 0 1em; border: none 1px rgb(120, 120, 120); border-bottom-style: solid;">
+				<span style="padding: 0px 0.5em; background-color: white;">or</span>
+			</div>
+			<button id="LoginContextUSCDILogin" class="remove-button-style link-btn" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="return Epic.USCDI.Login.VendorLoginClicked('%2fDeveloper%2fApps');" aria-label="Log in with your Epic on FHIR account" tabindex="0">
+				<span class="epic-on-fhir-login-text">Epic on FHIR</span>
+			</button>
+		</div>
+	</div>
+</div>
+					</li>
+				</ul>
+		</div>
+<form action="/Error/LogJSEvent" id="errorForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="wqJO1I1waf6kFW9dlhc_nWOqiHMV1FfHEZ25tf8e6i6GgV2uAOsYMI1ijYbw1zM6ZhUdftdNVFHYreqDcmPuOp654dl0PGIiiysEZA6ce581" /></form>	</div>
+</nav>
+<div class="loginOverlay" onclick="return Epic.USCDI.PageLoad.HideLoginContextMenu();"></div>
+
+
+<script>
+	Epic.USCDI.PageLoad.AddToPageLoad(function () {
+		$(".hover-dropdown").hover(function () {
+			$(this).children(".dropdown-toggle").dropdown("toggle");
+		});
+	});
+</script>
+	<div id="IESupportedWarningBodyPadding" style="padding-top: 3em; display: none;"></div>
+	<div class="body-background">
+		<div>
+			<div id="bodyContainer" class="container body-content" style="min-height: 100%;">
+				<div class="row row-body-content">
+					
+
+
+
+	<div id="DeveloperAppsContent">
+		<div class="col-body-content">
+				<div class="row">
+					<div class="col-12">
+						<h2 class="body-header body-header-without-subtext">My Apps</h2>
+					</div>
+				</div>
+			<div class="row">
+				<div class="col-12 info-section">
+					<div style="padding: 0;min-height:240px;">
+						
+<div>
+		<h1 class="text-center">Sign Up to Access</h1>
+
+	<div class="header-subtext text-center">
+		<p>Epic on FHIR is a free resource for developers who create apps for use by patients and healthcare organizations.</p>
+	</div>
+
+	<div class="row" style="margin-top: 15px;; padding-left: 15px; padding-right: 15px;">
+		<div class="info-section-tile col-lg-4">
+			<img src="/content/images/Sandbox_Logo.png" alt="Sandbox logo" class="fullscreen-featured" />
+			<div>
+				<h3>Testing Sandbox</h3>
+				<p>Test APIs against example data</p>
+			</div>
+		</div>
+
+		<div class="info-section-tile col-lg-4">
+			<img src="/content/images/Registration_Logo.png" alt="Registration logo" class="fullscreen-featured" />
+			<div>
+				<h3>Client Registration</h3>
+				<p>Software registration and client identifier management</p>
+			</div>
+		</div>
+
+		<div class="info-section-tile col-lg-4">
+			<img src="/content/images/Documentation_Logo.png" alt="Documentation logo" class="fullscreen-featured" />
+			<div>
+				<h3>Documentation</h3>
+				<p>Additional developer support documentation</p>
+			</div>
+		</div>
+	</div>
+		<div class="col-12 text-center" style="margin-top: 15px;">
+			<button type="button" class="link-box-btn link-box-btn-dev cursorHand invert-link-box-btn-dev" style="padding-left: 50px;padding-right: 50px;" onclick="window.open(Epic.USCDI.Util.GetFullUrl('Developer/Index'), '_self');" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event, true);">
+				Sign Up
+			</button>
+		</div>
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-12 text-center" style="margin-top: 15px;">
+					<a class="cursorHand" title="Open login menu" aria-label="Already have an account? Open login menu." tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event, true);" style="padding:5px 15px;border-radius: 25px;" onclick="return Epic.USCDI.PageLoad.ShowLoginContextMenu(false);">Already have an account?</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="footer-background" style="position:relative;">
+		<div class="footer-row">
+			<div class="footer-logo" style="display:inline-block;">
+				<a href="http://www.epic.com" title="Epic homepage">
+					<img src="/Content/images/EpicLogo.svg" />
+				</a>
+			</div>
+			<div class="footer-links">
+				<div class="footer-link"><a href="/FAQ" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" id="FAQLink">Frequently Asked Questions (FAQs)</a></div>
+				<div class="footer-link"><a href="https://open.epic.com/Home/Contact" id="ContactLink">Contact</a></div>
+
+				<div class="footer-link">
+					<a href='/Resources/Terms' title="Terms" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" aria-label="Terms of Use" target="_blank">Terms of Use</a>
+				</div>
+				<div class="footer-link"><a href="https://open.epic.com/Home/PrivacyPolicy" target="_blank">Privacy Policy</a></div>
+			</div>
+			<div class="footer-copyright" style="display:inline-block;">
+				<div style="font-size:x-small;">1979 Milky Way, Verona, WI 53593 </div>
+				<div style="font-size:x-small;">
+					&#169; 1979-2026 Epic Systems Corporation. All rights reserved.
+					Protected by U.S. patents. For details visit <a href="http://www.epic.com/patents" target="_blank">www.epic.com/patents</a>.
+					<br />
+					HL7®, FHIR® and the FLAME mark are the registered trademarks of HL7 and are used with the permission of HL7. The use of these trademarks does not constitute a product endorsement by HL7.
+				</div>
+				<div style="font-size:x-small;">
+					Epic, open.epic, and Epic on FHIR are trademarks or registered trademarks of Epic Systems Corporation.
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="modal fade" id="modal_GenericAlert" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="GenericAlertTitle">
+	<div class="modal-dialog" style="top: 30%">
+		<div class="modal-content">
+			<form>
+				<div class="modal-header">
+					<h4 class="modal-title" id="GenericAlertTitle"></h4>
+				</div>
+				<div class="modal-body">
+
+				</div>
+				<div class="modal-footer" style="text-align:left;">
+					<button type="button" tabindex="0" class="btn btn-primary" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="$('#modal_GenericAlert').modal('hide');">OK</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+	
+<div class="modal fade" id="modal_GenericConfirm" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="GenericConfirmTitle">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<form>
+				<div class="modal-header">
+					<h4 class="modal-title" id="GenericConfirmTitle">
+						<span class="icon-general icon-error" style="width: 20px; margin-right: 5px; vertical-align: text-bottom"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+    <path fill="#fff" d="M24.99,147.2c-5.82,.23-10.77-4.19-11.2-10,.29-2.9,1.44-5.65,3.3-7.9L68.39,22.5c1.2-5.53,5.95-9.58,11.6-9.9,5.44,.24,10.08,4.02,11.4,9.3l51.5,106.2h0c2.1,1.82,3.21,4.53,3,7.3-.25,6.13-5.17,11.05-11.3,11.3l-109.6,.5Z"/>
+    <path fill="currentColor" d="M79.99,16.4c3.79,.18,6.99,2.89,7.8,6.6v1.2l51,105,.5,1.1,.9,.9c1.32,1.18,1.99,2.93,1.8,4.7-.15,4.08-3.42,7.35-7.5,7.5H24.99c-3.85,.23-7.18-2.66-7.5-6.5,.27-2.19,1.13-4.27,2.5-6h0v-.5L71.79,24.2v-1.2c.85-3.85,4.26-6.6,8.2-6.6m0-7.5c-7.12,.19-13.25,5.09-15,12L13.99,126.9c-2.33,2.84-3.73,6.33-4,10,.27,8,6.98,14.27,14.98,14h110.02c8.2-.21,14.79-6.8,15-15,.2-3.76-1.26-7.42-4-10L94.99,20.9c-1.75-6.91-7.88-11.81-15-12Z"/>
+    <path fill="currentColor" d="M79.99,40.9c-10,0-10,8-10,19v10l10,31,10-31v-10c0-11,0-19-10-19Zm0,70c-5.52,0-10,4.48-10,10s4.48,10,10,10,10-4.48,10-10-4.48-10-10-10Z"/>
+</svg>
+</span>
+						<span class="modal-title-content"></span>
+					</h4>
+				</div>
+				<div class="modal-body">
+
+				</div>
+				<div class="modal-footer">
+					<button id="GenericConfirmButton" type="button" tabindex="0" class="btn" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">Confirm</button>
+					<button id="GenericConfirmCancel" type="button" tabindex="0" class="btn btn-light" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">Cancel</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+	<div class="modal fade" style="position: absolute; margin-top: 25%;" id="LogoutWarningDialogue" tabindex="-4" role="dialog">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-body text-center">
+					<p>Due to inactivity you will be logged out in <span id="LogoutWarningDialogueTimer">60</span> seconds.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="divTooltip" class="helptextDiv" style="display: none;"></div>
+	<script src="/bundles/jquery?v=5wfiBhhDiiN-0S9KhhWNhwnb1fay3rRt8Wi2rxmLRFQ1"></script>
+
+	<script src="/bundles/bootstrap?v=GCOZcYK7hKvl-6f4skU_Ti_-6RMHg6mdf8mMS5BLvyo1"></script>
+
+	<script src="/bundles/epicCore?v=YXaUHRDaJ5kIyfTMje9jL1H1T-B3E2KtCFwnUW_KKaY1"></script>
+
+	
+
+	<script type="text/javascript">
+		$(function () {
+
+			if (!Epic.USCDI.Util.CookieExists('EoFTimezoneOffset')) {
+				var date = (new Date("2026-12-31T21:44:42.0747230Z")).toUTCString();
+				Epic.USCDI.Util.CreateCookie('EoFTimezoneOffset', new Date().getTimezoneOffset(), date);
+			}
+		});
+
+		function scrollAnimate(handler) {
+			var frame;
+			return function () {
+				if (frame) {
+					cancelAnimationFrame(frame);
+				}
+
+				frame = requestAnimationFrame(function() {
+					handler();
+				});
+
+			}
+		};
+
+		function scrollCheck() {
+			var logo = $(".header-logo-link");
+			var topVal = logo.css("top");
+			var atTop = $(window).scrollTop() < 5;
+			if (atTop && logo && topVal != "-14px") {
+				logo.css({ top: "-14px" });
+			}
+			else if (!atTop && logo && topVal != "-35px") {
+				logo.css({ top: "-35px" });
+			}
+		}
+
+		var supportsPassive = false;
+		try {
+			var opts = Object.defineProperty({}, 'passive', {
+				get: function () {
+					supportsPassive = true;
+				}
+			});
+			window.addEventListener("testPassive", null, opts);
+			window.removeEventListener("testPassive", null, opts);
+		} catch (e) { }
+
+		document.addEventListener("scroll", scrollAnimate(scrollCheck)
+		, supportsPassive ? { passive: true } : undefined);
+	</script>
+
+		<script type="text/javascript">
+			Epic.USCDI.PageLoad.AddToPageLoad(
+				function () {
+			$("#UrlRedirect").val(encodeURIComponent(window.location.pathname + window.location.search + window.location.hash));
+				});
+		</script>
+	<div id="SOJ" style="display:none"><div><div><div><span>Saving</span><img src="/Content/images/loadingellipse.gif" /></div></div></div></div>
+	<div id="LoadingGIF" style="display:none"><div><div><div><span>Loading</span><img src="/Content/images/loadingellipse.gif" /></div></div></div></div>
+	<script type='text/javascript' src='/Scripts/tooltip.js?v=20261230063148'></script>
+	<div id="divTooltip" class="helptextDiv" style="display: none;"></div>
+	<div style="display:none;" id="IsAdmin">False</div>
+	<div style="display:none;" id="LinkIcon"><span class="icon-general" style="width: 20px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor"><g><path d="M130 40h-30l10 20h10c5.5 0 10 4.5 10 10v10c0 5.5-4.5 10-10 10H80c-5.5 0-10-4.5-10-10L50 70v20c0 11.1 8.9 20 20 20h60c11.1 0 20-8.9 20-20V60c0-11.1-8.9-20-20-20zM30 90c-5.5 0-10-4.5-10-10V70c0-5.5 4.5-10 10-10h40c5.5 0 10 4.5 10 10l20 10V60c0-11.1-8.9-20-20-20H20C8.9 40 0 48.9 0 60v30c0 11.1 8.9 20 20 20h30L40 90H30z"/></g></svg></span></div>
+</body>
+</html>

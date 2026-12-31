@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>
+      
+        HAP Developer Portal | Home
+      
+    </title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Health Alliance Plan Developer Portal">
+    <meta name="author" content="">
+    
+
+    
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="Bn2tc6zhIk6AHM90Tf95JF0olkv6EDr2e128RpPBfRU86f0IjzRDT0NbM12bA35nLfv7UI5S2hUROHg9xQWH5g" />
+    <link rel="stylesheet" type="text/css" media="screen" href="/fonts/icomoon/style.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="/fonts/fonts.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="/fonts/font-awesome/css/all.min.css" />    
+    <link rel="stylesheet" type="text/css" media="screen" href="/css/bootstrap.min.css" />
+  
+    <link rel="stylesheet" type="text/css" media="screen" href="/css/sidebar.css" />        
+    
+    <link rel="stylesheet" type="text/css" media="screen" href="/css/styles_developer.css" />
+        
+    <script src="/javascripts/jquery.min.js"></script>
+    <script src="/javascripts/popper.min.js"></script>
+    <script src="/javascripts/bootstrap.min.js"></script>
+    <script src="/javascripts/3scale.js"></script>
+    <script src="/javascripts/excanvas.compiled.js"></script>
+    <script>
+        $(document).ready(function() {
+            $(".hd-header__nav-btns").click(function() {
+                //                $(".hd-header__nav-btns").removeClass('active');
+                var thishref = $(this).attr('href');
+                //                console.log(thishref);
+                $(".hd-header__nav-btns").each(function() {
+                    var thishref2 = $(this).attr('href');
+                    if (thishref2 != thishref) {
+                        $(this).removeClass('active');
+                    }
+                });
+            });
+        });
+
+    </script>
+  </head>
+
+  <body>
+    
+	<nav class="navbar fixed-top navbar-expand-lg navbar-light bg-light hd-navbar">
+        <a class="navbar-brand" href="/"><img src="../images/HAP_logo_new.png" class="hap-logo-nav" alt=""> <span class="hap-api-logo">API</span></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="d-none d-lg-block">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="https://developer.hap.org/signup">Register</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://developer.hap.org/login">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <nav class="navbar fixed-top navbar-expand-lg navbar-light bg-light hd-navbar-sub">
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="https://developer.hap.org">How to Register to Access the Developer portal</a>
+                </li>
+             <!--   <li class="nav-item">
+                    <a class="nav-link" href="#">How to Interact with Health Alliance Plan APIs</a>
+                </li>-->
+          <!-- 	<li class="nav-item">
+                    <a class="nav-link" href="/patientaccessapi">Patient Access API</a>
+                </li> -->
+              	<li class="nav-item">
+                    <a class="nav-link" href="/formularyapi">Pharmacy Formulary API</a>
+                </li>              
+                <li class="nav-item">
+                    <a class="nav-link" href="/providerdirectoryapi">Provider Directory API</a>
+                </li>
+              <!--
+              	<li class="nav-item">
+                    <a class="nav-link" href="docs">API Documentation</a>
+                </li>-->
+                <li class="nav-item">
+                    <a class="nav-link" href="/legalrequirements">Legal Requirements</a>
+                </li>
+                            
+              <li class="nav-item d-block d-lg-none">
+                    <a class="nav-link" href="https://developer.hap.org/signup">Register</a>
+                </li>
+                <li class="nav-item d-block d-lg-none">
+                    <a class="nav-link" href="https://developer.hap.org/login">Login</a>
+                </li>
+              
+            </ul>
+        </div>
+    </nav>
+
+
+      
+
+        
+    
+    <main id="main-content" role="main">
+      
+        
+
+<!-- ===================================================== -->
+<!-- PUBLIC DEVELOPER PORTAL                               -->
+<!-- ===================================================== -->
+
+<div class="hd-jumbotron">
+    <div class="hd-jumbotron__text">
+        Helping Developers create Next Generation
+        <br>
+        Digital Experiences using Secure Innovative APIs
+    </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- TAB NAVIGATION                                        -->
+<!-- ===================================================== -->
+
+<div id="hd-tab-nav">
+
+    <section class="hd-wrapper">
+
+        <section class="hd-header__nav" role="tablist">
+
+            <!-- GETTING STARTED BUTTON -->
+
+            <div
+                class="hd-header__nav-btns nav-link active btn"
+                type="button"
+                data-toggle="pill"
+                data-target="#gettingstarted"
+                role="tab"
+                aria-controls="gettingstarted"
+                aria-selected="true">
+
+                <div class="row marginrl0">
+
+                    <div class="col-4 paddingrl0 text-center align-self-center">
+                        <span class="hd-nav-icons icon-Getting-started_orange"></span>
+                    </div>
+
+                    <div class="col-8 paddingrl0">
+
+                        <div class="hd-header__nav-heading">
+                            Getting Started
+                        </div>
+
+                        <div class="hd-header__nav-text">
+                            Register for the Developer Portal to use
+                            the Health Alliance Plan APIs
+                        </div>
+
+                    </div>
+                </div>
+
+            </div> <!-- getting started button -->
+
+
+            <!-- FHIR APIs BUTTON -->
+
+            <div
+                class="hd-header__nav-btns nav-link btn"
+                data-toggle="pill"
+                href="#fhirapis"
+                role="tab"
+                aria-controls="fhirapis"
+                aria-selected="false">
+
+                <div class="row marginrl0">
+
+                    <div class="col-4 paddingrl0 text-center align-self-center">
+                        <span class="hd-nav-icons icon-API1_Orange"></span>
+                    </div>
+
+                    <div class="col-8 paddingrl0">
+
+                        <div class="hd-header__nav-heading">
+                            Health Alliance Plan on FHIR APIs
+                        </div>
+
+                        <div class="hd-header__nav-text">
+                            Get information about the FHIR APIs
+                            that are available
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>  <!-- fhirapis button -->
+
+        </section>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- TAB CONTENT                                       -->
+    <!-- ================================================= -->
+
+    <div class="tab-content" id="hd-tab-content">
+
+
+        <!-- ============================================= -->
+        <!-- GETTING STARTED TAB                           -->
+        <!-- ============================================= -->
+
+        <div
+            class="tab-pane fade show active"
+            id="gettingstarted"
+            data-parent="#hd-tab-nav">
+
+            <section class="hd-content-wrapper">
+
+                <div class="row marginrl0 justify-content-center">
+
+                    <div class="col-12 col-md-11">
+
+                        <div class="row marginrl0 xs-fd-cr xs-textaligncenter">
+
+                            <!-- TEXT COLUMN -->
+
+                            <div class="col-12 col-md-7 paddingrl0">
+
+                                <div class="color-black heading-text">
+                                    How to Register to Access the
+                                    Health Alliance Plan APIs
+                                </div>
+
+                                <div class="para-text color-grey-light mt24">
+
+                                    <p>
+                                        Welcome to the Health Alliance Plan
+                                        developer portal.
+                                    </p>
+
+                                    <p>
+                                        <strong>NOTE:</strong>
+                                        If you are a member, provider, or agent,
+                                        please register here:
+                                        <a href="https://portal.hap.org">
+                                            https://portal.hap.org
+                                        </a>
+                                    </p>
+
+                                    <p>
+                                        Health Alliance Plan's Interoperability
+                                        solution is implemented using Epic.
+                                        FHIR APIs include: Patient Access API,
+                                        Payer-to-Payer API, Provider Access API,
+                                        and Prior Authorization API including
+                                        Coverage Requirements Discovery (CRD),
+                                        Documentation Templates and Rules (DTR),
+                                        and Prior Authorization Support (PAS).
+                                    </p>
+
+                                    <p>
+                                        Developers interested in integrating
+                                        with these APIs should refer to
+                                        <a
+                                            href="https://open.epic.com"
+                                            target="_blank"
+                                            rel="noopener noreferrer">
+                                            open.epic.com
+                                        </a>
+                                        for technical specifications,
+                                        API documentation, and application
+                                        registration.
+                                    </p>
+
+                                    <p>
+                                        For specific instructions,
+                                        see more details below.
+                                    </p>
+
+                                    <p>
+                                        Additionally, Health Alliance Plan
+                                        has a Provider Directory FHIR API
+                                        and a Pharmacy Formulary FHIR API.
+                                        These APIs may be accessed directly,
+                                        but if you wish to request support,
+                                        you may
+                                        <a href="https://developer.hap.org/signup">
+                                            Register
+                                        </a>.
+                                    </p>
+
+
+                                    <!-- ONBOARDING PROCESS -->
+
+                                    <div class="color-black heading-text">
+                                        Registration and Onboarding Process
+                                        for Patient Access, Payer-to-Payer,
+                                        Provider Access and Prior Authorization
+                                    </div>
+
+
+                                    <h4 class="mt24">
+                                        Step 1: Submit an Access Request
+                                    </h4>
+
+                                    <p>
+                                        Begin by completing the
+                                        <a href="https://www.henryford.com/visitors/privacy/cures-act-information-request">
+                                            Henry Ford Health 21st Century
+                                            Cures Act Information Request
+                                        </a>.
+                                    </p>
+
+                                    <p>
+                                        This request initiates Health Alliance
+                                        Plan's application onboarding and
+                                        security review process.
+                                    </p>
+
+                                    <p>
+                                        Once your request is submitted and
+                                        received, our security team will
+                                        contact you to coordinate an
+                                        Information Protection and Security
+                                        Office (IPSO) security assessment
+                                        of your application.
+                                    </p>
+
+
+                                    <h4 class="mt24">
+                                        Step 2: Register Your Application with Epic
+                                    </h4>
+
+                                    <p>
+                                        Register your application through
+                                        <a
+                                            href="https://open.epic.com"
+                                            target="_blank"
+                                            rel="noopener noreferrer">
+                                            open.epic.com
+                                        </a>,
+                                        following Epic's application
+                                        registration instructions.
+                                    </p>
+
+                                    <p>
+                                        During registration, you will obtain
+                                        a unique <strong>Client ID</strong>
+                                        that identifies your application.
+                                    </p>
+
+
+                                    <h4 class="mt24">
+                                        Step 3: Submit Your Epic Client ID
+                                        to Health Alliance Plan
+                                    </h4>
+
+                                    <p>
+                                        Once your application is registered
+                                        with Epic, email
+                                        <a href="mailto:developer@hap.org">
+                                            developer@hap.org
+                                        </a>
+                                        with the following information:
+                                    </p>
+
+                                    <ul>
+                                        <li>Application name</li>
+                                        <li>Organization name</li>
+                                        <li>Epic Client ID</li>
+                                        <li>API(s) you intend to access</li>
+                                        <li>Developer contact information</li>
+                                    </ul>
+
+                                    <p>
+                                        Our team will use this information
+                                        to coordinate your application's
+                                        configuration.
+                                    </p>
+
+
+                                    <h4 class="mt24">
+                                        Step 4: Configure Your Application for Testing
+                                    </h4>
+
+                                    <p>
+                                        After the required onboarding and
+                                        security review steps are completed,
+                                        Health Alliance Plan will:
+                                    </p>
+
+                                    <ul>
+                                        <li>
+                                            Configure your registered application
+                                            within our Epic environment.
+                                        </li>
+                                        <li>
+                                            Provide the appropriate test
+                                            API endpoints.
+                                        </li>
+                                        <li>
+                                            Share any additional configuration
+                                            or connectivity instructions
+                                            needed to begin testing.
+                                        </li>
+                                    </ul>
+
+
+                                    <h4 class="mt24">
+                                        Step 5: Test Your Integration
+                                    </h4>
+
+                                    <p>
+                                        Using the provided test endpoints,
+                                        validate your application's
+                                        connectivity and functionality.
+                                    </p>
+
+                                    <p>
+                                        Testing should confirm that your
+                                        application can successfully
+                                        authenticate, exchange data,
+                                        and perform the applicable
+                                        API transactions.
+                                    </p>
+
+                                    <p>
+                                        Health Alliance Plan will coordinate
+                                        with you to address configuration
+                                        or connectivity issues identified
+                                        during testing.
+                                    </p>
+
+
+                                    <h4 class="mt24">
+                                        Step 6: Move to Production
+                                    </h4>
+
+                                    <p>
+                                        Once testing is successfully completed
+                                        and your application is approved
+                                        for production access:
+                                    </p>
+
+                                    <ul>
+                                        <li>
+                                            Health Alliance Plan will coordinate
+                                            your application's migration
+                                            to our Epic production environment.
+                                        </li>
+                                        <li>
+                                            Health Alliance Plan will provide
+                                            the applicable production API URLs.
+                                        </li>
+                                        <li>
+                                            You will update your application
+                                            configuration to use the
+                                            production endpoints.
+                                        </li>
+                                    </ul>
+
+                                    <p>
+                                        Your application can begin exchanging
+                                        production data once the required
+                                        configuration and validation
+                                        activities are complete.
+                                    </p>
+                                  
+                                    <h4 class="mt24">
+                                        For a summary of APIs, press the "Health Alliance Plan on FHIR APIs" image above
+                                    </h4>
+                                </div>
+                                <!-- END para-text -->
+
+                            </div>
+                            <!-- END text column -->
+
+
+                            <!-- IMAGE COLUMN -->
+
+                            <div class="col-12 col-md-5 paddingrl0 text-center align-self-center">
+
+                                <img
+                                    src="images/register.png"
+                                    class="hd-content-wrapper-img"
+                                    alt="Developer registration">
+
+                            </div>
+                            <!-- END image column -->
+
+                        </div>
+                        <!-- END inner row -->
+
+                    </div>
+                    <!-- END col-md-11 -->
+
+                </div>
+                <!-- END outer row -->
+
+            </section>
+
+        </div>
+        <!-- END gettingstarted tab -->
+
+
+        <!-- ============================================= -->
+        <!-- FHIR APIs TAB                                 -->
+        <!-- ============================================= -->
+
+        <div
+            class="tab-pane fade"
+            id="fhirapis"
+            data-parent="#hd-tab-nav">
+
+            <section class="hd-content-wrapper">
+
+                <div class="row marginrl0 justify-content-center">
+
+                    <div class="col-12 col-md-11">
+
+                        <div class="color-black heading-text">
+                            Health Alliance Plan APIs
+                        </div>
+
+                        <div class="para-text color-grey-light mt24">
+
+                            <p>
+                                Health Alliance Plan provides secure,
+                                standards-based Application Programming
+                                Interfaces (APIs) that enable third-party
+                                developers, healthcare providers, and
+                                health plans to exchange healthcare
+                                information electronically.
+                            </p>
+
+                            <p>
+                                These APIs leverage HL7 Fast Healthcare
+                                Interoperability Resources (FHIR) standards
+                                to promote interoperability, improve care
+                                coordination, streamline administrative
+                                processes, and support member access
+                                to health information.
+                            </p>
+
+
+                            <h3>Available APIs</h3>
+
+                            <ul>
+
+                                <li>
+                                    <strong>Patient Access API:</strong>
+                                    Enables Health Alliance Plan members
+                                    to securely access their healthcare
+                                    information, including claims,
+                                    clinical data, and prior authorizations,
+                                    through third-party applications
+                                    of their choice.
+                                </li>
+
+                                <li>
+                                    <strong>Provider Access API:</strong>
+                                    Allows authorized healthcare providers
+                                    with an established treatment relationship
+                                    to securely retrieve relevant member
+                                    healthcare information to support care
+                                    coordination and informed clinical decisions.
+                                </li>
+
+                                <li>
+                                    <strong>Payer-to-Payer API:</strong>
+                                    Facilitates the secure exchange of member
+                                    healthcare information between health plans,
+                                    supporting continuity of care when members
+                                    transition between health plans or maintain
+                                    multiple coverages.
+                                </li>
+
+                                <li>
+                                    <strong>Prior Authorization API:</strong>
+                                    Streamlines the prior authorization process
+                                    through three integrated capabilities:
+
+                                    <ul>
+
+                                        <li>
+                                            <strong>
+                                                Coverage Requirements Discovery (CRD):
+                                            </strong>
+                                            Identifies coverage requirements
+                                            and whether prior authorization
+                                            is required for a service.
+                                        </li>
+
+                                        <li>
+                                            <strong>
+                                                Documentation Templates and Rules (DTR):
+                                            </strong>
+                                            Identifies and collects clinical
+                                            documentation needed to support
+                                            authorization requests.
+                                        </li>
+
+                                        <li>
+                                            <strong>
+                                                Prior Authorization Support (PAS):
+                                            </strong>
+                                            Enables electronic submission
+                                            of prior authorization requests
+                                            and exchange of authorization decisions.
+                                        </li>
+
+                                    </ul>
+                                </li>
+
+                                <li>
+                                    <strong>Provider Directory API:</strong>
+                                    Provides access to Health Alliance Plan's
+                                    participating provider network information,
+                                    including provider details, locations,
+                                    and organizational affiliations.
+                                </li>
+
+                                <li>
+                                    <strong>Pharmacy Formulary API:</strong>
+                                    Provides access to prescription drug
+                                    formulary information to support medication
+                                    coverage and benefit inquiries.
+                                </li>
+
+                            </ul>
+
+                        </div>
+                        <!-- END para-text -->
+
+                    </div>
+                    <!-- END col-md-11 -->
+
+                </div>
+                <!-- END row -->
+
+            </section>
+
+        </div>
+        <!-- END fhirapis tab -->
+
+
+    </div>
+    <!-- END tab-content -->
+
+</div>
+<!-- END hd-tab-nav -->
+
+
+      
+    </main>
+    
+	<section class="hd-contactus text-left">
+        <div class="row marginrl0 justify-content-center">
+            <div class="col-12 col-md-11">
+                <div class="hd-contactus__menu text-left">
+                    <a href="/contactus">
+                        <h3>Contact Us</h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer footer20">
+        <div class="row marginrl0">
+            <div class="col-12 paddingrl0 hd-footer-wrapper">
+                <div class="row marginrl0 justify-content-center">
+                    <div class="col-12 col-md-11">
+                       <ul class="footer-menuwrapper text-left">
+                            <li class="footer-menu-items"><a href="https://developer.hap.org/" target="_blank" title="Developer Home"><span>Developer Home</span></a></li>
+                            <li class="footer-menu-items"><a href="https://www.hap.org/" target="_blank" title="Health Alliance Plan Home"><span>Health Alliance Plan Home</span></a></li>
+                            <li class="footer-menu-items"><a href="https://www.hap.org/privacy" target="_blank" title="Privacy Statement"><span>Privacy Statement</span></a></li>
+                      <!--      <li class="footer-menu-items"><a href="https://www.hap.org/legal-notice" target="_blank" title="Legal Statement"><span>Legal Statement</span></a></li>  -->
+                        </ul>
+                        <div class="copyright-wrapper text-left">
+                            <div>&copy; 2026 - Health Alliance Plan Of Michigan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS and analytics only. -->
+    
+
+  </body>
+</html>

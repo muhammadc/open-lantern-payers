@@ -580,12 +580,13 @@
         "https://networkhealth.com"
       ],
       "watch_urls": [
-        "https://networkhealth.com/interoperability"
+        "https://networkhealth.com/legal/interoperability-apis"
       ],
       "shared_surface_ids": [
-        "epic-ehr"
+        "epic-ehr",
+        "1uphealth"
       ],
-      "notes": "Tracks Network Health Wisconsin interoperability page and bilateral Epic CRD rollout."
+      "notes": "Tracks Network Health Wisconsin Interoperability APIs page (Epic + 1upHealth endpoints) and bilateral Epic CRD rollout."
     },
     "sharp-health-plan": {
       "affiliated_domains": [
@@ -768,6 +769,50 @@
       ],
       "shared_surface_ids": [],
       "notes": "Tracks Clover Health Swagger/OpenAPI public developer portal and corporate provider updates."
+    },
+    "selecthealth": {
+      "affiliated_domains": [
+        "https://selecthealth.org",
+        "https://api-selecthealth.my.site.com"
+      ],
+      "watch_urls": [
+        "https://selecthealth.org/developers",
+        "https://selecthealth.org/providers/publication-resources/api-epa",
+        "https://selecthealth.org/disclaimers/data-sharing/interoperability"
+      ],
+      "shared_surface_ids": [
+        "1uphealth"
+      ],
+      "notes": "Tracks Select Health developer portal, CMS-0057-F API & ePA provider onboarding page (eHealth Exchange + 1upHealth Dev Portal), and data-sharing disclosures."
+    },
+    "triple-s-pr": {
+      "affiliated_domains": [
+        "https://advantage.grupotriples.com",
+        "https://salud.grupotriples.com"
+      ],
+      "watch_urls": [
+        "https://advantage.grupotriples.com/en/medical-history/",
+        "https://advantage.grupotriples.com/wp-content/uploads/Triple-S_Interoperability_Guide_Providers_EN.pdf"
+      ],
+      "shared_surface_ids": [
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Triple-S Advantage / Triple-S Salud (GuideWell Puerto Rico) CMS-0057-F interoperability page and Provider Interoperability Guide PDF."
+    },
+    "community-health-group-ca": {
+      "affiliated_domains": [
+        "https://www.chgsd.com",
+        "https://api-chgsd-prd.safhir.io"
+      ],
+      "watch_urls": [
+        "https://www.chgsd.com/about-us/fhir-developer-api",
+        "https://api-chgsd-prd.safhir.io/v1/api",
+        "https://api-chgsd-prd.safhir.io/v1/api/epa/metadata"
+      ],
+      "shared_surface_ids": [
+        "onyx-safhir"
+      ],
+      "notes": "Tracks Community Health Group San Diego FHIR Developer API portal and live OnyxOS/Safhir production ePA, PDex, P2P, and Plan-Net FHIR servers."
     }
   }
 }

@@ -1,0 +1,798 @@
+
+
+<!DOCTYPE html>
+<html id="html" class="shell-drawer" lang="en">
+<!--suppress HtmlRequiredTitleElement -->
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script data-sf-tracking-consent-dialog-script="true" id="sf-tracking-consent-manager" type="text/html"><div id="tracking-consent-dialog" style="padding:20px;position:relative;z-index:10000000;border:1px solid #ccc;background:#fff;"> 
+    
+	<p><strong>This site uses cookies</strong><br/>
+		Our site uses cookies to improve usability by measuring how users interact with website content. Learn more about our <a title="Privacy Policy" href="https://www.hpsm.org/privacy-policy#privacy-policy">privacy policy</a> and <a title="Terms of Use" href="https://www.hpsm.org/privacy-policy#terms-of-use">website terms of use</a>.</p>
+    <button type="button" onclick="TrackingConsentManager.updateUserConsent(true)" id="tracking-consent-dialog-accept" class="btn hpsm-dgreen btn-default">Accept</button>
+    <button type="button" onclick="TrackingConsentManager.updateUserConsent(false)" id="tracking-consent-dialog-reject" class="btn hpsm-red btn-default">Decline</button>
+</div></script><script data-sf-tracking-consent-script="true" src="/WebResource.axd?d=DzHrpQl5URXarFHAtrmzFkHq3ap5BgZZa_i_wIb3eMWhlTgX4wIOnWv1GQBIbgnQxRCkcBqyllG8L6uVjlmWh_wQMWvix2NvXv2hKArmxAG9UDL4oiUoEbm9l1go8Ln7JjyoLvFYEZu3G5cpDkxZH6AiLRNMMf1daBb5u0E6O8wr1KMUNzthThr3WETuN0bi0&amp;t=639318960580000000" type="text/javascript"></script><script id="sf-insight-settings" type="application/json">{"apiServerUrl":"https://api.insight.sitefinity.com","apiKey":"8fb8a6ce-edaf-3f5c-6917-aef4597697ba","applicationName":"Website","trackingCookieDomain":"","keepDecTrackingCookieOnTrackingConsentRejection":false,"slidingExpirationForTrackingCookie":false,"maxAgeForTrackingCookieInDays":365,"trackYouTubeVideos":true,"crossDomainTrackingEntries":["www.hpsm.org"],"strategy":"Persist|False","docsHrefTestExpressions":[".*\\/docs\\/.+\\.{1}.+((\\?|\\\u0026)sfvrsn=.+){1}$",".+((\\?|\\\u0026)sf_dm_key=.+){1}$"],"sessionLengthInMinutes":30,"trackVimeoVideos":true,"useSecureCookies":true}</script><script id="sf-insight-metadata" type="application/json">{"contentMetadata":"{\"Id\":\"d8788b09-9b27-4259-8737-43021a90c50f\",\"ContentType\":\"Page\",\"SfClrType\":\"Telerik.Sitefinity.Pages.Model.PageNode\",\"Title\":\"Prior Authorization\",\"CanonicalTitle\":\"Prior Authorization\",\"CanonicalUrl\":\"https://www.hpsm.org/member/prior-authorization\",\"Language\":\"en\",\"CreatedOn\":\"2018-09-11T23:52:25.11Z\",\"ModifiedOn\":\"2026-09-29T02:00:27.413Z\",\"SiteId\":\"093e1cde-d48d-4f18-ab47-ac5cddd8c090\",\"SiteName\":\"HPSM\",\"PageId\":\"d8788b09-9b27-4259-8737-43021a90c50f\"}","videosMetadata":"[]"}</script><script src="/WebResource.axd?d=HtQyXelCu6mzSPcVcvK_Bs2pAgXC2Syiq0wUH03P7c7QpAM5yIS0riNst3EJpS4r-0Cnyx-oAcOI--HFMJCF8jTnuxki8yD6geR4oTPcnU8eOh_mB8M2Q4LFuVc2gGYzGBRTc_9XV7-zorMh_kp0WrCI4eFL2iVCXOooFgqhvtnCgjhAuxGUUsMBMl946EF-ZwKu19pKhWJL21PhmhtIrIPGv3s0oopv_PYhEcaRqLo1&amp;t=639318960800000000" type="text/javascript"></script><script async="async" crossorigin="" src="https://cdn.insight.sitefinity.com/sdk/sitefinity-insight-client.min.3.1.44.js" type="text/javascript"></script><title>Prior Authorization | HPSM Members</title><meta property="og:title" content="Prior Authorization | HPSM Members"><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://www.hpsm.org/member/prior-authorization" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MDPME99LW6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'G-MDPME99LW6');
+    </script>
+
+    <link rel="stylesheet"
+          href="/sfrenderer/styles/main.css"
+          type="text/css"/>
+
+    <link rel="stylesheet" href="/sfrenderer/styles/hpsm.css?v=Up2g_rlclJ4zky_Q1P5XsMxLWtQ7esw2YKq1ZrNgE6U" />
+    <link rel="stylesheet" href="/assets/_css/legacy-drawer.css?v=xXfeGEKIPoyslXG7CmOi_13TtDwKQOfV5a4hM8-7Ty4" />
+
+    <script src="https://kit.fontawesome.com/035434d4ff.js" crossorigin="anonymous"></script>
+<script type="text/javascript">!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{
+src: "https://js.monitor.azure.com/scripts/b/ai.2.min.js", // The SDK URL Source
+crossOrigin: "anonymous", 
+cfg: { // Application Insights Configuration
+    connectionString: 'InstrumentationKey=7d513b54-7810-491f-af0a-527eb495074c;IngestionEndpoint=https://westus-0.in.applicationinsights.azure.com/;LiveEndpoint=https://westus.livediagnostics.monitor.azure.com/;ApplicationId=b27fec07-4dbc-4f3f-a845-f094e2ee365b'
+}});</script></head>
+<body class="content-layout">
+<a href="#" id="scroll" style="display: none;" role="button" aria-label="Back to Top">
+    <img alt="Top" src="/assets/_img/up-arrow.svg" role="presentation"/><span>Top</span>
+</a>
+
+<div id="popLocation"></div>
+
+<header>
+    <div>
+
+
+<div class="site-search">
+    <div class="site-search-wrapper">
+        <p>Search</p>
+    </div>
+    <div class="form-group position-relative "
+         role="search"
+         data-sf-search-autocomplete-item-class="dropdown-item text-truncate"
+         data-sf-visibility-hidden="d-none"
+         data-sf-active-class="active">
+        <label for="searchBoxInput" class="visually-hidden">Search HPSM.org</label>
+        <div class="d-flex">
+            <input id="searchBoxInput"
+                   value=""
+                   type="text"
+                   class="form-control ui-autocomplete-input"
+                   placeholder="Search HPSM.org"
+                   autocomplete="off"
+                   data-sf-role="search-box"
+                   data-sf-results-url="https://www.hpsm.org/search"
+                   data-sf-search-catalogue="global-site-search"
+                   data-sf-scoring-setting=""
+                   data-sf-suggestions-length="3"
+                   data-sf-site-id="093e1cde-d48d-4f18-ab47-ac5cddd8c090"
+                   data-sf-culture="en"
+                   data-sf-suggestions-fields="Title, Content"
+                   data-sf-results-all="0"
+                   data-sf-service-path="/api/default" />
+            <button data-sf-role="search-button"
+                    class="global-search-btn btn btn-primary ms-2 flex-shrink-0"
+                    aria-label="Perform search">
+                Search
+            </button>
+        </div>
+        <ul data-sf-role="search-box-autocomplete"
+            class="list-unstyled position-absolute d-none"
+            role="listbox"></ul>
+    </div>
+</div>
+
+
+
+    
+
+</div>
+    <nav>
+        <div class="drawer-nav">
+            <button type="button" class="drawer-close" aria-label="Close Main Navigation">
+                <img alt="close" src="/assets/_img/close.svg" role="presentation"/>
+            </button>
+            <div class="audience-menu">
+                <div class="list-group panel">
+                    <a id="MemberNavBtn1" href="/member" class="list-group-item strong">Members</a>
+                    <a id="ProviderNavBtn1" href="/provider" class="list-group-item strong notranslate">Medical Providers</a>
+                    <a id="ProviderNavBtn2" href="/provider/hpsm-dental" class="list-group-item strong notranslate">Dental Providers</a>
+                    <a id="CareerNavBtn1" href="/job-seeker" class="list-group-item strong">Career Opportunities</a>
+                </div>
+            </div>
+            <ul class="nav drawer-nav-list global-links">
+                <li><a id="FindaProviderNavBtn1" href="/member/choose-a-provider/find-a-provider"><span class="fas fa-search-location fa-fw"></span> Find a Provider</a></li>
+                <li><a id="MemberPortalNavBtn1" href="/member-portal-login"><span class="fas fa-sign-in-alt fa-fw"></span> Member Login</a></li>
+                <li><a id="ProviderPortalNavBtn1" href="/provider/portal"><span class="fas fa-sign-in-alt fa-fw"></span> <span class="notranslate">Provider Login</span></a></li>
+                <li><a id="AboutUsNavBtn1" href="/about-us"><span class="fas fa-user-friends fa-fw"></span> About HPSM</a></li>
+                <li><a id="CommissionNavBtn1" href="/about-us/governance/commission/meeting-agendas"><span class="far fa-calendar fa-fw"></span> <span class="notranslate">Commission meetings</span></a></li>
+            </ul>
+        </div>
+        <div class="overlay-background" role="presentation"></div>
+    </nav>
+    <div class="drawer-canvas">
+        <div class="navbar drawer-topbar">
+            <a class="navbar-brand" href="/"><img src="/assets/_img/hpsm-logo.svg" alt="HPSM"/></a>
+            <ul class="nav navbar-nav">
+                <li class="menu-button">
+                    <button type="button" class="drawer-toggle" aria-label="Open Main Navigation">
+                        <span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </span>
+                        <span class="menu-label">Menu</span>
+                    </button>
+                </li>
+                <li id="EnterSearchBtn1" class="search-button">
+                    <a class="nav-link" href="#" data-text-swap="Close" data-text-original="Search"> Search</a>
+                </li>
+                <li class="portal-button">
+                    <a id="FindMedicineMenu" class="nav-link" href="/member/view-my-medication-benefits">Find a Medicine</a>
+                </li>
+                <li id="ProviderSearchBtn1" class="provider-search-button">
+                    <a class="nav-link" href="/member/choose-a-provider/find-a-provider">Find a Provider</a>
+                </li>
+                <li id="ProviderPortalBtn1" class="portal-button">
+                    <a class="nav-link" href="/provider/portal">Provider Login</a>
+                </li>
+                <li id="MemberPortalBtn1" class="portal-button">
+                    <a class="nav-link" href="/member-portal-login">Member Login</a>
+                </li>
+            </ul>
+            <div id="google_translate_element"></div>
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-sm-4 col-sm-push-8">
+                <div class="page-navigation">
+                    <div>
+
+            <span>
+                <img  width=628 height=872 loading="lazy" class="img-fluid" src="https://www.hpsm.org/images/default-source/banners/members-banner35804cdd7ddc4654857fdedda58439ff.png?sfvrsn=36b79c0a_4" title="Find-a-Doctor-Banner" alt="Find-a-Doctor-Banner">
+            </span>
+</div>
+                    <div>
+<div class="accordian-menu PMS308" role="navigation" aria-labelledby="pageNav">
+    <span id="pageNav">
+            <a href="/member"><span class="Members">Members</span></a>
+        <i class="fa fa-caret-down collapsed"></i>
+    </span>
+    <div class="list-group panel" id="sideNav">
+            <a href="/member/my-health-plan" class="list-group-item dropdown-item collapsed">
+                My Health Plan
+                <i class="fa fa-caret-down collapsed" data-target="#group-14CA7A298-19A6-4127-A3F8-E79D306D85F2"></i>
+            </a>
+            <div class="collapse" id="group-14CA7A298-19A6-4127-A3F8-E79D306D85F2">
+            <a href="/member/medi-cal" class="list-group-item dropdown-item collapsed">
+                Medi-Cal
+                <i class="fa fa-caret-down collapsed" data-target="#group-2022E58B3-D61E-4552-989F-46FD9EC9DD73"></i>
+            </a>
+            <div class="collapse" id="group-2022E58B3-D61E-4552-989F-46FD9EC9DD73">
+            <a href="/member/medi-cal/benefits" class="list-group-item strong">Covered Benefits</a>
+            <a href="/member/medi-cal/special-programs" class="list-group-item strong">Special Programs</a>
+            <a href="/member/medi-cal/medi-cal-quick-start-guide" class="list-group-item strong">Getting Started</a>
+            <a href="/member/medi-cal/resources" class="list-group-item strong">Member Resources</a>
+            </div>
+            <a href="/member/my-health-plan/careadvantage-2026" class="list-group-item dropdown-item collapsed">
+                CareAdvantage 2026
+                <i class="fa fa-caret-down collapsed" data-target="#group-239B5B6A7-8522-43A7-8223-1ABDBD54960C"></i>
+            </a>
+            <div class="collapse" id="group-239B5B6A7-8522-43A7-8223-1ABDBD54960C">
+            <a href="/member/my-health-plan/careadvantage-2026/careadvantage-benefits" class="list-group-item strong">CareAdvantage Benefits</a>
+            <a href="/member/my-health-plan/careadvantage-2026/special-programs" class="list-group-item strong">Special Programs&#xA0;</a>
+            <a href="/member/my-health-plan/careadvantage-2026/get-started" class="list-group-item strong">Getting Started&#xA0;</a>
+            <a href="/member/my-health-plan/careadvantage-2026/member-resources" class="list-group-item strong">Member Resources</a>
+            <a href="/member/my-health-plan/careadvantage-2026/careadvantage-2027" class="list-group-item strong">CareAdvantage 2027</a>
+            </div>
+            <a href="/member/my-health-plan/careadvantage-2027" class="list-group-item dropdown-item collapsed">
+                CareAdvantage 2027
+                <i class="fa fa-caret-down collapsed" data-target="#group-2E4891ABB-DB03-4AA0-9766-F7C35A0BE6E1"></i>
+            </a>
+            <div class="collapse" id="group-2E4891ABB-DB03-4AA0-9766-F7C35A0BE6E1">
+            <a href="/member/my-health-plan/careadvantage-2027/careadvantage-benefits" class="list-group-item strong">CareAdvantage Benefits</a>
+            <a href="/member/my-health-plan/careadvantage-2027/special-programs" class="list-group-item strong">Special Programs&#xA0;</a>
+            <a href="/member/my-health-plan/careadvantage-2027/get-started" class="list-group-item strong">Getting Started&#xA0;</a>
+            <a href="/member/my-health-plan/careadvantage-2027/member-resources" class="list-group-item strong">Member Resources</a>
+            <a href="/member/my-health-plan/careadvantage-2027/careadvantage-2026" class="list-group-item strong">CareAdvantage 2026</a>
+            </div>
+            <a href="/member/healthworx" class="list-group-item dropdown-item collapsed">
+                HealthWorx HMO
+                <i class="fa fa-caret-down collapsed" data-target="#group-2F38C5D5F-9CB1-4A81-8A6E-C0C9A0DC416F"></i>
+            </a>
+            <div class="collapse" id="group-2F38C5D5F-9CB1-4A81-8A6E-C0C9A0DC416F">
+            <a href="/member/healthworx/eligibility" class="list-group-item strong">Eligibility</a>
+            <a href="/member/healthworx/prescriptions-pharmacies" class="list-group-item strong">Prescriptions &amp; Pharmacies</a>
+            <a href="/member/healthworx/doctors-specialists" class="list-group-item strong">Doctors &amp; Specialists</a>
+            <a href="/member/healthworx/where-can-i-get-care" class="list-group-item strong">Where Can I Get Care?</a>
+            <a href="/member/healthworx/member-resources" class="list-group-item strong">Member Resources</a>
+            <a href="/member/healthworx/healthworx-hmo-quick-start-guide" class="list-group-item strong">Quick-Start Guide</a>
+            <a href="/member/healthworx/contact-us" class="list-group-item strong">Contact Us</a>
+            </div>
+            <a href="/member/ace" class="list-group-item dropdown-item collapsed">
+                ACE Program
+                <i class="fa fa-caret-down collapsed" data-target="#group-2F5ED5167-CE61-4F27-8B14-146469C967A1"></i>
+            </a>
+            <div class="collapse" id="group-2F5ED5167-CE61-4F27-8B14-146469C967A1">
+            <a href="/member/ace/benefits-and-programs" class="list-group-item strong">Benefits and Programs</a>
+            <a href="/member/ace/providers-and-pharmacies" class="list-group-item strong">Providers and Pharmacies</a>
+            <a href="/member/ace/resources" class="list-group-item strong">Participant Resources</a>
+            </div>
+            </div>
+            <a href="/member/choose-a-provider" class="list-group-item dropdown-item collapsed">
+                Choose a Provider
+                <i class="fa fa-caret-down collapsed" data-target="#group-1A3716A3B-6F1A-4FB8-8408-96A6A7E54304"></i>
+            </a>
+            <div class="collapse" id="group-1A3716A3B-6F1A-4FB8-8408-96A6A7E54304">
+            <a href="/member/choose-a-provider/find-a-provider" class="list-group-item dropdown-item collapsed">
+                Find a Provider
+                <i class="fa fa-caret-down collapsed" data-target="#group-2D1CFCBEE-9EA4-475D-888F-8698F380E397"></i>
+            </a>
+            <div class="collapse" id="group-2D1CFCBEE-9EA4-475D-888F-8698F380E397">
+            <a href="/member/choose-a-provider/find-a-provider/alternative-access" class="list-group-item strong">Alternative Access Assistance</a>
+            </div>
+            <a href="/member/choose-a-provider/change-my-pcp" class="list-group-item strong">Change My PCP</a>
+            <a href="/member/choose-a-provider/tips" class="list-group-item strong">Tips on Choosing a PCP</a>
+            <a href="/member/choose-a-provider/types-of-specialists" class="list-group-item strong">Types of Specialists</a>
+            </div>
+            <a href="/member/view-my-medication-benefits" class="list-group-item strong">View My Medicine Benefits</a>
+            <a href="/member/where-can-i-get-care" class="list-group-item strong">Where Can I Get Care?</a>
+            <a href="/member/urgent-care" class="list-group-item dropdown-item collapsed">
+                Urgent Care
+                <i class="fa fa-caret-down collapsed" data-target="#group-1F12A15D1-0C88-4C80-B14C-1E3B7113068E"></i>
+            </a>
+            <div class="collapse" id="group-1F12A15D1-0C88-4C80-B14C-1E3B7113068E">
+            <a href="/member/urgent-care/urgent-care-or-er" class="list-group-item strong">Urgent Care or ER?</a>
+            </div>
+            <a href="/member/nurse-advice-line" class="list-group-item strong">Nurse Advice Line</a>
+            <a href="/member/language-services" class="list-group-item dropdown-item collapsed">
+                Language Assistance Services
+                <i class="fa fa-caret-down collapsed" data-target="#group-183D84A09-14A7-4660-AEDF-B7B0AAC4ABA6"></i>
+            </a>
+            <div class="collapse" id="group-183D84A09-14A7-4660-AEDF-B7B0AAC4ABA6">
+            <a href="/member/language-services/language-interpreter-services" class="list-group-item strong">Language Interpreter Services</a>
+            <a href="/member/language-services/benefits-of-using-professional-interpreters" class="list-group-item strong">Benefits of Using Professional Interpreters</a>
+            <a href="/member/language-services/translated-and-alternative-format-materials" class="list-group-item strong">Translated and Alternative Format Materials</a>
+            </div>
+            <a href="/member/health-tips" class="list-group-item dropdown-item collapsed">
+                Health Tips
+                <i class="fa fa-caret-down collapsed" data-target="#group-14EC813D6-7BB0-42D8-BD22-72A177CCC909"></i>
+            </a>
+            <div class="collapse" id="group-14EC813D6-7BB0-42D8-BD22-72A177CCC909">
+            <a href="/member/health-tips/be-healthy-get-the-flu-shot" class="list-group-item dropdown-item collapsed">
+                Be Healthy &#x2013; Get the Flu Shot!
+                <i class="fa fa-caret-down collapsed" data-target="#group-206DCB066-DA11-4D28-9A2E-5B93858B4117"></i>
+            </a>
+            <div class="collapse" id="group-206DCB066-DA11-4D28-9A2E-5B93858B4117">
+            <a href="/member/health-tips/be-healthy-get-the-flu-shot/get-the-flu-vaccine" class="list-group-item strong">Get the Flu Vaccine</a>
+            <a href="/member/health-tips/be-healthy-get-the-flu-shot/more-ways-to-avoid-getting-the-flu" class="list-group-item strong">More Ways to Avoid Getting the Flu</a>
+            <a href="/member/health-tips/be-healthy-get-the-flu-shot/what-to-do-if-you-have-the-flu" class="list-group-item strong">What to Do If You Have the Flu</a>
+            <a href="/member/health-tips/be-healthy-get-the-flu-shot/who-is-at-high-risk-for-serious-illness-from-the-flu" class="list-group-item strong">Who is at High Risk?</a>
+            <a href="/member/health-tips/be-healthy-get-the-flu-shot/differences-between-the-flu-and-covid-19" class="list-group-item strong">Differences Between the Flu and COVID-19</a>
+            <a href="/member/health-tips/be-healthy-get-the-flu-shot/helpful-flu-resources" class="list-group-item strong">Helpful Flu Resources</a>
+            </div>
+            <a href="/member/health-tips/child-health" class="list-group-item dropdown-item collapsed">
+                Children&#x27;s Health
+                <i class="fa fa-caret-down collapsed" data-target="#group-242D231EB-1BDA-440B-BBD5-1B8547C4968E"></i>
+            </a>
+            <div class="collapse" id="group-242D231EB-1BDA-440B-BBD5-1B8547C4968E">
+            <a href="/member/health-tips/child-health/make-sure-your-child-has-healthcare" class="list-group-item strong">Make Sure Your Child Has Healthcare</a>
+            <a href="/member/health-tips/child-health/choose-your-child-s-providers" class="list-group-item strong">Choose Your Child&#x2019;s Providers&#xA0;</a>
+            <a href="/member/health-tips/child-health/regular-health-exams" class="list-group-item strong">Regular Well Visits (or Check-ups)</a>
+            <a href="/member/health-tips/child-health/vaccines" class="list-group-item strong">Vaccines</a>
+            <a href="/member/health-tips/child-health/oral-health" class="list-group-item strong">Oral Health</a>
+            <a href="/member/health-tips/child-health/get-ready-for-your-child-s-first-dental-visit" class="list-group-item strong">Get Ready for Your Child&#x2019;s First Dental Visit</a>
+            <a href="/member/health-tips/child-health/fever-tips" class="list-group-item strong">Fever Tips</a>
+            <a href="/member/health-tips/child-health/health-and-safety" class="list-group-item strong">Health and Safety</a>
+            <a href="/member/health-tips/child-health/resources" class="list-group-item strong">Resources for Parents and Families</a>
+            </div>
+            <a href="/member/health-tips/covid-19" class="list-group-item dropdown-item collapsed">
+                COVID-19
+                <i class="fa fa-caret-down collapsed" data-target="#group-2ABFC7444-B350-4161-82A9-613EBE37BF58"></i>
+            </a>
+            <div class="collapse" id="group-2ABFC7444-B350-4161-82A9-613EBE37BF58">
+            <a href="/member/health-tips/covid-19/covid-19-vaccine" class="list-group-item strong">COVID-19 Vaccine</a>
+            <a href="/member/health-tips/covid-19/covid-19-testing" class="list-group-item strong">COVID-19 Testing</a>
+            <a href="/member/health-tips/covid-19/covid-19-treatments" class="list-group-item strong">COVID-19 Treatments&#xA0; &#xA0; &#xA0;</a>
+            <a href="/member/health-tips/covid-19/covid-19-resources" class="list-group-item strong">COVID-19 Resources&#xA0; &#xA0; &#xA0;&#xA0;</a>
+            </div>
+            <a href="/member/health-tips/exercise" class="list-group-item dropdown-item collapsed">
+                Exercise
+                <i class="fa fa-caret-down collapsed" data-target="#group-2E2CA4961-8672-478F-A9EA-5BEDE6DC03DC"></i>
+            </a>
+            <div class="collapse" id="group-2E2CA4961-8672-478F-A9EA-5BEDE6DC03DC">
+            <a href="/member/health-tips/exercise/benefits-of-exercise" class="list-group-item strong">Benefits of Exercise</a>
+            <a href="/member/health-tips/exercise/types-of-exercise" class="list-group-item strong">Types of Exercise</a>
+            <a href="/member/health-tips/exercise/how-much-to-exercise" class="list-group-item strong">How Much to Exercise</a>
+            <a href="/member/health-tips/exercise/how-hard-to-exercise" class="list-group-item strong">How Hard to Exercise</a>
+            <a href="/member/health-tips/exercise/motivation-tips" class="list-group-item strong">Motivation Tips</a>
+            </div>
+            <a href="/member/health-tips/health-conditions" class="list-group-item dropdown-item collapsed">
+                Health Conditions
+                <i class="fa fa-caret-down collapsed" data-target="#group-2B501592C-25FC-44D8-8D10-C0CCFB31206F"></i>
+            </a>
+            <div class="collapse" id="group-2B501592C-25FC-44D8-8D10-C0CCFB31206F">
+            <a href="/member/health-tips/health-conditions/addiction-and-recovery" class="list-group-item strong">Addiction and Recovery</a>
+            <a href="/member/health-tips/health-conditions/asthma" class="list-group-item strong">Asthma</a>
+            <a href="/member/health-tips/health-conditions/breast-cancer" class="list-group-item strong">Breast Cancer</a>
+            <a href="/member/health-tips/health-conditions/diabetes" class="list-group-item strong">Diabetes</a>
+            <a href="/member/health-tips/health-conditions/heart-disease-stroke" class="list-group-item strong">Heart Disease &amp; Stroke</a>
+            <a href="/member/health-tips/health-conditions/hiv-aids" class="list-group-item strong">HIV / AIDS</a>
+            </div>
+            <a href="/member/health-tips/library" class="list-group-item strong">Health Information Library</a>
+            <a href="/member/health-tips/lgbtq" class="list-group-item dropdown-item collapsed">
+                LGBTQIA&#x2B; Health
+                <i class="fa fa-caret-down collapsed" data-target="#group-29D310222-EFCF-405D-AFAF-32DE04E2170B"></i>
+            </a>
+            <div class="collapse" id="group-29D310222-EFCF-405D-AFAF-32DE04E2170B">
+            <a href="/member/health-tips/lgbtq/understanding-sexual-orientation-and-gender-identity-(sogi)" class="list-group-item strong">Understanding Sexual Orientation and Gender Identity (SOGI)</a>
+            <a href="/member/health-tips/lgbtq/the-importance-of-primary-care-for-lgbtqia-people" class="list-group-item strong">The Importance of Primary Care for LGBTQIA&#x2B; People</a>
+            <a href="/member/health-tips/lgbtq/lgbtqia-mental-health-and-safety" class="list-group-item strong">LGBTQIA&#x2B; Mental Health and Safety</a>
+            <a href="/member/health-tips/lgbtq/gender-affirming-care" class="list-group-item strong">Gender-Affirming Care</a>
+            <a href="/member/health-tips/lgbtq/resources-for-families-of-the-lgbtqia-community" class="list-group-item strong">Resources for Families of the LGBTQIA&#x2B; Community</a>
+            </div>
+            <a href="/member/health-tips/managing-your-medications" class="list-group-item dropdown-item collapsed">
+                Managing Your Medicines
+                <i class="fa fa-caret-down collapsed" data-target="#group-273B32674-CA19-4346-8C6B-CCE8044A86A2"></i>
+            </a>
+            <div class="collapse" id="group-273B32674-CA19-4346-8C6B-CCE8044A86A2">
+            <a href="/member/health-tips/managing-your-medications/take-your-medications-as-prescribed" class="list-group-item strong">Take Your Medicines as Prescribed</a>
+            <a href="/member/health-tips/managing-your-medications/tips-for-taking-medications-as-prescribed" class="list-group-item strong">Tips for Taking Medicines as Prescribed</a>
+            <a href="/member/health-tips/managing-your-medications/questions-to-ask-about-your-medications" class="list-group-item strong">Questions to Ask About Your Medicines</a>
+            </div>
+            <a href="/member/health-tips/mental-health" class="list-group-item dropdown-item collapsed">
+                Mental Health
+                <i class="fa fa-caret-down collapsed" data-target="#group-20418CC40-84D2-414C-9BCB-01400164BB84"></i>
+            </a>
+            <div class="collapse" id="group-20418CC40-84D2-414C-9BCB-01400164BB84">
+            <a href="/member/health-tips/mental-health/mental-health-services" class="list-group-item strong">Mental Health Services</a>
+            <a href="/member/health-tips/mental-health/get-mental-health-care" class="list-group-item strong">Get Mental Health Care</a>
+            <a href="/member/health-tips/mental-health/preparing-for-your-first-therapy-session" class="list-group-item strong">Preparing for Your First Therapy Session</a>
+            <a href="/member/health-tips/mental-health/self-care-tips" class="list-group-item strong">Self-Care Tips</a>
+            <a href="/health-tips/depression" class="list-group-item strong">Depression</a>
+            <a href="/member/health-tips/mental-health/maternal-mental-health" class="list-group-item strong">Maternal Mental Health</a>
+            <a href="/member/health-tips/mental-health/stress-management" class="list-group-item strong">Stress Management</a>
+            <a href="/member/health-tips/mental-health/alternative-care" class="list-group-item strong">Complementary Care</a>
+            <a href="/member/health-tips/mental-health/mental-health-resources" class="list-group-item strong">Mental Health Resources</a>
+            </div>
+            <a href="/member/health-tips/nutrition" class="list-group-item strong">Nutrition</a>
+            <a href="/member/health-tips/older-adult-health" class="list-group-item dropdown-item collapsed">
+                Older Adult Health
+                <i class="fa fa-caret-down collapsed" data-target="#group-2F249A010-E65B-4E8F-87E3-0D7F2BA86D87"></i>
+            </a>
+            <div class="collapse" id="group-2F249A010-E65B-4E8F-87E3-0D7F2BA86D87">
+            <a href="/member/health-tips/older-adult-health/health-tips" class="list-group-item strong">Health Tips</a>
+            <a href="/member/health-tips/older-adult-health/preventing-falls" class="list-group-item strong">Preventing Falls</a>
+            <a href="/member/health-tips/older-adult-health/advance-care-planning" class="list-group-item strong">Advance Care Planning</a>
+            <a href="/member/health-tips/older-adult-health/resources-and-programs" class="list-group-item strong">Resources and Programs</a>
+            </div>
+            <a href="/member/health-tips/pain-management" class="list-group-item dropdown-item collapsed">
+                Pain Management
+                <i class="fa fa-caret-down collapsed" data-target="#group-272F03919-391F-43B2-BB4C-85BABB7A6700"></i>
+            </a>
+            <div class="collapse" id="group-272F03919-391F-43B2-BB4C-85BABB7A6700">
+            <a href="/member/health-tips/pain-management/types-of-physical-pain" class="list-group-item strong">Types of Physical Pain</a>
+            <a href="/member/health-tips/pain-management/problems-that-pain-can-cause" class="list-group-item strong">Problems That Pain Can Cause</a>
+            <a href="/member/health-tips/pain-management/make-a-pain-management-plan" class="list-group-item strong">Make a Pain Management Plan</a>
+            <a href="/member/health-tips/pain-management/risks-of-long-term-opioid-use" class="list-group-item strong">Risks of Long-Term Opioid Use</a>
+            <a href="/member/health-tips/pain-management/non-opioid-pain-management" class="list-group-item strong">Non-Opioid Pain Management </a>
+            </div>
+            <a href="/member/health-tips/persons-with-disabilities" class="list-group-item dropdown-item collapsed">
+                People with Disabilities
+                <i class="fa fa-caret-down collapsed" data-target="#group-260AB3D7D-26A6-4527-83A6-5E544F3228A1"></i>
+            </a>
+            <div class="collapse" id="group-260AB3D7D-26A6-4527-83A6-5E544F3228A1">
+            <a href="/member/health-tips/persons-with-disabilities/what-is-a-disability" class="list-group-item strong">What is a Disability?</a>
+            <a href="/member/health-tips/persons-with-disabilities/advocating-for-care" class="list-group-item strong">Advocating for Care</a>
+            <a href="/member/health-tips/persons-with-disabilities/health-tips" class="list-group-item strong">Health Tips</a>
+            <a href="/member/health-tips/persons-with-disabilities/resources-and-programs" class="list-group-item strong">Resources and Programs</a>
+            </div>
+            <a href="/member/health-tips/pregnancy" class="list-group-item dropdown-item collapsed">
+                Pregnancy
+                <i class="fa fa-caret-down collapsed" data-target="#group-256279476-CA77-4C82-822E-F7B77FAF71F0"></i>
+            </a>
+            <div class="collapse" id="group-256279476-CA77-4C82-822E-F7B77FAF71F0">
+            <a href="/member/health-tips/pregnancy/baby-and-me" class="list-group-item strong">HPSM&#x27;s Baby &#x2B; Me Program</a>
+            <a href="/member/health-tips/pregnancy/breastfeeding" class="list-group-item strong">Breastfeeding</a>
+            <a href="/member/health-tips/pregnancy/nutrition-exercise" class="list-group-item strong">Nutrition &amp; Exercise</a>
+            <a href="/member/health-tips/pregnancy/maternal-mental-health" class="list-group-item strong">Maternal Mental Health </a>
+            <a href="/member/health-tips/pregnancy/doula-services" class="list-group-item strong">Doula Services</a>
+            <a href="/member/health-tips/pregnancy/resources-for-parents-and-families" class="list-group-item strong">Resources for Parents and Families</a>
+            <a href="/member/health-tips/pregnancy/pregnancy-covid-19" class="list-group-item strong">Pregnancy &amp; COVID-19 </a>
+            </div>
+            <a href="/member/health-tips/well-visits" class="list-group-item dropdown-item collapsed">
+                Well Visits
+                <i class="fa fa-caret-down collapsed" data-target="#group-2D3671897-F3A1-4C77-8E6F-1D48C3D2FDBF"></i>
+            </a>
+            <div class="collapse" id="group-2D3671897-F3A1-4C77-8E6F-1D48C3D2FDBF">
+            <a href="/member/health-tips/well-visits/your-first-health-visit" class="list-group-item strong">Your First Health Visit</a>
+            <a href="/member/health-tips/well-visits/when-to-visit-your-primary-care-provider" class="list-group-item strong">When to Visit Your PCP</a>
+            <a href="/member/health-tips/well-visits/preventive-health-screenings" class="list-group-item strong">Preventive Health Screenings&#xA0;</a>
+            <a href="/member/health-tips/well-visits/get-the-flu-shot-every-year" class="list-group-item strong">Get the Flu Shot Every Year</a>
+            <a href="/member/health-tips/well-visits/self-care-tips-to-help-you-stay-healthy" class="list-group-item strong">Self-Care Tips to Help You Stay Healthy</a>
+            <a href="/member/health-tips/well-visits/get-the-cancer-screenings-you-need" class="list-group-item strong">Get the Cancer Screenings You Need</a>
+            </div>
+            <a href="/member/health-tips/quit-smoking" class="list-group-item dropdown-item collapsed">
+                Quit Smoking
+                <i class="fa fa-caret-down collapsed" data-target="#group-2D6C9E0BE-ACB9-431E-942B-3E0C8F80CB50"></i>
+            </a>
+            <div class="collapse" id="group-2D6C9E0BE-ACB9-431E-942B-3E0C8F80CB50">
+            <a href="/member/health-tips/quit-smoking/the-dangers-of-smoking" class="list-group-item strong">The Dangers of Smoking </a>
+            <a href="/member/health-tips/quit-smoking/the-benefits-of-quitting" class="list-group-item strong">The Benefits of Quitting Smoking</a>
+            <a href="/member/health-tips/quit-smoking/what-to-expect-when-quitting-smoking" class="list-group-item strong">What to Expect When Quitting Smoking</a>
+            <a href="/member/health-tips/quit-smoking/build-your-own-quit-plan" class="list-group-item strong">Build Your Own Quit Plan</a>
+            <a href="/member/health-tips/quit-smoking/resources-to-help-you-quit-smoking" class="list-group-item strong">Resources to Help You Quit Smoking</a>
+            </div>
+            <a href="/member/health-tips/self-management-tools" class="list-group-item strong">Self-Management Tools</a>
+            <a href="/member/health-tips/sexual-health" class="list-group-item dropdown-item collapsed">
+                Sexual and Reproductive Health
+                <i class="fa fa-caret-down collapsed" data-target="#group-2B5CA9FE6-891B-47B5-9558-9D7CCDFD3BBF"></i>
+            </a>
+            <div class="collapse" id="group-2B5CA9FE6-891B-47B5-9558-9D7CCDFD3BBF">
+            <a href="/member/health-tips/sexual-health/sexual-communication-consent-and-respect" class="list-group-item strong">Sexual Communication, Consent and Respect</a>
+            <a href="/member/health-tips/sexual-health/sexually-transmitted-infections-prevention-and-treatment" class="list-group-item strong">Sexually Transmitted Infections &#x2013; Prevention and Treatment</a>
+            <a href="/member/health-tips/sexual-health/birth-control-(contraception)" class="list-group-item strong">Birth Control (Contraception)</a>
+            <a href="/member/health-tips/sexual-health/abortion" class="list-group-item strong">Abortion</a>
+            <a href="/member/health-tips/sexual-health/talking-with-your-health-care-provider-about-sexual-health" class="list-group-item strong">Talking With Your Health Care Provider About Sexual Health</a>
+            <a href="/member/health-tips/sexual-health/know-your-sexual-health-rights-as-a-minor" class="list-group-item strong">Know Your Sexual Health Rights As a Minor</a>
+            </div>
+            <a href="/member/health-tips/teen-health" class="list-group-item strong">Teen Health</a>
+            <a href="/member/health-tips/weight-management" class="list-group-item strong">Weight Management</a>
+            <a href="/member/health-tips/advance-care-planning" class="list-group-item dropdown-item collapsed">
+                Advance Care Planning
+                <i class="fa fa-caret-down collapsed" data-target="#group-2CF2A1896-191D-44FA-9F99-A81D4BEEE3DD"></i>
+            </a>
+            <div class="collapse" id="group-2CF2A1896-191D-44FA-9F99-A81D4BEEE3DD">
+            <a href="/member/health-tips/advance-care-planning/steps-to-advance-care-planning" class="list-group-item strong">Steps to Advance Care Planning</a>
+            <a href="/member/health-tips/advance-care-planning/advance-care-planning-resources" class="list-group-item strong">Advance Care Planning Resources</a>
+            </div>
+            </div>
+            <a href="/member/prior-authorization" class="list-group-item dropdown-item collapsed active">
+                Prior Authorization
+                <i class="fa fa-caret-down collapsed" data-target="#group-1D8788B09-9B27-4259-8737-43021A90C50F"></i>
+            </a>
+            <div class="collapse" id="group-1D8788B09-9B27-4259-8737-43021A90C50F">
+            <a href="/member/prior-authorization/when-to-get-authorization" class="list-group-item strong">When to Get Authorization</a>
+            <a href="/member/prior-authorization/referrals-for-authorization" class="list-group-item strong">Referrals for Authorization</a>
+            <a href="/member/prior-authorization/decision-timeframes" class="list-group-item strong">Decision Timeframes</a>
+            </div>
+            <a href="/member/resources" class="list-group-item dropdown-item collapsed">
+                Member Resources
+                <i class="fa fa-caret-down collapsed" data-target="#group-13519FC40-0CB4-4284-B0A9-105D6AE7B32B"></i>
+            </a>
+            <div class="collapse" id="group-13519FC40-0CB4-4284-B0A9-105D6AE7B32B">
+            <a href="/member/forms" class="list-group-item dropdown-item collapsed">
+                Find a Form / Request Records
+                <i class="fa fa-caret-down collapsed" data-target="#group-27C8DA388-16F2-4375-8110-3E6370E7D7A5"></i>
+            </a>
+            <div class="collapse" id="group-27C8DA388-16F2-4375-8110-3E6370E7D7A5">
+            <a href="/member/your-representation" class="list-group-item strong">Appoint a Representative</a>
+            <a href="/member/forms/change-my-address" class="list-group-item strong">Update My Address or Phone Number</a>
+            </div>
+            <a href="/member/resources/member-education-materials" class="list-group-item strong">Member Education Materials</a>
+            <a href="/member/resources/newsletter" class="list-group-item dropdown-item collapsed">
+                Member Newsletter
+                <i class="fa fa-caret-down collapsed" data-target="#group-21757D661-2228-46AA-82F2-EE389A7756FA"></i>
+            </a>
+            <div class="collapse" id="group-21757D661-2228-46AA-82F2-EE389A7756FA">
+            <a href="/member/resources/newsletter/healthmatters" class="list-group-item strong">Your HEALTHmatters</a>
+            </div>
+            <a href="/member/resources/news" class="list-group-item strong">News and Announcements</a>
+            <a href="/member/resources/food-assistance-programs" class="list-group-item dropdown-item collapsed">
+                Food Assistance Programs
+                <i class="fa fa-caret-down collapsed" data-target="#group-258B1CA01-8AB2-44AA-A08C-407E9631599E"></i>
+            </a>
+            <div class="collapse" id="group-258B1CA01-8AB2-44AA-A08C-407E9631599E">
+            <a href="/member/resources/food-assistance-programs/school-nutrition-programs" class="list-group-item strong">School Nutrition Programs</a>
+            <a href="/member/resources/food-assistance-programs/facts-about-food-insecurity" class="list-group-item strong">Facts About Food Insecurity </a>
+            </div>
+            </div>
+            <a href="/member/new-member-quick-start-guides" class="list-group-item strong">New Member Quick-Start Guides</a>
+            <a href="/member/ride-benefit" class="list-group-item dropdown-item collapsed">
+                HPSM&#x27;s Ride Benefit
+                <i class="fa fa-caret-down collapsed" data-target="#group-17647A04B-5322-45AA-B948-20095EC6AB3F"></i>
+            </a>
+            <div class="collapse" id="group-17647A04B-5322-45AA-B948-20095EC6AB3F">
+            <a href="/member/ride-benefit/how-to-schedule-rides" class="list-group-item strong">How to Schedule Rides</a>
+            <a href="/member/ride-benefit/types-of-covered-rides" class="list-group-item strong">Types of Covered Rides</a>
+            <a href="/member/ride-benefit/ride-benefit-faq" class="list-group-item strong">HPSM Ride Benefit FAQ</a>
+            </div>
+            <a href="/member/hpsm-dental" class="list-group-item dropdown-item collapsed">
+                HPSM Dental
+                <i class="fa fa-caret-down collapsed" data-target="#group-17D68717F-360A-41A3-9CBF-D194B7B766D3"></i>
+            </a>
+            <div class="collapse" id="group-17D68717F-360A-41A3-9CBF-D194B7B766D3">
+            <a href="/member/hpsm-dental/start-using-your-dental-plan" class="list-group-item strong">Start Using Your Dental Plan</a>
+            <a href="/member/hpsm-dental/choose-a-dentist" class="list-group-item strong">Choose a Dentist</a>
+            <a href="/member/hpsm-dental/covered-services" class="list-group-item dropdown-item collapsed">
+                Covered Dental Services
+                <i class="fa fa-caret-down collapsed" data-target="#group-2980549BA-F281-4F30-8C19-F1D415C3F60C"></i>
+            </a>
+            <div class="collapse" id="group-2980549BA-F281-4F30-8C19-F1D415C3F60C">
+            <a href="/member/hpsm-dental/covered-services/virtual-dental-care-(teledentistry)" class="list-group-item strong">Virtual Dental Care (Teledentistry)</a>
+            <a href="/member/hpsm-dental/covered-services/dental-emergencies" class="list-group-item strong">Dental Emergencies</a>
+            </div>
+            <a href="/member/hpsm-dental/cost-of-dental-services" class="list-group-item strong">Cost of Dental Services</a>
+            <a href="/member/hpsm-dental/benefits-of-getting-dental-care" class="list-group-item strong">Benefits of Getting Dental Care</a>
+            <a href="/member/hpsm-dental/what-to-expect-when-you-visit-the-dentist" class="list-group-item strong">What to Expect When You Visit the Dentist</a>
+            <a href="/member/hpsm-dental/get-help-in-other-languages" class="list-group-item strong">Get Help in Other Languages</a>
+            <a href="/member/hpsm-dental/appeals-and-complaints" class="list-group-item strong">Appeals and Complaints</a>
+            </div>
+            <a href="/member/telemedicine" class="list-group-item strong">Telemedicine</a>
+            <a href="/member/file-a-complaint" class="list-group-item strong">File a Complaint</a>
+            <a href="/member-stories" class="list-group-item dropdown-item collapsed">
+                Member Stories
+                <i class="fa fa-caret-down collapsed" data-target="#group-18AF9571A-A5B4-42CF-BA69-7843223436E4"></i>
+            </a>
+            <div class="collapse" id="group-18AF9571A-A5B4-42CF-BA69-7843223436E4">
+            <a href="/member-stories/clover" class="list-group-item strong">Clover &amp; Stephanie</a>
+            <a href="/member-stories/conrado" class="list-group-item strong">Conrado</a>
+            <a href="/member-stories/dora" class="list-group-item strong">Dora</a>
+            <a href="/member-stories/eric" class="list-group-item strong">Eric</a>
+            <a href="/member-stories/jennifer-noah" class="list-group-item strong">Jennifer &amp; Noah</a>
+            <a href="/member-stories/kojo" class="list-group-item strong">Kojo</a>
+            <a href="/member-stories/marcia" class="list-group-item strong">Marcia</a>
+            <a href="/member-stories/marijo" class="list-group-item strong">Marijo</a>
+            <a href="/member-stories/paul" class="list-group-item strong">Paul</a>
+            <a href="/member-stories/rafael" class="list-group-item strong">Rafael</a>
+            <a href="/member-stories/rick" class="list-group-item strong">Rick</a>
+            </div>
+            <a href="/member/emergency-message" class="list-group-item dropdown-item collapsed">
+                Urgent Messages
+                <i class="fa fa-caret-down collapsed" data-target="#group-1B302846E-781F-45F0-A0A4-5A00ECDE7D74"></i>
+            </a>
+            <div class="collapse" id="group-1B302846E-781F-45F0-A0A4-5A00ECDE7D74">
+            <a href="/member/emergency-message/making-sure-healthy-is-for-everyone" class="list-group-item strong">Making Sure Healthy is for Everyone</a>
+            <a href="/member/emergency-message/protect-yourself-and-your-information-from-scams" class="list-group-item dropdown-item collapsed">
+                Protect Yourself and Your Information From Scams
+                <i class="fa fa-caret-down collapsed" data-target="#group-26B05FCB9-3969-43AD-883A-F87E10F0A82D"></i>
+            </a>
+            <div class="collapse" id="group-26B05FCB9-3969-43AD-883A-F87E10F0A82D">
+            <a href="/member/emergency-message/protect-yourself-and-your-information-from-scams/warning-scam-risks-to-medi-cal-members" class="list-group-item strong">WARNING: Scam Risks to Medi-Cal Members</a>
+            </div>
+            <a href="/member/emergency-message/be-prepared" class="list-group-item dropdown-item collapsed">
+                Be Prepared
+                <i class="fa fa-caret-down collapsed" data-target="#group-2907A662F-4BF4-4095-AB75-DBF974930125"></i>
+            </a>
+            <div class="collapse" id="group-2907A662F-4BF4-4095-AB75-DBF974930125">
+            <a href="/member/emergency-message/be-prepared/protect-your-health" class="list-group-item strong">Protect Yourself from Wildfire Smoke</a>
+            <a href="/member/emergency-message/be-prepared/prepare-for-wildfires" class="list-group-item strong">Prepare for Wildfires </a>
+            <a href="/member/emergency-message/be-prepared/wildfire-preparation-resources" class="list-group-item strong">Wildfire Preparation Resources </a>
+            <a href="/member/emergency-message/be-prepared/prepare-for-power-outages" class="list-group-item strong">Prepare for Power Outages</a>
+            <a href="/member/emergency-message/be-prepared/storm-safety-health-resources" class="list-group-item strong">Storm Safety &amp; Health Resources</a>
+            </div>
+            <a href="/member/emergency-message/monkeypox-information" class="list-group-item strong">Mpox (Monkeypox) Information</a>
+            <a href="/member/emergency-message/medi-cal-changes" class="list-group-item dropdown-item collapsed">
+                Medi-Cal Changes
+                <i class="fa fa-caret-down collapsed" data-target="#group-242632693-CB58-4BC8-9026-A47729145B81"></i>
+            </a>
+            <div class="collapse" id="group-242632693-CB58-4BC8-9026-A47729145B81">
+            <a href="/member/emergency-message/medi-cal-changes/medi-cal-healthcare-benefit-change" class="list-group-item strong">Medi-Cal Healthcare Benefit Change</a>
+            <a href="/member/emergency-message/medi-cal-changes/medi-cal-dental-coverage-change" class="list-group-item strong">Medi-Cal Dental Coverage Change</a>
+            <a href="/member/emergency-message/medi-cal-changes/work-and-community-engagement-rule" class="list-group-item strong">Work and Community Engagement Rule</a>
+            <a href="/member/emergency-message/medi-cal-changes/your-medi-cal-benefits-identification-card" class="list-group-item strong">Your Medi-Cal Benefits Identification Card</a>
+            <a href="/member/emergency-message/medi-cal-changes/six-month-eligibility-checks" class="list-group-item strong">Six-Month Eligibility Checks</a>
+            </div>
+            </div>
+            <a href="/member/contact-member-services" class="list-group-item strong">Contact Member Services</a>
+            <a href="/member/portal" class="list-group-item strong">Member Portal Login</a>
+    </div>
+</div>
+
+</div>
+                </div>
+                <div class="related-items">
+                    <div class="card">
+                        <h3>
+                            <div></div>
+                        </h3>
+                        <div class="name-and-phone-list">
+                            <h5>
+                                <div></div>
+                            </h5>
+                            <div></div>
+                        </div>
+                        <div class="name-and-phone-list">
+                            <h5>
+                                <div></div>
+                            </h5>
+                            <div></div>
+                        </div>
+                        <div class="name-and-phone-list">
+                            <h5>
+                                <div></div>
+                            </h5>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-8 col-sm-pull-4">
+                <div class="content-area container-fluid-margin">
+<section style="" class="row sf_cols">
+        <div style="" class="col-md-12 sf_1col_1in_100">
+        </div>
+</section>
+
+
+
+
+<div class="">
+<h1>Prior Authorization<br></h1><p>For some types of care, your primary care provider (PCP) or specialist will need to get permission from HPSM before you get care. This is called prior authorization, prior approval or pre-approval. Prior authorization lets HPSM make sure the care is medically necessary. This means it needs to be reasonable and necessary to protect your life, keep you from becoming seriously ill or disabled, or alleviate severe pain.&nbsp;</p><div class="callout callout-danger"><ul><li><strong>For emergency care, including having a baby, you <em>never</em> need prior authorization. </strong>Even out-of-network emergency care is covered. </li><li>Some non-emergency services that always require prior authorization.</li></ul></div><h2>Check if you need prior authorization</h2><p>To check if you need prior authorization, either use HPSM’s search tool, download HPSM's Prior Authorization Required List, or ask your PCP.</p><div class="faq-content"><div class="faq-pane active" id="faq-cat-1"><div class="panel-group" id="accordion-cat-1"><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-parent="#accordion-cat-1" data-toggle="collapse" href="#faq-cat-1-sub-1" data-sf-ec-immutable="" class="collapsed"><h4 class="panel-title">Use HPSM’s search tool
+                            <span class="pull-right"><span class="glyphicon glyphicon-plus"></span></span>
+ </h4></a>
+ </div><div class="panel-collapse collapse" id="faq-cat-1-sub-1"><div class="panel-body"><h4>To use the search tool:</h4><ol><li>Enter a keyword, description or five-digit Current Procedural Terminology (CPT®) code into the search field. CPT codes are used for medical billing and claims processing. They are five digits long and can have numbers and letters or only numbers. The American Medical Association (AMA) created CPT codes to ensure that healthcare providers can:
+                                <ul><li>Uniformly report medical services they performed</li><li>Get paid the right amount for healthcare services performed</li><li>Give members itemized bills listing the exact services they performed</li></ul></li><li>Choose a service from the drop-down list for information:
+                                <ul><li>“Results as of” shows the date and time you searched for the information</li><li>“Code” shows the CPT code</li><li>“Description” shows the service description from the list of standardized CPT codes. This search tool includes all CPT codes that require prior authorization</li><li>“PA requirement status (Yes/Conditional)” shows whether a service requires prior authorization.
+                                        <ul class="fa-ul"><li><span class="fa-li fas fa-info-circle text-danger"></span>If "Yes" or "Conditional" appear in the search results, then the service requires prior authorization. However, that does not mean it is a covered benefit. Prior authorization is based on medical necessity and search results do not guarantee coverage or eligibility. To find out if a service is a covered benefit, you must call your provider or HPSM. If the code you look up appears in the search results, you must ask your provider to complete and submit a <a href="/docs/default-source/provider-forms/prior_authorization_request_form.pdf?sfvrsn=cb754ab6_25" class="download" target="_blank" sfref="[documents%7COpenAccessDataProvider%7C093e1cde-d48d-4f18-ab47-ac5cddd8c090]ad1b0635-f66e-4c91-b8dd-907371ca7e12">Prior Authorizations Request Form</a>. Wait for authorization approval from HPSM before getting the service.</li></ul></li><li>“Date Updated” shows the last time the American Medical Association (AMA) changed this CPT code. Code lists are updated quarterly.</li></ul></li></ol><p><a href="#search-tool-start" class="btn btn-primary" data-sf-ec-immutable="">Use the search tool</a></p></div></div></div><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-parent="#accordion-cat-1" data-toggle="collapse" href="#faq-cat-1-sub-2" data-sf-ec-immutable="" class="collapsed"><h4 class="panel-title">Check HPSM's Prior Authorization Required List
+                            <span class="pull-right"><span class="glyphicon glyphicon-plus"></span></span>
+ </h4></a>
+ </div><div class="panel-collapse collapse" id="faq-cat-1-sub-2"><div class="panel-body"><p>Only CPT codes that require prior authorization are listed in this PDF. Codes that are not on this list do not require prior authorization. Note that a treatment can have multiple procedure codes. If you do not know the procedure code(s) or name(s) for the treatment you want, ask your provider.</p><p>To use the list offline, download and save the PDF to your computer or device.
+                        </p><p><a href="#current-list" class="btn btn-primary" data-sf-ec-immutable="">Download the Prior Authorization Required List</a></p></div></div></div><div class="panel panel-default panel-faq"><div class="panel-heading"><a data-parent="#accordion-cat-1" data-toggle="collapse" href="#faq-cat-1-sub-3" data-sf-ec-immutable=""><h4 class="panel-title">Ask your PCP
+                            <span class="pull-right"><span class="glyphicon glyphicon-plus"></span></span>
+ </h4></a>
+ </div><div class="panel-collapse collapse in" id="faq-cat-1-sub-3" style=""><div class="panel-body"><p>To get your PCP’s phone number, <a href="/member-portal-login" target="_blank" sfref="[f669d9a7-009d-4d83-ddaa-000000000002%7Clng%3Aen]F42C6C7A-3050-423D-9EE3-E10CFE5031D8">log in to the Member Portal</a>.&nbsp;Don't have a PCP or don't know who your PCP is? <a href="/member/choose-a-provider/find-a-provider" target="_blank" sfref="[f669d9a7-009d-4d83-ddaa-000000000002%7Clng%3Aen]D1CFCBEE-9EA4-475D-888F-8698F380E397">Choose one or find out who they are.</a></p></div></div></div></div></div></div><h2>Some services always need prior authorization</h2><p>The following services always require prior authorization, even if you get them from an HPSM network provider:</p><ul><li>Hospitalization, including long term care<br></li><li>Services outside of the HPSM service area<br></li><li>Outpatient surgery<br></li><li>Long-term therapy<br></li><li>Specialized care<br></li><li>Specialized radiology procedures (such as a CT scan or an MRI)<br></li></ul><div class="callout callout-info"><p>Learn about <a href="/member/prior-authorization/referrals-for-authorization" target="_blank" sfref="[f669d9a7-009d-4d83-ddaa-000000000002%7Clng%3Aen]7918040C-A93E-4E3B-BF0C-4AE0CAC864E4">when you need a referral for authorization</a> and <a href="/member/prior-authorization/decision-timeframes" target="_blank" sfref="[f669d9a7-009d-4d83-ddaa-000000000002%7Clng%3Aen]A5697BBD-35E4-4775-B4EC-39EBB5CCADAD">how long it takes to get authorization</a>.</p></div><div id="search-tool-start"></div></div>
+
+
+
+
+<div class="">
+<h2>Prior Authorization Code Search Tool</h2></div>
+
+
+
+
+<div class="py-2 px-3 card card-frame">     <div class="card-body">       <hpsm-code-lookup section-title="" form-title="" query-placeholder="Enter a keyword, description, or 5-digit service code">         <template shadowrootmode="open">           <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">           <style>         #hpsm-app {           margin: 0 auto;           max-width: 600px;           padding: 1em;         }                  form {           position: relative;         }          .card-subtitle {           color: #6c757d;         }                  .typeahead {           position: absolute;           background-color: white;           border: 1px solid #ccc;           width: 100%;           height: auto;           max-height: 250px;           overflow: scroll;           z-index: 99;         }                  .typeahead li:first-child {           border-top: none !important;         }                  .typeahead li a {           color: black;           text-decoration: none;           display: block;           padding: 0.4em;           white-space: nowrap;           overflow: hidden;           text-overflow: ellipsis;         }                  .typeahead li a:hover {           background-color: #f0f0f0;         }                  [v-cloak] {           display: none;         }       </style>           <div id="hpsm-app">             <main part="hpsm-app-container">               <section class="py-3">                 <form>                   <input type="search" placeholder="Enter a keyword, description, or 5-digit service code" autocomplete="off" tabindex="0" part="search-input" class="form-control">                   <!---->                 </form>               </section>               <section></section>             </main>           </div>           <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script><script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-storage.js"></script><script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js"></script></template>       </hpsm-code-lookup>     </div>   </div>
+
+
+
+<div class="">
+<div id="current-list"><h2 class="mt-4" id="a2">Prior Authorization Code Lists</h2></div><div class="py-2"><div class="bg-light rounded py-2 px-3"><div class="row justify-content-lg-between align-items-lg-center text-center text-lg-left"><div class="col-md-5 col-sm-12"><p class="my-1 lead">Medical PAR list</p></div><div class="col-md-7 col-sm-12"><div class="btn-group"><a class="btn btn-sm btn-success transition-3d-hover my-1" href="https://www.hpsm.org/docs/default-source/provider-services/authorizations/2025-q2-par-list73971357-067d-4f77-b8c6-885e735c2bd1.pdf?sfvrsn=8cf78653_5">View</a> <a class="btn btn-sm btn-secondary transition-3d-hover my-1" href="https://www.hpsm.org/docs/default-source/provider-services/authorizations/2025-q2-par-list.xlsx?sfvrsn=b952ab6b_7">Download</a> <a class="btn btn-sm btn-white transition-3d-hover my-1" href="https://www.hpsm.org/docs/default-source/provider-notices/20250429---changes-to-prior-authorization-required-list-effective-6-1-2025.pdf?sfvrsn=96f9d884_5">Notification of changes</a> </div></div></div></div></div><h2 id="aguidelines">Clinical Guidelines</h2><p>MCG care guidelines are used to help review medical necessity for health service requests. These guidelines are the protected intellectual property of MCG. HPSM is not able to distribute them without the permission of MCG. MCG has provided an external tool that allows providers, HPSM members and prospective members to view relevant MCG care guidelines, however they cannot be printed.<br></p><h3>Follow the steps below for access to MCG care guidelines.</h3><ol><li>Visit the <a class="external" rel="nofollow" target="_blank" href="https://hpsm.access.mcg.com/index">MCG care guidelines web page</a>, read the declaimer and accept the terms and conditions.</li><li>Complete the User Information form.<br></li><li>Complete the verification process to continue.<br></li><li>Select the arrow icon to expand the list of guidelines in the content group.<br></li><li>Select the guideline you wish to view.&nbsp;</li></ol><h2 id="aresponses">Response Times</h2><p>We are committed to reviewing prior authorization requests as quickly as possible. The information below shows how we processed prior authorization requests last year and provides transparency about our performance in supporting our members' access to care.</p><h3>Standard Prior Authorization Requests</h3><p>Responses to standard (non-urgent) prior authorization are due to providers within seven (7) calendar days. In 2025 we received a total of 8677 standard prior authorization requests for our covered patients. 96.1% of those requests were approved. The following are the results broken down for CareAdvantage and HPSM Medi-Cal.</p><h4>CareAdvantage</h4><div class="row"><div class="col-md-4"><img src="https://www.hpsm.org/images/default-source/charts/standard.png?sfvrsn=a2f5ff9_3" style="max-width: 100%; height: auto" title="Standard" alt="Standard Authorizations" class="mx-sm-auto mr-md-2 max-h-3rem"></div><div class="col-md-8"><ul><li>Total requests received: 8536</li><li>Percentage approved: 96.1%</li><li>Mean (average) time to make decisions: <span class="text-info lead">2.9 days</span></li><li>Median (middle) time to make decision: <span class="text-info lead">2 days</span></li></ul></div></div><h4>HPSM Medi-Cal</h4><div class="row"><div class="col-md-4"><img src="https://www.hpsm.org/images/default-source/charts/mc-standard-chart.png?Status=Master&amp;sfvrsn=f83b9569_1" style="max-width: 100%; height: auto" title="Standard" alt="Standard Authorizations" class="mx-sm-auto mr-md-2 max-h-3rem"></div><div class="col-md-8"><ul><li>Total requests received: 31,623</li><li>Percentage approved: 97.7%</li><li>Mean (average) time to make decisions: <span class="text-info lead">1.9 days</span></li><li>Median (middle) time to make decision: <span class="text-info lead">1 day</span></li></ul></div></div><h3 class="mt-4">Expedited Prior Authorization Requests</h3><p>Responses to expedited (urgent) prior authorization are due to providers within three (3) days. In 2025 we received a total of 589 expedited prior authorization requests for our covered patients. 93.7% of those requests were approved. The following are the results broken down for CareAdvantage and HPSM Medi-Cal.</p><h4>CareAdvantage</h4><div class="row"><div class="col-md-4"><img src="https://www.hpsm.org/images/default-source/charts/expedited.png?sfvrsn=996d4a7c_3" style="max-width: 100%; height: auto" title="Expedited" alt="Expedited Authorizations" class="mx-sm-auto mr-md-2 max-h-3rem"></div><div class="col-md-8"><ul><li>Total requests received: 589</li><li>Percentage approved: 93.9%</li><li>Mean (average) time to make decisions: <span class="text-info lead">1.4 days</span></li><li>Median (middle) time to make decision: <span class="text-info lead">1 day</span></li></ul></div></div><h4>HPSM Medi-Cal</h4><div class="row"><div class="col-md-4"><img src="https://www.hpsm.org/images/default-source/charts/mc-expedited-chart.png?Status=Master&amp;sfvrsn=48e03b11_3" style="max-width: 100%; height: auto" title="Expedited" alt="Expedited Authorizations" class="mx-sm-auto mr-md-2 max-h-3rem"></div><div class="col-md-8"><ul><li>Total requests received: 1752</li><li>Percentage approved: 96.5%</li><li>Mean (average) time to make decisions: <span class="text-info lead">1.3 days</span></li><li>Median (middle) time to make decision: <span class="text-info lead">1 day</span></li></ul></div></div><h2>Have questions about prior authorization?</h2></div>
+
+
+
+
+<div class="">
+<div class="ml-2" id="call-ca-mc"><h4 class="mt-4">CareAdvantage members</h4><p class="mt-3">Call <span class="phone">1-866-880-0606</span> or&nbsp;<span class="phone">650-616-2174</span>
+ <span class="nobreak">Monday–Sunday</span> <span class="nobreak">8:00 a.m. to 8:00 p.m.</span>
+ </p><p>TTY:&nbsp;<span class="phone">1-800-735-2929</span> or&nbsp;dial&nbsp;<span class="phone">7-1-1</span></p><p class="mt-3">Email: <a href="mailto:CareAdvantageSupport@hpsm.org">CareAdvantageSupport@hpsm.org</a></p><h4 class="mt-4">Medi-Cal and  ACE Program participants</h4><p class="mt-3">Call <span class="phone">1-800-750-4776</span> or <span class="phone">650-616-2133</span>
+ <span class="nobreak">Monday–Friday</span> <span class="nobreak">8:00 a.m. to 6:00 p.m.</span>
+ </p><p>TTY:&nbsp;<span class="phone">1-800-735-2929</span> or&nbsp;dial&nbsp;<span class="phone">7-1-1</span></p><p>Email: <a href="mailto:MemberServicesSupport@hpsm.org">MemberServicesSupport@hpsm.org</a></p></div></div>
+
+
+
+
+
+
+<div class="">
+</div>
+</div>
+                <div class="container-fluid-margin">
+
+
+
+        <style media="all">hpsm-code-lookup::part(card-body) {
+      background-color: #f8f9fa;
+      color: #000000;
+    }
+    hpsm-code-lookup::part(code) {
+      font-size: 1.4rem;
+      color: #298338;
+  font-weight:bold;
+    }
+    hpsm-code-lookup::part(code-status) {
+      font-size: 1.4rem;
+      color: #298338;
+  font-weight:bold;
+    }
+    hpsm-code-lookup::part(card-subtitle) {
+      color: #005878;
+    }</style>
+
+
+
+
+<script src="/assets/_js/hpsm-code-lookup-member.js"></script></div>
+            </div>
+        </div>
+    </div>
+    <div></div>
+    <div class="pre-footer reveal-fade-in">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="row pb-3">
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <img style="width:150px;" role="presentation" src="/assets/_img/hpsm-logo.png" alt="HPSM"/>
+                <p class="notranslate"><span class="block">801 Gateway Blvd., Suite 100</span><span class="block">South San Francisco, CA 94080</span></p>
+                <p>
+                    Phone:&nbsp;<span style="color:#2e9947;">650-616-0050</span>
+                    <br/>Fax:&nbsp;<span style="color:#2e9947;">650-616-0060</span>
+                    <br/>TTY:&nbsp;<span style="color:#2e9947;">1-800-735-2929</span>
+                    <br/>or&nbsp;dial&nbsp;<span style="color:#2e9947;">7-1-1</span>
+                </p>
+                <p class="mt-3">
+                    <a style="margin-left:0.5rem;margin-right:1.0rem;" rel="noreferrer" target="_blank" href="https://www.facebook.com/healthplanofsanmateo">
+                        <img style="display: inline;" width="24" height="24" src="https://www.hpsm.org/images/default-source/logos/facebook.svg?Status=Temp&sfvrsn=ac66c4ba_2" role="presentation" alt="facebook"/>
+                    </a>
+                    <a style="margin-left:1.0rem;" target="_blank" rel="noreferrer" href="https://www.instagram.com/healthplanofsanmateo/">
+                        <img style="display: inline;" width="24" height="24" src="https://www.hpsm.org/images/default-source/logos/instagram.svg?Status=Temp&sfvrsn=d4ddac80_2" role="presentation" alt="instagram"/>
+                    </a>
+                </p>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <a id="MemberFooterLink" class="text-lg text-capitalize" title="Members" href="/member">Members</a>
+                <a id="ProviderFooterLink" class="text-lg notranslate" title="Providers" href="/provider">Providers</a>
+                <a id="HealthTipsFooterLink" class="text-lg" title="Health Tips" href="/health-tips">Health Tips</a>
+                <a id="CareerFooterLink" class="text-lg" title="Careers" href="/job-seeker">Careers</a>
+                <a id="AboutUsFooterLink" class="text-lg" title="About HPSM" href="/about-us">About HPSM</a>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <ul style="line-height:1.5rem;">
+                    <li class="nav-item"><a id="ContactFooterLink" href="/contact-us">Contact Us</a></li>
+                    <li class="nav-item"><a id="LanguageFooterLink" href="https://www.hpsm.org/docs/default-source/member-notices/language-assistance-tagline.pdf">Language Assistance</a></li>
+                    <li class="nav-item"><a id="PrivacyFooterLink" href="/privacy-policy">Privacy Policy</a></li>
+                    <li class="nav-item"><a id="NDNFooterLink" href="/non-discrimination-notice">Non-Discrimination Notice</a></li>
+                    <li class="nav-item"><a id="AccessibilityFooterLink" href="/help/accessibility">Accessibility Statement</a></li>
+                    <li class="nav-item"><a id="ComplianceFooterLink" href="/about-us/governance/compliance">Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <div id="tagline">
+                    <p>Helping San Mateo County’s vulnerable and underinsured residents live the healthiest lives possible.</p>
+                </div>
+                <br/><br/>
+                <small class="notranslate">&#x24B8; 2025 Health Plan of San Mateo</small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="/sfrenderer/scripts/hpsm.js?v=PEGtkUu-D0c8y2xSA67X5LlK_hFj7CnRt3U-mHVHr50"></script>
+
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,es,zh-TW,tl',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+
+
+
+
+<script id="-1000563934" src="/sfrenderer/Scripts/SearchWidgets/search-box.min.js?assembly_name=Progress.Sitefinity.AspNetCore.Widgets&amp;version=-1104876236" type="text/javascript"></script></body>
+</html>

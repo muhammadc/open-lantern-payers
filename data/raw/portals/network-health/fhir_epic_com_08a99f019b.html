@@ -1,0 +1,3915 @@
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=10" />
+	<meta name="google" content="notranslate">
+	<title>Home - Epic on FHIR</title>
+	<link rel="SHORTCUT ICON" href="/Content/Images/favicon.ico" />
+	<link href="/Content/css?v=pxWObm5z_l_8yrX0dpJ307WjQ0b60HukO3lIzgFHYhI1" rel="stylesheet"/>
+
+	<script src="/bundles/head?v=6BKR4J-o-fiwEZxr09YE7R5aGuVvKR6mH02jSNZBNiE1"></script>
+
+	<script type="text/javascript" src="https://userweb.epic.com/Scripts/UserWeb.QuickSignin.js"></script>
+	<link rel="stylesheet" type="text/css" href="https://userweb.epic.com/Styles/UserWeb.QuickSignIn.css">
+</head>
+<body>
+	<script>
+		function QuickSignInShow(completeUrl, onSuccess, onAbort, onFailure, noWindow) {
+			UserWeb.QuickSignIn.Show(completeUrl, onSuccess, onAbort, onFailure, noWindow);
+		}
+	</script>
+
+	
+
+
+<nav class="navbar navbar-expand-lg">
+	
+<div id="IEStopSupportWarning" role="alert" class="ie-warning-notification-bar" style="display: none;">
+	<span class="icon-general" style="width: 16px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+    <path fill="#fff" d="M24.99,147.2c-5.82,.23-10.77-4.19-11.2-10,.29-2.9,1.44-5.65,3.3-7.9L68.39,22.5c1.2-5.53,5.95-9.58,11.6-9.9,5.44,.24,10.08,4.02,11.4,9.3l51.5,106.2h0c2.1,1.82,3.21,4.53,3,7.3-.25,6.13-5.17,11.05-11.3,11.3l-109.6,.5Z"/>
+    <path fill="currentColor" d="M79.99,16.4c3.79,.18,6.99,2.89,7.8,6.6v1.2l51,105,.5,1.1,.9,.9c1.32,1.18,1.99,2.93,1.8,4.7-.15,4.08-3.42,7.35-7.5,7.5H24.99c-3.85,.23-7.18-2.66-7.5-6.5,.27-2.19,1.13-4.27,2.5-6h0v-.5L71.79,24.2v-1.2c.85-3.85,4.26-6.6,8.2-6.6m0-7.5c-7.12,.19-13.25,5.09-15,12L13.99,126.9c-2.33,2.84-3.73,6.33-4,10,.27,8,6.98,14.27,14.98,14h110.02c8.2-.21,14.79-6.8,15-15,.2-3.76-1.26-7.42-4-10L94.99,20.9c-1.75-6.91-7.88-11.81-15-12Z"/>
+    <path fill="currentColor" d="M79.99,40.9c-10,0-10,8-10,19v10l10,31,10-31v-10c0-11,0-19-10-19Zm0,70c-5.52,0-10,4.48-10,10s4.48,10,10,10,10-4.48,10-10-4.48-10-10-10Z"/>
+</svg>
+</span><span>Internet Explorer is no longer supported. To avoid issues, switch to Chrome, Edge, or Firefox.</span>
+</div>
+
+<script type="text/javascript">
+	Epic.USCDI.PageLoad.AddToPageLoad(function () {
+		Epic.USCDI.Util.ShowIESupportWarningIfNeeded();
+	});
+</script>
+	<div class="container-fluid">
+		<a href="https://open.epic.com/" title="Go back to open.epic" class="header-logo-link navbar-brand">
+			<img src="/Content/images/Logo.png" class="header-logo" />
+		</a>
+		<div class="nav-spacer-xs"></div>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#headerContainer" aria-controls="headerContainer" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div id="headerContainer" class="collapse navbar-collapse">
+				<ul class="navbar-nav navbar-padding">
+					<li class="nav-item"><a href='/' title="Return to welcome page" class="nav-link active">FHIR</a></li>
+
+					<li class="nav-item"><a class="nav-link mobile-link-box-btn" href="/Specifications" id="Specifications">API Specifications</a></li>
+
+					<li class="nav-item">
+						<a id="SignUpToBuildApps" class="nav-link mobile-link-box-btndev" style="cursor: pointer;" onclick="window.open(Epic.USCDI.Util.GetFullUrl('Developer/Apps'), '_self');" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">
+							Build Apps
+						</a>
+					</li>
+
+					
+
+
+	<script>
+		ShowDocument: function Epic$USCDI$Dev$ShowDocument(documentId, section, pageLoad) {
+			documentId = documentId.toLowerCase();
+
+			var urlQueryString = "docId=" + documentId + (section ? "&section=" + section : "");
+			window.open(Epic.USCDI.Util.GetFullUrl("/Documentation?" + urlQueryString), "_self");
+		}
+	</script>
+<li class="nav-item dropdown">
+		<a class="nav-link dropdown-toggle" href="#" id="DocumentationDropdown" role="button" data-bs-toggle="dropdown" data-bs-target="DocumentationDropdown" aria-haspopup="true" aria-expanded="false">Documentation&nbsp;<span class="icon-general icon-nav" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor">
+	<path d="M136 59L122 45L80 87L38 45L24 59L80 115L136 59Z" />
+</svg></span></a>
+		<ul id="DocumentationDropdown" class="dropdown-menu" aria-labelledby="DocumentationDropdown" style="width: 100%;">
+				<li id="mnumcp" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("mcp")' role="menuitem">open.epic MCP</li>
+				<li id="mnuagent-factory-connectors" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("agent-factory-connectors")' role="menuitem">Agent Factory Connectors</li>
+				<li id="mnuchangelog" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("changelog")' role="menuitem">API Change Log</li>
+				<li id="mnuappfhirversion" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("appfhirversion")' role="menuitem">App Default FHIR Version</li>
+				<li id="mnuepiconfhirrequestprocess" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("epiconfhirrequestprocess")' role="menuitem">App Creation &amp; Request Process Overview</li>
+				<li id="mnudeveloperguidelines" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("developerguidelines")' role="menuitem">App Developer Guidelines</li>
+				<li id="mnueofcollaborate" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("eofcollaborate")' role="menuitem">Collaborate with Epic Community Members</li>
+				<li id="mnucds-hooks" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("cds-hooks")' role="menuitem">CDS Hooks Tutorial</li>
+				<li id="mnufhircast-developer-tutorial" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("fhircast-developer-tutorial")' role="menuitem">FHIRcast Tutorial</li>
+				<li id="mnudesigning_an_efficient_application" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("designing_an_efficient_application")' role="menuitem">Designing an Efficient Application</li>
+				<li id="mnuincreasingoauthsuccess" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("increasingoauthsuccess")' role="menuitem">Design Strategies to Increase Patient Data Sharing</li>
+				<li id="mnutestingguide" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("testingguide")' role="menuitem">Developer Testing Guide</li>
+				<li id="mnuepicidtypes" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("epicidtypes")' role="menuitem">ID Types for FHIR APIs</li>
+				<li id="mnufhir_bulk_data" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("fhir_bulk_data")' role="menuitem">FHIR Bulk Data Access Tutorial</li>
+				<li id="mnuimplementing" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("implementing")' role="menuitem">Implementing Apps at Epic Customers</li>
+				<li id="mnuinterfaces" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("interfaces")' role="menuitem">Interfaces (HL7v2)</li>
+				<li id="mnupatientfacingfhirapps" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("patientfacingfhirapps")' role="menuitem">Patient-Facing Apps Using FHIR</li>
+				<li id="mnuchlistingrequest" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("chlistingrequest")' role="menuitem">Requesting a Listing on Showroom</li>
+				<li id="mnusharing_web_resources" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("sharing_web_resources")' role="menuitem">Sharing Your App&#39;s Web Resources</li>
+				<li id="mnuepic_as_client_oauth" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("epic_as_client_oauth")' role="menuitem">Epic as a Backend OAuth 2.0 Client</li>
+				<li id="mnufhir" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("fhir")' role="menuitem">FHIR Tutorial</li>
+				<li id="mnuoauth2" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("oauth2")' role="menuitem">OAuth 2.0 Specification</li>
+				<li id="mnuoauth2tutorial" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("oauth2tutorial")' role="menuitem">OAuth 2.0 Tutorial</li>
+				<li id="mnueof_patientsearching" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("eof_patientsearching")' role="menuitem">Patient Searching and Matching</li>
+				<li id="mnusearchparameters" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("searchparameters")' role="menuitem">Search Parameters</li>
+				<li id="mnusgn" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("sgn")' role="menuitem">Sex, Gender, &amp; Names</li>
+				<li id="mnutestpatients" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("testpatients")' role="menuitem">Sandbox Test Data</li>
+				<li id="mnutroubleshooting_eof" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("troubleshooting_eof")' role="menuitem">Troubleshooting</li>
+				<li id="mnuusercontext" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("usercontext")' role="menuitem">User Context</li>
+		</ul>
+</li>
+
+
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" id="JumpToDropdown" role="button" data-bs-toggle="dropdown" data-bs-target="JumpToDropdown" aria-haspopup="true" aria-expanded="false">Jump To&nbsp;<span class="icon-general icon-nav" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor">
+	<path d="M136 59L122 45L80 87L38 45L24 59L80 115L136 59Z" />
+</svg></span></a>
+
+						<ul id="JumpToDropdown" class="dropdown-menu" aria-labelledby="JumpToDropdown" style="width: 100%;">
+								<li tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="window.open('https://showroom.epic.com/');" role="menuitem">Showroom</li>
+							<li tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="window.open('https://open.epic.com/');" role="menuitem">open.epic</li>
+							<li tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="window.open('https://open.epic.com/Conference');" role="menuitem">Open@Epic Conference</li>
+						</ul>
+					</li>
+				</ul>
+				<div class="nav-spacer-lg"></div>
+				<ul class="navbar-nav navbar-padding" style="align-self: start;">
+					<li>
+						<button id="divLearnMoreAndSignup" type="button" class="link-box-btn link-box-btn-dev cursorHand invert-link-box-btn-dev" onclick="window.open(Epic.USCDI.Util.GetFullUrl('Developer/Index'), '_self');" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">
+							Sign Up
+						</button>
+					</li>
+					<li class="loginListItem" data-bind="css: {menuselected: 'Home' == 'Login'}">
+						<a class="link-box-btn link-box-btn-dev cursorHand" title="Login" id="userLoginMenu" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event, true);" onclick="return Epic.USCDI.PageLoad.ShowLoginContextMenu(false);">Login&nbsp;<span class="icon-general icon-nav" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor">
+	<path d="M136 59L122 45L80 87L38 45L24 59L80 115L136 59Z" />
+</svg></span></a>
+						<div class="position-relative">
+	<div class="loginContextMenu" style="z-index:2;">
+		<div id="LoginContextMenuChoose">
+			<span class="log-in-header" id="LogInHeader">Log in with</span>
+			<div id="loginContextUserWebLogin" class="link-btn" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="return Epic.USCDI.Login.CustomerLoginClicked('');" aria-label="Log in with your Epic UserWeb account" tabindex="0">
+				<span style="display: none;">Epic UserWeb</span><img src="/Content/images/UserWeb.png" alt="Epic UserWeb" aria-label="Log in with your Epic UserWeb account" />
+			</div>
+			<div style="height: 1em; text-align: center; margin: 0.5em 0 1em; border: none 1px rgb(120, 120, 120); border-bottom-style: solid;">
+				<span style="padding: 0px 0.5em; background-color: white;">or</span>
+			</div>
+			<button id="LoginContextUSCDILogin" class="remove-button-style link-btn" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="return Epic.USCDI.Login.VendorLoginClicked('');" aria-label="Log in with your Epic on FHIR account" tabindex="0">
+				<span class="epic-on-fhir-login-text">Epic on FHIR</span>
+			</button>
+		</div>
+	</div>
+</div>
+					</li>
+				</ul>
+		</div>
+<form action="/Error/LogJSEvent" id="errorForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="_WBUwGsw-qW5lzwFIANC-hNzTkCjdVakDKxxJFiVWvh7WyxFbvd9ZRvHBKsjpiuMeNrq4N7SYU5klG5JVHrxsPzWpUZ65Le2OGs4COVHFSA1" /></form>	</div>
+</nav>
+<div class="loginOverlay" onclick="return Epic.USCDI.PageLoad.HideLoginContextMenu();"></div>
+
+
+<script>
+	Epic.USCDI.PageLoad.AddToPageLoad(function () {
+		$(".hover-dropdown").hover(function () {
+			$(this).children(".dropdown-toggle").dropdown("toggle");
+		});
+	});
+</script>
+	<div id="IESupportedWarningBodyPadding" style="padding-top: 3em; display: none;"></div>
+	<div class="body-background">
+		<div>
+			<div id="bodyContainer" class="container body-content" style="min-height: 100%;">
+				<div class="row row-body-content">
+					
+
+
+
+<div>
+	<div class="info-section">
+		<div class="col-body-content" style="padding-bottom:0; padding-left: 35px; padding-right: 35px;">
+			<div class="row">
+
+					<div class="col-12">
+							<div id="FhirHomeMessage" class="warning-banner">
+		<span class="notice-item">
+				<span aria-label="Information icon" class="icon-general icon-info" style="width: 24px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M85.5 109c-.7-15.5 8.3-47.8 8.3-47.8H70.3s-5.6 28-6.8 35-2.5 18.1-1.5 21c3.5 10.1 4.5 14 18.9 14s19.8-18.6 19.8-18.6-14.5 10.7-15.2-3.6zm-14-59.3l26 .3 4-19.7-26-.3z"/><path d="M80 10c-38.7 0-70 31.3-70 70s31.3 70 70 70 70-31.3 70-70-31.3-70-70-70zm0 130c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z"/></svg></span>
+		</span>
+		<span class="main-text"><p>The FHIR Developer Sandbox has been upgraded to the November 2026 version and is now available for testing. The minimum required Hyperdrive version has also been increased. If you have trouble connecting, ensure you have installed the latest version of Hyperdrive <a href="https://open.epic.com/Hyperdrive/HyperdriveDownload">available here</a>.</p>
+
+<div style="margin-bottom: 10px"><b>New:</b> Connect your MCP-compatible AI clients to open.epic content. See setup instructions <a href="https://fhir.epic.com/Documentation?docId=mcp" target="_blank">here</a>.</div><div>Check out the recap of announcements and session slides from Open@Epic 2026 on the <a href="https://open.epic.com/Conference">conference website</a>.</div></span>
+	</div>
+
+					</div>
+
+				<h1 class="col-12"><img src="/Content/images/EpicOnFhir.png" alt="Epic on FHIR" title="Epic on FHIR" style="width:200px;vertical-align:bottom;position:relative;top:-4px;" /></h1>
+
+				<div class="col-lg-9">
+					<p>When everyone's on the same page, technology can make cool things happen. Epic is a strong supporter of the HL7® FHIR® standard as the future of REST-based interoperability. In addition to participating in the standards development process with HL7, Epic is also a member of the Argonaut Project and the Da Vinci Project, each aimed at accelerating the adoption of FHIR.</p>
+
+					<p>Epic's work with FHIR means that any health system, hospital, or clinic that uses Epic's comprehensive health record system can connect to any app that also supports FHIR to exchange health information, including but not limited to the <a href="https://isp.healthit.gov/united-states-core-data-interoperability-uscdi" target="_blank" style="text-decoration:underline; color:#255483;">U.S. Core Data for Interoperability</a> – or USCDI - data classes and elements.</p>
+				</div>
+				<div class="col-lg-3">
+
+					<div class="aside">
+						<img src="/Content/images/InteroperabilityGuide.svg" alt="Interoperability Guide" />
+						<label>Want to interoperate but not sure where to start?</label>
+						<a href="https://open.epic.com/Home/InteroperabilityGuide">Check out our guide.</a>
+					</div>
+				</div>
+
+					<div class="col-12">
+						<div class="col-body-content " style="padding: 0;min-height:240px;">
+							
+<div>
+		<h2>Sign Up to Access</h2>
+
+	<div class="header-subtext">
+		<p>Epic on FHIR is a free resource for developers who create apps for use by patients and healthcare organizations.</p>
+	</div>
+
+	<div class="row" style="margin-top: 0; padding-left: 15px; padding-right: 15px;">
+		<div class="info-section-tile col-lg-4">
+			<img src="/content/images/Sandbox_Logo.png" alt="Sandbox logo" class="fullscreen-featured small" />
+			<div>
+				<h3>Testing Sandbox</h3>
+				<p>Test APIs against example data</p>
+			</div>
+		</div>
+
+		<div class="info-section-tile col-lg-4">
+			<img src="/content/images/Registration_Logo.png" alt="Registration logo" class="fullscreen-featured small" />
+			<div>
+				<h3>Client Registration</h3>
+				<p>Software registration and client identifier management</p>
+			</div>
+		</div>
+
+		<div class="info-section-tile col-lg-4">
+			<img src="/content/images/Documentation_Logo.png" alt="Documentation logo" class="fullscreen-featured small" />
+			<div>
+				<h3>Documentation</h3>
+				<p>Additional developer support documentation</p>
+			</div>
+		</div>
+	</div>
+</div>
+						</div>
+					</div>
+			</div>
+			<div class="row">
+				<div class="col-12">
+					<h2>Summary of Resources</h2>
+				</div>
+				<div class="col-12" id="ResourceSummaryContent">
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Account (Premium Billing)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10505">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10508">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>AdverseEvent</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=981">Read</a>, <a href="https://fhir.epic.com/Specifications?api=982">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>AllergyIntolerance</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=464">Read</a>, <a href="https://fhir.epic.com/Specifications?api=465">Search</a>, <a href="https://fhir.epic.com/Specifications?api=463">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1">Read</a>, <a href="https://fhir.epic.com/Specifications?api=2">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>AllergyIntolerance (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11363">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11365">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>AllergyIntolerance (Patient Chart)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=946">Read</a>, <a href="https://fhir.epic.com/Specifications?api=947">Search</a>, <a href="https://fhir.epic.com/Specifications?api=945">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Appointment</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=466">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10189">Search</a>, <a href="https://fhir.epic.com/Specifications?api=839">$book</a>, <a href="https://fhir.epic.com/Specifications?api=840">$find</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Appointment (Appointments)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10468">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10469">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Appointment (Prior Auth)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11269">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11270">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Appointment (Scheduled Surgeries)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10471">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10478">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Advance Directive)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=40293">Read</a>, <a href="https://fhir.epic.com/Specifications?api=40291">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Clinical Notes)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1044">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10533">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=841">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Clinical References)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10308">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10551">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Correspondences)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10231">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10556">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10233">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Document Information)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10013">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10559">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (External CDAs)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10183">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10558">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Generated CDAs)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10501">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10557">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=3">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Handoff)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10138">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10550">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (HIS)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10137">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10552">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (IRF-PAI)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10285">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10553">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Labs)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10139">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10554">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Minimum Data Set)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10290">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10560">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (OASIS)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10136">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10561">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Outside Record Clinical Notes)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10996">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10997">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Patient-Entered Questionnaires)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10438">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10563">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10437">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Prior Auth Supporting Info)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11398">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Provider Photo)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=983">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10555">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10570">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Radiology Results)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10230">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10562">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10232">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Binary (Study)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11002">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10992">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>BodyStructure (Organ)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10280">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10281">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>BodyStructure (Radiotherapy Volume)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11041">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11042">Search</a>, <a href="https://fhir.epic.com/Specifications?api=11040">Create</a>, <a href="https://fhir.epic.com/Specifications?api=11043">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>BodyStructure (Tooth)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10068">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10069">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>BulkData</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10170">StatusRequest</a>, <a href="https://fhir.epic.com/Specifications?api=10169">Kickoff</a>, <a href="https://fhir.epic.com/Specifications?api=10171">FileRequest</a>, <a href="https://fhir.epic.com/Specifications?api=10172">Delete</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Care Path)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10305">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10309">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Dental CarePlan)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10016">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10017">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Encounter)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1066">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1067">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Encounter-Level, Longitudinal)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=4">Read</a>, <a href="https://fhir.epic.com/Specifications?api=5">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Inpatient CarePlan)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10043">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10044">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Inpatient Pathway)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10101">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10102">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Longitudinal Care Plan)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1064">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1065">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Longitudinal)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10572">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10573">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Oncology)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10073">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10074">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Outpatient CarePlan)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10045">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10046">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11458">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11457">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Patient Education)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10321">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10322">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CarePlan (Questionnaires Due)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10022">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10028">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CareTeam (Episode Care Team)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10154">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10155">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CareTeam (Longitudinal Care Team)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1068">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1069">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>CareTeam (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11367">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11369">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Claim (Prior Auth)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11036">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Communication (Community Resource Communication)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10088">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10089">Search</a>, <a href="https://fhir.epic.com/Specifications?api=10090">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Communication (Customer Relationship Management)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10408">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10537">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Communication (Non-Patient Customer Relationship Management)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10535">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10536">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Communication (Patient Education)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10319">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10320">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1059">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										CDS Hooks - STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Care Plan Problem)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10047">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10048">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Dental Finding)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10066">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10067">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Encounter Diagnosis)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=950">Read</a>, <a href="https://fhir.epic.com/Specifications?api=952">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1058">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										CDS Hooks - R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Encounter Diagnosis, Problems)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=468">Read</a>, <a href="https://fhir.epic.com/Specifications?api=469">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Genomics)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1074">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1075">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Health Concerns)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=984">Read</a>, <a href="https://fhir.epic.com/Specifications?api=985">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Infection)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10140">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10141">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Medical History)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10302">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10314">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Outside Record Encounter Diagnosis)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11387">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11389">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Outside Record Health Concern)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11371">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11376">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Outside Record Problems)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11374">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11377">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Problems)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=951">Read</a>, <a href="https://fhir.epic.com/Specifications?api=953">Search</a>, <a href="https://fhir.epic.com/Specifications?api=949">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=467">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=6">Read</a>, <a href="https://fhir.epic.com/Specifications?api=7">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1057">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										CDS Hooks - R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Condition (Reason for Visit)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10187">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10208">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Consent (Code Status)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10258">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10259">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10255">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10256">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Consent (Document)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=986">Read</a>, <a href="https://fhir.epic.com/Specifications?api=987">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10260">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10261">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Contract (Healthcare Services Reimbursement)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10994">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10995">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Coverage (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11455">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11456">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Coverage (Patient Insurance Information)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1076">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1078">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1077">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1079">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>COVID SMART Scheduling Links</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10061">$bulk-publish</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Device</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=8">Read</a>, <a href="https://fhir.epic.com/Specifications?api=9">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Device (Auxiliary Function Notification)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11352">$auxiliary-function</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Device (External Devices)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10254">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10257">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Device (Implants and External Devices)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=892">Read</a>, <a href="https://fhir.epic.com/Specifications?api=893">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Device (Implants)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1012">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1013">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Device (Lines, Drains, Airways)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10461">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10454">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10462">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10460">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Device (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11459">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11460">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DeviceRequest</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10237">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10243">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10236">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10240">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DeviceUseStatement (External Devices)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10265">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10266">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DeviceUseStatement (Implants and External Devices)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10245">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10246">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DeviceUseStatement (Implants)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10247">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10248">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DeviceUseStatement (Lines, Drains, Airways)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10452">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10449">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10451">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10450">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DiagnosticReport (Care Plan Goal)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10439">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10440">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10441">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10442">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DiagnosticReport (Outside Record Results)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11372">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11378">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DiagnosticReport (Results)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=988">Read</a>, <a href="https://fhir.epic.com/Specifications?api=989">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=842">Read</a>, <a href="https://fhir.epic.com/Specifications?api=843">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Advance Directive)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=40295">Read</a>, <a href="https://fhir.epic.com/Specifications?api=40299">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Clinical Notes)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1047">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1048">Search</a>, <a href="https://fhir.epic.com/Specifications?api=1046">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=844">Read</a>, <a href="https://fhir.epic.com/Specifications?api=865">Search</a>, <a href="https://fhir.epic.com/Specifications?api=845">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Clinical References)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10317">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10318">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Correspondences)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10239">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10244">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10241">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10242">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Document Information)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10049">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10310">Search</a>, <a href="https://fhir.epic.com/Specifications?api=10050">Create</a>, <a href="https://fhir.epic.com/Specifications?api=10051">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (External CDAs)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10134">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10135">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Generated CDAs)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10502">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10506">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=12">Read</a>, <a href="https://fhir.epic.com/Specifications?api=13">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Handoff)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10130">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10131">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (HIS)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10128">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10129">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (IRF-PAI)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10286">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10287">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Labs)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10132">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10133">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Minimum Data Set)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10274">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10284">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Non-Patient Document Information)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10503">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (OASIS)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10126">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10127">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Outside Record - Clinical Notes)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11009">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10999">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Patient-Entered Questionnaires)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10435">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10436">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10433">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10434">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Prior Auth Supporting Info)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11399">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference (Radiology Results)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10234">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10235">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10238">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10253">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>DocumentReference.Create (Non-Patient Document Information)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10303">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Encounter (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11006">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11000">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Encounter (Patient Chart)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=908">Read</a>, <a href="https://fhir.epic.com/Specifications?api=909">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=471">Read</a>, <a href="https://fhir.epic.com/Specifications?api=472">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Endpoint</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=910">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=866">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>EpisodeOfCare</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10156">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10157">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ExplanationOfBenefit (Claim)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1072">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1073">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ExplanationOfBenefit (Prior Auth)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11039">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11054">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>FamilyMemberHistory</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10158">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10159">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=337">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Flag (Health Concerns)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10197">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10198">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10205">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10206">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Flag (Infection)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10201">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10202">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10203">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10204">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Flag (Isolation)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10196">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10195">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Flag (Patient FYI)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10165">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10166">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10167">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10168">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Goal (Care Path)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10311">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10312">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Goal (Care Plan Goal)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10052">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10053">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10459">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10458">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Goal (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11411">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Goal (Pathway Step)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10099">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10100">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Goal (Patient)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=959">Read</a>, <a href="https://fhir.epic.com/Specifications?api=960">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=877">Read</a>, <a href="https://fhir.epic.com/Specifications?api=924">Search</a>, <a href="https://fhir.epic.com/Specifications?api=878">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=19">Read</a>, <a href="https://fhir.epic.com/Specifications?api=20">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Group (Employer Group)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10315">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10476">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Immunization</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=926">Read</a>, <a href="https://fhir.epic.com/Specifications?api=927">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=21">Read</a>, <a href="https://fhir.epic.com/Specifications?api=22">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Immunization.Read (Patient Chart) (R4)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1070">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Immunization.Search (Patient Chart) (R4)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1071">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ImmunizationRecommendation</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10249">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10250">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10251">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10252">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>List (Allergies)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10146">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10147">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>List (Family History)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10150">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10151">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>List (Hospital Problem)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10148">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10149">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>List (Immunization)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10152">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10153">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>List (Medication List)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10105">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10104">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>List (Patient List)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10520">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10519">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=879">Read</a>, <a href="https://fhir.epic.com/Specifications?api=880">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>List (Problem List)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10144">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10145">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Location</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=823">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Location (Organizational Directory)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=928">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10084">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Location (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11461">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11462">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Media (Study)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10989">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11001">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Medication</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=489">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=23">Read</a>, <a href="https://fhir.epic.com/Specifications?api=692">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Medication (Organization Med List)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=995">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10079">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Medication (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11463">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11464">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationAdministration</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10466">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10463">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10467">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10464">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationDispense (Fill Status)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10647">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10646">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationDispense (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11417">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11418">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationDispense (Verified Orders)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10212">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10217">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10213">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10214">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationRequest (Order Template Medication)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10095">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10096">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationRequest (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11419">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11420">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationRequest (Prior Auth)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11271">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11272">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationRequest (Signed Medication Order)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=490">Read</a>, <a href="https://fhir.epic.com/Specifications?api=491">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationRequest (Unsigned Medication Order)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10031">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10160">CDS Hooks - Delete</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10161">CDS Hooks - Delete</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1060">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										CDS Hooks - R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1061">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										CDS Hooks - STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationRequest / MedicationOrder</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=996">Read</a>, <a href="https://fhir.epic.com/Specifications?api=997">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=25">Read</a>, <a href="https://fhir.epic.com/Specifications?api=26">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>MedicationStatement</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=492">Read</a>, <a href="https://fhir.epic.com/Specifications?api=493">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=338">Read</a>, <a href="https://fhir.epic.com/Specifications?api=339">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>NutritionOrder</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10224">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10227">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10228">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10229">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Activities of Daily Living)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10122">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10123">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10124">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10125">Search</a>, <a href="https://fhir.epic.com/Specifications?api=10282">$lastn</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Advanced Directive)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=40287">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Assessments)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11053">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11052">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Care Experience Preference)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=40298">Read</a>, <a href="https://fhir.epic.com/Specifications?api=40301">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Core Characteristics)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=964">Read</a>, <a href="https://fhir.epic.com/Specifications?api=969">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=853">Read</a>, <a href="https://fhir.epic.com/Specifications?api=854">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (DICOM Image Characteristics)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11227">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11226">Search</a>, <a href="https://fhir.epic.com/Specifications?api=11224">Create</a>, <a href="https://fhir.epic.com/Specifications?api=11225">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Family Situation)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10455">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10456">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10444">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10457">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Flowsheets)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=49209">Read</a>, <a href="https://fhir.epic.com/Specifications?api=49208">Search</a>, <a href="https://fhir.epic.com/Specifications?api=49210">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Genomics)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10304">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10298">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Labor and Delivery)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10300">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10301">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Labs)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=998">Read</a>, <a href="https://fhir.epic.com/Specifications?api=999">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=494">Read</a>, <a href="https://fhir.epic.com/Specifications?api=495">Search</a>, <a href="https://fhir.epic.com/Specifications?api=10188">$lastn</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=27">Read</a>, <a href="https://fhir.epic.com/Specifications?api=28">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Lines, Drains, Airways)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=965">Read</a>, <a href="https://fhir.epic.com/Specifications?api=970">Search</a>, <a href="https://fhir.epic.com/Specifications?api=962">Create</a>, <a href="https://fhir.epic.com/Specifications?api=974">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=898">Read</a>, <a href="https://fhir.epic.com/Specifications?api=899">Search</a>, <a href="https://fhir.epic.com/Specifications?api=897">Create</a>, <a href="https://fhir.epic.com/Specifications?api=900">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Newborn Delivery)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10306">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10307">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Obstetrics and Gynecology)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10293">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10294">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Outside Record Activities of Daily Living)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11465">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11466">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Outside Record Occupation)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11467">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11468">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Outside Record Pregnancy Status)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11391">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11392">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Outside Record Results)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11380">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11381">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Outside Record Screening Assessment)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11386">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11388">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Outside Record SDOH Assessment)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11469">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11470">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Outside Record Sexual Orientation)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11375">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11384">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Outside Record Smoking Status)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11379">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11383">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Outside Record Vital Signs)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11421">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11422">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Periodontal)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10070">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10071">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Phenotype)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11330">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11328">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (SDOH Assessments)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11105">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11104">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (SmartData Elements)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10120">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10121">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Social History)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=967">Read</a>, <a href="https://fhir.epic.com/Specifications?api=972">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=855">Read</a>, <a href="https://fhir.epic.com/Specifications?api=856">Search</a>, <a href="https://fhir.epic.com/Specifications?api=10223">$lastn</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=447">Read</a>, <a href="https://fhir.epic.com/Specifications?api=448">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Study Finding)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10289">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10297">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation (Vital Signs)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=968">Read</a>, <a href="https://fhir.epic.com/Specifications?api=973">Search</a>, <a href="https://fhir.epic.com/Specifications?api=963">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=497">Read</a>, <a href="https://fhir.epic.com/Specifications?api=498">Search</a>, <a href="https://fhir.epic.com/Specifications?api=496">Create</a>, <a href="https://fhir.epic.com/Specifications?api=10484">$lastn</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=449">Read</a>, <a href="https://fhir.epic.com/Specifications?api=450">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Observation.Search (Advance Directive)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=40288">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Organization</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=857">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Organization (Organizational Directory)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=929">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10083">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Organization (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11439">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11441">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Patient (Demographics)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=931">Read</a>, <a href="https://fhir.epic.com/Specifications?api=932">Search</a>, <a href="https://fhir.epic.com/Specifications?api=930">Create</a>, <a href="https://fhir.epic.com/Specifications?api=10423">$match</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=825">Read</a>, <a href="https://fhir.epic.com/Specifications?api=883">Search</a>, <a href="https://fhir.epic.com/Specifications?api=824">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=29">Read</a>, <a href="https://fhir.epic.com/Specifications?api=30">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Patient (International Patient Summary)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11219">$summary</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Practitioner</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=499">Read</a>, <a href="https://fhir.epic.com/Specifications?api=858">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=31">Read</a>, <a href="https://fhir.epic.com/Specifications?api=826">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Practitioner (Organizational Directory)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=935">Read</a>, <a href="https://fhir.epic.com/Specifications?api=936">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Practitioner (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11471">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11472">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>PractitionerRole</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=859">Read</a>, <a href="https://fhir.epic.com/Specifications?api=885">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>PractitionerRole (Organizational Directory)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=937">Read</a>, <a href="https://fhir.epic.com/Specifications?api=938">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>PractitionerRole (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11373">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11385">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Procedure (Nursing Intervention)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10470">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10479">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10477">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10480">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Procedure (Orders)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=975">Read</a>, <a href="https://fhir.epic.com/Specifications?api=976">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=939">Read</a>, <a href="https://fhir.epic.com/Specifications?api=940">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=33">Read</a>, <a href="https://fhir.epic.com/Specifications?api=34">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										DSTU2
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Procedure (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11368">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11370">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Procedure (Patient-Reported Surgical History)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10029">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10030">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10398">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10399">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Procedure (Radiotherapy Summary)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11049">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11050">Search</a>, <a href="https://fhir.epic.com/Specifications?api=11048">Create</a>, <a href="https://fhir.epic.com/Specifications?api=11051">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Procedure (Restricting Intervention)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10474">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10472">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10475">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10473">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Procedure (SDOH Intervention)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11055">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11038">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Procedure (Surgeries)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10041">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10042">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ProcedureRequest (Unsigned Procedure Order)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10163">CDS Hooks - Delete</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10644">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										CDS Hooks - STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Provenance</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10180">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Questionnaire (Patient-Entered Questionnaires)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10025">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10081">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>QuestionnaireResponse (Code Status Questionnaire)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10226">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>QuestionnaireResponse (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11473">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11474">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>QuestionnaireResponse (Patient-Entered Questionnaires)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10024">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10082">Search</a>, <a href="https://fhir.epic.com/Specifications?api=10023">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>QuestionnaireResponse (Prior Auth)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11394">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Related Person (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11438">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11440">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>RelatedPerson (Friends and Family)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11003">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11008">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>RelatedPerson (Proxy)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=977">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11007">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>RequestGroup (Dental Visit)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10020">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10080">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>RequestGroup (Oncology Plan Day)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10077">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10078">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ResearchStudy</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1002">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1003">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ResearchSubject</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10142">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10143">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Schedule</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=500">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest (Community Resource ServiceRequest)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10091">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10092">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest (Dental Procedure)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10018">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10019">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest (Order Template Procedure)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10093">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10094">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11475">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11476">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest (Pregnancy Plans)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10276">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10277">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest (Prior Auth)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11265">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11266">Search</a>, <a href="https://fhir.epic.com/Specifications?api=11267">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest (Radiotherapy Summary)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11045">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11046">Search</a>, <a href="https://fhir.epic.com/Specifications?api=11044">Create</a>, <a href="https://fhir.epic.com/Specifications?api=11047">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest (Referral)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10164">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest (Unsigned Procedure Order)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10032">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10162">CDS Hooks - Delete</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1062">Create</a>, <a href="https://fhir.epic.com/Specifications?api=10643">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										CDS Hooks - R4
+									</span>
+								</li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1063">Create</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										CDS Hooks - STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest / ProcedureRequest</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=886">Read</a>, <a href="https://fhir.epic.com/Specifications?api=887">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ServiceRequest / ProcedureRequest (Orders)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1053">Read</a>, <a href="https://fhir.epic.com/Specifications?api=1054">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Slot</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=862">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Specimen</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10207">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10210">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										STU3
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Specimen (Outside Record)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11366">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Specimen (Patient Chart)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10014">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10015">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Specimen (R4)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11364">Read</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Substance</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10075">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10076">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Task (Auxiliary Function Notification)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=11404">Read</a>, <a href="https://fhir.epic.com/Specifications?api=11403">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Task (Community Resource)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10085">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10086">Search</a>, <a href="https://fhir.epic.com/Specifications?api=10087">Update</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>Task (Episode Checklist)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=10292">Read</a>, <a href="https://fhir.epic.com/Specifications?api=10296">Search</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+						<ul class="homepage-list">
+							<li class="header-item"><h3>ValueSet (Supported Codes)</h3></li>
+								<li class="sub-item">
+									<span class="resource-summary-action">
+										<a href="https://fhir.epic.com/Specifications?api=1038">$expand</a>
+									</span>
+									<span>&mdash;</span>
+									<span class="resource-summary-fhir">
+										R4
+									</span>
+								</li>
+						</ul>
+				</div>
+			</div>
+				<div class="row mobile-featured">
+					<div class="col-12">
+						<button id="divLearnMoreAndSignupMobile" type="button" class="link-box-btn link-box-btn-dev cursorHand mobile-wide" style="margin:15px 0; padding:5px 15px;" onclick="window.open(Epic.USCDI.Util.GetFullUrl('Developer/Index'), '_self');" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">
+							Sign Up
+						</button>
+					</div>
+				</div>
+		</div>
+	</div>
+</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="footer-background" style="position:relative;">
+		<div class="footer-row">
+			<div class="footer-logo" style="display:inline-block;">
+				<a href="http://www.epic.com" title="Epic homepage">
+					<img src="/Content/images/EpicLogo.svg" />
+				</a>
+			</div>
+			<div class="footer-links">
+				<div class="footer-link"><a href="/FAQ" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" id="FAQLink">Frequently Asked Questions (FAQs)</a></div>
+				<div class="footer-link"><a href="https://open.epic.com/Home/Contact" id="ContactLink">Contact</a></div>
+
+				<div class="footer-link">
+					<a href='/Resources/Terms' title="Terms" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" aria-label="Terms of Use" target="_blank">Terms of Use</a>
+				</div>
+				<div class="footer-link"><a href="https://open.epic.com/Home/PrivacyPolicy" target="_blank">Privacy Policy</a></div>
+			</div>
+			<div class="footer-copyright" style="display:inline-block;">
+				<div style="font-size:x-small;">1979 Milky Way, Verona, WI 53593 </div>
+				<div style="font-size:x-small;">
+					&#169; 1979-2026 Epic Systems Corporation. All rights reserved.
+					Protected by U.S. patents. For details visit <a href="http://www.epic.com/patents" target="_blank">www.epic.com/patents</a>.
+					<br />
+					HL7®, FHIR® and the FLAME mark are the registered trademarks of HL7 and are used with the permission of HL7. The use of these trademarks does not constitute a product endorsement by HL7.
+				</div>
+				<div style="font-size:x-small;">
+					Epic, open.epic, and Epic on FHIR are trademarks or registered trademarks of Epic Systems Corporation.
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="modal fade" id="modal_GenericAlert" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="GenericAlertTitle">
+	<div class="modal-dialog" style="top: 30%">
+		<div class="modal-content">
+			<form>
+				<div class="modal-header">
+					<h4 class="modal-title" id="GenericAlertTitle"></h4>
+				</div>
+				<div class="modal-body">
+
+				</div>
+				<div class="modal-footer" style="text-align:left;">
+					<button type="button" tabindex="0" class="btn btn-primary" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="$('#modal_GenericAlert').modal('hide');">OK</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+	
+<div class="modal fade" id="modal_GenericConfirm" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="GenericConfirmTitle">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<form>
+				<div class="modal-header">
+					<h4 class="modal-title" id="GenericConfirmTitle">
+						<span class="icon-general icon-error" style="width: 20px; margin-right: 5px; vertical-align: text-bottom"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+    <path fill="#fff" d="M24.99,147.2c-5.82,.23-10.77-4.19-11.2-10,.29-2.9,1.44-5.65,3.3-7.9L68.39,22.5c1.2-5.53,5.95-9.58,11.6-9.9,5.44,.24,10.08,4.02,11.4,9.3l51.5,106.2h0c2.1,1.82,3.21,4.53,3,7.3-.25,6.13-5.17,11.05-11.3,11.3l-109.6,.5Z"/>
+    <path fill="currentColor" d="M79.99,16.4c3.79,.18,6.99,2.89,7.8,6.6v1.2l51,105,.5,1.1,.9,.9c1.32,1.18,1.99,2.93,1.8,4.7-.15,4.08-3.42,7.35-7.5,7.5H24.99c-3.85,.23-7.18-2.66-7.5-6.5,.27-2.19,1.13-4.27,2.5-6h0v-.5L71.79,24.2v-1.2c.85-3.85,4.26-6.6,8.2-6.6m0-7.5c-7.12,.19-13.25,5.09-15,12L13.99,126.9c-2.33,2.84-3.73,6.33-4,10,.27,8,6.98,14.27,14.98,14h110.02c8.2-.21,14.79-6.8,15-15,.2-3.76-1.26-7.42-4-10L94.99,20.9c-1.75-6.91-7.88-11.81-15-12Z"/>
+    <path fill="currentColor" d="M79.99,40.9c-10,0-10,8-10,19v10l10,31,10-31v-10c0-11,0-19-10-19Zm0,70c-5.52,0-10,4.48-10,10s4.48,10,10,10,10-4.48,10-10-4.48-10-10-10Z"/>
+</svg>
+</span>
+						<span class="modal-title-content"></span>
+					</h4>
+				</div>
+				<div class="modal-body">
+
+				</div>
+				<div class="modal-footer">
+					<button id="GenericConfirmButton" type="button" tabindex="0" class="btn" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">Confirm</button>
+					<button id="GenericConfirmCancel" type="button" tabindex="0" class="btn btn-light" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">Cancel</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+	<div class="modal fade" style="position: absolute; margin-top: 25%;" id="LogoutWarningDialogue" tabindex="-4" role="dialog">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-body text-center">
+					<p>Due to inactivity you will be logged out in <span id="LogoutWarningDialogueTimer">60</span> seconds.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="divTooltip" class="helptextDiv" style="display: none;"></div>
+	<script src="/bundles/jquery?v=5wfiBhhDiiN-0S9KhhWNhwnb1fay3rRt8Wi2rxmLRFQ1"></script>
+
+	<script src="/bundles/bootstrap?v=GCOZcYK7hKvl-6f4skU_Ti_-6RMHg6mdf8mMS5BLvyo1"></script>
+
+	<script src="/bundles/epicCore?v=YXaUHRDaJ5kIyfTMje9jL1H1T-B3E2KtCFwnUW_KKaY1"></script>
+
+	
+
+	<script type="text/javascript">
+		$(function () {
+
+			if (!Epic.USCDI.Util.CookieExists('EoFTimezoneOffset')) {
+				var date = (new Date("2026-12-31T21:44:43.9815217Z")).toUTCString();
+				Epic.USCDI.Util.CreateCookie('EoFTimezoneOffset', new Date().getTimezoneOffset(), date);
+			}
+		});
+
+		function scrollAnimate(handler) {
+			var frame;
+			return function () {
+				if (frame) {
+					cancelAnimationFrame(frame);
+				}
+
+				frame = requestAnimationFrame(function() {
+					handler();
+				});
+
+			}
+		};
+
+		function scrollCheck() {
+			var logo = $(".header-logo-link");
+			var topVal = logo.css("top");
+			var atTop = $(window).scrollTop() < 5;
+			if (atTop && logo && topVal != "-14px") {
+				logo.css({ top: "-14px" });
+			}
+			else if (!atTop && logo && topVal != "-35px") {
+				logo.css({ top: "-35px" });
+			}
+		}
+
+		var supportsPassive = false;
+		try {
+			var opts = Object.defineProperty({}, 'passive', {
+				get: function () {
+					supportsPassive = true;
+				}
+			});
+			window.addEventListener("testPassive", null, opts);
+			window.removeEventListener("testPassive", null, opts);
+		} catch (e) { }
+
+		document.addEventListener("scroll", scrollAnimate(scrollCheck)
+		, supportsPassive ? { passive: true } : undefined);
+	</script>
+
+		<script type="text/javascript">
+			Epic.USCDI.PageLoad.AddToPageLoad(
+				function () {
+			$("#UrlRedirect").val(encodeURIComponent(window.location.pathname + window.location.search + window.location.hash));
+				});
+		</script>
+	<div id="SOJ" style="display:none"><div><div><div><span>Saving</span><img src="/Content/images/loadingellipse.gif" /></div></div></div></div>
+	<div id="LoadingGIF" style="display:none"><div><div><div><span>Loading</span><img src="/Content/images/loadingellipse.gif" /></div></div></div></div>
+	<script type='text/javascript' src='/Scripts/tooltip.js?v=20261230063148'></script>
+	<div id="divTooltip" class="helptextDiv" style="display: none;"></div>
+	<div style="display:none;" id="IsAdmin">False</div>
+	<div style="display:none;" id="LinkIcon"><span class="icon-general" style="width: 20px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor"><g><path d="M130 40h-30l10 20h10c5.5 0 10 4.5 10 10v10c0 5.5-4.5 10-10 10H80c-5.5 0-10-4.5-10-10L50 70v20c0 11.1 8.9 20 20 20h60c11.1 0 20-8.9 20-20V60c0-11.1-8.9-20-20-20zM30 90c-5.5 0-10-4.5-10-10V70c0-5.5 4.5-10 10-10h40c5.5 0 10 4.5 10 10l20 10V60c0-11.1-8.9-20-20-20H20C8.9 40 0 48.9 0 60v30c0 11.1 8.9 20 20 20h30L40 90H30z"/></g></svg></span></div>
+</body>
+</html>

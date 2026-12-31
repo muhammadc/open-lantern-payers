@@ -1,0 +1,905 @@
+
+
+<!DOCTYPE html>
+<html id="html" class="shell-drawer" lang="en">
+<!--suppress HtmlRequiredTitleElement -->
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script data-sf-tracking-consent-dialog-script="true" id="sf-tracking-consent-manager" type="text/html"><div id="tracking-consent-dialog" style="padding:20px;position:relative;z-index:10000000;border:1px solid #ccc;background:#fff;"> 
+    
+	<p><strong>This site uses cookies</strong><br/>
+		Our site uses cookies to improve usability by measuring how users interact with website content. Learn more about our <a title="Privacy Policy" href="https://www.hpsm.org/privacy-policy#privacy-policy">privacy policy</a> and <a title="Terms of Use" href="https://www.hpsm.org/privacy-policy#terms-of-use">website terms of use</a>.</p>
+    <button type="button" onclick="TrackingConsentManager.updateUserConsent(true)" id="tracking-consent-dialog-accept" class="btn hpsm-dgreen btn-default">Accept</button>
+    <button type="button" onclick="TrackingConsentManager.updateUserConsent(false)" id="tracking-consent-dialog-reject" class="btn hpsm-red btn-default">Decline</button>
+</div></script><script data-sf-tracking-consent-script="true" src="/WebResource.axd?d=DzHrpQl5URXarFHAtrmzFkHq3ap5BgZZa_i_wIb3eMWhlTgX4wIOnWv1GQBIbgnQxRCkcBqyllG8L6uVjlmWh_wQMWvix2NvXv2hKArmxAG9UDL4oiUoEbm9l1go8Ln7JjyoLvFYEZu3G5cpDkxZH6AiLRNMMf1daBb5u0E6O8wr1KMUNzthThr3WETuN0bi0&amp;t=639318960580000000" type="text/javascript"></script><script id="sf-insight-settings" type="application/json">{"apiServerUrl":"https://api.insight.sitefinity.com","apiKey":"8fb8a6ce-edaf-3f5c-6917-aef4597697ba","applicationName":"Website","trackingCookieDomain":"","keepDecTrackingCookieOnTrackingConsentRejection":false,"slidingExpirationForTrackingCookie":false,"maxAgeForTrackingCookieInDays":365,"trackYouTubeVideos":true,"crossDomainTrackingEntries":["www.hpsm.org"],"strategy":"Persist|False","docsHrefTestExpressions":[".*\\/docs\\/.+\\.{1}.+((\\?|\\\u0026)sfvrsn=.+){1}$",".+((\\?|\\\u0026)sf_dm_key=.+){1}$"],"sessionLengthInMinutes":30,"trackVimeoVideos":true,"useSecureCookies":true}</script><script id="sf-insight-metadata" type="application/json">{"contentMetadata":"{\"Id\":\"d14f87bd-a03d-43fe-a11c-bb7bbda4fbb3\",\"ContentType\":\"Page\",\"SfClrType\":\"Telerik.Sitefinity.Pages.Model.PageNode\",\"Title\":\"HEALTHmatters MD\",\"CanonicalTitle\":\"HEALTHmatters MD\",\"CanonicalUrl\":\"https://www.hpsm.org/provider/hpsm-provider-news/healthmatters-md\",\"Language\":\"en\",\"CreatedOn\":\"2023-06-01T22:24:23.573Z\",\"ModifiedOn\":\"2026-12-09T19:00:22.333Z\",\"SiteId\":\"093e1cde-d48d-4f18-ab47-ac5cddd8c090\",\"SiteName\":\"HPSM\",\"PageId\":\"d14f87bd-a03d-43fe-a11c-bb7bbda4fbb3\"}","videosMetadata":"[]"}</script><script src="/WebResource.axd?d=HtQyXelCu6mzSPcVcvK_Bs2pAgXC2Syiq0wUH03P7c7QpAM5yIS0riNst3EJpS4r-0Cnyx-oAcOI--HFMJCF8jTnuxki8yD6geR4oTPcnU8eOh_mB8M2Q4LFuVc2gGYzGBRTc_9XV7-zorMh_kp0WrCI4eFL2iVCXOooFgqhvtnCgjhAuxGUUsMBMl946EF-ZwKu19pKhWJL21PhmhtIrIPGv3s0oopv_PYhEcaRqLo1&amp;t=639318960800000000" type="text/javascript"></script><script async="async" crossorigin="" src="https://cdn.insight.sitefinity.com/sdk/sitefinity-insight-client.min.3.1.44.js" type="text/javascript"></script><title>HEALTHmattersMD | HPSM Providers</title><meta property="og:title" content="HEALTHmattersMD | HPSM Providers"><link rel="canonical" href="https://www.hpsm.org/provider/hpsm-provider-news/healthmatters-md" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MDPME99LW6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'G-MDPME99LW6');
+    </script>
+
+    <link rel="stylesheet"
+          href="/sfrenderer/styles/main.css"
+          type="text/css"/>
+
+    <link rel="stylesheet" href="/sfrenderer/styles/hpsm.css?v=Up2g_rlclJ4zky_Q1P5XsMxLWtQ7esw2YKq1ZrNgE6U" />
+    <link rel="stylesheet" href="/assets/_css/legacy-drawer.css?v=xXfeGEKIPoyslXG7CmOi_13TtDwKQOfV5a4hM8-7Ty4" />
+
+    <script src="https://kit.fontawesome.com/035434d4ff.js" crossorigin="anonymous"></script>
+<script type="text/javascript">!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{
+src: "https://js.monitor.azure.com/scripts/b/ai.2.min.js", // The SDK URL Source
+crossOrigin: "anonymous", 
+cfg: { // Application Insights Configuration
+    connectionString: 'InstrumentationKey=7d513b54-7810-491f-af0a-527eb495074c;IngestionEndpoint=https://westus-0.in.applicationinsights.azure.com/;LiveEndpoint=https://westus.livediagnostics.monitor.azure.com/;ApplicationId=b27fec07-4dbc-4f3f-a845-f094e2ee365b'
+}});</script></head>
+<body class="newsletter-landing">
+<a href="#" id="scroll" style="display: none;" role="button" aria-label="Back to Top">
+    <img alt="Top" src="/assets/_img/up-arrow.svg" role="presentation"/><span>Top</span>
+</a>
+
+<div id="popLocation"></div>
+
+<header>
+    <div>
+
+
+<div class="site-search">
+    <div class="site-search-wrapper">
+        <p>Search</p>
+    </div>
+    <div class="form-group position-relative "
+         role="search"
+         data-sf-search-autocomplete-item-class="dropdown-item text-truncate"
+         data-sf-visibility-hidden="d-none"
+         data-sf-active-class="active">
+        <label for="searchBoxInput" class="visually-hidden">Search HPSM.org</label>
+        <div class="d-flex">
+            <input id="searchBoxInput"
+                   value=""
+                   type="text"
+                   class="form-control ui-autocomplete-input"
+                   placeholder="Search HPSM.org"
+                   autocomplete="off"
+                   data-sf-role="search-box"
+                   data-sf-results-url="https://www.hpsm.org/search"
+                   data-sf-search-catalogue="global-site-search"
+                   data-sf-scoring-setting=""
+                   data-sf-suggestions-length="3"
+                   data-sf-site-id="093e1cde-d48d-4f18-ab47-ac5cddd8c090"
+                   data-sf-culture="en"
+                   data-sf-suggestions-fields="Title,Content"
+                   data-sf-results-all="0"
+                   data-sf-service-path="/api/default" />
+            <button data-sf-role="search-button"
+                    class="global-search-btn btn btn-primary ms-2 flex-shrink-0"
+                    aria-label="Perform search">
+                Search
+            </button>
+        </div>
+        <ul data-sf-role="search-box-autocomplete"
+            class="list-unstyled position-absolute d-none"
+            role="listbox"></ul>
+    </div>
+</div>
+
+
+
+    
+
+</div>
+    <nav>
+        <div class="drawer-nav">
+            <button type="button" class="drawer-close" aria-label="Close Main Navigation">
+                <img alt="close" src="/assets/_img/close.svg" role="presentation"/>
+            </button>
+            <div class="audience-menu">
+                <div class="list-group panel">
+                    <a id="MemberNavBtn1" href="/member" class="list-group-item strong">Members</a>
+                    <a id="ProviderNavBtn1" href="/provider" class="list-group-item strong notranslate">Medical Providers</a>
+                    <a id="ProviderNavBtn2" href="/provider/hpsm-dental" class="list-group-item strong notranslate">Dental Providers</a>
+                    <a id="CareerNavBtn1" href="/job-seeker" class="list-group-item strong">Career Opportunities</a>
+                </div>
+            </div>
+            <ul class="nav drawer-nav-list global-links">
+                <li><a id="FindaProviderNavBtn1" href="/member/choose-a-provider/find-a-provider"><span class="fas fa-search-location fa-fw"></span> Find a Provider</a></li>
+                <li><a id="MemberPortalNavBtn1" href="/member-portal-login"><span class="fas fa-sign-in-alt fa-fw"></span> Member Login</a></li>
+                <li><a id="ProviderPortalNavBtn1" href="/provider/portal"><span class="fas fa-sign-in-alt fa-fw"></span> <span class="notranslate">Provider Login</span></a></li>
+                <li><a id="AboutUsNavBtn1" href="/about-us"><span class="fas fa-user-friends fa-fw"></span> About HPSM</a></li>
+                <li><a id="CommissionNavBtn1" href="/about-us/governance/commission/meeting-agendas"><span class="far fa-calendar fa-fw"></span> <span class="notranslate">Commission meetings</span></a></li>
+            </ul>
+        </div>
+        <div class="overlay-background" role="presentation"></div>
+    </nav>
+    <div class="drawer-canvas">
+        <div class="navbar drawer-topbar">
+            <a class="navbar-brand" href="/"><img src="/assets/_img/hpsm-logo.svg" alt="HPSM"/></a>
+            <ul class="nav navbar-nav">
+                <li class="menu-button">
+                    <button type="button" class="drawer-toggle" aria-label="Open Main Navigation">
+                        <span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </span>
+                        <span class="menu-label">Menu</span>
+                    </button>
+                </li>
+                <li id="EnterSearchBtn1" class="search-button">
+                    <a class="nav-link" href="#" data-text-swap="Close" data-text-original="Search"> Search</a>
+                </li>
+                <li class="portal-button">
+                    <a id="FindMedicineMenu" class="nav-link" href="/member/view-my-medication-benefits">Find a Medicine</a>
+                </li>
+                <li id="ProviderSearchBtn1" class="provider-search-button">
+                    <a class="nav-link" href="/member/choose-a-provider/find-a-provider">Find a Provider</a>
+                </li>
+                <li id="ProviderPortalBtn1" class="portal-button">
+                    <a class="nav-link" href="/provider/portal">Provider Login</a>
+                </li>
+                <li id="MemberPortalBtn1" class="portal-button">
+                    <a class="nav-link" href="/member-portal-login">Member Login</a>
+                </li>
+            </ul>
+            <div id="google_translate_element"></div>
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-sm-4 col-sm-push-8">
+                <div class="page-navigation">
+                    <div>
+
+            <span>
+                <img  width=450 height=624 loading="lazy" class="img-fluid" src="https://www.hpsm.org/images/default-source/banners/provider-page.png?sfvrsn=54ef30be_4" title="Providers" alt="provider page">
+            </span>
+</div>
+                    <div>
+<div class="accordian-menu PMS376" role="navigation" aria-labelledby="pageNav">
+    <span id="pageNav">
+            <a href="/provider/hpsm-provider-news"><span class="Provider News">Provider News</span></a>
+        <i class="fa fa-caret-down collapsed"></i>
+    </span>
+    <div class="list-group panel" id="sideNav">
+            <a href="/provider/hpsm-provider-news/provider-notifications" class="list-group-item dropdown-item collapsed">
+                Provider Notifications
+                <i class="fa fa-caret-down collapsed" data-target="#group-105815731-FCB2-433A-AEF0-28990B62FF97"></i>
+            </a>
+            <div class="collapse" id="group-105815731-FCB2-433A-AEF0-28990B62FF97">
+            <a href="/provider/hpsm-provider-news/provider-notifications/archive" class="list-group-item strong">Notifications Archive</a>
+            </div>
+            <a href="/provider/hpsm-provider-news/healthmatters-md" class="list-group-item dropdown-item collapsed active">
+                HEALTHmatters MD
+                <i class="fa fa-caret-down collapsed" data-target="#group-1D14F87BD-A03D-43FE-A11C-BB7BBDA4FBB3"></i>
+            </a>
+            <div class="collapse" id="group-1D14F87BD-A03D-43FE-A11C-BB7BBDA4FBB3">
+            <a href="/provider/hpsm-provider-news/healthmatters-md/newsletters" class="list-group-item strong">Newsletter Archive</a>
+            </div>
+    </div>
+</div>
+
+</div>
+                </div>
+                <div class="related-items">
+                    <div class="card">
+                        <div class="sidebar">
+                            <h3>
+                                <div></div>
+                            </h3>
+                            <div>
+
+
+
+<div class="">
+<h3>Article Categories</h3><p class="my-3">Click on a category below to view related articles</p></div>
+
+<ul class="callout callout-secondary list-unstyled"
+    data-sf-role="classification"
+     >
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,behavioral-health">Behavioral Health</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,cahps">CAHPS</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,care-coordination">Care Coordination</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,clinical-guidlines">Clinical Guidlines</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,Complaint">Complaint</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,COVID">COVID</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,dental">Dental</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,diversity-inclusion-health-equity">Diversity, Inclusion &amp; Health Equity</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,enrollment">Enrollment</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,formulary">Formulary</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,HEDIS">HEDIS</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,hpsm-programs">HPSM Programs</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,incentive-payments">Incentive Payments</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,Language-Services">Language Services</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,long-term-care">Long-Term Care</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,maternal-care">Maternal Care</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,Medi-cal">Medi-Cal</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,medication-management">Medication Management</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,patient-experience">Patient Experience</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,Pediatric">Pediatric</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,Pharmacy">Pharmacy</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,Policy-and-Procedure">Policy and Procedure</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,tobacco">Tobacco</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,Training">Training</a>
+            </li>
+            <li class="list-unstyled">
+                <a class="text-decoration-none" href="/provider/hpsm-provider-news/healthmatters-md/-in-Tags,vaccinations">Vaccinations</a>
+            </li>
+</ul>
+
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-8 col-sm-pull-4">
+                <div class="content-area container-fluid-margin">
+                    <div>
+<div class="plan-name mb-4" >
+     <nav aria-label="Full path to the current page">
+        <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/provider">Provider</a></li>
+                     <li class="breadcrumb-item active" aria-current="page">HPSM Provider News</li>
+            </ol>
+        </nav>
+</div>
+
+
+
+
+<div class="">
+<h1 class="mb-2">HEALTH<em>matters</em>MD</h1></div>
+</div>
+                    <div class="announcements">
+                        <div>
+
+
+
+<div class="">
+<div class="callout callout-secondary"><p><strong>Welcome to the HEALTH</strong><em><strong>matters</strong></em><strong>MD blog</strong>—an online resource where providers can find the latest news and updates about HPSM. Top stories are highlighted with images, and you can find more
+        stories listed under them. To read a story, just click the headline or the "Read more" link. In the side menu, you can also select articles by topic or see our newsletter archive and provider notices.</p></div><h2>Top Stories</h2></div>
+</div>
+                        <div class="row justify-content-center">
+                            <div class="col-md-4 mb-5 mb-md-0 col-sm-12 px-4">
+                                <div>
+
+            <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/ncqa-awards-hpsm-with-4.5-5-star" class="d-inline-block img-fluid mb-1 bg-white" >
+            <span>
+                <img  width=300 height=200 loading="lazy" class="img-fluid mb-1 bg-white" src="https://www.hpsm.org/images/default-source/blog/gettyimages-2298607446.jpg?sfvrsn=6f9162c2_1" title="NCQA Awards HPSM With 4.5/5 Stars" alt="NCQA Awards HPSM With 4.5/5 Stars">
+            </span>
+            </a>
+</div>
+                                <div>
+
+
+<div>
+    <h3>
+        <span>NCQA Awards HPSM With 4.5/5 Stars!</span>
+    </h3>
+
+    <div>
+        <div class="invisible">
+            <p>Dec 4, 2026, 17:52 PM</p>
+        </div>
+    </div>
+
+    <p class="home-post-summary">In their annual Medicaid Health Plan Ratings report, the National Committee for Quality Assurance (NCQA) awarded HPSM’s Medicaid (Medi-Cal) line of business 4.5 out of 5 stars.</p>
+
+    <div class="blog-post-content invisible"><p><strong>In their annual Medicaid Health Plan Ratings report, the </strong><a href="https://www.ncqa.org/" target="_blank"><strong>National Committee for Quality Assurance (NCQA)</strong></a><strong> awarded HPSM’s Medicaid (Medi-Cal) line of business 4.5 out of 5 stars. This is the second time HPSM has received this award in three years, placing HPSM amongst the nation’s highest-rated Medicaid health plans and making it one of three health plans in California to achieve a 4.5 star rating in 2026.</strong></p><p>The rating reflects strong collaboration among HPSM, local providers, and community-based organizations to improve preventive care, close gaps in care, and help members stay healthy. This collaboration supports recommended screenings, immunizations, prenatal and postpartum care, follow-up services, diabetes management, and care for other chronic health conditions.</p><p>HPSM’s approach to tackling these challenges is two-fold, with a focus on supporting both providers and members:</p><h2>Supporting Providers</h2><ul><li>Through its <a href="https://www.hpsm.org/provider/incentive-payments">Care Gap Pay-for-Performance incentive</a>, HPSM rewards clinics for member outreach to schedule well visits and refer for select preventive screenings,, not only for completed visits. </li><li>HPSM pays a per member per month Population Health Management Payment to capitated primary care providers to support necessary efforts to maintain the health of their assigned patient population.</li><li>HPSM works closely with providers to share accurate, current information so care teams can identify members who are due for screenings and vaccines and reach them sooner. </li><li>HPSM alerts providers when a member visits the emergency room for mental health or substance use needs so the provider can follow up quickly.</li></ul><h2>Supporting Members</h2><ul><li><a href="https://www.hpsm.org/member/health-tips/health-conditions/asthma">Asthma Outreach</a>: HPSM works directly with members to help them avoid preventable asthma attacks.</li><li>HPSM’s <a href="https://www.hpsm.org/member/health-tips/pregnancy/baby-and-me">Baby + Me program</a>&nbsp;connects perinatal members to wellness programs and services to support them with healthy lifestyle change during and after pregnancy.</li><li>HPSM helps members discharged from the hospital make a smooth transition to their homes or another care setting</li><li>Community Health Workers meet members in their homes and communities to support preventive care, provide health education, help members navigate complex systems, and connect them with health care and community resources.</li></ul><p>“Earning 4.5 stars is the result of years of collaboration among providers, community organizations, and HPSM staff who are committed to improving the health of our members,” said Patrick Curran, Chief Executive Officer. “It is a reminder that when we work together, better outcomes are possible.”<em></em></p><div class="callout callout-info"><a href="https://www.hpsm.org/about-us/mission/our-strategic-plan">Learn more about what HPSM is doing to improve health outcomes in San Mateo County by reviewing our strategic plan.</a> </div></div>
+</div>
+
+
+
+
+<div class="">
+<p><a href="https://www.hpsm.org/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/ncqa-awards-hpsm-with-4.5-5-star">Read more <span class="fas fa-chevron-right"></span></a></p></div>
+</div>
+                            </div>
+                            <div class="col-md-4 mb-5 mb-md-0 col-sm-12 px-4">
+                                <div>
+
+            <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/a-letter-from-hpsms-coo" class="d-inline-block img-fluid mb-1 bg-white" >
+            <span>
+                <img  width=500 height=333 loading="lazy" class="img-fluid mb-1 bg-white img-fluid" src="https://www.hpsm.org/images/default-source/blog/gettyimages-2264781772.jpg?sfvrsn=dc345976_1" title="Facing Challenges Together in 2027" alt="Facing Challenges Together in 2027">
+            </span>
+            </a>
+</div>
+                                <div>
+
+
+<div>
+    <h3>
+        <span>A Letter from HPSM&#x2019;s Chief Operating Officer</span>
+    </h3>
+
+    <div>
+        <div class="invisible">
+            <p>Dec 4, 2026, 18:37 PM</p>
+        </div>
+    </div>
+
+    <p class="home-post-summary">As 2026 comes to a close, we wanted to send a few words of appreciation to our providers – particularly our primary care providers who serve as the backbone of our network.</p>
+
+    <div class="blog-post-content invisible"><p><em></em>As 2026 comes to a close, we wanted to send a few words of appreciation to our providers, who serve as the backbone of members’ access to care. </p><p>For 39 years, we have worked together to ensure access to exceptional care for some of San Mateo County’s most vulnerable residents. We’ve braved new and unique challenges together, and we’ve been able to innovate together through times of change.</p><p>2027 will be a year in which we face significant changes together, again. By January 1<sup>st</sup>, HPSM’s membership will have decreased by over 40%, compared to the peak of our membership in 2024. This is due to federal and state changes in Medi-Cal eligibility requirements, as well as the transition of HPSM members with Unsatisfactory Immigration Status (UIS) into California's Fee-for-Service (“Medi-Cal FFS”) delivery system on January 1, 2027. </p><p>These changes will affect our providers in a myriad of ways, some of which remain to be seen. </p><ul><li>In the near term, <strong>primary care providers</strong> will experience declines in their HPSM member panel assignment, as many members transition to Medi-Cal FFS. We project that there will be further decreases in our membership throughout 2027 due to eligibility changes. As membership drops, HPSM is working diligently to ensure that as many HPSM members as possible are assigned and connected to primary care, and that this assignment happens promptly for new HPSM members. &nbsp;Evidence confirms<sup>1</sup> that those with regular visits to primary care have better health outcomes.<strong></strong></li><li>Additionally, our <strong>hospitals and specialists</strong> may continue to see changes in emergency room utilization. Many are navigating significant changes in their payer mix, as tens of thousands of HPSM members transition to the state-administered Medi-Cal FFS program. </li><li><strong>Enhanced Care Management (ECM) and Community Supports (CS) </strong>are not covered under Medi-Cal FFS. Starting January 1<sup>st</sup>, ECM and CS providers will similarly be facing reductions in their patient volume as many members become ineligible for these benefits and services. </li><li><strong>This list isn't comprehensive. </strong>To learn more about how to support members transitioning to Medi-Cal Fee-for-Service, <a target="_blank" href="https://www.hpsm.org/provider/hpsm-provider-news/provider-notifications/article/provider-notifications/2026/10/27/primary-care-providers--how-to-support-members-with-unsatisfactory-immigration-status-(uis)-this-winter">please review this provider notification</a>.<em></em></li></ul><p>While the impacts of these changes are evolving and are not fully known, HPSM is committed to working with the Department of Health Care Services (DHCS), advocates, and our providers to help support access to care in San Mateo County. Our teams are working diligently on outreach and transition support, particularly for members with complex or life-threatening conditions such as cancer care, organ transplants, chronic diseases, and hospice care. </p><p>As we head into the uncertainty of 2027, we thank you for continuing to deliver exceptional care to all of your patients. We strongly encourage you to continue to see those who lose their coverage through HPSM. <strong>And we want to continue to hear from you on how we can best support your teams in maintaining timely access to care for Medi-Cal beneficiaries of all immigration statuses.</strong></p><p>With gratitude,<br>Colleen Murphey</p><p style="text-align: center"><img src="https://www.hpsm.org/images/default-source/avatars/cmurphey-hpsm-website-headshot-2026c8e38c4958874a239205bb5195ce52d0.jpg?sfvrsn=2b64c6ba_1" height="100" style="max-width: 100%; height: auto" title="Colleen Murphey" width="66" alt="Headshot of Colleen Murphey"></p><p><a style="font-family: inherit; font-size: inherit; text-align: inherit; text-transform: inherit; word-spacing: normal; white-space: inherit" target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/30367329/">[1] Rose, A. J., Timbie, J. W., Setodji, C., Friedberg, M. W., Malsberger, R., &amp; Kahn, K. L. (2019). Primary care visit regularity and patient outcomes: An observational study. Journal of General Internal Medicine, 34(1), 82–89. doi.org</a></p><div><div id="ftn1"></div></div></div>
+</div>
+
+
+
+
+<div class="">
+<p><a href="https://www.hpsm.org/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/a-letter-from-hpsms-coo">Read more </a><span class="fas fa-chevron-right"></span></p></div>
+</div>
+                            </div>
+                            <div class="col-md-4 mb-5 mb-md-0 col-sm-12 px-4">
+                                <div>
+
+            <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/launching-ai-scribes-in-primary-care" class="d-inline-block img-fluid mb-1 bg-white" >
+            <span>
+                <img  width=500 height=333 loading="lazy" class="img-fluid mb-1 bg-white img-fluid" src="https://www.hpsm.org/images/default-source/blog/gettyimages-2264062344.jpg?sfvrsn=f4c5859_1" title="Launching AI Scribes in Primary Care " alt="Launching AI Scribes in Primary Care ">
+            </span>
+            </a>
+</div>
+                                <div>
+
+
+<div>
+    <h3>
+        <span>Launching AI Scribes in Primary Care</span>
+    </h3>
+
+    <div>
+        <div class="invisible">
+            <p>Dec 4, 2026, 18:53 PM</p>
+        </div>
+    </div>
+
+    <p class="home-post-summary">HPSM's Primary Care Provider Grants program launched in early 2025 to bolster primary care teams. Grant funding is available through 2028 or until all funds have been awarded.</p>
+
+    <div class="blog-post-content invisible"><p><a href="https://www.hpsm.org/about-us/community-impact/primary-care-investment-strategy/grants#a4">HPSM's Primary Care Provider Grants</a> program launched in early 2025 to bolster primary care teams. Grant funding is available through 2028 or until all funds have been awarded. </p><p>The Primary Care Provider Grants program consists of <a href="https://www.hpsm.org/about-us/community-impact/primary-care-investment-strategy/grants">four different grants</a>. One of the most popular grants is the <a href="https://www.hpsm.org/about-us/community-impact/primary-care-investment-strategy/grants/custom-pilot-grant">Custom Pilot grant</a>, which offers primary care organizations the flexibility to develop pilots and programs designed to improve primary care team capacity, bandwidth and joy. This grant has been awarded to five organizations so far, with two organizations using the funds to pilot Artificial Intelligence (AI) documentation software within their primary care practices. </p><h2>Pilot 1: AI Documentation with Oracle Health</h2><p>One organization is completing a one year pilot on the use of Oracle Health integrated with their EHR, Cerner. The pilot involves 11 primary care providers. The patient population is primarily non-English speaking, so accuracy in translation of different languages through the software is an important component of the pilot. So far, providers are primarily using the AI software for longer appointment types. <em></em></p><h3>Key Takeaways and Outcomes:<em> </em></h3><ul type="disc"><li>The AI documentation works well for most non-English visits, but in some situations where patients have stronger accent or families who speak different dialects, they’ve found issues with translation accuracy.&nbsp;&nbsp; </li><li>AI captures more details than a PCP can manually typing, especially for longer multi-problem visits.&nbsp;&nbsp; </li><li>Medical assistant and provider pairs created their own workflows to facilitate using the AI documentation software in the way that works best for them.</li><li>Six months into the pilot, the organization saw a 27% drop in providers spending 6+ hours weekly of “pajama time” (after-hours documentation), and a 55% increase in provider satisfaction with clinical documentation compared to baseline.</li></ul><h2>Pilot 2: AI Documentation with Abridge<strong> </strong></h2><p>Another organization is completing their 1-year pilot on the use of Abridge integrated with their EHR, OCHIN Epic. The pilot began with 9 providers.&nbsp; Based on positive feedback from pilot providers, they expanded to 12 additional providers. So far, providers at this organization have found the software most useful for shorter acute or follow-up visits. </p><h3>Key Takeaways and Outcomes:</h3><ul type="disc"><li>Time spent on documentation has steadily decreased following implementation suggesting the software helps providers complete documentation more efficiently and reduce the time required for note completion.</li><li>AI documentation improves accuracy and decreases provider bias in capturing the patient's voice, especially in the history of present illness (HPI).</li><li>Feedback on the translation of spoken Spanish to written English is fantastic.</li><li>The organization described significant effort by each individual pilot provider to customize the AI sections within each Epic template. This challenge has motivated internal conversations about creating more standardized templates in Epic for different visit types to make the most out of the software and to streamline documentation across the organization.</li></ul><p>Overall, both groups are seeing positive impacts on documentation time, while maintaining documentation standards and accuracy. Both groups have heard positive feedback from providers regarding the software reducing documentation burden. Both groups plan to sustain and expand the software within the organizations based on initial pilot results. </p>HPSM is proud to have provided the grant funding to support these successful pilots initiated within primary care at these organizations. If your organization is interested in learning more about applying for a Custom Pilot grant to fund a high-priority pilot or program to increase your primary care team’s capacity, bandwidth or joy, please reach out to <a href="mailto:grants@hpsm.org"><strong>grants@hpsm.org</strong></a>. Also, check out our other three grant categories to augment your primary care team.</div>
+</div>
+
+
+
+
+<div class="">
+<p><a href="https://www.hpsm.org/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/launching-ai-scribes-in-primary-care">Read more </a><span class="fas fa-chevron-right"></span></p></div>
+</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+
+
+
+<div class="">
+<h2>More stories</h2></div>
+
+
+<div class="blog-list" >
+    <ul class="list-unstyled">
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/gestational-diabetes-support-for-your-patients">Gestational Diabetes Support for Your Patients</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Dec 4, 2026, 10:32 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/gestational-diabetes-support-for-your-patients">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/hpsm-programs-to-support-healthy-lifestyle-resolutions">HPSM Programs to Support Healthy Lifestyle Resolutions</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Dec 4, 2026, 10:26 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/hpsm-programs-to-support-healthy-lifestyle-resolutions">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/when-to-use-phone--video--and-in-person-interpreters">When to Use Phone, Video, and In-Person Interpreters</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Dec 4, 2026, 9:53 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/when-to-use-phone--video--and-in-person-interpreters">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/member-rights-and-responsibilities">Member Rights and Responsibilities</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Dec 4, 2026, 9:37 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/member-rights-and-responsibilities">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/hpsm-s-primary-care-investment-strategy-progresses">HPSM&#x2019;s Primary Care Investment Strategy Progresses</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Dec 4, 2026, 9:36 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/hpsm-s-primary-care-investment-strategy-progresses">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/risk-adjustment-data-validation-audits">Risk Adjustment Data Validation Audits</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Dec 4, 2026, 9:35 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/risk-adjustment-data-validation-audits">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/help-members-get-vaccinated-this-winter">Help Members Get Vaccinated This Winter</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Dec 4, 2026, 9:34 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/help-members-get-vaccinated-this-winter">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/launching-ai-scribes-in-primary-care">Launching AI Scribes in Primary Care</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Dec 4, 2026, 6:53 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    HPSM's Primary Care Provider Grants program launched in early 2025 to bolster primary care teams. Grant funding is available through 2028 or until all funds have been awarded.
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/launching-ai-scribes-in-primary-care">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/a-letter-from-hpsms-coo">A Letter from HPSM&#x2019;s Chief Operating Officer</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Dec 4, 2026, 6:37 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    As 2026 comes to a close, we wanted to send a few words of appreciation to our providers – particularly our primary care providers who serve as the backbone of our network.
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/a-letter-from-hpsms-coo">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/ncqa-awards-hpsm-with-4.5-5-star">NCQA Awards HPSM With 4.5/5 Stars!</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Dec 4, 2026, 5:52 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    In their annual Medicaid Health Plan Ratings report, the National Committee for Quality Assurance (NCQA) awarded HPSM’s Medicaid (Medi-Cal) line of business 4.5 out of 5 stars.
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/12/04/ncqa-awards-hpsm-with-4.5-5-star">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/services-to-support-your-perinatal-patients">Services to Support Your Perinatal Patients</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Sep 3, 2026, 6:48 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/services-to-support-your-perinatal-patients">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/helping-patients-quit-tobacco">Helping Patients Quit Tobacco</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Sep 3, 2026, 8:38 AM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/helping-patients-quit-tobacco">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/use-mcg-clinical-guidelines-for-medical-necessity-reviews">Use MCG Clinical Guidelines for Medical-Necessity Reviews</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Sep 3, 2026, 8:30 AM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/use-mcg-clinical-guidelines-for-medical-necessity-reviews">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/reminder--respond-to-medical-record-requests">REMINDER: Respond to Medical Record Requests</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Sep 3, 2026, 7:01 AM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/reminder--respond-to-medical-record-requests">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/three-ways-to-support-members-with-unsatisfactory-immigration-status-(uis)">Three Ways to Support Members With Unsatisfactory Immigration Status (UIS)</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Sep 3, 2026, 7:01 AM
+                </div>
+
+                <div class="blog-list-summary">
+                    As a Medi-Cal provider, HPSM wants to make sure you have the information you need to minimize harm to HPSM members and their families
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/three-ways-to-support-members-with-unsatisfactory-immigration-status-(uis)">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/annual-cognitive-health-assessments">Annual Cognitive Health Assessments</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Sep 3, 2026, 7:01 AM
+                </div>
+
+                <div class="blog-list-summary">
+                    Primary care practitioners are the most likely provider to detect early symptoms of AD and other dementias in older adults.
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/annual-cognitive-health-assessments">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/risk-adjustment-data-validation-audits-happening-now">Risk Adjustment Data Validation Audits Happening Now</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Sep 3, 2026, 7:01 AM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/risk-adjustment-data-validation-audits-happening-now">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/help-us-invest-in-primary-care">Help Us Invest in Primary Care</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Sep 3, 2026, 7:01 AM
+                </div>
+
+                <div class="blog-list-summary">
+                    To help our network move from crisis toward progress, we’ve made two meaningful investments into primary care: Primary Care ACT and Primary Care Provider Grants.
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/09/03/help-us-invest-in-primary-care">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/06/17/healthcare-providers-are-essential-to-drowning-prevention">Healthcare Providers Are Essential to Drowning Prevention</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Jun 17, 2026, 9:27 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/06/17/healthcare-providers-are-essential-to-drowning-prevention">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+            <li>
+                <h3 class="mb-2 blog-list-title">
+                        <a href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/06/17/hpsm-programs-supporting-well-visits">HPSM Programs Supporting Well Visits</a>
+                </h3>
+                <div class="text-muted blog-list-date">
+                    Jun 17, 2026, 9:22 PM
+                </div>
+
+                <div class="blog-list-summary">
+                    
+                        <p>
+                            <a class="blog-list-btn ml-2" href="/provider/hpsm-provider-news/healthmatters-md/article/healthmattersmd/2026/06/17/hpsm-programs-supporting-well-visits">
+                                Read more<span class="ml-2 fas fa-chevron-right"></span>
+                            </a>
+                        </p>
+                </div>
+            </li>
+    </ul>
+
+        <div>
+            
+    <ul class="pagination">
+            <li class="page-item active">
+                <a class="page-link" href="/provider/hpsm-provider-news/healthmatters-md/-page-1-">1</a>
+            </li>
+            <li class="page-item ">
+                <a class="page-link" href="/provider/hpsm-provider-news/healthmatters-md/-page-2-">2</a>
+            </li>
+            <li class="page-item ">
+                <a class="page-link" href="/provider/hpsm-provider-news/healthmatters-md/-page-3-">3</a>
+            </li>
+            <li class="page-item ">
+                <a class="page-link" href="/provider/hpsm-provider-news/healthmatters-md/-page-4-">4</a>
+            </li>
+            <li class="page-item ">
+                <a class="page-link" href="/provider/hpsm-provider-news/healthmatters-md/-page-5-">5</a>
+            </li>
+            <li class="page-item ">
+                <a class="page-link" href="/provider/hpsm-provider-news/healthmatters-md/-page-6-">6</a>
+            </li>
+            <li class="page-item ">
+                <a class="page-link" href="/provider/hpsm-provider-news/healthmatters-md/-page-7-">7</a>
+            </li>
+            <li class="page-item ">
+                <a class="page-link" href="/provider/hpsm-provider-news/healthmatters-md/-page-8-">8</a>
+            </li>
+            <li class="page-item ">
+                <a class="page-link" href="/provider/hpsm-provider-news/healthmatters-md/-page-9-">9</a>
+            </li>
+    </ul>
+
+        </div>
+</div>
+</div>
+                </div>
+                <div class="container-fluid-margin"></div>
+            </div>
+        </div>
+    </div>
+    <div></div>
+    <div class="pre-footer reveal-fade-in">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="row pb-3">
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <img style="width:150px;" role="presentation" src="/assets/_img/hpsm-logo.png" alt="HPSM"/>
+                <p class="notranslate"><span class="block">801 Gateway Blvd., Suite 100</span><span class="block">South San Francisco, CA 94080</span></p>
+                <p>
+                    Phone:&nbsp;<span style="color:#2e9947;">650-616-0050</span>
+                    <br/>Fax:&nbsp;<span style="color:#2e9947;">650-616-0060</span>
+                    <br/>TTY:&nbsp;<span style="color:#2e9947;">1-800-735-2929</span>
+                    <br/>or&nbsp;dial&nbsp;<span style="color:#2e9947;">7-1-1</span>
+                </p>
+                <p class="mt-3">
+                    <a style="margin-left:0.5rem;margin-right:1.0rem;" rel="noreferrer" target="_blank" href="https://www.facebook.com/healthplanofsanmateo">
+                        <img style="display: inline;" width="24" height="24" src="https://www.hpsm.org/images/default-source/logos/facebook.svg?Status=Temp&sfvrsn=ac66c4ba_2" role="presentation" alt="facebook"/>
+                    </a>
+                    <a style="margin-left:1.0rem;" target="_blank" rel="noreferrer" href="https://www.instagram.com/healthplanofsanmateo/">
+                        <img style="display: inline;" width="24" height="24" src="https://www.hpsm.org/images/default-source/logos/instagram.svg?Status=Temp&sfvrsn=d4ddac80_2" role="presentation" alt="instagram"/>
+                    </a>
+                </p>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <a id="MemberFooterLink" class="text-lg text-capitalize" title="Members" href="/member">Members</a>
+                <a id="ProviderFooterLink" class="text-lg notranslate" title="Providers" href="/provider">Providers</a>
+                <a id="HealthTipsFooterLink" class="text-lg" title="Health Tips" href="/health-tips">Health Tips</a>
+                <a id="CareerFooterLink" class="text-lg" title="Careers" href="/job-seeker">Careers</a>
+                <a id="AboutUsFooterLink" class="text-lg" title="About HPSM" href="/about-us">About HPSM</a>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <ul style="line-height:1.5rem;">
+                    <li class="nav-item"><a id="ContactFooterLink" href="/contact-us">Contact Us</a></li>
+                    <li class="nav-item"><a id="LanguageFooterLink" href="https://www.hpsm.org/docs/default-source/member-notices/language-assistance-tagline.pdf">Language Assistance</a></li>
+                    <li class="nav-item"><a id="PrivacyFooterLink" href="/privacy-policy">Privacy Policy</a></li>
+                    <li class="nav-item"><a id="NDNFooterLink" href="/non-discrimination-notice">Non-Discrimination Notice</a></li>
+                    <li class="nav-item"><a id="AccessibilityFooterLink" href="/help/accessibility">Accessibility Statement</a></li>
+                    <li class="nav-item"><a id="ComplianceFooterLink" href="/about-us/governance/compliance">Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-3">
+            <div>
+                <div id="tagline">
+                    <p>Helping San Mateo County’s vulnerable and underinsured residents live the healthiest lives possible.</p>
+                </div>
+                <br/><br/>
+                <small class="notranslate">&#x24B8; 2025 Health Plan of San Mateo</small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="/sfrenderer/scripts/hpsm.js?v=PEGtkUu-D0c8y2xSA67X5LlK_hFj7CnRt3U-mHVHr50"></script>
+
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,es,zh-TW,tl',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+
+
+
+
+<script id="-1000563934" src="/sfrenderer/Scripts/SearchWidgets/search-box.min.js?assembly_name=Progress.Sitefinity.AspNetCore.Widgets&amp;version=-1104876236" type="text/javascript"></script></body>
+</html>

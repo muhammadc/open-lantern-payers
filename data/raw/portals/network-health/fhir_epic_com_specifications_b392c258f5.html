@@ -1,0 +1,1471 @@
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=10" />
+	<meta name="google" content="notranslate">
+	<title>Specifications - Epic on FHIR</title>
+	<link rel="SHORTCUT ICON" href="/Content/Images/favicon.ico" />
+	<link href="/Content/css?v=pxWObm5z_l_8yrX0dpJ307WjQ0b60HukO3lIzgFHYhI1" rel="stylesheet"/>
+
+	<script src="/bundles/head?v=6BKR4J-o-fiwEZxr09YE7R5aGuVvKR6mH02jSNZBNiE1"></script>
+
+	<script type="text/javascript" src="https://userweb.epic.com/Scripts/UserWeb.QuickSignin.js"></script>
+	<link rel="stylesheet" type="text/css" href="https://userweb.epic.com/Styles/UserWeb.QuickSignIn.css">
+</head>
+<body>
+	<script>
+		function QuickSignInShow(completeUrl, onSuccess, onAbort, onFailure, noWindow) {
+			UserWeb.QuickSignIn.Show(completeUrl, onSuccess, onAbort, onFailure, noWindow);
+		}
+	</script>
+
+	
+
+
+<nav class="navbar navbar-expand-lg">
+	
+<div id="IEStopSupportWarning" role="alert" class="ie-warning-notification-bar" style="display: none;">
+	<span class="icon-general" style="width: 16px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+    <path fill="#fff" d="M24.99,147.2c-5.82,.23-10.77-4.19-11.2-10,.29-2.9,1.44-5.65,3.3-7.9L68.39,22.5c1.2-5.53,5.95-9.58,11.6-9.9,5.44,.24,10.08,4.02,11.4,9.3l51.5,106.2h0c2.1,1.82,3.21,4.53,3,7.3-.25,6.13-5.17,11.05-11.3,11.3l-109.6,.5Z"/>
+    <path fill="currentColor" d="M79.99,16.4c3.79,.18,6.99,2.89,7.8,6.6v1.2l51,105,.5,1.1,.9,.9c1.32,1.18,1.99,2.93,1.8,4.7-.15,4.08-3.42,7.35-7.5,7.5H24.99c-3.85,.23-7.18-2.66-7.5-6.5,.27-2.19,1.13-4.27,2.5-6h0v-.5L71.79,24.2v-1.2c.85-3.85,4.26-6.6,8.2-6.6m0-7.5c-7.12,.19-13.25,5.09-15,12L13.99,126.9c-2.33,2.84-3.73,6.33-4,10,.27,8,6.98,14.27,14.98,14h110.02c8.2-.21,14.79-6.8,15-15,.2-3.76-1.26-7.42-4-10L94.99,20.9c-1.75-6.91-7.88-11.81-15-12Z"/>
+    <path fill="currentColor" d="M79.99,40.9c-10,0-10,8-10,19v10l10,31,10-31v-10c0-11,0-19-10-19Zm0,70c-5.52,0-10,4.48-10,10s4.48,10,10,10,10-4.48,10-10-4.48-10-10-10Z"/>
+</svg>
+</span><span>Internet Explorer is no longer supported. To avoid issues, switch to Chrome, Edge, or Firefox.</span>
+</div>
+
+<script type="text/javascript">
+	Epic.USCDI.PageLoad.AddToPageLoad(function () {
+		Epic.USCDI.Util.ShowIESupportWarningIfNeeded();
+	});
+</script>
+	<div class="container-fluid">
+		<a href="https://open.epic.com/" title="Go back to open.epic" class="header-logo-link navbar-brand">
+			<img src="/Content/images/Logo.png" class="header-logo" />
+		</a>
+		<div class="nav-spacer-xs"></div>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#headerContainer" aria-controls="headerContainer" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div id="headerContainer" class="collapse navbar-collapse">
+				<ul class="navbar-nav navbar-padding">
+					<li class="nav-item"><a href='/' title="Return to welcome page" class="nav-link">FHIR</a></li>
+
+					<li class="nav-item"><a class="nav-link mobile-link-box-btn active" href="/Specifications" id="Specifications">API Specifications</a></li>
+
+					<li class="nav-item">
+						<a id="SignUpToBuildApps" class="nav-link mobile-link-box-btndev" style="cursor: pointer;" onclick="window.open(Epic.USCDI.Util.GetFullUrl('Developer/Apps'), '_self');" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">
+							Build Apps
+						</a>
+					</li>
+
+					
+
+
+	<script>
+		ShowDocument: function Epic$USCDI$Dev$ShowDocument(documentId, section, pageLoad) {
+			documentId = documentId.toLowerCase();
+
+			var urlQueryString = "docId=" + documentId + (section ? "&section=" + section : "");
+			window.open(Epic.USCDI.Util.GetFullUrl("/Documentation?" + urlQueryString), "_self");
+		}
+	</script>
+<li class="nav-item dropdown">
+		<a class="nav-link dropdown-toggle" href="#" id="DocumentationDropdown" role="button" data-bs-toggle="dropdown" data-bs-target="DocumentationDropdown" aria-haspopup="true" aria-expanded="false">Documentation&nbsp;<span class="icon-general icon-nav" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor">
+	<path d="M136 59L122 45L80 87L38 45L24 59L80 115L136 59Z" />
+</svg></span></a>
+		<ul id="DocumentationDropdown" class="dropdown-menu" aria-labelledby="DocumentationDropdown" style="width: 100%;">
+				<li id="mnumcp" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("mcp")' role="menuitem">open.epic MCP</li>
+				<li id="mnuagent-factory-connectors" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("agent-factory-connectors")' role="menuitem">Agent Factory Connectors</li>
+				<li id="mnuchangelog" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("changelog")' role="menuitem">API Change Log</li>
+				<li id="mnuappfhirversion" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("appfhirversion")' role="menuitem">App Default FHIR Version</li>
+				<li id="mnuepiconfhirrequestprocess" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("epiconfhirrequestprocess")' role="menuitem">App Creation &amp; Request Process Overview</li>
+				<li id="mnudeveloperguidelines" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("developerguidelines")' role="menuitem">App Developer Guidelines</li>
+				<li id="mnueofcollaborate" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("eofcollaborate")' role="menuitem">Collaborate with Epic Community Members</li>
+				<li id="mnucds-hooks" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("cds-hooks")' role="menuitem">CDS Hooks Tutorial</li>
+				<li id="mnufhircast-developer-tutorial" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("fhircast-developer-tutorial")' role="menuitem">FHIRcast Tutorial</li>
+				<li id="mnudesigning_an_efficient_application" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("designing_an_efficient_application")' role="menuitem">Designing an Efficient Application</li>
+				<li id="mnuincreasingoauthsuccess" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("increasingoauthsuccess")' role="menuitem">Design Strategies to Increase Patient Data Sharing</li>
+				<li id="mnutestingguide" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("testingguide")' role="menuitem">Developer Testing Guide</li>
+				<li id="mnuepicidtypes" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("epicidtypes")' role="menuitem">ID Types for FHIR APIs</li>
+				<li id="mnufhir_bulk_data" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("fhir_bulk_data")' role="menuitem">FHIR Bulk Data Access Tutorial</li>
+				<li id="mnuimplementing" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("implementing")' role="menuitem">Implementing Apps at Epic Customers</li>
+				<li id="mnuinterfaces" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("interfaces")' role="menuitem">Interfaces (HL7v2)</li>
+				<li id="mnupatientfacingfhirapps" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("patientfacingfhirapps")' role="menuitem">Patient-Facing Apps Using FHIR</li>
+				<li id="mnuchlistingrequest" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("chlistingrequest")' role="menuitem">Requesting a Listing on Showroom</li>
+				<li id="mnusharing_web_resources" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("sharing_web_resources")' role="menuitem">Sharing Your App&#39;s Web Resources</li>
+				<li id="mnuepic_as_client_oauth" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("epic_as_client_oauth")' role="menuitem">Epic as a Backend OAuth 2.0 Client</li>
+				<li id="mnufhir" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("fhir")' role="menuitem">FHIR Tutorial</li>
+				<li id="mnuoauth2" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("oauth2")' role="menuitem">OAuth 2.0 Specification</li>
+				<li id="mnuoauth2tutorial" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("oauth2tutorial")' role="menuitem">OAuth 2.0 Tutorial</li>
+				<li id="mnueof_patientsearching" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("eof_patientsearching")' role="menuitem">Patient Searching and Matching</li>
+				<li id="mnusearchparameters" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("searchparameters")' role="menuitem">Search Parameters</li>
+				<li id="mnusgn" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("sgn")' role="menuitem">Sex, Gender, &amp; Names</li>
+				<li id="mnutestpatients" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("testpatients")' role="menuitem">Sandbox Test Data</li>
+				<li id="mnutroubleshooting_eof" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("troubleshooting_eof")' role="menuitem">Troubleshooting</li>
+				<li id="mnuusercontext" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick='Epic$USCDI$Dev$ShowDocument("usercontext")' role="menuitem">User Context</li>
+		</ul>
+</li>
+
+
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" id="JumpToDropdown" role="button" data-bs-toggle="dropdown" data-bs-target="JumpToDropdown" aria-haspopup="true" aria-expanded="false">Jump To&nbsp;<span class="icon-general icon-nav" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor">
+	<path d="M136 59L122 45L80 87L38 45L24 59L80 115L136 59Z" />
+</svg></span></a>
+
+						<ul id="JumpToDropdown" class="dropdown-menu" aria-labelledby="JumpToDropdown" style="width: 100%;">
+								<li tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="window.open('https://showroom.epic.com/');" role="menuitem">Showroom</li>
+							<li tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="window.open('https://open.epic.com/');" role="menuitem">open.epic</li>
+							<li tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="window.open('https://open.epic.com/Conference');" role="menuitem">Open@Epic Conference</li>
+						</ul>
+					</li>
+				</ul>
+				<div class="nav-spacer-lg"></div>
+				<ul class="navbar-nav navbar-padding" style="align-self: start;">
+					<li>
+						<button id="divLearnMoreAndSignup" type="button" class="link-box-btn link-box-btn-dev cursorHand invert-link-box-btn-dev" onclick="window.open(Epic.USCDI.Util.GetFullUrl('Developer/Index'), '_self');" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">
+							Sign Up
+						</button>
+					</li>
+					<li class="loginListItem" data-bind="css: {menuselected: 'Specifications' == 'Login'}">
+						<a class="link-box-btn link-box-btn-dev cursorHand" title="Login" id="userLoginMenu" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event, true);" onclick="return Epic.USCDI.PageLoad.ShowLoginContextMenu(false);">Login&nbsp;<span class="icon-general icon-nav" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor">
+	<path d="M136 59L122 45L80 87L38 45L24 59L80 115L136 59Z" />
+</svg></span></a>
+						<div class="position-relative">
+	<div class="loginContextMenu" style="z-index:2;">
+		<div id="LoginContextMenuChoose">
+			<span class="log-in-header" id="LogInHeader">Log in with</span>
+			<div id="loginContextUserWebLogin" class="link-btn" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="return Epic.USCDI.Login.CustomerLoginClicked('%2fSpecifications');" aria-label="Log in with your Epic UserWeb account" tabindex="0">
+				<span style="display: none;">Epic UserWeb</span><img src="/Content/images/UserWeb.png" alt="Epic UserWeb" aria-label="Log in with your Epic UserWeb account" />
+			</div>
+			<div style="height: 1em; text-align: center; margin: 0.5em 0 1em; border: none 1px rgb(120, 120, 120); border-bottom-style: solid;">
+				<span style="padding: 0px 0.5em; background-color: white;">or</span>
+			</div>
+			<button id="LoginContextUSCDILogin" class="remove-button-style link-btn" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="return Epic.USCDI.Login.VendorLoginClicked('%2fSpecifications');" aria-label="Log in with your Epic on FHIR account" tabindex="0">
+				<span class="epic-on-fhir-login-text">Epic on FHIR</span>
+			</button>
+		</div>
+	</div>
+</div>
+					</li>
+				</ul>
+		</div>
+<form action="/Error/LogJSEvent" id="errorForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="4evlxynBjcjUxHVjY4jtoYmJvedppXI_3OdWAO4WkPX7hY_tT1k2CmVub5oaMVACo5EG2mjgAKowgXT2XduY9im6uPyANup1u2ur6ngEOqE1" /></form>	</div>
+</nav>
+<div class="loginOverlay" onclick="return Epic.USCDI.PageLoad.HideLoginContextMenu();"></div>
+
+
+<script>
+	Epic.USCDI.PageLoad.AddToPageLoad(function () {
+		$(".hover-dropdown").hover(function () {
+			$(this).children(".dropdown-toggle").dropdown("toggle");
+		});
+	});
+</script>
+	<div id="IESupportedWarningBodyPadding" style="padding-top: 3em; display: none;"></div>
+	<div class="body-background">
+		<div>
+			<div id="bodyContainer" class="container body-content" style="min-height: 100%;">
+				<div class="row row-body-content">
+					
+
+
+<div id="SpecificationsView">
+
+	
+	
+
+
+<div class="side-by-side-columns">
+	<div id="ApisFilterPane" class="col-lg-4 col-body-content col-body-content-transparent" data-bind="visible: (ViewMode() < 2)">
+		<div data-bind="visible: !(FilterManager.UnFilteredCount() > 0 || FilterManager.FilteredCount() > 0)" style="min-height: 280px;">
+			<div class="d-flex align-self-center align-items-center justify-content-center" style="justify-self: center">
+	<div class="d-flex align-self-center align-items-center" style="justify-self: center">
+		<div class="spinner-border ms-auto" role="status" aria-hidden="true"></div>
+		<strong>Loading...</strong>
+	</div>
+</div>
+		</div>
+		<div style="display: none;margin-top: 18px;" data-bind="visible: (FilterManager.UnFilteredCount() > 0 || FilterManager.FilteredCount() > 0)">
+			<div class="input-group" data-bind="with: Filters">
+				<input id="srchText" type="text" data-bind="textInput: SearchValue, valueUpdate: 'afterkeydown'" data class="form-control" placeholder="Search APIs" autofocus />
+				<button class="btn btn-light btn-icon" type="button">
+					<span class="icon-general"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor"><path d="M95,20A35,35,0,1,1,60,55,35,35,0,0,1,95,20M95,0a55,55,0,1,0,55,55A55,55,0,0,0,95,0Z"/><path d="M50,100,20,120S0,140,10,150s30-10,30-10l20-30Z"/></svg></span>
+				</button>
+			</div>
+			<div class="row mt-2">
+				<div class="col-12 position-relative" data-bind="visible: AvailableTypes().length > 0">
+					<button type="button" class="btn btn-sm btn-light" style="width:100%;overflow-x:hidden;" data-bs-toggle="dropdown">
+						<span class="spanFilterSel" data-bind="text: GetTypeName.call($root, Filters().SearchByType())"></span>
+						<!-- ko if: GetTypeName.call($root, Filters().SearchByType()) == "FHIR"-->&nbsp;
+						<img src="/Content/images/fhir-flame.png" style="width:30px; margin-left:-22px" alt="FHIR logo" title="FHIR Resource" />
+						<!-- /ko -->
+						&nbsp;
+					</button>
+					<ul class="dropdown-menu specifications-dropdown" role="menu">
+						<li class="dropdown-link">
+							<span class="text" data-bind="click: $root.Filters().FilterByType.bind($root.Filters(), null), css: { active: $root.Filters().SearchByType() == null }" tabindex="0" onkeydown="Epic.USCDI.Util.RaiseClickEventOnEnter(event,true)">
+								<span>All</span>
+							</span>
+						</li>
+						<!-- ko foreach: AvailableTypes -->
+						<li class="dropdown-link">
+							<span class="text" data-bind="click: $root.Filters().FilterByType.bind($root.Filters(), $data), css: { active: $root.Filters().SearchByType() == Id }" tabindex="0" onkeydown="Epic.USCDI.Util.RaiseClickEventOnEnter(event,true)">
+								<span data-bind="text: Name"></span>
+								<!-- ko if: Name == "FHIR"-->
+								<img src="/Content/images/fhir-flame.png" style="width:30px; margin-left:-12px" alt="" title="FHIR Resource" />
+								<!-- /ko -->
+							</span>
+						</li>
+						<!-- /ko -->
+					</ul>
+				</div>
+			</div>
+
+			<div style="font-size:0.8em; margin-top:4px;" data-bind="text: FilterManager.DisplayText"></div>
+
+			<div style="display: none;" data-bind="visible: (FilterManager.UnFilteredCount() > 0)">
+				<!-- ko with: $root.Filters -->
+				<div id="divApiFilterScrollRegion" class="scrollable-menu list-group" style="position: relative; z-index: 20; margin-top: 10px; margin-bottom: 0;" data-bind="foreach: $root.AvailableApis">
+					<!-- ko if: !$data.IsFiltered() -->
+					<span class="list-group-item" style="padding: .2em .2em; cursor:pointer;" data-bind="click: function(data, event) { $root.ApiSelected($data); }, attr: { id: 'APIListItem' + $data.Id }" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event, true);" tabindex="0">
+						<a data-bind="text: $data.Name(), css: { active: ($root.SelectedApi().ObservableId() == $data.ObservableId()) }"></a>
+					</span>
+					<!-- /ko -->
+				</div>
+				<!-- /ko -->
+			</div>
+
+			<div class="row" style="display: none" data-bind="visible: (FilterManager.UnFilteredCount() == 0 && FilterManager.FilteredCount() > 0 && AvailableApis().length > 0)">
+				<div class="failed-search" data-bind="visible: (FilterManager.UnFilteredCount() == 0 && AvailableApis().length > 0)">
+					<h3>We couldn't find any APIs that match your search criteria.</h3>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="ApiDocumentationWrapper" class="col-body-content col-lg-8" data-bind="css: { 'col-lg-8': (ViewMode() < 2), 'col-lg-12': (ViewMode() >= 2)  }">
+
+		<div id="divApiNotSelected" style="display: none; text-align: center;" data-bind="visible: ViewMode()===0">
+			<img style="max-width: 40%;" src="/content/images/Honeycomb_Logo_Large.png" alt="API logo" />
+			<h3 class="text-warning">Select an API to get started.</h3>
+			<p class="body-text">With Epic's publicly available HL7® FHIR® standard APIs, you can design your software to interoperate with the Epic comprehensive health record at clinics, hospitals, and health systems worldwide. No purchase is necessary to access the specifications or work with an Epic customer that licenses API technology and services.</p>
+		</div>
+		<div id="divApiTestRoot" style="display: none;" data-bind="visible: (ViewMode()!==0)">
+			<!-- ko if: ViewMode() === 1 && $root.SelectedApi().ObservableId() < 1 -->
+			<div class="d-flex align-self-center align-items-center justify-content-center" style="justify-self: center">
+	<div class="d-flex align-self-center align-items-center" style="justify-self: center">
+		<div class="spinner-border ms-auto" role="status" aria-hidden="true"></div>
+		<strong>Loading...</strong>
+	</div>
+</div>
+			<!-- /ko -->
+			<!-- ko if: $root.SelectedApi().ObservableId() > 0 -->
+			<div class="row">
+				<div class="col-md-12">
+					<h3 class="body-header body-header-without-subtext" style="margin-top: 0; margin-bottom: 1em;" data-bind="text: SelectedApi().Name()"></h3>
+					<span class="api-type-decorator" data-bind="text: ($root.SelectedApi() != null ? $root.SelectedApi().API_TypeName() : ''), visible: ($root.SelectedApi() && $root.SelectedApi().API_TypeName())" style="display: none;"></span>
+				</div>
+			</div>
+			<!-- /ko -->
+
+			<div class="row">
+				<div class="side-by-side-columns">
+					
+					<div id="divApiDoc" style="display: none;" data-bind="visible: (ViewMode()==1 || ViewMode()==2), css: {'col-sm-6': (ViewMode() == 2), 'col-sm-12': (ViewMode() == 1)}">
+						
+
+<div id="ScrollableApiDocumentation" data-bind="with: SelectedApi, css: { 'scrollable-menu': ($root.ViewMode()!==0) }">
+
+	<!-- ko if: Documentation-->
+	<div data-bind="with: Documentation">
+		<!-- ko foreach: $data.Banners -->
+			<div class="warning-banner" data-bind="attr: { id: ('KOWarningBanner' + Id) }, visible: !!$data" style="display: none;">
+		<span class="notice-item">
+			<span aria-hidden="true" class="icon-general icon-info" style="width: 21px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M85.5 109c-.7-15.5 8.3-47.8 8.3-47.8H70.3s-5.6 28-6.8 35-2.5 18.1-1.5 21c3.5 10.1 4.5 14 18.9 14s19.8-18.6 19.8-18.6-14.5 10.7-15.2-3.6zm-14-59.3l26 .3 4-19.7-26-.3z"/><path d="M80 10c-38.7 0-70 31.3-70 70s31.3 70 70 70 70-31.3 70-70-31.3-70-70-70zm0 130c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z"/></svg></span>
+		</span>
+		<span class="main-text" data-bind="html: Text"></span>
+	</div>
+
+		<!-- /ko -->
+		<!-- ko if: $root.SelectedApi().ObservableId() > 0 -->
+		<span class="document-section body-header">General Information</span>
+		<!-- /ko -->
+		<!-- ko if: (!Epic.USCDI.Util.IsNullOrEmpty(HttpMethod()) && HttpMethod().length > 0) -->
+		<div class="row" style="margin-right: .25em;">
+			<div class="col-6 text-warning">HTTP Method:</div>
+			<div class="col-6" data-bind="text: HttpMethod()"></div>
+		</div>
+		<!-- /ko -->
+		<!-- ko if: !Epic.USCDI.Util.IsNullOrEmpty(UrlTemplate())-->
+		<div class="row" style="margin-right: .25em;">
+			<div class="col-6 text-warning">URL Template:</div>
+			<div class="col-6" style="word-wrap:break-word;" data-bind="text: UrlTemplate"></div>
+		</div>
+		<!-- /ko -->
+		<!-- ko if: !Epic.USCDI.Util.IsNullOrEmpty(UsageScopes())-->
+		<div class="row" style="margin-right: .25em;">
+			<!-- ko if: SupportsOAuth2-->
+			<div class="col-6 text-warning">
+				Supported OAuth 2.0 User Types:
+				<a href="https://fhir.epic.com/Documentation?docId=usercontext" class="bootstrap-tooltip-icon icon-general" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom" title="An app needs to have a matching user type in order to use this API." aria-label="An app needs to have a matching user type in order to use this API." style="text-decoration: unset;">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M80.2,10.2a70,70,0,1,0,70,70A70,70,0,0,0,80.2,10.2Zm9.91,120.27a12.64,12.64,0,0,1-2.4,3.61,11.82,11.82,0,0,1-3.7,2.4,12.7,12.7,0,0,1-4.91.8,14.86,14.86,0,0,1-4.91-.8,11.82,11.82,0,0,1-3.7-2.4,9.84,9.84,0,0,1-2.41-3.61,10.76,10.76,0,0,1-.8-4.4,13.31,13.31,0,0,1,.8-4.51A12.6,12.6,0,0,1,70.49,118a11.82,11.82,0,0,1,3.7-2.4,12.66,12.66,0,0,1,4.91-.8,14.9,14.9,0,0,1,4.91.8,11.82,11.82,0,0,1,3.7,2.4,10,10,0,0,1,2.4,3.61,11.09,11.09,0,0,1,.81,4.51A10.31,10.31,0,0,1,90.11,130.47Zm21.74-65a31.71,31.71,0,0,1-4,7.41A50.94,50.94,0,0,1,102,79.5c-2.1,2.1-4.41,4.31-6.91,6.51a23.27,23.27,0,0,0-3.4,3.8,22.88,22.88,0,0,0-2.21,4,21.17,21.17,0,0,0-1.2,4.51,40.74,40.74,0,0,0-.4,5.2H69.28a58.1,58.1,0,0,1,.61-8.91,27.28,27.28,0,0,1,1.9-7.21,22,22,0,0,1,3.5-6.11,45.64,45.64,0,0,1,5.21-5.71c1.7-1.4,3.2-2.9,4.71-4.3a42.3,42.3,0,0,0,3.6-4.11,17.32,17.32,0,0,0,2.41-4.4,13.55,13.55,0,0,0,.8-5c0-4.11-.9-7.31-2.91-9.32s-4.7-3-8.51-3a16.32,16.32,0,0,0-4.41.7,12.62,12.62,0,0,0-3.9,2.2,12.68,12.68,0,0,0-2.71,3.91A16.11,16.11,0,0,0,68.48,58H47.15c.1-5.21.9-9.62,2.71-13.32A26.36,26.36,0,0,1,57,35.34a30.84,30.84,0,0,1,10.51-5.51,46,46,0,0,1,13-1.8,48.59,48.59,0,0,1,13.82,1.9,26.88,26.88,0,0,1,10.21,5.51,23,23,0,0,1,6.41,9.11,31.63,31.63,0,0,1,2.21,12.32A23.61,23.61,0,0,1,111.85,65.48Z"/></svg>
+				</a>
+			</div>
+			<!-- /ko -->
+			<!-- ko ifnot: SupportsOAuth2-->
+			<div class="col-6 text-warning">
+				Supported User Types:
+				<a href="https://fhir.epic.com/Documentation?docId=usercontext" class="bootstrap-tooltip-icon icon-general" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom" title="An app needs to have a matching user type in order to use this API." aria-label="An app needs to have a matching user type in order to use this API." style="text-decoration: unset;">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M80.2,10.2a70,70,0,1,0,70,70A70,70,0,0,0,80.2,10.2Zm9.91,120.27a12.64,12.64,0,0,1-2.4,3.61,11.82,11.82,0,0,1-3.7,2.4,12.7,12.7,0,0,1-4.91.8,14.86,14.86,0,0,1-4.91-.8,11.82,11.82,0,0,1-3.7-2.4,9.84,9.84,0,0,1-2.41-3.61,10.76,10.76,0,0,1-.8-4.4,13.31,13.31,0,0,1,.8-4.51A12.6,12.6,0,0,1,70.49,118a11.82,11.82,0,0,1,3.7-2.4,12.66,12.66,0,0,1,4.91-.8,14.9,14.9,0,0,1,4.91.8,11.82,11.82,0,0,1,3.7,2.4,10,10,0,0,1,2.4,3.61,11.09,11.09,0,0,1,.81,4.51A10.31,10.31,0,0,1,90.11,130.47Zm21.74-65a31.71,31.71,0,0,1-4,7.41A50.94,50.94,0,0,1,102,79.5c-2.1,2.1-4.41,4.31-6.91,6.51a23.27,23.27,0,0,0-3.4,3.8,22.88,22.88,0,0,0-2.21,4,21.17,21.17,0,0,0-1.2,4.51,40.74,40.74,0,0,0-.4,5.2H69.28a58.1,58.1,0,0,1,.61-8.91,27.28,27.28,0,0,1,1.9-7.21,22,22,0,0,1,3.5-6.11,45.64,45.64,0,0,1,5.21-5.71c1.7-1.4,3.2-2.9,4.71-4.3a42.3,42.3,0,0,0,3.6-4.11,17.32,17.32,0,0,0,2.41-4.4,13.55,13.55,0,0,0,.8-5c0-4.11-.9-7.31-2.91-9.32s-4.7-3-8.51-3a16.32,16.32,0,0,0-4.41.7,12.62,12.62,0,0,0-3.9,2.2,12.68,12.68,0,0,0-2.71,3.91A16.11,16.11,0,0,0,68.48,58H47.15c.1-5.21.9-9.62,2.71-13.32A26.36,26.36,0,0,1,57,35.34a30.84,30.84,0,0,1,10.51-5.51,46,46,0,0,1,13-1.8,48.59,48.59,0,0,1,13.82,1.9,26.88,26.88,0,0,1,10.21,5.51,23,23,0,0,1,6.41,9.11,31.63,31.63,0,0,1,2.21,12.32A23.61,23.61,0,0,1,111.85,65.48Z"/></svg>
+				</a>
+			</div>
+			<!-- /ko -->
+			<div class="col-6" style="word-wrap:break-word;" data-bind="text: UsageScopes()"></div>
+		</div>
+		<!-- /ko -->
+		<!-- ko if: $parent.IsOutgoing() -->
+		<div class="row" style="margin-right: .25em;">
+			<div class="col-6 text-warning" title="Whether usage of this outgoing API requires a client ID to be included with each request. The client ID must be scoped for this outgoing API.">Performs Scope Validation:</div>
+			<div class="col-6" data-bind="text: PerformsScopeValidation()"></div>
+		</div>
+		<!-- /ko -->
+		<!-- ko if: !Epic.USCDI.Util.IsNullOrEmpty($parent.API_ALaCarteName())-->
+		<div class="row" style="margin-right: .25em;">
+			<div class="col-6 text-warning">Subset of USCDI API Type:</div>
+			<div class="col-6" style="word-wrap:break-word;" data-bind="text: $parent.API_ALaCarteName"></div>
+		</div>
+		<!-- /ko -->
+		<!-- ko if: !Epic.USCDI.Util.IsNullOrEmpty($parent.API_GroupName())-->
+		<div class="row" style="margin-right: .25em;">
+			<div class="col-6 text-warning">API Group:</div>
+			<div class="col-6" style="word-wrap:break-word;" data-bind="text: $parent.API_GroupName"></div>
+		</div>
+		<!-- /ko -->
+		<!-- ko if: DisplayMyChartActivity -->
+		<div class="row" style="margin-right: .25em;">
+			<div class="col-6 text-warning">
+				MyChart Activity:
+				<a href="https://fhir.epic.com/Documentation?docId=patientfacingapps" class="bootstrap-tooltip-icon icon-general" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Community members' annual MyChart subscription counts are based on MyChart activity and could therefore be impacted." aria-label="Community members' annual MyChart subscription counts are based on MyChart activity and could therefore be impacted." style="text-decoration: unset;">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M80.2,10.2a70,70,0,1,0,70,70A70,70,0,0,0,80.2,10.2Zm9.91,120.27a12.64,12.64,0,0,1-2.4,3.61,11.82,11.82,0,0,1-3.7,2.4,12.7,12.7,0,0,1-4.91.8,14.86,14.86,0,0,1-4.91-.8,11.82,11.82,0,0,1-3.7-2.4,9.84,9.84,0,0,1-2.41-3.61,10.76,10.76,0,0,1-.8-4.4,13.31,13.31,0,0,1,.8-4.51A12.6,12.6,0,0,1,70.49,118a11.82,11.82,0,0,1,3.7-2.4,12.66,12.66,0,0,1,4.91-.8,14.9,14.9,0,0,1,4.91.8,11.82,11.82,0,0,1,3.7,2.4,10,10,0,0,1,2.4,3.61,11.09,11.09,0,0,1,.81,4.51A10.31,10.31,0,0,1,90.11,130.47Zm21.74-65a31.71,31.71,0,0,1-4,7.41A50.94,50.94,0,0,1,102,79.5c-2.1,2.1-4.41,4.31-6.91,6.51a23.27,23.27,0,0,0-3.4,3.8,22.88,22.88,0,0,0-2.21,4,21.17,21.17,0,0,0-1.2,4.51,40.74,40.74,0,0,0-.4,5.2H69.28a58.1,58.1,0,0,1,.61-8.91,27.28,27.28,0,0,1,1.9-7.21,22,22,0,0,1,3.5-6.11,45.64,45.64,0,0,1,5.21-5.71c1.7-1.4,3.2-2.9,4.71-4.3a42.3,42.3,0,0,0,3.6-4.11,17.32,17.32,0,0,0,2.41-4.4,13.55,13.55,0,0,0,.8-5c0-4.11-.9-7.31-2.91-9.32s-4.7-3-8.51-3a16.32,16.32,0,0,0-4.41.7,12.62,12.62,0,0,0-3.9,2.2,12.68,12.68,0,0,0-2.71,3.91A16.11,16.11,0,0,0,68.48,58H47.15c.1-5.21.9-9.62,2.71-13.32A26.36,26.36,0,0,1,57,35.34a30.84,30.84,0,0,1,10.51-5.51,46,46,0,0,1,13-1.8,48.59,48.59,0,0,1,13.82,1.9,26.88,26.88,0,0,1,10.21,5.51,23,23,0,0,1,6.41,9.11,31.63,31.63,0,0,1,2.21,12.32A23.61,23.61,0,0,1,111.85,65.48Z"/></svg>
+				</a>
+			</div>
+			<div class="col-6">
+				<span data-bind="text: MyChartActivityValue"></span>
+				<a href="https://fhir.epic.com/Documentation?docId=patientfacingapps" class="bootstrap-tooltip-icon icon-general" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bind="attr: { 'title': MyChartActivityHelpText, href: MyChartActivityHelpLink }" style="text-decoration: unset;">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M80.2,10.2a70,70,0,1,0,70,70A70,70,0,0,0,80.2,10.2Zm9.91,120.27a12.64,12.64,0,0,1-2.4,3.61,11.82,11.82,0,0,1-3.7,2.4,12.7,12.7,0,0,1-4.91.8,14.86,14.86,0,0,1-4.91-.8,11.82,11.82,0,0,1-3.7-2.4,9.84,9.84,0,0,1-2.41-3.61,10.76,10.76,0,0,1-.8-4.4,13.31,13.31,0,0,1,.8-4.51A12.6,12.6,0,0,1,70.49,118a11.82,11.82,0,0,1,3.7-2.4,12.66,12.66,0,0,1,4.91-.8,14.9,14.9,0,0,1,4.91.8,11.82,11.82,0,0,1,3.7,2.4,10,10,0,0,1,2.4,3.61,11.09,11.09,0,0,1,.81,4.51A10.31,10.31,0,0,1,90.11,130.47Zm21.74-65a31.71,31.71,0,0,1-4,7.41A50.94,50.94,0,0,1,102,79.5c-2.1,2.1-4.41,4.31-6.91,6.51a23.27,23.27,0,0,0-3.4,3.8,22.88,22.88,0,0,0-2.21,4,21.17,21.17,0,0,0-1.2,4.51,40.74,40.74,0,0,0-.4,5.2H69.28a58.1,58.1,0,0,1,.61-8.91,27.28,27.28,0,0,1,1.9-7.21,22,22,0,0,1,3.5-6.11,45.64,45.64,0,0,1,5.21-5.71c1.7-1.4,3.2-2.9,4.71-4.3a42.3,42.3,0,0,0,3.6-4.11,17.32,17.32,0,0,0,2.41-4.4,13.55,13.55,0,0,0,.8-5c0-4.11-.9-7.31-2.91-9.32s-4.7-3-8.51-3a16.32,16.32,0,0,0-4.41.7,12.62,12.62,0,0,0-3.9,2.2,12.68,12.68,0,0,0-2.71,3.91A16.11,16.11,0,0,0,68.48,58H47.15c.1-5.21.9-9.62,2.71-13.32A26.36,26.36,0,0,1,57,35.34a30.84,30.84,0,0,1,10.51-5.51,46,46,0,0,1,13-1.8,48.59,48.59,0,0,1,13.82,1.9,26.88,26.88,0,0,1,10.21,5.51,23,23,0,0,1,6.41,9.11,31.63,31.63,0,0,1,2.21,12.32A23.61,23.61,0,0,1,111.85,65.48Z"/></svg>
+				</a>
+			</div>
+		</div>
+		<!-- /ko -->
+		<!-- ko if: !Epic.USCDI.Util.IsNullOrEmpty(Description()) -->
+		<h3 class="document-section">Description</h3>
+		<div data-bind="html: Description()" class="body-text"></div>
+		<!-- /ko -->
+		<!-- ko if: $parent.IsFhir() && $parent.InPatientAndOtherContext() -->
+		<div class="body-text">
+			<p>
+				This API may behave differently when used in a patient-facing context. See the <a tabindex="0" style="cursor: pointer" onclick="Epic$USCDI$Dev$ShowDocument('patientfacingfhirapps')" onkeydown="Epic.USCDI.Util.RaiseClickEventOnEnter(event, true)">Patient-Facing Apps Using FHIR</a> document for more information.
+			</p>
+		</div>
+		<!-- /ko -->
+		<!-- ko if: $data.SampleRequest()-->
+		<div style="position: relative; width: 100%; cursor: pointer;" data-bind="click: $data.SectionExpandedRequest.bind($data, !$data.SectionExpandedRequest())">
+			<span class="icon-general" style="width: 14px;">
+				<!-- ko if: SectionExpandedRequest() -->
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor"><g><path d="M20 60h120v40H20z"/></g></svg>
+				<!-- /ko -->
+				<!-- ko if: !SectionExpandedRequest() -->
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor"><g><polygon points="140,60 100,60 100,20 60,20 60,60 20,60 20,100 60,100 60,140 100,140 100,100 140,100 "/></g></svg>
+
+				<!-- /ko -->
+			</span>
+			<span class="document-section body-header" style="font-size: 1.2em;">Request:</span>
+		</div>
+		<pre data-bind="html: ($data.SectionExpandedRequest() ? $data.SampleRequest() : '...'), click: (!$data.SectionExpandedRequest() ? $data.SectionExpandedRequest.bind($data, !$data.SectionExpandedRequest()) : null)" class="ApiSampleObject"></pre>
+		<!-- /ko -->
+		<!-- ko if: Request() != null && Request().Properties().length > 0 -->
+		<div data-bind="with: Request">
+			<div class="api-documentation-table-wrapper">
+				<table class="api-documentation-table">
+					<thead style="font-weight: bolder;">
+						<tr>
+							<th class="col-4">Name</th>
+							<th class="col-6">Description</th>
+							<th class="col-1" style="min-width: 110px;">Is&nbsp;Optional</th>
+							<th class="col-1" style="min-width: 90px;">Is&nbsp;Array</th>
+						</tr>
+					</thead>
+					<tbody>
+						<!-- ko foreach: Properties -->
+						<!-- ko if: XType() != 'xsd:complex' -->
+						<tr>
+							<td class="col-4">
+								<span style="font-weight: bolder" data-bind="text: Name()"></span>
+								(
+								<span data-bind="visible: (RelId() != null)"><span data-bind="text: XType()"></span></span>
+								<span style="font-size: smaller;" data-bind="visible: (RelId() == null), text: XType()"></span>
+								)
+								<span data-bind="attr: { id: ('#api=' + $root.SelectedApi().Id + '&ref=' + Id()) }, text: ('')" style="position: relative; top: 0; padding-top: 145px;"></span>
+							</td>
+							<td class="col-6" data-bind="html: Content()"></td>
+							<td class="col-1 text-center" data-bind="text: Opt()"></td>
+							<td class="col-1 text-center" data-bind="text: Unb()"></td>
+						</tr>
+						<!-- /ko -->
+						<!-- /ko -->
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<!-- /ko-->
+		<!-- ko if: RequestParameterType() != null && RequestParameterType().Parameters().length > 0 -->
+		<div data-bind="with: RequestParameterType">
+			<!-- ko if: PostFilterParamsCount() > 0 -->
+			<!-- ko if: PostFilterParamsCount() < Parameters().length -->
+			<h3 class="document-section">Native Request Elements</h3>
+			<div class="api-documentation-table-wrapper">
+	
+	<!-- ko if: $parent.ParameterSource() == 1 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<th class="col-6">Description</th>
+				<th class="col-1" style="min-width: 110px;">Is&nbsp;Optional</th>
+				<th class="col-1" style="min-width: 90px;">Is&nbsp;Array</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  false -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- ko if: Optional() != null -->
+				<!-- ko if: OptionalIsSimple -->
+				<td class="col-1" data-bind="text: Optional().toLowerCase()"></td>
+				<!-- /ko -->
+				<!-- ko if: !OptionalIsSimple() -->
+				<td class="col-1" style="white-space: pre">conditional&nbsp;<span tabindex="0" class="icon-general bootstrap-tooltip-icon" style="width: 20px; margin-left: -3px;" data-bs-toggle="tooltip" data-bs-placement="bottom"  data-bind="attr: { title: Optional }"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M85.5 109c-.7-15.5 8.3-47.8 8.3-47.8H70.3s-5.6 28-6.8 35-2.5 18.1-1.5 21c3.5 10.1 4.5 14 18.9 14s19.8-18.6 19.8-18.6-14.5 10.7-15.2-3.6zm-14-59.3l26 .3 4-19.7-26-.3z"/><path d="M80 10c-38.7 0-70 31.3-70 70s31.3 70 70 70 70-31.3 70-70-31.3-70-70-70zm0 130c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z"/></svg></span></td>
+				<!-- /ko -->
+				<!-- /ko -->
+				<td class="col-1" data-bind="text: IsArray()"></td>
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+	<!-- ko if: $parent.ParameterSource() == 2 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<!-- ko if: AnyDescription -->
+				<th class="col-6">Description</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && AnyRequirement() -->
+				<th class="col-1">Requirement</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeCardinalityColumn() && AnyCardinality() -->
+				<th class="col-1">Cardinality</th>
+				<!-- /ko -->
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  false -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<!-- ko if: $parent.AnyDescription -->
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && $parent.AnyRequirement() -->
+				<td class="col-1">
+					<div data-bind="html: Optional"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: $parent.IncludeCardinalityColumn() && $parent.AnyCardinality() -->
+				<td class="col-1">
+					<div data-bind="html: Cardinality"></div>
+				</td>
+				<!-- /ko -->
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+</div>
+			<h3 class="document-section">Post-filter Request Elements</h3>
+			<div class="api-documentation-table-wrapper">
+	<p>Starting in the May 2024 version of Epic, the following search parameters that use a post-filtering mechanism are available. When responding to a request, the Epic FHIR server first retrieves all results that match your search (using any native search parameters you’ve provided), then filters down those results based on the additional post-filtered parameters you’ve specified.</p> <p>For more information about post-filter parameters and related considerations, refer to the General Considerations section of the <a href="https://fhir.epic.com/Documentation?docId=searchparameters">FHIR Search Parameters</a> document.</p>
+	<!-- ko if: $parent.ParameterSource() == 1 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<th class="col-6">Description</th>
+				<th class="col-1" style="min-width: 110px;">Is&nbsp;Optional</th>
+				<th class="col-1" style="min-width: 90px;">Is&nbsp;Array</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  true -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- ko if: Optional() != null -->
+				<!-- ko if: OptionalIsSimple -->
+				<td class="col-1" data-bind="text: Optional().toLowerCase()"></td>
+				<!-- /ko -->
+				<!-- ko if: !OptionalIsSimple() -->
+				<td class="col-1" style="white-space: pre">conditional&nbsp;<span tabindex="0" class="icon-general bootstrap-tooltip-icon" style="width: 20px; margin-left: -3px;" data-bs-toggle="tooltip" data-bs-placement="bottom"  data-bind="attr: { title: Optional }"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M85.5 109c-.7-15.5 8.3-47.8 8.3-47.8H70.3s-5.6 28-6.8 35-2.5 18.1-1.5 21c3.5 10.1 4.5 14 18.9 14s19.8-18.6 19.8-18.6-14.5 10.7-15.2-3.6zm-14-59.3l26 .3 4-19.7-26-.3z"/><path d="M80 10c-38.7 0-70 31.3-70 70s31.3 70 70 70 70-31.3 70-70-31.3-70-70-70zm0 130c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z"/></svg></span></td>
+				<!-- /ko -->
+				<!-- /ko -->
+				<td class="col-1" data-bind="text: IsArray()"></td>
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+	<!-- ko if: $parent.ParameterSource() == 2 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<!-- ko if: AnyDescription -->
+				<th class="col-6">Description</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && AnyRequirement() -->
+				<th class="col-1">Requirement</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeCardinalityColumn() && AnyCardinality() -->
+				<th class="col-1">Cardinality</th>
+				<!-- /ko -->
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  true -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<!-- ko if: $parent.AnyDescription -->
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && $parent.AnyRequirement() -->
+				<td class="col-1">
+					<div data-bind="html: Optional"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: $parent.IncludeCardinalityColumn() && $parent.AnyCardinality() -->
+				<td class="col-1">
+					<div data-bind="html: Cardinality"></div>
+				</td>
+				<!-- /ko -->
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+</div>
+			<!--/ko -->
+			<!-- ko ifnot: PostFilterParamsCount() < Parameters().length -->
+			<h3 class="document-section">Post-filter Request Elements</h3>
+			<div class="api-documentation-table-wrapper">
+	<p>Starting in the May 2024 version of Epic, the following search parameters that use a post-filtering mechanism are available. When responding to a request, the Epic FHIR server first retrieves all results that match your search (using any native search parameters you’ve provided), then filters down those results based on the additional post-filtered parameters you’ve specified.</p> <p>For more information about post-filter parameters and related considerations, refer to the General Considerations section of the <a href="https://fhir.epic.com/Documentation?docId=searchparameters">FHIR Search Parameters</a> document.</p>
+	<!-- ko if: $parent.ParameterSource() == 1 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<th class="col-6">Description</th>
+				<th class="col-1" style="min-width: 110px;">Is&nbsp;Optional</th>
+				<th class="col-1" style="min-width: 90px;">Is&nbsp;Array</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  true -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- ko if: Optional() != null -->
+				<!-- ko if: OptionalIsSimple -->
+				<td class="col-1" data-bind="text: Optional().toLowerCase()"></td>
+				<!-- /ko -->
+				<!-- ko if: !OptionalIsSimple() -->
+				<td class="col-1" style="white-space: pre">conditional&nbsp;<span tabindex="0" class="icon-general bootstrap-tooltip-icon" style="width: 20px; margin-left: -3px;" data-bs-toggle="tooltip" data-bs-placement="bottom"  data-bind="attr: { title: Optional }"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M85.5 109c-.7-15.5 8.3-47.8 8.3-47.8H70.3s-5.6 28-6.8 35-2.5 18.1-1.5 21c3.5 10.1 4.5 14 18.9 14s19.8-18.6 19.8-18.6-14.5 10.7-15.2-3.6zm-14-59.3l26 .3 4-19.7-26-.3z"/><path d="M80 10c-38.7 0-70 31.3-70 70s31.3 70 70 70 70-31.3 70-70-31.3-70-70-70zm0 130c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z"/></svg></span></td>
+				<!-- /ko -->
+				<!-- /ko -->
+				<td class="col-1" data-bind="text: IsArray()"></td>
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+	<!-- ko if: $parent.ParameterSource() == 2 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<!-- ko if: AnyDescription -->
+				<th class="col-6">Description</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && AnyRequirement() -->
+				<th class="col-1">Requirement</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeCardinalityColumn() && AnyCardinality() -->
+				<th class="col-1">Cardinality</th>
+				<!-- /ko -->
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  true -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<!-- ko if: $parent.AnyDescription -->
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && $parent.AnyRequirement() -->
+				<td class="col-1">
+					<div data-bind="html: Optional"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: $parent.IncludeCardinalityColumn() && $parent.AnyCardinality() -->
+				<td class="col-1">
+					<div data-bind="html: Cardinality"></div>
+				</td>
+				<!-- /ko -->
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+</div>
+			<!-- /ko -->
+			<!-- /ko -->
+			<!-- ko ifnot: PostFilterParamsCount() > 0 -->
+			<h3 class="document-section">Native Request Elements</h3>
+			<div class="api-documentation-table-wrapper">
+	
+	<!-- ko if: $parent.ParameterSource() == 1 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<th class="col-6">Description</th>
+				<th class="col-1" style="min-width: 110px;">Is&nbsp;Optional</th>
+				<th class="col-1" style="min-width: 90px;">Is&nbsp;Array</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  false -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- ko if: Optional() != null -->
+				<!-- ko if: OptionalIsSimple -->
+				<td class="col-1" data-bind="text: Optional().toLowerCase()"></td>
+				<!-- /ko -->
+				<!-- ko if: !OptionalIsSimple() -->
+				<td class="col-1" style="white-space: pre">conditional&nbsp;<span tabindex="0" class="icon-general bootstrap-tooltip-icon" style="width: 20px; margin-left: -3px;" data-bs-toggle="tooltip" data-bs-placement="bottom"  data-bind="attr: { title: Optional }"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M85.5 109c-.7-15.5 8.3-47.8 8.3-47.8H70.3s-5.6 28-6.8 35-2.5 18.1-1.5 21c3.5 10.1 4.5 14 18.9 14s19.8-18.6 19.8-18.6-14.5 10.7-15.2-3.6zm-14-59.3l26 .3 4-19.7-26-.3z"/><path d="M80 10c-38.7 0-70 31.3-70 70s31.3 70 70 70 70-31.3 70-70-31.3-70-70-70zm0 130c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z"/></svg></span></td>
+				<!-- /ko -->
+				<!-- /ko -->
+				<td class="col-1" data-bind="text: IsArray()"></td>
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+	<!-- ko if: $parent.ParameterSource() == 2 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<!-- ko if: AnyDescription -->
+				<th class="col-6">Description</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && AnyRequirement() -->
+				<th class="col-1">Requirement</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeCardinalityColumn() && AnyCardinality() -->
+				<th class="col-1">Cardinality</th>
+				<!-- /ko -->
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  false -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<!-- ko if: $parent.AnyDescription -->
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && $parent.AnyRequirement() -->
+				<td class="col-1">
+					<div data-bind="html: Optional"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: $parent.IncludeCardinalityColumn() && $parent.AnyCardinality() -->
+				<td class="col-1">
+					<div data-bind="html: Cardinality"></div>
+				</td>
+				<!-- /ko -->
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+</div>
+			<!-- /ko -->
+		</div>
+		<!-- /ko -->
+		<!-- ko if: $data.SampleResponse()-->
+		<div style="position: relative; width: 100%; cursor: pointer;" data-bind="click: $data.SectionExpandedResponse.bind($data, !$data.SectionExpandedResponse())">
+			<span class="icon-general" style="width: 14px;">
+				<!-- ko if: SectionExpandedResponse() -->
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor"><g><path d="M20 60h120v40H20z"/></g></svg>
+				<!-- /ko -->
+				<!-- ko if: !SectionExpandedResponse() -->
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor"><g><polygon points="140,60 100,60 100,20 60,20 60,60 20,60 20,100 60,100 60,140 100,140 100,100 140,100 "/></g></svg>
+
+				<!-- /ko -->
+			</span>
+			<span class="document-section body-header" style="font-size: 1.2em;">Response:</span>
+		</div>
+		<pre data-bind="html: ($data.SectionExpandedResponse() ? $data.SampleResponse() : '...'), click: (!$data.SectionExpandedResponse() ? $data.SectionExpandedResponse.bind($data, !$data.SectionExpandedResponse()) : null)" class="ApiSampleObject"></pre>
+		<!-- /ko -->
+		<!-- ko if: Response() != null && Response().Properties().length > 0-->
+		<div data-bind="with: Response">
+			<div class="api-documentation-table-wrapper">
+				<table class="api-documentation-table" data-bind="visible: Properties().length > 0">
+					<thead style="font-weight: bolder;">
+						<tr>
+							<th class="col-4">Name</th>
+							<th class="col-6">Description</th>
+							<th class="col-1" style="min-width: 110px;">Is&nbsp;Optional</th>
+							<th class="col-1" style="min-width: 90px;">Is&nbsp;Array</th>
+						</tr>
+					</thead>
+					<tbody>
+						<!-- ko foreach: Properties -->
+						<!-- ko if: XType() != 'xsd:complex' && Content() != 'NONE' -->
+						<tr>
+							<td class="col-4">
+								<span style="font-weight: bolder" data-bind="text: Name()"></span>
+								(
+								<span data-bind="visible: (RelId() != null)"><span data-bind="text: XType()"></span></span>
+								<span style="font-size: smaller;" data-bind="visible: (RelId() == null), text: XType()"></span>
+								)
+								<span data-bind="attr: { id: ('#api=' + $root.SelectedApi().Id + '&ref=' + Id()) }, text: ('')" style="position: relative; top: 0; padding-top: 125px;"></span>
+							</td>
+							<td class="col-6" data-bind="html: Content()"></td>
+							<td class="col-1 text-center" data-bind="text: Opt()"></td>
+							<td class="col-1 text-center" data-bind="text: Unb()"></td>
+						</tr>
+						<!-- /ko -->
+						<!-- /ko -->
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<!-- /ko -->
+		<!-- ko if: ResponseParameterType() != null && ResponseParameterType().Parameters().length > 0 -->
+		<div data-bind="with: ResponseParameterType">
+			<div class="api-documentation-table-wrapper">
+	
+	<!-- ko if: $parent.ParameterSource() == 1 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<th class="col-6">Description</th>
+				<th class="col-1" style="min-width: 110px;">Is&nbsp;Optional</th>
+				<th class="col-1" style="min-width: 90px;">Is&nbsp;Array</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  false -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- ko if: Optional() != null -->
+				<!-- ko if: OptionalIsSimple -->
+				<td class="col-1" data-bind="text: Optional().toLowerCase()"></td>
+				<!-- /ko -->
+				<!-- ko if: !OptionalIsSimple() -->
+				<td class="col-1" style="white-space: pre">conditional&nbsp;<span tabindex="0" class="icon-general bootstrap-tooltip-icon" style="width: 20px; margin-left: -3px;" data-bs-toggle="tooltip" data-bs-placement="bottom"  data-bind="attr: { title: Optional }"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M85.5 109c-.7-15.5 8.3-47.8 8.3-47.8H70.3s-5.6 28-6.8 35-2.5 18.1-1.5 21c3.5 10.1 4.5 14 18.9 14s19.8-18.6 19.8-18.6-14.5 10.7-15.2-3.6zm-14-59.3l26 .3 4-19.7-26-.3z"/><path d="M80 10c-38.7 0-70 31.3-70 70s31.3 70 70 70 70-31.3 70-70-31.3-70-70-70zm0 130c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z"/></svg></span></td>
+				<!-- /ko -->
+				<!-- /ko -->
+				<td class="col-1" data-bind="text: IsArray()"></td>
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+	<!-- ko if: $parent.ParameterSource() == 2 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<!-- ko if: AnyDescription -->
+				<th class="col-6">Description</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && AnyRequirement() -->
+				<th class="col-1">Requirement</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeCardinalityColumn() && AnyCardinality() -->
+				<th class="col-1">Cardinality</th>
+				<!-- /ko -->
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  false -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<!-- ko if: $parent.AnyDescription -->
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && $parent.AnyRequirement() -->
+				<td class="col-1">
+					<div data-bind="html: Optional"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: $parent.IncludeCardinalityColumn() && $parent.AnyCardinality() -->
+				<td class="col-1">
+					<div data-bind="html: Cardinality"></div>
+				</td>
+				<!-- /ko -->
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+</div>
+		</div>
+		<!-- /ko -->
+		<!-- ko if: ParameterTypes().length > 0-->
+		<div>
+			<h3 class="document-section">Types: </h3>
+			<!-- ko foreach: ParameterTypes -->
+			<div class="api-documentation-type">
+				<h4 data-bind="text: Type() + (AltName() ? ' (' + AltName() + ')' : '')"></h4>
+				<span data-bind="attr: { id: ('1ParamType' + Id()) }, text: ('')" style="position: relative; top: 0; padding-top: 145px;"></span>
+				<span data-bind="attr: { id: ('2ParamType' + TypeId()) }, text: ('')" style="position: relative; top: 0; padding-top: 145px;"></span>
+				<div class="api-documentation-table-wrapper">
+	
+	<!-- ko if: $parent.ParameterSource() == 1 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<th class="col-6">Description</th>
+				<th class="col-1" style="min-width: 110px;">Is&nbsp;Optional</th>
+				<th class="col-1" style="min-width: 90px;">Is&nbsp;Array</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  false -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- ko if: Optional() != null -->
+				<!-- ko if: OptionalIsSimple -->
+				<td class="col-1" data-bind="text: Optional().toLowerCase()"></td>
+				<!-- /ko -->
+				<!-- ko if: !OptionalIsSimple() -->
+				<td class="col-1" style="white-space: pre">conditional&nbsp;<span tabindex="0" class="icon-general bootstrap-tooltip-icon" style="width: 20px; margin-left: -3px;" data-bs-toggle="tooltip" data-bs-placement="bottom"  data-bind="attr: { title: Optional }"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="currentColor"><path d="M85.5 109c-.7-15.5 8.3-47.8 8.3-47.8H70.3s-5.6 28-6.8 35-2.5 18.1-1.5 21c3.5 10.1 4.5 14 18.9 14s19.8-18.6 19.8-18.6-14.5 10.7-15.2-3.6zm-14-59.3l26 .3 4-19.7-26-.3z"/><path d="M80 10c-38.7 0-70 31.3-70 70s31.3 70 70 70 70-31.3 70-70-31.3-70-70-70zm0 130c-33.1 0-60-26.9-60-60s26.9-60 60-60 60 26.9 60 60-26.9 60-60 60z"/></svg></span></td>
+				<!-- /ko -->
+				<!-- /ko -->
+				<td class="col-1" data-bind="text: IsArray()"></td>
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+	<!-- ko if: $parent.ParameterSource() == 2 -->
+	<table class="api-documentation-table">
+		<thead style="font-weight: bolder;">
+			<tr>
+				<th class="col-4">Name</th>
+				<!-- ko if: AnyDescription -->
+				<th class="col-6">Description</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && AnyRequirement() -->
+				<th class="col-1">Requirement</th>
+				<!-- /ko -->
+				<!-- ko if: IncludeCardinalityColumn() && AnyCardinality() -->
+				<th class="col-1">Cardinality</th>
+				<!-- /ko -->
+			</tr>
+		</thead>
+		<tbody>
+			<!-- ko foreach: Parameters -->
+			<!-- ko if: IsPostFiltered() ==  false -->
+			<tr>
+				<td class="col-4">
+					<span style="font-weight: bolder" data-bind="text: Name()"></span>
+					<!-- ko if: AltName() && AltName() != Name()-->
+					<span data-bind="text: '(' + AltName() + ')'"></span>
+					<!-- /ko -->
+					<!-- ko if: IsExactTypeDocumented-->
+					(<span><a data-bind="attr: { href: '#1ParamType' + Id() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && IsSimilarTypeDocumented() -->
+					(<span><a data-bind="attr: { href: '#2ParamType' + TypeId() }, text: Type()"></a></span>)
+					<!-- /ko -->
+					<!-- ko if: !IsExactTypeDocumented() && !IsSimilarTypeDocumented() -->
+					(<span style="font-size: smaller;" data-bind="text: Type()"></span>)
+					<!-- /ko -->
+				</td>
+				<!-- ko if: $parent.AnyDescription -->
+				<td class="col-6">
+					<div data-bind="html: Description()"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: IncludeRequirementColumn() && $parent.AnyRequirement() -->
+				<td class="col-1">
+					<div data-bind="html: Optional"></div>
+				</td>
+				<!-- /ko -->
+				<!-- ko if: $parent.IncludeCardinalityColumn() && $parent.AnyCardinality() -->
+				<td class="col-1">
+					<div data-bind="html: Cardinality"></div>
+				</td>
+				<!-- /ko -->
+			</tr>
+			<!-- /ko -->
+			<!-- /ko -->
+		</tbody>
+	</table>
+	<!-- /ko -->
+</div>
+			</div>
+			<!-- /ko -->
+		</div>
+		<!-- /ko -->
+		<!-- ko if: AnyEntityProperties-->
+		<div>
+			<h3 class="document-section">Types: </h3>
+			<!-- ko foreach: Entities -->
+			<!-- ko if: (Properties() != null && Properties().length > 0) -->
+			<div style="font-size: larger; position: relative; margin-top: 1em;">
+				<span data-bind="text: Name"></span>
+				<span data-bind="attr: { id: ('#api=' + $root.SelectedApi().Id + '&ref=' + Id()) }, text: ('')" style="position: relative; top: 0; padding-top: 145px;"></span>
+
+			</div>
+
+			<div class="api-documentation-table-wrapper">
+				<table class="api-documentation-table">
+					<thead style="font-weight: bolder;">
+						<tr>
+							<th class="col-4">Name</th>
+							<th class="col-6">Description</th>
+							<th class="col-1" style="min-width: 110px;">Is&nbsp;Optional</th>
+							<th class="col-1" style="min-width: 90px;">Is&nbsp;Array</th>
+						</tr>
+					</thead>
+					<tbody data-bind="if: (Properties() != null)">
+						<!-- ko foreach: Properties -->
+						<!-- ko if: XType() != 'xsd:complex' -->
+						<tr>
+							<td class="col-4">
+								<span style="font-weight: bolder" data-bind="text: Name()"></span>
+								(
+								<span data-bind="visible: (RelId() != null)"><span data-bind="text: XType()"></span></span>
+								<span style="font-size: smaller;" data-bind="visible: (RelId() == null), text: XType()"></span>
+								)
+								<span data-bind="attr: { id: ('#api=' + $root.SelectedApi().Id + '&ref=' + Id()) }, text: ('')" style="position: relative; top: 0; padding-top: 125px;"></span>
+							</td>
+							<td class="col-6" data-bind="html: Content()"></td>
+							<td class="col-1 text-center" data-bind="text: Opt()"></td>
+							<td class="col-1 text-center" data-bind="text: Unb()"></td>
+						</tr>
+						<!-- /ko -->
+						<!-- /ko -->
+					</tbody>
+				</table>
+			</div>
+			<!-- /ko -->
+			<!-- /ko -->
+
+		</div>
+		<!-- /ko -->
+
+		<div data-bind="visible: Remarks().length > 0">
+			<h3 class="document-section">Remarks:</h3>
+			<div data-bind="html: Remarks()"></div>
+		</div>
+
+		<!-- ko if: $root.SelectedApi().ObservableId() > 0 && $root.SelectedApi().IsFhir() -->
+
+		<h3>Errors</h3><p>When things go wrong, the API will respond with an error code and a human-readable description to describe the incorrect submission. Currently, the error code is not included in the REST version of the specification, but it is provided here for your reference. These codes are meant for developer use only - they should not be presented to end users. Instead, your application should interpret the codes and provide user-friendly resolution steps when data cannot be filed.</p><p>FHIR Errors come in two flavors:</p><ul><li><strong>Fatal Errors</strong> cause the response to contain no results and are usually due to requests from the client processed as invalid - missing or invalid data in the request, unauthorized access, or expired content in the system.</li><li><strong>Warning Errors</strong> accompany a successful response and are used to indicate that part of a request could not be fulfilled - for example, if a status is unknown, but the request can be fulfilled, the API will return the data and indicate that part of the request couldn't be understood.</li></ul><h4>FHIR Error Codes</h4><div class="api-documentation-table-wrapper"><table class="api-documentation-table"><thead><tr><th class="col-xs-2">Error Code</th><th class="col-xs-1">Severity</th><th class="col-xs-4">Description</th><th class="col-xs-5">Example</th></tr></thead><tbody><tr><td>4100</td><td>Fatal</td><td>The resource request contained an invalid parameter</td><td>Invalid parameter such as a nonexistent patient ID: <code>AllergyIntolerance?patient=foo</code></td></tr><tr><td>4101</td><td>Warning</td><td>Resource request returns&nbsp;no results</td><td>A request for data that was otherwise valid but no information was documented or found (i.e. a patient with no pertinent implanted devices, or a demographic search where no patients met the search criteria).</td></tr><tr><td>4102</td><td>Fatal</td><td>The read resource request contained an invalid ID</td><td>Invalid Resource ID: <code>AllergyIntolerance/foo</code></td></tr><tr><td>4103</td><td>Fatal</td><td>The resource requested has been deleted</td><td>A read request for a resource that was deleted in the system</td></tr><tr><td>4104</td><td>Fatal</td><td>A required FHIR element was not available to send in the response</td><td>Failed to determine a SNOMED code for the smoking status.</td></tr><tr><td>4107 </td><td>Fatal</td><td>The read resource request has been merged</td><td>Requesting a Patient which has been merged - in this event, in addition to the error response, we will respond with an HTTP Redirect status. To browsers and many HTTP clients, the redirect will be transparent.</td></tr><tr><td>4110</td><td>Fatal</td><td>No parameters are provided in the search request</td><td>An invalid search request such as : <code>AllergyIntolerance?</code> </td></tr><tr><td>4111</td><td>Fatal</td><td>Required search parameter missing from request</td><td>A request missing a required parameter (such as the patient): <code>Condition?category=diagnosis</code></td></tr><tr><td>4112</td><td>Fatal</td><td>The resource request contained an invalid combination of parameters</td><td>A search containing multiple different patient ID: <code>AllergyIntolerance?patient=[ID 1]&amp;patient=[ID 2]</code></td></tr><tr><td>4113</td><td>Fatal</td><td>Session ID for cached search results has expired. </td><td>Making a request for previously accessed paginated search results after the search has expired.</td></tr><tr><td>4115</td><td>Fatal</td><td>Required search parameter has an invalid value</td><td>An invalid parameter required for searching: <code>Condition?Patient=[ID]&amp;category=foo</code></td></tr><tr><td>4116</td><td>Fatal</td><td>Invalid query for session. This error only applies to DSTU2 version paging functionality.</td><td>Called in paging context if the user has gone to the next page of the same session but changed the original query: <br> AllergyIntolerance?patient=[ID 1] &lt;-- original query <br> AllergyIntolerance?patient=[ID 1]&amp;page=2&amp;session=123 &lt;-- valid <br> AllergyIntolerance?patient=[ID 2]&amp;page=2&amp;session=123 &lt;-- error is logged.</td></tr><tr><td>4117</td><td>Warning</td><td>No CVX code for Immunization resource</td><td>Request for an Immunization resource without a documented CVX code.</td></tr><tr><td>4118</td><td>Fatal</td><td>User not authorized for request</td><td>Request data that the authenticated user is not allowed access to view (i.e. a patient asking for data about a stranger's allergies).</td></tr><tr><td>4119</td><td>Warning</td><td>Additional data may be present for patient</td><td>Request data while authenticated as an authorized patient or patient proxy. Inidicates that data available to the patient may not be the complete medical record within the system.</td></tr><tr><td>4122</td><td>Warning</td><td>An unknown query parameter was supplied by the client</td><td>A request with dateWritten on a resource for which the parameter is ignored. <br> A request with parameter zzzzzz on any resource.</td></tr><tr><td>4127</td><td>Fatal</td><td>Additional data may exist</td><td>This error is logged whenever Patient.Search exceeds 100 results.</td></tr><tr><td>4130</td><td>Fatal</td><td>Break-the-Glass security does not authorize you to access the selected patient/resource</td><td>The patient has a sensitive psychiatric visit and you are not part of the psychiatric or care team. This is returned when you would attempt Encounter.Read on this encounter. <br>Note: these checks are configured by each health system and may vary based on their security policies.</td></tr><tr><td>4131</td><td>Fatal</td><td>The patient you are attempting to access is restricted. You must break the glass to access patient data.</td><td>The patient is a hospital employee so extra protection is in place such that only those who have provided a reason to access the chart can access all data. This is returned when you attempt a Patient.Read on that patient. <br>Note: these checks are configured by each health system and may vary based on their security policies.</td></tr><tr><td>4134</td><td>Information</td><td>The patient you are attempting to access is resctricted. You must Break-the-Glass to view patient data.</td><td>The patient is a hospital employee so extra protection is in place such that only those who have provided a reason to access the chart can access all data. <br>Note: these checks are configured by each health system and may vary based on their security policies.</td></tr><tr><td>4135</td><td>Fatal</td><td>Please try again tomorrow</td><td>Maximum document queries has been reached for the day.</td></tr><tr><td>40000</td><td>Fatal</td><td>Incoming table mapping error</td><td>When calling the FamilyMemberHistory API, a relationship type is not mapped.</td></tr><tr><td>59100</td><td>Information</td><td>Content invalid against the specification or a profile.</td><td><code>/api/FHIR/MedicationStatement?patient=el5.bHVk3kkdaA-5ezLMCHQ3&amp;stat=1</code> where "stat" is an unknown parameter.</td></tr><tr><td>59101</td><td>Warning</td><td>Content invalid against the specification or a profile.</td><td><code>/api/FHIR/R4/MedicationRequest?patient=eHtj-Tb68iBKA8ZsY8Ioq7w3&amp;category=homemeds</code> where "homemeds" is an unknown category value.</td></tr><tr><td>59102</td><td>Fatal</td><td>Content invalid against the specification or a profile.</td><td><code>/api/FHIR/R4/MedicationRequest?patient=fakepatientid</code> where the patient ID is invalid.</td></tr><tr><td>59105</td><td>Fatal</td><td>A structural issue in the content.</td><td>Invalid json syntax.</td></tr><tr><td>59108</td><td>Fatal</td><td>Required {element name} missing</td><td><code>/api/FHIR/STU3/Observation?patient=eTtVpZg2-.J.yFIP1qJbK4A3</code> where either the category or code parameter must be specified</td></tr><tr><td>59109</td><td>Information</td><td>Optional {element name} invalid: {element value}</td><td><code>/api/FHIR/STU3/Encounter?patient=e63wRTbPfr1p8UW81d8Seiw3&amp;class=math</code> where the optional <code>class</code> parameter is not a valid category option</td></tr><tr><td>59111</td><td>Fatal</td><td>Required {element name} invalid: {element value}</td><td><code>/api/FHIR/R4/Observation?patient=e63wRTbPfr1p8UW81d8Seiw3&amp;category=labresults</code> where the required <code>category</code> parameter is not a valid category option </td></tr><tr><td>59133</td><td>Information</td><td>Processing issues.</td><td>This error is logged when fewer data elements than required are included in the request or when the search exceeds 100 results.</td></tr><tr><td>59141</td><td>Fatal</td><td>An attempt was made to create a duplicate record.</td><td>AllergyIntolerance.Create was used to add an allergy to bees, but an allergy to bees already exists in the patient's chart.</td></tr><tr><td>59144</td><td>Fatal</td><td>The reference provided was not found.</td><td><code>/api/FHIR/STU3/Binary/eKqBNFDq6lyQ5SoH5lVu3oNUw1qX1ux2nVAxvjy9qQ9GqOvhmga08hSScb7nvH9ismBvLErBhIFIjKWeEpwa6kiO6w1ZAm5wt.LozW5CSo3s3</code> when this ID is not found.</td></tr><tr><td>59159</td><td>Fatal</td><td>The content/operation failed to pass a business rule, and so could not proceed.</td><td>A request missing a required parameter (such as the patient): <code>Condition?category=diagnosis</code></td></tr><tr><td>59177</td><td>Fatal</td><td>An unexpected internal error has occurred.</td><td>Failed to file the LDA.</td></tr><tr><td>59187</td><td>Fatal</td><td>Failed to find any patient-entered flowsheets.</td><td>When using FHIR Observation.Create in a patient-facing app, the patient does not have any Patient-Entered Flowsheets assigned. </td></tr><tr><td>59188</td><td>Fatal</td><td>Failed to find one vital-signs flowsheet row by given codes.</td><td>When using FHIR Observation.Create, no single flowsheet row can be found by the codes provided in the request body. It can also be logged if the flowsheet row found is not mapped to the vital sign LOINC code (8716-3).</td></tr><tr><td>59189</td><td>Fatal</td><td>Failed to file the reading.</td><td>When using FHIR Observation.Create, the API fails to file any readings to the patient's chart.</td></tr></tbody></table></div>
+
+		<!-- /ko -->
+
+		<div data-bind="visible: Errors().length > 0">
+			<h3 class="document-section">Faults:</h3>
+			<table class="table">
+				<thead>
+					<tr>
+						<!-- ko if: CodePresentInErrors-->
+						<th>Code</th>
+						<!-- /ko -->
+						<!-- ko if: SeverityPresentInErrors-->
+						<th>Severity</th>
+						<!-- /ko -->
+						<!-- ko if: DescriptionPresentInErrors-->
+						<th>Alias</th>
+						<!-- /ko -->
+						<!-- ko if: ExamplePresentInErrors-->
+						<th>Description</th>
+						<!-- /ko -->
+					</tr>
+				</thead>
+				<tbody>
+					<!-- ko foreach: Errors -->
+					<tr>
+						<!-- ko if: $parent.CodePresentInErrors-->
+						<td data-bind="text: Code"></td>
+						<!-- /ko -->
+						<!-- ko if: $parent.SeverityPresentInErrors-->
+						<td data-bind="html: Severity"></td>
+						<!-- /ko -->
+						<!-- ko if: $parent.DescriptionPresentInErrors-->
+						<td data-bind="html: Description"></td>
+						<!-- /ko -->
+						<!-- ko if: $parent.ExamplePresentInErrors-->
+						<td data-bind="html: Example"></td>
+						<!-- /ko -->
+					</tr>
+					<!-- /ko -->
+				</tbody>
+			</table>
+		</div>
+
+		<div data-bind="visible: ChangeLog().length > 0">
+			<h3 class="document-section">Change Log:</h3>
+			<div data-bind="html: ChangeLog()"></div>
+		</div>
+
+		<div data-bind="visible: $parent.CertificationProducts().length > 0 || $parent.CertificationVersions().length > 0">
+			<h3 class="document-section">Product Information</h3>
+			<!-- ko if: $parent.CertificationProducts().length > 0 -->
+			<div class="row" style="margin-right: .25em;">
+				<div class="col-6 text-warning">Products:</div>
+				<div class="col-6">
+					<ul class="list-unstyled">
+						<!-- ko foreach: $parent.CertificationProducts-->
+						<li data-bind="text: $data"></li>
+						<!-- /ko -->
+					</ul>
+				</div>
+			</div>
+			<!-- /ko -->
+			<!-- ko ifnot: Epic.USCDI.Util.IsNullOrEmpty($parent.CertificationVersions()) -->
+			<div class="row" style="margin-right: .25em;">
+				<div class="col-6 text-warning">First Available Version:</div>
+				<div class="col-6" data-bind="text: $parent.CertificationVersions"></div>
+			</div>
+			<!-- /ko -->
+		</div>
+	</div>
+	<!-- /ko -->
+</div>
+
+					</div>
+
+					
+					<div data-bind="visible: ViewMode() == -2" class="col-sm-12">
+						<h2>That API was not found. It may have moved or you may not have access to it.</h2>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+
+<script type="text/javascript">
+	Epic.USCDI.PageLoad.AddToPageLoad(function () {
+		var apiId = Epic.USCDI.Specifications.SpecificationsViewModel.ParseHash();
+		var model = new Epic.USCDI.Specifications.SpecificationsViewModel(apiId);
+		Epic.USCDI.Specifications.SpecificationsViewModel.StaticModel = model;
+
+		var params = "";
+		if (apiId != null && apiId > 0) {
+			params = '?api=' + apiId;
+		}
+
+		Epic.USCDI.PageLoad.BindKnockoutModelToUI("SpecificationsView", model);
+	});
+
+</script>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="footer-background" style="position:relative;">
+		<div class="footer-row">
+			<div class="footer-logo" style="display:inline-block;">
+				<a href="http://www.epic.com" title="Epic homepage">
+					<img src="/Content/images/EpicLogo.svg" />
+				</a>
+			</div>
+			<div class="footer-links">
+				<div class="footer-link"><a href="/FAQ" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" id="FAQLink">Frequently Asked Questions (FAQs)</a></div>
+				<div class="footer-link"><a href="https://open.epic.com/Home/Contact" id="ContactLink">Contact</a></div>
+
+				<div class="footer-link">
+					<a href='/Resources/Terms' title="Terms" tabindex="0" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" aria-label="Terms of Use" target="_blank">Terms of Use</a>
+				</div>
+				<div class="footer-link"><a href="https://open.epic.com/Home/PrivacyPolicy" target="_blank">Privacy Policy</a></div>
+			</div>
+			<div class="footer-copyright" style="display:inline-block;">
+				<div style="font-size:x-small;">1979 Milky Way, Verona, WI 53593 </div>
+				<div style="font-size:x-small;">
+					&#169; 1979-2026 Epic Systems Corporation. All rights reserved.
+					Protected by U.S. patents. For details visit <a href="http://www.epic.com/patents" target="_blank">www.epic.com/patents</a>.
+					<br />
+					HL7®, FHIR® and the FLAME mark are the registered trademarks of HL7 and are used with the permission of HL7. The use of these trademarks does not constitute a product endorsement by HL7.
+				</div>
+				<div style="font-size:x-small;">
+					Epic, open.epic, and Epic on FHIR are trademarks or registered trademarks of Epic Systems Corporation.
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="modal fade" id="modal_GenericAlert" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="GenericAlertTitle">
+	<div class="modal-dialog" style="top: 30%">
+		<div class="modal-content">
+			<form>
+				<div class="modal-header">
+					<h4 class="modal-title" id="GenericAlertTitle"></h4>
+				</div>
+				<div class="modal-body">
+
+				</div>
+				<div class="modal-footer" style="text-align:left;">
+					<button type="button" tabindex="0" class="btn btn-primary" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);" onclick="$('#modal_GenericAlert').modal('hide');">OK</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+	
+<div class="modal fade" id="modal_GenericConfirm" tabindex="-1" role="dialog" aria-hidden="true" aria-labelledby="GenericConfirmTitle">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<form>
+				<div class="modal-header">
+					<h4 class="modal-title" id="GenericConfirmTitle">
+						<span class="icon-general icon-error" style="width: 20px; margin-right: 5px; vertical-align: text-bottom"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+    <path fill="#fff" d="M24.99,147.2c-5.82,.23-10.77-4.19-11.2-10,.29-2.9,1.44-5.65,3.3-7.9L68.39,22.5c1.2-5.53,5.95-9.58,11.6-9.9,5.44,.24,10.08,4.02,11.4,9.3l51.5,106.2h0c2.1,1.82,3.21,4.53,3,7.3-.25,6.13-5.17,11.05-11.3,11.3l-109.6,.5Z"/>
+    <path fill="currentColor" d="M79.99,16.4c3.79,.18,6.99,2.89,7.8,6.6v1.2l51,105,.5,1.1,.9,.9c1.32,1.18,1.99,2.93,1.8,4.7-.15,4.08-3.42,7.35-7.5,7.5H24.99c-3.85,.23-7.18-2.66-7.5-6.5,.27-2.19,1.13-4.27,2.5-6h0v-.5L71.79,24.2v-1.2c.85-3.85,4.26-6.6,8.2-6.6m0-7.5c-7.12,.19-13.25,5.09-15,12L13.99,126.9c-2.33,2.84-3.73,6.33-4,10,.27,8,6.98,14.27,14.98,14h110.02c8.2-.21,14.79-6.8,15-15,.2-3.76-1.26-7.42-4-10L94.99,20.9c-1.75-6.91-7.88-11.81-15-12Z"/>
+    <path fill="currentColor" d="M79.99,40.9c-10,0-10,8-10,19v10l10,31,10-31v-10c0-11,0-19-10-19Zm0,70c-5.52,0-10,4.48-10,10s4.48,10,10,10,10-4.48,10-10-4.48-10-10-10Z"/>
+</svg>
+</span>
+						<span class="modal-title-content"></span>
+					</h4>
+				</div>
+				<div class="modal-body">
+
+				</div>
+				<div class="modal-footer">
+					<button id="GenericConfirmButton" type="button" tabindex="0" class="btn" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">Confirm</button>
+					<button id="GenericConfirmCancel" type="button" tabindex="0" class="btn btn-light" onkeyup="Epic.USCDI.Util.RaiseClickEventOnEnter(event);">Cancel</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+	<div class="modal fade" style="position: absolute; margin-top: 25%;" id="LogoutWarningDialogue" tabindex="-4" role="dialog">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-body text-center">
+					<p>Due to inactivity you will be logged out in <span id="LogoutWarningDialogueTimer">60</span> seconds.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="divTooltip" class="helptextDiv" style="display: none;"></div>
+	<script src="/bundles/jquery?v=5wfiBhhDiiN-0S9KhhWNhwnb1fay3rRt8Wi2rxmLRFQ1"></script>
+
+	<script src="/bundles/bootstrap?v=GCOZcYK7hKvl-6f4skU_Ti_-6RMHg6mdf8mMS5BLvyo1"></script>
+
+	<script src="/bundles/epicCore?v=YXaUHRDaJ5kIyfTMje9jL1H1T-B3E2KtCFwnUW_KKaY1"></script>
+
+	
+	<script type='text/javascript' src='/Scripts/TestPage/dynamic_editor.js?v=20261230063148'></script>
+	<script type='text/javascript' src='/Scripts/Json2Html.js?v=20261230063221'></script>
+	<script type='text/javascript' src='/Scripts/SpecificationsViewModel.js?v=20261230063221'></script>
+
+
+	<script type="text/javascript">
+		$(function () {
+
+			if (!Epic.USCDI.Util.CookieExists('EoFTimezoneOffset')) {
+				var date = (new Date("2026-12-31T21:44:45.3367684Z")).toUTCString();
+				Epic.USCDI.Util.CreateCookie('EoFTimezoneOffset', new Date().getTimezoneOffset(), date);
+			}
+		});
+
+		function scrollAnimate(handler) {
+			var frame;
+			return function () {
+				if (frame) {
+					cancelAnimationFrame(frame);
+				}
+
+				frame = requestAnimationFrame(function() {
+					handler();
+				});
+
+			}
+		};
+
+		function scrollCheck() {
+			var logo = $(".header-logo-link");
+			var topVal = logo.css("top");
+			var atTop = $(window).scrollTop() < 5;
+			if (atTop && logo && topVal != "-14px") {
+				logo.css({ top: "-14px" });
+			}
+			else if (!atTop && logo && topVal != "-35px") {
+				logo.css({ top: "-35px" });
+			}
+		}
+
+		var supportsPassive = false;
+		try {
+			var opts = Object.defineProperty({}, 'passive', {
+				get: function () {
+					supportsPassive = true;
+				}
+			});
+			window.addEventListener("testPassive", null, opts);
+			window.removeEventListener("testPassive", null, opts);
+		} catch (e) { }
+
+		document.addEventListener("scroll", scrollAnimate(scrollCheck)
+		, supportsPassive ? { passive: true } : undefined);
+	</script>
+
+		<script type="text/javascript">
+			Epic.USCDI.PageLoad.AddToPageLoad(
+				function () {
+			$("#UrlRedirect").val(encodeURIComponent(window.location.pathname + window.location.search + window.location.hash));
+				});
+		</script>
+	<div id="SOJ" style="display:none"><div><div><div><span>Saving</span><img src="/Content/images/loadingellipse.gif" /></div></div></div></div>
+	<div id="LoadingGIF" style="display:none"><div><div><div><span>Loading</span><img src="/Content/images/loadingellipse.gif" /></div></div></div></div>
+	<script type='text/javascript' src='/Scripts/tooltip.js?v=20261230063148'></script>
+	<div id="divTooltip" class="helptextDiv" style="display: none;"></div>
+	<div style="display:none;" id="IsAdmin">False</div>
+	<div style="display:none;" id="LinkIcon"><span class="icon-general" style="width: 20px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="fill: currentColor"><g><path d="M130 40h-30l10 20h10c5.5 0 10 4.5 10 10v10c0 5.5-4.5 10-10 10H80c-5.5 0-10-4.5-10-10L50 70v20c0 11.1 8.9 20 20 20h60c11.1 0 20-8.9 20-20V60c0-11.1-8.9-20-20-20zM30 90c-5.5 0-10-4.5-10-10V70c0-5.5 4.5-10 10-10h40c5.5 0 10 4.5 10 10l20 10V60c0-11.1-8.9-20-20-20H20C8.9 40 0 48.9 0 60v30c0 11.1 8.9 20 20 20h30L40 90H30z"/></g></svg></span></div>
+</body>
+</html>

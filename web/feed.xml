@@ -5,27 +5,41 @@
   <subtitle>Field-level weekly diffs of CMS-0057-F payer ePA readiness telemetry and methodology updates.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://payerlantern.org/feed.xml" />
   <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/" />
-  <updated>2026-12-31T18:30:02Z</updated>
+  <updated>2026-12-31T20:53:36Z</updated>
   <author><name>Muhammad Chebli</name></author>
   <rights>CC BY 4.0</rights>
   <entry>
     <id>tag:payerlantern.org,2026:changes/2026-12-31</id>
     <title>Weekly run 2026-12-31: what moved since 2026-12-28</title>
     <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#what-moved" />
-    <updated>2026-12-31T18:30:02Z</updated>
-    <summary>11 payer(s) changed FHIR ePA workflow posture between 2026-12-28 and 2026-12-31. 8 of 116 plans publish public FHIR ePA specs; 17 live Plan-Net endpoints.</summary>
+    <updated>2026-12-31T20:53:36Z</updated>
+    <summary>25 payer(s) changed FHIR ePA workflow posture between 2026-12-28 and 2026-12-31. 11 of 116 plans publish public FHIR ePA specs; 17 live Plan-Net endpoints.</summary>
     <content type="text">FHIR ePA Specs &amp; Workflows:
+  • Arkansas Blue Cross and Blue Shield: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon
   • Blue Cross and Blue Shield of Kansas: ePA disclosure tier: ePA specs undisclosed → Delegated UM only
   • Blue Cross and Blue Shield of Nebraska: ePA disclosure tier: ePA specs undisclosed → Delegated UM only
   • Blue Cross Blue Shield of Michigan: ePA disclosure tier: Delegated UM only → Portal FHIR ePA preview; CRD: Undisclosed → Preview / hub; DTR: Undisclosed → Preview / hub; PAS Submit: Undisclosed → Preview / hub; PAS Subscription: Undisclosed → Preview / hub; Spec / evidence URL: developer.bcbsm.com → www.bcbsm.com/amslibs/content/dam/public/common/documents/bcbsm-epa-supplemental-companion-guide.pdf
+  • BlueCross BlueShield of South Carolina: ePA disclosure tier: ePA specs undisclosed → Public FHIR ePA specs; CRD: Undisclosed → Auth-gated spec; DTR: Undisclosed → Auth-gated spec; PAS Submit: Undisclosed → Auth-gated spec; PAS Subscription: Undisclosed → Auth-gated spec; Spec / evidence URL: www.southcarolinablues.com/en/home/universal/interdev/developers/provider-directory-api.html → www.southcarolinablues.com/en/home/universal/interdev/developers/prior-authorization-api.html
+  • CHRISTUS Health Plan: ePA disclosure tier: ePA specs undisclosed → Public FHIR ePA specs; CRD: Undisclosed → Auth-gated spec; DTR: Undisclosed → Auth-gated spec; PAS Submit: Undisclosed → Auth-gated spec; PAS Subscription: Undisclosed → $inquire only; Spec / evidence URL: www.christushealthplan.org/interoperability → www.christushealthplan.org/-/media/healthplan/privacy-and-patients-rights/christus-health--prior-authorization-apis-documentation.pdf
+  • Community Health Group: ePA disclosure tier: ePA specs undisclosed → Public FHIR ePA specs; CRD: Undisclosed → Public IG spec; DTR: Undisclosed → Public IG spec; PAS Submit: Undisclosed → Public IG spec; PAS Subscription: Undisclosed → Public IG spec; Spec / evidence URL: www.chgsd.com → www.chgsd.com/about-us/fhir-developer-api
   • Devoted Health: ePA disclosure tier: Delegated UM only → Public FHIR ePA specs; CRD: Undisclosed → Public IG spec; DTR: Undisclosed → Public IG spec; PAS Submit: Undisclosed → Public IG spec; PAS Subscription: Undisclosed → Public IG spec; Spec / evidence URL: www.devoted.com/providers/priorauths-referrals → www.devoted.com/developers/provider-apis/epa-reference-guide
   • Elevance Health (Anthem): ePA disclosure tier: Delegated UM only → Portal FHIR ePA preview; CRD: Undisclosed → Preview / hub; DTR: Undisclosed → Preview / hub; PAS Submit: Undisclosed → Preview / hub; Spec / evidence URL: providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program → www.anthem.com/developers
   • EmblemHealth: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: www.emblemhealth.com/interoperability → www.emblemhealth.com/legal/interoperability-information
   • Florida Blue (BCBS FL): ePA disclosure tier: Delegated UM only → Public FHIR ePA specs; CRD: Undisclosed → Auth-gated spec; DTR: Undisclosed → Auth-gated spec; PAS Submit: Undisclosed → Auth-gated spec; PAS Subscription: Undisclosed → Auth-gated spec; Spec / evidence URL: developer.floridablue.com → developer.bcbsfl.com/interop/interop-developer-portal/product/1017
+  • Health Alliance Plan (HAP / Henry Ford): ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; CRD: Undisclosed → Preview / hub; DTR: Undisclosed → Preview / hub; PAS Submit: Undisclosed → Preview / hub; Spec / evidence URL: developer.hap.org/legalrequirements → developer.hap.org
+  • Health Share of Oregon: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: www.healthshareoregon.org → www.healthshareoregon.org/apidata
   • Healthfirst: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon
   • HMSA (BCBS of Hawaii): ePA disclosure tier: ePA specs undisclosed → Delegated UM only
+  • Horizon Blue Cross Blue Shield of New Jersey: ePA disclosure tier: Delegated UM only → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: developer.interop.horizonblue.com → www.horizonblue.com/about-us/privacy-center/interoperability-support-helping-you-access-and-share-health-information-securely/prior-authorization
+  • Neighborhood Health Plan of Rhode Island: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; CRD: Undisclosed → Coming soon; DTR: Undisclosed → Coming soon; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: www.nhpri.org → www.nhpri.org/members/personal-health-information
+  • Network Health: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; CRD: Undisclosed → Preview / hub; DTR: Undisclosed → Coming soon; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: networkhealth.com/interoperability → networkhealth.com/legal/interoperability-apis
+  • PacificSource Health Plans: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; CRD: Undisclosed → Coming soon; DTR: Undisclosed → Coming soon; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: pacificsource.com/resources/interoperability-and-transparency/interoperability-resources → pacificsource.com/resources/interoperability-and-transparency/developer-access-instructions
   • Priority Health (Corewell Health): ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; CRD: Undisclosed → Preview / hub; DTR: Undisclosed → Preview / hub; PAS Submit: Undisclosed → Preview / hub; PAS Subscription: Undisclosed → Preview / hub; Spec / evidence URL: www.priorityhealth.com/interoperability → www.priorityhealth.com/developers
   • Sanford Health Plan: ePA disclosure tier: ePA specs undisclosed → Delegated UM only
+  • Select Health (Intermountain Health): ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; CRD: Undisclosed → Preview / hub; DTR: Undisclosed → Preview / hub; PAS Submit: Undisclosed → Preview / hub; Spec / evidence URL: selecthealth.org/interoperability → selecthealth.org/providers/publication-resources/api-epa
+  • Trillium Health Resources: ePA disclosure tier: ePA specs undisclosed → Delegated UM only
+  • Triple-S Salud (BCBS Puerto Rico): ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; CRD: Undisclosed → Coming soon; DTR: Undisclosed → Coming soon; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: salud.grupotriples.com/en/interoperability → advantage.grupotriples.com/wp-content/uploads/Triple-S_Interoperability_Guide_Providers_EN.pdf
+  • UPMC Health Plan: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; CRD: Undisclosed → Coming soon; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: developer.upmchealthplan.com → www.upmchealthplan.com/interop/api-documentation
 Endpoint &amp; SMART Reachability:
   • AmeriHealth Caritas: Developer portal URL: developer.amerihealthcaritas.com/dvp/v1/apidocumentation → developer.amerihealthcaritas.com
   • Blue Cross and Blue Shield of Kansas: Developer portal URL: www.bcbsks.com/interoperability → www.bcbsks.com/help/interoperability/member
@@ -33,21 +47,31 @@ Endpoint &amp; SMART Reachability:
   • Blue Cross and Blue Shield of Nebraska: Developer portal URL: www.nebraskablue.com/Interoperability → www.nebraskablue.com/shop-plans/individual-and-family-plans/Interoperability-Resources
   • Blue Cross Blue Shield of Massachusetts: Developer portal URL: www.bluecrossma.org/myblue/interoperability → developer.bluecrossma.com/interops-fhir
   • Blue Cross NC: Plan-Net resources declared: 6 → 7
+  • Community Health Group: Developer portal URL: www.chgsd.com → www.chgsd.com/about-us/fhir-developer-api
   • EmblemHealth: Developer portal URL: www.emblemhealth.com/interoperability → prodtzinterop.developer.healthtranzformdev.com
   • HMSA (BCBS of Hawaii): Developer portal URL: hmsa.com/interoperability → hmsa.com/help-center/safely-accessing-your-health-information
   • L.A. Care Health Plan: Developer portal URL: www.lacare.org/interoperability → www.lacare.org/about/applications
+  • Network Health: Developer portal URL: networkhealth.com/interoperability → networkhealth.com/legal/interoperability-apis
   • Point32Health (Harvard Pilgrim / Tufts): Developer portal URL: www.point32health.org/interoperability → www.tuftshealthplan.com/legal-notices/interoperability
   • Priority Health (Corewell Health): Developer portal URL: www.priorityhealth.com/interoperability → www.priorityhealth.com/developers
   • SCAN Health Plan: Developer portal URL: www.scanhealthplan.com/interoperability → www.scanhealthplan.com/Help-Center/frequently-asked-questions/Apps-for-Health-Data
+  • Select Health (Intermountain Health): Developer portal URL: selecthealth.org/interoperability → selecthealth.org/developers
+  • Triple-S Salud (BCBS Puerto Rico): Developer portal URL: salud.grupotriples.com/en/interoperability → advantage.grupotriples.com/en/medical-history
 Hub &amp; UM Attribution:
   • Blue Cross and Blue Shield of Kansas: Delegated UM carve-outs updated: unmapped → EviCore
   • Blue Cross and Blue Shield of Nebraska: Delegated UM carve-outs updated: unmapped → Evolent
   • Blue Cross Blue Shield of Michigan: Delegated UM carve-outs updated: Carelon MBM → Carelon MBM, Availity Hub
+  • BlueCross BlueShield of South Carolina: Delegated UM carve-outs updated: Portal Only → Cohere Health, Avalon, MBMNow
+  • CHRISTUS Health Plan: Delegated UM carve-outs updated: Undisclosed → Edifecs Gateway
+  • Community Health Group: Delegated UM carve-out disclosure text updated
   • Devoted Health: Delegated UM carve-outs updated: Liberty Dental → Unified on FHIR (Excl. Dental)
   • Florida Blue (BCBS FL): Delegated UM carve-out disclosure text updated
+  • Health Share of Oregon: Delegated UM carve-outs updated: unmapped → CareOregon / Partner Portals
   • HMSA (BCBS of Hawaii): Delegated UM carve-outs updated: unmapped → Carelon, Evolent
+  • PacificSource Health Plans: Delegated UM carve-outs updated: unmapped → Carelon Criteria (Select)
   • Point32Health (Harvard Pilgrim / Tufts): Delegated UM carve-out disclosure text updated
-  • Sanford Health Plan: Delegated UM carve-outs updated: unmapped → EviCore</content>
+  • Sanford Health Plan: Delegated UM carve-outs updated: unmapped → EviCore
+  • Trillium Health Resources: Delegated UM carve-outs updated: unmapped → EviCore, Evolent, TurningPoint</content>
   </entry>
   <entry>
     <id>tag:payerlantern.org,2026:changes/2026-12-28</id>

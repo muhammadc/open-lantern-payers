@@ -1,0 +1,4082 @@
+
+<!DOCTYPE HTML>
+
+
+
+
+<html lang="en-US">
+
+<head><script>(function(){ window.SS = window.SS || {}; SS.Require = function (callback){ if (typeof callback === 'function') { if (window.SS && SS.EventTrack) { callback(); } else { var siteSpect = document.getElementById('siteSpectLibraries'); var head = document.getElementsByTagName('head')[0]; if (siteSpect === null && typeof head !== 'undefined') { siteSpect = document.createElement('script'); siteSpect.type = 'text/javascript'; siteSpect.setAttribute("ssobj", "/__ssobj/"); siteSpect.src = '/__ssobj/core.js+ssdomvar.js+generic-adapter.js';siteSpect.async = true; siteSpect.id = 'siteSpectLibraries'; head.appendChild(siteSpect); } if (window.addEventListener){ siteSpect.addEventListener('load', callback, false); } else { siteSpect.attachEvent('onload', callback, false); } } } };})(); </script>
+    <script id="__ss_watts_data_obj">
+        window.ssWattsData={ssBot:"0",campaign:[],ssListCampaigns:":",ssAppliedVars:"0:0:7996703:KP_EXP_UTIL_LIVE",ssVisit:{ssCampaignsCounted:"",ssCampaignsApplied:"",ssCampaignAssigned:"",ssVars:"",ssGuid:"G7725568236712050069"},ssVisitName:{ssCampaignsCounted:"",ssCampaignsApplied:"",ssCampaignAssigned:"",ssVars:""},ssGeo:{city:"Council Bluffs",postal:"51502",region:"Iowa"}};
+    </script>
+
+
+
+
+
+
+
+
+
+
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<!-- Meta tags Override for SEO purposes-->
+
+
+
+
+
+  <title>Set up your personalized action plan | Kaiser Permanente</title>
+
+  
+    <script defer="defer" type="text/javascript" src="https://rum.hlx.page/.rum/@adobe/helix-rum-js@%5E2/dist/rum-standalone.js" data-routing="env=prod,tier=publish,ams=Kaiser Permanente (Walnut)"></script>
+<link rel="canonical" href="https://healthy.kaiserpermanente.org/shop-plans/ready-for-medicare/action-plan/questionnaire"/>
+  
+
+
+
+<meta name="webpivotUrl" content=" "/>
+<meta name="disableWPRedirect" content="false"/>
+<meta name="disableNevada"/>
+<meta name="mauiRedirectUrl"/>
+
+
+
+<script type="text/javascript">
+
+  const isKPDomain = (location.host).indexOf('localhost');
+  const KP_DOMAIN = (isKPDomain < 0) ? '.kaiserpermanente.org' : 'localhost';
+  const KP_PATH = '/';
+  const KP_SECURE = (isKPDomain < 0) ? true : false;
+  window.COOKIE_OPTIONS = {
+    path: KP_PATH,
+    domain: KP_DOMAIN,
+    secure: KP_SECURE
+  };
+
+  let isAuthor = /(?:^|;)\s*cq-authoring-mode\s*=/.test(document.cookie);
+  try {
+    if (!isAuthor && window.top.location.pathname.indexOf('editor.html') > -1) {
+      isAuthor = true;
+    }
+  } catch (e) {
+    // cross-origin top window => genuine external embed on publish, not the AEM author
+  }
+
+  if (isAuthor) {
+    // Skip all redirect/region logic on AEM author
+  } else {
+
+  // Nevada availability guard: runs FIRST, before any other redirect logic (MyChart/WebPivot/MAUI),
+  // so none of those can navigate away before we can render the blocked-region error page in place.
+  // Render the global error page IN PLACE (keep the /nevada URL, no redirect) by fetching a
+  // not-found URL in this region (which returns the branded global error page) and swapping it in.
+  const kpNevadaBlocked = (document.querySelector("meta[name='disableNevada']")?.getAttribute('content') === 'true')
+      && window.location.pathname.includes('/nevada');
+  if (kpNevadaBlocked) {
+    window.__kpNevadaBlocked = true;
+    try { document.documentElement.style.visibility = 'hidden'; } catch (e) { /* noop */ }
+    
+    const authoredErrorPageMeta = document.querySelector('meta[name="authoredErrorPages"]');
+    const errorPagePath = authoredErrorPageMeta?.getAttribute('content')?.trim();
+    const publishErrorPath = errorPagePath?.replace(
+      /^\/content\/kporg\/([^/]+)\/([^/]+)(\/.*)?$/,
+      function (match, language, siteName, pagePath = '') {
+        const languagePrefix = language === 'en' ? '' : '/' + language;
+        const sitePrefix = siteName === 'national' ? '' : '/' + siteName;
+        return languagePrefix + sitePrefix + pagePath;
+      }
+    ).replace(/\/$/, '');
+    const authoredErrorUrl = publishErrorPath
+      ? (publishErrorPath.endsWith('/404') ? publishErrorPath : publishErrorPath + '/404')
+      : null;
+    const globalErrorUrl = '/nevada/region-unavailable-' + Date.now();
+    const fetchErrorPage = (url, requireSuccess) => fetch(url, { credentials: 'same-origin' })
+      .then(function (resp) {
+        if (requireSuccess && !resp.ok) throw new Error('HTTP ' + resp.status + ' for ' + url);
+        return resp.text();
+      });
+
+    (authoredErrorUrl ? fetchErrorPage(authoredErrorUrl, true).catch(function (err) {
+      console.warn('[Nevada Block]: Authored error page unavailable, using global error page.', err);
+      return fetchErrorPage(globalErrorUrl, false);
+    }) : fetchErrorPage(globalErrorUrl, false))
+      .then(function (html) { document.open(); document.write(html); document.close(); })
+      .catch(function (err) { 
+        console.error('[Nevada Block]: Error fetching error page:', err);
+        try { document.documentElement.style.visibility = ''; } catch (e) { /* noop */ } 
+      });
+  }
+
+  const retrieveCookie = (cookieName) => {
+    let cookie = {};
+    document.cookie.split(';').forEach(function (el) {
+      let [key, value] = el.split('=');
+      cookie[key.trim()] = value;
+    })
+    return cookie[cookieName];
+  }
+
+  const HAWAII = 'HAW';
+  const MAUI_COOKIE = 'MHS';
+  const USR_COOKIE = retrieveCookie("site");
+  const isMauiUser = USR_COOKIE && USR_COOKIE.toUpperCase() === MAUI_COOKIE;
+
+  function removeAllowedPrefixFromUrl(allowedList) {
+    const pathname = window.location.pathname;
+    const lastSlashIndex = pathname.lastIndexOf('/');
+    const lastSegment = pathname.substring(lastSlashIndex + 1);
+    const basePath = pathname.substring(0, lastSlashIndex + 1);
+
+    const matchedPrefix = allowedList.find(a => lastSegment.startsWith(a.toLowerCase() + '-'));
+    if (matchedPrefix) {
+      const cleanSegment = lastSegment.substring(matchedPrefix.toLowerCase().length + 1);
+      const cleanUrl = basePath + cleanSegment;
+      console.log('Kp Nevada final path after redirection', cleanUrl);
+      window.open(cleanUrl, '_self');
+    }
+  }
+
+  async function appendNevadaSuffixIfNeeded() {
+    // This runs only on publish (the whole block is skipped on author via the isAuthor guard).
+    // Get component element with the dynamic ID
+    const geoLocationElement = document.querySelector(
+      '.location-preference .location-component[data-allowed-property-values][data-preferred-location]'
+    );
+    const allowedPropertyValues = geoLocationElement?.getAttribute('data-allowed-property-values');
+    const appendPrefix = geoLocationElement?.getAttribute('data-preferred-location');
+    const geoLocationParent = document.querySelectorAll('.geo-location-preference');
+    geoLocationParent.forEach((parent) => {
+      const isDataHideEnabled = parent.querySelector('.location-component[data-hide-component="true"]');
+      if(isDataHideEnabled){
+        parent.style.display = 'none';
+      }
+    })
+
+    try {
+      await KPDL.synced;
+
+      const interpolatedSearchTerms = KPDL.interpolate(appendPrefix);
+
+      if (interpolatedSearchTerms && interpolatedSearchTerms.trim() !== '' && allowedPropertyValues) {
+      const allowedList = allowedPropertyValues.split(',').map(v => v.trim().toUpperCase());
+
+        const prefLoc = interpolatedSearchTerms.trim().toUpperCase();
+
+        if (allowedList.includes(prefLoc)) {
+          const pathname = window.location.pathname;
+          const prefixStr = interpolatedSearchTerms.trim().toLowerCase() + '-';
+
+           if(!pathname.includes(prefixStr)){
+            const previousPageUrl = sessionStorage.getItem('previousNonNevUrl');
+            history.replaceState({}, '', previousPageUrl);
+          }
+          
+          const lastSlashIndex = pathname.lastIndexOf('/');
+          const lastSegment = pathname.substring(lastSlashIndex + 1);
+
+          // Skip if prefix is already applied
+          if (lastSegment.startsWith(prefixStr)) return;
+
+          const basePath = pathname.substring(0, lastSlashIndex + 1);
+          const newUrl = basePath + prefixStr + lastSegment;
+          console.log('Kp Nevada final path after redirection', newUrl);
+          window.open(newUrl, '_self');
+
+        } else {
+            removeAllowedPrefixFromUrl(allowedList);
+        }
+      } else {
+        console.warn('[appendNevadaSuffixIfNeeded]: Missing interpolatedSearchTerms or allowedPropertyValues. No redirection applied.');
+      }
+    } catch (e) {
+      console.error("Error processing NEV region cookie or data attributes:", e);
+    }
+  }
+
+  const initMYCRedirect = () => {
+    try {
+      const isSignedOn = /isSignedOn=true/.test(document.cookie);
+      if (isSignedOn) {
+        const isMYCPilotUsr = /myChartPilotUser=true/.test(document.cookie);
+        const mycURLDOM = document.querySelector("meta[name='myc:url']");
+        const mycUrl = mycURLDOM?.getAttribute('content');
+        const mhsUrl = document.querySelector("meta[name='mauiRedirectUrl']")?.getAttribute('content');
+        if (isMYCPilotUsr && mycUrl && (!isMauiUser || !mhsUrl)) {
+          redirectToNewURL(mycUrl);
+        }
+      }
+    } catch (err) {
+      console.log('[initMYCRedirect]: Something went wrong initMYCRedirect', err);
+    }
+  }
+
+  const initMauiRedirect = () => {
+    const mauiRedirectUrl = document
+        .querySelector("meta[name='mauiRedirectUrl']")
+        ?.getAttribute('content')
+        ?.trim();
+
+    if (mauiRedirectUrl) {
+        console.log('[Web Pivot]: MAUI user redirected to: ', mauiRedirectUrl);
+        redirectToNewURL(mauiRedirectUrl);
+    }
+  }
+
+  const initMAUIURL = () => {
+    console.log('[Web Pivot metadata]: Validating Maui redirect eligibility. MAUI_COOKIE:', MAUI_COOKIE);
+    if (isMauiUser) {
+      console.log('[Web Pivot metadata]: Maui user identified.');
+      const isPendingGMW = isGMWPending();
+      const currentRegion = retrieveCookie('ImpSessionRoP');
+      if (!isPendingGMW && currentRegion === HAWAII) {
+          console.log('[Web Pivot metadata]: Redirecting eligible Maui user.');
+          initMauiRedirect();
+      }
+    }
+  }
+
+
+  const initWebPivotRedirect = () => {
+    try {
+      const isSignedOn = /isSignedOn=true/.test(document.cookie);
+      if (!isSignedOn) return;
+
+      const webPivotUser = /webPivotUser=true/.test(document.cookie);
+      if (!webPivotUser) return;
+
+
+      const hostDomain = window.location.origin;
+      const relativeUrl = window.location.href.replace(hostDomain, '');
+
+      const disableWPRedirect = document
+        .querySelector("meta[name='disableWPRedirect']")
+        ?.getAttribute('content') === 'true';
+
+      const webpivotUrl = document
+        .querySelector("meta[name='webpivotUrl']")
+        ?.getAttribute('content')
+        ?.trim();
+
+      const mycUrl = document
+        .querySelector("meta[name='myc:url']")
+        ?.getAttribute('content');
+
+      const isInEpicIframe = window.parent !== window.self;
+      const isMobileWeb = isMobileWebView();
+      const mhsUrl = document.querySelector("meta[name='mauiRedirectUrl']")?.getAttribute('content');
+
+      if (disableWPRedirect) {
+        console.log('[Web Pivot]: Web Pivot DISABLE detected, skipping redirect.');
+        return;
+      }
+
+      if (isMobileWeb) {
+        console.log('[Web Pivot]: Mobile WebView detected, skipping redirect.');
+        return;
+      }
+
+      if (!mycUrl && !webpivotUrl && (!isMauiUser || !mhsUrl)) {
+        if (isInEpicIframe) {
+          setEpicMychartFlag();
+          updateWebPivotContent();
+          return;
+        }
+        const fallbackUrl = '/mc/myc-link?relay=url%3D';
+        const destinationUrl = hostDomain + fallbackUrl + encodeURIComponent(relativeUrl);
+        redirectToNewURL(destinationUrl);
+        return;
+      }
+
+      if (webpivotUrl && (!isMauiUser || !mhsUrl)) {
+        if (isInEpicIframe) {
+          setEpicMychartFlag();
+          updateWebPivotContent();
+          return;
+        }
+        const destinationUrl = hostDomain + webpivotUrl;
+        redirectToNewURL(destinationUrl);
+      }
+
+    } catch (err) {
+      console.error('[Web Pivot]: Error in initWebPivotRedirect', err);
+    }
+  };
+
+  const setEpicMychartFlag = () => {
+    if (!sessionStorage.getItem('isEpicMychartPage')) {
+      sessionStorage.setItem('isEpicMychartPage', 'true');
+    }
+  }
+
+  const isMobileWebView = () => {
+    try {
+      const url = window.location.href;
+      return url.includes('.mobile.html');
+    } catch (e) {
+      console.error('[Web Pivot]: Error while detecting mobile WebView.', e);
+      return false;
+    }
+  };
+
+  const redirectToNewURL = (destUrl) => {
+    if (destUrl != window.location.href) {
+      window.location.href = destUrl;
+    }
+  }
+
+  const hideProxyPicker = () => {
+    try {
+      const proxyPicker = document.querySelector("#proxy-picker-container");
+      if (proxyPicker) {
+        proxyPicker.style.display = 'none';
+      }
+    } catch (e) {
+      console.error('[Web Pivot]: Error while disabling Proxy Picker.', e);
+    }
+  }
+
+  const hideKPHeaderFooter = () => {
+    try {
+      const kpHeader = document.querySelector("#kp-header");
+      const kpFooter = document.querySelector(".gs-footer");
+      const kpGlblFooter = document.querySelector(".kp-global-footer");
+      if (kpHeader) {
+        kpHeader.style.display = 'none';
+      }
+      if (kpFooter) {
+        kpFooter.style.display = 'none';
+      }
+      if (kpGlblFooter) {
+        kpGlblFooter.style.display = 'none';
+      }
+
+      hideP1P2Alerts();
+    } catch (e) {
+      console.error('[Web Pivot]: Error while disabling KP Header/Footer.', e);
+    }
+  }
+  const hideP1P2Alerts = () => {
+    try {
+      const alertHeader = document.querySelector("#alerts-notification-placeholder-id");
+      const bulletinAlerts = document.querySelector(".bulletinAlerts");
+
+      if (alertHeader) {
+        alertHeader.style.display = 'none';
+      }
+      if (bulletinAlerts) {
+        bulletinAlerts.style.display = 'none';
+      }
+    } catch (e) {
+      console.error('[Web Pivot]: Error while hiding P1 and P2 alerts.', e);
+    }
+  }
+
+  function hideIframeAlerts() {
+    try {
+      const taskHubPage = document.querySelector('[data-node-name="task-hub"]');
+      if (!taskHubPage) return;
+
+      const observer = new MutationObserver(() => {
+        const iframe = document.querySelector('#member-info-iframe');
+        if (iframe) {
+
+          iframe.addEventListener('load', () => {
+            try {
+              const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+              const alertHeader = iframeDoc.querySelector('#alerts-notification-placeholder-id');              
+              const backLink = iframeDoc.querySelector('.back-link');
+
+              if (alertHeader) alertHeader.style.display = 'none';
+              if (backLink) backLink.style.display = 'none';              
+            } catch (e) {
+              console.error('Error accessing iframe content:', e);
+            }
+          });
+        }
+
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    } catch (e) {
+      console.error('Error in hideIframeAlerts:', e);
+    }
+  }
+
+  function hideEpicPageAlerts() {
+    const docAlert = document.querySelector('#alerts-notification-placeholder-id');
+    if (docAlert) docAlert.style.display = 'none';
+  }
+
+  const initializeWebPivotPage = () => {
+    try {
+      const isSignedOn = /isSignedOn=true/.test(document.cookie);
+      if (sessionStorage.getItem('isEpicMychartPage') === 'true' && isSignedOn) {
+
+        hideKPHeaderFooter();
+        hideProxyPicker();
+        hideP1P2Alerts();
+        sessionStorage.removeItem('isEpicMychartPage');
+      }
+    } catch (e) {
+      console.error('[Web Pivot]: Error while hiding header, footer & proxypicker in iframe.', e);
+      return false;
+    }
+  };
+
+  const updateWebPivotContent = () => {
+    if (typeof (APF) !== 'undefined') {
+      APF.on("pageready", initializeWebPivotPage);
+    } else {
+      document.addEventListener('DOMContentLoaded', initializeWebPivotPage);
+    }
+  }
+
+ const updatePageURLforNevada = () => {
+    /* if (typeof (APF) !== 'undefined') {
+        APF.on("pageready", appendNevadaSuffixIfNeeded);
+      } else {
+        document.addEventListener('DOMContentLoaded', appendNevadaSuffixIfNeeded);
+      }*/
+      // Query by required data attributes (data-allowed-property-values and data-preferred-location)
+      const selector = '.location-preference .location-component[data-allowed-property-values][data-preferred-location]';
+
+      let observer = null;
+      let completed = false;
+
+      const stopObserver = () => {
+        if (observer) {
+          observer.disconnect();
+          observer = null;
+        }
+      };
+
+      const tryAppendNevadaSuffix = () => {
+        if (completed) {
+          return true;
+        }
+        // Check for all occurrences of the geo-location component
+        const locationElements = document.querySelectorAll(selector);
+        // Location component is not in the DOM yet.
+        if (locationElements.length === 0) {
+          return false;
+        }
+        console.log('[updatePageURLforNevada]: Found ' + locationElements.length + ' Geo Location Component(s).');
+        completed = true;
+        stopObserver();
+        // Process the first component that has the required attributes
+        if (locationElements.length > 0) {
+          appendNevadaSuffixIfNeeded();
+        }
+        return true;
+      };
+
+    // 2. Run immediately if the location component already exists.
+    if (tryAppendNevadaSuffix()) {
+      return;
+    }
+  
+    const handleDOMContentLoaded = () => {
+      tryAppendNevadaSuffix();
+      stopObserver();
+    };
+
+    // 3. DOMContentLoaded is a fallback boundary. Make one final attempt, then stop observing even if the component doesn't exist on this page.
+    if (typeof (APF) !== 'undefined') {
+        APF.on('pageready', () => {
+          tryAppendNevadaSuffix();
+          stopObserver();
+        });   
+    } else {
+        document.addEventListener('DOMContentLoaded',handleDOMContentLoaded,{ once: true });
+    }
+    
+    // 1. Watch for the location component to be dynamically inserted before DOMContentLoaded/APF pageready.
+    observer = new MutationObserver(() => {
+      tryAppendNevadaSuffix();
+    });
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  const isGMWPending = () => {
+    try {
+      const urlPath = window.location.pathname;
+      const TASKHUB = "/task-hub";
+
+      if (urlPath?.toLowerCase().includes(TASKHUB) || retrieveCookie("isGMWTasksPending")) {
+        console.log("[Web Pivot]:Identified as GMW Page Flow...");
+
+        return true;
+      }
+
+      hideP1P2Alerts();
+
+      return false;
+    } catch (err) {
+      console.error('[Web Pivot]: Error in isGMWPending.', err);
+      return false;
+    }
+  }
+
+  const deleteCookie = (name, path, domain) => {
+
+    if (document.cookie.includes(name)) {
+      document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC;" +
+        (domain ? "; domain=" + domain : "") +
+        (path ? "; path=" + path : "");
+    } else {
+      console.log("Cookie not found in document.cookie");
+    }
+  }
+
+  const DEFAULT_LOCATION_FALLBACK = [
+    {"latitude":"39.7392358","longitude":"-104.990251","regionCode":"CO","city": "Denver","countryCode":"US","state":"US", "zip":"80202","kpRegion":"COL", "regionName":"colorado"},
+    {"latitude":"39.5296329","longitude":"-119.8138027","regionCode":"NV","city": "Reno","countryCode":"US","state":"US","zip":"89501","kpRegion":"NEV", "regionName":"nevada"},
+    {"latitude":"37.33874","longitude":"-121.8852525","regionCode":"CA","city":"San Jose","countryCode":"US","state":"US","zip":"95112","kpRegion":"MRN", "regionName":"northern-california"},
+    {"latitude":"34.0549076","longitude":"-118.242643","regionCode":"CA","city":"Los Angeles","countryCode":"US","state":"US","zip":"90012","kpRegion":"SCA", "regionName":"southern-california"},
+    {"latitude":"33.7501275","longitude":"-84.3885209","regionCode":"GA","city":"Atlanta","countryCode":"US","state":"US","zip":"30303","kpRegion":"GGA", "regionName":"georgia"},
+    {"latitude":"21.3098845","longitude":"-157.8581401","regionCode":"HI","city":"Honolulu","countryCode":"US","state":"US","zip":"96813","kpRegion":"HAW", "regionName":"hawaii"},
+    {"latitude":"39.2905023","longitude":"-76.6104072","regionCode":"MD","city":"Baltimore","countryCode":"US","state":"US","zip":"21202","kpRegion":"MID", "regionName":"maryland-virginia-washington-dc"},
+    {"latitude":"45.515232","longitude":"-122.6783853","regionCode":"OR","city":"Portland","countryCode":"US","state":"US","zip":"97204","kpRegion":"KNW", "regionName":"oregon-washington"},
+    {"latitude":"47.6061389","longitude":"-122.3328481","regionCode":"WA","city":"Seattle","countryCode":"US","state":"US","zip":"98104","kpRegion":"WA", "regionName":"washington"}
+
+];
+
+  function getCoverageAreaFromCookies() { 
+    let trimmedCoverageArea = '';
+  
+    // For non-secure pages, validate and update cookie if region doesn't match URL
+    if (!isSecurePage()) {
+      try {
+        const coverageArea = retrieveCookie('coverageRegion') || '';
+        trimmedCoverageArea = coverageArea.trim();
+        const pathnameLower = (window.location.pathname || '').toLowerCase();
+      
+        // Find matching region from URL using regionName
+        const urlMatchedRegion = DEFAULT_LOCATION_FALLBACK.find(location => {
+          const regionName = (location.regionName || '').toLowerCase();
+          return pathnameLower.includes('/' + regionName);
+        });
+      
+        if (urlMatchedRegion) {
+          const urlRegionKpCode = urlMatchedRegion.kpRegion;
+          const cookieRegionKpCode = trimmedCoverageArea.toUpperCase();
+        
+          // If cookie region doesn't match URL region, update the cookie
+          if (cookieRegionKpCode !== urlRegionKpCode) {
+          
+            // Update coverageRegion cookie with the correct region from URL using Cookies library
+            document.cookie = 'coverageRegion=' + urlRegionKpCode + "; path=" + window.COOKIE_OPTIONS.path + "; domain= " + window.COOKIE_OPTIONS.domain + "; secure= " + window.COOKIE_OPTIONS.secure;
+            trimmedCoverageArea = urlRegionKpCode;
+          }
+        }
+      } catch (e) {
+        console.error('[getCoverageAreaFromCookies]: Error validating region against URL', e);
+      }
+    } else {
+      const coverageArea = retrieveCookie('cvgrgn') || '';
+      trimmedCoverageArea = coverageArea.trim();
+    }
+
+    return trimmedCoverageArea;
+  }
+
+  function fetchAndApplyPreferredLocation(regionValue) {
+    const coverageArea = regionValue.toUpperCase().trim();
+    const mapping = DEFAULT_LOCATION_FALLBACK.find(m => m.kpRegion === coverageArea);
+    if (mapping) {
+      sessionStorage.setItem('preferredUsrLocObj', JSON.stringify({ ...mapping, coverageArea }));
+    }
+  }
+
+  const persistPreferredUserLocation = () => {
+    try {
+      const regionValue = getCoverageAreaFromCookies();
+      if (!regionValue) return;
+      
+      fetchAndApplyPreferredLocation(regionValue);
+    } catch (e) {
+      console.error('[persistPreferredUserLocation]: Error persisting preferred user location', e);
+    }
+  };
+
+  function parseLocation(geoLoc) {
+  try {
+    var geoLocation = geoLoc.split("|");
+    var geoLocObj = {};
+    geoLocation.forEach(function (geoItem) {
+      var geoKeyVal = geoItem.split(":").map((item) => item.trim());
+      geoLocObj[geoKeyVal[0]] = geoKeyVal[1];
+    });
+    return geoLocObj;
+  } catch (error) {
+     captureError({
+                  message: "[GEO-LOC: parseLocation]: !!Error while parsing location",
+                  type: "error",
+                  error: error
+                });
+  }
+}
+
+  const applyPreferredLocation = (mappings, regionValue) => {
+    if (!Array.isArray(mappings) || mappings.length === 0) {
+      console.warn('[applyPreferredLocation]: No mappings available.');
+      return;
+    }
+
+    const regionUpper = regionValue.trim().toUpperCase();
+    if (!regionUpper) {
+      console.warn('[applyPreferredLocation]: regionValue is empty.');
+      return;
+    }
+
+    // Match cookie value (e.g. "COL", "NEV") against kpRegion field
+    const matched = mappings.find(m => {
+      return (m.kpRegion || '').trim().toUpperCase() === regionUpper;
+    });
+    if (!matched) {
+      console.warn('[applyPreferredLocation]: No matching kpRegion found for', regionUpper);
+      return;
+    }
+
+    const latRaw = matched.latitude;
+    const lngRaw = matched.longitude;
+    const lat = (latRaw !== undefined && latRaw !== '' && latRaw !== null) ? Number(latRaw) : null;
+    const lng = (lngRaw !== undefined && lngRaw !== '' && lngRaw !== null) ? Number(lngRaw) : null;
+
+    const preferredUsrLocObj = {
+      City: (matched.city || '').trim(),
+      Country_Code: (matched.countryCode || '').trim(),
+      Latitude: (lat !== null && isFinite(lat)) ? lat : null,
+      Longitude: (lng !== null && isFinite(lng)) ? lng : null,
+      Region_Code: (matched.regionCode || '').trim(),
+      ZIP: (matched.zip || '').trim(),
+      coverageArea: getCoverageAreaFromCookies()
+    };
+
+    try {
+      sessionStorage.setItem('preferredUsrLocObj', JSON.stringify(preferredUsrLocObj));
+    } catch (e) {
+      console.error('[applyPreferredLocation]: Failed to write to sessionStorage.', e);
+    }
+  };
+
+  if (retrieveCookie("isGMWTasksPending") && !document.referrer) {
+    deleteCookie('isGMWTasksPending', "/", ".kaiserpermanente.org");
+  }
+
+  function setLanguageCookie() {
+    const pathname = window.location.pathname || '';
+    const language = pathname.indexOf('/es/') > -1 ? 'es-US' 
+                   : pathname.indexOf('/zh/') > -1 ? 'zh-US'
+                   : pathname.indexOf('/vi/') > -1 ? 'vi-US'
+                   : 'en-US';
+    
+    document.cookie = 'kpLanguage=' + language + "; path=" + window.COOKIE_OPTIONS.path + "; domain= " + window.COOKIE_OPTIONS.domain + "; secure= " + window.COOKIE_OPTIONS.secure;
+  }
+
+  function initPreferredUserLocation() {
+    try {
+      const currentRegion = getCoverageAreaFromCookies().toUpperCase();
+
+      const stored = sessionStorage.getItem('preferredUsrLocObj');
+      if (stored) {
+        const storedObj = JSON.parse(stored);
+        const storedRegion = (storedObj.coverageArea || '').toUpperCase();
+        // Region changed — update preferredUsrLocObj
+        if (currentRegion && storedRegion !== currentRegion) {
+          persistPreferredUserLocation();
+        }
+        // else: same region, keep existing value (user selection preserved)
+      } else {
+        // No stored data — set it
+        persistPreferredUserLocation();
+      }
+    } catch (e) {
+      // Fallback: always persist if something goes wrong
+      persistPreferredUserLocation();
+    }
+  }
+
+  if (!kpNevadaBlocked) {
+    if (!isGMWPending()) {
+      initMAUIURL();
+      initWebPivotRedirect();
+      initMYCRedirect();
+      hideP1P2Alerts();
+    }
+    setLanguageCookie();
+    initPreferredUserLocation();
+  }
+
+  function isSecurePage() {
+    const pathname = window?.location?.pathname || '';
+    if (/isSignedOn=true/.test(document.cookie)) {
+      return true;
+    }
+    return (pathname || '').toLowerCase().includes('/secure/');
+  }
+
+  const pathnameLower = (window.location.pathname || '').toLowerCase();
+  const securePage = isSecurePage();
+  const isNevadaInUrl = pathnameLower.includes('/nevada');
+  const coverageRegionCookie = (retrieveCookie('coverageRegion') || '').trim().toUpperCase();
+  const cvgrgnCookie = (retrieveCookie('cvgrgn') || '').trim().toUpperCase();
+
+  const shouldUpdateNevadaUrl =
+    (!securePage && (isNevadaInUrl || coverageRegionCookie === 'NEV')) ||
+    (securePage && cvgrgnCookie === 'NEV');
+
+  if (shouldUpdateNevadaUrl && !kpNevadaBlocked) {
+    updatePageURLforNevada();
+  }
+
+  window.addEventListener("load", () => {
+    // The AEM author editor.html renders the page inside a content iframe, so a
+    // generic "am I in an iframe" check is true in author and would wrongly hide
+    // the header/footer on every page/template. Exclude the author editor.
+    let inAemEditor = false;
+    try {
+      inAemEditor = window.parent !== window.self &&
+                    /\/editor\.html\//.test(window.parent.location.pathname);
+    } catch (e) { /* cross-origin parent => genuine external embed, not the author editor */ }
+
+    const isInEpicIframe = (window.parent !== window.self) && !inAemEditor;
+    const isMYCPilotUsr = /myChartPilotUser=true/.test(document.cookie);
+    const isWebPivotUser = /webPivotUser=true/.test(document.cookie);
+
+    hideIframeAlerts();
+    if (isInEpicIframe && (isMYCPilotUsr || isWebPivotUser)) {
+      hideEpicPageAlerts();
+      hideKPHeaderFooter();
+    }
+  });
+
+  } // end of !isAuthor block
+</script>
+<script type="application/json" id="page-properties">
+   {"appendQueryParamsFlag":false,"deferPL":false,"mappedParams":[]}
+</script>
+
+<script type="application/json" id="kpdl-context">
+  {"apis":[]}
+</script>
+
+
+
+<meta name="articletype" content="static"/>
+
+
+
+  <meta name="kp:region" content="Northern California"/>
+
+  <meta name="kp:kp-category" content="Health Plans"/>
+
+  <meta name="kp:kp-content-taxonomy" content="1.2.3.1 Health plan description (by line of business)"/>
+
+  <meta name="kp:publication-type" content="page"/>
+
+
+
+  
+    <meta name="kp:imc-programs"/>
+  
+    <meta name="kp:imc-programs" content="Member transitions"/>
+  
+
+  
+    <meta name="kp:age-range" content="D000368"/>
+  
+    <meta name="kp:age-range" content="D000369"/>
+  
+
+
+
+
+
+
+<meta name="seo-properties" content="true"/>
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+
+<!-- Adding metatags for article -->
+
+
+
+  <meta name="description" content="In a few quick questions, tell us your needs for moving to a Kaiser Permanente Medicare health plan. Your answers become an action plan of tasks to follow."/>
+
+
+
+  <meta name="url" content="https://healthy.kaiserpermanente.org/shop-plans/ready-for-medicare/action-plan/questionnaire"/>
+
+
+
+<meta http-equiv="x-dns-prefetch-control" content="on"/>
+
+<link rel="preconnect" href="https://assets.adobedtm.com"/>
+<link rel="preconnect" href="https://cdn.tt.omtrdc.net"/>
+<link rel="dns-prefetch" href="https://assets.adobedtm.com"/>
+<link rel="dns-prefetch" href="https://cdn.tt.omtrdc.net"/>
+<link rel="dns-prefetch" href="https://kaiser.demdex.net"/>
+<link rel="dns-prefetch" href="https://kaiser.tt.omtrdc.net"/>
+<link rel="dns-prefetch" href="https://smetrics.kaiserpermanente.org"/>
+<link rel="dns-prefetch" href="https://statse.webtrendslive.com"/>
+<link rel="dns-prefetch" href="https://s.webtrends.com"/>
+
+
+
+
+
+
+
+
+
+<meta property="og:site_name" content="Kaiser Permanente"/>
+<meta property="og:url" content="https://healthy.kaiserpermanente.org/shop-plans/ready-for-medicare/action-plan/questionnaire"/>
+
+
+
+
+<meta property="og:locale" content="en_US"/>
+<meta property="og:type" content="article"/>
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@kaiserpermanente"/>
+<meta name="twitter:creator" content="@kaiserpermanente"/>
+
+
+
+
+
+
+<meta property="searchable" content="yes"/>
+<meta name="google" content="nositelinkssearchbox"/>
+<meta name="facebook-domain-verification" content="ur90fre4r3qqke1sgrepku7ou7bpfh"/>
+
+<meta property="apf:enabled"/>
+
+
+<meta data-prompt-enable="true"/>
+
+<meta data-patient-photo-enable="false"/>
+
+
+
+<link rel="icon" href="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/images/favicon-16x16.png" type="image/x-icon"/>
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "",
+        "description": "",
+        "url": "https://healthy.kaiserpermanente.org/shop-plans/ready-for-medicare/action-plan/questionnaire",
+        "inLanguage": "",
+        "keywords": "",
+        "abstract": "",
+        "image": { 
+            "@type": "ImageObject", 
+            "url": ""
+        },
+        "author": { 
+            "@type": "Organization", 
+            "name": "" 
+        },
+      
+        "sameAs": [
+            "http://facebook.com/kpthrive",
+            "http://twitter.com/kpthrive",
+            "https://www.youtube.com/user/kaiserpermanenteorg",
+            "https://www.pinterest.com/kpthrive",
+            "https://www.instagram.com/kpthrive"
+        ]
+    }
+    </script>  
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">var digitalData={page:{pageInfo:{base:"kporg:en:northern-california:shop-plans:ready-for-medicare:action-plan:questionnaire"},category:{primaryCategory:"kporg",subCategory1:"kporg:en",subCategory2:"kporg:en:northern\u002Dcalifornia",subCategory3:"kporg:en:northern\u002Dcalifornia:shop\u002Dplans",subCategory4:"kporg:en:northern\u002Dcalifornia:shop\u002Dplans:ready\u002Dfor\u002Dmedicare",subCategory5:"kporg:en:northern\u002Dcalifornia:shop\u002Dplans:ready\u002Dfor\u002Dmedicare:action\u002Dplan"}},user:{profile:{},segment:{}},global:{feature_name:"Explore health plans and coverage",guid:""}},jsonConfigs={global:JSON.parse("{\n  \x22googleMapsKey\x22: \x22AIzaSyDZlQemL\u002DMiyVQkK_KhQFu69l1l3yqQg8c\x22,\n  \x22userProfileFeature\x22: \x22all\x22,\n  \x22entitlementsApiUri\x22: \x22\/mycare\/v2.0\/entitlements\x22,\n  \x22apiKey\x22: \x22kprwd19696894446387888128\x22,\n  \x22myChartWebPivotEntitlements\x22: 298,\n  \x22autocompleteUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/care\/api\/sda\/kp\u002Dsearch\u002Dapi\/v1\/api\/kporg\/autocomplete\/v1\x22,\n  \x22auditServiceUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/hermes_gate\/v1\/audit\x22,\n  \x22activityEndpoint\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/prompt\u002Dbff\/v1\/activity\x22,\n  \x22careUserApiUri\x22: \x22\/care\/v1.0\/user\x22,\n  \x22apipApiUrl\x22: \x22https:\/\/apip.kaiserpermanente.org\x22,\n  \x22genesysEnv\x22: \x22E2E\x22,\n  \x22promptBFFUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/prompt\u002Dbff\/v1\/promptslist\x22,\n  \x22myChartPilotEntitlements\x22: 297,\n  \x22kpwaHomeUrl\x22: \x22https:\/\/wa\u002Dmember.kaiserpermanente.org\/home\/\x22,\n  \x22apiUrl\x22: \x22https:\/\/healthy.kaiserpermanente.org\x22,\n  \x22proxyApiUri\x22: \x22\/mycare\/v2.0\/proxyinformation\x22,\n  \x22dsDomainUrl\x22: \x22\x22,\n  \x22supportedBrowsers\x22: {\n    \x22required\x22: {\n      \x22e\x22: \u002D10,\n      \x22f\x22: \u002D10,\n      \x22o\x22: \u002D10,\n      \x22s\x22: \u002D10,\n      \x22c\x22: \u002D10\n    },\n    \x22insecure\x22: true,\n    \x22api\x22: 2021.06\n  },\n  \x22profileEndpoint\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/digital\u002Didentity\/di\u002Dbff\u002Dpnpuserprofile\/v2\/profile\x22,\n  \x22componentName\x22: \x22KP Foundation\x22,\n  \x22globalConsentEndpoint\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/prompt\u002Dbff\/v1\/consents{{CONSENT_ID}}\x22,\n  \x22profileUpdateEndpoint\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/prompt\u002Dbff\/v1\/promptinfo\x22,\n  \x22dsTargetApp\x22: \x22\x22,\n  \x22alertsBFFUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/alertsbff\x22,\n  \x22removeTokenApi\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/siae\/vicapplication\/v1r\/token\x22,\n  \x22logoutUrl\x22: \x22\/health\/mycare\/logout.wpp\x22,\n  \x22regionSwitchBFFUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/iam\/regionswitcher\u002Dservice\/v1\/switch\x22,\n  \x22craProxyCheckUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/kpd\/id\u002Daffm\u002Dservice\/v1\/members\/relationships\/craproxycheck\x22,\n  \x22getSchedulingWorkflowDataApi\x22: \x22Scheduling\/GetSchedulingWorkflowData\x22,\n  \x22pharmacyEntitlementCode\x22: 840,\n  \x22configUrl\x22: \x22\/config\u002Djson\/kp\u002Dfoundation.json\x22,\n  \x22careGapsBFFpcpUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/wppctbff\/v1\/patient\u002Dcare\u002Dteam\/general\x22,\n  \x22userComponentName\x22: \x22User Profile Component\x22,\n  \x22vucGetAdaSessionBFFUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/prod\/mycare\/appointment\u002Dcenter\/apptctr\u002Dcarerecommendation\u002Dsvc\/v1\/getAdaSession?esb\u002Denvlbl\\u003dPROD\x22,\n  \x22eppDocumentsEndpoint\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/digital\u002Didentity\/di\u002Dbff\u002Duserpreferences\/v2\/documents?envlbl\\u003dprod\x22,\n  \x22careGapsBFFserviceUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/bhprvntcaregapsbff\/v1\/caregaps\x22,\n  \x22wrapperUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/genesyschat\/v1\/chat\/ChatInbound\x22,\n  \x22botDirectLine\x22: \x22https:\/\/directline.botframework.com\/v3\/directline\/tokens\/refresh\x22,\n  \x22pmsProxyVersionId\x22: 2.2,\n  \x22dsEnvList\x22: \x22\x22,\n  \x22careGapsBFFappName\x22: \x22BH\x22,\n  \x22jsonHash\x22: \x22c6bad29fa85eaaf2a2d658a80b432604de86b757c2a7ce315a0d284661c0483f\x22,\n  \x22createProxyApiUri\x22: \x22\/mycare\/v2.0\/createproxyaccount\x22,\n  \x22proxyNoCacheApiUri\x22: \x22\/mycare\/v2.1\/proxyinformation\x22,\n  \x22getTokenApi\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/siae\/vicapplication\/v1r\/token\x22,\n  \x22eventNotificationApiUrl\x22: \x22\/v1\/event\u002Dnotification\/alerts?rxAlerts\\u003dON\x22,\n  \x22memberDataApiUri\x22: \x22\/mycare\/membership\/v1.0\/account\x22,\n  \x22keepAliveComponentName\x22: \x22Keep Alive Component\x22,\n  \x22api.keepalive.timeout\x22: 3000,\n  \x22promptBffConsumerKey\x22: \x22Z5OkZ8UDwKze2sARCiRVDiFmBAodrRmJ\x22,\n  \x22surveyUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/siae\/vicapplication\/v1r\/survey\x22,\n  \x22myChartBackLink\x22: [\n    {\n      \x22key\x22: \x22mychartma\/home\x22,\n      \x22value\x22: \x22Welcome!\x22\n    },\n    {\n      \x22key\x22: \x22mychartma\/visits\x22,\n      \x22value\x22: \x22Appointments and Visits\x22\n    },\n    {\n      \x22key\x22: \x22mychartma\/visits\/visitdetails\x22,\n      \x22value\x22: \x22Appointment Details\x22\n    },\n    {\n      \x22key\x22: \x22mychartma\/healthadvisories\x22,\n      \x22value\x22: \x22Preventive Care\x22\n    },\n    {\n      \x22key\x22: \x22mychartma\/clinical\/careteam\x22,\n      \x22value\x22: \x22Care Team and Recent Providers\x22\n    },\n    {\n      \x22key\x22: \x22mychartma\/app\/communication\u002Dcenter\x22,\n      \x22value\x22: \x22Message Center\x22\n    },\n    {\n      \x22key\x22: \x22mychartma\/app\/self\u002Darrival\/result\x22,\n      \x22value\x22: \x22Almost done!\x22\n    }\n  ],\n  \x22myChartProxyUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/mychart\/v1\/proxy\/target\x22,\n  \x22appName\x22: \x22AEM\x22,\n  \x22entitlementsComponentName\x22: \x22Entitlements Component\x22,\n  \x22hopeUserProfileApi\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/pznhope\/v1\/userProfile\x22,\n  \x22env\x22: \x22prod\x22,\n  \x22patientPhotoBFFConsumerKey\x22: \x22cGciGvA851vaBxzK6RINwbAeisUgsQ2S\x22,\n  \x22proxyComponentName\x22: \x22Proxy Component\x22,\n  \x22marketoHostUrl\x22: \x22go.kaiserpermanente.org\x22,\n  \x22mycareUserApiUri\x22: \x22\/mycare\/v1.0\/user\x22,\n  \x22clinicalEntitlementCode\x22: 242,\n  \x22craDxpLinkRocUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/iam\/visiting\u002Dmember\u002Dservice\/v1\/dxplinkroc\x22,\n  \x22searchUtteranceApi\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/siae\/vicapplication\/v1r\/nlpCardNames?message\\u003d\x22,\n  \x22userNameApiUri\x22: \x22\/mycare\/v1.0\/username\x22,\n  \x22docTypeCategories\x22: {\n    \x22billing\x22: [\n      5,\n      31,\n      54\n    ],\n    \x22coverageBenefits\x22: [\n      2,\n      3,\n      7,\n      12,\n      13,\n      21,\n      25,\n      52\n    ],\n    \x22appointment\x22: [\n      101\n    ],\n    \x22pharmacy\x22: [\n      100\n    ],\n    \x22estimates\x22: []\n  },\n  \x22regionSwithWASUrl\x22: \x22https:\/\/wa\u002Dmember.kaiserpermanente.org\/home\/\x22,\n  \x22activeChatApiUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/genesyschat\/v1\/chat\/activeChat\x22,\n  \x22docTypeList\x22: {\n    \x222\x22: {\n      \x22recommended\x22: true\n    },\n    \x223\x22: {\n      \x22recommended\x22: false\n    },\n    \x225\x22: {\n      \x22recommended\x22: false\n    },\n    \x227\x22: {\n      \x22recommended\x22: false\n    },\n    \x2212\x22: {\n      \x22recommended\x22: true\n    },\n    \x2213\x22: {\n      \x22recommended\x22: true\n    },\n    \x2221\x22: {\n      \x22recommended\x22: true\n    },\n    \x2225\x22: {\n      \x22recommended\x22: true\n    },\n    \x2231\x22: {\n      \x22recommended\x22: false\n    },\n    \x2252\x22: {\n      \x22recommended\x22: true\n    },\n    \x2254\x22: {\n      \x22recommended\x22: false\n    }\n  },\n  \x22uidlBFFUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/api\/kpd\/uidatalayer\/v1\x22,\n  \x22patientPhotoBFFUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/\/mycare\/\/digital\u002Didentity\/di\u002Dbff\u002Dpnpuserprofile\/v2\/profile\/photo?esb\u002Denvlbl\\u003dPROD\x22,\n  \x22googleClientKey\x22: \x22gme\u002Dkaiserfoundation\x22\n}")};jsonConfigs.global.appName="kp-foundation",jsonConfigs.dsTargetApps=jsonConfigs.global.dsTargetApp;var feature="true";"true"===feature&&(jsonConfigs.feature=JSON.parse("{\n  \x22shopPlansTrackerNSRootUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/care\/jkp\u002Dinsight\/v1\x22,\n  \x22enrollmentPeriodAPI\x22: \x22\/shop\u002Dplans\/enrollment\u002Dperiod\x22,\n  \x22ctwDebugEmail\x22: \x22NCSSystemsNotification@kp.org\x22,\n  \x22appName\x22: \x22medicare\u002Dchecklist\u002Dui\x22,\n  \x22shopPlansTracker\x22: \x22\/shop\u002Dplans\/tracker\x22,\n  \x22ctwRecordType\x22: \x220123h0000006oJiAAI\x22,\n  \x22conf\x22: \x22prod\x22,\n  \x22shopplansPlansPath\x22: \x22\/shop\u002Dplans\/plans\x22,\n  \x22xenv\x22: \x22prod\x22,\n  \x22ctwOid\x22: \x2200D3h000002B4lb\x22,\n  \x22shopplansServiceareaPath\x22: \x22\/shop\u002Dplans\/servicearea\x22,\n  \x22ctwsurveyEndpoint\x22: \x22https:\/\/webto.salesforce.com\/servlet\/servlet.WebToLead?encoding\\u003dUTF\u002D8\x22,\n  \x22shopplansShopperPath\x22: \x22\/shop\u002Dplans\/shopper\x22,\n  \x22jsonHash\x22: \x2226c966b69beb881db124b96a0666850922c59dbc833742c74e7381e6d9f0268\x22,\n  \x22ibmClientId\x22: \x22jJeVMGLV1GjPkFSu0ugZ5l2GNidHboTG\x22,\n  \x22shopplansProfilePath\x22: \x22\/shop\u002Dplans\/profile\x22,\n  \x22shopPlansTrackerRootUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/jkp\u002Dinsight\/v1\x22,\n  \x22shopplansApiRootUrl\x22: \x22https:\/\/apims.kaiserpermanente.org\/kp\/mycare\/jkp\u002Dsp\/v1\x22\n}"),jsonConfigs.feature.appName="medicare\u002Dchecklist\u002Dui"),window.jsonConfigs=jsonConfigs,window.digitalData=digitalData;</script>
+
+
+
+
+
+    
+<script src="/etc.clientlibs/settings/wcm/designs/kporg/ist-ui-data-layer-config/clientlib-modules/uidatalayer.ACSHASH1a6ce9b318bfd89102916191c364fca2.js"></script>
+
+
+
+
+    
+<script src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-utilities/cdf-engine.ACSHASHec85166e21b39a8b2d336f5862ab6669.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">(()=>{"use strict";function e({message:e,source:t,page:a,type:r,error:s}){const o={message:e||s?.message||"Unknown error",source:t||"UI",page:a||window.location.pathname,type:r||"UIError",stack:s?.stack||"No stack trace"};console.error("Error: ",o)}"undefined"!=typeof window&&(window.captureError=e);const t=[],a={},r=e=>{-1===t.indexOf(e)&&t.push(e)},s=e=>{APF.log("markup:",e),t.forEach(t=>t(e))},o=(e,t)=>t.split(".").reduce((e,t)=>e&&e[t],e),n=e=>e&&!e.endsWith(".html")?e+".html":e,c=e=>{e.querySelectorAll("script").forEach(e=>{const t=e.parentNode;e.remove();const a=document.createElement("script");e.src&&e.src.startsWith("http")?(a.src=e.src,e.crossOrigin="anonymous"):e.src?a.src=e.src:a.innerHTML=e.innerHTML,t.appendChild(a)})},i=(e,t,a)=>{const r="string"==typeof e?document.querySelector(e):e;r&&(a=a||{},r.innerHTML=t,!a.noExecute&&c(r),s(a.initTarget||e))},d=(t,a)=>{const r=n(a||t.dataset.cmpSrc);r&&fetch(r).then(e=>{if(!e.ok)throw new Error(e.statusText);return e.text()}).then(e=>{t.id=t.id||`xf${Date.now()}`,i(`#${t.id}`,e)}).catch(a=>{e({message:`APF: Error processing XF template ${t.id} with url: ${t.dataset.xfpath}`,type:"error",error:a})})},l=(t,a)=>{const r="Handlebars"in window&&Handlebars.templates[t],s=`[data-aem-id="${t}"]`,o=r&&document.querySelector(s);if(o){if(a)return void i(s,r(a));let n=o.dataset.src;n&&(location.pathname.startsWith("/content/")||(n=n.replace("/content/kporg/en/national","")),fetch(n).then(e=>e.json()).then(e=>{i(s,r(e),{noExecute:!0})}).catch(a=>{e({message:`APF: Error processing HB template ${t} with url: ${n}`,type:"error",error:a})}))}},p="domcontentloaded",m=()=>{let e,t;const a=new Promise((a,r)=>{e=a,t=r});return a.resolve=e,a.reject=t,a},g={},u={},h={},f=[p],y=document.querySelector("head"),A=m(),v=e=>e?e.toLowerCase():e,w=e=>/^(https?:.*|.*?\.(css|js)|(css|js)\:.*?)/.test(e),S=e=>2===g[v(e)]||APF.bypass&&2===g[p],b=()=>{for(const e in u)if(e.split("|").every(S)){const t=u[e].slice();u[e]=[],t.forEach(e=>e())}},L=(e,t)=>{const a=(e=>!(!e||"boolean"!=typeof e[0]||!e[0]))(e=(e=>(e=!e||e.push?e:[e])?e.filter(e=>!!e):e)(e));a&&e.shift();const r=(e=>{if(e&&e.length>1){const t=e[e.length-1];return w(t)?void 0:t}})(e);return!t&&r&&(t=r,e.pop()),{items:e?e.length:0,refs:e,order:a,act:t}},E=(e,t,a)=>{const r=L(e,t);e=r.refs;const s=r.order,o=((e,t)=>{const a=t||e,r=t&&"string"==typeof e?e:void 0;if(!a)return;let s;return s=a.call?a:a.push||w(a)?()=>E(a):()=>k(a),r?()=>{k(r),s()}:s})(r.act,a);let n=0,c=r.items;const i=()=>{--c,c?d():(e.every(S)?o&&o():((e,t)=>{if(!t)return;const a=e.join("|");u[a]=u[a]||[],u[a].push(t)})(e,o),b())},d=()=>{if(n<e.length){const t=e[n];n++,w(t)?((e,t,a)=>{const r=/^js\:/i.test(e);e=e.replace(/^(css|js)\:/i,"");const s=/^anon\:/i.test(e),o=/^cred\:/i.test(e);e=e.replace(/^(anon|cred)\:/i,"");const n=v(e);if(g[n])return t&&t();g[n]=1;let c=0;const i=r||/^(.*?[\.|\/]js(\?.*)?|js\:.*?)$/.test(n)?(()=>{const t=document.createElement("script");return a?t.defer=1:t.async=1,s?t.crossOrigin="anonymous":o&&(t.crossOrigin="use-credentials"),t.type="text/javascript",t.src=e,t})():(()=>{const t=document.createElement("link");return t.rel="stylesheet",t.as="style",t.type="text/css",t.href=e,t})();i.onload=i.onerror=i.onreadystatechange=()=>{i.readyState&&!/^c|loade/.test(i.readyState)||c||(i.onload=i.onreadystatechange=null,c=1,g[n]=2,APF.log("asset:",e),t&&t())},y.insertAdjacentElement("beforeend",i)})(t,i,s):i()}},l=()=>{c?s?d():e.forEach(()=>d()):o&&o()};setTimeout(()=>A.then(l),0)},k=e=>{e=v(e),-1===f.indexOf(e)&&(e&&(g[e]=2,APF.log("event:",e)),b())},F=(...e)=>{console.log("%c[APF]","background:darkred;padding:5px;",...e)},I=(e,t)=>{let a;return(...r)=>{const s=e.bind(void 0,...r);clearTimeout(a),a=setTimeout(s,t)}},P=e=>e=(e=e.replace(/&(amp;)*lt;/g,"<")).replace(/&(amp;)*gt;/g,">");let x,q=!1;const j=sessionStorage&&!!sessionStorage.getItem("ll-disabled"),O={},H="[data-cmp-is], img[data-lazy-src], .bg-lazy",M="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",$="cmp-image__image--is-loading",z=e=>{const t=e.querySelector("img"),a=t.getAttribute("width"),r=t.getAttribute("height");a&&r?t.setAttribute("src",`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${a} ${r}'%3E%3C/svg%3E`):(t.setAttribute("src",M),t.classList.add("no-wh")),t.classList.add($)},C=e=>{const t=e.target;t.classList.remove($),t.classList.remove("no-wh"),t.removeEventListener("load",C)},T=(e,t,a)=>{if(e.dataset.cmpRelcoords){const r=e.dataset.cmpRelcoords.split(","),s=new Array(r.length);for(let e=0;e<s.length;e++)s[e]=e%2==0?parseInt(r[e]*t):parseInt(r[e]*a);return s}},B=e=>{const t=e.querySelector("img"),a=e.querySelectorAll('[data-cmp-hook-image="area"]');if(t.width&&t.height)for(let e=0;e<(a||[]).length;e++){const r=T(a[e],t.width,t.height);r&&(a[e].coords=r)}},R=e=>{const t=e.querySelector("img"),a=e.dataset.cmpSrc.replace("{.width}","");t.getAttribute("src")!==a&&(t.addEventListener("load",C),t.setAttribute("src",a))},N=e=>{e.classList.remove("bg-lazy")},D=e=>{O.loadXF&&O.loadXF(e)},G=e=>{const t=e.dataset.ref;t&&APF.on(null,t)},V=e=>{delete e.dataset.cmpIs,e.dataset.cmpLl="image";const t=e.dataset.cmpLazy,a=e.querySelector('[data-cmp-hook-image="noscript"]');if(a){if(((e,t)=>{const a=P(e.textContent.trim()),r=(new DOMParser).parseFromString(a,"text/html"),s=r.querySelector('[data-cmp-hook-image="image"]');s.removeAttribute("src"),e.parentNode.insertBefore(s,e);const o=r.querySelector('[data-cmp-hook-image="map"]');o&&(t.dataset.cmpHasMap=!0,e.parentNode.insertBefore(o,e)),e.parentNode.removeChild(e)})(a,e),t)z(e);else if(!q){const t=e.querySelector("img");t&&(t.setAttribute("fetchpriority","high"),q=!0)}e.dataset.cmpHasMap&&(e=>{e.querySelector("img").addEventListener("load",I(()=>B(e),500)),window.addEventListener("resize",I(()=>B(e),500))})(e)}x&&t?x.observe(e):R(e)},X=e=>{e.forEach(e=>{e.dataset.hasOwnProperty("cmpLazy")&&(e.dataset.cmpLazy=!0),"image"===e.dataset.cmpIs?V(e):"gs-xf"===e.dataset.cmpIs?(e=>{delete e.dataset.cmpIs,e.dataset.cmpLl="gs-xf";const t=e.dataset.cmpLazy;x&&t?x.observe(e):D(e)})(e):"apf"===e.dataset.cmpIs?(e=>{delete e.dataset.cmpIs,e.dataset.cmpLl="apf";const t=e.dataset.cmpLazy;x&&t?x.observe(e):G(e)})(e):"IMG"===e.nodeName?(e=>{const t=document.createElement("div");t.dataset.cmpLazy=!0,t.dataset.cmpSrc=e.dataset.lazySrc,delete e.dataset.lazySrc,t.dataset.cmpLl="image",t.classList.add("cmp-image"),e.classList.add("cmp-image__image"),e.parentNode.insertBefore(t,e),t.appendChild(e),z(t),x?x.observe(t):R(t)})(e):e.matches(".bg-lazy")&&(e=>{delete e.dataset.cmpIs,e.dataset.cmpLl="bgimage",x?x.observe(e):N(e)})(e)})},_=e=>{if(!e)return;const t="string"==typeof e?document.querySelector(e):e;t&&X(t.querySelectorAll(H))},U=()=>{"IntersectionObserver"in window&&(x=new IntersectionObserver(e=>{e.forEach(e=>{0===e.boundingClientRect.height&&APF.log("noheight:",e.target.dataset.cmpSrc||e.target),(e.isIntersecting||e.intersectionRatio>0||0===e.boundingClientRect.height)&&(e=>{x.unobserve(e.target);const t=e.target.dataset.cmpLl;APF.log("enter:",e.target.dataset.cmpSrc||e.target),j||("image"===t?R(e.target):"bgimage"===t?N(e.target):"gs-xf"===t?D(e.target):"apf"===t?G(e.target):console.log("APF:ToDo:onEnter",e.target.dataset))})(e)})},{root:null,rootMargin:"10%"}))},W=/isSignedOn=true/.test(document.cookie),J=!document.querySelector('meta[property="apf:enabled"]'),Q=sessionStorage&&sessionStorage.getItem("apf-debug")?F:()=>{},K=sessionStorage&&sessionStorage.getItem("apf-disabled")?()=>{}:void 0;K&&F("*** disabled ***");const Y=()=>{var e;!K&&(e=()=>{(e=>{for(const t in e)e[t].call&&(O[t]=e[t]);U(),_(document)})({loadXF:d,loadHB:l}),s(),!J&&APF.on("pageready",()=>{document.body.classList.remove("apf"),s()})},A.resolve(),g[p]=2,APF.log("event:",p),e&&e(),b())};Q("jsonConfigs",window.jsonConfigs),r(_),window.APF={isSignedOn:W,bypass:J,log:Q,on:K||E,ready:K||(e=>{e&&e.call&&E("pageready",e)}),pre:e=>e in h?h[e]:e?(h[e]=m(),h[e]):void 0,addInit:r,initMarkup:s,markupReplace:(e,t)=>{const r="string"==typeof e?document.querySelectorAll(e):e;if(r){(r.jquery?r.toArray():r.forEach?r:[r]).forEach(r=>{let s=r.dataset.ref&&a[r.dataset.ref];s||(s=r.innerHTML,r.dataset.ref=`GSC_DR${Object.keys(a).length}`,a[r.dataset.ref]=s);const n=s.match(/{+[\w\.]+}+/g)||[];t=t||{},n.forEach(r=>{const n=r.replace(/[{}]/g,""),c=((e,t,r)=>{let s={};a.previouspayloadValue=a.previouspayloadValue?a.previouspayloadValue:{};const n=a.previouspayloadValue[e]?a.previouspayloadValue[e]:"";return o(t,r)&&(s[e]=o(t,r),a.previouspayloadValue=Object.assign(a.previouspayloadValue,s)),n})(e,t,n);s=s.replace(r,o(t,n)||c)}),r.innerHTML=s})}},validatePath:n,insertHTML:i,processScripts:c,loadXF:d,loadHB:l,decodeNoScript:P,data:{}},(()=>{window.$kp=window.$kp||{};const e=window.$kp;e.GS=e.GS||{},e.GS.DynamicReplacement={update:function(e,t){APF.markupReplace(e,t)}},e.GS.JSInit={register:function(e){APF.addInit(e)},run:function(e){APF.initMarkup(e)}}})(),"loading"!==document.readyState?Y():document.addEventListener("DOMContentLoaded",Y)})();</script>
+
+
+
+
+<script src="//assets.adobedtm.com/dca8f73c45d4/b9ce7f4a7419/launch-327d8c2d999e.min.js" async></script>
+
+
+
+    
+        <link rel="stylesheet" href="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide-et.ACSHASH760901c5c35f8d57f9573a18014e8819.css" type="text/css">
+
+    
+
+
+
+<link rel="stylesheet" href="/etc.clientlibs/kporg/kp-foundation/components/structure/editable-page/clientilb.min.ACSHASHa1b935a114b3a59d2a77d383b6d7f76b.css" type="text/css"/>
+
+    
+    
+        <link rel="stylesheet" href="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-utilities/page-headlibs.ACSHASH0ebc174a212c0b8f9b9ee1c536058b10.css" type="text/css">
+
+    
+
+    
+    
+        <script src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-utilities/page-headlibs.ACSHASH4d5245f7ad6bf1e6b90bb0ca57c72d9c.js" type="text/javascript"></script>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <link rel="stylesheet" href="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-utilities/ds2-header.ACSHASH4a71297006ddfb936afa6aa98fe77a42.css" type="text/css">
+
+    
+
+    
+
+<script>
+if(window.SS){window.SS.runIfElementExists=function(e,n,t){let o=window.setInterval(function(){"function"==typeof jQuery&&$(e).length&&(n(),clearInterval(o))},t)},window.SS.runIfJQueryExists=function(e){let n=window.setInterval(function(){"function"==typeof jQuery&&(e(),clearInterval(n))},20)},window.SS.getAndStoreXF=function(e,n){const t=window.location.origin+n;let o=window.setInterval(function(){"function"==typeof jQuery&&(clearInterval(o),$.ajax({url:t,success:function(n){localStorage.setItem(e,n);var t=new CustomEvent("xf-ready",{detail:e});document.dispatchEvent(t)}}))},20)};const e=localStorage&&localStorage.getItem("exp-debug");window.SS.expLogger=(...n)=>{e&&console.log("SS-",...n)},window.SS.fireETOnClick=function(e,n,t,o){SS.expLogger(n,"- ENTER");let S="ss-event-track-handled";t&&(S=t),window.SS&&SS.Require(()=>{$(e).click(function(e){$(this).hasClass(S)||(window.SS&&SS.EventTrack&&SS.EventTrack.rpSync(n,o),$(this).addClass(S),SS.expLogger(n,"- Clicked"))})}),SS.expLogger(n,"- EXIT")},window.SS.fireET=function(e,n,t,o){SS.expLogger(n,"- ENTER");let S="ss-event-track-handled";t&&(S=t),$(e).hasClass(S)||(window.SS&&SS.EventTrack&&SS.EventTrack.rpSync(n,o),$(this).addClass(S),SS.expLogger(n,"- fired")),SS.expLogger(n,"- EXIT")}}
+</script>
+
+</head>
+
+<body class="kp-theme-ds2 apf ds-foundation " data-ds-theme="vessel" data-ds-variant="basic" data-ds-version="1" data-node-name="questionnaire" data-page-theme="inky-blue" data-alert-disabled="false" data-resume-chat-banner-disabled="false" data-enterprise-chat-bubble-enabled="true">
+
+
+
+
+    <script src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/vendor/slick.min.js" defer onload="if ($.fn.slick) { window.slickObj = $.fn.slick; } window.dispatchEvent(new Event('slick:ready'));"></script>
+
+
+
+	
+	<div class="root responsivegrid">
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="gs-container-core aem-GridColumn aem-GridColumn--default--12">
+
+	<div id="container-8121c10227" class="kp-global-header" role="banner">
+	    
+   
+  <div class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="dynamic-experience-fragment aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+
+
+   
+
+    
+
+
+</div>
+<div class="dynamic-experience-fragment aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+
+
+   
+
+    
+
+
+</div>
+<div class="dynamic-experience-fragment aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+
+
+<div id="dynamic-experience-fragment-f74336d071" class="cmp-dynamicexperiencefragment cmp-dynamicexperiencefragment--task-flow-header">
+    
+
+    
+
+
+         
+<div>
+    
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="geo-location-preference aem-GridColumn aem-GridColumn--default--12">
+
+
+
+</div>
+<div class="header header-pattern aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+
+
+
+<div>
+    
+    <div class="edit-mode">
+        
+        
+            
+
+
+
+<header id="kp-header" class="kp-header universal task-flow theme-nt-mobile-inky-blue" data-analytics-location="kp-header">
+
+  <div class="kp-header__top-header">
+    <div class="header-skip-content">
+   <div class="gs-skip-link">
+
+
+
+
+
+
+
+
+
+
+  
+    
+	
+	<div class="ds-skip-link-container">
+		<a class="ds-skip-link" data-ds-theme="vessel" data-ds-variant="basic" data-ds-version="1">
+			Skip to main content
+		</a>
+	</div>
+	
+
+  
+
+</div>
+
+</div>
+      <div class="kp-header__rows-container">
+
+        <!-- Branding Mobile -->
+            
+
+
+
+
+
+
+<!-- Branding Mobile -->
+<div class="kp-header__branding-mobile">
+    <div class="primary screen-only">
+        
+        
+            <a href="/northern-california" id="accessCareMobile" data-analytics-type="image" data-analytics-click="kp-logo" data-analytics-location="kp-header-logo" data-skip-ext-icon="true">
+                <img class="logo-icon" data-analytics-type="image" data-analytics-click="kp-logo" data-analytics-location="kp-header-logo" width="150" height="40" alt="Kaiser Permanente Logo" data-lazy-src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/images/kp-logo-stacked-white.svg" src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%20079%2072%27%3E%3C/svg%3E"/>
+            </a>
+        
+    </div>
+</div>
+<!-- Branding Mobile -->
+
+<!-- Mobile Buttons -->
+
+    <div class="kp-header__mobile-buttons">
+        
+        
+            <button class="mobile-header-button btn-pushdown-trigger" aria-labelledby="menu-btn-text-id-0" data-analytics-location="mobile-menu-button">
+                <span class="screenreader-only" id="navigation-menu-text-1"></span>
+                <span class="icon">
+                <img src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/menu.svg" alt="" width="24" height="24"/>
+                </span>
+                <span class="icon__close hidden">
+                    <img src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/close-small.svg" alt="" width="24" height="24"/>
+                </span>
+                <span class="menu-btn-text" id="menu-btn-text-id-0" aria-hidden="true">Menu</span>
+            </button>
+        
+    </div>
+
+
+    
+
+<!-- Mobile Buttons(end)-->
+        <!-- Branding Mobile End-->
+      </div>
+    </div>
+    <!-- Navigation Outer Container-->
+    <div class="kp-header-global-menu pushdown-nav nav-pattern-task-flow" id="kp-header-global-menu" aria-label="global site menu">
+      <div class="kp-header-global-menu__navigation-outer-container">
+
+        <!-- Branding -->
+        
+
+
+
+
+
+<!-- Branding -->
+<div class="kp-header__branding">
+    <div class="primary screen-only">
+        
+        
+            <a href="/northern-california" id="accessCareDesktop" data-analytics-type="image" data-analytics-click="kp-logo" data-analytics-location="kp-header-logo" data-skip-ext-icon="true">
+                <img class="logo-long" data-analytics-type="image" data-analytics-click="kp-logo" data-analytics-location="kp-header-logo" width="374" height="42" alt="Kaiser Permanente logo" data-lazy-src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/images/kp-logo-horizontal-white.svg" src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200300%2034%27%3E%3C/svg%3E"/>
+            </a>
+        
+    </div>
+</div>
+<!-- /Branding -->
+ 
+        <!-- Branding(end) -->
+        <div class="kp-header-global-menu__inner">
+          <div class="kp-header-global-menu__container">
+          </div>
+          <!-- Navigation Tray -->
+          <div id="header-logged-in-top-nav" style="display:none">
+            
+
+
+
+<!-- Navigation Tray -->
+<div class="kp-header-global-menu__navigation-container navigation-tray-pattern">
+    <div>
+
+        <div class="kp-header-global-menu__icon-item">
+            <span class="icon">
+                <img src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/profilecircle.svg" aria-hidden="true" alt="User Account icon"/>
+            </span>
+            <div class="kp-header-global-menu__menu-item__link" id="myaccount-list">My Account</div>
+        </div>
+        <div class="account-list">
+            <ul class="kp-header-global-menu__my-account-list" aria-labelledby="myaccount-list">
+                
+
+                <li class="kp-header-global-menu__menu-item">
+                    <a href="/health/mycare/logout.wpp" class="kp-header-global-menu__menu-item__link sign-out-link">
+                        <img src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/sign-out.svg" aria-hidden="true" alt="Sign Out icon"/>
+                        Sign out
+                    </a>
+                </li>
+                <hr aria-hidden="true"/>
+            </ul>
+        </div>
+
+        <div class="peripheral-content device-only">
+            <section class="provisional-header">
+                <!--MOBILE here -->
+                
+
+
+
+<div class="language-picker-container">
+    
+  
+  
+  
+  
+  
+    <!--Unversioned version starts -->
+ <div class="drop-menu-pattern" data-list-type="option" data-menu-type="language" data-select-label="selected">
+      <div class="drop-menu">
+        <!--In unversioned code-->
+        <label class="drop-menu-label">
+          <span class="drop-menu-label-text">Language</span>
+        </label>
+        <button class="drop-menu-dropdown">
+          <span class="drop-menu-button-text"></span>
+          <img class="drop-down-menu-chevron" src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/chevron-down-white.svg" alt="" width="20" height="20"/>
+        </button>
+        <ul class="drop-menu-list"></ul>
+        <div class="drop-menu-data" style="display:none" data-selected="true" data-name="English" data-language-path="https://healthy.kaiserpermanente.org/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="en-US" data-language-picker="en" data-locale="en" data-analytics-type="link" data-analytics-click="language:English" data-analytics-location="northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Español" data-language-path="https://espanol.kaiserpermanente.org/es/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="es-US" data-language-picker="es" data-locale="es" data-analytics-type="link" data-analytics-click="language:Español" data-analytics-location="northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Chinese" data-language-path="https://healthy.kaiserpermanente.org/zh/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="zh-US" data-language-picker="zh" data-locale="zh" data-analytics-type="link" data-analytics-click="language:Chinese" data-analytics-location="zh-northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Vietnamese" data-language-path="https://healthy.kaiserpermanente.org/vi/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="vi-US" data-language-picker="vi" data-locale="vi" data-analytics-type="link" data-analytics-click="language:Vietnamese" data-analytics-location="vi-northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+
+      </div>
+  </div>
+   
+  <!--Unversioned version ends-->
+ 
+  <!--V2 version starts -->
+  
+  <!--V2 version ends -->
+
+</div>
+
+            </section>
+        </div>
+        <hr class="outer-hr" aria-hidden="true"/>
+    </div>
+</div>
+<!-- Navigation Tray End -->
+          </div>
+          <div id="header-logged-in-mychart-nav" style="display:none">
+            
+
+
+
+<!-- Navigation Tray -->
+<div class="kp-header-global-menu__navigation-container navigation-tray-pattern">
+    <div>
+
+        <div class="kp-header-global-menu__icon-item">
+            <span class="icon">
+                <img src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/profilecircle.svg" aria-hidden="true" alt="User Account icon"/>
+            </span>
+            <div class="kp-header-global-menu__menu-item__link" id="myaccount-list">My Account</div>
+        </div>
+        <div class="account-list">
+            <ul class="kp-header-global-menu__my-account-list" aria-labelledby="myaccount-list">
+                
+
+                <li class="kp-header-global-menu__menu-item">
+                    <a href="/health/mycare/logout.wpp" class="kp-header-global-menu__menu-item__link sign-out-link">
+                        <img src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/sign-out.svg" aria-hidden="true" alt="Sign Out icon"/>
+                        Sign out
+                    </a>
+                </li>
+                <hr aria-hidden="true"/>
+            </ul>
+        </div>
+
+        <div class="peripheral-content device-only">
+            <section class="provisional-header">
+                <!--MOBILE here -->
+                
+
+
+
+<div class="language-picker-container">
+    
+  
+  
+  
+  
+  
+    <!--Unversioned version starts -->
+ <div class="drop-menu-pattern" data-list-type="option" data-menu-type="language" data-select-label="selected">
+      <div class="drop-menu">
+        <!--In unversioned code-->
+        <label class="drop-menu-label">
+          <span class="drop-menu-label-text">Language</span>
+        </label>
+        <button class="drop-menu-dropdown">
+          <span class="drop-menu-button-text"></span>
+          <img class="drop-down-menu-chevron" src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/chevron-down-white.svg" alt="" width="20" height="20"/>
+        </button>
+        <ul class="drop-menu-list"></ul>
+        <div class="drop-menu-data" style="display:none" data-selected="true" data-name="English" data-language-path="https://healthy.kaiserpermanente.org/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="en-US" data-language-picker="en" data-locale="en" data-analytics-type="link" data-analytics-click="language:English" data-analytics-location="northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Español" data-language-path="https://espanol.kaiserpermanente.org/es/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="es-US" data-language-picker="es" data-locale="es" data-analytics-type="link" data-analytics-click="language:Español" data-analytics-location="northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Chinese" data-language-path="https://healthy.kaiserpermanente.org/zh/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="zh-US" data-language-picker="zh" data-locale="zh" data-analytics-type="link" data-analytics-click="language:Chinese" data-analytics-location="zh-northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Vietnamese" data-language-path="https://healthy.kaiserpermanente.org/vi/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="vi-US" data-language-picker="vi" data-locale="vi" data-analytics-type="link" data-analytics-click="language:Vietnamese" data-analytics-location="vi-northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+
+      </div>
+  </div>
+   
+  <!--Unversioned version ends-->
+ 
+  <!--V2 version starts -->
+  
+  <!--V2 version ends -->
+
+</div>
+
+            </section>
+        </div>
+        <hr class="outer-hr" aria-hidden="true"/>
+    </div>
+</div>
+<!-- Navigation Tray End -->
+          </div>
+          
+          <!-- Navigation Tray End -->
+        </div>
+        <!-- Search -->
+        
+          <div class="peripheral-content">
+            <div class="peripheral-content__device peripheral-content__device_nonsecure">
+              <div class="pheriperal-content__device__selectors">
+                
+
+
+<div class="region-picker-container" data-keep-params="false">
+  
+    
+    
+    
+    
+    <div class="drop-menu-pattern" data-list-type="option" data-menu-type="region-dark" data-select-label="selected">
+        <div class="drop-menu">
+            <label class="drop-menu-label">
+                <span class="drop-menu-label-text">Region</span>
+            </label>
+            <button class="drop-menu-dropdown">
+                <span class="drop-menu-button-text">Choose your region</span>
+                <img class="drop-down-menu-chevron" src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/chevron-down-white.svg" alt="" width="20" height="20"/>
+            </button>
+            <ul class="drop-menu-list"></ul>
+            <div class="drop-menu-data" style="display:none" data-selected="true" data-name="California - Northern " data-region-uri="/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="MRN" data-alt-text="N. California" data-analytics-type="link" data-analytics-click="region:California - Northern " data-analytics-location="northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="California - Southern" data-region-uri="/southern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="SCA" data-alt-text="S. California" data-analytics-type="link" data-analytics-click="region:California - Southern" data-analytics-location="southern-california-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Colorado" data-region-uri="/colorado/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="COL" data-alt-text="Colorado" data-analytics-type="link" data-analytics-click="region:Colorado" data-analytics-location="colorado-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Georgia" data-region-uri="/georgia/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="GGA" data-alt-text="Georgia" data-analytics-type="link" data-analytics-click="region:Georgia" data-analytics-location="georgia-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Hawaii" data-region-uri="/hawaii/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="HAW" data-alt-text="Hawaii" data-analytics-type="link" data-analytics-click="region:Hawaii" data-analytics-location="hawaii-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Maryland / Virginia / Washington, D.C." data-region-uri="/maryland-virginia-washington-dc/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="MID" data-alt-text="Md. / Va. / D.C." data-analytics-type="link" data-analytics-click="region:Maryland / Virginia / Washington, D.C." data-analytics-location="maryland-virginia-washington-dc-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Nevada" data-region-uri="/nevada/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="NEV" data-alt-text="Nevada" data-analytics-type="link" data-analytics-click="region:Nevada" data-analytics-location="nevada-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Oregon / SW Washington" data-region-uri="/oregon-washington/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="KNW" data-alt-text="Ore. / SW Wash." data-analytics-type="link" data-analytics-click="region:Oregon / SW Washington" data-analytics-location="oregon-washington-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Washington" data-region-uri="/washington/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="WA" data-alt-text="Washington" data-analytics-type="link" data-analytics-click="region:Washington" data-analytics-location="washington-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+
+        </div>
+    </div>
+
+</div>
+
+                
+
+
+
+<div class="language-picker-container">
+    
+  
+  
+  
+  
+  
+    <!--Unversioned version starts -->
+ <div class="drop-menu-pattern" data-list-type="option" data-menu-type="language" data-select-label="selected">
+      <div class="drop-menu">
+        <!--In unversioned code-->
+        <label class="drop-menu-label">
+          <span class="drop-menu-label-text">Language</span>
+        </label>
+        <button class="drop-menu-dropdown">
+          <span class="drop-menu-button-text"></span>
+          <img class="drop-down-menu-chevron" src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/chevron-down-white.svg" alt="" width="20" height="20"/>
+        </button>
+        <ul class="drop-menu-list"></ul>
+        <div class="drop-menu-data" style="display:none" data-selected="true" data-name="English" data-language-path="https://healthy.kaiserpermanente.org/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="en-US" data-language-picker="en" data-locale="en" data-analytics-type="link" data-analytics-click="language:English" data-analytics-location="northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Español" data-language-path="https://espanol.kaiserpermanente.org/es/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="es-US" data-language-picker="es" data-locale="es" data-analytics-type="link" data-analytics-click="language:Español" data-analytics-location="northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Chinese" data-language-path="https://healthy.kaiserpermanente.org/zh/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="zh-US" data-language-picker="zh" data-locale="zh" data-analytics-type="link" data-analytics-click="language:Chinese" data-analytics-location="zh-northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Vietnamese" data-language-path="https://healthy.kaiserpermanente.org/vi/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="vi-US" data-language-picker="vi" data-locale="vi" data-analytics-type="link" data-analytics-click="language:Vietnamese" data-analytics-location="vi-northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+
+      </div>
+  </div>
+   
+  <!--Unversioned version ends-->
+ 
+  <!--V2 version starts -->
+  
+  <!--V2 version ends -->
+
+</div>
+
+              </div>
+            </div>
+            <div class="peripheral-content__desktop">
+              
+
+
+<div class="region-picker-container region-dark-container" data-keep-params="false">
+  
+    
+    
+    
+    
+    <div class="drop-menu-pattern" data-list-type="option" data-menu-type="region-dark" data-select-label="selected">
+        <div class="drop-menu">
+            <label class="drop-menu-label">
+                <span class="drop-menu-label-text">Region</span>
+            </label>
+            <button class="drop-menu-dropdown">
+                <span class="drop-menu-button-text">Choose your region</span>
+                <img class="drop-down-menu-chevron" src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/chevron-down-white.svg" alt="" width="20" height="20"/>
+            </button>
+            <ul class="drop-menu-list"></ul>
+            <div class="drop-menu-data" style="display:none" data-selected="true" data-name="California - Northern " data-region-uri="/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="MRN" data-alt-text="N. California" data-analytics-type="link" data-analytics-click="region:California - Northern " data-analytics-location="northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="California - Southern" data-region-uri="/southern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="SCA" data-alt-text="S. California" data-analytics-type="link" data-analytics-click="region:California - Southern" data-analytics-location="southern-california-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Colorado" data-region-uri="/colorado/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="COL" data-alt-text="Colorado" data-analytics-type="link" data-analytics-click="region:Colorado" data-analytics-location="colorado-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Georgia" data-region-uri="/georgia/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="GGA" data-alt-text="Georgia" data-analytics-type="link" data-analytics-click="region:Georgia" data-analytics-location="georgia-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Hawaii" data-region-uri="/hawaii/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="HAW" data-alt-text="Hawaii" data-analytics-type="link" data-analytics-click="region:Hawaii" data-analytics-location="hawaii-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Maryland / Virginia / Washington, D.C." data-region-uri="/maryland-virginia-washington-dc/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="MID" data-alt-text="Md. / Va. / D.C." data-analytics-type="link" data-analytics-click="region:Maryland / Virginia / Washington, D.C." data-analytics-location="maryland-virginia-washington-dc-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Nevada" data-region-uri="/nevada/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="NEV" data-alt-text="Nevada" data-analytics-type="link" data-analytics-click="region:Nevada" data-analytics-location="nevada-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Oregon / SW Washington" data-region-uri="/oregon-washington/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="KNW" data-alt-text="Ore. / SW Wash." data-analytics-type="link" data-analytics-click="region:Oregon / SW Washington" data-analytics-location="oregon-washington-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Washington" data-region-uri="/washington/shop-plans/ready-for-medicare/action-plan/questionnaire" data-region-id="WA" data-alt-text="Washington" data-analytics-type="link" data-analytics-click="region:Washington" data-analytics-location="washington-shop-plans-ready-for-medicare-action-plan-questionnaire"></div>
+
+        </div>
+    </div>
+
+</div>
+
+              
+
+
+
+<div class="language-picker-container">
+    
+  
+  
+  
+  
+  
+    <!--Unversioned version starts -->
+ <div class="drop-menu-pattern" data-list-type="option" data-menu-type="language" data-select-label="selected">
+      <div class="drop-menu">
+        <!--In unversioned code-->
+        <label class="drop-menu-label">
+          <span class="drop-menu-label-text">Language</span>
+        </label>
+        <button class="drop-menu-dropdown">
+          <span class="drop-menu-button-text"></span>
+          <img class="drop-down-menu-chevron" src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/chevron-down-white.svg" alt="" width="20" height="20"/>
+        </button>
+        <ul class="drop-menu-list"></ul>
+        <div class="drop-menu-data" style="display:none" data-selected="true" data-name="English" data-language-path="https://healthy.kaiserpermanente.org/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="en-US" data-language-picker="en" data-locale="en" data-analytics-type="link" data-analytics-click="language:English" data-analytics-location="northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Español" data-language-path="https://espanol.kaiserpermanente.org/es/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="es-US" data-language-picker="es" data-locale="es" data-analytics-type="link" data-analytics-click="language:Español" data-analytics-location="northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Chinese" data-language-path="https://healthy.kaiserpermanente.org/zh/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="zh-US" data-language-picker="zh" data-locale="zh" data-analytics-type="link" data-analytics-click="language:Chinese" data-analytics-location="zh-northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+<div class="drop-menu-data" style="display:none" data-selected="false" data-name="Vietnamese" data-language-path="https://healthy.kaiserpermanente.org/vi/northern-california/shop-plans/ready-for-medicare/action-plan/questionnaire" data-locale-cookie="vi-US" data-language-picker="vi" data-locale="vi" data-analytics-type="link" data-analytics-click="language:Vietnamese" data-analytics-location="vi-northern-california-shop-plans-ready-for-medicare-action-plan-questionnaire">
+        </div>
+
+      </div>
+  </div>
+   
+  <!--Unversioned version ends-->
+ 
+  <!--V2 version starts -->
+  
+  <!--V2 version ends -->
+
+</div>
+
+
+              <section id="navigation">
+                <div id="header-my-account" class="kp-header__top-header navigation" style="display:none">
+                  
+
+
+
+
+
+
+
+
+<div class="account-picker-container">
+    <div id="account_details" class="drop-menu-pattern" data-menu-type="account" data-select-label="selected">
+        <div class="drop-menu">
+            <label class="drop-menu-label">
+                <span class="drop-menu-label-text"></span>
+            </label>
+            <button class="drop-menu-dropdown">
+                <img class="drop-menu-button-img" src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/profilecircle.svg" aria-hidden="true" alt="" width="24" height="24"/>
+                <span class="drop-menu-button-text">My Account</span>
+                <img class="drop-down-menu-chevron" src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/assets/icons/chevron-down-white.svg" alt="" width="24" height="24"/>
+            </button>
+            <ul class="drop-menu-list"></ul>
+            <div class="drop-menu-data" style="display:none" data-name="Sign out" data-account-uri="/health/mycare/logout.wpp" data-icon="/content/dam/kporg/header-ds2/icons/arrow_right_start.svg" data-icon-alt="Sign out" data-analytics-type="dropdown" data-analytics-click="Sign out" data-analytics-location="kp-header"></div>
+
+        </div>
+    </div>
+</div>
+                
+                </div>
+              </section>
+            </div>
+          </div>
+        
+        <!-- Search End -->
+      </div>
+    </div>
+    <!-- Navigation Outer Container End -->
+</header>
+
+        
+        
+    </div>
+</div>
+</div>
+
+    
+</div>
+
+</div>
+	  
+    
+</div>   
+
+    
+
+
+</div>
+
+    
+</div>
+
+  </div>
+    
+
+	</div>
+</div>
+<div class="responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="gs-container-core aem-GridColumn aem-GridColumn--default--12">
+
+	<main id="container-56afb2e8f3" class="newGrid_container" role="main">
+	    
+   
+  <div class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="dynamic-script-injection aem-GridColumn aem-GridColumn--default--12">
+
+
+<script type="text/javascript">
+// medicare chatscript V30
+   function loadChatCode(source) {
+      var s = document.createElement('script');
+      s.type = 'text/javascript';
+      s.async = true;
+      s.src = source;
+      document.getElementsByTagName('head')[0].appendChild(s);
+   }
+
+   let weAreOnASpanishPage = window.document.location.host.indexOf("espanol") > -1;
+ 
+   const englishPathToPromoMap = new Map();
+   englishPathToPromoMap.set("/shop-plans/ready-for-medicare", 203347);
+   englishPathToPromoMap.set("/shop-plans/ready-for-medicare/explore-plans", 203347); // includes #/plan-details and #/compare-plans
+   englishPathToPromoMap.set("/shop-plans/ready-for-medicare/faqs", 203350);
+   englishPathToPromoMap.set("/shop-plans/ready-for-medicare/group", 203347);
+   englishPathToPromoMap.set("/shop-plans/ready-for-medicare/learning-essentials", 203347);
+   englishPathToPromoMap.set("/shop-plans/individual-enrollment", 203348);
+   englishPathToPromoMap.set("/shop-plans/group-enrollment", 203348);
+   englishPathToPromoMap.set("/shop-plans/identity-management", 203348);
+   
+   const spanishPathToPromoMap = new Map();
+   spanishPathToPromoMap.set("/shop-plans/ready-for-medicare", 232450);
+   spanishPathToPromoMap.set("/shop-plans/ready-for-medicare/explore-plans", 232450); // includes #/plan-details and #/compare-plans
+   spanishPathToPromoMap.set("/shop-plans/ready-for-medicare/faqs", 232450);
+   spanishPathToPromoMap.set("/shop-plans/ready-for-medicare/group", 232450);
+   spanishPathToPromoMap.set("/shop-plans/ready-for-medicare/learning-essentials", 232450);
+   spanishPathToPromoMap.set("/shop-plans/individual-enrollment", 203348);
+   spanishPathToPromoMap.set("/shop-plans/group-enrollment", 203348);
+   spanishPathToPromoMap.set("/shop-plans/identity-management", 203348);
+   
+   let promoId = null;
+   let promoIdKey = null;
+   
+   if (weAreOnASpanishPage) {
+	 promoIdKey = spanishPathToPromoMap.keys().find(key => window.location.pathname.endsWith(key));
+	 promoId = spanishPathToPromoMap.get(promoIdKey);
+   } else {
+	 promoIdKey = englishPathToPromoMap.keys().find(key => window.location.pathname.endsWith(key));
+     promoId = englishPathToPromoMap.get(promoIdKey);
+   }
+   
+   log(`promoId: ${promoId}`);
+
+   function weAreOnAMedicarePageThatDoesNotSupportChat() {
+	/*
+   	return 	window.location.pathname.endsWith("/shop-plans/ready-for-medicare/dual-special-needs-plan")
+   		    || window.location.pathname.endsWith("/shop-plans/ready-for-medicare/seminars")
+   			|| window.location.pathname.endsWith("/shop-plans/ready-for-medicare/advantage-plus")
+   			|| window.location.pathname.endsWith("/shop-plans/advplus-enrollment")
+   			|| window.location.pathname.endsWith("/shop-plans/prescription-payment-plan-request-form")
+			|| window.location.pathname.endsWith("/shop-plans/seminars")
+			|| window.location.pathname.endsWith("/shop-plans/action-plan");
+	*/
+	 return !promoId;
+   }
+      
+  if (promoId && (!getCookieByName("myChartPilotUser") || window.self === window.top)) {
+	if (weAreOnAMedicarePageThatDoesNotSupportChat()) {
+		// do not include the chat script
+	}
+	else if ((window.document.location.host == "healthy.kaiserpermanente.org") ||
+		(window.document.location.host == "kpov.kaiserpermanente.org") ||
+		(window.document.location.host == "kpo.kaiserpermanente.org")) {
+		loadChatCode(`https://kpnationalconsumersales.my.salesforce-sites.com/MIAW/services/apexrest/chatcode?miawName=Medicare_MIAW&promoId=${promoId}`);
+	} else if ((window.document.location.host == "espanol.kaiserpermanente.org") ||
+		(window.document.location.host == "espanol-kpov.kaiserpermanente.org") ||
+		(window.document.location.host == "espanol-kpo.kaiserpermanente.org")) {
+		loadChatCode(`https://kpnationalconsumersales.my.salesforce-sites.com/MIAW/services/apexrest/chatcode?miawName=Medicare_Spanish_MIAW&promoId=${promoId}`);
+	} else {
+		if (weAreOnASpanishPage) {
+			loadChatCode(`https://kpnationalconsumersales--kpuat.sandbox.my.salesforce-sites.com/MIAW/services/apexrest/chatcode?miawName=Medicare_Spanish_MIAW&promoId=${promoId}`);
+		} else {
+			loadChatCode(`https://kpnationalconsumersales--kpuat.sandbox.my.salesforce-sites.com/MIAW/services/apexrest/chatcode?miawName=Medicare_MIAW&promoId=${promoId}`);
+		}
+	}
+  } 
+  else if (promoId) {
+  	var chatPromoId=promoId;
+  }
+
+	// Thanks to https://stackoverflow.com/questions/10730362/get-cookie-by-name
+	function getCookieByName(name) {
+	  const value = `; ${document.cookie}`;
+	  const parts = value.split(`; ${name}=`);
+	  if (parts.length === 2) {
+		result = parts.pop().split(';').shift();
+		log(`getCookieByName ${name}:${result}`);
+		return result;
+	  }
+	}
+
+
+// Thanks to: https://stackoverflow.com/questions/5525071/how-to-wait-until-an-element-exists
+function waitForElm(selector) {
+    return new Promise(resolve => {
+        if (document.querySelector(selector)) {
+            log(`${selector} found.`);
+            return resolve(document.querySelector(selector));
+        }
+
+        const observer = new MutationObserver(mutations => {
+            if (document.querySelector(selector)) {
+                log(`${selector} found.`);
+                observer.disconnect();
+                resolve(document.querySelector(selector));
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    });
+}
+
+// MNETPM-13798 and MNETPM-13836
+const FEHB = 'FEDERAL EMPLOYEES HEALTH BENEFITS';
+const PSHB = 'POSTAL SERVICE HEALTH BENEFITS';
+const FEHB_PHONE_NO = "1-877-259-6949";
+const PSHB_PHONE_NO = "1-855-233-0485";
+const GROUP_HUB_BODY_PHONE_NO = "1-877-259-6950";
+const GROUP_NAME_SELECTOR = "#planEmployerName > span.mobile-step-indicator.p1.-medium";
+const GROUP_HUB_REGION_DROPDOWN_SELECTOR = "#select-menu-1";
+const GROUP_HUB_REGION_DROPDOWN_SELECTOR_NOHASH = "select-menu-1";
+const upperRightPhoneNumberSelector = "#mainContent > div > * > div > div > div > app-breadcrumbs > div > span > span > p > a:nth-child(1)";
+const upperRightTTYSelector = "* > app-breadcrumbs > div > div > div > div > div > span > span > span > span:nth-child(3)";
+
+function groupNameIs(groupName){
+	const groupNameOnPage = document.querySelector(GROUP_NAME_SELECTOR);
+	if (groupNameOnPage) {
+		return groupName === groupNameOnPage.innerText;	
+	} else {
+		return false;
+	}
+}
+
+function updateAllPhoneNumbersTo(phoneNumber) {
+	log("updateAllPhoneNumbersTo : " + phoneNumber);
+	const phoneAnchors = document.getElementsByClassName("phone-number");
+	for (const anchor of phoneAnchors) {
+	    anchor.href="tel:" + phoneNumber;
+		anchor.innerHTML=phoneNumber;
+	}
+}
+
+function updateGroupPhoneNumberFor(groupName, phoneNumber) {
+	if (groupNameIs(groupName))
+	{
+		log("update group phone number for " + groupName + " to " + phoneNumber);
+		updateAllPhoneNumbersTo(phoneNumber);
+	}
+}
+
+function getRegionFromSessionStorage() {
+	if (sessionStorage.getItem('selectedServiceArea')) {
+		const json = JSON.parse(sessionStorage.getItem('selectedServiceArea'));
+		if (json) {
+			return json.region;
+		} else {
+			return null;
+		}
+	} else {
+		return null;
+	}
+}
+
+function updateWashingtonPrefooter(phoneNumber){
+  // removes 2nd and 3rd column when region is washington
+  try { 
+    if (!weAreOnEnrollmentPage()){
+      return;
+    }
+    log('zzz loaded');
+    const isWA = getRegionFromSessionStorage() === 'WA';
+
+    if (!isWA) return;
+    [
+      '#prospect-pre-footer > div > div > div > div > p',
+      '#prospect-pre-footer > div > div > div.column-control.aem-GridColumn.aem-GridColumn--default--12 > div > div > div:nth-child(2)',
+      '#prospect-pre-footer > div > div > div.column-control.aem-GridColumn.aem-GridColumn--default--12 > div > div > div:nth-child(3)',
+
+    ].forEach(selector => {
+      let el = document.querySelector(selector);
+      el?.style.setProperty(
+        'display',
+        'none',
+        'important'
+      );
+    });
+  }catch(e){
+    log("ZZZ did not remove washington prefooter boxes") 
+  }
+
+  // replace phone number for washington
+  try {
+    let prefooterSelectors = ['#prospect-pre-footer-nv * #dynamic-phone-no > span > p > span > a:nth-child(1)',
+                              '#prospect-pre-footer * #dynamic-phone-no > span > p > span > a:nth-child(1)',
+                              '#member-pre-footer-nv * #dynamic-phone-no > span > p > span > a:nth-child(1)',
+                              '#member-pre-footer * #dynamic-phone-no > span > p > span > a:nth-child(1)'
+                             ];
+    prefooterSelectors.forEach((callUsForAdvicePhoneLinkSelector)=>{
+      let callUsForAdviceLink = document.querySelector(callUsForAdvicePhoneLinkSelector);
+      if (callUsForAdviceLink) {
+        callUsForAdviceLink.href = `tel:+${phoneNumber}`;
+        callUsForAdviceLink.innerHTML = phoneNumber;
+      }
+    });
+  } catch(e){
+    log("did not replace washington numbers");
+  }
+}
+
+async function updateGroupPhoneBasedOnRegion() {
+	let promoAndPhone = await getGroupPhoneForRegion(getRegionFromSessionStorage());
+	log(`updateGroupPhoneBasedOnRegion :`);
+	log(promoAndPhone);
+	if (promoAndPhone) {
+		updateAllPhoneNumbersTo(promoAndPhone.phoneNumber);		
+	}
+}
+
+function hideBoxesForRegularGroups() {
+	const seminarBox = document.getElementById("attendASeminarBoxId");
+	if (seminarBox) {
+		seminarBox.style="display: none";
+		log("Seminar box hidden.");
+	}
+	
+	const localAgentBox = document.getElementById("findALocalAgentBoxId");
+	if (localAgentBox) {
+		localAgentBox.style="display: none";
+        log("Find a local agent box hidden.");
+    }
+}
+
+function setSeminarLinkAs(seminarURL) {
+	log(`Setting seminar link as ${seminarURL}`)
+	const seminarLink = document.getElementById("findASeminarLinkId");
+	if (seminarLink) {
+		seminarLink.href=seminarURL;
+	}
+}
+
+function weAreOnAGroupEnrollPage() {
+	return window.location.pathname.endsWith("/shop-plans/group-enrollment");
+}
+
+function commonPhoneNumberUpdates() {
+	if (groupNameIs(FEHB)) {
+		updateGroupPhoneNumberFor(FEHB, FEHB_PHONE_NO);	
+	}
+	else if (groupNameIs(PSHB)) {
+		updateGroupPhoneNumberFor(PSHB, PSHB_PHONE_NO);
+	} 
+	else if (!weAreOnTheGroupShoppingPage() && !window.location.href.endsWith("/confirmation-page")){
+		updateGroupPhoneBasedOnRegion();
+	}	 
+}
+
+function preFooterUpdates() {
+	log("preFooter tagging");
+	
+	let preFooterPrefix = getPreFooterPrefix();
+	
+	
+		waitForElm(preFooterPrefix).then(() => {
+			const advicePhoneLinkSelector = preFooterPrefix + " * #dynamic-phone-no > span * > a:nth-child(1)";
+			
+			//Call us for advice
+			const callUsForAdviceBoxSelector = preFooterPrefix + " > div > div > * > div > div > div:nth-child(1)";
+			const callUsForAdviceBox = document.querySelector(callUsForAdviceBoxSelector);
+			if (callUsForAdviceBox) {
+				callUsForAdviceBox.id = "callUsForAdviceBoxId";	
+				log("Call us for advice box id tagged.");
+			}
+			
+			const advicePhoneLink = document.querySelector(advicePhoneLinkSelector);
+			if (advicePhoneLink) {
+				advicePhoneLink.id="advicePhoneLinkId";
+				advicePhoneLink.setAttribute("class","phone-number");
+				log("Advice phone tagged.");
+			}
+		
+			//Attend a seminar
+			const attendASeminarSelector = preFooterPrefix + " > div > div > * > div > div > div:nth-child(2)";
+			const attendASeminar = document.querySelector(attendASeminarSelector);
+			if (attendASeminar) {
+				attendASeminar.id="attendASeminarBoxId";
+				log("Attend a seminar box tagged.");
+			}
+			const attendASeminarLink = document.querySelector("#attendASeminarBoxId > * > div > div.button-list > span > a");
+			if (attendASeminarLink) {
+				attendASeminarLink.id = "findASeminarLinkId";
+				log("Attend a seminar link tagged.");
+			}
+		
+			const findALocalAgentSelector = preFooterPrefix + " > div > div > * > div > div > div:nth-child(3)";
+			const findALocalAgent = document.querySelector(findALocalAgentSelector);
+			if (findALocalAgent) {
+				findALocalAgent.id="findALocalAgentBoxId";
+				log("Find a local agent box tagged.");
+			}
+		
+			commonPhoneNumberUpdates();
+			
+			log("do hiding and setting of seminar links");
+			if (groupNameIs(FEHB)) {
+				setSeminarLinkAs("https://healthplans.kaiserpermanente.org/federal-employees-fehb/medicare/");
+			}
+			else if (groupNameIs(PSHB)) {
+				setSeminarLinkAs("https://healthplanspostalworkers.kaiserpermanente.org/medicare/");
+			}
+			else {
+				hideBoxesForRegularGroups();
+			}
+		});
+}
+
+function singlePageAppUpdates() {
+	waitForElm(upperRightPhoneNumberSelector).then(() => {
+		const upperRightPhoneNumber = document.querySelector(upperRightPhoneNumberSelector);
+		if (upperRightPhoneNumber) {
+			upperRightPhoneNumber.setAttribute("class","phone-number");
+			log("Upper right phone number tagged.");
+		}
+
+    /*	
+	const upperRightTTY = document.querySelector(upperRightTTYSelector);
+	if (upperRightTTY) {
+	    upperRightTTY.outerHTML = ' (TTY <a href="tel:711"><b>711</b></a>)';
+        log("Upper right TTY number updated.");
+    }		
+	*/
+	
+		commonPhoneNumberUpdates();
+	});
+}
+
+// for the confirmation page, we need to copy the phone number from the prefooter's 'Call us for advice' 
+// section to the top right phone number because the group name is not on the page
+function confirmationPageUpdates() {
+	log("copying advice phone number to upper right phone number");
+	let preFooterPrefix = getPreFooterPrefix();
+	const advicePhoneLinkSelector = preFooterPrefix + " * #dynamic-phone-no > span > p > span > a:nth-child(1)";
+	const advicePhoneLink = document.querySelector(advicePhoneLinkSelector);
+	const upperRightPhoneNumberLink = document.querySelector(upperRightPhoneNumberSelector);
+	if (advicePhoneLink && upperRightPhoneNumberLink) {
+		upperRightPhoneNumberLink.href=advicePhoneLink.href;
+		upperRightPhoneNumberLink.innerHTML=advicePhoneLink.innerHTML;
+	}
+}
+
+function doGroupPhoneUpdatesBasedOnGroupName() {
+	waitForElm(GROUP_NAME_SELECTOR).then(() => {
+		log('Group Phone Version 1.4');
+		if (weAreOnAGroupEnrollPage()) {
+			
+			preFooterUpdates();
+			singlePageAppUpdates();
+			
+			(function(history){
+			  const pushState = history.pushState;
+			  const replaceState = history.replaceState;
+	
+			  history.pushState = function() {
+			    const result = pushState.apply(history, arguments);
+			    log(`URL changed via pushState: ${location.href}`);
+				setTimeout(function (){
+					singlePageAppUpdates();
+					if (window.location.href.endsWith("/confirmation-page")) {
+						confirmationPageUpdates();
+					};
+				}, 1);
+			    return result;
+			  };
+	
+			  history.replaceState = function() {
+			    const result = replaceState.apply(history, arguments);
+			    log(`URL changed via replaceState: ${location.href}`);
+				setTimeout(function (){
+					singlePageAppUpdates();
+					if (window.location.href.endsWith("/confirmation-page")) {
+						confirmationPageUpdates();
+					};
+				}, 1);
+			    return result;
+			  };
+			})(window.history);
+		}
+	});
+};
+
+function weAreOnTheGroupShoppingPage() {
+	const result = window.location.pathname.endsWith('/shop-plans/ready-for-medicare/group');
+	log(`weAreOnTheGroupShoppingPage pathname: ${window.location.pathname} : ${result}`);
+	return result;
+}
+
+window.addEventListener("DOMContentLoaded", 
+	function() {
+		doGroupPhoneUpdatesBasedOnGroupName();
+        if (weAreOnTheGroupShoppingPage()) {
+            log("We are on the group shopping page");
+			preFooterUpdates();
+        }
+    }
+);
+
+// hiding pre footer for nevada regions based on signed on
+
+function weAreOnShoppingPages() {
+	const pathname = window.location.pathname;
+	log(`weAreOnShoppingPages pathname: ${pathname}`);
+	return pathname.includes('/shop-plans/ready-for-medicare') ||
+		(!pathname.includes('/shop-plans/individual-enrollment') &&
+		!pathname.includes('/shop-plans/group-enrollment') &&
+		!pathname.includes('/shop-plans/advplus-enrollment') &&
+		!pathname.includes('/shop-plans/identity-management'));
+}
+
+if (weAreOnShoppingPages()) {
+   hidePreFooterPreforNV();
+}
+
+function hidePreFooterPreforNV() {
+    const isSignedOn = getCookieByName("isSignedOn")?.toLowerCase() === "true";
+    const coverageRegion = getCookieByName("coverageRegion")?.toLowerCase();
+    const isNevada = coverageRegion === "nev" && window.location.pathname.includes("/nevada");
+
+    waitForElm("#footer-section").then(() => {
+        const footerSection = document.getElementById("footer-section");
+        const footerSectionNV = document.getElementById("footer-section-nv");
+
+        if (!footerSection) return;
+
+        function updateFooterDisplay() {
+            if (isNevada) {
+                footerSection.style.setProperty("display","none","important");
+
+                if (footerSectionNV) {
+                    footerSectionNV.style.setProperty("display","block","important");
+                }
+            } else {
+                footerSection.style.setProperty("display","block","important");
+
+                if (footerSectionNV) {
+                    footerSectionNV.style.setProperty("display","none","important");
+                }
+            }
+        }
+
+        // Set initial state
+        updateFooterDisplay();
+
+        // Watch for Angular changing the style
+        const observer = new MutationObserver(() => {
+            updateFooterDisplay();
+        });
+
+        observer.observe(footerSection, {
+            attributes: true,
+            attributeFilter: ["style", "class"]
+        });
+    });
+
+    // Your existing pre-footer code
+    if (isSignedOn && isNevada) {
+        waitForElm("#member-pre-footer-nv").then(() => {
+            const prospectNvPreFooter = document.getElementById("prospect-pre-footer-nv");
+            const memberNvPreFooter = document.getElementById("member-pre-footer-nv");
+
+            if (prospectNvPreFooter && memberNvPreFooter) {
+                prospectNvPreFooter.style.setProperty("display","none","important");
+                memberNvPreFooter.style.setProperty("display","block","important");
+            }
+        });
+    } else if (!isSignedOn && isNevada) {
+        waitForElm("#member-pre-footer-nv").then(() => {
+            const prospectNvPreFooter = document.getElementById("prospect-pre-footer-nv");
+            const memberNvPreFooter = document.getElementById("member-pre-footer-nv");
+
+            if (prospectNvPreFooter && memberNvPreFooter) {
+                 prospectNvPreFooter.style.setProperty("display","block","important");
+                 memberNvPreFooter.style.setProperty("display","none","important");
+            }
+        });
+    }
+}
+
+function log(msg) {
+	console.log("ZZZ ", msg);
+}
+
+window.addEventListener("DOMContentLoaded", 
+	async function() {
+		log('Promos Phone Version 1.4');		
+		function weAreNotOnA_Group_Page() {
+			const result = window.location.href.indexOf("/group") < 0;
+			log(`weAreNotOnA_Group_Page ${result}`);
+			return result;
+		}
+		
+		function replaceDynamicPhoneNumberOnEnrollHeader(phoneNumber) {
+		    log(`replaceDynamicPhoneNumberOnEnrollHeader(${phoneNumber})`);
+			if (uriContainsNevada() && phoneNumber === "1-855-832-0353") {
+				phoneNumber = "1-888-775-7003"; 
+			}
+			const phoneHref = `tel:+${phoneNumber}`;
+			const enrollPagePhoneOnHeaderSelector = ".img-with-text > span:nth-child(2) > p:nth-child(1) > a:nth-child(1)";
+			const enrollPagePhoneOnHeader = document.querySelector(enrollPagePhoneOnHeaderSelector);
+			
+			if (enrollPagePhoneOnHeader) {
+				commonInnerFunction();
+			} else {
+				waitForElm(enrollPagePhoneOnHeaderSelector).then(() => {
+					log('Wait is over for enrollPagePhoneOnHeader');
+					commonInnerFunction();
+				});
+			}
+
+		    function commonInnerFunction() { // I couldn't think of a better name for this.
+				const enrollPagePhoneOnHeader = document.querySelector(enrollPagePhoneOnHeaderSelector);
+		        log(enrollPagePhoneOnHeader);
+		        if (enrollPagePhoneOnHeader) {
+		            enrollPagePhoneOnHeader.href = phoneHref;
+		            enrollPagePhoneOnHeader.innerHTML = phoneNumber;
+		            log(`enrollPagePhoneOnHeader replaced with ${phoneNumber}`);
+		        }
+		    }
+		}
+		
+		function replaceDynamicPhoneNumberOnShoppingHeader(phoneNumber) {
+		    log(`replaceDynamicPhoneNumberOnShoppingHeader(${phoneNumber})`);
+			if (uriContainsNevada() && phoneNumber === "1-855-832-0353") {
+				phoneNumber = "1-888-775-7003"; 
+			}
+			const phoneHref = `tel:+${phoneNumber}`;
+			const dynamicPhoneNumberSelector = "dynamicPhoneNumber";
+			const dynamicPhoneNumber = document.getElementsByClassName(dynamicPhoneNumberSelector);
+			
+			if (dynamicPhoneNumber && dynamicPhoneNumber.length > 0) {
+				commonInnerFunction();
+			} else {
+				waitForElm("#kp-dpaShopping > * > * > app-breadcrumbs > div > div > div > div > div > span > span > span > p > a").then(() => {
+					log('Wait is over for dynamicPhoneNumberSelector');
+					commonInnerFunction();
+				});
+			}
+
+            function commonInnerFunction() { // I couldn't think of a better name for this.
+				const dynamicPhoneNumber = document.getElementsByClassName(dynamicPhoneNumberSelector);
+				log(dynamicPhoneNumber);
+                if (dynamicPhoneNumber.length > 0) {
+                    dynamicPhoneNumber[0].childNodes[0].href = phoneHref;
+                    dynamicPhoneNumber[0].childNodes[0].innerHTML = phoneNumber;
+                    log(`dynamicPhoneNumber replaced with ${phoneNumber}`);
+                }
+            }
+		}
+
+		function replacePhoneNumber(phoneNumber) {
+			log(`replacePhoneNumber(${phoneNumber})`);
+			replaceDynamicPhoneNumberOnShoppingHeader(phoneNumber);
+			replaceDynamicPhoneNumberOnEnrollHeader(phoneNumber);
+			const phoneHref = `tel:+${phoneNumber}`;
+			const nonGroupUpperRightPhoneSelector = "app-breadcrumbs > div > span > span > p > a:nth-child(1)";
+			waitForElm(nonGroupUpperRightPhoneSelector).then(() => {
+				const upperRightPhoneLink = document.querySelector(nonGroupUpperRightPhoneSelector);
+				log(upperRightPhoneLink);
+				if (upperRightPhoneLink) {
+					upperRightPhoneLink.href = phoneHref;
+					upperRightPhoneLink.innerHTML = phoneNumber;
+					log(`upperRightPhoneLink replaced with ${phoneNumber}`);
+				}
+			});
+			
+			let preFooterPrefix = getPreFooterPrefix();
+			
+			setAdvicePhone(preFooterPrefix, phoneNumber);
+		}
+
+		// MAIN/START HERE!
+		if (weAreNotOnA_Group_Page() ) {
+			const queryString = window.location.search;
+			const urlParams = new URLSearchParams(queryString);
+			const DPA_DEFAULT_PROMO = "dpa_default_9999";
+      const DPA_DEFAULT_PROMO_WA = "dpa_default_wa_9999";
+      const DPA_DEFAULT_PROMO_NEV = "dpa_default_nev_9999";
+			let campaignId = urlParams.get('WT.mc_id');
+			log(`campaignIdFromUrlParm: ${campaignId}`);
+			if (!campaignId) {
+				campaignId = getCookieByName("kp.org.campaign");
+				log(`campaignIdFromCookie: ${campaignId}`);
+			}
+			if (!campaignId && !weAreOnAMedicarePageThatDoesNotSupportChat()) {
+				campaignId = DPA_DEFAULT_PROMO;
+
+        // updates phone for washington on ready-for-medicare and explore-plans page
+        if(
+          uriContainsWashington() && 
+          weAreOnReadyForMedicarePages() && 
+          campaignId === DPA_DEFAULT_PROMO) {
+            campaignId = DPA_DEFAULT_PROMO_WA; 
+
+        // updates phone for nevada on ready-for-medicare and explore-plans page
+        } else if(uriContainsNevada() && 
+          weAreOnReadyForMedicarePages() && 
+          campaignId === DPA_DEFAULT_PROMO){
+            campaignId = DPA_DEFAULT_PROMO_NEV;
+        }
+
+        // updates phone individual enrollment page
+        else if(weAreOnEnrollmentPage()){
+          let region = getRegionFromSessionStorage();
+          campaignId = (() => {
+            switch (region) {
+              case "WA":
+                return DPA_DEFAULT_PROMO_WA;
+              case "NV":
+              case "NEV":
+                return DPA_DEFAULT_PROMO_NEV;
+              default:
+                return DPA_DEFAULT_PROMO;
+            }
+          })();
+        }
+
+				log(`using default DPA campaign: ${campaignId}`);
+			}
+			if (campaignId) {
+				let promoToPhoneMappings = await getPromoToPhoneMappings();
+				let promoAndPhone = await findPromoAndPhoneForCampaign(campaignId, promoToPhoneMappings);
+				if (!promoAndPhone && !weAreOnAMedicarePageThatDoesNotSupportChat()) { // promo/campaign not found in the Dynamic-phno.json file
+					promoAndPhone = await findPromoAndPhoneForCampaign(DPA_DEFAULT_PROMO, promoToPhoneMappings);
+				}
+				if (promoAndPhone) {
+					replacePhoneNumber(promoAndPhone.phoneNumber);
+					(function(history){
+					  const pushState = history.pushState;
+					  const replaceState = history.replaceState;
+
+					  history.pushState = function() {
+					    const result = pushState.apply(history, arguments);
+						log(`URL changed via pushState: ${location.href}`);
+						setTimeout(function (){
+							replaceDynamicPhoneNumberOnShoppingHeader(promoAndPhone.phoneNumber);
+							replaceDynamicPhoneNumberOnEnrollHeader(promoAndPhone.phoneNumber);
+						}, 1);
+					    return result;
+					  };
+
+					  history.replaceState = function() {
+					    const result = replaceState.apply(history, arguments);
+					    log(`URL changed via replaceState: ${location.href}`);
+						setTimeout(function (){
+							replaceDynamicPhoneNumberOnShoppingHeader(promoAndPhone.phoneNumber);
+							replaceDynamicPhoneNumberOnEnrollHeader(promoAndPhone.phoneNumber);
+						}, 1);
+					    return result;
+					  };
+					})(window.history);			
+				}
+			}
+		} else if (weAreOnTheGroupShoppingPage()) {
+			waitForElm(GROUP_HUB_REGION_DROPDOWN_SELECTOR).then(() => {
+				doGroupHubPhoneNumberUpdates();
+				document.getElementById(GROUP_HUB_REGION_DROPDOWN_SELECTOR_NOHASH).addEventListener("change", 
+					function() {
+						log('group dropdown changed')
+						doGroupHubPhoneNumberUpdates();
+					}
+				);
+			});
+
+			hideBoxesForRegularGroups();
+		}
+	}
+);
+
+/*
+	The code below prevents the Terms and Conditions page from hanging.
+*/
+window.navigation.addEventListener("navigate", (event) => {
+  log(`PlanCategory code version 1.1 URL changed to:, ${event.destination.url}`);
+  let selectedPlanData = sessionStorage.getItem('selectedPlanData');
+  if (selectedPlanData) {
+  	selectedPlanData = JSON.parse(selectedPlanData);
+  	if (selectedPlanData.plansCategory == null) {
+  		selectedPlanData.plansCategory="";
+  		sessionStorage.setItem('selectedPlanData', JSON.stringify(selectedPlanData));
+  	}
+  }
+});
+
+/*
+	The code below fixes the questionnaire page popup signin url.
+*/
+if (window.location.href.includes("/questionnaire")) {
+ const button = "#compare-btn-id";
+ 
+waitForElm(button).then(() => {
+
+    document.getElementById('compare-btn-id').addEventListener('click', function (event) {
+
+        event.preventDefault();
+
+        event.stopImmediatePropagation();
+ 
+        log("Original button click stopped");
+ 
+        // Your custom logic
+
+	   const cookiePath = location.pathname.replace('/shop-plans', '/secure/shop-plans');
+
+        document.cookie = `targetPage=${cookiePath}; max-age=${30 * 24 * 60 * 60}; path=/`;
+ 
+        const anchor = document.createElement('a');
+
+        anchor.href = "/mychartcs/home";
+
+        anchor.style.display = "none";
+ 
+        document.body.appendChild(anchor);
+
+        anchor.click();
+
+        document.body.removeChild(anchor);
+ 
+    }, true); // <-- capture phase
+});
+
+}
+
+async function getPromoToPhoneMappings() {
+  log("getPromoToPhoneMappings");
+  const url = "/content/dam/kporg/jkp/jkp-medicare-shopping/assets/Dynamic-phno.json";
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Response status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    return result["items"];
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function findPromoAndPhoneForCampaign(campaignId, promoToPhoneMappings) {
+	log(`findPromoAndPhoneForCampaign(${campaignId})`);
+	let promoAndPhone = promoToPhoneMappings.find(function(item){
+		return item.promoCode == campaignId;
+	});
+	log(promoAndPhone);
+	return promoAndPhone;
+}
+
+function uriContainsNevada() {
+	return (window.location.pathname.toLowerCase().startsWith('/nevada') || window.location.pathname.toLowerCase().startsWith('/es/nevada'));
+}
+
+function uriContainsWashington() {
+	return (window.location.pathname.toLowerCase().startsWith('/washington') || window.location.pathname.toLowerCase().startsWith('/es/washington'));
+}
+
+function weAreOnReadyForMedicarePages(){
+	const pathname = window.location.pathname;
+	return pathname.endsWith('/shop-plans/ready-for-medicare') ||
+		pathname.endsWith('/shop-plans/ready-for-medicare/explore-plans');
+}
+
+function weAreOnEnrollmentPage(){
+	const pathname = window.location.pathname;
+	return pathname.endsWith('/shop-plans/individual-enrollment') 
+}
+
+function getPreFooterPrefix() {
+	let suffix = uriContainsNevada() ? "-nv" : "";
+	return getCookieByName("isSignedOn") === "true" ? `#member-pre-footer${suffix}`: `#prospect-pre-footer${suffix}`;
+}
+
+const regionFromURItoDropDownRegionMap = new Map();
+regionFromURItoDropDownRegionMap.set("northern-california", "CA");
+regionFromURItoDropDownRegionMap.set("southern-california", "CA");
+regionFromURItoDropDownRegionMap.set("colorado", "CO");
+regionFromURItoDropDownRegionMap.set("georgia", "GA");
+regionFromURItoDropDownRegionMap.set("hawaii", "HI");
+regionFromURItoDropDownRegionMap.set("maryland-virginia-washington-dc", "MAS");
+regionFromURItoDropDownRegionMap.set("nevada", "NV");
+regionFromURItoDropDownRegionMap.set("oregon-washington", "NW");
+regionFromURItoDropDownRegionMap.set("washington", "WA");
+
+function deriveRegionIdFromURI() {
+	const regionKey = regionFromURItoDropDownRegionMap.keys().find(key => window.location.pathname.startsWith(`/${key}`));
+	const region = regionFromURItoDropDownRegionMap.get(regionKey);
+	log(`deriveRegionIdFromURI: ${region}`);
+	return region;
+}
+
+function getRegionFromTheGroupHubRegionDropdown() {
+	const groupHubRegionDropDown = document.getElementById(GROUP_HUB_REGION_DROPDOWN_SELECTOR_NOHASH);
+	if (groupHubRegionDropDown && groupHubRegionDropDown.value) {
+		log(`getRegionFromTheGroupHubRegionDropdown region: ${groupHubRegionDropDown.value}`);
+		return groupHubRegionDropDown.value;
+	} else {
+		return null;
+	}
+}
+
+// will return a default number if a region specific number was not found
+async function getGroupPhoneForRegion(region) {
+	if (region) {
+		log(`getting promo for region: ${region}`);
+		let promoToPhoneMappings = await getPromoToPhoneMappings();
+		phoneForGroupPage = await findPromoAndPhoneForCampaign(`group_default_${region.toLowerCase()}_9999`, promoToPhoneMappings);
+		if (phoneForGroupPage) {
+			return phoneForGroupPage;
+		} else {
+			return await findPromoAndPhoneForCampaign("group_default_9999", promoToPhoneMappings);
+		}
+	} else {
+		return null;
+	}
+}
+
+const GROUP_BODY_PARAGRAPH_SELECTOR = "#medicare-group--hbs > div.medicare-group--subtext.styling-4.mb-30 > p:nth-child(3)";
+const PHONE_NUMBER_REGEX = /1-(\([0-9]{3}\) |[0-9]{3}-)[0-9]{3}-[0-9]{4}/;
+
+function updateGroupHubPhoneNumberInBodyWith (phoneNumber) {
+	let groupHubBodyParagraph = document.querySelector(GROUP_BODY_PARAGRAPH_SELECTOR);
+ 
+	if (groupHubBodyParagraph &&
+		groupHubBodyParagraph.innerHTML.search(PHONE_NUMBER_REGEX))
+	{
+		groupHubBodyParagraph.innerHTML = groupHubBodyParagraph.innerHTML.replace(PHONE_NUMBER_REGEX, phoneNumber);
+	}
+}
+
+const groupHubRegionDropDownToRegionMap = new Map();
+groupHubRegionDropDownToRegionMap.set("MRN", "CA");
+groupHubRegionDropDownToRegionMap.set("SCA", "CA");
+groupHubRegionDropDownToRegionMap.set("COL", "CO");
+groupHubRegionDropDownToRegionMap.set("GGA", "GA");
+groupHubRegionDropDownToRegionMap.set("HAW", "HI");
+groupHubRegionDropDownToRegionMap.set("MID", "MAS");
+groupHubRegionDropDownToRegionMap.set("NEV", "NV");
+groupHubRegionDropDownToRegionMap.set("KNW", "NW");
+groupHubRegionDropDownToRegionMap.set("WA", "WA");
+
+async function doGroupHubPhoneNumberUpdates() {
+	let region = groupHubRegionDropDownToRegionMap.get(getRegionFromTheGroupHubRegionDropdown());
+	if (!region) {
+		// chances are that the dropdown has not yet rendered or a region is not yet selected
+		region = deriveRegionIdFromURI();
+	}
+	
+	log(`doGroupHubPhoneNumberUpdates region:${region}`);
+	const phoneForGroupShoppingPage = await getGroupPhoneForRegion(region);
+	if (phoneForGroupShoppingPage) {
+		const upperRightGroupHubPhoneSelector = "* > app-group-medicare > app-group > app-breadcrumbs > div > div > div > div > div > span > span > span > p > a";
+		upperRightGroupHubPhone = document.querySelector(upperRightGroupHubPhoneSelector);
+		if (upperRightGroupHubPhone) {
+			upperRightGroupHubPhone.setAttribute("class","phone-number");
+		}
+
+		setAdvicePhone(getPreFooterPrefix(), phoneForGroupShoppingPage.phoneNumber);
+		
+		//Alfred P. 10/12/2026: disabling this until we get a final requirement		
+		//updateGroupHubPhoneNumberInBodyWith(phoneForGroupShoppingPage.phoneNumber);
+		
+		phoneAnchors = document.getElementsByClassName("phone-number");
+		for (const anchor of phoneAnchors) {
+			anchor.href="tel:" + phoneForGroupShoppingPage.phoneNumber;
+			anchor.innerHTML=phoneForGroupShoppingPage.phoneNumber;
+		}
+	} else {
+		updateGroupHubPhoneNumberInBodyWith(GROUP_HUB_BODY_PHONE_NO);
+	}
+}
+
+
+function setAdvicePhone(preFooterPrefix, phoneNumber) {
+    const callUsForAdvicePhoneLinkSelector = preFooterPrefix + " * #dynamic-phone-no > span > p > span > a:nth-child(1)";
+    const callUsForAdviceLink = document.querySelector(callUsForAdvicePhoneLinkSelector);
+    if (preFooterPrefix.endsWith('-nv') && phoneNumber === "1-855-832-0353") return;
+    if (callUsForAdviceLink) {
+        callUsForAdviceLink.href = `tel:+${phoneNumber}`;
+        callUsForAdviceLink.innerHTML = phoneNumber;
+        log(`callUsForAdviceLink replaced with ${phoneNumber}`);
+    }
+    
+    try {
+      updateWashingtonPrefooter(phoneNumber);
+    } catch(e){
+      console.log("Could not update washington prefooter");
+    }
+}
+
+function removeStylingFromBottomNotes() {
+  const isPlanDetailsPage = () =>
+    window.location.pathname.includes('/shop-plans/ready-for-medicare/explore-plans') &&
+    window.location.hash.includes('/plan-details');
+
+  function handleClassRemoval() {
+    if (isPlanDetailsPage()) {
+      waitForElm('#bhBottomNotesContent').then((element) => {
+        if (element) {
+          element.classList.remove('styling-6');
+          log('Removed styling-6 from #bhBottomNotesContent');
+        }
+      });
+    }
+  }
+
+  // Initial check on load
+  handleClassRemoval();
+
+  // Handle SPA routing & hash changes
+  window.addEventListener('hashchange', handleClassRemoval);
+  window.addEventListener('popstate', handleClassRemoval);
+}
+
+// Execute on DOM load
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', removeStylingFromBottomNotes);
+} else {
+  removeStylingFromBottomNotes();
+}
+
+var NEXT_YEAR_ALERT_CONFIG = {
+  en: {
+    mustMatch: ["enrollment is open for 2026", "2025 plan details"],
+    newHtml: "<p>At this time, enrollment is open for 2027 coverage plans only. However, you can still view 2026 plan details if needed.</p>"
+  },
+  es: {
+    mustMatch: ["la inscripci", "planes de cobertura para el 2026", "planes del 2025"],
+    newHtml: "<p>En este momento, la inscripción está abierta solo para los planes de cobertura para el 2027. Sin embargo, de ser necesario, todavía puede ver los detalles de los planes del 2026.</p>"
+  }
+};
+
+var nextYearAlertScheduled = false;
+
+function detectMedicareAlertLocale() {
+  var host = (window.location.hostname || "").toLowerCase();
+  var path = (window.location.pathname || "").toLowerCase();
+  if (host.indexOf("espanol") !== -1 || path.indexOf("/es/") !== -1 || path.indexOf("/es") === 0) {
+    return "es";
+  }
+  return "en";
+}
+
+function normalizeAlertString(str) {
+  return (str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function matchesAlertCriteria(text, criteria) {
+  for (var i = 0; i < criteria.length; i++) {
+    if (text.indexOf(normalizeAlertString(criteria[i])) === -1) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function updateNextYearAlertMessages() {
+  var locale = detectMedicareAlertLocale();
+  var cfg = NEXT_YEAR_ALERT_CONFIG[locale] || NEXT_YEAR_ALERT_CONFIG.en;
+
+  var elements = document.querySelectorAll(
+    "#next_year_planEnroll p, #alert-container p, app-alert-notification .notification-pattern__body p"
+  );
+
+  for (var i = 0; i < elements.length; i++) {
+    var p = elements[i];
+
+    // Prevent infinite loops on search
+    if (p.getAttribute("data-msg-updated") === "true") {
+      continue;
+    }
+
+    var text = normalizeAlertString(p.textContent || p.innerText || "");
+
+    if (matchesAlertCriteria(text, cfg.mustMatch)) {
+      p.setAttribute("data-msg-updated", "true");
+      p.innerHTML = cfg.newHtml;
+    }
+  }
+}
+
+function scheduleNextYearAlertUpdate() {
+  if (nextYearAlertScheduled) return;
+  nextYearAlertScheduled = true;
+  requestAnimationFrame(function () {
+    nextYearAlertScheduled = false;
+    try {
+      updateNextYearAlertMessages();
+    } catch (err) {}
+  });
+}
+
+// Initial execution
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", scheduleNextYearAlertUpdate);
+} else {
+  scheduleNextYearAlertUpdate();
+}
+
+// MutationObserver for Angular search / tab switching
+var nextYearAlertObserver = new MutationObserver(function () {
+  scheduleNextYearAlertUpdate();
+});
+
+if (document.body) {
+  nextYearAlertObserver.observe(document.body, { childList: true, subtree: true });
+}
+
+// Route & hash changes
+window.addEventListener("hashchange", scheduleNextYearAlertUpdate);
+window.addEventListener("popstate", scheduleNextYearAlertUpdate);
+
+
+/*
+	Adds/overrides a label healthyFoodCardLabel in every label map held in localStorage.
+	Label maps are stored under different keys and shapes
+*/
+var HEALTHY_FOOD_CARD_LABEL_NAME = "healthyFoodCardLabel";
+var HEALTHY_FOOD_CARD_LABEL_CONTENT_BY_LOCALE = {
+	en: "Healthy Food Benefit",
+	es: "Beneficio de alimentos saludables"
+};
+// the override is only authored for the 2026 Georgia plans
+var HEALTHY_FOOD_CARD_PLAN_YEAR = "2026";
+var HEALTHY_FOOD_CARD_REGION = "ga";
+// a label that already exists in the authored label lists, used to recognise a label map
+var KNOWN_LABEL_MARKER = "healthyfoodcardLabelNew";
+var PERSISTENCE_INDEX_KEY = "ANGULAR_PERSISTENCE_STORAGE";
+var FALLBACK_LABEL_LIST_KEYS = ["mod-modalList", "modalList"];
+
+function getHealthyFoodCardLabelContent() {
+	return weAreOnASpanishPage
+		? HEALTHY_FOOD_CARD_LABEL_CONTENT_BY_LOCALE.es
+		: HEALTHY_FOOD_CARD_LABEL_CONTENT_BY_LOCALE.en;
+}
+
+// values are written both raw and through angular-persistence (which prefixes the key)
+function readSessionValue(key) {
+	var raw = sessionStorage.getItem(key) || sessionStorage.getItem(PERSISTENCE_INDEX_KEY + "::" + key);
+	if (!raw) {
+		return null;
+	}
+	try {
+		var parsed = JSON.parse(raw);
+		if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && parsed.data !== undefined) {
+			return parsed.data;
+		}
+		return parsed;
+	} catch (err) {
+		return raw;
+	}
+}
+
+function healthyFoodCardLabelApplies() {
+	var planYear = readSessionValue("sessionPlanYear");
+	var serviceArea = readSessionValue("selectedServiceArea");
+	var region = (serviceArea && serviceArea.region) || getCookieByName("coverageRegion") || "";
+	return String(planYear) === HEALTHY_FOOD_CARD_PLAN_YEAR
+		&& String(region).toLowerCase() === HEALTHY_FOOD_CARD_REGION;
+}
+
+function looksLikeLabelMap(obj) {
+	return !!obj
+		&& typeof obj === "object"
+		&& !Array.isArray(obj)
+		&& (Object.prototype.hasOwnProperty.call(obj, KNOWN_LABEL_MARKER)
+			|| Object.prototype.hasOwnProperty.call(obj, HEALTHY_FOOD_CARD_LABEL_NAME));
+}
+
+function addLabelToLocalStorage(labelName, content) {
+	var updatedKeys = [];
+
+	for (var i = 0; i < localStorage.length; i++) {
+		var storageKey = localStorage.key(i);
+		var raw = localStorage.getItem(storageKey);
+		if (!raw || raw.charAt(0) !== "{") {
+			continue;
+		}
+
+		try {
+			var parsed = JSON.parse(raw);
+			// angular-persistence wraps the value in { data: ... }; other keys store it directly
+			var labelMap = looksLikeLabelMap(parsed && parsed.data) ? parsed.data
+				: (looksLikeLabelMap(parsed) ? parsed : null);
+
+			if (!labelMap || labelMap[labelName] === content) {
+				continue;
+			}
+
+			labelMap[labelName] = content;
+			localStorage.setItem(storageKey, JSON.stringify(parsed));
+			updatedKeys.push(storageKey);
+		} catch (err) {
+			// not JSON we care about
+		}
+	}
+
+	if (updatedKeys.length) {
+		log(`${labelName} set to "${content}" in: ${updatedKeys.join(", ")}`);
+	}
+	return updatedKeys.length > 0;
+}
+
+// angular-persistence keeps an index of the keys it owns; a key it does not know about is ignored
+function registerPersistenceKey(listKey) {
+	var index;
+	try {
+		index = JSON.parse(localStorage.getItem(PERSISTENCE_INDEX_KEY));
+	} catch (err) {
+		index = null;
+	}
+	if (!index || typeof index !== "object" || Array.isArray(index)) {
+		index = {};
+	}
+	if (index.__INFO === true && index[listKey] === true) {
+		return;
+	}
+	index.__INFO = true;
+	index[listKey] = true;
+	localStorage.setItem(PERSISTENCE_INDEX_KEY, JSON.stringify(index));
+}
+
+// last resort when no authored label map is present at all: create/repair the label lists
+function forceLabelIntoPersistenceStorage(labelName, content) {
+	for (var i = 0; i < FALLBACK_LABEL_LIST_KEYS.length; i++) {
+		var listKey = FALLBACK_LABEL_LIST_KEYS[i];
+		var storageKey = PERSISTENCE_INDEX_KEY + "::" + listKey;
+		try {
+			var parsed;
+			try {
+				parsed = JSON.parse(localStorage.getItem(storageKey));
+			} catch (parseErr) {
+				parsed = null;
+			}
+			if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+				parsed = {};
+			}
+			if (!parsed.data || typeof parsed.data !== "object" || Array.isArray(parsed.data)) {
+				parsed.data = {};
+			}
+			if (parsed.data[labelName] === content) {
+				continue;
+			}
+			parsed.data[labelName] = content;
+			localStorage.setItem(storageKey, JSON.stringify(parsed));
+			registerPersistenceKey(listKey);
+			log(`${labelName} force-set to "${content}" in ${storageKey}`);
+		} catch (err) {
+			log(`forceLabelIntoPersistenceStorage failed for ${storageKey}: ${err}`);
+		}
+	}
+}
+
+function removeHealthyFoodCardLabel() {
+	var labelName = HEALTHY_FOOD_CARD_LABEL_NAME;
+
+	for (var i = 0; i < localStorage.length; i++) {
+		var storageKey = localStorage.key(i);
+		var raw = localStorage.getItem(storageKey);
+		if (!raw || raw.indexOf(labelName) === -1) {
+			continue;
+		}
+		try {
+			var parsed = JSON.parse(raw);
+			var labelMap = looksLikeLabelMap(parsed && parsed.data) ? parsed.data
+				: (looksLikeLabelMap(parsed) ? parsed : null);
+			if (!labelMap || !Object.prototype.hasOwnProperty.call(labelMap, labelName)) {
+				continue;
+			}
+			delete labelMap[labelName];
+			localStorage.setItem(storageKey, JSON.stringify(parsed));
+			log(`${labelName} removed from ${storageKey} (not 2026/GA)`);
+		} catch (err) {
+			// not JSON we care about
+		}
+	}
+}
+
+function applyHealthyFoodCardLabel() {
+	if (!healthyFoodCardLabelApplies()) {
+		removeHealthyFoodCardLabel();
+		return;
+	}
+	var content = getHealthyFoodCardLabelContent();
+	addLabelToLocalStorage(HEALTHY_FOOD_CARD_LABEL_NAME, content);
+	// always run: a label map found elsewhere does not guarantee mod-modalList/modalList exist
+	forceLabelIntoPersistenceStorage(HEALTHY_FOOD_CARD_LABEL_NAME, content);
+}
+
+function keepHealthyFoodCardLabelInSync() {
+	log(`healthyFoodCardLabel sync started (spanish: ${weAreOnASpanishPage})`);
+	applyHealthyFoodCardLabel();
+
+	// the Angular app writes/overwrites the label lists asynchronously, so keep re-applying for a while
+	var attempts = 0;
+	var timer = setInterval(function () {
+		attempts++;
+		applyHealthyFoodCardLabel();
+		if (attempts >= 120) {
+			clearInterval(timer);
+			log("healthyFoodCardLabel sync finished");
+		}
+	}, 500);
+
+	window.addEventListener("hashchange", applyHealthyFoodCardLabel);
+	window.addEventListener("popstate", applyHealthyFoodCardLabel);
+	window.addEventListener("load", applyHealthyFoodCardLabel);
+}
+
+keepHealthyFoodCardLabelInSync();
+
+/*
+  10/12/2026: temporary fix related to modals withing the MyChart iFrame not getting focus when they appear.
+*/
+
+function getVisibleModal() {
+
+    return [...document.querySelectorAll(".modal-container")]
+
+        .find((m) => m.getClientRects().length > 0);
+
+}
+ 
+function focusModal(modal) {
+
+    if (!modal) return;
+
+    if (!modal.hasAttribute("tabindex")) modal.setAttribute("tabindex", "-1");
+
+    modal.focus({ preventScroll: true });
+ 
+    if (globalThis.self === globalThis.top) {
+
+        modal.scrollIntoView();
+
+        return;
+
+    }
+
+    globalThis.parent.scrollTo({
+
+        top: globalThis.frameElement?.offsetTop ?? 0,
+
+        behavior: "smooth",
+
+    });
+
+}
+ 
+function registerScrollers() {
+
+    let lastFocused = null;
+ 
+    // Wait a frame so the modal is rendered/visible before focusing it.
+
+    const focusWhenReady = () =>
+
+        requestAnimationFrame(() => {
+
+            const modal = getVisibleModal();
+
+            if (modal && modal !== lastFocused) {
+
+                lastFocused = modal;
+
+                focusModal(modal);
+
+            } else if (!modal) {
+
+                lastFocused = null;
+
+            }
+
+        });
+ 
+    // Catches modalOpen.sg regardless of which element dispatches it.
+
+    document.addEventListener("modalOpen.sg", focusWhenReady, true);
+ 
+    // Fallback for modals added or shown without the event (Angular *ngIf, class toggles).
+
+    new MutationObserver(focusWhenReady).observe(document.body, {
+
+        childList: true,
+
+        subtree: true,
+
+        attributes: true,
+
+        attributeFilter: ["class", "style", "hidden", "aria-hidden"],
+
+    });
+ 
+    // Keep focus inside the visible modal.
+
+    document.addEventListener("focusin", (e) => {
+
+        const modal = getVisibleModal();
+
+        if (modal && !modal.contains(e.target)) focusModal(modal);
+
+    });
+
+}
+ 
+window.addEventListener("DOMContentLoaded", registerScrollers);
+ 
+/* 10/12/2026: End of modal fix. */
+</script>
+
+</div>
+<div class="dynamic-script-injection aem-GridColumn aem-GridColumn--default--12">
+
+<!-- Fix for Medicare Hub page Geolocation -->
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZlQemL-MiyVQkK_KhQFu69l1l3yqQg8c"></script>
+
+</div>
+<div class="column-control aem-GridColumn aem-GridColumn--default--12">
+
+
+    <div class="column-control-container" data-compID="column-control">
+
+<div class="rows">
+    <div class="columns-12" data-analytics-location="column-1"><div class="questionnaire-container parbase section">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="medicare-checklist-app">
+    <app-questionnaire-hub>Loading...</app-questionnaire-hub>
+</div>
+
+    
+<link rel="stylesheet" href="/etc.clientlibs/settings/wcm/designs/kporg/medicare-checklist-ui/clientlib-questionnaire.ACSHASH65a541c15471d5907166ac40cc829439.css" type="text/css">
+<script src="/etc.clientlibs/settings/wcm/designs/kporg/medicare-checklist-ui/clientlib-questionnaire.ACSHASH8f48a6eac3f30014a8a6fb2c4eec52bc.js"></script>
+
+
+
+</div>
+
+</div>
+</div>
+
+    </div>
+
+</div>
+<div class="horizontal-rule aem-GridColumn aem-GridColumn--default--12">
+
+<hr class="divider-small " aria-hidden="true" id="horizontal-rule-1666088599" data-compID="horizontal-rule"/>
+</div>
+<div class="dynamic-experience-fragment aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+
+
+<div id="dynamic-experience-fragment-a26be4a14c" class="cmp-dynamicexperiencefragment cmp-dynamicexperiencefragment--medicare-pre-footer-new">
+    
+
+    
+
+
+         
+<div>
+    
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="gs-container-core aem-GridColumn aem-GridColumn--default--12">
+
+	<div id="prospect-pre-footer">
+	    
+   
+  <div class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="text margin-bottom-1u aem-GridColumn aem-GridColumn--default--12"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+<script src="/etc.clientlibs/kporg/kp-foundation/gsc-shared-clientlib.ACSHASH311ea915e8530cba1c203a1c2e8bad89.js"></script>
+
+
+
+
+  <!-- textv1.html -->
+
+<div id="text-9bfe599b56" class="cmp-text" data-append-query-params-to-cta="false">
+    <h2>We’re here to help</h2>
+<p>If you’re looking for support, Kaiser Permanente has a range of options.</p>
+
+</div>
+
+    
+<script src="/etc.clientlibs/kporg/kp-foundation/components/core/text/common-clientlib.ACSHASH2ab796d64eeef7b145a2a78e9d591b0f.js"></script>
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+<div class="column-control aem-GridColumn aem-GridColumn--default--12">
+
+
+    <div data-compID="column-control">
+
+<div class="rows">
+    <div class="columns-4 -tablet-1" data-analytics-location="column-1"><div class="gs-icon-link-text section">
+
+
+<!-- Load gsc-shared clientlib irrespective of personalization -->
+
+    
+
+
+
+<!-- Load the non-personalized append-query-params handler for all Icon Link Text variants (v1/v2/v3) -->
+
+    
+<script src="/etc.clientlibs/kporg/kp-foundation/components/patterns/icon-link-text-pattern/iconlinktextpatternclientlib.ACSHASH62942f431c95829dfe5ade6e53d6c6ca.js"></script>
+
+
+
+
+<!-- Edit mode message: non-editable (DS1) page -->
+
+
+
+
+
+    <!-- DS2: editable page -->
+    
+        
+            <!-- v1/icon-link-text-v1-pattern.html -->
+
+
+
+  
+    <div class="icon-link    " data-compID="icon-link-text" data-append-query-params-to-cta="false">
+      <div class="icon-link-icon">
+        
+        <img alt="Phone Visit Icon" aria-hidden="true" src="/content/dam/kporg/final/graphics/icons/illustrative/circle/phone-illustrative-circle.svg"/>
+        
+      </div>
+      <div class="icon-link-content">
+        
+        
+        <div id="altSubTitle" class="icon-link-alt-subtitle" data-analytics-type="link" data-analytics-location="altSubTitle: " data-analytics-click=" "><h3>Call us for advice</h3>
+</div>
+        
+          
+        
+      </div>
+    </div>
+    
+  
+    
+
+
+ 
+  
+    
+
+
+
+  
+
+        
+        
+        
+    
+    
+</div>
+<div class="text margin-bottom-1u section"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+<div class="text margin-bottom-1u section"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+<div id="text-378409bdf0" class="cmp-text" data-append-query-params-to-cta="false">
+    Speak with a Kaiser Permanente Medicare specialist 7 days a week, 8 a.m. to 8 p.m.<br />
+
+</div>
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+<div class="dynamic-phone parbase section">
+<div id="dynamic-phone-no" data-assetpath="/content/dam/kporg/jkp/jkp-medicare-shopping/assets/Dynamic-phno.json"> <span class="dynamicPhone"> <p><span class="styling-6 -book"><a href="tel:&#43;1-855-832-0353">1-855-832-0353</a> (TTY <a href="tel:711"><b>711</b></a>)</span></p>
+</span> </div>
+
+
+    
+<link rel="stylesheet" href="/etc.clientlibs/kporg/jkp-shop-plans/clientlibs/clientlib-dynamicPhone.ACSHASHd41d8cd98f00b204e9800998ecf8427e.css" type="text/css">
+<script src="/etc.clientlibs/kporg/jkp-shop-plans/clientlibs/clientlib-dynamicPhone.ACSHASH89e6c44f1bc970e55e0071cc324c2161.js"></script>
+
+
+
+</div>
+
+</div>
+
+    <div class="columns-4 -tablet-1" data-analytics-location="column-2"><div class="gs-icon-link-text section">
+
+
+<!-- Load gsc-shared clientlib irrespective of personalization -->
+
+    
+
+
+
+<!-- Load the non-personalized append-query-params handler for all Icon Link Text variants (v1/v2/v3) -->
+
+    
+
+
+
+
+<!-- Edit mode message: non-editable (DS1) page -->
+
+
+
+
+
+    <!-- DS2: editable page -->
+    
+        
+            <!-- v1/icon-link-text-v1-pattern.html -->
+
+
+
+  
+    <div class="icon-link    " data-compID="icon-link-text" data-append-query-params-to-cta="false">
+      <div class="icon-link-icon">
+        
+        <img alt="Phone Visit Icon" aria-hidden="true" src="/content/dam/kporg/final/graphics/icons/illustrative/circle/education-illustrative-circle.svg"/>
+        
+      </div>
+      <div class="icon-link-content">
+        
+        
+        <div id="altSubTitle" class="icon-link-alt-subtitle" data-analytics-type="link" data-analytics-location="altSubTitle: " data-analytics-click=" "><h3>Attend a seminar</h3>
+</div>
+        
+          
+        
+      </div>
+    </div>
+    
+  
+    
+
+
+ 
+  
+    
+
+
+
+  
+
+        
+        
+        
+    
+    
+</div>
+<div class="text margin-bottom-1u section"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+<div class="text margin-bottom-1u section"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+<div id="text-6fd0cc5d7f" class="cmp-text" data-append-query-params-to-cta="false">
+    <p>Learn more by attending a seminar with a Kaiser Permanente Medicare specialist.</p>
+<p><a href="/shop-plans/ready-for-medicare/seminars" target="_blank" rel="noopener noreferrer" class="new-window-link" title="Opens in a new window, external"><b>Find a seminar</b><span class="link-icon-wrapper">﻿<svg class="kp-external-link-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/images/open-in-new-window-external-embeddable.svg#svg-external-link-icon"></use></svg></span></a><br />
+</p>
+
+</div>
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+
+</div>
+
+    <div class="columns-4 -tablet-1" data-analytics-location="column-3"><div class="gs-icon-link-text section">
+
+
+<!-- Load gsc-shared clientlib irrespective of personalization -->
+
+    
+
+
+
+<!-- Load the non-personalized append-query-params handler for all Icon Link Text variants (v1/v2/v3) -->
+
+    
+
+
+
+
+<!-- Edit mode message: non-editable (DS1) page -->
+
+
+
+
+
+    <!-- DS2: editable page -->
+    
+        
+            <!-- v1/icon-link-text-v1-pattern.html -->
+
+
+
+  
+    <div class="icon-link    " data-compID="icon-link-text" data-append-query-params-to-cta="false">
+      <div class="icon-link-icon">
+        
+        <img alt="Phone Visit Icon" aria-hidden="true" src="/content/dam/kporg/final/graphics/icons/illustrative/circle/search-illustrative-circle.svg"/>
+        
+      </div>
+      <div class="icon-link-content">
+        
+        
+        <div id="altSubTitle" class="icon-link-alt-subtitle" data-analytics-type="link" data-analytics-location="altSubTitle: " data-analytics-click=" "><h3>Find a local agent</h3>
+</div>
+        
+          
+        
+      </div>
+    </div>
+    
+  
+    
+
+
+ 
+  
+    
+
+
+
+  
+
+        
+        
+        
+    
+    
+</div>
+<div class="text margin-bottom-1u section"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+<div class="text margin-bottom-1u section"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+<div id="text-ba694bfe0e" class="cmp-text" data-append-query-params-to-cta="false">
+    <p>Connect with a Kaiser Permanente Medicare specialist in your area.</p>
+<p><b><a href="https://www.mykpagent.org?WT.mc_id&#61;234914" rel="noopener noreferrer" target="_blank" class="external-link" title="Opens in a new window, external">Find a local agent<span class="link-icon-wrapper">﻿<svg class="kp-external-link-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/styleguide/resources/images/open-in-new-window-external-embeddable.svg#svg-external-link-icon"></use></svg></span></a> </b></p>
+
+</div>
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+
+</div>
+</div>
+
+    </div>
+
+</div>
+<div class="horizontal-rule aem-GridColumn aem-GridColumn--default--12">
+
+<hr class="divider-small " aria-hidden="true" id="horizontal-rule-1459118880" data-compID="horizontal-rule"/>
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+<div id="text-5ffe014a69" class="cmp-text" data-append-query-params-to-cta="false">
+    <p><span class="p5 -dolphin">For accommodations of persons with special needs at meetings call <a href="tel:&#43;1-877-485-3566">1-877-485-3566</a> (toll free) or call TTY <a href="tel:711">711</a>.</span></p>
+<p><span class="p5 -dolphin">In California, Hawaii, Washington, and Nevada, Kaiser Permanente is an HMO plan with a Medicare contract. In Colorado, Oregon, Southwest Washington, Georgia, Maryland, Virginia, and the District of Columbia, Kaiser Permanente is an HMO and HMO-POS plan with a Medicare contract. Enrollment in Kaiser Permanente depends on contract renewal.</span></p>
+
+</div>
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+<div class="horizontal-rule aem-GridColumn aem-GridColumn--default--12">
+
+<hr class="-variation-1 -medium-spacing" aria-hidden="true" id="horizontal-rule-928903166" data-compID="horizontal-rule"/>
+</div>
+
+    
+</div>
+
+  </div>
+    
+
+	</div>
+</div>
+<div class="gs-container-core aem-GridColumn aem-GridColumn--default--12">
+
+	<div id="member-pre-footer">
+	    
+   
+  <div class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="text margin-bottom-1u aem-GridColumn aem-GridColumn--default--12"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+<div id="text-e73a2e59b7" class="cmp-text" data-append-query-params-to-cta="false">
+    <h2>We’re here to help</h2>
+
+</div>
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+<div class="gs-text-image aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+
+<div class="text-image -layout1 " data-analytics-location="text-image">
+   
+	
+
+   
+	<div class="image-container ">
+		<div class="image-content">
+		  
+        <div class="image-src">
+					<picture>
+						
+						
+						
+						
+						
+						<img src="/content/dam/kporg/jkp/contraception/icons/Phone_Icon.png" alt="Phone Visit Icon"/>
+					</picture>
+		</div>
+     	
+     
+   </div>
+  </div>
+
+   
+   <div class="text-image-text"><p><span style="	color: rgb(13,28,61);
+">Call a Kaiser Permanente Medicare specialist toll-free 7 days a week, 8 a.m. to 8 p.m.</span></p>
+</div>
+</div>
+
+<div style="clear:both"></div>
+
+
+</div>
+<div class="column-control aem-GridColumn aem-GridColumn--default--12">
+
+
+    <div data-compID="column-control">
+
+<div class="rows">
+    <div class="columns-12" data-analytics-location="column-1"><div class="dynamic-phone parbase section">
+<div id="dynamic-phone-no" data-assetpath="/content/dam/kporg/jkp/jkp-medicare-shopping/assets/Dynamic-phno.json"> <span class="dynamicPhone"> <p>           <span class="styling-6 -book"> <a href="tel:&#43;1-855-832-0353">1-855-832-0353</a> (TTY <a href="tel:711"><b>711</b></a>)</span></p>
+</span> </div>
+
+
+    
+
+
+
+</div>
+
+</div>
+</div>
+
+    </div>
+
+</div>
+<div class="horizontal-rule aem-GridColumn aem-GridColumn--default--12">
+
+<hr class="divider-small " aria-hidden="true" id="horizontal-rule-1727527966" data-compID="horizontal-rule"/>
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--12"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+<div id="text-745d4a2a40" class="cmp-text" data-append-query-params-to-cta="false">
+    <p><span class="p5 -dolphin"><span style="	color: rgb(103,112,131);
+">For accommodations of persons with special needs at meetings call <a href="tel:&#43;1-877-485-3566">1-877-485-3566</a> (toll free) or call TTY <a href="tel:711">711</a>.</span></span></p>
+<p><span class="p5 -dolphin"><span style="	color: rgb(103,112,131);
+">In California, Hawaii, Washington, and Nevada, Kaiser Permanente is an HMO plan with a Medicare contract. In Colorado, Oregon, Southwest Washington, Georgia, Maryland, Virginia, and the District of Columbia, Kaiser Permanente is an HMO and HMO-POS plan with a Medicare contract. Enrollment in Kaiser Permanente depends on contract renewal.</span></span></p>
+
+</div>
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+
+    
+</div>
+
+  </div>
+    
+
+	</div>
+</div>
+<div class="gs-container-core aem-GridColumn aem-GridColumn--default--12">
+
+	<div id="container-0f3964b117">
+	    
+   
+  <div class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="column-control aem-GridColumn aem-GridColumn--default--12">
+
+
+    <div data-compID="column-control">
+
+<div class="rows">
+    <div class="columns-6 -tablet-1" data-analytics-location="column-1"><div class="column-control section">
+
+
+    <div data-compID="column-control">
+
+<div class="rows">
+    <div class="columns-8" data-analytics-location="column-1"><div class="column-control section">
+
+
+    <div data-compID="column-control">
+
+<div class="rows">
+    <div class="columns-6" data-analytics-location="column-1"><div class="gs-image-core section">
+
+
+
+<div data-cmp-is="image" data-cmp-src="/content/dam/kporg/jkp/2-initial/graphics/medicare-star-ratings-logo.png" data-asset="/content/dam/kporg/jkp/2-initial/graphics/medicare-star-ratings-logo.png" data-title="Medicare Star Ratings logo" id="image-ad700710f0" data-comp-id="image" class="cmp-image" itemscope itemtype="http://schema.org/ImageObject">
+    <script type="application/json" id="imgCompData">
+    {
+        "enableAnalytics": false,
+        "eddlCustomValues": {},
+        "customAnalyticsLocation": ""
+    }
+    </script>
+    
+        
+            
+
+            
+
+            <img src="/content/dam/kporg/jkp/2-initial/graphics/medicare-star-ratings-logo.png" class="cmp-image__image" itemprop="contentUrl" data-cmp-hook-image="image" height="75" width="158" data-skip-ext-icon="true" alt="Medicare Star Ratings logo" loading="eager"/>
+
+            
+        
+    
+    
+        
+        
+    
+</div>
+
+    
+
+
+    
+<script src="/etc.clientlibs/kporg/kp-foundation/components/core/image/imageclientlib.ACSHASHe99ac747a9eade0ef0d73c51d2ffc512.js"></script>
+
+
+</div>
+
+</div>
+
+    <div class="columns-6" data-analytics-location="column-2">
+</div>
+</div>
+
+    </div>
+
+</div>
+<div class="text margin-bottom-3u section"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+<div id="text-5bb7d515a9" class="cmp-text" data-append-query-params-to-cta="false">
+    <p><span class="p5 -dolphin">Y0043_N00044793_M<br />
+ H8794_N00044793_M<br />
+ H2704_N00044793_M</span></p>
+
+</div>
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+
+</div>
+
+    <div class="columns-4" data-analytics-location="column-2">
+</div>
+</div>
+
+    </div>
+
+</div>
+
+</div>
+
+    <div class="columns-6 -tablet-1" data-analytics-location="column-2">
+</div>
+</div>
+
+    </div>
+
+</div>
+<div class="text margin-bottom-3u aem-GridColumn aem-GridColumn--default--12"><!-- text.html -->
+<!-- Load gsc-shared clientlib (defines window.appendQueryParamsToCTA) irrespective of personalization -->
+
+    
+
+
+
+
+  <!-- textv1.html -->
+
+<div id="text-3f66c3f6db" class="cmp-text" data-append-query-params-to-cta="false">
+    <p><span class="p5 -dolphin"><i>This page was last updated: December 29, 2026 at 12 a.m. PT</i></span></p>
+
+</div>
+
+    
+
+
+
+
+    
+
+
+
+
+    
+
+
+
+</div>
+
+    
+</div>
+
+  </div>
+    
+
+	</div>
+</div>
+
+    
+</div>
+
+</div>
+	  
+    
+</div>   
+
+    
+
+
+</div>
+
+    
+</div>
+</div>
+
+    
+</div>
+
+  </div>
+    
+
+	</main>
+</div>
+
+    
+</div>
+</div>
+<div class="dynamic-experience-fragment aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+
+
+   
+
+    
+
+
+</div>
+<div class="gs-container-core aem-GridColumn aem-GridColumn--default--12">
+
+	<div id="container-81d76ffb85" class="kp-modals-container">
+	    
+   
+  <div class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    
+    
+</div>
+</div>
+<div class="gs-container-core aem-GridColumn aem-GridColumn--default--12">
+
+	<div id="container-505752b0ff">
+	    
+   
+  <div class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="dynamic-experience-fragment aem-GridColumn aem-GridColumn--default--12">
+
+
+
+
+
+
+   
+
+    
+
+
+</div>
+
+    
+</div>
+
+  </div>
+    
+
+	</div>
+</div>
+
+    
+</div>
+
+  </div>
+    
+
+	</div>
+</div>
+
+    
+</div>
+</div>
+
+	
+	
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<noscript data-apf="servicelibs">
+    <script type="text/javascript">
+            if ( !window.CQ_Analytics ) {
+                window.CQ_Analytics = {};
+            }
+            if ( !CQ_Analytics.TestTarget ) {
+                CQ_Analytics.TestTarget = {};
+            }
+            CQ_Analytics.TestTarget.clientCode = 'kaiser';
+            CQ_Analytics.TestTarget.currentPagePath = '\/content\/kporg\/en\/northern\u002Dcalifornia\/shop\u002Dplans\/ready\u002Dfor\u002Dmedicare\/action\u002Dplan\/questionnaire';
+        </script>
+    <script src="/etc.clientlibs/cq/testandtarget/clientlibs/testandtarget/parameters.ACSHASHa16fffacb27c809cfa4be81fe0c78255.js"></script>
+<script src="/etc.clientlibs/clientlibs/granite/jquery.ACSHASH1fc733054ddb2e2fcd4a0f763671047b.js"></script>
+<script src="/etc.clientlibs/cq/personalization/clientlib/personalization/integrations/commons.ACSHASH1983805a11973fdc19ebbefa99e262c4.js"></script>
+<script src="/etc.clientlibs/cq/testandtarget/clientlibs/testandtarget/atjs-integration.ACSHASHa22efedf7e7bfad40ecfe59978aed7e2.js"></script>
+
+
+    
+    
+        <script src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules/aem-granite.ACSHASH0c7e22f4650165f930083fe6c0a3e9ae.js" type="text/javascript"></script>
+
+    
+
+    
+    <div class="cloudservice testandtarget"><script type="text/javascript">
+    CQ_Analytics.TestTarget.maxProfileParams = 11;
+
+    if (CQ_Analytics.CCM) {
+        if (CQ_Analytics.CCM.areStoresInitialized) {
+            CQ_Analytics.TestTarget.registerMboxUpdateCalls();
+        } else {
+            CQ_Analytics.CCM.addListener("storesinitialize", function (e) {
+                CQ_Analytics.TestTarget.registerMboxUpdateCalls();
+            });
+        }
+    } else {
+        // client context not there, still register calls
+        CQ_Analytics.TestTarget.registerMboxUpdateCalls();
+    }
+    </script>
+    </div>
+
+
+</noscript>
+
+<script type="text/javascript">
+	if(document.getElementById('signonheader-container')) {
+        APF.on("domcontentloaded", "/etc.clientlibs/settings/wcm/designs/kporg/consumer-identity-management/clientlib-signonheader.ACSHASH4f1b1f8fb7566e5e6c593a02c6effafd.css");
+        APF.on("kpf-external", "/etc.clientlibs/settings/wcm/designs/kporg/consumer-identity-management/clientlib-signonheader.ACSHASHeb78132a71c68097b0efd7330af47074.js");
+    }
+
+    APF.on("core-servicelibs", [
+        "/etc.clientlibs/kporg/kp-foundation/components/structure/embeds/clientlib.ACSHASHad1c2d5efda0b2db7df329d5e480999f.css",
+        "/etc.clientlibs/kporg/kp-foundation/components/patterns/clientlib.ACSHASH8cc691942d660ade530f69262dc329df.css",
+        "/etc.clientlibs/kporg/kp-foundation/components/content/clientlib.ACSHASH93c143ae9306df29636665353f6c412b.css",
+        "/etc.clientlibs/kporg/kp-foundation/components/structure/editable-page/clientilb.min.ACSHASH161882627faecc07b83685ce04a73c35.js",
+        "/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-external.ACSHASHddcedb5af526e0675c884acac0d30f3b.js",
+        "kpf-external"
+    ]);
+    APF.on("kpf-external", [
+        "/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-structural.ACSHASHd41d8cd98f00b204e9800998ecf8427e.js",
+        "kpf-structural"
+    ]);
+    APF.on("kpf-structural", [
+        "/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-modules.ACSHASH9482cd05800fc33ab2b9d77960d1ed3d.js",
+        "/etc.clientlibs/kporg/kp-foundation/components/structure/embeds/clientlib.ACSHASH5701f3517a5bf123c87b0ed48c3c41ea.js",
+        "/etc.clientlibs/kporg/kp-foundation/components/patterns/clientlib.ACSHASH88342cda6449300cf9a85d9c0e1463e1.js",
+        "/etc.clientlibs/kporg/kp-foundation/components/content/clientlib.ACSHASHf21915afecbea94d7803dbf94b51d663.js",
+        "pageready"
+    ]);
+</script>
+<script type="text/javascript">
+    APF.on("pageready", function () {
+        if ('_satellite' in window) {
+            _satellite.pageBottom();
+        }
+    });
+</script>
+
+
+
+
+
+    
+        <script src="/etc.clientlibs/settings/wcm/designs/kporg/kp-foundation/clientlib-utilities/page-bodylibs.ACSHASH10a511e8e237209e74aef09bf13983df.js" type="text/javascript"></script>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
