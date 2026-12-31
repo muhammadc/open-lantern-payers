@@ -56,8 +56,15 @@ def _fmt_short_date(run_id: str) -> str:
 def _short_payer_name(display_name: str, payer_id: str) -> str:
     short_map = {
         "devoted-health": "Devoted Health",
-        "uhc-optum": "UnitedHealthcare",
+        "uhc-optum": "UHC",
         "aetna": "Aetna",
+        "centene": "Centene",
+        "elevance-anthem": "Elevance",
+        "humana": "Humana",
+        "molina": "Molina",
+        "kaiser-permanente": "Kaiser",
+        "amerihealth-caritas": "AmeriHealth",
+        "hcsc": "HCSC",
         "wellmark-bcbs": "Wellmark",
         "healthspring": "HealthSpring",
         "sharp-health-plan": "Sharp",
@@ -68,7 +75,6 @@ def _short_payer_name(display_name: str, payer_id: str) -> str:
         "bcbs-rhode-island": "BCBS Rhode Island",
         "blue-kc": "Blue KC",
         "blue-shield-ca": "Blue Shield CA",
-        "humana": "Humana",
         "horizon-bcbsnj": "Horizon BCBS NJ",
         "community-health-group-ca": "Community Health Group",
         "christus-health-plan": "CHRISTUS Health Plan",
@@ -79,21 +85,8 @@ def _short_payer_name(display_name: str, payer_id: str) -> str:
 
 
 def _leader_caption(payer: dict) -> str:
-    pid = payer["payer_id"]
-    custom = {
-        "devoted-health": "MA plan · Open CRD/DTR/PAS + unified delegated UM gateway",
-        "bcbs-rhode-island": "Regional Blue · Open Da Vinci IGs + live Plan-Net API",
-        "uhc-optum": "National carrier · Portal ePA specs + Epic CRD live + Plan-Net",
-        "community-health-group-ca": "San Diego Medi-Cal · Live OnyxOS /epa/metadata + OpenAPI",
-        "blue-kc": "Regional Blue · 27-page ePA config guide + Availity PA + Plan-Net",
-        "aetna": "National carrier · Auth-gated portal specs + Epic & Availity PA",
-        "christus-health-plan": "Provider-sponsored · 7-page Edifecs ePA guide + live Plan-Net",
-        "florida-blue": "State Blue · Embedded OpenAPI ePA specs + Plan-Net API",
-    }
-    if pid in custom:
-        return custom[pid]
     seg = payer.get("segment") or "Audited plan"
-    return f"{seg} · v2 rubric ({payer.get('score_epa_specs', 0)}/{payer.get('score_hub_ehr', 0)}/{payer.get('score_fhir_baseline', 0)}/{payer.get('score_dev_portal', 0)})"
+    return f"{seg} · v2 ({payer.get('score_epa_specs', 0)}/{payer.get('score_hub_ehr', 0)}/{payer.get('score_fhir_baseline', 0)}/{payer.get('score_dev_portal', 0)})"
 
 
 def load_metrics() -> dict:
@@ -185,7 +178,7 @@ def load_metrics() -> dict:
         hubs_summary.get("partner_gated_intermediaries", [])
     )
 
-    # Top 5 v2 Readiness Score leaderboard
+    # Top v2 Readiness Score leaderboard
     ranked_payers = sorted(
         payers,
         key=lambda p: (
@@ -203,12 +196,66 @@ def load_metrics() -> dict:
         }
         for p in ranked_payers[:5]
     ]
-
-    # Legacy illustrative_scores key retained for backwards compatibility
     illustrative = [
         (row["name"], row["caption"], row["score"], "#2563EB")
         for row in top_leaders[:4]
     ]
+
+    # Blue Cross Blue Shield transparency vs. largest US payers
+    blues_payers = [p for p in payers if p.get("segment") == "Blue Cross Blue Shield"]
+    blues_total = len(blues_payers)
+    blues_doc_sorted = sorted(
+        [p for p in blues_payers if readiness_bucket(p) == "doc"],
+        key=lambda p: (-int(p.get("open_lantern_score") or 0), p.get("display_name") or ""),
+    )
+    blues_doc_count = len(blues_doc_sorted)
+    blues_doc_share_pct = round((blues_doc_count / max(1, doc_count)) * 100)
+    blues_active_count = sum(1 for p in blues_payers if readiness_bucket(p) != "silent")
+    blues_active_pct = round((blues_active_count / max(1, blues_total)) * 100)
+
+    blues_spec_rows = [
+        {
+            "name": _short_payer_name(p["display_name"], p["payer_id"]),
+            "score": int(p["open_lantern_score"]),
+            "epa_pts": int(p.get("score_epa_specs") or 0),
+        }
+        for p in blues_doc_sorted
+    ]
+    top_blue_name = blues_spec_rows[0]["name"] if blues_spec_rows else "BCBS Rhode Island"
+    top_blue_score = blues_spec_rows[0]["score"] if blues_spec_rows else 71
+    top_blue_epa_pts = blues_spec_rows[0]["epa_pts"] if blues_spec_rows else 45
+
+    compare_n = max(1, len(blues_spec_rows))
+    largest_non_doc = sorted(
+        [p for p in payers if readiness_bucket(p) != "doc"],
+        key=lambda p: -int(p.get("regulated_enrollment") or 0),
+    )[:compare_n]
+    largest_non_doc_sorted = sorted(
+        largest_non_doc,
+        key=lambda p: (-int(p.get("open_lantern_score") or 0), -int(p.get("regulated_enrollment") or 0)),
+    )
+    largest_non_doc_rows = [
+        {
+            "name": _short_payer_name(p["display_name"], p["payer_id"]),
+            "lives_str": _fmt_millions(int(p.get("regulated_enrollment") or 0)),
+            "score": int(p["open_lantern_score"]),
+        }
+        for p in largest_non_doc_sorted
+    ]
+
+    top8_by_enr = sorted(payers, key=lambda p: -int(p.get("regulated_enrollment") or 0))[:8]
+    mega_with_specs = sorted(
+        [p for p in top8_by_enr if readiness_bucket(p) == "doc"],
+        key=lambda p: -int(p.get("open_lantern_score") or 0),
+    )
+    mega_labels = [
+        f"{_short_payer_name(p['display_name'], p['payer_id'])} ({int(p['open_lantern_score'])})"
+        for p in mega_with_specs
+    ]
+    if len(mega_labels) == 2:
+        mega_specs_note = f"{mega_labels[0]} and {mega_labels[1]}"
+    else:
+        mega_specs_note = ", ".join(mega_labels)
 
     # Longitudinal same-cohort (116-plan) series from history.json
     digest = history.get("changes_digest") or {}
@@ -278,9 +325,9 @@ def load_metrics() -> dict:
     segment_order = [
         ("National Diversified", "National carriers"),
         ("Blue Cross Blue Shield", "BCBS plans"),
-        ("Regional & Specialty", "Regional & MA plans"),
-        ("Provider-Sponsored / IDN", "Provider-sponsored / IDNs"),
-        ("Medicaid & Public MCO", "Medicaid & public MCOs"),
+        ("Regional & Specialty", "Regional & MA"),
+        ("Provider-Sponsored / IDN", "Provider-sponsored"),
+        ("Medicaid & Public MCO", "Medicaid MCOs"),
     ]
     segment_rows = []
     mco_idn_silent = 0
@@ -314,29 +361,7 @@ def load_metrics() -> dict:
     live_probes = uni_summary.get("live_probes", {})
     payer_by_id = {p["payer_id"]: p for p in payers}
 
-    doc_order = [
-        "devoted-health",
-        "bcbs-rhode-island",
-        "uhc-optum",
-        "community-health-group-ca",
-        "blue-kc",
-        "aetna",
-        "christus-health-plan",
-        "florida-blue",
-        "blue-shield-ca",
-        "bcbs-nc",
-        "bcbs-sc",
-    ]
-    doc_names = [
-        _short_payer_name(payer_by_id[pid]["display_name"], pid)
-        for pid in doc_order
-        if pid in payer_by_id and readiness_bucket(payer_by_id[pid]) == "doc"
-    ]
-    for p in doc_payers:
-        sn = _short_payer_name(p["display_name"], p["payer_id"])
-        if sn not in doc_names:
-            doc_names.append(sn)
-
+    doc_names = [_short_payer_name(p["display_name"], p["payer_id"]) for p in doc_payers]
     prev_names = [_short_payer_name(p["display_name"], p["payer_id"]) for p in prev_payers]
 
     return {
@@ -390,6 +415,17 @@ def load_metrics() -> dict:
         "sma_endpoints_linked": int(uni_summary.get("sma_endpoints_linked", 37)),
         "top_leaders": top_leaders,
         "illustrative_scores": illustrative,
+        "blues_total": blues_total,
+        "blues_doc_count": blues_doc_count,
+        "blues_doc_share_pct": blues_doc_share_pct,
+        "blues_active_count": blues_active_count,
+        "blues_active_pct": blues_active_pct,
+        "blues_spec_rows": blues_spec_rows,
+        "top_blue_name": top_blue_name,
+        "top_blue_score": top_blue_score,
+        "top_blue_epa_pts": top_blue_epa_pts,
+        "largest_non_doc_rows": largest_non_doc_rows,
+        "mega_specs_note": mega_specs_note,
         "series_cohort": series_cohort,
         "base_doc": base_doc,
         "base_prev": base_prev,
@@ -431,7 +467,7 @@ def lantern_logo_svg(bg_fill: str) -> str:
 
 def beacon_ring_svg(m: dict) -> str:
     tot = max(1, m["total_audited"])
-    r = 94.0
+    r = 104.0
     c = 2.0 * math.pi * r
     seg_doc = (m["doc_count"] / tot) * c
     seg_prev = (m["prev_count"] / tot) * c
@@ -440,16 +476,16 @@ def beacon_ring_svg(m: dict) -> str:
     off_prev = -seg_doc
     off_hub = -(seg_doc + seg_prev)
 
-    return f"""<svg viewBox="0 0 236 236" width="224" height="224" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="118" cy="118" r="{r:.0f}" fill="none" stroke="#242C3D" stroke-width="17" />
-  <circle cx="118" cy="118" r="{r:.0f}" fill="none" stroke="#10B981" stroke-width="17" stroke-linecap="butt"
-    stroke-dasharray="{seg_doc:.2f} {c:.2f}" stroke-dashoffset="{off_doc:.2f}" transform="rotate(-90 118 118)" />
-  <circle cx="118" cy="118" r="{r:.0f}" fill="none" stroke="#F59E0B" stroke-width="17" stroke-linecap="butt"
-    stroke-dasharray="{seg_prev:.2f} {c:.2f}" stroke-dashoffset="{off_prev:.2f}" transform="rotate(-90 118 118)" />
-  <circle cx="118" cy="118" r="{r:.0f}" fill="none" stroke="#60A5FA" stroke-width="17" stroke-linecap="butt"
-    stroke-dasharray="{seg_hub:.2f} {c:.2f}" stroke-dashoffset="{off_hub:.2f}" transform="rotate(-90 118 118)" />
-  <circle cx="118" cy="118" r="74" fill="#101727" stroke="rgba(148,163,184,0.16)" stroke-width="1.2" />
-  <g transform="translate(103, 64) scale(0.94)">
+    return f"""<svg viewBox="0 0 256 256" width="250" height="250" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="128" cy="128" r="{r:.0f}" fill="none" stroke="#242C3D" stroke-width="18" />
+  <circle cx="128" cy="128" r="{r:.0f}" fill="none" stroke="#10B981" stroke-width="18" stroke-linecap="butt"
+    stroke-dasharray="{seg_doc:.2f} {c:.2f}" stroke-dashoffset="{off_doc:.2f}" transform="rotate(-90 128 128)" />
+  <circle cx="128" cy="128" r="{r:.0f}" fill="none" stroke="#F59E0B" stroke-width="18" stroke-linecap="butt"
+    stroke-dasharray="{seg_prev:.2f} {c:.2f}" stroke-dashoffset="{off_prev:.2f}" transform="rotate(-90 128 128)" />
+  <circle cx="128" cy="128" r="{r:.0f}" fill="none" stroke="#60A5FA" stroke-width="18" stroke-linecap="butt"
+    stroke-dasharray="{seg_hub:.2f} {c:.2f}" stroke-dashoffset="{off_hub:.2f}" transform="rotate(-90 128 128)" />
+  <circle cx="128" cy="128" r="81" fill="#101727" stroke="rgba(148,163,184,0.16)" stroke-width="1.2" />
+  <g transform="translate(112, 70)">
     <circle cx="16" cy="4.2" r="2.1" fill="none" stroke="#93C5FD" stroke-width="1.5" />
     <path d="M10.5 10.2C10.5 7.2 12.8 6 16 6C19.2 6 21.5 7.2 21.5 10.2" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" />
     <path d="M11.5 11H20.5L21.5 13H10.5L11.5 11Z" fill="#F8FAFC" />
@@ -461,152 +497,37 @@ def beacon_ring_svg(m: dict) -> str:
     <rect x="9.8" y="25" width="12.4" height="2.3" rx="1" fill="#F8FAFC" />
     <path d="M11 27.3H21L22.3 30.2H9.7L11 27.3Z" fill="#93C5FD" />
   </g>
-  <text x="118" y="131" text-anchor="middle" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="600" letter-spacing="-0.8">{m['active_signals']}/{m['total_audited']}</text>
-  <text x="118" y="153" text-anchor="middle" fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="14.5" font-weight="500">{m['active_pct']}% active</text>
+  <text x="128" y="143" text-anchor="middle" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="31" font-weight="600" letter-spacing="-0.8">{m['active_signals']}/{m['total_audited']}</text>
+  <text x="128" y="167" text-anchor="middle" fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="15.5" font-weight="500">{m['active_pct']}% active</text>
 </svg>"""
-
-
-def _build_carousel_sprint_chart_svg(series_cohort: list[dict], total_audited: int) -> str:
-    """Render a wide, crisp stacked-column SVG showing the December year-end acceleration across 116 plans."""
-    pts = (series_cohort or [])[-6:]
-    if not pts:
-        return ""
-
-    width = 876
-    height = 202
-    pad_left = 38
-    pad_right = 14
-    pad_top = 30
-    pad_bottom = 30
-    plot_w = width - pad_left - pad_right
-    plot_h = height - pad_top - pad_bottom
-
-    totals = [
-        int(s.get("fhir_docs") or 0)
-        + int(s.get("preview_docs") or 0)
-        + int(s.get("hub_ehr_signal") or 0)
-        for s in pts
-    ]
-    y_max = max(65, int(math.ceil(max(totals) / 10.0) * 10) + 5)
-
-    n = len(pts)
-    slot_w = plot_w / max(1, n)
-    bar_w = min(74.0, slot_w * 0.56)
-    y_base = pad_top + plot_h
-
-    parts = [
-        f'<svg viewBox="0 0 {width} {height}" width="{width}" height="{height}" xmlns="http://www.w3.org/2000/svg">'
-    ]
-
-    for tick in (0, 20, 40, 60):
-        if tick > y_max:
-            continue
-        gy = y_base - (tick / y_max) * plot_h
-        parts.append(
-            f'<line x1="{pad_left}" y1="{gy:.1f}" x2="{width - pad_right}" y2="{gy:.1f}" '
-            f'stroke="#E2E8F0" stroke-width="1" />'
-        )
-        parts.append(
-            f'<text x="{pad_left - 10}" y="{gy + 4:.1f}" text-anchor="end" fill="#94A3B8" '
-            f'font-family="\'JetBrains Mono\', monospace" font-size="12" font-weight="500">{tick}</text>'
-        )
-
-    for i, s in enumerate(pts):
-        doc_n = int(s.get("fhir_docs") or 0)
-        prev_n = int(s.get("preview_docs") or 0)
-        hub_n = int(s.get("hub_ehr_signal") or 0)
-        tot = doc_n + prev_n + hub_n
-
-        cx = pad_left + slot_w * i + slot_w / 2.0
-        bx = cx - bar_w / 2.0
-        is_latest = i == n - 1
-
-        h_hub = (hub_n / y_max) * plot_h
-        h_prev = (prev_n / y_max) * plot_h
-        h_doc = (doc_n / y_max) * plot_h
-
-        y_hub = y_base - h_hub
-        y_prev = y_hub - h_prev
-        y_doc = y_prev - h_doc
-
-        if is_latest:
-            halo_top = max(3.0, y_doc - 25.0)
-            parts.append(
-                f'<rect x="{bx - 11:.1f}" y="{halo_top:.1f}" width="{bar_w + 22:.1f}" '
-                f'height="{y_base - halo_top:.1f}" rx="10" fill="#EFF6FF" '
-                f'stroke="#93C5FD" stroke-width="1.3" />'
-            )
-
-        op = "1" if is_latest else "0.82"
-        if h_hub > 0:
-            parts.append(
-                f'<rect x="{bx:.1f}" y="{y_hub:.1f}" width="{bar_w:.1f}" height="{h_hub:.1f}" '
-                f'fill="#2563EB" fill-opacity="{op}" />'
-            )
-            if h_hub >= 18:
-                parts.append(
-                    f'<text x="{cx:.1f}" y="{y_hub + h_hub / 2 + 4.5:.1f}" text-anchor="middle" fill="#FFFFFF" '
-                    f'font-family="\'JetBrains Mono\', monospace" font-size="12" font-weight="600">{hub_n}</text>'
-                )
-        if h_prev > 0:
-            parts.append(
-                f'<rect x="{bx:.1f}" y="{y_prev:.1f}" width="{bar_w:.1f}" height="{h_prev:.1f}" '
-                f'fill="#F59E0B" fill-opacity="{op}" />'
-            )
-            if h_prev >= 17:
-                parts.append(
-                    f'<text x="{cx:.1f}" y="{y_prev + h_prev / 2 + 4.5:.1f}" text-anchor="middle" fill="#0F172A" '
-                    f'font-family="\'JetBrains Mono\', monospace" font-size="12" font-weight="700">{prev_n}</text>'
-                )
-        if h_doc > 0:
-            parts.append(
-                f'<rect x="{bx:.1f}" y="{y_doc:.1f}" width="{bar_w:.1f}" height="{max(4.0, h_doc):.1f}" '
-                f'rx="3" fill="#10B981" fill-opacity="{op}" />'
-            )
-            if h_doc >= 17:
-                parts.append(
-                    f'<text x="{cx:.1f}" y="{y_doc + h_doc / 2 + 4.5:.1f}" text-anchor="middle" fill="#FFFFFF" '
-                    f'font-family="\'JetBrains Mono\', monospace" font-size="12" font-weight="700">{doc_n}</text>'
-                )
-
-        tot_label = f"{tot}/{total_audited}" if is_latest else str(tot)
-        tot_fill = "#0F172A" if is_latest else "#475569"
-        tot_wt = "700" if is_latest else "600"
-        tot_sz = "14.5" if is_latest else "13.5"
-        parts.append(
-            f'<text x="{cx:.1f}" y="{y_doc - 7:.1f}" text-anchor="middle" fill="{tot_fill}" '
-            f'font-family="\'JetBrains Mono\', monospace" font-size="{tot_sz}" font-weight="{tot_wt}">{tot_label}</text>'
-        )
-
-        dt_str = _fmt_short_date(str(s.get("run_id") or ""))
-        dt_fill = "#1D4ED8" if is_latest else "#64748B"
-        dt_wt = "700" if is_latest else "500"
-        parts.append(
-            f'<text x="{cx:.1f}" y="{height - 8}" text-anchor="middle" fill="{dt_fill}" '
-            f'font-family="\'JetBrains Mono\', monospace" font-size="12.5" font-weight="{dt_wt}">{dt_str}</text>'
-        )
-
-    parts.append("</svg>")
-    return "\n        ".join(parts)
 
 
 def build_html(m: dict) -> str:
     e = html.escape
 
-    leader_rows_html = []
-    for idx, row in enumerate(m["top_leaders"], start=1):
+    blues_rows_html = []
+    for row in m["blues_spec_rows"]:
         score = row["score"]
-        leader_rows_html.append(
-            f"""<div class="leader-row">
-              <div class="leader-rank">0{idx}</div>
-              <div class="leader-meta">
-                <div class="leader-name">{e(row['name'])}</div>
-                <div class="leader-sub">{e(row['caption'])}</div>
+        blues_rows_html.append(
+            f"""<div class="cmp-row">
+              <div class="cmp-name">{e(row['name'])}</div>
+              <div class="cmp-track">
+                <div class="cmp-fill emerald" style="width: {score}%;"></div>
               </div>
-              <div class="leader-track">
-                <div class="leader-fill" style="width: {score}%;"></div>
+              <div class="cmp-score emerald-txt">{score}</div>
+            </div>"""
+        )
+
+    giant_rows_html = []
+    for row in m["largest_non_doc_rows"]:
+        score = row["score"]
+        giant_rows_html.append(
+            f"""<div class="cmp-row">
+              <div class="cmp-name">{e(row['name'])} <span class="cmp-lives">{e(row['lives_str'])}</span></div>
+              <div class="cmp-track">
+                <div class="cmp-fill slate" style="width: {score}%;"></div>
               </div>
-              <div class="leader-score">{score}<span>/100</span></div>
+              <div class="cmp-score slate-txt">{score}</div>
             </div>"""
         )
 
@@ -618,13 +539,11 @@ def build_html(m: dict) -> str:
         w_hub = (seg["hub"] / tot) * 100.0
         w_sil = max(0.0, 100.0 - w_doc - w_prev - w_hub)
         badge_cls = "seg-pct-high" if seg["silent_pct"] >= 50 else "seg-pct-low"
-        spec_word = "spec" if seg["doc"] == 1 else "specs"
-        prev_word = "preview" if seg["prev"] == 1 else "previews"
         segment_rows_html.append(
             f"""<div class="seg-row">
               <div class="seg-meta">
-                <div class="seg-name">{e(seg['label'])} <span class="seg-count">({seg['total']})</span></div>
-                <div class="seg-detail">{seg['doc']} {spec_word} · {seg['prev']} {prev_word} · {seg['hub']} hub · {seg['silent']} silent</div>
+                <span class="seg-name">{e(seg['label'])}</span>
+                <span class="seg-count">{seg['total']}</span>
               </div>
               <div class="seg-bar">
                 <div style="width:{w_doc:.2f}%; background:#10B981;"></div>
@@ -635,8 +554,6 @@ def build_html(m: dict) -> str:
               <div class="seg-pct {badge_cls}">{seg['silent_pct']}% silent</div>
             </div>"""
         )
-
-    sprint_chart_svg = _build_carousel_sprint_chart_svg(m["series_cohort"], m["total_audited"])
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -670,7 +587,7 @@ def build_html(m: dict) -> str:
     .slide {{
       width: 1080px;
       height: 1350px;
-      padding: 46px 68px 40px 68px;
+      padding: 54px 72px 44px 72px;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -699,9 +616,9 @@ def build_html(m: dict) -> str:
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 16px;
+      padding-bottom: 20px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      margin-bottom: 26px;
+      margin-bottom: 36px;
     }}
 
     .slide-light .top-bar {{
@@ -766,8 +683,8 @@ def build_html(m: dict) -> str:
       font-size: 15px;
       font-weight: 600;
       color: #60A5FA;
-      margin-bottom: 11px;
-      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }}
 
@@ -775,13 +692,17 @@ def build_html(m: dict) -> str:
       color: #2563EB;
     }}
 
+    .eyebrow.emerald {{
+      color: #059669;
+    }}
+
     .headline {{
       font-family: "Newsreader", Georgia, serif;
-      font-size: 46px;
+      font-size: 56px;
       font-weight: 500;
-      line-height: 1.09;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      line-height: 1.07;
+      letter-spacing: -0.022em;
+      margin-bottom: 16px;
       color: #F8FAFC;
     }}
 
@@ -790,11 +711,11 @@ def build_html(m: dict) -> str:
     }}
 
     .subhead {{
-      font-size: 19px;
+      font-size: 21px;
       line-height: 1.4;
       font-weight: 400;
       color: #94A3B8;
-      max-width: 936px;
+      max-width: 900px;
     }}
 
     .slide-light .subhead {{
@@ -806,23 +727,23 @@ def build_html(m: dict) -> str:
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 16px;
-      margin: 14px 0 14px 0;
+      gap: 22px;
+      margin: 22px 0 22px 0;
     }}
 
     /* Cards */
     .card-dark {{
       background: #111726;
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      border-radius: 18px;
-      padding: 25px 32px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 20px;
+      padding: 32px 36px;
     }}
 
     .card-light {{
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
-      border-radius: 18px;
-      padding: 22px 30px;
+      border-radius: 20px;
+      padding: 28px 34px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }}
 
@@ -831,18 +752,18 @@ def build_html(m: dict) -> str:
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 24px;
     }}
 
     .card-title-dark {{
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 600;
       color: #F8FAFC;
       white-space: nowrap;
     }}
 
     .card-title-light {{
-      font-size: 18.5px;
+      font-size: 19.5px;
       font-weight: 600;
       color: #0F172A;
       white-space: nowrap;
@@ -850,43 +771,36 @@ def build_html(m: dict) -> str:
 
     .card-pill-dark {{
       font-family: "JetBrains Mono", monospace;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #34D399;
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(52, 211, 153, 0.28);
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }}
 
-    .card-pill-light {{
+    .card-pill-emerald {{
       font-family: "JetBrains Mono", monospace;
       font-size: 13px;
       font-weight: 600;
-      color: #166534;
-      background: #F0FDF4;
-      border: 1px solid #BBF7D0;
-      padding: 5px 12px;
+      color: #065F46;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 6px 14px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }}
 
-    .card-meta-nowrap {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 13px;
-      color: #94A3B8;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }}
-
-    /* Slide 1 Beacon + Leaderboard */
+    /* Slide 1 Beacon + 3 Dark Momentum Tiles */
     .beacon-grid {{
       display: flex;
       align-items: center;
-      gap: 38px;
+      gap: 48px;
+      padding: 6px 0 4px 6px;
     }}
 
     .beacon-legend {{
@@ -899,24 +813,24 @@ def build_html(m: dict) -> str:
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0;
+      padding: 16px 0;
       border-bottom: 1px solid rgba(148, 163, 184, 0.1);
     }}
 
     .legend-row:first-child {{
-      padding-top: 2px;
+      padding-top: 4px;
     }}
 
     .legend-row:last-child {{
       border-bottom: none;
-      padding-bottom: 2px;
+      padding-bottom: 4px;
     }}
 
     .legend-left {{
       display: flex;
       align-items: center;
-      gap: 13px;
-      font-size: 18.5px;
+      gap: 14px;
+      font-size: 20.5px;
       color: #E2E8F0;
       font-weight: 500;
     }}
@@ -927,8 +841,8 @@ def build_html(m: dict) -> str:
     }}
 
     .dot {{
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 999px;
       flex-shrink: 0;
       display: inline-block;
@@ -937,17 +851,17 @@ def build_html(m: dict) -> str:
     .legend-right {{
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }}
 
     .delta-chip {{
       font-family: "JetBrains Mono", monospace;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #34D399;
       background: rgba(16, 185, 129, 0.13);
       border: 1px solid rgba(52, 211, 153, 0.25);
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
       white-space: nowrap;
     }}
@@ -958,19 +872,12 @@ def build_html(m: dict) -> str:
       border-color: rgba(251, 191, 36, 0.28);
     }}
 
-    .delta-sub {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 13.5px;
-      color: #94A3B8;
-      white-space: nowrap;
-    }}
-
     .legend-num {{
       font-family: "JetBrains Mono", monospace;
-      font-size: 24px;
+      font-size: 27px;
       font-weight: 600;
       color: #F8FAFC;
-      min-width: 36px;
+      min-width: 38px;
       text-align: right;
     }}
 
@@ -978,218 +885,78 @@ def build_html(m: dict) -> str:
       color: #94A3B8;
     }}
 
-    .leader-list {{
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
+    .dark-stat-grid {{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }}
 
-    .leader-row {{
-      display: flex;
-      align-items: center;
-      gap: 16px;
+    .dark-stat-tile {{
+      background: #111726;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 18px;
+      padding: 24px 26px;
     }}
 
-    .leader-rank {{
+    .dark-stat-num {{
       font-family: "JetBrains Mono", monospace;
-      font-size: 14px;
-      font-weight: 600;
-      color: #60A5FA;
-      width: 24px;
-      flex-shrink: 0;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
     }}
 
-    .leader-meta {{
-      width: 445px;
-      flex-shrink: 0;
-    }}
-
-    .leader-name {{
-      font-size: 17px;
-      font-weight: 600;
-      color: #F8FAFC;
-      line-height: 1.2;
-    }}
-
-    .leader-sub {{
-      font-size: 13.5px;
-      color: #94A3B8;
-      line-height: 1.3;
-      margin-top: 2px;
-    }}
-
-    .leader-track {{
-      flex: 1;
-      height: 10px;
-      border-radius: 999px;
-      background: #1E293B;
-      overflow: hidden;
-    }}
-
-    .leader-fill {{
-      height: 100%;
-      border-radius: 999px;
-      background: #3B82F6;
-    }}
-
-    .leader-score {{
-      width: 78px;
-      text-align: right;
-      font-family: "JetBrains Mono", monospace;
+    .dark-stat-title {{
       font-size: 18px;
       font-weight: 600;
       color: #F8FAFC;
-      flex-shrink: 0;
+      margin-bottom: 4px;
     }}
 
-    .leader-score span {{
-      font-size: 13px;
-      color: #64748B;
-      font-weight: 500;
-    }}
-
-    /* Slide 2 Chart + Cool Findings */
-    .chart-legend-bar {{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 11px;
-      margin-top: 6px;
-      border-top: 1px solid #F1F5F9;
-      font-size: 14px;
-      color: #475569;
-    }}
-
-    .chart-legend-items {{
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }}
-
-    .chart-leg {{
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 500;
-      white-space: nowrap;
-    }}
-
-    .chart-leg strong {{
+    .dark-stat-sub {{
       font-family: "JetBrains Mono", monospace;
-      color: #0F172A;
-      font-weight: 600;
+      font-size: 13.5px;
+      color: #94A3B8;
     }}
 
-    .finding-stack {{
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }}
-
-    .finding-card {{
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 16px;
-      padding: 15px 22px 15px 24px;
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }}
-
-    .finding-card::before {{
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: #2563EB;
-    }}
-
-    .finding-card.emerald::before {{
-      background: #10B981;
-    }}
-
-    .finding-card.amber::before {{
-      background: #F59E0B;
-    }}
-
-    .finding-stat {{
-      width: 132px;
-      flex-shrink: 0;
-    }}
-
-    .finding-num {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 24px;
-      font-weight: 700;
-      color: #0F172A;
-      line-height: 1.1;
-      white-space: nowrap;
-    }}
-
-    .finding-tag {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: #64748B;
-      margin-top: 4px;
-      white-space: nowrap;
-    }}
-
-    .finding-body {{
-      flex: 1;
-    }}
-
-    .finding-title {{
-      font-size: 17.5px;
-      font-weight: 600;
-      color: #0F172A;
-      margin-bottom: 3px;
-    }}
-
-    .finding-desc {{
-      font-size: 15px;
-      line-height: 1.4;
-      color: #475569;
-    }}
-
-    .finding-desc strong {{
-      color: #0F172A;
-      font-weight: 600;
-    }}
-
-    /* Slide 3 Gap KPIs + Segment Breakdown */
+    /* Slide 2 Blues Transparency Spotlight */
     .kpi-grid {{
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 20px;
     }}
 
     .kpi-card {{
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
       border-radius: 18px;
-      padding: 22px 22px 22px 22px;
+      padding: 24px 26px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }}
+
+    .kpi-card.emerald-accent {{
+      border-color: #A7F3D0;
+      background: #F0FDF4;
     }}
 
     .kpi-label {{
       font-family: "JetBrains Mono", monospace;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: #64748B;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       margin-bottom: 10px;
+    }}
+
+    .kpi-card.emerald-accent .kpi-label {{
+      color: #047857;
     }}
 
     .kpi-value {{
       font-family: "JetBrains Mono", monospace;
-      font-size: 40px;
+      font-size: 44px;
       font-weight: 700;
       color: #0F172A;
       line-height: 1.05;
@@ -1197,29 +964,169 @@ def build_html(m: dict) -> str:
       letter-spacing: -0.02em;
     }}
 
+    .kpi-card.emerald-accent .kpi-value {{
+      color: #065F46;
+    }}
+
     .kpi-value .denom {{
-      font-size: 21px;
+      font-size: 23px;
       font-weight: 500;
       color: #94A3B8;
     }}
 
+    .kpi-card.emerald-accent .kpi-value .denom {{
+      color: #059669;
+    }}
+
     .kpi-desc {{
-      font-size: 15.2px;
-      line-height: 1.42;
+      font-size: 16.5px;
+      line-height: 1.38;
+      color: #475569;
+      font-weight: 500;
+    }}
+
+    .kpi-card.emerald-accent .kpi-desc {{
+      color: #065F46;
+    }}
+
+    .cmp-cols {{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }}
+
+    .cmp-col-right {{
+      border-left: 1px solid #E2E8F0;
+      padding-left: 36px;
+    }}
+
+    .cmp-col-head {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F1F5F9;
+    }}
+
+    .cmp-col-title {{
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+      white-space: nowrap;
+    }}
+
+    .cmp-badge {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }}
+
+    .cmp-badge.open {{
+      color: #065F46;
+      background: #D1FAE5;
+    }}
+
+    .cmp-badge.closed {{
+      color: #475569;
+      background: #F1F5F9;
+    }}
+
+    .cmp-list {{
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }}
+
+    .cmp-row {{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }}
+
+    .cmp-name {{
+      width: 176px;
+      flex-shrink: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0F172A;
+      white-space: nowrap;
+    }}
+
+    .cmp-lives {{
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #64748B;
+      margin-left: 3px;
+    }}
+
+    .cmp-track {{
+      flex: 1;
+      height: 13px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      overflow: hidden;
+    }}
+
+    .cmp-fill {{
+      height: 100%;
+      border-radius: 999px;
+    }}
+
+    .cmp-fill.emerald {{
+      background: #10B981;
+    }}
+
+    .cmp-fill.slate {{
+      background: #94A3B8;
+    }}
+
+    .cmp-score {{
+      width: 34px;
+      text-align: right;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }}
+
+    .emerald-txt {{
+      color: #059669;
+    }}
+
+    .slate-txt {{
       color: #475569;
     }}
 
-    .kpi-desc strong {{
+    .cmp-foot {{
+      margin-top: 22px;
+      padding-top: 15px;
+      border-top: 1px solid #F1F5F9;
+      font-size: 15px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }}
+
+    .cmp-foot strong {{
       color: #0F172A;
       font-weight: 600;
     }}
 
+    /* Slide 3 Clean Segment Silence Bars */
     .seg-key-inline {{
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 12.5px;
+      font-size: 13px;
       color: #64748B;
       white-space: nowrap;
       flex-shrink: 0;
@@ -1234,46 +1141,42 @@ def build_html(m: dict) -> str:
     .seg-list {{
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin-top: 6px;
+      gap: 22px;
+      margin-top: 8px;
     }}
 
     .seg-row {{
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }}
 
     .seg-meta {{
-      width: 318px;
+      width: 248px;
       flex-shrink: 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-right: 6px;
     }}
 
     .seg-name {{
-      font-size: 16.5px;
+      font-size: 18px;
       font-weight: 600;
       color: #0F172A;
     }}
 
     .seg-count {{
       font-family: "JetBrains Mono", monospace;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 500;
-      color: #64748B;
-    }}
-
-    .seg-detail {{
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12.3px;
-      color: #64748B;
-      margin-top: 2px;
-      white-space: nowrap;
+      color: #94A3B8;
     }}
 
     .seg-bar {{
       flex: 1;
-      height: 18px;
-      border-radius: 6px;
+      height: 22px;
+      border-radius: 7px;
       overflow: hidden;
       display: flex;
       background: #E2E8F0;
@@ -1281,11 +1184,11 @@ def build_html(m: dict) -> str:
     }}
 
     .seg-pct {{
-      width: 106px;
+      width: 112px;
       text-align: right;
       font-family: "JetBrains Mono", monospace;
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 16.5px;
+      font-weight: 700;
       flex-shrink: 0;
       white-space: nowrap;
     }}
@@ -1299,11 +1202,10 @@ def build_html(m: dict) -> str:
     }}
 
     .seg-foot {{
-      margin-top: 18px;
-      padding-top: 14px;
+      margin-top: 24px;
+      padding-top: 16px;
       border-top: 1px solid #F1F5F9;
-      font-size: 14.5px;
-      line-height: 1.42;
+      font-size: 15.5px;
       color: #475569;
     }}
 
@@ -1317,7 +1219,7 @@ def build_html(m: dict) -> str:
       display: flex;
       align-items: flex-start;
       gap: 24px;
-      padding: 21px 0;
+      padding: 24px 0;
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }}
 
@@ -1332,24 +1234,24 @@ def build_html(m: dict) -> str:
 
     .repro-num {{
       font-family: "JetBrains Mono", monospace;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
       color: #60A5FA;
       padding-top: 3px;
-      width: 32px;
+      width: 34px;
       flex-shrink: 0;
     }}
 
     .repro-title {{
-      font-size: 21px;
+      font-size: 22.5px;
       font-weight: 600;
       color: #F8FAFC;
       margin-bottom: 6px;
     }}
 
     .repro-desc {{
-      font-size: 17px;
-      line-height: 1.46;
+      font-size: 18px;
+      line-height: 1.42;
       color: #94A3B8;
     }}
 
@@ -1360,8 +1262,8 @@ def build_html(m: dict) -> str:
 
     .cta-box {{
       background: #F8FAFC;
-      border-radius: 18px;
-      padding: 24px 32px;
+      border-radius: 20px;
+      padding: 28px 34px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1372,7 +1274,7 @@ def build_html(m: dict) -> str:
     .cta-left {{
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }}
 
     .cta-kicker {{
@@ -1386,14 +1288,14 @@ def build_html(m: dict) -> str:
 
     .cta-main {{
       font-family: "JetBrains Mono", monospace;
-      font-size: 27px;
+      font-size: 30px;
       font-weight: 700;
       color: #0F172A;
       letter-spacing: -0.01em;
     }}
 
     .cta-sub {{
-      font-size: 15.5px;
+      font-size: 16.5px;
       color: #475569;
       font-weight: 500;
     }}
@@ -1402,10 +1304,10 @@ def build_html(m: dict) -> str:
       background: #2563EB;
       color: #FFFFFF;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 600;
-      padding: 15px 24px;
-      border-radius: 12px;
+      padding: 17px 28px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1415,13 +1317,13 @@ def build_html(m: dict) -> str:
     /* Takeaway Banner */
     .takeaway {{
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 22px;
-      padding: 16px 26px;
-      border-radius: 12px;
+      padding: 18px 28px;
+      border-radius: 14px;
       position: relative;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }}
 
     .takeaway::before {{
@@ -1451,14 +1353,23 @@ def build_html(m: dict) -> str:
       background: #2563EB;
     }}
 
+    .slide-light .takeaway.emerald-bar {{
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+    }}
+
+    .slide-light .takeaway.emerald-bar::before {{
+      background: #10B981;
+    }}
+
     .takeaway-label {{
       font-family: "JetBrains Mono", monospace;
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       flex-shrink: 0;
-      width: 118px;
+      width: 124px;
       white-space: nowrap;
     }}
 
@@ -1470,9 +1381,13 @@ def build_html(m: dict) -> str:
       color: #1D4ED8;
     }}
 
+    .slide-light .takeaway.emerald-bar .takeaway-label {{
+      color: #047857;
+    }}
+
     .takeaway-text {{
-      font-size: 17px;
-      line-height: 1.4;
+      font-size: 18px;
+      line-height: 1.38;
       font-weight: 500;
     }}
 
@@ -1486,6 +1401,7 @@ def build_html(m: dict) -> str:
 
     .takeaway-text a {{
       color: inherit;
+      font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 3px;
     }}
@@ -1495,7 +1411,7 @@ def build_html(m: dict) -> str:
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 14.5px;
+      font-size: 15px;
       color: #64748B;
     }}
 
@@ -1511,7 +1427,7 @@ def build_html(m: dict) -> str:
 </head>
 <body>
 
-  <!-- SLIDE 1: MEASURABLE PROGRESS -->
+  <!-- SLIDE 1: MEASURABLE YEAR-END PROGRESS -->
   <section class="slide slide-dark">
     <div class="top-bar">
       <div class="brand">
@@ -1524,14 +1440,14 @@ def build_html(m: dict) -> str:
       </div>
     </div>
 
-    <div class="eyebrow">CMS-0057-F ePA telemetry · Year-end 2026</div>
-    <h1 class="headline">Measurable progress: {m['active_signals']} of {m['total_audited']} major US health plans now show public ePA signals</h1>
-    <p class="subhead">Active prior-auth readiness climbed from {m['base_signals']} to {m['active_signals']} plans since {e(m['base_date_short'])} — covering {e(m['active_lives_str'])} of {e(m['deep_enrollment_str'])} regulated lives ({m['active_lives_pct']}%)</p>
+    <div class="eyebrow">CMS-0057-F prior auth · Year-end 2026</div>
+    <h1 class="headline">Year-end sprint: half of major plans now show ePA progress.</h1>
+    <p class="subhead">Active plans jumped from {m['base_signals']} to {m['active_signals']} since {e(m['base_date_short'])} — covering {e(m['active_lives_str'])} regulated lives.</p>
 
     <div class="body-area">
       <div class="card-dark">
         <div class="card-head-row">
-          <div class="card-title-dark">Payer ePA Readiness Beacon · {m['total_audited']} audited plans ({m['deep_share_pct']}% US share)</div>
+          <div class="card-title-dark">Payer ePA Readiness Beacon · {m['total_audited']} major plans</div>
           <div class="card-pill-dark">+{m['active_signals'] - m['base_signals']} active plans since {e(m['base_date_short'])}</div>
         </div>
 
@@ -1539,30 +1455,28 @@ def build_html(m: dict) -> str:
           {beacon_ring_svg(m)}
           <div class="beacon-legend">
             <div class="legend-row">
-              <div class="legend-left"><span class="dot" style="background:#10B981;"></span>Public FHIR ePA specs</div>
+              <div class="legend-left"><span class="dot" style="background:#10B981;"></span>Published FHIR specs</div>
               <div class="legend-right">
-                <span class="delta-chip">{m['base_doc']} &rarr; {m['doc_count']} ({e(m['doc_mult_str'])})</span>
+                <span class="delta-chip">{m['base_doc']} &rarr; {m['doc_count']}</span>
                 <span class="legend-num">{m['doc_count']}</span>
               </div>
             </div>
             <div class="legend-row">
-              <div class="legend-left"><span class="dot" style="background:#F59E0B;"></span>2027 portal &amp; guide previews</div>
+              <div class="legend-left"><span class="dot" style="background:#F59E0B;"></span>2027 rollout previews</div>
               <div class="legend-right">
-                <span class="delta-chip amber">{m['base_prev']} &rarr; {m['prev_count']} ({e(m['prev_mult_str'])})</span>
+                <span class="delta-chip amber">{m['base_prev']} &rarr; {m['prev_count']}</span>
                 <span class="legend-num">{m['prev_count']}</span>
               </div>
             </div>
             <div class="legend-row">
-              <div class="legend-left"><span class="dot" style="background:#60A5FA;"></span>Hub, EHR, or Early Adopter</div>
+              <div class="legend-left"><span class="dot" style="background:#60A5FA;"></span>Clearinghouse / EHR live</div>
               <div class="legend-right">
-                <span class="delta-sub">{e(m['hub_lives_str'])} lives</span>
                 <span class="legend-num">{m['hub_count']}</span>
               </div>
             </div>
             <div class="legend-row muted">
-              <div class="legend-left"><span class="dot" style="background:#475569;"></span>No public ePA signal yet</div>
+              <div class="legend-left"><span class="dot" style="background:#475569;"></span>No public signal yet</div>
               <div class="legend-right">
-                <span class="delta-sub">{e(m['silent_lives_str'])} lives</span>
                 <span class="legend-num">{m['undisclosed_count']}</span>
               </div>
             </div>
@@ -1570,29 +1484,37 @@ def build_html(m: dict) -> str:
         </div>
       </div>
 
-      <div class="card-dark">
-        <div class="card-head-row">
-          <div class="card-title-dark">Size isn’t destiny — Top CMS-0057-F Readiness Scores</div>
-          <div class="card-meta-nowrap">45 ePA · 25 Hub · 15 FHIR · 15 Dev</div>
+      <div class="dark-stat-grid">
+        <div class="dark-stat-tile">
+          <div class="dark-stat-num" style="color:#34D399;">{e(m['doc_mult_str'])}</div>
+          <div class="dark-stat-title">Published FHIR specs</div>
+          <div class="dark-stat-sub">{m['base_doc']} &rarr; {m['doc_count']} open portals</div>
         </div>
-        <div class="leader-list">
-          {''.join(leader_rows_html)}
+        <div class="dark-stat-tile">
+          <div class="dark-stat-num" style="color:#FBBF24;">{e(m['prev_mult_str'])}</div>
+          <div class="dark-stat-title">2027 site previews</div>
+          <div class="dark-stat-sub">{m['base_prev']} &rarr; {m['prev_count']} in 18 days</div>
+        </div>
+        <div class="dark-stat-tile">
+          <div class="dark-stat-num" style="color:#60A5FA;">{m['active_lives_pct']}%</div>
+          <div class="dark-stat-title">Audited lives covered</div>
+          <div class="dark-stat-sub">{e(m['active_lives_str'])} of {e(m['deep_enrollment_str'])}</div>
         </div>
       </div>
     </div>
 
     <div class="takeaway">
       <div class="takeaway-label">Find Yours</div>
-      <div class="takeaway-text">Agile MA, Blue, and Medi-Cal plans match or outscore national carriers — look up your payer at <a href="https://payerlantern.org/">payerlantern.org</a></div>
+      <div class="takeaway-text">Check your health plan’s readiness score at <a href="https://payerlantern.org/">payerlantern.org</a></div>
     </div>
 
     <div class="slide-footer">
-      <div>{_fmt_int(m['total_parent_orgs'])} regulated parent orgs · {_fmt_int(m['total_plan_aliases'])} plan aliases</div>
+      <div>{_fmt_int(m['total_parent_orgs'])} parent orgs · {_fmt_int(m['total_plan_aliases'])} plan aliases</div>
       <div class="mono">Snapshot {e(m['snapshot_date'])} UTC</div>
     </div>
   </section>
 
-  <!-- SLIDE 2: YEAR-END ACCELERATION -->
+  <!-- SLIDE 2: CELEBRATING BLUES & PUBLISHED FHIR SPECS = TRANSPARENCY -->
   <section class="slide slide-light">
     <div class="top-bar">
       <div class="brand">
@@ -1600,80 +1522,80 @@ def build_html(m: dict) -> str:
         <span><span class="brand-strong">Open Lantern</span> <span class="brand-muted">for Payers</span></span>
       </div>
       <div class="top-right">
-        <a class="top-domain" href="https://payerlantern.org/changes/">payerlantern.org/changes</a>
+        <a class="top-domain" href="https://payerlantern.org/">payerlantern.org</a>
         <div class="page-num">02 / 04</div>
       </div>
     </div>
 
-    <div class="eyebrow">Year-end acceleration · Same {m['total_audited']}-plan cohort ({e(m['base_date_short'])} &rarr; {e(m['latest_date_short'])})</div>
-    <h1 class="headline">A late-December sprint doubled 2027 previews and nearly quadrupled FHIR specs</h1>
-    <p class="subhead">{m['posture_changed_latest']} health plans shifted FHIR ePA posture in the final 72 hours of 2026 as companion PDFs and gateways went live</p>
+    <div class="eyebrow emerald">Transparency spotlight · Blue Cross Blue Shield</div>
+    <h1 class="headline">Regional Blues are outperforming America’s largest payers.</h1>
+    <p class="subhead">Published FHIR specs equal real transparency — and Blue plans publish {m['blues_doc_count']} of {m['doc_count']} nationwide.</p>
 
     <div class="body-area">
-      <div class="card-light">
-        <div class="card-head-row">
-          <div class="card-title-light">Active CMS-0057-F ePA signals across {m['total_audited']} deep-audited plans</div>
-          <div class="card-pill-light">+{m['sprint_net_signals']} active plans ({e(m['prev_date_short'])} &rarr; {e(m['latest_date_short'])})</div>
+      <div class="kpi-grid">
+        <div class="kpi-card emerald-accent">
+          <div class="kpi-label">Open FHIR transparency</div>
+          <div class="kpi-value">{m['blues_doc_count']}<span class="denom">/{m['doc_count']}</span></div>
+          <div class="kpi-desc">{m['blues_doc_share_pct']}% of all US published FHIR ePA specs come from Blues</div>
         </div>
-        {sprint_chart_svg}
-        <div class="chart-legend-bar">
-          <div class="chart-legend-items">
-            <span class="chart-leg"><span class="dot" style="background:#10B981;"></span>FHIR specs <strong>{m['base_doc']} &rarr; {m['doc_count']}</strong></span>
-            <span class="chart-leg"><span class="dot" style="background:#F59E0B;"></span>2027 previews <strong>{m['base_prev']} &rarr; {m['prev_count']}</strong></span>
-            <span class="chart-leg"><span class="dot" style="background:#2563EB;"></span>Hub / EHR / EA <strong>{m['hub_count']}</strong></span>
-          </div>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#64748B; white-space:nowrap;">6 December sweeps</span>
+        <div class="kpi-card">
+          <div class="kpi-label">Active Blue plans</div>
+          <div class="kpi-value">{m['blues_active_count']}<span class="denom">/{m['blues_total']}</span></div>
+          <div class="kpi-desc">{m['blues_active_pct']}% show public specs, 2027 previews, or PA hubs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Top Blue score</div>
+          <div class="kpi-value">{m['top_blue_score']}<span class="denom">/100</span></div>
+          <div class="kpi-desc">{e(m['top_blue_name'])} earns {m['top_blue_epa_pts']}/45 open spec pts</div>
         </div>
       </div>
 
-      <div class="finding-stack">
-        <div class="finding-card emerald">
-          <div class="finding-stat">
-            <div class="finding-num">+{m['sprint_new_specs']} specs</div>
-            <div class="finding-tag">FINAL 72 HOURS</div>
+      <div class="card-light">
+        <div class="card-head-row">
+          <div class="card-title-light">Readiness Score (0–100): Blues vs. Largest Payers</div>
+          <div class="card-pill-emerald">Published FHIR specs = transparency</div>
+        </div>
+
+        <div class="cmp-cols">
+          <div>
+            <div class="cmp-col-head">
+              <div class="cmp-col-title">{m['blues_doc_count']} Blues Publishing FHIR Specs</div>
+              <span class="cmp-badge open">OPEN SPECS</span>
+            </div>
+            <div class="cmp-list">
+              {''.join(blues_rows_html)}
+            </div>
           </div>
-          <div class="finding-body">
-            <div class="finding-title">Five year-end Da Vinci CRD / DTR / PAS launches</div>
-            <div class="finding-desc"><strong>Devoted Health, Florida Blue, Community Health Group (CA), CHRISTUS Health Plan, and BCBS South Carolina</strong> joined BCBSRI, UHC, Blue KC, Aetna, Blue Shield CA, and Blue Cross NC ({m['doc_count']}/{m['total_audited']} total).</div>
+
+          <div class="cmp-col-right">
+            <div class="cmp-col-head">
+              <div class="cmp-col-title">Largest Without Public Specs</div>
+              <span class="cmp-badge closed">NO SPECS</span>
+            </div>
+            <div class="cmp-list">
+              {''.join(giant_rows_html)}
+            </div>
           </div>
         </div>
 
-        <div class="finding-card amber">
-          <div class="finding-stat">
-            <div class="finding-num">PDF + API</div>
-            <div class="finding-tag">HIDDEN SIGNALS</div>
-          </div>
-          <div class="finding-body">
-            <div class="finding-title">Disclosures shipped in companion PDFs &amp; sub-portals, not homepages</div>
-            <div class="finding-desc">Main developer homepages often stayed untouched while payers published <strong>5-to-27-page PDF companion guides</strong> (BCBSM v0.1 Availity guide, Blue KC, CHRISTUS Edifecs, Triple-S) and embedded OpenAPI specs (Florida Blue).</div>
-          </div>
-        </div>
-
-        <div class="finding-card">
-          <div class="finding-stat">
-            <div class="finding-num">1 of {m['total_audited']}</div>
-            <div class="finding-tag">UNIFIED UM</div>
-          </div>
-          <div class="finding-body">
-            <div class="finding-title">Standout implementations from regional &amp; safety-net plans</div>
-            <div class="finding-desc">San Diego Medi-Cal plan <strong>Community Health Group (+56 pts to 68/100)</strong> stood up a live unauthenticated OnyxOS FHIR ePA server, while <strong>Devoted Health (73/100)</strong> became the first plan to unify all delegated specialty UM partners behind one FHIR gateway.</div>
-          </div>
+        <div class="cmp-foot">
+          <span>Among top-8 carriers by lives, only <strong>{e(m['mega_specs_note'])}</strong> publish FHIR specs — <strong>BCBSRI ({m['top_blue_score']})</strong> tops both.</span>
         </div>
       </div>
     </div>
 
-    <div class="takeaway">
-      <div class="takeaway-label">Changelog</div>
-      <div class="takeaway-text">Inspect every newly discovered portal URL, PDF companion guide, and score delta at <a href="https://payerlantern.org/changes/">payerlantern.org/changes</a></div>
+    <div class="takeaway emerald-bar">
+      <div class="takeaway-label">Transparency</div>
+      <div class="takeaway-text">Publishing open FHIR specs lets providers build now — see all {m['blues_total']} Blues at <a href="https://payerlantern.org/">payerlantern.org</a></div>
     </div>
 
     <div class="slide-footer">
-      <div>Primary-source HTTP/FHIR probes &amp; 1-hop subpage / sitemap / PDF audits</div>
+      <div>v2 Rubric: 45 ePA Specs · 25 Hub/EHR · 15 Plan-Net · 15 Portal</div>
       <div class="mono"><a href="https://payerlantern.org/">payerlantern.org</a></div>
     </div>
   </section>
 
-  <!-- SLIDE 3: MORE THAN HALF STILL SILENT -->
+  <!-- SLIDE 3: MORE THAN HALF STILL INACTIVE -->
   <section class="slide slide-light">
     <div class="top-bar">
       <div class="brand">
@@ -1686,32 +1608,32 @@ def build_html(m: dict) -> str:
       </div>
     </div>
 
-    <div class="eyebrow">The transparency gap · {_fmt_int(m['total_parent_orgs'])} regulated parent orgs &amp; {m['total_audited']} deep-audited plans</div>
-    <h1 class="headline">Even after the year-end surge, more than half of payers show no public ePA activity</h1>
-    <p class="subhead">{m['uni_silent_pct']}% of regulated parent organizations nationwide — and {m['own_site_silent_pct']}% of audited plans on their own sites — publish zero ePA specs or 2027 timeline</p>
+    <div class="eyebrow">The transparency gap · {_fmt_int(m['total_parent_orgs'])} regulated payers</div>
+    <h1 class="headline">More than half of payers<br />still show zero activity.</h1>
+    <p class="subhead">Across {_fmt_int(m['total_parent_orgs'])} regulated parent organizations, {m['uni_silent_pct']}% show no public ePA signal.</p>
 
     <div class="body-area">
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Nationwide registry</div>
+          <div class="kpi-label">Nationwide silence</div>
           <div class="kpi-value">{m['uni_silent_orgs']}<span class="denom">/{_fmt_int(m['total_parent_orgs'])}</span></div>
-          <div class="kpi-desc"><strong>{m['uni_silent_pct']}% of regulated parent orgs</strong> ({_fmt_int(m['total_plan_aliases'])} plan aliases) show zero public ePA docs or open PA-hub listings</div>
+          <div class="kpi-desc">{m['uni_silent_pct']}% of parent orgs show zero public activity</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Silent on own site</div>
           <div class="kpi-value">{m['own_site_silent']}<span class="denom">/{m['total_audited']}</span></div>
-          <div class="kpi-desc"><strong>{m['own_site_silent_pct']}% publish zero ePA docs</strong> on their own websites ({m['undisclosed_count']} show no public signal anywhere; {m['hub_count']} hub/EHR only)</div>
+          <div class="kpi-desc">{m['own_site_silent_pct']}% post no ePA docs on their own website</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">FHIR CPT rule lists</div>
           <div class="kpi-value">{m['cpt_count']}<span class="denom">/{m['total_audited']}</span></div>
-          <div class="kpi-desc"><strong>Zero plans</strong> publish machine-readable PA procedure lists; <strong>{m['delegated_um_count']}/{m['total_audited']}</strong> carve specialty PA out to Carelon, EviCore, or Evolent</div>
+          <div class="kpi-desc">Zero machine-readable PA procedure lists</div>
         </div>
       </div>
 
       <div class="card-light">
         <div class="card-head-row">
-          <div class="card-title-light">Where silence concentrates across {m['total_audited']} audited plans</div>
+          <div class="card-title-light">Silence by payer segment · {m['total_audited']} audited plans</div>
           <div class="seg-key-inline">
             <span class="seg-key-item"><span class="dot" style="background:#10B981;"></span>Specs</span>
             <span class="seg-key-item"><span class="dot" style="background:#F59E0B;"></span>Previews</span>
@@ -1723,18 +1645,18 @@ def build_html(m: dict) -> str:
           {''.join(segment_rows_html)}
         </div>
         <div class="seg-foot">
-          <strong>Why the gap?</strong> Medicaid MCOs and provider-sponsored plans account for <strong>{m['mco_idn_silent_share_pct']}% ({m['mco_idn_silent']} of {m['undisclosed_count']})</strong> of zero-signal audited plans — state-contracted MCOs phase in across staggered 2027 contract rating periods, while NDA- or login-gated vendor portals remain invisible to public probes.
+          Medicaid MCOs phase in on staggered 2027 state contract dates; <strong>{m['delegated_um_count']} of {m['total_audited']}</strong> plans also carve out specialty PA.
         </div>
       </div>
     </div>
 
     <div class="takeaway">
-      <div class="takeaway-label">Check Now</div>
-      <div class="takeaway-text">Is your health plan publishing specs, routing through Availity or OnyxOS, or still dark? Check at <a href="https://payerlantern.org/">payerlantern.org</a></div>
+      <div class="takeaway-label">Check Yours</div>
+      <div class="takeaway-text">Publishing open specs or still dark? Look up your payer at <a href="https://payerlantern.org/">payerlantern.org</a></div>
     </div>
 
     <div class="slide-footer">
-      <div>CMS-0057-F covers MA, Medicaid/CHIP, and FFM QHPs (commercial ERISA exempt)</div>
+      <div>CMS-0057-F covers MA, Medicaid/CHIP &amp; FFM QHPs</div>
       <div class="mono">Snapshot {e(m['snapshot_date'])} UTC</div>
     </div>
   </section>
@@ -1752,31 +1674,31 @@ def build_html(m: dict) -> str:
       </div>
     </div>
 
-    <div class="eyebrow">Weekly public telemetry · Every Monday in 2027</div>
-    <h1 class="headline">Jan 1 is the starting line. Open Lantern sweeps every Monday — come find your payer.</h1>
-    <p class="subhead">Automated Monday probes track live FHIR endpoints, developer portals, companion PDFs, and clearinghouse rosters across the US</p>
+    <div class="eyebrow">Weekly public telemetry · Every Monday</div>
+    <h1 class="headline">We sweep every Monday in 2027. Come find your payer.</h1>
+    <p class="subhead">Jan 1 is the starting line — track every newly published spec and endpoint.</p>
 
     <div class="body-area">
       <div class="card-dark">
         <div class="repro-row">
           <div class="repro-num">01</div>
           <div>
-            <div class="repro-title">Find your payer in seconds</div>
-            <div class="repro-desc">Search <strong>{_fmt_int(m['total_parent_orgs'])} regulated parent organizations</strong>, <strong>{_fmt_int(m['total_plan_aliases'])} plan aliases</strong>, and <strong>{m['total_audited']} deep-audited dossiers</strong> by state, Medicare/Medicaid/QHP program, clearinghouse hub, or delegated UM vendor.</div>
+            <div class="repro-title">Search {_fmt_int(m['total_parent_orgs'])} payers &amp; {_fmt_int(m['total_plan_aliases'])} plan names</div>
+            <div class="repro-desc">Filter by state, Medicare/Medicaid/QHP program, or clearinghouse hub.</div>
           </div>
         </div>
         <div class="repro-row">
           <div class="repro-num">02</div>
           <div>
-            <div class="repro-title">Follow every Monday sweep</div>
-            <div class="repro-desc">Every Monday morning, Open Lantern re-probes endpoints, crawls portals and provider bulletins, refreshes Availity &amp; OnyxOS/Safhir rosters, and publishes SHA-256 diffs + RSS alerts at <strong>payerlantern.org/changes</strong>.</div>
+            <div class="repro-title">Fresh sweeps every Monday</div>
+            <div class="repro-desc">Weekly endpoint probes, portal &amp; PDF crawls, and score diffs at <strong>payerlantern.org/changes</strong>.</div>
           </div>
         </div>
         <div class="repro-row">
           <div class="repro-num">03</div>
           <div>
-            <div class="repro-title">Payer or EHR vendor? Correct the Record</div>
-            <div class="repro-desc">We never crawl behind logins or NDAs. If your public FHIR ePA guide, endpoint, or hub listing just went live, submit the URL directly on any payer dossier — <strong>accountless and verified in the next sweep</strong>.</div>
+            <div class="repro-title">Published FHIR specs? Correct the Record</div>
+            <div class="repro-desc">Submit any live doc or endpoint URL — <strong>accountless and verified in the next sweep</strong>.</div>
           </div>
         </div>
       </div>
@@ -1785,7 +1707,7 @@ def build_html(m: dict) -> str:
         <div class="cta-left">
           <div class="cta-kicker">Open Data · CC BY 4.0 · Zero Login</div>
           <div class="cta-main">payerlantern.org</div>
-          <div class="cta-sub">Search your health plan, download CSV/Parquet/JSON, or subscribe to Monday diffs</div>
+          <div class="cta-sub">Look up your payer’s CMS-0057-F readiness score</div>
         </div>
         <div class="cta-btn">Find Your Payer <span>&#8599;</span></div>
       </a>
@@ -1793,7 +1715,7 @@ def build_html(m: dict) -> str:
 
     <div class="takeaway">
       <div class="takeaway-label">Every Monday</div>
-      <div class="takeaway-text">Bookmark <a href="https://payerlantern.org/">payerlantern.org</a> — new 2027 rollouts, companion guides, and score movers land every Monday</div>
+      <div class="takeaway-text">Bookmark <a href="https://payerlantern.org/">payerlantern.org</a> — new rollouts and transparency leaders land weekly</div>
     </div>
 
     <div class="slide-footer">
