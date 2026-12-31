@@ -1,17 +1,25 @@
-"""Incremental, SHA-256 diff-cached payer developer portal auditor.
+"""Incremental, SHA-256 diff-cached multi-surface payer portal, news & PDF crawler.
 
-Tier 1 (Default — $0 cost):
-  - Fetches developer portal URLs asynchronously (concurrency-bounded).
-  - Extracts visible text via BeautifulSoup and hashes normalized content (SHA-256).
-  - Compares against data/audits/portal_hash_cache.json so unchanged portals are skipped.
-  - Runs deterministic regex pre-screening for CMS-0057-F / Da Vinci CRD, DTR, PAS,
-    intermediary hubs (Availity, Optum, Cohere, Onyx, 1upHealth), and delegated UM
-    vendors (EviCore, Carelon, Evolent).
+Tier 1 (Default — $0 weekly CI cost):
+  - Crawls primary developer portals alongside mapped sister/parent domains, provider-news &
+    bulletin hubs, blogs, and 11 shared clearinghouse/UM/EHR surfaces (config/affiliated_surfaces.json),
+    with manual hop-by-hop SSRF redirect validation on every HTTP fetch.
+  - Discovers spec and provider-communication URLs from /sitemap.xml, <sitemapindex> trees,
+    robots.txt Sitemap directives, RSS 2.0, Atom, and HTML <link rel="alternate"> feeds.
+  - Follows 1-hop API catalog, companion-guide, and provider-news links (preserving query strings),
+    extracts inline OpenAPI/Swagger, Next.js/Drupal JSON state, and JSON-LD article blocks from
+    <script> tags, and segments DOM sections so Drug Formulary / Part D Rx cards are excluded.
+  - Renders thin client-side developer-portal SPAs in sandboxed headless Chromium (Playwright),
+    capturing hydrated DOM text and API catalog XHR JSON while blocking non-public subrequests.
+  - Streams positive-gated companion-guide, changelog, and provider-bulletin PDFs (12 MB / 25-page
+    cap, conditional ETag/Last-Modified + SHA-256 cached via pypdf), extracting body text,
+    embedded URI annotations, concrete FHIR base URLs, release dates, and Da Vinci CRD/DTR/PAS markers.
+  - Populates persistent data/disclosures_review_queue.json (with URL- and marker-scoped
+    review_dismissed tracking against config/epa_disclosures.json) so discoveries never auto-inflate scores.
 
 Tier 2 (Optional `--use-gemini`):
   - Only invokes `gemini-2.5-flash` via `$GEMINI_API_KEY` on pages whose content hash
-    changed AND matched deterministic ePA keywords.
-  - Returns strict structured JSON with verbatim supporting quotes (never invents URLs).
+    changed AND matched deterministic ePA keywords, returning verbatim supporting quotes.
 """
 
 from __future__ import annotations

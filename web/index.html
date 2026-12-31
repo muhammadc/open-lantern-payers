@@ -201,7 +201,7 @@
                     id="find-payer-input"
                     class="finder-input"
                     autocomplete="off"
-                    placeholder="Search 430 orgs or plan names…"
+                    placeholder="Search 387 orgs or plan names…"
                     aria-autocomplete="list"
                     aria-controls="find-payer-dropdown"
                     aria-expanded="false"
@@ -369,14 +369,14 @@
       </section>
     </div>
 
-    <!-- VIEW 2: ALL PAYERS (DEEP AUDITED 116 + FULL CMS-0057-F UNIVERSE 430) -->
+    <!-- VIEW 2: ALL PAYERS (DEEP AUDITED 116 + FULL CMS-0057-F UNIVERSE 387) -->
     <div class="view-panel" id="view-payers" role="tabpanel" aria-labelledby="tab-payers" hidden>
       <section class="page-section">
         <div class="container">
           <div class="section-header-row">
             <div class="section-header">
               <p class="section-eyebrow">Full Payer Ledger</p>
-              <h1 class="view-h1" id="epa-view-heading">US Health Plans: 116 Deep-Audited Payers &amp; 430 Regulated Organizations</h1>
+              <h1 class="view-h1" id="epa-view-heading">US Health Plans: 116 Deep-Audited Payers &amp; 387 Regulated Organizations</h1>
               <p class="section-lead" id="epa-methodology-note"></p>
             </div>
             <div class="segmented-control" id="payers-scope-tabs" role="tablist" aria-label="Payer ledger scope">
@@ -384,7 +384,7 @@
                 Deep Audited (116)
               </button>
               <button type="button" class="seg-btn" role="tab" aria-selected="false" data-payers-scope="universe" id="btn-scope-universe">
-                Full CMS-0057-F Universe (430)
+                Full CMS-0057-F Universe (387)
               </button>
             </div>
           </div>
@@ -450,15 +450,15 @@
             </div>
           </div>
 
-          <!-- SCOPE B: FULL CMS-0057-F REGULATED US PAYER UNIVERSE (430 PARENT ORGS & 1,700+ PLAN NAMES) -->
+          <!-- SCOPE B: FULL CMS-0057-F REGULATED US PAYER UNIVERSE (387 PARENT ORGS & 1,500+ PLAN NAMES) -->
           <div id="payers-universe-panel" hidden>
             <div class="universe-summary-bar" id="universe-summary-bar"></div>
             <div class="toolbar">
               <div class="segmented-control" id="universe-tier-filters" role="group" aria-label="Filter universe by coverage tier">
-                <button type="button" class="seg-btn active" data-uni-tier="ALL">All 430</button>
+                <button type="button" class="seg-btn active" data-uni-tier="ALL">All 387</button>
                 <button type="button" class="seg-btn" data-uni-tier="deep_audited">Deep Audited (116)</button>
                 <button type="button" class="seg-btn" data-uni-tier="availity_pa">Availity PA Hub (21)</button>
-                <button type="button" class="seg-btn" data-uni-tier="onyx_pa">OnyxOS ePA Hub (26)</button>
+                <button type="button" class="seg-btn" data-uni-tier="onyx_pa">OnyxOS ePA Hub (31)</button>
                 <button type="button" class="seg-btn" data-uni-tier="early_adopter">CMS Early Adopters</button>
                 <button type="button" class="seg-btn" data-uni-tier="registry_tracked">Registry Tracked</button>
               </div>
@@ -490,12 +490,12 @@
                   <option value="name_asc">Name, A to Z</option>
                   <option value="name_desc">Name, Z to A</option>
                 </select>
-                <input type="search" id="universe-search" class="input-search" placeholder="Search 430 orgs &amp; 1,700+ plan names (e.g. WellCare, Peoples Health)…" aria-label="Search CMS-0057-F payer universe and plan names" />
+                <input type="search" id="universe-search" class="input-search" placeholder="Search 387 orgs &amp; 1,500+ plan names (e.g. WellCare, Peoples Health)…" aria-label="Search CMS-0057-F payer universe and plan names" />
               </div>
             </div>
 
             <div class="table-meta-bar">
-              <span class="result-count" id="universe-result-count">Showing 1–50 of 430 organizations</span>
+              <span class="result-count" id="universe-result-count">Showing 1–50 of 387 organizations</span>
               <span class="muted-caption">Click any row to open its full 100-point Report Card &amp; download JSON/CSV</span>
             </div>
 
@@ -1032,6 +1032,6 @@ print(call_mcp(&quot;get_payer_dossier&quot;, {&quot;payer_id&quot;: &quot;aetna
   <!-- FLOATING INTERACTIVE CHART TOOLTIP -->
   <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
 
-  <script src="app.js?v=55" defer></script>
+  <script src="app.js?v=56" defer></script>
 </body>
 </html>

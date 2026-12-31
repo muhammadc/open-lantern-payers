@@ -191,6 +191,13 @@ Endpoint &amp; SMART Reachability:
 Hub &amp; UM Attribution: no changes.</content>
   </entry>
   <entry>
+    <id>tag:payerlantern.org,2026:changelog/provider-news-feeds-pdf-discovery-crawler</id>
+    <title>Methodology: Provider-news, RSS/Atom, sitemap &amp; bulletin PDF discovery crawler</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#log-provider-news-feeds-pdf-discovery-crawler" />
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Expanded audit_payer_portals.py beyond primary developer portals to crawl XML sitemaps, robots.txt Sitemap directives, RSS 2.0 / Atom feeds, provider-news &amp; blog hubs, inline OpenAPI / JSON-LD script blocks, sandboxed Playwright thin-SPAs, and companion-guide / provider-newsletter PDFs (extracting both body text and embedded link annotations) across affiliated and shared vendor surfaces. All discoveries route into data/disclosures_review_queue.json for human verification rather than auto-modifying scores.</summary>
+  </entry>
+  <entry>
     <id>tag:payerlantern.org,2026:changelog/scoped-review-dismissals-changes-feed</id>
     <title>Methodology: Changes log, Atom feed &amp; scoped false-positive dismissals</title>
     <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#log-scoped-review-dismissals-changes-feed" />

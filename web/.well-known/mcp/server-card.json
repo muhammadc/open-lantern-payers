@@ -3,7 +3,7 @@
     "name": "open-lantern-payers-mcp",
     "version": "1.0.0",
     "title": "Open Lantern for Payers MCP Server",
-    "description": "Read-only CMS-0057-F electronic prior authorization (ePA) readiness telemetry across 116 major US health plans and 430 regulated parent organizations (CC BY 4.0)."
+    "description": "Read-only CMS-0057-F electronic prior authorization (ePA) readiness telemetry across 116 major US health plans and 387 regulated parent organizations (CC BY 4.0)."
   },
   "transport": {
     "type": "streamable-http",
@@ -22,7 +22,7 @@
   "tools": [
     {
       "name": "search_payers",
-      "description": "Search CMS-0057-F ePA readiness records across 116 deep-audited US health plans and optionally all 430 regulated parent organizations.",
+      "description": "Search CMS-0057-F ePA readiness records across 116 deep-audited US health plans and optionally all 387 regulated parent organizations.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -32,7 +32,7 @@
           "program": { "type": "string", "description": "Filter by regulated program (e.g. Medicare Advantage, Medicaid MCO, Medicaid FFS, FFM QHP)" },
           "um_vendor": { "type": "string", "description": "Filter deep payers by delegated UM vendor keyword (e.g. evicore, carelon, evolent)" },
           "min_score": { "type": "number", "description": "Minimum Open Lantern readiness score (0-100)" },
-          "include_universe": { "type": "boolean", "description": "When true, search all 430 regulated universe organizations instead of only the 116 deep-audited payers" },
+          "include_universe": { "type": "boolean", "description": "When true, search all 387 regulated universe organizations instead of only the 116 deep-audited payers" },
           "limit": { "type": "number", "description": "Maximum number of results to return (1-100, default 20)" }
         }
       }

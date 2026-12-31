@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-21",
-  "blindSpotsHeadline": "Why do only 3 of 116 public payer portals show FHIR ePA specs weeks before Jan 1?",
+  "updated_at": "2026-12-31",
+  "blindSpotsHeadline": "Why do only 11 of 116 public payer portals show FHIR ePA specs on the eve of Jan 1?",
   "blindSpotsLead": "Public portal probes capture real industry lag—only 10% of payers report full readiness (WEDI, Oct 2026)—alongside four structural blind spots:",
   "blindSpots": [
     {
       "id": "intermediary-hubs",
       "kicker": "Visibility Gap 01",
       "title": "Outsourced to clearinghouse & UM hubs",
-      "summary": "Only Availity (21 PA plans) and OnyxOS/Safhir (28 active ePA orgs) publish open FHIR rosters; nine other hubs gate endpoints or list legacy X12 278."
+      "summary": "Only Availity (21 PA plans) and OnyxOS/Safhir (32 active ePA orgs) publish open FHIR rosters; nine other hubs gate endpoints or list legacy X12 278."
     },
     {
       "id": "private-ehr-rollouts",
@@ -34,14 +34,14 @@
       "shortLabel": "Epic CRD Live · Early Adopter",
       "partner": "Epic / Optum Real / CMS Early Adopter",
       "articleId": "epic-ugm-crd-aug-2026",
-      "note": "Confirmed live on Epic real-time FHIR CRD checks (Aug 17, 2026 across 4 health systems; CRD discovery only, not end-to-end DTR/PAS) and CMS Health Tech Ecosystem ePA Early Adopter; public Optum Real PA API docs remain marked 'coming soon'."
+      "note": "Confirmed live on Epic real-time FHIR CRD checks (Aug 17, 2026 across 4 health systems) and CMS Health Tech Ecosystem ePA Early Adopter; Optum Real Medical publishes auth-gated CRD, DTR, and PAS ($submit / $inquire) technical guides without PAS Subscription push."
     },
     "aetna": {
       "channel": "live_ehr_crd",
       "shortLabel": "Epic CRD Live · Early Adopter",
       "partner": "Epic / CMS Early Adopter",
       "articleId": "epic-ugm-crd-aug-2026",
-      "note": "Confirmed live on Epic real-time FHIR CRD checks (Aug 17, 2026; CRD discovery only) and CMS ePA Early Adopter; public developer portal still lists Prior Authorization API as 'Coming Soon' behind gated 2–4 business day onboarding."
+      "note": "Confirmed live on Epic real-time FHIR CRD checks (Aug 17, 2026) and CMS ePA Early Adopter; Aetna Developer Portal release notes (Previous_Releases.pdf) document production CRD and PAS Claim/$submit & $inquire behind login-gated Swagger onboarding, excluding Medicaid and Meritain."
     },
     "network-health": {
       "channel": "live_ehr_crd",
@@ -62,7 +62,7 @@
       "shortLabel": "Availity PA Hub · Early Adopter",
       "partner": "Availity / CMS Early Adopter",
       "articleId": "availity-0057-list-nov-2026",
-      "note": "CMS ePA Early Adopter and listed on Availity's live CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth & Provider Access APIs with rolling H1 2027 go-lives; no standalone FHIR ePA spec on Horizon's own portal."
+      "note": "CMS ePA Early Adopter and listed on Availity's live CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth & Provider Access APIs; Horizon's Interoperability Support hub announces Jan 1, 2027 PA API routing via EHRs and Availity without standalone FHIR specs on Horizon's developer portal."
     },
     "hcsc": {
       "channel": "intermediary_hub",
@@ -80,10 +80,10 @@
     },
     "bcbs-mi": {
       "channel": "intermediary_hub",
-      "shortLabel": "Availity All-3 Hub · H1 '27",
-      "partner": "Availity",
+      "shortLabel": "Availity All-3 Hub · Companion PDF",
+      "partner": "Availity / OnyxOS",
       "articleId": "availity-0057-list-nov-2026",
-      "note": "Listed on Availity's live CMS-0057-F Payer List (Nov 1, 2026) for Prior Auth, Provider Access & Payer-to-Payer APIs with rolling H1 2027 go-lives; no standalone public FHIR ePA spec on BCBS MI's own portal."
+      "note": "Publishes a Dec 11, 2026 5-page ePA Supplemental Companion Guide (v0.1, Da Vinci CRD/DTR 2.1.0 & PAS 2.2.1 via Availity Payer ID 00710) and is listed on Availity's CMS-0057-F Payer List for all 3 APIs (with Provider Access & P2P also on OnyxOS/Safhir)."
     },
     "bcbs-mn": {
       "channel": "intermediary_hub",
@@ -115,24 +115,24 @@
     },
     "elevance-anthem": {
       "channel": "cms_early_adopter",
-      "shortLabel": "CMS Early Adopter · HealthOS SPA",
-      "partner": "CMS Early Adopter / Carelon",
+      "shortLabel": "CMS Early Adopter · Availity STU 2.1",
+      "partner": "CMS Early Adopter / Availity / Carelon",
       "articleId": "cms-early-adopters-2026",
-      "note": "CMS Health Tech Ecosystem ePA Early Adopter; HealthOS FHIR documentation renders as a client-side React app without publicly indexable PAS specs, while 2026 Anthem billing guides continue routing specialty PA via Availity ICR and Carelon."
+      "note": "CMS Health Tech Ecosystem ePA Early Adopter; updated anthem.com/developers (Dec 31, 2026) discloses Da Vinci CRD, DTR, and PAS STU 2.1 across Commercial, Medicare, Medicaid, and CHIP routing to developer.availity.com, while Carelon delegation mapping remains undisclosed."
     },
     "highmark": {
       "channel": "cms_early_adopter",
-      "shortLabel": "CMS Early Adopter · Gated",
+      "shortLabel": "CMS Early Adopter · Bulletin Preview",
       "partner": "CMS Early Adopter",
       "articleId": "cms-early-adopters-2026",
-      "note": "CMS Health Tech Ecosystem ePA Early Adopter pledging end-to-end FHIR prior authorization; no standalone public CRD/DTR/PAS endpoint specs published."
+      "note": "CMS Health Tech Ecosystem ePA Early Adopter; Oct 16, 2026 provider bulletin announces Da Vinci CRD, DTR, and PAS APIs beginning Jan 1, 2027 while its developer portal remains registration-gated."
     },
     "blue-shield-ca": {
       "channel": "cms_early_adopter",
-      "shortLabel": "CMS Early Adopter · Gated",
-      "partner": "CMS Early Adopter",
+      "shortLabel": "CMS Early Adopter · Sandbox Specs",
+      "partner": "CMS Early Adopter / Stellarus",
       "articleId": "cms-early-adopters-2026",
-      "note": "CMS Health Tech Ecosystem ePA Early Adopter (California Physicians' Service); no standalone public CRD/DTR/PAS endpoint specs published."
+      "note": "CMS Health Tech Ecosystem ePA Early Adopter; Dec 22, 2026 Provider Connection News linked a public FHIR sandbox publishing Da Vinci CRD, DTR, and PAS 2.1.0 OAS3 specs (incl. R4 Backport Subscriptions) behind IP-allowlisted OAuth2 onboarding."
     },
     "capital-bc": {
       "channel": "payer_bulletin",

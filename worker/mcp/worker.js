@@ -20,7 +20,7 @@ const TOOLS = [
   {
     name: "search_payers",
     description:
-      "Search CMS-0057-F ePA readiness records across 116 deep-audited US health plans and optionally all 430 regulated parent organizations.",
+      "Search CMS-0057-F ePA readiness records across 116 deep-audited US health plans and optionally all 387 regulated parent organizations.",
     inputSchema: {
       type: "object",
       properties: {
@@ -41,7 +41,7 @@ const TOOLS = [
         min_score: { type: "number", description: "Minimum Open Lantern readiness score (0-100)" },
         include_universe: {
           type: "boolean",
-          description: "When true, search all 430 regulated universe organizations instead of only the 116 deep-audited payers",
+          description: "When true, search all 387 regulated universe organizations instead of only the 116 deep-audited payers",
         },
         limit: { type: "number", description: "Maximum number of results to return (1-100, default 20)" },
       },

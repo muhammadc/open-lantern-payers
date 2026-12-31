@@ -33,6 +33,10 @@ data/tmp/
 web/payer/
 _site/
 
+# Local-only editorial/social assets (kept out of public GitHub & static site deploys)
+pipeline/build_linkedin_carousel.py
+web/media/
+
 # OS / Editor / Local secrets
 .DS_Store
 *.swp

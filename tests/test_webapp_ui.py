@@ -119,7 +119,10 @@ def run_ui_verification() -> None:
             assert cd_count == 3, f"Expected 3 compliance ribbon cells, got {cd_count}"
             assert page.locator("#compliance-countdown-strip a[href*='federalregister.gov']").count() >= 2
             clocks_text = page.locator("#compliance-countdown-strip .ribbon-clock").all_inner_texts()
-            assert all("days until" in t and "h " not in t and "m " not in t for t in clocks_text), f"Expected 'days until' clocks: {clocks_text}"
+            assert all(
+                (("day until" in t or "days until" in t or "In effect (" in t) and "h " not in t and "m " not in t)
+                for t in clocks_text
+            ), f"Expected clean day-granularity compliance clocks: {clocks_text}"
             ribbon_full = page.locator("#compliance-countdown-strip").inner_text()
             assert "Payer Medical ePA APIs Go Live" in ribbon_full and "Mandatory Provider ePA Reporting" in ribbon_full
             same_size = page.evaluate(
@@ -278,7 +281,16 @@ def run_ui_verification() -> None:
             assert "/payer/horizon-bcbsnj/" in page.url
             assert page.locator(".dossier-verdict-card").is_visible(), "Expected verdict card in editorial dossier"
             assert page.locator(".dossier-wf-box").count() == 4, "Expected 4 Da Vinci workflow boxes"
-            assert page.locator(".dossier-source-pill").inner_text().strip() == "No Public Portal Specs"
+            horizon_rec = next(p for p in ds_json["payers"] if p["payer_id"] == "horizon-bcbsnj")
+            horizon_tier = (horizon_rec.get("epa_depth") or {}).get("disclosure_tier")
+            expected_horizon_pill = (
+                "Public Developer Portal"
+                if horizon_tier == "fhir_documented"
+                else "Portal Preview"
+                if horizon_tier == "preview_documented"
+                else "No Public Portal Specs"
+            )
+            assert page.locator(".dossier-source-pill").inner_text().strip() == expected_horizon_pill
             assert page.locator(".dossier-two-col .dossier-detail-card").count() == 2
             dossier_txt = page.locator("#dossier-shell").inner_text()
             assert "Availity PA" in dossier_txt and "879,632" in dossier_txt and "/ 100" in dossier_txt
@@ -343,7 +355,11 @@ def run_ui_verification() -> None:
             page.click("#dossier-score-toggle")
             page.wait_for_selector("#dossier-score-breakdown:not([hidden])")
             bd_text = page.locator("#dossier-score-breakdown").inner_text()
-            assert "15/25 pts" in bd_text and "8/15 pts" in bd_text and "23/100" in bd_text, f"Unexpected Horizon breakdown: {bd_text}"
+            assert (
+                f"{horizon_rec['score_hub_ehr']}/25 pts" in bd_text
+                and f"{horizon_rec['score_dev_portal']}/15 pts" in bd_text
+                and f"{horizon_rec['open_lantern_score']}/100" in bd_text
+            ), f"Unexpected Horizon breakdown: {bd_text}"
             page.click("#dossier-score-breakdown [data-explain-score]")
             page.wait_for_selector("#modal-backdrop:not([hidden])")
             page.keyboard.press("Escape")
@@ -402,8 +418,22 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(150)
             assert page.locator("#epa-matrix-tbody tr.clickable").count() == 116
             assert page.locator("#epa-matrix-tbody .score-num").count() == 116, "Expected 0-100 Score column on All Payers"
+            announced_map = rf_json.get("announcedPriorAuthSignals", {})
+            expected_hub_announced = sum(
+                1
+                for payer in ds_json.get("payers", [])
+                if (payer.get("epa_depth") or {}).get("disclosure_tier") not in ("fhir_documented", "preview_documented")
+                and (
+                    (payer["payer_id"] in announced_map and announced_map[payer["payer_id"]].get("channel") != "payer_bulletin")
+                    or any(h.get("hub_id") in ("availity", "onyx-safhir") and h.get("prior_auth") for h in (payer.get("intermediary_hubs") or []))
+                    or payer.get("live_ehr_signal")
+                    or payer.get("cms_early_adopter")
+                )
+            )
             page.click("#chip-epa-hub")
-            assert page.locator("#epa-matrix-tbody tr.clickable").count() >= 25, "Expected >=25 Hub / EHR / Early Adopter payers"
+            assert page.locator("#epa-matrix-tbody tr.clickable").count() == expected_hub_announced >= 15, (
+                f"Expected {expected_hub_announced} Hub / EHR / Early Adopter payers"
+            )
             page.click("#chip-epa-all")
             # Verify Watchlist bar & chip on All Payers view (1 item already pinned from WA state table)
             assert page.locator("#payers-watchlist-bar").is_visible(), "Expected Watchlist bar visible on All Payers"
@@ -476,7 +506,12 @@ def run_ui_verification() -> None:
             page.wait_for_timeout(150)
             assert page.locator("#research-kpi-strip .research-kpi-card").count() == 4, "Expected 4 Research KPI cards"
             rkpi_txt = page.locator("#research-kpi-strip").inner_text()
-            assert any(s in rkpi_txt for s in ("6 of 116", "5 of 116", "4 of 116")) and "2 of 116" in rkpi_txt and "2 of 11" in rkpi_txt and "10%" in rkpi_txt, f"Unexpected Research KPI strip: {rkpi_txt}"
+            assert (
+                f"{expected_fhir_docs} of 116" in rkpi_txt
+                and "2 of 116" in rkpi_txt
+                and "2 of 11" in rkpi_txt
+                and "10%" in rkpi_txt
+            ), f"Unexpected Research KPI strip: {rkpi_txt}"
             assert page.locator("#view-research details.disclosure-panel").count() == 4, "Expected 4 focused ePA Research drawers"
             assert page.locator("#research-news-drawer").evaluate("el => el.open") is True, "Expected #research-news-drawer open on load"
             assert page.locator("#research-hubs-um-drawer").evaluate("el => el.open") is False, "Expected #research-hubs-um-drawer collapsed on load"
@@ -618,10 +653,19 @@ def run_ui_verification() -> None:
             page.click("#btn-theme-toggle")
             page.wait_for_timeout(120)
 
-            # 2) Elevance Health: compact UM pill (Carelon MBM +1) + full vendors in subtext, No Public Portal Specs
+            # 2) Elevance Health: compact UM pill (Carelon MBM +1) + full vendors in subtext + tier-matched source pill
+            elevance_rec = next(p for p in ds_json["payers"] if p["payer_id"] == "elevance-anthem")
+            elevance_tier = (elevance_rec.get("epa_depth") or {}).get("disclosure_tier")
+            expected_elevance_pill = (
+                "Public Developer Portal"
+                if elevance_tier == "fhir_documented"
+                else "Portal Preview"
+                if elevance_tier == "preview_documented"
+                else "No Public Portal Specs"
+            )
             page.goto(f"{base_url}/?payer=elevance-anthem", wait_until="networkidle")
             page.wait_for_selector("#view-dossier:not([hidden])")
-            assert page.locator(".dossier-source-pill").inner_text().strip() == "No Public Portal Specs"
+            assert page.locator(".dossier-source-pill").inner_text().strip() == expected_elevance_pill
             um_pill_txt = page.locator(".dossier-pill-compact").inner_text().strip()
             assert um_pill_txt == "Carelon MBM +1", f"Expected compact UM pill 'Carelon MBM +1', got {um_pill_txt!r}"
             assert "Carelon MBM, Carelon Post-Acute — specialty PA" in page.locator("#dossier-shell").inner_text()
@@ -726,7 +770,7 @@ def run_ui_verification() -> None:
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
     assert not failed_requests, f"Failed requests: {failed_requests}"
-    print("[ui-verify] PASS — Intermediary Hubs tab, Full 476-org CMS-0057-F Universe, Horizon live hub card, NJ default map, Desktop 1440x900 & Mobile 390x844 verified with zero errors and zero overflow.")
+    print(f"[ui-verify] PASS — Intermediary Hubs tab, Full {expected_uni_total}-org CMS-0057-F Universe, Horizon live hub card, NJ default map, Desktop 1440x900 & Mobile 390x844 verified with zero errors and zero overflow.")
 
 
 if __name__ == "__main__":

@@ -448,7 +448,7 @@
       return `<span class="ribbon-days">${fmtInt(days)} ${days === 1 ? "day" : "days"} until</span>`;
     }
     const elapsedDays = Math.floor(Math.abs(diffMs) / (1000 * 60 * 60 * 24));
-    return `<span class="ribbon-days">In effect (${fmtInt(elapsedDays)} days) ·</span>`;
+    return `<span class="ribbon-days">In effect (${fmtInt(elapsedDays)} ${elapsedDays === 1 ? "day" : "days"}) ·</span>`;
   }
 
   let countdownTimerId = null;
@@ -1684,7 +1684,7 @@
 
   function openScoreExplainerModal() {
     const deepCount = (state.data && state.data.payers ? state.data.payers.length : 116);
-    const uniCount = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
+    const uniCount = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 387);
     const html = `
       <div class="about-stack">
         <div class="about-card">
@@ -2144,7 +2144,7 @@
 
   function computeReturnLabel(view, payersScope) {
     const deepCount = (state.data && state.data.payers ? state.data.payers.length : 116);
-    const uniCount = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
+    const uniCount = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 387);
     if (view === "readiness") return "← Back to ePA Readiness";
     if (view === "research") return "← Back to Research & Data";
     if (payersScope === "universe") return `← Back to All ${fmtInt(uniCount)} Organizations`;
@@ -2868,7 +2868,7 @@
     }
   }
 
-  /* Centered Editorial Payer Dossier (Registry-Only Organization from 430-Org Directory) */
+  /* Centered Editorial Payer Dossier (Registry-Only Organization from 387-Org Directory) */
   function openUniverseReportCardDrawer(org, opts = {}) {
     if (!org) return;
     if (org.pid) {
@@ -2903,7 +2903,7 @@
     const aliasesHtml = renderHeaderAliasesHtml(org.aliases || [], org.name);
 
     const deadlineShort = formatDeadlineShort(org.cal);
-    const uniTotal = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
+    const uniTotal = (state.data && state.data.payer_universe ? state.data.payer_universe.length : 387);
     const snapshotDate = formatAuditDate(state.data && state.data.generated_at_utc);
 
     // Enrollment breakdown
@@ -4775,21 +4775,21 @@
       "info@payerlantern.org";
     const uniSum = (state.data && state.data.universe_summary && state.data.universe_summary.summary) || {};
     const deepCount = (state.data && state.data.payers ? state.data.payers.length : 116);
-    const uniTotal = uniSum.total_parent_orgs || (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
-    const aliasRounded = Math.floor((uniSum.total_plan_aliases || 1700) / 100) * 100;
+    const uniTotal = uniSum.total_parent_orgs || (state.data && state.data.payer_universe ? state.data.payer_universe.length : 387);
+    const aliasRounded = Math.floor((uniSum.total_plan_aliases || 1500) / 100) * 100;
     const smaListed = (uniSum.live_probes && uniSum.live_probes.sma_agencies_listed) || uniSum.sma_endpoints_linked || 37;
     const rebuildPrompt = `Build "Open Lantern for Payers" — an open-source, zero-PHI tracker for US health plan CMS-0057-F electronic prior authorization (CRD, DTR, PAS) readiness and live FHIR Plan-Net telemetry, inspired by ONC Lantern.
 
-1. Data & Live Probing Pipeline (Python):
-   - Audit ${deepCount} major US health plans (${uniSum.deep_audited_enrollment_share_pct || 92.3}% of regulated MA + Medicaid MCO lives) across public developer portals, live FHIR R4 Plan-Net /metadata & search endpoints, unscored SMART-on-FHIR telemetry, and delegated UM carve-outs (Carelon, EviCore, Evolent, Cohere).
+1. Data & Multi-Surface Crawler Pipeline (Python):
+   - Audit ${deepCount} major US health plans (${uniSum.deep_audited_enrollment_share_pct || 92.4}% of regulated MA + Medicaid MCO lives) across public developer portals, affiliated provider-news/bulletin websites & blogs, XML sitemaps & RSS/Atom feeds, headless Chromium thin-SPA catalogs, companion-guide/newsletter PDFs (pypdf, SHA-256 cached into a human-curated review queue), live FHIR R4 Plan-Net /metadata & search endpoints, unscored SMART-on-FHIR telemetry, and delegated UM carve-outs (Carelon, EviCore, Evolent, Cohere).
    - Scrape Availity's live CMS-0057-F Payer List and OnyxOS / Safhir's Data Providers roster, and track 9 additional clearinghouses & multi-payer hubs (BCBSA Hub, Optum Real, Cohere, Waystar, Experian Health, CoverMyMeds Medical, TriZetto/SSI/Inovalon, Rhyme/1upHealth/Opala/MCG, and Bilateral EHR Networks) without inflating FHIR scores with legacy EDI 278 lists.
-   - Build a ${uniTotal}-parent-org CMS-0057-F registry with ${aliasRounded.toLocaleString("en-US")}+ plan aliases, 56 Medicaid FFS agencies, ${smaListed} CMS SMA listed agencies, and PY2027 medical QHP MR URLs (excluding SADPs via Plan Attributes PUF), scored via a deterministic 100-point rubric and archived with SHA-256 .meta.json sidecars + CSV/Parquet/JSON exports.
+   - Build a ${uniTotal}-parent-org CMS-0057-F registry (excluding Cost/PACE & SADPs) with ${aliasRounded.toLocaleString("en-US")}+ plan aliases, 56 Medicaid FFS agencies, ${smaListed} CMS SMA listed agencies, and PY2027 medical QHP MR URLs, scored via a deterministic 100-point v2 rubric (45/25/15/15) and archived with SHA-256 .meta.json sidecars, /changes/ + feed.xml, llms.txt, MCP server, and CSV/Parquet/JSON exports.
 
-2. Static Web Explorer (HTML/CSS/JS + GitHub Pages):
+2. Static Web Explorer (HTML/CSS/JS + Cloudflare & GitHub Pages):
    - Use Newsreader + Plus Jakarta Sans + JetBrains Mono, #FAFAFA light default + #0B0F19 dark toggle, and a nautical lantern mark.
    - View 1 (ePA Readiness): Hero + live telemetry beacon SVG, 4 clickable KPI cards, 3-milestone regulatory timeline, interactive Albers USA geographic choropleth Market Lookup map (NJ default, zero hover bounce), 3-mode Telemetry Snapshot (ePA | Intermediary Hubs | Plan-Net), Top Payers table, and Signal Feed.
-   - View 2 (All Payers): Searchable/sortable ${deepCount}-payer ledger with Watchlist filter chip, inline Watchlist bar + CSV export, plus Full ${uniTotal}-org Universe toggle with 100-point Report Card slide-over drawer.
-   - View 3 (Research & Data): News & Surveys, Intermediary Hubs & Delegated UM Landscape, 100-point Rubric & SHA-256 Provenance, and CC BY 4.0 Open Exports.`;
+   - View 2 (All Payers): Searchable/sortable ${deepCount}-payer ledger with Watchlist filter chip, inline Watchlist bar + CSV export, plus Full ${uniTotal}-org Universe toggle and prerendered /payer/<slug>/ dossiers.
+   - View 3 (Research & Data): News & Surveys, Intermediary Hubs & Delegated UM Landscape, 100-point Rubric & SHA-256 Provenance, and CC BY 4.0 Open Exports + Remote MCP Server.`;
 
     openModal(
       "Open Lantern for Payers",
@@ -5128,8 +5128,8 @@
       const totalPayers = (state.data.payers || []).length;
       const uniSum = (state.data.universe_summary && state.data.universe_summary.summary) || {};
       const lp = uniSum.live_probes || {};
-      const uniTotal = uniSum.total_parent_orgs || (state.data.payer_universe || []).length || 430;
-      const aliasTotal = uniSum.total_plan_aliases || 1700;
+      const uniTotal = uniSum.total_parent_orgs || (state.data.payer_universe || []).length || 387;
+      const aliasTotal = uniSum.total_plan_aliases || 1500;
       const aliasRounded = Math.floor(aliasTotal / 100) * 100;
       const aliasDisplay = `${(aliasRounded >= 1000 ? aliasRounded : aliasTotal).toLocaleString("en-US")}+`;
       const smaListed = lp.sma_agencies_listed || uniSum.sma_endpoints_linked || 37;
@@ -5146,16 +5146,16 @@
       pipeEl.innerHTML = `
         <h4>How Data Is Collected, Classified &amp; Recorded</h4>
         <p class="muted-caption" style="margin:0">
-          Open Lantern for Payers collects primary-source public data via automated, open-source Python scripts running every Monday at 06:00 UTC on GitHub Actions. No private login credentials, NDA-gated specs, or PHI are ever used.
+          Open Lantern for Payers collects primary-source public data via automated, open-source Python scripts running every Monday morning on GitHub Actions (after overnight payer/MMIS maintenance windows close). No private login credentials, NDA-gated specs, or PHI are ever used.
         </p>
 
         <div class="methodology-sources-grid">
           <div class="methodology-source-box">
             <h5>1. Primary Data Sources Collected</h5>
             <ul class="clean-list">
-              <li><strong>Federal Registries:</strong> Assembles CMS MA/MCO enrollment, ${ffsCount} Medicaid FFS agencies, CMS's SMA Endpoint Directory (${smaListed} listed: ${smaValidCap} valid CapabilityStatements, ${smaHttp200} HTTP 200, ${smaDnsFail} DNS failures), and PY2027 QHP medical URLs into ${uniTotal} parent orgs (${aliasDisplay} aliases).</li>
+              <li><strong>Federal Registries:</strong> Assembles CMS MA/MCO enrollment (excluding Cost/PACE), ${ffsCount} Medicaid FFS agencies, CMS's SMA Endpoint Directory (${smaListed} listed: ${smaValidCap} valid CapabilityStatements, ${smaHttp200} HTTP 200, ${smaDnsFail} DNS failures), and PY2027 QHP medical URLs into ${uniTotal} parent orgs (${aliasDisplay} aliases).</li>
               <li><strong>Live FHIR Probes:</strong> Weekly unauthenticated HTTP probes (<code>OpenLanternForPayers/0.1</code>) test ${totalPayers} Plan-Net <code>/metadata</code> and search endpoints plus ${totalHttpProbed} universe checks (${deepSmartProbed} unscored SMART checks, ${smaListed} SMA endpoints, and ${qhpValid}/${qhpProbed} valid QHP JSONs).</li>
-              <li><strong>Portals &amp; Open Hubs:</strong> Weekly text audits cover all ${totalPayers} developer portals, open Availity (<code>api.availity.com</code>) and OnyxOS/Safhir (<code>developer.safhir.io</code>) FHIR rosters, CMS Early Adopters, and confirmed <a href="https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/" target="_blank" rel="noopener">Epic CRD launches &nearr;</a>.</li>
+              <li><strong>Portals, Provider News, Feeds &amp; PDFs:</strong> Multi-surface crawler scans all ${totalPayers} developer portals, mapped sister/provider-news domains &amp; blogs, XML sitemaps &amp; RSS/Atom feeds, headless Chromium thin-SPAs, and companion-guide/bulletin PDFs (<code>pypdf</code>, SHA-256 cached) into a human-curated review queue—alongside open Availity (<code>api.availity.com</code>) &amp; OnyxOS/Safhir (<code>developer.safhir.io</code>) FHIR rosters, CMS Early Adopters, and confirmed <a href="https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/" target="_blank" rel="noopener">Epic CRD launches &nearr;</a>.</li>
               <li><strong>Excluded Reference (HL7 Confluence):</strong> <a href="https://confluence.hl7.org/pages/viewpage.action?pageId=161057767&amp;spaceKey=DVP&amp;title=Da%2BVinci%2BIn%2BAction%2BInteractive%2B-%2BImplementations%2BTo%2BDate" target="_blank" rel="noopener">Da Vinci Implementations Wiki &nearr;</a> is linked for transparency only and <strong>not used</strong> in data or scores because it requires a login and relies on voluntary self-reporting.</li>
               <li><strong>In Progress (CMS Preview NPD):</strong> <a href="https://directory.cms.gov/downloads" target="_blank" rel="noopener">CMS National Provider Directory Preview &nearr;</a> (Dec 10, 2026: <code>93/116</code> audited payers listed, <code>2/116</code> with ePA endpoints, zero NDH IG extensions) is examined but not used in scoring pending CMS-0062-P.</li>
             </ul>
@@ -5178,20 +5178,20 @@
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 03 · Clearinghouse Hubs</div>
             <h5>Intermediary &amp; Hub Scraping</h5>
-            <p>Scrapes open Availity and OnyxOS/Safhir FHIR rosters, links plans to the registry, and catalogs nine gated hubs.</p>
+            <p>Scrapes open Availity and OnyxOS/Safhir FHIR rosters (with per-hub WAF fallback guards) and catalogs nine gated hubs.</p>
             <span class="pipeline-step-script">ingest_intermediary_hubs.py</span>
           </div>
           <div class="pipeline-step-card">
-            <div class="pipeline-step-num">Step 04 · Portal Audits</div>
-            <h5>SHA-256 Diff-Cached Text Scan</h5>
-            <p>Diff-hashes ${totalPayers} developer portals and screens visible text for CRD, DTR, PAS, hubs, and delegated UM vendors.</p>
+            <div class="pipeline-step-num">Step 04 · Multi-Surface Crawler</div>
+            <h5>Portals, Blogs, Feeds, SPAs &amp; PDFs</h5>
+            <p>Crawls portals, provider-news blogs, sitemaps, RSS/Atom feeds, Chromium SPAs, and companion-guide/bulletin PDFs into a review queue.</p>
             <span class="pipeline-step-script">audit_payer_portals.py</span>
           </div>
           <div class="pipeline-step-card">
             <div class="pipeline-step-num">Step 05 · Cryptographic Log</div>
-            <h5>SHA-256 Sidecars &amp; History</h5>
-            <p>Writes SHA-256 <code>.meta.json</code> sidecars for every probe and export, verifies canonical IDs, and deploys weekly.</p>
-            <span class="pipeline-step-script">refresh_web_dataset.py · weekly_probe.yml</span>
+            <h5>SHA-256 Sidecars &amp; Weekly Diffs</h5>
+            <p>Writes SHA-256 <code>.meta.json</code> sidecars, appends longitudinal run snapshots, and publishes <code>/changes/</code> + <code>feed.xml</code>.</p>
+            <span class="pipeline-step-script">refresh_web_dataset.py · build_changes_page.py</span>
           </div>
         </div>
       `;
@@ -5351,7 +5351,7 @@
   function renderSignalCard(article, compact = false) {
     const payers = state.data ? state.data.payers : [];
     const uniSum = (state.data && state.data.universe_summary && state.data.universe_summary.summary) || {};
-    const universeTotal = uniSum.total_parent_orgs || (state.data && state.data.payer_universe ? state.data.payer_universe.length : 430);
+    const universeTotal = uniSum.total_parent_orgs || (state.data && state.data.payer_universe ? state.data.payer_universe.length : 387);
     const totalPayers = payers.length || 116;
     const summaryText = tpl(article.summary, { universeTotal, totalPayers });
     const linkedPayers = (article.payerIds || [])
@@ -6144,7 +6144,7 @@
         try {
           navigator.modelContext.registerTool({
             name: "search_payers",
-            description: "Search Open Lantern for Payers CMS-0057-F ePA readiness records across 116 deep-audited payers and 430 regulated organizations.",
+            description: "Search Open Lantern for Payers CMS-0057-F ePA readiness records across 116 deep-audited payers and 387 regulated organizations.",
             inputSchema: {
               type: "object",
               properties: {

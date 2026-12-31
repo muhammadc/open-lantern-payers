@@ -1,4 +1,9 @@
-"""Reproducible end-to-end CLI orchestrator for Open Lantern for Payers."""
+"""Legacy technical-appendix CLI runner for Plan-Net & 2-county DuckDB Parquet exports.
+
+Note: Weekly production CMS-0057-F telemetry, multi-surface portal/news/PDF crawling,
+and web dataset refreshes run via `.github/workflows/weekly_probe.yml` and
+`python -m pipeline.refresh_web_dataset` (see docs/DATA_COLLECTION_AND_PIPELINE.md).
+"""
 
 from __future__ import annotations
 

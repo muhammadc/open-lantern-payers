@@ -2,6 +2,13 @@
   "description": "Dated registry & methodology changelog rendered in the 'Registry & Methodology Changelog' section of /changes/ and as Atom entries in /feed.xml. Platform/methodology updates are kept separate from payer telemetry movement so rubric or tooling changes never masquerade as payer progress.",
   "entries": [
     {
+      "date": "2026-12-31",
+      "id": "provider-news-feeds-pdf-discovery-crawler",
+      "title": "Provider-news, RSS/Atom, sitemap & bulletin PDF discovery crawler",
+      "summary": "Expanded audit_payer_portals.py beyond primary developer portals to crawl XML sitemaps, robots.txt Sitemap directives, RSS 2.0 / Atom feeds, provider-news & blog hubs, inline OpenAPI / JSON-LD script blocks, sandboxed Playwright thin-SPAs, and companion-guide / provider-newsletter PDFs (extracting both body text and embedded link annotations) across affiliated and shared vendor surfaces. All discoveries route into data/disclosures_review_queue.json for human verification rather than auto-modifying scores.",
+      "commit": "cb0d9e6"
+    },
+    {
       "date": "2026-12-21",
       "id": "scoped-review-dismissals-changes-feed",
       "title": "Changes log, Atom feed & scoped false-positive dismissals",

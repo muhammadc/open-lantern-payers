@@ -998,7 +998,7 @@ def build_all(
         shutil.copytree(
             web_dir,
             output_dir,
-            ignore=shutil.ignore_patterns("payer", ".DS_Store"),
+            ignore=shutil.ignore_patterns("payer", "media", ".DS_Store"),
         )
     else:
         existing_payer_dir = output_dir / "payer"
