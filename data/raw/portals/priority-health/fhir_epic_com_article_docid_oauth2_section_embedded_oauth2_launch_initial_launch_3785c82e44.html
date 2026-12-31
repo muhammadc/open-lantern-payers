@@ -1,0 +1,1920 @@
+ <!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=1"/>
+        <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+        <meta http-equiv="cache-control" content="no-cache,no-store"/>
+        <meta http-equiv="pragma" content="no-cache"/>
+        <meta http-equiv="expires" content="-1"/>
+        <meta name='mswebdialog-title' content='Connecting to UserWeb Account'/>
+
+        <title>Sign out</title>
+        
+        
+        <link rel="stylesheet" type="text/css" href="/adfs/portal/css/style.css?id=36E6CEC1F8EEBF13E23F58BB0CC43FAA90F17FDA4BD2977423016677843DCD2C" /><style>.illustrationClass {background-image:url(/adfs/portal/illustration/illustration.jpg?id=963902E1EB32BF7A349D9EF83BFF0D1B457B6D7B8C0AE75B792898D801155003);}</style>
+
+    </head>
+    <body dir="ltr" class="body">
+    <div id="noScript" style="position:static; width:100%; height:100%; z-index:100">
+        <h1>JavaScript required</h1>
+        <p>JavaScript is required. This web browser does not support JavaScript or JavaScript in this web browser is not enabled.</p>
+        <p>To find out if your web browser supports JavaScript or to enable JavaScript, see web browser help.</p>
+    </div>
+    <script type="text/javascript" language="JavaScript">
+         document.getElementById("noScript").style.display = "none";
+    </script>
+    <div id="fullPage">
+        <div id="brandingWrapper" class="float">
+            <div id="branding"></div>
+        </div>
+        <div id="contentWrapper" class="float">
+            <div id="content">
+                <div id="header">
+                    <img class='logoImage' id='companyLogo' src='/adfs/portal/logo/logo.png?id=FDD6AF86718ACAAD2DA8DA80CFA51624404EF5B6FF0E7216E135122E79EB55A2' alt='UserWeb Account'/>
+                </div>
+                <main>
+                    <div id="workArea">
+                        <div id="signoutArea">  
+    <div id="openingMessage" class="instruction bigText">
+      Sign out
+    </div> 
+    <div id="instruction" class="groupMargin">
+        You have successfully signed out. <p>For your security, we recommend you close the browser.</p>
+    </div>
+    <div class="groupMargin">
+      
+      
+    </div>
+</div>
+                    </div>
+                </main>
+                <div id="footerPlaceholder"></div>
+            </div>
+            <footer id="footer">
+                <div id="footerLinks" class="floatReverse">
+                    <div><span id="copyright">&#169; 2018 Microsoft</span><a id="home" class="pageLink footerLink " href="http://www.epic.com/">Epic.com</a><a id="privacy" class="pageLink footerLink" href="https://userweb.epic.com/Home/Agreement/">Terms of Use</a><a id="helpDesk" class="pageLink footerLink" href="https://userweb.epic.com/Contact/">Contact Us</a></div>
+                </div>
+            </footer>
+        </div>     
+    </div>
+    <script type='text/javascript'>
+//<![CDATA[
+// Copyright (c) Microsoft Corporation.  All rights reserved.
+
+// This file contains several workarounds on inconsistent browser behaviors that administrators may customize.
+"use strict";
+
+// iPhone email friendly keyboard does not include "\" key, use regular keyboard instead.
+// Note change input type does not work on all versions of all browsers.
+if (navigator.userAgent.match(/iPhone/i) != null)
+{
+	var emails = document.querySelectorAll("input[type='email']");
+	if (emails)
+	{
+		for (var i = 0; i < emails.length; i++)
+		{
+			emails[i].type = 'text';
+		}
+	}
+}
+
+// In the CSS file we set the ms-viewport to be consistent with the device dimensions, 
+// which is necessary for correct functionality of immersive IE. 
+// However, for Windows 8 phone we need to reset the ms-viewport's dimension to its original
+// values (auto), otherwise the viewport dimensions will be wrong for Windows 8 phone.
+// Windows 8 phone has agent string 'IEMobile 10.0'
+if (navigator.userAgent.match(/IEMobile\/10\.0/))
+{
+	var msViewportStyle = document.createElement("style");
+	msViewportStyle.appendChild(
+		document.createTextNode(
+			"@-ms-viewport{width:auto!important}"
+		)
+	);
+	msViewportStyle.appendChild(
+		document.createTextNode(
+			"@-ms-viewport{height:auto!important}"
+		)
+	);
+	document.getElementsByTagName("head")[0].appendChild(msViewportStyle);
+}
+
+// If the innerWidth is defined, use it as the viewport width.
+if (window.innerWidth && window.outerWidth && window.innerWidth !== window.outerWidth)
+{
+	var viewport = document.querySelector("meta[name=viewport]");
+	viewport.setAttribute('content', 'width=' + window.innerWidth + 'px, initial-scale=1.0, maximum-scale=1.0');
+}
+
+// Gets the current style of a specific property for a specific element.
+function getStyle(element, styleProp)
+{
+	var propStyle = null;
+
+	if (element && element.currentStyle)
+	{
+		propStyle = element.currentStyle[styleProp];
+	}
+	else if (element && window.getComputedStyle)
+	{
+		propStyle = document.defaultView.getComputedStyle(element, null).getPropertyValue(styleProp);
+	}
+
+	return propStyle;
+}
+
+// The script below is used for downloading the illustration image 
+// only when the branding is displaying. This script works together
+// with the code in PageBase.cs that sets the html inline style
+// containing the class 'illustrationClass' with the background image.
+var computeLoadIllustration = function ()
+{
+	var branding = document.getElementById("branding");
+	var brandingDisplay = getStyle(branding, "display");
+	var brandingWrapperDisplay = getStyle(document.getElementById("brandingWrapper"), "display");
+
+	if (brandingDisplay && brandingDisplay !== "none" &&
+		brandingWrapperDisplay && brandingWrapperDisplay !== "none")
+	{
+		var newClass = "illustrationClass";
+
+		if (branding.classList && branding.classList.add)
+		{
+			branding.classList.add(newClass);
+		}
+		else if (branding.className !== undefined)
+		{
+			branding.className += " " + newClass;
+		}
+		if (window.removeEventListener)
+		{
+			window.removeEventListener('load', computeLoadIllustration, false);
+			window.removeEventListener('resize', computeLoadIllustration, false);
+		}
+		else if (window.detachEvent)
+		{
+			window.detachEvent('onload', computeLoadIllustration);
+			window.detachEvent('onresize', computeLoadIllustration);
+		}
+	}
+};
+
+if (window.addEventListener)
+{
+	window.addEventListener('resize', computeLoadIllustration, false);
+	window.addEventListener('load', computeLoadIllustration, false);
+}
+else if (window.attachEvent)
+{
+	window.attachEvent('onresize', computeLoadIllustration);
+	window.attachEvent('onload', computeLoadIllustration);
+}
+
+
+// Epic modifications
+
+window.UserWeb = window.UserWeb || {};
+
+UserWeb.Login = {
+	URL: "https://userweb.epic.com/",
+	AppMarketURL: "https://vendorservices.epic.com/",
+	EpicOnFHIRURL: "https://fhir.epic.com/",
+	IsQA: false,
+	AMLoginCookieName: "AppMarketVendorLogin",
+	FHIRLoginCookieName: "FHIRLogin",
+	ClaimsProviderStorageKey: "UserWebSelectedClaimsProvider",
+	RequestedClaimsProviderCookieName: "UserWebRequestedClaimsProvider", // Set by SSOController.Authenticate
+	LoggedSignInErrorsStorageKey: "UserWebLoggedSignInErrors",
+	SignInErrorThrottleMs: 10 * 60 * 1000, // Matches ThrottleWindow in SignInErrorLog
+	ClaimsProviderSelectionMaxAgeMs: 30 * 24 * 60 * 60 * 1000, // Matches the ADFS HRDCookieLifetime default
+
+	Resources: {},
+	Candidates: null,
+	NonCandidates: null,
+	Implementing: null,
+	IDPSynonyms: null,
+	Affiliates: null,
+	CandidateIDs: null,
+
+	HomeRealmDiscovery: false,
+	UserWebAccountLoginPage: false,
+	IsAppMarketVendorLogin: false,
+	IsFHIRLogin: false,
+	TabIndex: 1,
+
+	CheckingAccountStatus: false,
+	Visible: false,
+
+	Initialize: function UserWeb$Login$Initialize()
+	{
+		UserWeb.Login.IsQA = (window.location.hostname == "signin-q" + "a.epic.com");
+		UserWeb.Login.IsAppMarketVendorLogin = (UserWeb.Login.GetCookieValue(UserWeb.Login.AMLoginCookieName) != null);
+		UserWeb.Login.IsFHIRLogin = (!UserWeb.Login.IsAppMarketVendorLogin && UserWeb.Login.GetCookieValue(UserWeb.Login.FHIRLoginCookieName) != null);
+
+		// English default until we fetch resources and get the translated version
+		document.title = "Epic UserWeb Sign In";
+
+		// Pick which background image we're using
+		UserWeb.Login.SetBackgroundImage();
+
+		if (UserWeb.Login.IsAppMarketVendorLogin)
+		{
+			var logo = document.getElementById("companyLogo");
+			var logoParent = logo.parentElement;
+			logo.remove();
+			var ampHeader = document.createElement("h2");
+			var headerText = document.createTextNode("Vendor Services")
+			logoParent.appendChild(headerText)
+		}
+		else if (UserWeb.Login.IsFHIRLogin)
+		{
+			document.getElementById("companyLogo").src = UserWeb.Login.URL + "Images/EpicOnFHIR-Logo.png";
+		}
+		else if (UserWeb.Login.IsQA)
+		{
+			document.getElementById("companyLogo").src = UserWeb.Login.URL + "Images/UserWeb-Logo.png";
+		}
+
+		document.documentElement.setAttribute("translate", "no");
+		document.documentElement.classList.add("notranslate");
+
+		var noTranslate = document.createElement("meta");
+		noTranslate.setAttribute("name", "google");
+		noTranslate.setAttribute("content", "notranslate");
+		document.head.appendChild(noTranslate);
+
+		// The current call to Show is after an ajax call. If that takes forever, we should start showing the login form, even if we're not ready
+		setTimeout(UserWeb.Login.Show, 1000);
+	},
+
+	SetBackgroundImage: function UserWeb$Login$SetBackgroundImage()
+	{
+		var branding = document.getElementById("branding");
+
+		if (UserWeb.Login.IsAppMarketVendorLogin || UserWeb.Login.IsFHIRLogin)
+		{
+			var newClass = "appMarketBranding";
+			branding.style.backgroundImage = "url(" + UserWeb.Login.URL + "Images/Home/AppMarket-background.png)";
+
+			if (UserWeb.Login.IsFHIRLogin)
+			{
+				newClass = "epicOnFHIRBranding";
+				branding.style.backgroundImage = "url(" + UserWeb.Login.URL + "Images/EpicOnFHIR-background.png)";
+			}
+
+			if (branding.classList && branding.classList.add)
+			{
+				branding.classList.add(newClass);
+			}
+			else if (branding.className !== undefined)
+			{
+				branding.className += " " + newClass;
+			}
+		}
+		else
+		{
+			// Make sure this matches code in LoginTheme.ts and AppSettings.GetLoginBackgroundURL
+			var date = new Date();
+			var offset = date.getTimezoneOffset() / 60;
+			var hours = date.getHours();
+			var month = date.getMonth() + 1;
+			var dayNight = (hours >= 6 && hours < 18 ? "Day" : "Night");
+
+			branding.style.backgroundImage = "url(" + UserWeb.Login.URL + "Home/Background/?date=" + month + "." + date.getDate() + "&time=" + dayNight + "&offset=" + offset + ")";
+		}
+	},
+
+	Show: function UserWeb$Login$Show()
+	{
+		if (!UserWeb.Login.Visible)
+		{
+			UserWeb.Login.Visible = true;
+
+			if (!UserWeb.Login.jQueryDefined())
+			{
+				document.getElementById("content").style.display = "block";
+				document.getElementById("footerLinks").style.display = "block";
+				document.getElementById("userNameInput").focus();
+			}
+			else
+			{
+				$("#content").fadeIn();
+				$("#footerLinks").fadeIn();
+				$("#userNameInput").focus();
+			}
+		}
+	},
+
+	Run: function UserWeb$Login$Run()
+	{
+		// Intl is supported IE 11, Edge, Chrome 24+, and Firefox 29+. Document mode or compatibility mode in IE should be 11
+		if (typeof (Intl) === "undefined")
+		{
+			window.location.href = UserWeb.Login.URL + "Home/UnsupportedBrowser";
+			return;
+		}
+
+		UserWeb.Login.HomeRealmDiscovery = ($("#hrd").length > 0);
+		UserWeb.Login.UserWebAccountLoginPage = (typeof Login !== "undefined");
+
+		UserWeb.Login.TrackReturnURL();
+		UserWeb.Login.GetSignInResources();
+
+		// Log ADFS error pages with the IDP the user is signing in with
+		if ($("#errorArea").length > 0)
+		{
+			UserWeb.Login.LogSignInError();
+		}
+
+		// Add the UserWeb icon to the title
+		$("head").append("<link href='/adfs/portal/images/idp/favicon.ico' rel='shortcut icon' type='image/x-icon' />");
+
+		// Script that runs on the Home Realm Discovery page only
+		if (UserWeb.Login.HomeRealmDiscovery)
+		{
+			UserWeb.Login.TrackClaimsProviderSelection();
+
+			var qs = UserWeb.Login.ParseQueryString();
+
+			// Load the App Market login page if coming from App Market
+			// Load the Epic on FHIR login page if coming from FHIR
+			// Load the UserWeb Account page if we have a username
+			if (UserWeb.Login.IsAppMarketVendorLogin || UserWeb.Login.IsFHIRLogin || qs["username"])
+			{
+				HRD.selection('AD Authority');
+			}
+
+			// Add the UserWeb Customer stylesheet to the header
+			$("head").append("<link href='" + UserWeb.Login.URL + "Customer/StyleSheet' rel='stylesheet' type='text/css' />");
+
+			// Add customer icons on the HRD page
+			var claimsProviders = $("div.idp");
+			for (var i = 0; i < claimsProviders.length; i++)
+			{
+				var provider = $(claimsProviders[i]);
+				var onclickVal = provider.attr("onclick");
+				var claimsProviderID = onclickVal.substring(15, onclickVal.lastIndexOf("'"));
+				provider.attr("data-claimsproviderid", claimsProviderID);
+
+				// Remove the old icon image, we're going to use a background image instead so that if it doesn't load we don't get a broken image
+				provider.find("img").remove();
+
+				// Add the element to display customer icon 
+				var icon = UserWeb.Login.SetCustomerIcon();
+				// In ADFS 4.0 the first IDP is not necessarily the Active Directory option
+				// We should also check if the IDP name is set to UserWeb Account to make it backward compatible with ADFS 3.0
+				if (provider.text().indexOf("Active Directory") != -1 || provider.text().indexOf("UserWeb Account") != -1)
+				{
+					icon.css("backgroundImage", "url('/adfs/portal/images/idp/localsts.png')");
+					provider.addClass("userweb-idp")
+						.find("span").html("UserWeb Account");
+				}
+				icon.prependTo(provider.find(".idpDescription"));
+			}
+
+			// Call web service to get list of most likely identity providers
+			UserWeb.Login.UpdateIDPList();
+		}
+
+		// Script that runs on the UserWeb Account login page only
+		if (UserWeb.Login.UserWebAccountLoginPage)
+		{
+			// Move the forgot username or password and help links to below the password textbox
+			var loginHelpfulLinksDiv = $("<div class='login-helpful-links'></div>");
+			$(".forgot-username-password").appendTo(loginHelpfulLinksDiv);
+			$(".login-help-links").appendTo(loginHelpfulLinksDiv);
+			$(loginHelpfulLinksDiv).insertAfter($("#passwordArea"));
+
+			$("#contentWrapper").addClass("show-UserWeb-login");
+
+			$(function ()
+			{
+				// Remove the domain from the username on page load
+				UserWeb.Login.RemoveDomain();
+
+				Login.submitLoginRequest = UserWeb.Login.SubmitLoginRequest;
+			});
+		}
+
+		UserWeb.Login.HandleAppMarketSignoutRequest();
+	},
+
+	TrackReturnURL: function UserWeb$Login$TrackReturnURL()
+	{
+		var qs = UserWeb.Login.ParseQueryString();
+		if (qs && qs["wtrealm"] && qs["wctx"])
+		{
+			var wctx = UserWeb.Login.ParseQueryString(qs["wctx"]);
+			if (wctx && wctx["ru"])
+			{
+				var doubleSlashes = (qs["wtrealm"].indexOf("/", qs["wtrealm"].length - 1) != -1 && wctx["ru"].indexOf("/") == 0);
+				var returnUrl = qs["wtrealm"] + wctx["ru"].substr(doubleSlashes ? 1 : 0);
+
+				var register = $("a.request-account");
+				var url = register.attr("href");
+
+				register.attr("href", url + "?returnUrl=" + encodeURIComponent(returnUrl));
+			}
+		}
+	},
+
+	GetSignInResources: function UserWeb$Login$GetSignInResources()
+	{
+		var resourcesXhr = new XMLHttpRequest();
+		resourcesXhr.onreadystatechange = function ()
+		{
+			if (resourcesXhr.readyState == 4)
+			{
+				if (resourcesXhr.status == 200)
+				{
+					UserWeb.Login._GetSignInResourcesCallback(resourcesXhr.responseText);
+				}
+				else
+				{
+					UserWeb.Login._GetSignInResourcesCallback(null);
+				}
+			}
+		};
+		resourcesXhr.open("GET", UserWeb.Login.URL + "Account/GetSignInResources", true);
+		resourcesXhr.send();
+	},
+
+	// Define a function that saves the IDP picked on the HRD page, since the ADFS selection cookies are HttpOnly
+	TrackClaimsProviderSelection: function UserWeb$Login$TrackClaimsProviderSelection()
+	{
+		// Sign-in has to work even if ADFS changes its HRD script
+		if (typeof HRD == "undefined" || !HRD || typeof HRD.selection != "function")
+		{
+			return;
+		}
+
+		var originalSelection = HRD.selection;
+		HRD.selection = function (claimsProviderID)
+		{
+			// A manual pick replaces the IDP from a direct sign-in link
+			document.cookie = UserWeb.Login.RequestedClaimsProviderCookieName + "=; expires=" + new Date(0).toUTCString() + "; path=/; domain=.epic.com; secure; SameSite=Lax";
+
+			try
+			{
+				// Save the time so expired picks are ignored
+				window.localStorage.setItem(UserWeb.Login.ClaimsProviderStorageKey, JSON.stringify({ ID: claimsProviderID, Time: new Date().getTime() }));
+			}
+			catch (e)
+			{
+				// Storage can be blocked, and sign-in has to work regardless
+			}
+			return originalSelection.apply(this, arguments);
+		};
+	},
+
+	// Define a function that logs an ADFS error page with the user's IDP, once per IDP and error per throttle window
+	LogSignInError: function UserWeb$Login$LogSignInError()
+	{
+		// Each error details line is its own child node
+		var details = document.getElementById("errorDetails");
+		var lines = [];
+		if (details)
+		{
+			for (var i = 0; i < details.childNodes.length; i++)
+			{
+				var line = (details.childNodes[i].textContent || "").replace(/\s+/g, " ").trim();
+				if (line.length > 0)
+				{
+					lines.push(line);
+				}
+			}
+		}
+
+		// The IDP a link asked for is newer than the last HRD pick
+		var claimsProvider = UserWeb.Login.GetRequestedClaimsProvider() || UserWeb.Login.GetSelectedClaimsProvider();
+		var errorSummary = UserWeb.Login.GetSignInErrorSummary(lines);
+		if (!claimsProvider || !errorSummary)
+		{
+			return;
+		}
+
+		// Skip errors reported recently, and drop expired entries
+		var loggedErrors = {};
+		try
+		{
+			loggedErrors = JSON.parse(window.localStorage.getItem(UserWeb.Login.LoggedSignInErrorsStorageKey)) || {};
+		}
+		catch (e)
+		{
+			// Storage can be blocked, or the value may not be valid JSON
+		}
+
+		var now = new Date().getTime();
+		var errorKey = claimsProvider + "|" + errorSummary;
+		for (var key in loggedErrors)
+		{
+			if (loggedErrors.hasOwnProperty(key) && now - loggedErrors[key] > UserWeb.Login.SignInErrorThrottleMs)
+			{
+				delete loggedErrors[key];
+			}
+		}
+		if (loggedErrors[errorKey])
+		{
+			return;
+		}
+
+		// The "Activity ID:" label is translated, so read its element first
+		var activityIDElement = document.getElementById("activityID");
+		var activityIDMatch = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/.exec(activityIDElement ? activityIDElement.textContent || "" : "");
+		var activityID = (activityIDMatch ? activityIDMatch[0] : "");
+		for (var j = 0; j < lines.length && !activityID; j++)
+		{
+			var activityIDLineMatch = /^Activity ID:\s*([0-9a-fA-F-]{36})/i.exec(lines[j]);
+			if (activityIDLineMatch)
+			{
+				activityID = activityIDLineMatch[1];
+			}
+		}
+
+		// The referrer is the IDP that posted the failed response
+		var body = "activityID=" + encodeURIComponent(activityID)
+			+ "&claimsProvider=" + encodeURIComponent(claimsProvider)
+			+ "&referrer=" + encodeURIComponent(document.referrer || "")
+			+ "&details=" + encodeURIComponent(errorSummary)
+			+ "&path=" + encodeURIComponent(window.location.pathname);
+
+		// A form POST without credentials needs no CORS preflight
+		// Only remember the error once UserWeb accepts it, so a failed request is retried
+		var errorXhr = new XMLHttpRequest();
+		errorXhr.onreadystatechange = function ()
+		{
+			if (errorXhr.readyState == 4 && errorXhr.status == 204)
+			{
+				loggedErrors[errorKey] = now;
+				try
+				{
+					window.localStorage.setItem(UserWeb.Login.LoggedSignInErrorsStorageKey, JSON.stringify(loggedErrors));
+				}
+				catch (e)
+				{
+					// Storage can be blocked by browser settings
+				}
+			}
+		};
+		errorXhr.open("POST", UserWeb.Login.URL + "Account/LogSignInError", true);
+		errorXhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+		errorXhr.send(body);
+	},
+
+	// Define a function that gets the IDP from the whr parameter, or else the cookie UserWeb sets for direct sign-in links
+	GetRequestedClaimsProvider: function UserWeb$Login$GetRequestedClaimsProvider()
+	{
+		var qs = UserWeb.Login.ParseQueryString();
+		for (var key in qs)
+		{
+			if (qs.hasOwnProperty(key) && key.toLowerCase() == "whr" && qs[key].trim().length > 0)
+			{
+				return qs[key].trim().substring(0, 1000);
+			}
+		}
+
+		try
+		{
+			var cookieClaimsProvider = (UserWeb.Login.GetCookieValue(UserWeb.Login.RequestedClaimsProviderCookieName) || "").trim();
+			if (cookieClaimsProvider.length > 0)
+			{
+				return cookieClaimsProvider.substring(0, 1000);
+			}
+		}
+		catch (e)
+		{
+			// Any epic.com site can set this cookie, so ignore bad values
+		}
+
+		return (null);
+	},
+
+	// Define a function that gets the IDP last picked on the HRD page, if it hasn't expired
+	GetSelectedClaimsProvider: function UserWeb$Login$GetSelectedClaimsProvider()
+	{
+		try
+		{
+			var selection = JSON.parse(window.localStorage.getItem(UserWeb.Login.ClaimsProviderStorageKey));
+			if (selection && typeof selection.ID == "string" && selection.ID.length > 0
+				&& new Date().getTime() - selection.Time <= UserWeb.Login.ClaimsProviderSelectionMaxAgeMs)
+			{
+				return selection.ID.substring(0, 1000);
+			}
+		}
+		catch (e)
+		{
+			// Storage can be blocked, or the value may not be valid JSON
+		}
+
+		return (null);
+	},
+
+	// Define a function that gets the main error message without per-request values
+	// Keep in sync with SignInErrorLog.GetSummary so the browser and server throttle on the same text
+	GetSignInErrorSummary: function UserWeb$Login$GetSignInErrorSummary(lines)
+	{
+		var summary = null;
+		for (var i = 0; i < lines.length && summary == null; i++)
+		{
+			var detailsMatch = /^Error details:\s*(.*)$/i.exec(lines[i]);
+			if (detailsMatch)
+			{
+				// The message may be on the line after the label
+				summary = detailsMatch[1] || lines[i + 1] || null;
+			}
+		}
+		for (var j = 0; j < lines.length && summary == null; j++)
+		{
+			if (/\b(MSIS\d{4}|ID\d{4})\b/.test(lines[j]))
+			{
+				summary = lines[j];
+			}
+		}
+		if (summary == null)
+		{
+			return (null);
+		}
+
+		// Start at the error code so localized labels don't make errors look different
+		var errorCodeMatch = /\b(MSIS\d{4}|ID\d{4})\b/.exec(summary);
+		if (errorCodeMatch)
+		{
+			summary = summary.substring(errorCodeMatch.index);
+		}
+
+		summary = summary.replace(/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g, "{guid}").replace(/\s+/g, " ").trim();
+		// Don't end on half of an emoji, which encodeURIComponent can't encode
+		return (summary.length > 0 ? summary.substring(0, 500).replace(/[\uD800-\uDBFF]$/, "") : null);
+	},
+
+	_GetSignInResourcesCallback: function UserWeb$Login$_GetSignInResourcesCallback(data)
+	{
+		var parsedData = JSON.parse(data);
+		UserWeb.Login._AddResources(parsedData.Resources);
+
+		// Change the copyright to Epic's copyright
+		$("#copyright").html(UserWeb.Login.Resources.SignIn_Copyright);
+
+		// Change the title
+		document.title = UserWeb.Login.Resources.SignIn_Title;
+
+		var increaseBackgroundOpacity = false;
+
+		// Script that runs on the UserWeb Account login page only
+		if (UserWeb.Login.UserWebAccountLoginPage)
+		{
+			// Change the placeholder text in the username box
+			$("#" + Login.userNameInput).prop("placeholder", UserWeb.Login.Resources.SignIn_Username);
+			$("#userNameArea").find("input.hint").val(UserWeb.Login.Resources.SignIn_Username);
+
+			// Change the general text in the login message to ask the user to signin with UserWeb account instead of organizational account
+			$("#loginMessage").text(UserWeb.Login.Resources.SignIn_UserWebCredentials_MessageText);
+
+			// Increase the background opacity
+			increaseBackgroundOpacity = true;
+		}
+
+		var hasErrorArea = ($("#errorArea").length > 0);
+		if (increaseBackgroundOpacity || hasErrorArea)
+		{
+			$("#contentWrapper").addClass("show-UserWeb-login");
+			if (UserWeb.Login.IsAppMarketVendorLogin || UserWeb.Login.IsFHIRLogin)
+			{
+				var className = "appmarket-login";
+				var logoImage = undefined;
+				var signInInstructions = "Sign in with your Vendor Services credentials";
+				var registrationBaseURL = UserWeb.Login.AppMarketURL;
+				var community = "VendorServices";
+
+				if (UserWeb.Login.IsFHIRLogin)
+				{
+					className = "fhir-login";
+					logoImage = UserWeb.Login.URL + "Images/EpicOnFHIR-Logo.png";
+					signInInstructions = "Sign in with your Epic on FHIR credentials";
+					registrationBaseURL = UserWeb.Login.EpicOnFHIRURL;
+					community = "EpicOnFHIR";
+				}
+				$("#contentWrapper").addClass(className);
+				if (logoImage !== undefined)
+				{
+					$("#contentWrapper").find("img.logoImage").attr("src", logoImage);
+				}
+				else
+				{
+					$("#contentWrapper").find("#header").empty().append($("<h2>Vendor Services</h2>"));
+				}
+				$("#contentWrapper").find("div#loginMessage").text(signInInstructions);
+				$("#contentWrapper").find("a.request-account").attr("href", registrationBaseURL + "Developer/Index");
+				$("#contentWrapper").find("a.account-forgot-username").attr("href", UserWeb.Login.URL + "Account/ForgotUsername/" + community);
+				$("#contentWrapper").find("a.account-reset-password").attr("href", UserWeb.Login.URL + "Account/ResetPassword/" + community);
+				$("#contentWrapper").find("a.need-help").hide();
+
+				$("#contentWrapper").on("click", "a.use-different-account", function ()
+				{
+					document.cookie = UserWeb.Login.AMLoginCookieName + "=''; expires=" + new Date().toUTCString() + "; path=/; domain=.epic.com; secure; SameSite=None";
+					document.cookie = UserWeb.Login.FHIRLoginCookieName + "=''; expires=" + new Date().toUTCString() + "; path=/; domain=.epic.com; secure; SameSite=None";
+				});
+			}
+		}
+		if (hasErrorArea)
+		{
+			if (ERR)
+			{
+				$(".error-contact").on("click", function (event)
+				{
+					event.preventDefault();
+
+					var body_message = "Hi,\n\n"
+						+ "To help troubleshoot this error, provide as much information as you can.\n\n"
+						+ "Your First and Last Name: \n"
+						+ "Work email: \n\n"
+						+ "Link to the page you're trying to access\n"
+						+ "(hint: it isn't the same as the URL in the browser's address bar when the error is showing): \n\n"
+						+ "How are you accessing this link?\n"
+						+ "(e.g. Email, bookmark, Google search, another UserWeb page, a different Epic site)\n\n"
+						+ "Are any of your colleagues having the same issue?\n\n"
+						+ "Any additional information you want to provide?\n\n\n\n";
+
+					if ($(".error-contact").hasClass("unauthorized"))
+					{
+						body_message += "Unauthorized" + "\n\n";
+					}
+
+					var activityID = document.getElementById('activityID').innerText;
+					var details = document.getElementById('errorDetails');
+					if (details && details.childElementCount > 0)
+					{
+						var children = details.childNodes;
+						body_message += "--------------------------------------------------------------------------------------------------------------------\n";
+						for (var i = 0; i < children.length; i++)
+						{
+							if (children[i].innerText && children[i].innerText != '')
+							{
+								body_message += children[i].innerText + "\n";
+							}
+						}
+						body_message += "URL: " + window.location.href + "\n";
+					}
+					var mailto_link = 'mailto:userwebsupport@epic.com?subject=UserWeb Login Error ' + activityID + '&body=' + encodeURIComponent(body_message);
+					window.location = mailto_link;
+				});
+			}
+			$("#contentWrapper").addClass("show-error");
+			$("#errorDetailsLink").prop("href", "javascript:");
+
+			if (UserWeb.Login.IsFHIRLogin)
+			{
+				$("<p><a href='" + UserWeb.Login.EpicOnFHIRURL + "Account/Signin'>Visit Epic on FHIR</a></p>").appendTo($("#errorMessage"));
+			}
+		}
+
+		if (UserWeb.Login.IsAppMarketVendorLogin)
+		{
+			var footerLinks = $("#footerLinks > div");
+			footerLinks
+				.append("<a class='pageLink' href='" + UserWeb.Login.AppMarketURL + "Resources/Privacy'>" + UserWeb.Login.Resources.General_PrivacyPolicy + "</a>")
+				.append("<a class='pageLink' href='" + UserWeb.Login.AppMarketURL + "FAQ/Index'>FAQ</a>");
+
+			footerLinks.find("#privacy").hide();
+			footerLinks.find("#helpDesk").hide();
+		}
+		else if (UserWeb.Login.IsFHIRLogin)
+		{
+			var footerLinks = $("#footerLinks > div");
+			footerLinks
+				.append("<a class='pageLink' href='" + UserWeb.Login.EpicOnFHIRURL + "Resources/Terms'>Terms Of Use</a>")
+				.append("<a class='pageLink' href='" + UserWeb.Login.EpicOnFHIRURL + "Home/PrivacyPolicy'>" + UserWeb.Login.Resources.General_PrivacyPolicy + "</a>")
+				.append("<a class='pageLink' href='" + UserWeb.Login.EpicOnFHIRURL + "Home/Contact'>Contact</a>");
+
+			footerLinks.find("#privacy").hide();
+			footerLinks.find("#helpDesk").hide();
+		}
+		else
+		{
+			$("#footerLinks > div")
+				.append("<a class='pageLink' href='" + UserWeb.Login.URL + "Home/Privacy/'>" + UserWeb.Login.Resources.General_PrivacyPolicy + "</a>")
+				.append("<a class='pageLink' href='" + UserWeb.Login.URL + "Account/SignOnHelp/'>" + UserWeb.Login.Resources.SignIn_LearnMoreLink + "</a>");
+		}
+
+		UserWeb.Login.Show();
+	},
+
+	// Get the list of customers who are not on SSO
+	GetNonSSOCustomers: function UserWeb$Login$GetNonSSOCustomers()
+	{
+		// Call web service to get list of most likely identity providers
+		var xhr = new XMLHttpRequest();
+		xhr.onreadystatechange = function ()
+		{
+			if (xhr.readyState == 4)
+			{
+				if (xhr.status == 200)
+				{
+					UserWeb.Login.GenerateHtmlNonCandidateList(JSON.parse(xhr.responseText));
+				}
+			}
+		};
+		xhr.open("GET", UserWeb.Login.URL + "Account/GetNonSSOCustomers", true);
+		xhr.send();
+	},
+
+	Search: function UserWeb$Login$Search(event)
+	{
+		var searchTerm = $(this).val().toLowerCase();
+		var resultsWrapper = $(".search-results");
+		var nonCandidateContainer = $(".noncandidates");
+
+		var minimumSearchTermLength = 2;
+		// Removing the helper text if it's still present, and then returning early
+		if (searchTerm.length < minimumSearchTermLength) 
+		{
+			resultsWrapper.hide();
+
+			if (nonCandidateContainer.hasClass("too-large")) {
+				nonCandidateContainer.removeClass("too-large");
+			}
+
+			if (nonCandidateContainer.hasClass("no-results")) {
+				nonCandidateContainer.removeClass("no-results");
+			}
+			if (nonCandidateContainer.hasClass("no-search-results")) {
+				nonCandidateContainer.removeClass("no-search-results");
+			}
+
+			return;
+		}
+		else {
+			resultsWrapper.show();
+		}
+		// Trim the search term, if the browser supports .trim (supported in IE9+)
+		if (String.prototype.trim)
+		{
+			searchTerm = searchTerm.trim();
+		}
+
+		// Loop through all the options, hiding those that don't match
+		// Only allow 25 matches, hide the rest
+		var matches = 0;
+		var matchLimit = 25;
+		var userWebAccountsIDP = null;
+		for (var i = 0; i < UserWeb.Login.NonCandidates.length; i++)
+		{
+			var idp = UserWeb.Login.NonCandidates[i];
+			var idpText = idp.attr("data-synonyms");
+			if (
+				(idpText.indexOf(searchTerm) == -1 && !idp.hasClass("no-match")) || matches >= matchLimit ||
+				UserWeb.Login.HasImplementing(idp.attr("data-claimsproviderid"))
+			)
+			{
+				idp.addClass("no-match");
+			}
+			else if (idpText.indexOf(searchTerm) > -1)
+			{
+				if (idp.hasClass("no-match"))
+				{
+					idp.removeClass("no-match");
+				}
+				matches++;
+			}
+
+			if (idpText.indexOf("userweb account") > -1)
+			{
+				userWebAccountsIDP = idp;
+			}
+		}
+
+		var nonCandidateContainer = $(".noncandidates");
+		if (matches == 0 && userWebAccountsIDP != null && userWebAccountsIDP.hasClass("no-match"))
+		{
+			if (!nonCandidateContainer.hasClass("no-results"))
+			{
+				nonCandidateContainer.addClass("no-results");
+			}
+			// Display UserWeb accounts option 
+			userWebAccountsIDP.removeClass("no-match");
+		}
+		else if (nonCandidateContainer.hasClass("no-results"))
+		{
+			nonCandidateContainer.removeClass("no-results");
+		}
+		
+		nonCandidateContainer.toggleClass("too-large", matches >= matchLimit);
+	},
+
+	SetupOtherLogin: function UserWeb$Login$SetupOtherLogin(loginType)
+	{
+		var cookieName = UserWeb.Login.AMLoginCookieName;
+		if (loginType == "FHIR")
+		{
+			cookieName = UserWeb.Login.FHIRLoginCookieName;
+		}
+		var now = new Date();
+		now.setTime(now.getTime() + 1 * 30 * 24 * 60 * 60 * 1000);
+		document.cookie = cookieName + "=" + encodeURIComponent('true') + "; expires=" + now.toUTCString() + "; path=/; domain=.epic.com; secure; SameSite=None";
+		HRD.selection('AD Authority');
+		return (false);
+	},
+
+	// Generate and display the full list of customer options
+	GenerateHtmlNonCandidateList: function UserWeb$Login$GenerateHtmlNonCandidateList(data)
+	{
+		// Create the non-candidate containers
+		var nonCandidateContainer = $(".noncandidates");
+
+		// Add a description when no organizations were returned upon searching
+		var signIn_OrgSelection_SearchHelp = "We couldn't find that organization.<ul><li>Try simplifying your search</li><li><a href='" + UserWeb.Login.URL + "Account/SignOnHelp/'>Sign-on Help</a></li></ul>";
+		// Add aria-live so screen readers announce when this becomes visible
+		$("<div class='no-search-results' aria-live='polite' role='status'></div>")
+			.html(signIn_OrgSelection_SearchHelp)
+			.prependTo(nonCandidateContainer);
+
+		// Add the search box to the non-candidate list
+		var signIn_FilterOptionsPlaceholder = "Search";
+		$("<input type='text' id='idpSearch' placeholder='" + signIn_FilterOptionsPlaceholder + "' />")
+			.on("keyup", UserWeb.Login.Search)
+			.prependTo(nonCandidateContainer);
+
+		// Add the explantory text
+		var signIn_OtherOptionsMessage = "If you are not affiliated with an organization, choose UserWeb Account.";
+		$("<div id='helpText'></div>")
+			.text(signIn_OtherOptionsMessage)
+			.prependTo(nonCandidateContainer);
+
+		// Add organization header
+		var signIn_FindYourOrgText = "Find Your Organization";
+		$("<div class='org-header'></div>")
+			.text(signIn_FindYourOrgText)
+			.prependTo(nonCandidateContainer);
+
+		// Add search header only displayed in IE 11+
+		$("<div class='search-header'></div>")
+			.text(signIn_FilterOptionsPlaceholder)
+			.prependTo(nonCandidateContainer);
+
+		// Add remaining customers on SSO to the nonCandidates list
+		var nonCandidateElements = $("#bySelection > div.noncandidates > div.idp");
+		UserWeb.Login.NonCandidates = [];
+		for (var i = 0; i < nonCandidateElements.length; i++)
+		{
+			UserWeb.Login.NonCandidates.push($(nonCandidateElements[i]));
+		}
+
+		// Add customers not on SSO to the nonCandidates list to sort them alphabetically
+		var nonSSOCandidates = data.NonSSOCustomers;
+		if (nonSSOCandidates && nonSSOCandidates.length > 0)
+		{
+			for (var i = 0; i < nonSSOCandidates.length; i++)
+			{
+				// Add the IDP option to other options list only if it wasn't already added to the candidates list
+				// Non SSO Candidates will not have a claims provider ID, so we compare the ID with the CandidateID which is either ID (non SSO) or ClaimsProviderID (SSO)
+				if (UserWeb.Login.CandidateIDs.indexOf("" + nonSSOCandidates[i].ID + "") == -1)
+				{
+					// Create an option for this non SSO customer
+					var nonSSOContainer = UserWeb.Login.GetNonSSOCustomerContainer(nonSSOCandidates[i].ID, nonSSOCandidates[i].Name, nonSSOCandidates[i].Synonyms);
+
+					// Setup App Market login
+					if (nonSSOCandidates[i].ID == "00000000-0000-0000-0000-000000000000")
+					{
+						nonSSOContainer.attr("onclick", "UserWeb.Login.SetupOtherLogin('AppMarket'); return false;");
+					}
+
+					// Setup FHIR login
+					if (nonSSOCandidates[i].ID == "00000000-0000-0000-0000-000000000001")
+					{
+						nonSSOContainer.attr("onclick", "UserWeb.Login.SetupOtherLogin('FHIR'); return false;");
+						nonSSOContainer[0].getElementsByClassName("customer-icon")[0].style.backgroundImage = "url(" + UserWeb.Login.URL + "Images/EpicOnFHIR-Icon.png)";
+					}
+
+					nonCandidateContainer.append(nonSSOContainer);
+					UserWeb.Login.NonCandidates.push(nonSSOContainer);
+				}
+			}
+
+			nonCandidateContainer.append(nonSSOContainer);
+			UserWeb.Login.NonCandidates.push(nonSSOContainer);
+		}
+
+		if (UserWeb.Login.Affiliates)
+		{
+			var userwebIDP = $(".userweb-idp");
+			var container = $("#bySelection > div.noncandidates");
+
+			// Refresh
+			nonCandidateElements = $("#bySelection > div.noncandidates > div.idp");
+			var candidateElements = $("#bySelection > div.candidates");
+
+			for (var i in UserWeb.Login.Affiliates)
+			{
+				var affiliate = UserWeb.Login.Affiliates[i];
+				var isCandidate = (candidateElements.find("div.idp[data-id='affiliate-" + affiliate.ID + "']").length > 0);
+
+				if (!isCandidate)
+				{
+					var idp = UserWeb.Login.DrawAffiliate(affiliate, userwebIDP, nonCandidateElements, container);
+
+					if (idp != null)
+					{
+						UserWeb.Login.NonCandidates.push(idp);
+					}
+				}
+			}
+		}
+
+		// Alphabetically sort all the non-candidate IDPs and move them to the non-candidate container
+		UserWeb.Login.NonCandidates.sort(UserWeb.Login.Sort);
+
+		var resultsWrapper = $("<div class='search-results'></div>");
+
+		for (var i = 0; i < UserWeb.Login.NonCandidates.length; i++)
+		{
+			var nonCandidate = UserWeb.Login.NonCandidates[i];
+			var nonCandidateClaimsProviderID = nonCandidate.attr("data-claimsproviderid");
+			if (!UserWeb.Login.HasImplementing(nonCandidateClaimsProviderID))
+			{
+				nonCandidate.attr("tabindex", 0)
+					.appendTo(resultsWrapper);
+			}
+		}
+		resultsWrapper.appendTo(nonCandidateContainer);
+
+		// Add helper text to narrow search if there are too many results
+		// This needs to be done here, as opposed to earlier, to make sure that it stays on the bottom.
+		var signIn_SearchTooLarge = "Can't find your organization? Try narrowing your search.";
+		if ($("#searchTooLargeMessage").length == 0) 
+		{
+			var backToSearchWrapper = $("<div class='search-too-large' aria-live='polite' role='status'></div>")
+			$("<span id='searchTooLargeMessage'></span>")
+				.text(signIn_SearchTooLarge)
+				.appendTo(backToSearchWrapper);
+			$("<a class='back-to-search focus-search' tabindex='0'>Back to search</a>")
+				.on("click keypress", function (event) 
+				{
+					if (event.type == "click" || (event.type == "keypress" && (event.keyCode == 32 || event.keyCode == 13))) 
+					{
+						$("#idpSearch").focus();
+						return (false);
+					}
+				})
+				.appendTo(backToSearchWrapper)
+			backToSearchWrapper.appendTo(nonCandidateContainer);
+		}
+
+		// Display the full list
+		$("#bySelection").addClass(" show-more");
+		var idpSearch = $("#idpSearch");
+		idpSearch.focus();
+
+		// Hide the results by default
+		resultsWrapper.hide();
+
+		$("#contentWrapper")
+			.addClass("show-full-list")
+			.css("top", "");
+	},
+
+	SortBefore: function UserWeb$Login$SortBefore(elements, text)
+	{
+		var before = null;
+		text = text.toLowerCase().trim();
+
+		elements.each(function ()
+		{
+			var val = $(this).text().trim().toLowerCase();
+
+			// Sort before?
+			if (before == null && text.localeCompare(val) < 1)
+			{
+				before = $(this);
+			}
+		});
+
+		return (before);
+	},
+
+	UpdateIDPList: function UserWeb$Login$UpdateIDPList()
+	{
+		var xhr = new XMLHttpRequest();
+		xhr.withCredentials = true;
+		xhr.onreadystatechange = function ()
+		{
+			if (xhr.readyState == 4)
+			{
+				if (xhr.status == 200)
+				{
+					UserWeb.Login._UpdateIDPListCallback(xhr.responseText);
+				}
+				else
+				{
+					UserWeb.Login._UpdateIDPListCallback(null);
+				}
+			}
+		};
+		xhr.open("GET", UserWeb.Login.URL + "Account/GetClaimsProviderIDs", true);
+		xhr.send();
+	},
+
+	// Define the function that displays the updated IDP list
+	_UpdateIDPListCallback: function UserWeb$Login$_UpdateIDPListCallback(data)
+	{
+		// Get the parent selection container
+		var claimsProviderContainer = $("#bySelection");
+		UserWeb.Login.TabIndex = 1;
+
+		var parsedData = JSON.parse(data);
+		UserWeb.Login.Candidates = parsedData.Candidates;
+		UserWeb.Login.Implementing = parsedData.Implementing;
+		UserWeb.Login.IDPSynonyms = parsedData.IDPSynonyms;
+		UserWeb.Login.Affiliates = parsedData.Affiliates;
+		UserWeb.Login.CandidateIDs = [];
+		for (var i = 0; i < UserWeb.Login.Candidates.length; i++)
+		{
+			UserWeb.Login.CandidateIDs.push(UserWeb.Login.Candidates[i].CandidateID);
+		}
+
+
+		// Update the synonyms for all IDPs
+		var idps = $("#bySelection > div.idp");
+		var userwebIDP = null;
+		var testSSOIDP = null;
+		for (var i = 0; i < idps.length; i++)
+		{
+			var idp = $(idps[i]);
+			var candidate = UserWeb.Login.GetCandidateByClaimsProviderID(idp.attr("data-claimsproviderid"));
+
+			var text = idp.text().trim().toLowerCase();
+			if (candidate != null)
+			{
+				var synonyms = (candidate.Synonyms != null ? candidate.Synonyms.toLowerCase() : "");
+				idp.attr("data-synonyms", synonyms + ", " + text);
+
+				// Set up the image
+				UserWeb.Login.SetCustomerIcon(idp.find("span.customer-icon"), candidate.ID, candidate.claimsProviderID);
+
+				idp.attr("data-id", candidate.ID);
+			}
+			else
+			{
+				// If IDP is not a customer option like "UserWeb Account", add inner text as synonyms
+				idp.attr("data-synonyms", text);
+			}
+
+			// Hang on to this for later
+			if (text == "userweb account")
+			{
+				userwebIDP = idp;
+			}
+			else if (text == "test sso account")
+			{
+				testSSOIDP = idp;
+			}
+		}
+
+
+		var pilotSSOCookie = UserWeb.Login.GetCookieValue("pilotSSO");
+		if (pilotSSOCookie == null)
+		{
+			// If any likely candidate IDPs were found, display them
+			if (UserWeb.Login.Candidates && UserWeb.Login.Candidates.length > 0)
+			{
+				// Move all the candidate IDPs to the candidate container in the order they were provided in the candidate list, which is the order of their rank
+				var candidateContainer = $("<div class='candidates' />")
+					.appendTo(claimsProviderContainer);
+				for (var i = 0; i < UserWeb.Login.Candidates.length; i++)
+				{
+					var candidate = UserWeb.Login.Candidates[i];
+					var candidateIDP = $("div.idp[data-claimsproviderid='" + candidate.CandidateID + "']");
+
+					if (candidateIDP.length > 0)
+					{
+						candidateIDP.attr("tabindex", 0)
+							.appendTo(candidateContainer);
+					}
+					else
+					{
+						// The claims provider is using UserWeb authentication and is still not on SSO. Create an element and add it as a candidate to display at the top
+						UserWeb.Login.GetNonSSOCustomerContainer(candidate.CandidateID, candidate.Name, "")
+							.attr("tabindex", 0)
+							.appendTo(candidateContainer);
+					}
+				}
+
+				// Add affiliates for all candidate customers
+				for (var i = 0; i < UserWeb.Login.Candidates.length; i++)
+				{
+					var candidate = UserWeb.Login.Candidates[i];
+
+					UserWeb.Login.DrawAffiliates(candidate.CandidateID, userwebIDP, claimsProviderContainer, candidateContainer);
+				}
+
+				// Copy UserWeb Account to the recommended list
+				if (UserWeb.Login.IsQA && userwebIDP != null)
+				{
+					userwebIDP.attr("tabindex", 0);
+					candidateContainer.append(userwebIDP.clone(true));
+
+					UserWeb.Login.UpdateLoginContainerHeight();
+				}
+				
+				// Add Test SSO to list if cookie is present
+				var testSSOCookie = UserWeb.Login.GetCookieValue("TestSSOLogin");
+				if (testSSOCookie != null && testSSOIDP != null)
+				{
+					testSSOIDP.attr("tabindex", UserWeb.Login.TabIndex++);
+					candidateContainer.append(testSSOIDP.clone(true));
+
+					UserWeb.Login.UpdateLoginContainerHeight();
+				}
+
+
+				// Add the "Choose another option..." link
+				var signIn_OtherOptions = "I'm from a different organization";
+				$("<a class='show-more' tabindex='" + 0 + "'>" + signIn_OtherOptions + "</a>")
+					.append("<span class='spinner'></span>")
+					.on("click", UserWeb.Login.OtherSignInOptions)
+					.on("keypress", UserWeb.Login.OtherSignInOptions)
+					.appendTo(claimsProviderContainer);
+			}
+			else
+			{
+				// If no candidate IDPs were found, immediately display the full list
+				claimsProviderContainer.addClass("show-more");
+
+				UserWeb.Login.GetNonSSOCustomers();
+			}
+		}
+
+
+		// Create the non-candidate containers
+		var nonCandidateContainer = $("<div class='noncandidates' />")
+			.appendTo(claimsProviderContainer);
+
+		// Candidate container
+		var candidateContainer = $.find("div.candidates");
+
+		// Create the implementing customer containers
+		var signIn_ComingSoon = "Coming Soon, Not Available Yet";
+		var implementingContainer = $("<div class='implementing' />")
+			.append("<h2>" + signIn_ComingSoon + "</h2>")
+			.appendTo(claimsProviderContainer);
+
+
+		// Move all the non candidate elements to respective containers
+		var nonCandidateElements = $("#bySelection > div.idp");
+		var implementingCandidates = [];
+		for (var i = 0; i < nonCandidateElements.length; i++)
+		{
+			// Move the IDP option to non candidate container or implementing container
+			var nonCandidate = $(nonCandidateElements[i]);
+			var nonCandidateClaimsProviderID = nonCandidate.attr("data-claimsproviderid");
+			var nonCandidateID = nonCandidate.attr("data-id");
+			var addToNonCandidate = true;
+			if (UserWeb.Login.HasImplementing(nonCandidateClaimsProviderID))
+			{
+				nonCandidate.attr("tabIndex", 0);
+				implementingContainer.append(nonCandidate);
+				implementingCandidates.push(nonCandidate);
+
+				addToNonCandidate = false;
+			}
+			else if (UserWeb.Login.CandidateIDs.indexOf(nonCandidateID) > -1 && $(candidateContainer).find("[data-id='" + nonCandidateID + "']") && $(candidateContainer).find("[data-claimsproviderid='AD Authority']"))
+			{
+				// Remove the non-SSO candidate that got added
+				$(candidateContainer).find("div.idp").each(function ()
+				{
+					if ($(this).data("id") == nonCandidateID && $(this).data("claimsproviderid") == "AD Authority" && $(this).text().trim().toLowerCase() == nonCandidate.text().trim().toLowerCase())
+					{
+						// SSO candidate option not listed as a candidate, replace the candidate non-SSO option with this one
+						$(this).insertAfter(nonCandidate);
+						$(this).remove();
+
+						addToNonCandidate = false;
+					}
+				});
+			}
+
+			if (addToNonCandidate)
+			{
+				nonCandidate.attr("tabIndex", 0);
+				nonCandidateContainer.append(nonCandidate);
+			}
+		}
+
+		// Show the pilot list option if the cookie "pilotSSO" is set
+		if (pilotSSOCookie != null)
+		{
+			if (!claimsProviderContainer.hasClass("show-pilot-list"))
+			{
+				claimsProviderContainer.addClass("show-pilot-list");
+				$("#contentWrapper").addClass("show-pilot-list");
+			}
+
+			// Sort and display the implementing customers
+			implementingCandidates.sort(UserWeb.Login.Sort);
+			for (var i = 0; i < implementingCandidates.length; i++)
+			{
+				implementingContainer.append(implementingCandidates[i]);
+			}
+		}
+
+		// Re-display the list (which was hidden in CSS initially)
+		claimsProviderContainer.addClass("sorted");
+	},
+
+	GetCandidateByClaimsProviderID: function UserWeb$Login$GetCandidateByClaimsProviderID(claimsProviderID, ID)
+	{
+		for (var i = 0; i < UserWeb.Login.IDPSynonyms.length; i++)
+		{
+			var idpSynonym = UserWeb.Login.IDPSynonyms[i];
+			if ((claimsProviderID && idpSynonym.claimsProviderID == claimsProviderID) || (ID && idpSynonym.ID == ID))
+			{
+				return (idpSynonym);
+			}
+		}
+
+		return (null);
+	},
+
+	HasImplementing: function UserWeb$Login$HasImplementing(claimsProviderID)
+	{
+		return (UserWeb.Login.Implementing.indexOf(claimsProviderID) > -1);
+	},
+
+	OtherSignInOptions: function UserWeb$Login$OtherSignInOptions(event)
+	{
+		var target = $(event.target);
+		if (event.type == "click" || (event.type == "keypress" && (event.keyCode == 32 || event.keyCode == 13)))
+		{
+			if (!target.hasClass("active"))
+			{
+				target.addClass("active");
+				UserWeb.Login.GetNonSSOCustomers();
+			}
+		}
+	},
+
+	// get a non SSO customer IDP option HTML element
+	GetNonSSOCustomerContainer: function UserWeb$Login$GetNonSSOCustomerContainer(id, name, synonyms)
+	{
+		if (synonyms == null)
+		{
+			synonyms = "";
+		}
+		if (synonyms.indexOf(name.toUpperCase()) == -1)
+		{
+			synonyms += ", " + name;
+		}
+
+		var container = $("<div class='idp' />")
+			.attr("onkeypress", "if (event && (event.keyCode == 32 || event.keyCode == 13)) HRD.selection('AD Authority');")
+			.attr("onclick", "HRD.selection('AD Authority'); return false;")
+			.attr("data-claimsproviderid", "AD Authority")
+			.attr("data-ID", id)
+			.attr("data-synonyms", synonyms.toLowerCase());
+
+		$("<div class='idpDescription float' />")
+			.append(UserWeb.Login.SetCustomerIcon(null, id))
+			.append($("<span class='largeTextNoWrap indentNonCollapsible'></span>").text(name))
+			.appendTo(container);
+
+		return (container);
+	},
+
+	CheckAccountStatus: function UserWeb$Login$CheckAccountStatus(username, password)
+	{
+		if (UserWeb.Login.CheckingAccountStatus)
+		{
+			return;
+		}
+		UserWeb.Login.CheckingAccountStatus = true;
+
+		$("#userNameInput").css("background-image", "url(" + UserWeb.Login.URL + "Images/spinner.gif)")
+			.css("background-repeat", "no-repeat")
+			.css("background-position", "right center");
+
+		var params = { "username": username, "password": password };
+
+		// If XMLHttpRequest is supported and CORS is supported
+		var xhr = new XMLHttpRequest();
+		xhr.onreadystatechange = function ()
+		{
+			if (xhr.readyState == 4)
+			{
+				if (xhr.status == 200)
+				{
+					UserWeb.Login._CheckAccountStatusCallback(xhr.responseText);
+				}
+				else if (xhr.status == 429)
+				{
+					setTimeout(function ()
+					{
+						UserWeb.Login.CheckingAccountStatus = false;
+						UserWeb.Login.SubmitLoginRequest();
+					}, 1000);
+				}
+				else
+				{
+					$("#loginForm").submit();
+				}
+			}
+		};
+		xhr.open("POST", UserWeb.Login.URL + "Account/CheckAccountStatus", true);
+		xhr.setRequestHeader("Content-Type", "text/plain");
+		xhr.withCredentials = true;
+		xhr.send(JSON.stringify(params));
+	},
+
+	_CheckAccountStatusCallback: function UserWeb$Login$_CheckAccountStatusCallback(data)
+	{
+		var accountStatusDetails = JSON.parse(data);
+
+		// AccountStatus == 1 means that the user's account is expired
+		if (accountStatusDetails.AccountStatus == 1)
+		{
+			var form = $("<form method='post' />");
+
+			if (accountStatusDetails.IsEpicEarthUser && !accountStatusDetails.TrustedEmail)
+			{
+				// For users who don't have whitelisted emails, but can renew through Epic Earth
+				form.attr("action", UserWeb.Login.URL + "Account/EpicEarthRenewal");
+
+				$("<input type='hidden' name='customerName' />")
+					.val(accountStatusDetails.CustomerName)
+					.appendTo(form);
+				$("<input type='hidden' name='email' />")
+					.val(accountStatusDetails.EmailAddress)
+					.appendTo(form);
+			}
+			else if (accountStatusDetails.CannotRenew)
+			{
+				window.location.href = UserWeb.Login.URL + "Account/CannotRenew?r=" + accountStatusDetails.CannotRenew;
+				return;
+			}
+			else
+			{
+				form.attr("action", UserWeb.Login.URL + "Account/EmployerVerification");
+
+				$("<input type='hidden' name='username' />")
+					.val($("#userNameInput").val())
+					.appendTo(form);
+				$("<input type='hidden' name='email' />")
+					.val(accountStatusDetails.EmailAddress)
+					.appendTo(form);
+				$("<input type='hidden' name='expiredAccountToken' />")
+					.val(accountStatusDetails.ExpiredAccountToken)
+					.appendTo(form);
+				$("<input type='hidden' name='returnAddress' />")
+					.val(window.location.href)
+					.appendTo(form);
+			}
+
+			form.appendTo($("body"))
+				.submit();
+		}
+		else if (accountStatusDetails.AccountStatus == 2 && accountStatusDetails.ID)
+		{
+			// AccountStatus == 2 means that the user's account has been migrated to SSO
+			window.location.href = UserWeb.Login.URL + "Account/SSORedirect/" + accountStatusDetails.ID + "?domain=" + accountStatusDetails.Domain;
+		}
+		else
+		{
+			// All other account statuses should be handled normally
+			$("#loginForm").submit();
+		}
+	},
+
+	SubmitLoginRequest: function UserWeb$Login$SubmitLoginRequest()
+	{
+		var u = new InputUtil();
+		var e = new LoginErrors();
+
+		// Remove any domain name currently on the username
+		// A domain would have been added automatically if the user got their username or password wrong and it posted back
+		UserWeb.Login.RemoveDomain();
+
+		// Ensure that a username was entered
+		var username = $("#userNameInput");
+		if (!username.val())
+		{
+			u.setError(username, e.userNameFormatError);
+			return (false);
+		}
+
+		// Ensure that a password was entered
+		var password = $("#passwordInput");
+		if (!password.val())
+		{
+			u.setError(password, e.passwordEmpty);
+			return (false);
+		}
+
+		// Ensure that the password is less than 128 characters, which is the max length for a password in the UserWeb database
+		if (password.val().length > 127)
+		{
+			u.setError(password, "Password too long.");
+			return (false);
+		}
+
+		// ADFS requires a domain to be appended to the username, which we don't want the user to enter
+		// So remove the form name of the default username field so it doesn't get submitted,
+		// then add a hidden username field with the original field name, so that we can invisibly add the default domain
+		var usernameHidden = $("#userNameInputHidden");
+		if (usernameHidden.length == 0)
+		{
+			// Rename the old element so that it doesn't get submitted
+			username.attr("name", "");
+
+			// Create a new hidden element to submit the prefixed username to the server without showing it to the user
+			usernameHidden = $("<input id='userNameInputHidden' name='UserName' type='hidden' />")
+				.insertAfter(username);
+		}
+		// Set the value of the new hidden username field to the default domain + the username that the user entered
+		usernameHidden.val("extranet.epicsys.com\\" + username.val());
+
+		try
+		{
+			// Ensure that the user's account isn't expired
+			UserWeb.Login.CheckAccountStatus(username.val(), password.val());
+		}
+		catch (err)
+		{
+			// In case the UserWeb server isn't reachable
+			$("#loginForm").submit();
+		}
+
+		return (false);
+	},
+
+	HandleAppMarketSignoutRequest: function UserWeb$Login$HandleAppMarketSignoutRequest()
+	{
+		var qs = UserWeb.Login.ParseQueryString();
+		if (!qs)
+		{
+			return;
+		}
+
+		var isSignoutRequest = ((qs["wa"] || "").toLowerCase() == "wsignout1.0");
+		// Get the wreply parameter values for Vendor Services, FHIR, and Open.epic only so that other customer endpoints are not impacted by this change
+		var wreplyParam = UserWeb.Login.IsAllowedSignoutReplyURL(qs["wreply"]) ? qs["wreply"] : "";
+
+		// Redirect to App Market if the wreply parameter was provided
+		if (isSignoutRequest && wreplyParam)
+		{
+			// Clear out the IP selection persistent cookie for App Marktet users
+			var persistentIPSelection = UserWeb.Login.GetCookieValue("MSISIPSelectionPersistent");
+			if (persistentIPSelection != null)
+			{
+				document.cookie = "MSISIPSelectionPersistent=" + encodeURIComponent('') + "; expires=-1; path=/; domain=.epic.com; secure; SameSite=None";
+			}
+
+			window.location.href = wreplyParam;
+		}
+	},
+
+	// Returns true only for absolute https URLs whose host is an Epic-owned Vendor Services, FHIR, or Open.epic host.
+	// wreply comes straight from the query string, so anything short of a scheme + host check on the parsed URL is an
+	// open redirect: a substring match also accepts "https://evil.example/open" and "javascript:...open...".
+	IsAllowedSignoutReplyURL: function UserWeb$Login$IsAllowedSignoutReplyURL(url)
+	{
+		if (!url)
+		{
+			return (false);
+		}
+
+		// Parse with an anchor so the browser reports the real scheme and host, which handles credential and
+		// path tricks such as "https://open.epic.com@evil.example/" and "https://evil.example/open.epic.com"
+		var link = document.createElement("a");
+		link.href = url;
+
+		// The trailing part of the leading label covers the per-environment names, i.e., vendorservices-admin.epic.com
+		return (link.protocol == "https:" && /^(vendorservices|fhir|open)[a-z0-9-]*\.epic\.com$/.test((link.hostname || "").toLowerCase()));
+	},
+
+	_AddResources: function UserWeb$Login$_AddResources(data)
+	{
+		for (var i in data)
+		{
+			UserWeb.Login.Resources[i] = data[i];
+		}
+	},
+
+	SetCustomerIcon: function UserWeb$Login$SetCustomerIcon(element, ID, claimsProviderID)
+	{
+		if (!element)
+		{
+			element = $("<span />");
+		}
+		element.addClass("customer-icon usw-customer-icon-large");
+		if (ID)
+		{
+			var affiliate = UserWeb.Login.FindAffiliate(ID, claimsProviderID);
+			if (affiliate && affiliate.HasLogo)
+			{
+				element.addClass("usw-aid" + affiliate.ID + "-large");
+			}
+			else
+			{
+				element.addClass("usw-cid" + ID + "-large");
+			}
+		}
+		return (element);
+	},
+
+	FindAffiliate: function UserWeb$Login$FindAffiliate(ID, claimsProviderID)
+	{
+		if (!ID || !claimsProviderID || !UserWeb.Login.Affiliates)
+		{
+			return (null);
+		}
+
+		var found = null;
+		for (var i in UserWeb.Login.Affiliates)
+		{
+			var affiliate = UserWeb.Login.Affiliates[i];
+			// If the affiliate isn't for this customer, or isn't connected to an SSO provider, we can ignore it
+			if (affiliate.Hub != ID || !affiliate.ClaimsProviderIDs || !affiliate.ClaimsProviderIDs.length)
+			{
+				continue;
+			}
+
+			// We run Distinct() on ClaimsProviderIDs, which means if there is more than one entry, the Connect site maps to multiple SSO providers and we can't use it
+			if (affiliate.ClaimsProviderIDs.length > 1)
+			{
+				continue;
+			}
+
+			// Does it match?
+			if (affiliate.ClaimsProviderIDs[0] != claimsProviderID)
+			{
+				continue;
+			}
+
+
+			// If there are multiple Connect sites pointing to this SSO provider, we can't use it
+			if (found)
+			{
+				return (null);
+			}
+
+			found = affiliate;
+		}
+
+		return (found);
+	},
+
+	DrawAffiliates: function UserWeb$Login$DrawAffiliates(candidateID, userwebIDP, sourceContainer, candidateContainer)
+	{
+		var idpSynonym = UserWeb.Login.GetCandidateByClaimsProviderID(candidateID, candidateID);
+		if (idpSynonym == null)
+		{
+			return;
+		}
+
+		for (var i in UserWeb.Login.Affiliates)
+		{
+			var affiliate = UserWeb.Login.Affiliates[i];
+			if (affiliate.Hub == idpSynonym.ID)
+			{
+				UserWeb.Login.DrawAffiliate(affiliate, userwebIDP, sourceContainer.find(".idp"), candidateContainer);
+			}
+		}
+	},
+
+	DrawAffiliate: function UserWeb$Login$DrawAffiliate(affiliate, userwebIDP, sourceContainer, targetContainer)
+	{
+		var affiliateNameLower = affiliate.Name.trim().toLowerCase();
+		var idp = null;
+
+		if (affiliate.ClaimsProviderIDs && affiliate.ClaimsProviderIDs.length)
+		{
+			var found = false;
+
+			for (var n = 0; n < affiliate.ClaimsProviderIDs.length; n++)
+			{
+				var claimsProviderID = affiliate.ClaimsProviderIDs[n];
+				if (claimsProviderID)
+				{
+					sourceContainer.each(function ()
+					{
+						if ($(this).data("claimsproviderid") == claimsProviderID)
+						{
+							// If the Connect site is using an existing SSO connection, make a copy of that
+							idp = $(this);
+
+							if (targetContainer.find(idp).length &&
+								idp.find(".largeTextNoWrap").text().trim().toLowerCase() == affiliateNameLower)
+							{
+								// Same name?
+								found = true;
+							}
+						}
+					});
+				}
+			}
+
+			// If the Connect site has already been drawn to the page, skip it
+			if (found)
+			{
+				return (null);
+			}
+		}
+
+		if (!idp || idp.length == 0)
+		{
+			// All non-SSO Connect sites point to UserWeb Account
+			idp = userwebIDP;
+		}
+
+
+		idp = idp.first().clone(true)
+			.removeClass("userweb-idp")
+			.attr("data-synonyms", affiliateNameLower)
+			.attr("data-id", "affiliate-" + affiliate.ID);
+
+
+		var before = UserWeb.Login.SortBefore(targetContainer.find(".idp"), affiliate.Name);
+		if (before)
+		{
+			before.before(idp);
+		}
+		else
+		{
+			targetContainer.append(idp);
+		}
+
+		idp.find(".largeTextNoWrap").text(affiliate.Name);
+
+		var logo = idp.find(".customer-icon")
+			.removeClass()
+			.css("backgroundImage", "")
+			.addClass("customer-icon usw-customer-icon-large");
+
+		if (affiliate.HasLogo)
+		{
+			logo.addClass("usw-aid" + affiliate.ID + "-large");
+		}
+		else
+		{
+			logo.addClass("usw-cid" + affiliate.Hub + "-large");
+		}
+
+		return (idp);
+	},
+
+	GetCookieValue: function UserWeb$Login$GetCookieValue(name)
+	{
+		var cookieValue = null;
+		if (document.cookie && document.cookie != "")
+		{
+			var cookies = document.cookie.split(";");
+			for (var i = 0; i < cookies.length; i++)
+			{
+				var cookie = cookies[i].trim();
+				// Does this cookie string begin with the name we want?
+				if (cookie.substring(0, name.length + 1) == (name + "="))
+				{
+					cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+					break;
+				}
+			}
+		}
+		return (cookieValue);
+	},
+
+	// Define a function that strips domains from usernames
+	RemoveDomain: function UserWeb$Login$RemoveDomain()
+	{
+		var input = $("#userNameInput");
+		var username = input.val();
+
+		// Remove a leading domain from a sAMAccountName, i.e., epic\jsmith
+		var slashPosition = username.lastIndexOf("\\");
+		if (slashPosition > -1 && slashPosition + 1 < username.length)
+		{
+			input.val(username.substring(slashPosition + 1));
+		}
+
+		// Remove a trailing domain from a UPN, i.e., jsmith@epic.com
+		var atPosition = username.indexOf("@");
+		if (atPosition > -1)
+		{
+			input.val(username.substring(0, atPosition));
+		}
+	},
+
+	// Define a function that strips domains from usernames
+	Sort: function UserWeb$Login$Sort(a, b)
+	{
+		var aText = a.text();
+		var bText = b.text();
+
+		return (aText.localeCompare(bText));
+	},
+
+	jQueryDefined: function UserWeb$Login$jQueryDefined()
+	{
+		return (typeof ($) !== "undefined");
+	},
+
+	LoadScript: function UserWeb$Login$LoadScript(url, callback)
+	{
+		// Adding the script tag to the head as suggested before
+		var head = document.head;
+		var script = document.createElement("script");
+		script.type = "text/javascript";
+		script.src = url;
+
+		script.onreadystatechange = callback;
+		script.onload = callback;
+
+		// Fire the loading
+		head.appendChild(script);
+	},
+
+	ParseQueryString: function UserWeb$Login$ParseQueryString(queryString)
+	{
+		var qs = {};
+		if (!window.location.search)
+		{
+			return (qs);
+		}
+
+		var url = (queryString || window.location.search.substr(1)).split("&");
+		for (var i = 0; i < url.length; i++)
+		{
+			var part = url[i];
+			if (part)
+			{
+				var piece = part.split("=", 2);
+				var value = "";
+				if (piece.length != 1)
+				{
+					value = decodeURIComponent(piece[1].replace(/\+/g, " "));
+				}
+				qs[piece[0]] = value;
+			}
+		}
+		return (qs);
+	},
+	
+	IsPreviewBot: function UserWeb$Login$IsPreviewBot() 
+	{
+		var currentUserAgent = navigator.userAgent || "";
+		var previewBotUserAgents = [
+			"MicrosoftPreview", "BingPreview", "BingBot", // Microsoft bots  (link previews and bing)
+			"Googlebot", "GoogleOther", "adsbot", // Google bots (ads and indexing)
+			"FacebookExternalHit", "Meta-", // Facebook Bots (preview and ads)
+			"DuckDuckBot", // DuckDuckGo (indexing and preview)
+			"Slurp", // Yahoo (indexing and preview)
+			"applebot", "facebot twitterbot", // Apple mail preview and siri (link previews and siri)
+			"amazonbot" // Amazon bot (crawler for alexa)
+		];
+		
+		return (previewBotUserAgents.some(b => currentUserAgent.toLowerCase().indexOf(b.toLowerCase()) !== -1));
+	},
+
+	ShowPreviewMessage: function UserWeb$Login$ShowPreviewMessage()
+	{
+		var fullPage = document.getElementById("fullPage");
+		if (fullPage) {
+			fullPage.innerHTML = "<h1>Epic UserWeb Sign-in</h1>";
+		}
+	},
+	
+	UpdateLoginContainerHeight: function UserWeb$Login$UpdateLoginContainerHeight()
+	{
+		// Figure out a new height for the container
+		setTimeout(function ()
+		{
+			var wrapper = $("#contentWrapper");
+			wrapper.css("top", "calc(50% - " + (wrapper.outerHeight() / 2 + 20) + "px)");
+		}, 100);
+	}
+}
+
+
+if (UserWeb.Login.IsPreviewBot())
+{
+	UserWeb.Login.ShowPreviewMessage();
+}
+else
+{
+	UserWeb.Login.Initialize();
+
+	if (!UserWeb.Login.jQueryDefined())
+	{
+		UserWeb.Login.LoadScript("/adfs/portal/script/jquery-3.7.1.min.js", UserWeb.Login.Run);
+	}
+	else
+	{
+		UserWeb.Login.Run();
+	}
+}
+
+//]]>
+</script>
+
+
+    </body>
+</html> 
+

@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# " class=" js" data-once="drupal-dialog-deprecation-listener"><head>
+  <meta charset="utf-8">
+<link rel="canonical" href="https://developer.bcbsfl.com/interop/interop-developer-portal/product/1017/api/948">
+<meta name="MobileOptimized" content="width">
+<meta name="HandheldFriendly" content="true">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/themes/fbportal/favicon.ico" type="image/vnd.microsoft.icon">
+
+    <title>Prior Auth Notification API | API Developer Portal</title>
+    <link rel="stylesheet" media="all" href="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/files/css/css_DFgiVTSCFQnYqRqPVNDyDK3Lmxaq9ieGih6YTjCACjg.css?delta=0&amp;language=en&amp;theme=fbportal&amp;include=eJxtT1GyAjEIuxDPHomhLVbGtjAtq-7t7Tr68_SLJEwgIZOEZBIiTUlAH8oPqzp4QNLeOTn6hRuHPNTE_4lTk1DFxlkIq_TrBN4wqV6F12hWhXri8EvESIOBH3741vnNqJ7eFM7RdDjVUKpGqn_T96UXuGjn3dTDB-CxYZDYjvAtpBUdjApjVcpoQ8vgOcO3BAvkLfm7_3eVH-1Or9ow9-ncDiPDTX0FW7_xLrmwz3CWG0-n8QQcrIth">
+<link rel="stylesheet" media="all" href="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/files/css/css_DH-hssgqrId2UJBYZg2Jt-ouy5D-BqcIFGtUWvH3Y5g.css?delta=1&amp;language=en&amp;theme=fbportal&amp;include=eJxtT1GyAjEIuxDPHomhLVbGtjAtq-7t7Tr68_SLJEwgIZOEZBIiTUlAH8oPqzp4QNLeOTn6hRuHPNTE_4lTk1DFxlkIq_TrBN4wqV6F12hWhXri8EvESIOBH3741vnNqJ7eFM7RdDjVUKpGqn_T96UXuGjn3dTDB-CxYZDYjvAtpBUdjApjVcpoQ8vgOcO3BAvkLfm7_3eVH-1Or9ow9-ncDiPDTX0FW7_xLrmwz3CWG0-n8QQcrIth">
+
+      <script src="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/files/js/js_08tqP43wt0A4nj703Zb1wklLxZ2qf_u2eFvrPaDu8xY.js?scope=header&amp;delta=0&amp;language=en&amp;theme=fbportal&amp;include=eJxtUFtyxCAMuxC7HIkx4BA3BLvGeeztSzp9d78syxqNLBBKAYQ8nlJZUV1ktm4K4r9QEMVAjezHUVh4H_LErWGyYDOu6LOyDNlvcqLzZhArZoXy53Z5TJWPGVqu73aKnpqhNqj3l9cN9XGfWFeHW0jMC-EYq1SCltA_Ix2eVqktI8wmw-RjdVMUVoPqS-UI9dbtMfjiJm4GB3a-on7je9-Lo7he7aTQsXfiFtKMafHP6U_16q8vnEDBUBnyqI-LDqX_T7kB8pbMR-iU3M42Ig2PcFAuaH2Ut2M30Dc-raht"></script>
+<script src="https://developer.bcbsfl.com/interop/interop-developer-portal/libraries/fontawesome/js/all.min.js?v=6.4.2" defer=""></script>
+
+        </head>
+<body class="context--product-1017-api-948 user-registry-oidc route-productapi ur-count-3 role-anonymous path-product context-product-1017-api-948 has-glyphicons bx--global-light-ui">
+<div class="visually-hidden" role="complementary" aria-label="Skip to main content">
+  <a href="#main-content" class="visually-hidden focusable skip-link">
+    Skip to main content  </a>
+</div>
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas="">
+        
+          <header>
+                <div class="region region-topbar">
+    <section id="block-fbportal-navbartop" class="block block-block-content block-navbar-top block-block-content0bdd871b-b6e2-4ad2-948b-cfdfef660d88 clearfix" aria-label="Navbar Top">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><div class="head"><div class="row"><div class="col-md-6 columns"><section class="block block-block"><ul class="clearfix d-sm-flx" id="topbar-selector"><li class="first leaf" data-mark="home"><a class="active-trail ext" href="https://floridablue.com" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)"><span class="vert-text">FloridaBlue.com</span></a></li></ul></section></div><div class="col-md-6 columns"><section class="block block-block"><ul class="right"><li><a class="lang contact global ext" href="https://www.floridablue.com/general/contact-us" target="_self" data-extlink="" rel="noopener nofollow noreferrer" title="(opens in a new window)"><span>Contact Us</span></a></li></ul></section></div></div></div></div>
+      
+  </section>
+
+
+  </div>
+
+            </header>
+    
+
+          <header class="section-header">
+                                                  <div class="row navbar navbar-default container" id="navbar">
+                              <div class="navbar-header col-md-8 col-sm-8 col-xs-3">
+                    <div class="region region-navigation">
+    <section id="block-fbportal-branding" class="block block-system block-site-branding block-system-branding-block clearfix" aria-label="Site branding">
+  
+    
+
+        <a class="logo navbar-btn pull-left" href="/interop/interop-developer-portal/" title="Home" rel="home">
+          <i class="fb-logo"></i>
+    </a>
+    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+      </section>
+
+<nav role="navigation" aria-labelledby="block-fbportal-main-menu-menu" id="block-fbportal-main-menu" class="main-menu block-main">
+            <h2 class="sr-only" id="block-fbportal-main-menu-menu">Main menu</h2>
+
+    <div id="navbar-collapse" class="navbar-collapse collapse">
+    
+              <ul class="menu nav navbar-nav">
+                            <li class="front home">
+        <a href="/interop/interop-developer-portal/" title="Portal homepage" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+                  </li>
+                        <li class="viewproductspage-1 api-products">
+        <a href="/interop/interop-developer-portal/product" title="Browse available APIs" data-drupal-link-system-path="product">API Products</a>
+                  </li>
+                        <li class="ibm-apimsupport support">
+        <a href="/interop/interop-developer-portal/support" title="How to get help" data-drupal-link-system-path="support">Support</a>
+                  </li>
+        </ul>
+  
+
+
+      </div>
+</nav>
+  </div>
+
+                </div>
+                <div class="navbar-right col-md-4 col-sm-4 col-xs-9">
+                    <div class="region region-navigation-right">
+    <nav role="navigation" aria-labelledby="block-fbportal-login-menu" id="block-fbportal-login" class="block-login">
+            
+  <h2 class="visually-hidden" id="block-fbportal-login-menu">Log in</h2>
+  
+
+        
+      <ul class="menu menu--login nav">
+                      <li class="first last">
+                                        <a href="/interop/interop-developer-portal/user/login" title="Sign in to your account" data-drupal-link-system-path="user/login">Sign in</a>
+              </li>
+        </ul>
+  
+
+  </nav>
+<section id="block-fbportal-searchiconblock" class="block block-ibm-apim block-search-icon-block block-ibm-apim-search-icon clearfix" aria-label="Search Icon Block">
+  
+    
+
+      
+<div class="ibmapimSearch" role="search" aria-label="Search this site">
+  <div class="imageContainer">
+    <a title="Search this site" href="/interop/interop-developer-portal/search/content">
+
+      <svg role="img" aria-labelledby="ibmapimSearchTitle" width="24" height="24" viewBox="0 0 32 32" fill-rule="evenodd">
+        <title id="ibmapimSearchTitle">Search this site</title>
+        <path d="M30,28.59,22.45,21A11,11,0,1,0,21,22.45L28.59,30ZM5,14a9,9,0,1,1,9,9A9,9,0,0,1,5,14Z" transform="translate(0 0)"></path>
+        
+      </svg>
+    </a>
+  </div>
+</div>
+  </section>
+
+
+  </div>
+
+                </div>
+
+                            </div>
+                  
+      </header>
+    
+
+
+  <div role="main" class="apicMainContent main-container container js-quickedit-main-content">
+    <div class="row">
+
+            
+                  <section class="col-sm-12" aria-label="Main content">
+
+                                      <div class="highlighted">  <div class="region region-highlighted">
+    <div data-drupal-messages-fallback="" class="hidden"></div>
+
+  </div>
+</div>
+                  
+                
+                
+                
+                          <a id="main-content"></a>
+            <div class="region region-content">
+      
+<div class="productApiWrapper">
+  <header class="titleSection">
+    <div class="titleInnerWrapper">
+      <div class="leftTitle">
+                                                  <div class="breadcrumb"><a href="/interop/interop-developer-portal/product">
+              Products</a> / <a href="/interop/interop-developer-portal/product/prior-authorization">Prior Authorization Product</a></div>
+                <div class="apicProductTitle apicApiTitle">
+                      <div class="apicApiIcon">
+              <img src="/interop/interop-developer-portal/modules/apic_api/images/api_06.png" alt="">
+            </div>
+                    <div class="apicProductTitleText">
+            <h1 id="node-948-title" class="productName apiName apicTruncate">Prior Auth Notification API</h1>
+                          <span class="apicProductVersion apiVersion">1.0.1</span>
+                                      <div class="apicApiState online"><span class="icon"></span><span class="text">online</span></div>
+                        
+  <div class="field field--name-apic-rating field--type-voting-api-field field--label-above">
+    <div class="field--label">Rating</div>
+              <div class="field--item"><div class="votingapi-widgets fivestar form-group"><form class="node-api-948-vote-apic-rating__vote-vote-votingapi-fivestar-form vote-form" id="vote-form" data-drupal-selector="node-api-948-vote-apic-rating-vote-vote-votingapi-fivestar-form" action="/interop/interop-developer-portal/product/1017/api/948" method="post" accept-charset="UTF-8">
+  <div class="bx--form-item js-form-item form-item js-form-type-select form-type-select js-form-item-value form-item-value form-no-label form-disabled form-group">
+        <div class="select-wrapper"><div class="br-wrapper br-theme-bootstrap-stars"><select autocomplete="off" data-result-value="-1" data-vote-value="-1" data-style="bootstrap-stars" data-show-own-vote="false" disabled="disabled" data-drupal-selector="edit-value" class="form-select form-control" id="edit-value" name="value" aria-labelledby="edit-value-label" data-once="processed" style="display: none;"><option value=""></option><option value="1">Poor</option><option value="2">Not so poor</option><option value="3">Average</option><option value="4">Good</option><option value="5">Very good</option></select><div class="br-widget br-readonly"><a href="#" data-rating-value="1" data-rating-text="Poor"></a><a href="#" data-rating-value="2" data-rating-text="Not so poor"></a><a href="#" data-rating-value="3" data-rating-text="Average"></a><a href="#" data-rating-value="4" data-rating-text="Good"></a><a href="#" data-rating-value="5" data-rating-text="Very good"></a><div class="br-current-rating"></div></div></div></div>
+        </div>
+<input autocomplete="off" data-drupal-selector="form-u0qfqeoozo5if5yfzcnguicimxxgqhuudzjbxi-dfs0" type="hidden" name="form_build_id" value="form-u0qFqEoOzO5if5yfZcngUICIMXxgqhuUDzJBXI_dFS0"><input data-drupal-selector="edit-node-api-948-vote-apic-rating-vote-vote-votingapi-fivestar-form" type="hidden" name="form_id" value="node_api_948_vote_apic_rating__vote_vote_votingapi_fivestar_form"><button data-drupal-selector="edit-submit" class="button button--primary js-form-submit form-submit btn-success btn icon-before" type="submit" id="edit-submit--2" name="op" value="Save" style="display: none;" data-once="drupal-ajax"><span class="icon glyphicon glyphicon-ok" aria-hidden="true"></span>
+Save</button>
+</form>
+</div>
+</div>
+          </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="rightTitle">
+                                        <div class="subscribeButton"><a href="/interop/interop-developer-portal/subscription?productId=1017" title="Get access to this API" class="subscribeButton button">Get access</a></div>
+          	                </div>
+    </div>
+  </header>
+  <div id="innerWrapper">
+          
+<article id="node-948" data-history-node-id="948" about="/interop/interop-developer-portal/node/948" aria-labelledby="node-948-title" class="node--id-948 node--type-api bx--global-light-ui apiprotocol-rest apiWrapper node--view-mode-full apitnodeid-948 apititle-prior-auth-notification-api apiversion-101 apistate-online apienforced-1" aria-label="Prior Auth Notification API">
+  <div class="explorerWrapper">
+    <apiconnect-explorer><a class="cds--skip-to-content" href="https://developer.bcbsfl.com/PriorAuthNotificationAPI_101/overview#main-explorer-content" tabindex="0">Skip to main content</a><section class="apiconnect-explorer" aria-label="explorer-root"><svg><symbol viewBox="0 0 32 32" fill-rule="evenodd" id="copy"><path d="M28,10V28H10V10H28m0-2H10a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V10a2,2,0,0,0-2-2Z" transform="translate(0)"></path><path d="M4,18H2V4A2,2,0,0,1,4,2H18V4H4Z" transform="translate(0)"></path></symbol><symbol viewBox="0 0 32 32" fill-rule="evenodd" id="download"><polygon points="26 15 24.59 13.59 17 21.17 17 2 15 2 15 21.17 7.41 13.59 6 15 16 25 26 15"></polygon><path d="M26,24v4H6V24H4v4H4a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2h0V24Z"></path></symbol></svg><button type="button" tabindex="0" class="expMenuCollapseButton" aria-label="Menu expand and collapse button" data-testid="mobile-menu-button"><div class="hamburger-icon"><span class="line"></span><span class="line"></span><span class="line"></span></div></button><div data-testid="split-view"><div class="SplitPane  vertical " style="display: flex; flex: 1 1 0%; height: 100%; position: absolute; outline: none; overflow: hidden; user-select: text; flex-direction: row; left: 0px; right: 0px;"><div class="Pane vertical Pane1  " style="flex: 0 0 auto; position: relative; outline: none; width: 320px;"><div class="apiconnect-explorer-menu stretch" data-testid="explorer-menu"><section aria-label="Menu" class="underMainBanner amp-margin"><div class="explorer-toc"><ul class="cds--side-nav__items"><li data-testid="total-apis-listed" class="cds--side-nav__menu-item apiMenu api-title-PriorAuthNotificationAPI api-version-101 api-rest"><ul class="apiContent"><li class="searchListItem"><div class="cds--layer-two"><div role="search" aria-label="Filter" class="cds--search cds--search--md search-input"><div class="cds--search-magnifier" tabindex="-1"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--search-magnifier-icon" xmlns="http://www.w3.org/2000/svg"><path d="M15,14.3L10.7,10c1.9-2.3,1.6-5.8-0.7-7.7S4.2,0.7,2.3,3S0.7,8.8,3,10.7c2,1.7,5,1.7,7,0l4.3,4.3L15,14.3z M2,6.5 C2,4,4,2,6.5,2S11,4,11,6.5S9,11,6.5,11S2,9,2,6.5z"></path></svg></div><label id="search__input-search" for="search__input" class="cds--label">Filter</label><input autocomplete="off" class="cds--search-input" id="search__input" placeholder="Filter" type="search" value=""><button aria-label="Clear search input" class="cds--search-close cds--search-close--hidden" title="Clear search input" type="button"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z"></path></svg></button></div></div><div class="menuViewChooser" data-floating-menu-container="true"><div class="menuFilter"><span class="cds--popover-container cds--popover--caret cds--popover--high-contrast cds--popover--bottom-end cds--tooltip cds--icon-tooltip"><div class="cds--tooltip-trigger__wrapper"><button title="Filter options" data-testid="tag-filter-options" aria-labelledby="tooltip-:re:" class="cds--btn cds--btn--md cds--layout--size-md cds--btn--ghost cds--btn--icon-only" type="button"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M30,8h-4.1c-0.5-2.3-2.5-4-4.9-4s-4.4,1.7-4.9,4H2v2h14.1c0.5,2.3,2.5,4,4.9,4s4.4-1.7,4.9-4H30V8z M21,12c-1.7,0-3-1.3-3-3 s1.3-3,3-3s3,1.3,3,3S22.7,12,21,12z"></path><path d="M2,24h4.1c0.5,2.3,2.5,4,4.9,4s4.4-1.7,4.9-4H30v-2H15.9c-0.5-2.3-2.5-4-4.9-4s-4.4,1.7-4.9,4H2V24z M11,20c1.7,0,3,1.3,3,3 s-1.3,3-3,3s-3-1.3-3-3S9.3,20,11,20z"></path></svg></button></div><span aria-hidden="true" id="tooltip-:re:" role="tooltip" class="cds--popover"><span class="cds--popover-content cds--tooltip-content">Filter options</span><span class="cds--popover-caret"></span></span></span></div></div></li><div class="menuOptions notRendered" role="menuitem"><fieldset class="cds--fieldset"><legend class="cds--label">View operations by</legend><div class="cds--form-item viewByOptions"><fieldset class="cds--radio-button-group cds--radio-button-group--label-right" label="View operations by"><div class="option cds--radio-button-wrapper"><input data-testid="tag-filter-view-by-path" type="radio" class="cds--radio-button" id="radio-button-:rq:" name="cds-apim--menu-viewby" value="path" checked=""><label for="radio-button-:rq:" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text" dir="auto">path</span></label></div><div class="option cds--radio-button-wrapper"><input data-testid="tag-filter-view-by-name" type="radio" class="cds--radio-button" id="radio-button-:rr:" name="cds-apim--menu-viewby" value="operations"><label for="radio-button-:rr:" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text" dir="auto">name</span></label></div><div class="option cds--radio-button-wrapper"><input data-testid="tag-filter-view-by-summary" type="radio" class="cds--radio-button" id="radio-button-:rs:" name="cds-apim--menu-viewby" value="summary"><label for="radio-button-:rs:" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text" dir="auto">summary</span></label></div></fieldset><div class="cds--radio-button__validation-msg"></div></div></fieldset></div><li class="cds--side-nav__menu-item tocOverview tocHeader" data-testid="overview-menu-item"><a class="selected truncate toc-api cds--side-nav__link toc-navigate-overview_PriorAuthNotificationAPI_101" href="#/PriorAuthNotificationAPI_101/overview"><span class="cds--side-nav__link-text">Overview</span></a></li><li class="tocItem toc-op-method-post toc-op-path-notificationhook cds--side-nav__menu-item" data-testid="operation-menu-items"><a class="cds--side-nav__link truncate toc-selectable toc-navigate-operation_post_notificationhook" title="post /$notification-hook" href="#/PriorAuthNotificationAPI_101/operation/%2F%24notification-hook/post"><span class="cds--side-nav__link-text"><span class="operation-method-post">POST</span><span class="operation-path"> /$notification-hook</span></span></a></li></ul></li></ul></div></section></div></div><span role="presentation" class="Resizer vertical "></span><div class="Pane vertical Pane2  " style="flex: 1 1 0%; position: relative; outline: none;"><section id="main-explorer-content" aria-label="Main Content" data-testid="explorer-body" class="stretch" tabindex="-1"><section class="overview-section main rest-api overview-PriorAuthNotificationAPI_101" aria-label="overview-main"><section class="overviewHeader" aria-label="overview-header"><h2>Overview</h2><div class="operationTags tagsContainer"></div></section><section class="overviewBody divided" aria-label="overview-body"><div class="markdown apiDescription" data-testid="overview-x-ibm-summary"><p>API for sending DaVinci PAS event notifications via FHIR Parameters resource.</p>
+</div><div class="operationInformation operationType divided__item" data-testid="operation-type"><h3 class="labelText">Type</h3><div class="valueText" data-testid="apiType">REST <div class="cds--tag apiSpecLabel" id="tag-id-:r5:"><span title="OAS3" class="cds--tag__label" dir="auto">OAS3</span></div></div></div><div class="operationInformation apiProtocol divided__item"><h3 class="labelText">Protocol</h3><div class="valueText" data-testid="api-protocol">HTTPS</div></div><div data-testid="endpointSection" class="operationInformation operationEndpoints divided__item"><h3 class="labelText">Endpoint</h3><div class="valueText"><div class="apiEndpointContainer"><div class="apiEndpoint"><div class="apiEndpointUrl" data-testid="endpointUrl">https://apigw.bcbsfl.com/interop/interop-developer-portal/PriorAuthorization/v1</div></div></div></div></div><div class="operationInformation operationSecurity divided__item" data-testid="operation-security"><h3 class="labelText">Security</h3><div class="valueText securityContainer hasSingleSecurity"><div><div class="securityOption securityOption-1"><div class="securityOptionPart securityOptionPart-oauth2"><div class="securityTitle keyValueDisplay"><div class="key securityTitle">oauth2</div></div><div class="securityNameAndType keyValueDisplay"></div><div class="securityOidConnectUrl keyValueDisplay"><div class="key">Type </div><div class="value securityType securityName">oauth2</div></div><div data-testid="security-display-flow" class=""><div class="securityFlow keyValueDisplay"><div class="key">Security flow</div><div class="value">clientCredentials</div></div><div class="securityTokenUrl keyValueDisplay" data-testid="non-implicit-flow"><div class="key">Token URLs</div><div class="value"><div data-testid="tokenUrls"><div class="url">https://authz.bcbsfl.com/IOP/oauth2/access_token</div></div></div></div><div class="securityScopes keyValueDisplay"><div class="key">Scopes</div><div class="value"><div class="scope">system/*.cruds</div></div></div></div></div><div class="securityOptionPart securityOptionPart-apiKey"><div class="securityTitle keyValueDisplay"><div class="key securityTitle">apiKey</div><div class="key securityTitle" data-testid="security-keytype">(Type: API Key)</div></div><div class="securityNameAndType keyValueDisplay"><div class="key securityName">X-IBM-Client-Id</div><div class="value securityType">apiKey located in header</div></div><div class="valueText"></div></div></div></div></div></div><div class="block-link divided__item" data-testid="overview-download-api"><div class="downloadOpenApi"><a class="cds--link apiDownload" title="Download OpenAPI document as JSON" href="blob:https://developer.bcbsfl.com/945d804c-3b31-4dcc-a625-f493ab596bb8" download="Prior_Auth_Notification_API-1.0.1.json">Download OpenAPI document as JSON<svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" aria-label="Download icon" width="16" height="16" viewBox="0 0 16 16" role="img" class="apiDownload clickable" xmlns="http://www.w3.org/2000/svg"><path d="M13 7 12.3 6.3 8.5 10.1 8.5 1 7.5 1 7.5 10.1 3.7 6.3 3 7 8 12z"></path><path d="M13,12v2H3v-2H2v2l0,0c0,0.6,0.4,1,1,1h10c0.6,0,1-0.4,1-1l0,0v-2H13z"></path></svg></a><br><a class="cds--link apiDownload" title="Download OpenAPI document as YAML" href="blob:https://developer.bcbsfl.com/a5ac39d3-9d95-415f-98b9-5baaaae03b63" download="Prior_Auth_Notification_API-1.0.1.yaml">Download OpenAPI document as YAML<svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" aria-label="Download icon" width="16" height="16" viewBox="0 0 16 16" role="img" class="apiDownload clickable" xmlns="http://www.w3.org/2000/svg"><path d="M13 7 12.3 6.3 8.5 10.1 8.5 1 7.5 1 7.5 10.1 3.7 6.3 3 7 8 12z"></path><path d="M13,12v2H3v-2H2v2l0,0c0,0.6,0.4,1,1,1h10c0.6,0,1-0.4,1-1l0,0v-2H13z"></path></svg></a></div></div></section><div data-testid="overview-modal" role="presentation" class="cds--layer-one cds--modal"><span tabindex="0" role="link" class="cds--visually-hidden">Focus sentinel</span><div role="dialog" class="cds--modal-container" aria-label="Additional documentation modal" aria-modal="true" tabindex="-1"><div class="cds--modal-header"><div class="cds--modal-close-button"><span class="cds--popover-container cds--popover--caret cds--popover--high-contrast cds--popover--left cds--tooltip cds--icon-tooltip"><div class="cds--tooltip-trigger__wrapper"><button aria-label="Close" aria-labelledby="tooltip-:ra:" class="cds--modal-close cds--btn cds--btn--primary cds--btn--icon-only" type="button"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" aria-hidden="true" width="20" height="20" viewBox="0 0 32 32" class="cds--modal-close__icon" xmlns="http://www.w3.org/2000/svg"><path d="M17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z"></path></svg></button></div><span aria-hidden="true" id="tooltip-:ra:" role="tooltip" class="cds--popover"><span class="cds--popover-content cds--tooltip-content">Close</span><span class="cds--popover-caret"></span></span></span></div><h2 id="cds--modal-header__heading--modal-id-:r8:" class="cds--modal-header__heading" dir="auto"></h2></div><div id="cds--modal-body--modal-id-:r8:" tabindex="0" role="region" aria-label="Additional documentation modal" aria-labelledby="cds--modal-header__heading--modal-id-:r8:" class="cds--layer-two cds--modal-content cds--modal-scroll-content cds--modal-scroll-content--no-fade"><div aria-atomic="true" aria-live="assertive" class="cds--loading cds--loading--small"><svg class="cds--loading__svg" viewBox="0 0 100 100" role="img" aria-label="loading"><title>loading</title><circle class="cds--loading__background" cx="50%" cy="50%" r="42"></circle><circle class="cds--loading__stroke" cx="50%" cy="50%" r="42"></circle></svg></div></div></div><span tabindex="0" role="link" class="cds--visually-hidden">Focus sentinel</span></div></section></section></div></div></div></section></apiconnect-explorer>
+  </div>
+</article>
+      </div>
+</div>
+
+
+  </div>
+
+              </section>
+
+                </div>
+  </div>
+
+
+
+      <footer class="footer container" role="contentinfo">
+        <div class="region region-footer">
+    <section id="block-fbportal-footer-2" class="block block-block-content block-footer block-block-contentcb8bdc25-276e-4943-a06f-51730626301c clearfix" aria-label="Footer">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><div class="foot"><div class="row footer-links padding-top-9x padding-bottom-6x"><div class="col-sm-12 bottom-1x"><a class="logo padding-top-3x" href="/interop-stage/interop-developer-portal-stage" aria-label="Florida Blue" target="_top" title="Florida Blue"><em><i class="fb-logo icon-logo icon-fb-en-tagline larger-9x" aria-hidden="true">&nbsp;</i></em></a></div><div class="col-sm-6 col-md-3 col-lg-3"><h2 class="bottom-1x">Quick Links</h2><ul><li><a href="https://www.floridablue.com/find-a-floridablue-center" class="ext" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)">Find a Center</a></li><li><a href="https://www.floridablue.com/find-an-agent" class="ext" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)">Find an Agent</a></li><li><a href="https://providersearch.floridablue.com/providersearch/pub/index.htm" class="ext" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)">Find a Doctor</a></li><li><a href="https://www.floridablue.com/members/tools-resources/overview" class="ext" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)">Tools and Resources</a></li><li><a href="https://www.floridablue.com/members/tools-resources/pharmacy" class="ext" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)">Pharmacy</a></li><li><a href="https://www.floridablue.com/members/tools-resources/faq" class="ext" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)">Helpful FAQs</a></li></ul></div><div class="col-sm-6 col-md-3 col-lg-3"><h2 class="footer-inner-text bottom-1x">About Florida Blue</h2><ul><li><a href="https://www.floridablue.com/about-us/overview" class="ext" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)">About Us</a></li><li><a href="https://www.floridablue.com/foundation/overview" class="ext" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)">Florida Blue Foundation</a></li><li><a href="https://careers.floridablue.com" class="ext" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)">Careers</a></li><li><a href="https://www.floridablue.com/about-us/newsroom" target="_blank" rel="noopener nofollow noreferrer" class="ext" data-extlink="" title="(opens in a new window)">Newsroom</a></li><li><a href="https://www.floridablue.com/blog" target="_blank" rel="noopener nofollow noreferrer" class="ext" data-extlink="" title="(opens in a new window)">Blog</a></li></ul></div><div class="col-sm-12 col-md-6 col-lg-6"><p>Health insurance is offered by Blue Cross and Blue Shield of Florida, Inc., DBA Florida Blue. HMO coverage is offered by Health Options Inc., DBA Florida Blue HMO. Dental, Life and Disability are offered by Florida Combined Life Insurance Company, Inc., DBA Florida Combined Life. These companies are Independent Licensees of the Blue Cross and Blue Shield Association.</p><p>© <span id="version-year">2021</span> Blue Cross and Blue Shield of Florida, Inc. DBA Florida Blue. All rights reserved.</p></div></div><div class="row border-top padding-top-6x padding-bottom-3x"><div class="col-sm-12 col-md-12 col-lg-9 large-text-right"><ul class="global"><li><a href="https://www.floridablue.com/internet-privacy-statement" target="" class="ext" data-extlink="" rel="noopener nofollow noreferrer" title="(opens in a new window)">Internet Privacy Statement</a></li><li><a href="https://www.floridablue.com/ndnotice" target="" class="ext" data-extlink="" rel="noopener nofollow noreferrer" title="(opens in a new window)">Nondiscrimination and Accessibility Notice</a></li><li><a href="https://www.floridablue.com/terms-of-use" class="ext" data-extlink="" target="_blank" rel="noopener nofollow noreferrer" title="(opens in a new window)">Terms of Use</a></li></ul></div></div></div></div>
+      
+  </section>
+
+
+  </div>
+
+    </footer>
+  
+  </div>
+
+
+<script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/interop\/interop-developer-portal\/","pathPrefix":"","currentPath":"product\/1017\/api\/948","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"masonry":[],"ajaxPageState":{"libraries":"eJxtUW2WwyAIvJCNR_KhEsNGxUWSNrdf09fuV_vLcRhGGaBRcNDIeugUDDyveGuZBcV4Zu0q0Ow3ck3QUSX9VWzceB_ywLViUKcLFrRRuA3ZX3Km20XBZ4wC6V_t9JgzXxeoMb_YdQ4E2RWMBC5TXfsQCFqqilIhTx-fG8oxzSzF4OYC80o4jtIyQQ1o35HOg6DBm56O48tbG06Pq5l9Y1HINmX2kC9dj8EnM3NVuGLnc6AfPPU9mYUrHo3VPoE7u9CQL-4ecMfeiasLC4bVvqef6mLPEU2DhC4zxBE-JxlK-0qZAeIW9LHM17jeJDjdozX96IrlbESzs44Rx9vuSjGh9rGyHbuCfAHwWtzM","theme":"fbportal","theme_token":null},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true,"\/interop\/interop-developer-portal\/product\/1017\/api\/948?ajax_form=1":true},"page_load_progress":{"delay":10,"elements":".page-load-progress-submit","internal_links":false,"esc_key":true,"loading_string":"Loading"},"data":{"extlink":{"extTarget":true,"extTargetAppendNewWindowLabel":"(opens in a new window)","extTargetNoOverride":true,"extNofollow":true,"extTitleNoOverride":false,"extNoreferrer":true,"extFollowNoOverride":false,"extClass":"0","extLabel":"(link is external)","extImgClass":false,"extSubdomains":true,"extExclude":"","extInclude":"","extCssExclude":".registry-button","extCssInclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","extHideIcons":false,"mailtoClass":"mailto","telClass":"0","mailtoLabel":"(link sends email)","telLabel":"","extUseFontAwesome":false,"extIconPlacement":"before","extPreventOrphan":false,"extFaLinkClasses":"fa fa-solid fa-up-right-from-square","extFaMailtoClasses":"fa fa-regular fa-envelope","extAdditionalLinkClasses":"","extAdditionalMailtoClasses":"","extAdditionalTelClasses":"","extFaTelClasses":"fa fa-phone","whitelistedDomains":[],"extExcludeNoreferrer":""}},"eu_cookie_compliance":{"cookie_policy_version":"1.0.0","popup_enabled":false,"popup_agreed_enabled":false,"popup_hide_agreed":false,"popup_clicking_confirmation":false,"popup_scrolling_confirmation":false,"popup_html_info":false,"use_mobile_message":false,"mobile_popup_html_info":false,"mobile_breakpoint":768,"popup_html_agreed":false,"popup_use_bare_css":true,"popup_height":"auto","popup_width":"100%","popup_delay":1000,"popup_link":"\/interop\/interop-developer-portal\/","popup_link_new_window":true,"popup_position":false,"fixed_top_position":true,"popup_language":"en","store_consent":true,"better_support_for_screen_readers":false,"cookie_name":"","reload_page":false,"domain":"","domain_all_sites":false,"popup_eu_only":false,"popup_eu_only_js":false,"cookie_lifetime":100,"cookie_session":0,"set_cookie_session_zero_on_disagree":null,"disagree_do_not_show_popup":false,"method":"default","automatic_cookies_removal":false,"allowed_cookies":"","withdraw_markup":"\u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-tab\u0022\u003EPrivacy settings\u003C\/button\u003E\n\u003Cdiv aria-labelledby=\u0022popup-text\u0022 class=\u0022eu-cookie-withdraw-banner\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n    \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022 role=\u0022document\u0022\u003E\n      \u003Ch2\u003EWe use cookies on this site to enhance your user experience\u003C\/h2\u003E\u003Cp\u003EYou have given your consent for us to set cookies.\u003C\/p\u003E\n    \u003C\/div\u003E\n    \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons\u0022\u003E\n      \u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-button \u0022\u003EWithdraw consent\u003C\/button\u003E\n    \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","withdraw_enabled":false,"reload_options":null,"reload_routes_list":null,"withdraw_button_on_info_popup":false,"cookie_categories":[],"cookie_categories_details":[],"enable_save_preferences_button":false,"cookie_value_disagreed":"0","cookie_value_agreed_show_thank_you":"1","cookie_value_agreed":"2","containing_element":null,"settings_tab_enabled":null,"olivero_primary_button_classes":"","olivero_secondary_button_classes":"","close_button_action":"","open_by_default":false,"modules_allow_popup":true,"hide_the_banner":false,"geoip_match":true,"unverified_scripts":[]},"bootstrap":{"forms_has_error_value_toggle":1,"modal_animation":1,"modal_backdrop":"true","modal_focus_input":1,"modal_keyboard":1,"modal_select_text":1,"modal_show":1,"modal_size":"","popover_enabled":1,"popover_animation":1,"popover_auto_close":1,"popover_container":"body","popover_content":"","popover_delay":"0","popover_html":0,"popover_placement":"right","popover_selector":"","popover_title":"","popover_trigger":"click"},"api":{"explorer":{"apis":[{"openapi":"3.0.3","info":{"title":"Prior Auth Notification API","description":"API for sending DaVinci PAS event notifications via FHIR Parameters resource.","version":"1.0.1","x-ibm-name":"prior-auth-notification-api","x-ibm-summary":""},"servers":[{"url":"https:\/\/apigw.bcbsfl.com\/interop\/interop-developer-portal\/PriorAuthorization\/v1","description":"EMR Base URL"}],"security":[{"oauth2":["system\/*.cruds"],"apiKey":[]}],"paths":{"\/$notification-hook":{"post":{"summary":"Send Notification","operationId":"sendNotification","requestBody":{"required":true,"content":{"application\/json":{"schema":{"type":"object","properties":{"resourceType":{"type":"string","example":"Parameters"},"id":{"type":"string","example":"57834"},"parameter":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"valueReference":{"type":"object","properties":{"reference":{"type":"string"}}},"valueCanonical":{"type":"string"},"valueCode":{"type":"string"},"part":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"valueString":{"type":"string"},"valueInstant":{"type":"string"},"valueReference":{"type":"object","properties":{"reference":{"type":"string"}}}}}}}}}}},"example":{"resourceType":"Parameters","id":"57834","parameter":[{"name":"subscription","valueReference":{"reference":"Subscription\/2bae0beb-2894-4717-99a4-83bc3c717c21"}},{"name":"topic","valueCanonical":"http:\/\/hl7.org\/fhir\/us\/davinci-pas\/SubscriptionTopic\/PASSubscriptionTopic|2.1.0"},{"name":"type","valueCode":"event-notification"},{"name":"notification-event","part":[{"name":"event-number","valueString":"2"},{"name":"timestamp","valueInstant":"2026-05-03T11:44:33.188-05:00"},{"name":"focus","valueReference":{"reference":"https:\/\/hu-apigw-testb.bsbsfl.com\/api\/r4\/ClaimResponse\/7834"}}]}]}}}},"responses":{"200":{"description":"Notification processed successfully"},"400":{"description":"Invalid request payload"},"401":{"description":"Unauthorized"}}}}},"components":{"securitySchemes":{"oauth2":{"type":"oauth2","x-ibm-oauth-provider":"forgerock-fb-iop-oauth-provider","flows":{"clientCredentials":{"tokenUrl":"https:\/\/authz.bcbsfl.com\/IOP\/oauth2\/access_token","scopes":{"system\/*.cruds":""}}}},"apiKey":{"type":"apiKey","x-key-type":"client_id","name":"X-IBM-Client-Id","in":"header"}}},"x-ibm-configuration":{"type":"rest","phase":"realized","enforced":true,"testable":true,"cors":{"enabled":true},"oauth-servers":{"oauth2":{"clientCredentials":{"tokenUrls":["https:\/\/authz.bcbsfl.com\/IOP\/oauth2\/access_token"],"authorizationUrls":[],"refreshUrls":[]}}}},"x-ibm-endpoints":[{"url":"https:\/\/apigw.bcbsfl.com\/interop\/interop-developer-portal\/PriorAuthorization\/v1","description":"EMR Base URL"}]}],"encodedApis":["eyJvcGVuYXBpIjoiMy4wLjMiLCJpbmZvIjp7InRpdGxlIjoiUHJpb3IgQXV0aCBOb3RpZmljYXRpb24gQVBJIiwiZGVzY3JpcHRpb24iOiJBUEkgZm9yIHNlbmRpbmcgRGFWaW5jaSBQQVMgZXZlbnQgbm90aWZpY2F0aW9ucyB2aWEgRkhJUiBQYXJhbWV0ZXJzIHJlc291cmNlLiIsInZlcnNpb24iOiIxLjAuMSIsIngtaWJtLW5hbWUiOiJwcmlvci1hdXRoLW5vdGlmaWNhdGlvbi1hcGkifSwic2VydmVycyI6W3sidXJsIjoiaHR0cHM6Ly9hcGlndy5iY2JzZmwuY29tL2ludGVyb3AvaW50ZXJvcC1kZXZlbG9wZXItcG9ydGFsL1ByaW9yQXV0aG9yaXphdGlvbi92MSIsImRlc2NyaXB0aW9uIjoiRU1SIEJhc2UgVVJMIn1dLCJzZWN1cml0eSI6W3sib2F1dGgyIjpbInN5c3RlbS8qLmNydWRzIl0sImFwaUtleSI6W119XSwicGF0aHMiOnsiLyRub3RpZmljYXRpb24taG9vayI6eyJwb3N0Ijp7InN1bW1hcnkiOiJTZW5kIE5vdGlmaWNhdGlvbiIsIm9wZXJhdGlvbklkIjoic2VuZE5vdGlmaWNhdGlvbiIsInJlcXVlc3RCb2R5Ijp7InJlcXVpcmVkIjp0cnVlLCJjb250ZW50Ijp7ImFwcGxpY2F0aW9uL2pzb24iOnsic2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InJlc291cmNlVHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiZXhhbXBsZSI6IlBhcmFtZXRlcnMifSwiaWQiOnsidHlwZSI6InN0cmluZyIsImV4YW1wbGUiOiI1NzgzNCJ9LCJwYXJhbWV0ZXIiOnsidHlwZSI6ImFycmF5IiwiaXRlbXMiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsibmFtZSI6eyJ0eXBlIjoic3RyaW5nIn0sInZhbHVlUmVmZXJlbmNlIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InJlZmVyZW5jZSI6eyJ0eXBlIjoic3RyaW5nIn19fSwidmFsdWVDYW5vbmljYWwiOnsidHlwZSI6InN0cmluZyJ9LCJ2YWx1ZUNvZGUiOnsidHlwZSI6InN0cmluZyJ9LCJwYXJ0Ijp7InR5cGUiOiJhcnJheSIsIml0ZW1zIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7Im5hbWUiOnsidHlwZSI6InN0cmluZyJ9LCJ2YWx1ZVN0cmluZyI6eyJ0eXBlIjoic3RyaW5nIn0sInZhbHVlSW5zdGFudCI6eyJ0eXBlIjoic3RyaW5nIn0sInZhbHVlUmVmZXJlbmNlIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InJlZmVyZW5jZSI6eyJ0eXBlIjoic3RyaW5nIn19fX19fX19fX19LCJleGFtcGxlIjp7InJlc291cmNlVHlwZSI6IlBhcmFtZXRlcnMiLCJpZCI6IjU3ODM0IiwicGFyYW1ldGVyIjpbeyJuYW1lIjoic3Vic2NyaXB0aW9uIiwidmFsdWVSZWZlcmVuY2UiOnsicmVmZXJlbmNlIjoiU3Vic2NyaXB0aW9uLzJiYWUwYmViLTI4OTQtNDcxNy05OWE0LTgzYmMzYzcxN2MyMSJ9fSx7Im5hbWUiOiJ0b3BpYyIsInZhbHVlQ2Fub25pY2FsIjoiaHR0cDovL2hsNy5vcmcvZmhpci91cy9kYXZpbmNpLXBhcy9TdWJzY3JpcHRpb25Ub3BpYy9QQVNTdWJzY3JpcHRpb25Ub3BpY3wyLjEuMCJ9LHsibmFtZSI6InR5cGUiLCJ2YWx1ZUNvZGUiOiJldmVudC1ub3RpZmljYXRpb24ifSx7Im5hbWUiOiJub3RpZmljYXRpb24tZXZlbnQiLCJwYXJ0IjpbeyJuYW1lIjoiZXZlbnQtbnVtYmVyIiwidmFsdWVTdHJpbmciOiIyIn0seyJuYW1lIjoidGltZXN0YW1wIiwidmFsdWVJbnN0YW50IjoiMjAyNi0wNS0wM1QxMTo0NDozMy4xODgtMDU6MDAifSx7Im5hbWUiOiJmb2N1cyIsInZhbHVlUmVmZXJlbmNlIjp7InJlZmVyZW5jZSI6Imh0dHBzOi8vaHUtYXBpZ3ctdGVzdGIuYnNic2ZsLmNvbS9hcGkvcjQvQ2xhaW1SZXNwb25zZS83ODM0In19XX1dfX19fSwicmVzcG9uc2VzIjp7IjIwMCI6eyJkZXNjcmlwdGlvbiI6Ik5vdGlmaWNhdGlvbiBwcm9jZXNzZWQgc3VjY2Vzc2Z1bGx5In0sIjQwMCI6eyJkZXNjcmlwdGlvbiI6IkludmFsaWQgcmVxdWVzdCBwYXlsb2FkIn0sIjQwMSI6eyJkZXNjcmlwdGlvbiI6IlVuYXV0aG9yaXplZCJ9fX19fSwiY29tcG9uZW50cyI6eyJzZWN1cml0eVNjaGVtZXMiOnsib2F1dGgyIjp7InR5cGUiOiJvYXV0aDIiLCJ4LWlibS1vYXV0aC1wcm92aWRlciI6ImZvcmdlcm9jay1mYi1pb3Atb2F1dGgtcHJvdmlkZXIiLCJmbG93cyI6eyJjbGllbnRDcmVkZW50aWFscyI6eyJ0b2tlblVybCI6Imh0dHBzOi8vYXV0aHouYmNic2ZsLmNvbS9JT1Avb2F1dGgyL2FjY2Vzc190b2tlbiIsInNjb3BlcyI6eyJzeXN0ZW0vKi5jcnVkcyI6IiJ9fX19LCJhcGlLZXkiOnsidHlwZSI6ImFwaUtleSIsIngta2V5LXR5cGUiOiJjbGllbnRfaWQiLCJuYW1lIjoiWC1JQk0tQ2xpZW50LUlkIiwiaW4iOiJoZWFkZXIifX19LCJ4LWlibS1jb25maWd1cmF0aW9uIjp7InR5cGUiOiJyZXN0IiwicGhhc2UiOiJyZWFsaXplZCIsImVuZm9yY2VkIjp0cnVlLCJ0ZXN0YWJsZSI6dHJ1ZSwiY29ycyI6eyJlbmFibGVkIjp0cnVlfSwib2F1dGgtc2VydmVycyI6eyJvYXV0aDIiOnsiY2xpZW50Q3JlZGVudGlhbHMiOnsidG9rZW5VcmxzIjpbImh0dHBzOi8vYXV0aHouYmNic2ZsLmNvbS9JT1Avb2F1dGgyL2FjY2Vzc190b2tlbiJdLCJhdXRob3JpemF0aW9uVXJscyI6W10sInJlZnJlc2hVcmxzIjpbXX19fX0sIngtaWJtLWVuZHBvaW50cyI6W3sidXJsIjoiaHR0cHM6Ly9hcGlndy5iY2JzZmwuY29tL2ludGVyb3AvaW50ZXJvcC1kZXZlbG9wZXItcG9ydGFsL1ByaW9yQXV0aG9yaXphdGlvbi92MSIsImRlc2NyaXB0aW9uIjoiRU1SIEJhc2UgVVJMIn1dfQ=="],"apps":[],"options":{"apiTypeDocs":{"asyncapi":"https:\/\/developer.bcbsfl.com\/interop\/interop-developer-portal\/asyncapi","kafka":"https:\/\/developer.bcbsfl.com\/interop\/interop-developer-portal\/asyncapi-kafka","mq":"https:\/\/developer.bcbsfl.com\/interop\/interop-developer-portal\/asyncapi-mq"},"showApiVersion":true,"showCorsWarnings":true,"removeIBMKeys":false,"showSoapSwaggerDownload":false,"optimiseOauthUX":true,"showMTLSHeader":true,"certificateStripPrefix":true,"certificateStripNewlines":true,"showSoapCodeSnippets":false,"languages":["ruby","python","curl","php","java","node","go","swift","c","csharp"],"defaultLanguage":"ruby","tryIt":false,"validateSwagger":true,"apiMaxDepth":9,"onReady":"portalExplorerReady","wsdlRetrieverURL":"https:\/\/developer.bcbsfl.com\/interop\/interop-developer-portal\/api\/retrievewsdl\/prior-auth-notification-api%3A1.0.1\/REPLACE_THIS_VALUE","explorerDir":"\/interop\/interop-developer-portal\/modules\/apic_api\/explorer\/app\/","locale":"en","loggedIn":false,"loginLink":"\/interop\/interop-developer-portal\/user\/login?redirectto=product\/1017\/api\/948","isApicPortal":true,"apicPortalUserId":0,"apicPortalNewAppLink":"\/interop\/interop-developer-portal\/application\/new?redirectto=product\/1017\/api\/948","routerType":"hash","exampleArrayItems":3,"infoSectionEntries":[[{"class":"Documentation apic_attachments","html":"","location":"OVERVIEW"},{"class":"Tags apic_tags","html":"","location":"OVERVIEW"}]],"apiImageUrl":"\/interop\/interop-developer-portal\/modules\/apic_api\/images\/api_06.png","renderSchemaView":true}}},"ibm_apic_session_check":{"basePath":"\/interop\/interop-developer-portal\/","isLoggedIn":false},"csp":{"nonce":"m80eZMbLYOQRskO2W9z-9A"},"ajax":{"edit-submit--2":{"callback":[{},"ajaxSubmit"],"event":"click","wrapper":"vote-form","progress":{"type":null},"url":"\/interop\/interop-developer-portal\/product\/1017\/api\/948?ajax_form=1","httpMethod":"POST","dialogType":"ajax","submit":{"_triggering_element_name":"op","_triggering_element_value":"Save"}}},"user":{"uid":0,"permissionsHash":"a7c9d0a1b974987372643b413aa31f345301c9b3abd475d80ab408f53a12a125"}}</script>
+<script src="https://developer.bcbsfl.com/interop/interop-developer-portal/core/assets/vendor/jquery/jquery.min.js?v=4.0.0-rc.1"></script>
+<script src="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/files/js/js_3ADG62Tca4ulmeaSpoP5G0YUkJaTAOwWdZIrQDN0WQ8.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=fbportal&amp;include=eJxtUFtyxCAMuxC7HIkx4BA3BLvGeeztSzp9d78syxqNLBBKAYQ8nlJZUV1ktm4K4r9QEMVAjezHUVh4H_LErWGyYDOu6LOyDNlvcqLzZhArZoXy53Z5TJWPGVqu73aKnpqhNqj3l9cN9XGfWFeHW0jMC-EYq1SCltA_Ix2eVqktI8wmw-RjdVMUVoPqS-UI9dbtMfjiJm4GB3a-on7je9-Lo7he7aTQsXfiFtKMafHP6U_16q8vnEDBUBnyqI-LDqX_T7kB8pbMR-iU3M42Ig2PcFAuaH2Ut2M30Dc-raht"></script>
+<script src="https://developer.bcbsfl.com/interop/interop-developer-portal/modules/apic_api/explorer/app/static/js/main.f0041d44.js?v=8.x-2.0"></script>
+<script src="https://developer.bcbsfl.com/interop/interop-developer-portal/sites/interop.interop-developer-portal.developer.bcbsfl.com/files/js/js_n1iHJfvhLcUj5q4D2uHB_4dh4CPOlvxx8J6J9RZL10U.js?scope=footer&amp;delta=3&amp;language=en&amp;theme=fbportal&amp;include=eJxtUFtyxCAMuxC7HIkx4BA3BLvGeeztSzp9d78syxqNLBBKAYQ8nlJZUV1ktm4K4r9QEMVAjezHUVh4H_LErWGyYDOu6LOyDNlvcqLzZhArZoXy53Z5TJWPGVqu73aKnpqhNqj3l9cN9XGfWFeHW0jMC-EYq1SCltA_Ix2eVqktI8wmw-RjdVMUVoPqS-UI9dbtMfjiJm4GB3a-on7je9-Lo7he7aTQsXfiFtKMafHP6U_16q8vnEDBUBnyqI-LDqX_T7kB8pbMR-iU3M42Ig2PcFAuaH2Ut2M30Dc-raht"></script>
+
+
+
+<div id="drupal-live-announce" class="visually-hidden" aria-live="polite" aria-busy="false"></div><div id="drupal-modal" class="ui-front display-none"></div></body></html>

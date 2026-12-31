@@ -115,12 +115,14 @@
       "label": "Epic Payer Platform & Real-Time FHIR CRD Announcements",
       "surface_type": "bilateral_ehr_network",
       "affiliated_domains": [
-        "https://www.epic.com"
+        "https://www.epic.com",
+        "https://fhir.epic.com"
       ],
       "watch_urls": [
-        "https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/"
+        "https://www.epic.com/epic/post/payers-providers-and-epic-launch-real-time-prior-authorization-checks/",
+        "https://fhir.epic.com/Documentation?docId=cms_access_playbook"
       ],
-      "notes": "Bilateral Epic EHR real-time FHIR CRD rollouts (UHC, CVS/Aetna, Network Health, plus plans in testing)."
+      "notes": "Bilateral Epic EHR real-time FHIR CRD rollouts and CMS-0057 Access Playbook (UHC, CVS/Aetna, Network Health, Priority Health, Sanford Health Plan, Sharp Health Plan)."
     },
     "athenahealth-ehr": {
       "surface_id": "athenahealth-ehr",
@@ -133,6 +135,19 @@
         "https://www.athenahealth.com/about/press-releases/humana-athenahealth-expand-electronic-prior-authorization"
       ],
       "notes": "Bilateral athenaOne / athenaPayer FHIR ePA integrations (Humana nationwide CRD/DTR/PAS rollout; Centene FHIR Prior Authorization API connection)."
+    },
+    "smile-digital": {
+      "surface_id": "smile-digital",
+      "label": "Smile Digital Health (OmniCompli CMS-0057-F ePA & P2P FHIR Platform)",
+      "surface_type": "fhir_vendor_gateway",
+      "affiliated_domains": [
+        "https://www.smiledigitalhealth.com"
+      ],
+      "watch_urls": [
+        "https://www.smiledigitalhealth.com/omnicompli/eprior-authorization",
+        "https://www.smiledigitalhealth.com/our-blog/payers-advancing-cms-0057-f"
+      ],
+      "notes": "FHIR CDR & CMS-0057-F ePA/P2P vendor platform powering Blue Shield of California P2P/interop surfaces and regional Blue/Medicaid plans."
     }
   },
   "payers": {
@@ -344,25 +359,33 @@
       "affiliated_domains": [
         "https://developer.bcbsfl.com",
         "https://developer.floridablue.com",
-        "https://www.floridablue.com"
+        "https://www.floridablue.com",
+        "https://files.guidewell.com"
       ],
       "watch_urls": [
-        "https://developer.bcbsfl.com/"
+        "https://developer.bcbsfl.com/",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/product/1017",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/api/prior-authorization-api",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/api/prior-auth-pas-attachment-api",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/api/prior-auth-notification-api"
       ],
       "shared_surface_ids": [
         "availity",
         "carelon",
         "bcbsa-opala"
       ],
-      "notes": "Tracks GuideWell / Florida Blue interop developer portal, Availity, and Carelon."
+      "notes": "Tracks GuideWell / Florida Blue interop developer portal (Prior Authorization Product 1.0.0 OAS specs), Availity, and Carelon."
     },
     "bcbs-mi": {
       "affiliated_domains": [
         "https://developer.bcbsm.com",
-        "https://www.bcbsm.com"
+        "https://www.bcbsm.com",
+        "https://authorizations.bcbsm.com"
       ],
       "watch_urls": [
-        "https://developer.bcbsm.com/"
+        "https://developer.bcbsm.com/",
+        "https://www.bcbsm.com/important-information/privacy-practices/patient-access/",
+        "https://www.bcbsm.com/amslibs/content/dam/public/common/documents/bcbsm-epa-supplemental-companion-guide.pdf"
       ],
       "shared_surface_ids": [
         "availity",
@@ -370,7 +393,7 @@
         "onyx-safhir",
         "bcbsa-opala"
       ],
-      "notes": "Tracks BCBSM developer portal alongside Availity CMS-0057-F PA hub and OnyxOS/Safhir Provider Access/P2P."
+      "notes": "Tracks BCBSM developer portal, ePA Supplemental Companion Guide PDF, Availity CMS-0057-F PA hub, and OnyxOS/Safhir Provider Access/P2P."
     },
     "highmark": {
       "affiliated_domains": [
@@ -436,7 +459,8 @@
         "https://www.blueshieldca.com/en/home/about-blue-shield/member-educational-materials"
       ],
       "shared_surface_ids": [
-        "bcbsa-opala"
+        "bcbsa-opala",
+        "smile-digital"
       ],
       "notes": "Tracks Blue Shield of California IBM API Connect FHIR sandbox catalog (Stellarus Prior Auth CRD/DTR/PAS + Smile P2P), provider/broker CMS-0057-F bulletins, and CMS Early Adopter updates."
     },
@@ -495,14 +519,16 @@
     },
     "amerihealth-caritas": {
       "affiliated_domains": [
+        "https://developer.amerihealthcaritas.com",
         "https://www.amerihealthcaritas.com",
         "https://www.amerihealthcaritasdc.com"
       ],
       "watch_urls": [
+        "https://developer.amerihealthcaritas.com/",
         "https://www.amerihealthcaritasdc.com/content/dam/amerihealth-caritas/acdc/pdf/provider/forms/2026/102926-provider-alert-cms-interoperability-prior-auth-requirements.pdf.coredownload.inline.pdf"
       ],
       "shared_surface_ids": [],
-      "notes": "Tracks AmeriHealth Caritas corporate and state plan PDF provider alerts on CMS-0057-F APIs."
+      "notes": "Tracks AmeriHealth Caritas developer portal and corporate/state plan PDF provider alerts on CMS-0057-F APIs."
     },
     "maryland-care": {
       "affiliated_domains": [
@@ -528,12 +554,12 @@
         "https://www.tuftshealthplan.com"
       ],
       "watch_urls": [
-        "https://www.point32health.org/interoperability"
+        "https://www.tuftshealthplan.com/legal-notices/interoperability"
       ],
       "shared_surface_ids": [
         "onyx-safhir"
       ],
-      "notes": "Tracks Point32Health, Harvard Pilgrim, and Tufts Health Plan provider portals plus OnyxOS/Safhir ePA hub."
+      "notes": "Tracks Point32Health, Harvard Pilgrim, and Tufts Health Plan interoperability & provider portals plus OnyxOS/Safhir ePA hub."
     },
     "wellmark-bcbs": {
       "affiliated_domains": [
@@ -572,6 +598,176 @@
         "epic-ehr"
       ],
       "notes": "Tracks Sharp Health Plan Epic ePA onboarding page and Optum Behavioral delegation."
+    },
+    "devoted-health": {
+      "affiliated_domains": [
+        "https://www.devoted.com"
+      ],
+      "watch_urls": [
+        "https://www.devoted.com/developers/provider-apis",
+        "https://www.devoted.com/developers/provider-apis/epa-reference-guide"
+      ],
+      "shared_surface_ids": [],
+      "notes": "Tracks Devoted Health CMS-0057-F Provider APIs & ePA Reference Guide (Da Vinci CRD/DTR/PAS 2.2/2.1, delegated UM consolidation, and live api.prod.devoted.com endpoints)."
+    },
+    "bcbs-ma": {
+      "affiliated_domains": [
+        "https://developer.bluecrossma.com",
+        "https://www.bluecrossma.org"
+      ],
+      "watch_urls": [
+        "https://developer.bluecrossma.com/interops-fhir"
+      ],
+      "shared_surface_ids": [
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Blue Cross Blue Shield of Massachusetts dedicated FHIR Interoperability Developer Portal and provider bulletins."
+    },
+    "priority-health": {
+      "affiliated_domains": [
+        "https://www.priorityhealth.com"
+      ],
+      "watch_urls": [
+        "https://www.priorityhealth.com/developers",
+        "https://www.priorityhealth.com/provider/manual/news"
+      ],
+      "shared_surface_ids": [
+        "epic-ehr"
+      ],
+      "notes": "Tracks Priority Health (Corewell Health) developer portal, provider news bulletins, and Epic CMS-0057 Access Playbook alignment."
+    },
+    "emblemhealth": {
+      "affiliated_domains": [
+        "https://prodtzinterop.developer.healthtranzformdev.com",
+        "https://www.emblemhealth.com"
+      ],
+      "watch_urls": [
+        "https://prodtzinterop.developer.healthtranzformdev.com/",
+        "https://www.emblemhealth.com/legal/interoperability-information",
+        "https://www.emblemhealth.com/providers/news",
+        "https://www.emblemhealth.com/providers/news/new-health-info-sharing-options-202611",
+        "https://www.emblemhealth.com/providers/resources/office-visit/december-2026"
+      ],
+      "shared_surface_ids": [],
+      "notes": "Tracks EmblemHealth HealthTranzform Interoperability API Gateway portal, legal interoperability notice, provider news board, and monthly Office Visit provider newsletter."
+    },
+    "hmsa-bcbs-hawaii": {
+      "affiliated_domains": [
+        "https://hmsa.com"
+      ],
+      "watch_urls": [
+        "https://hmsa.com/help-center/safely-accessing-your-health-information/",
+        "https://hmsa.com/help-center/prior-authorization-metrics/"
+      ],
+      "shared_surface_ids": [
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks HMSA CMS-0057-F interoperability help center (Provider Access & P2P disclosures) and prior authorization metrics page."
+    },
+    "bcbs-nebraska": {
+      "affiliated_domains": [
+        "https://www.nebraskablue.com"
+      ],
+      "watch_urls": [
+        "https://www.nebraskablue.com/shop-plans/individual-and-family-plans/Interoperability-Resources",
+        "https://www.nebraskablue.com/Providers/Alerts-and-Updates/Happening-Now",
+        "https://www.nebraskablue.com/Providers/Provider-Resources"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "onyx-safhir",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks BCBS Nebraska Interoperability Resources, Happening Now provider news alerts (CMS-0057-F updates), Availity, and OnyxOS/Safhir."
+    },
+    "bcbs-kansas": {
+      "affiliated_domains": [
+        "https://www.bcbsks.com"
+      ],
+      "watch_urls": [
+        "https://www.bcbsks.com/help/interoperability/member",
+        "https://www.bcbsks.com/providers/precertification-prior-authorization"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks BCBS Kansas interoperability portal, provider prior authorization resources, and Availity."
+    },
+    "la-care-health-plan": {
+      "affiliated_domains": [
+        "https://www.lacare.org"
+      ],
+      "watch_urls": [
+        "https://www.lacare.org/about/applications",
+        "https://www.lacare.org/providers/utilization-management/authorizations/prior-authorization-metrics"
+      ],
+      "shared_surface_ids": [],
+      "notes": "Tracks L.A. Care Health Plan interoperability applications page and CMS-0057-F prior authorization metrics."
+    },
+    "sanford-health-plan": {
+      "affiliated_domains": [
+        "https://www.sanfordhealthplan.com"
+      ],
+      "watch_urls": [
+        "https://www.sanfordhealthplan.com/interoperability"
+      ],
+      "shared_surface_ids": [
+        "epic-ehr"
+      ],
+      "notes": "Tracks Sanford Health Plan interoperability page and Epic CMS-0057 Access Playbook alignment."
+    },
+    "ibx": {
+      "affiliated_domains": [
+        "https://devportal.ibx.com",
+        "https://www.ibx.com"
+      ],
+      "watch_urls": [
+        "https://devportal.ibx.com/"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Independence Blue Cross SPA developer portal alongside Availity CMS-0057-F hub."
+    },
+    "arkansas-bcbs": {
+      "affiliated_domains": [
+        "https://abcbs-prod-devportal.apigee.io",
+        "https://www.arkansasbluecross.com"
+      ],
+      "watch_urls": [
+        "https://abcbs-prod-devportal.apigee.io/get-started"
+      ],
+      "shared_surface_ids": [
+        "availity",
+        "bcbsa-opala"
+      ],
+      "notes": "Tracks Arkansas BCBS Apigee SPA developer portal and corporate provider bulletins."
+    },
+    "healthfirst-ny": {
+      "affiliated_domains": [
+        "https://devportal.healthfirst.org",
+        "https://healthfirst.org"
+      ],
+      "watch_urls": [
+        "https://devportal.healthfirst.org/Documentation"
+      ],
+      "shared_surface_ids": [
+        "onyx-safhir"
+      ],
+      "notes": "Tracks Healthfirst NY SPA developer portal and OnyxOS/Safhir hub."
+    },
+    "clover-health": {
+      "affiliated_domains": [
+        "https://public-api.cloverhealth.com",
+        "https://www.cloverhealth.com"
+      ],
+      "watch_urls": [
+        "https://public-api.cloverhealth.com/swagger"
+      ],
+      "shared_surface_ids": [],
+      "notes": "Tracks Clover Health Swagger/OpenAPI public developer portal and corporate provider updates."
     }
   }
 }

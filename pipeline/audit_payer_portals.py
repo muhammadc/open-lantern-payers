@@ -18,12 +18,15 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import email.utils
 import io
 import json
 import os
 import re
 import time
+import weakref
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urldefrag, urljoin, urlparse
@@ -79,14 +82,35 @@ from pipeline.domain import DELEGATED_UM_PRESCREEN_REGEX, load_affiliated_surfac
 SITEMAP_PRIOR_AUTH_SLUG_RE = re.compile(
     r"(?:prior[-_]?auth|(?<![a-z])epa(?![a-z])|(?<![a-z])crd(?![a-z])|coverage[-_]?requirement|"
     r"(?<![a-z])dtr(?![a-z])|documentation[-_]?templates?|(?<![a-z])pas(?![a-z])|"
-    r"questionnaire|cdex|cms[-_]?0057|davinci|da[-_]?vinci|clinicalpriorauth|interoperability)",
+    r"questionnaire|cdex|cms[-_]?0057|davinci|da[-_]?vinci|clinicalpriorauth|interoperability|"
+    r"(?:epa|fhir|api|interop|prior[-_]?auth|0057)[-_a-z0-9]*companion[-_]?guides?|access[-_]?playbook)",
+    re.I,
+)
+
+SITEMAP_PROVIDER_NEWS_SLUG_RE = re.compile(
+    r"(?:/providers?/(?:[^/]+/)?(?:news|alerts?|bulletins?|updates?|communications?|newsletters?|office[-_]?visit)|"
+    r"/provider[-_](?:news|alerts?|bulletins?|updates?|communications?)|"
+    r"/news[-_]?education/news|/alerts[-_]?and[-_]?updates|/newsroom/|/press[-_]?releases?/|/our[-_]?blog/)",
+    re.I,
+)
+
+SITEMAP_CHILD_PRIORITY_RE = re.compile(
+    r"(?:news|provider|bulletin|alert|press|blog|api|interop|doc|fhir|post)",
+    re.I,
+)
+
+EPA_FEED_OR_CONTEXT_RE = re.compile(
+    r"(?:cms[- ]?0057|prior\s+authori[sz]ation\s+(?:api|fhir|rule|final\s+rule|support)|"
+    r"electronic\s+prior\s+authori[sz]ation|(?<![a-z])epa(?![a-z])|\bfhir\b|interoperability|"
+    r"(?<![a-z])crd(?![a-z])|(?<![a-z])dtr(?![a-z])|(?<![a-z])pas(?![a-z])|"
+    r"payer[- ]to[- ]payer\s+api|provider\s+access\s+api|da\s*vinci)",
     re.I,
 )
 
 # Exclude noisy non-medical/unrelated paths during automatic sitemap selection
 SITEMAP_EXCLUDE_SLUG_RE = re.compile(
     r"(?:dental|pharmacy|changelog|/faq|error-x-chc|test-payer-accounts|remediate-attachment|"
-    r"analyticsandinsights/abm-)",
+    r"analyticsandinsights/abm-|(?:837|835|834|820|270|271|276|277)[-_a-z0-9]*companion[-_]?guide)",
     re.I,
 )
 
@@ -102,15 +126,20 @@ MEDICAL_EPA_OVERRIDE_RE = re.compile(
     re.I,
 )
 
-# Step 3: 1-hop same-host & affiliated-host catalog crawling (preserving query strings)
+# Step 3: 1-hop same-host & affiliated-host catalog and provider-news crawling (preserving query strings)
 CATALOG_LINK_RE = re.compile(
     r"(?:apis?|api[-_]?details|apilibrary|catalog|fhir|prior[-_ ]?auth|(?<![a-z])epa(?![a-z])|"
     r"(?<![a-z])crd(?![a-z])|(?<![a-z])dtr(?![a-z])|(?<![a-z])pas(?![a-z])|clinical|"
-    r"0057|fhirapiasegregation|documentation|interoperability|data[-_]?exchange)",
+    r"0057|fhirapiasegregation|documentation|interoperability|data[-_]?exchange|"
+    r"provider[-_ ]?apis?|epa[-_ ]?reference|companion[-_ ]?guides?|playbook|"
+    r"provider[-_ ]?(?:news|alerts?|bulletins?|updates?)|news[-_]?education|alerts[-_]?and[-_]?updates|"
+    r"office[-_ ]?visit|happening[-_ ]?now|newsroom|press[-_ ]?releases?)",
     re.I,
 )
 CATALOG_PRIORITY_RE = re.compile(
-    r"(?:prior[-_ ]?auth|clinical|api[-_]?details|0057|crd|dtr|pas|fhirapiasegregation|apilibrary|tag=clinical|interoperability)",
+    r"(?:prior[-_ ]?auth|clinical|api[-_]?details|0057|crd|dtr|pas|fhirapiasegregation|apilibrary|"
+    r"tag=clinical|interoperability|provider[-_ ]?apis?|epa[-_ ]?reference|companion[-_ ]?guides?|"
+    r"playbook|provider[-_ ]?(?:news|alerts?|bulletins?|updates?)|office[-_ ]?visit|happening[-_ ]?now)",
     re.I,
 )
 NON_HTML_ASSET_EXT_RE = re.compile(
@@ -118,7 +147,7 @@ NON_HTML_ASSET_EXT_RE = re.compile(
     re.I,
 )
 
-# Step 4: Gated developer-PDF & unstructured document inspection
+# Step 4: Gated developer-PDF & unstructured provider-bulletin document inspection
 PDF_MAX_BYTES = 12 * 1024 * 1024
 PDF_MAX_PAGES = 25
 PDF_FETCH_TIMEOUT = httpx.Timeout(connect=8.0, read=18.0, write=8.0, pool=8.0)
@@ -126,8 +155,14 @@ PDF_URL_EXT_RE = re.compile(r"\.pdf(?:$|[.?&#/])", re.I)
 PDF_POSITIVE_RE = re.compile(
     r"(?:release|changelog|previous[-_ ]?releases?|api|fhir|swagger|openapi|"
     r"implementation|\big\b|onboarding|0057|prior[-_ ]?auth|(?<![a-z])epa(?![a-z])|"
-    r"interoperability|data[-_ ]?exchange|provider[-_ ]?alert|bulletin|technical|"
+    r"interoperability|data[-_ ]?exchange|provider[-_ ]?alert|technical|"
+    r"companion[-_ ]?guide|supplement|playbook|"
     r"(?<![a-z])crd(?![a-z])|(?<![a-z])dtr(?![a-z])|(?<![a-z])pas(?![a-z]))",
+    re.I,
+)
+PDF_NEWSLETTER_SLUG_RE = re.compile(
+    r"(?:newsletter|bulletin|update|digest|alert|notice|announcement|office[-_ ]?visit|"
+    r"happening[-_ ]?now|companion|supplement|playbook|202[6-8])",
     re.I,
 )
 PDF_NEGATIVE_RE = re.compile(
@@ -137,7 +172,8 @@ PDF_NEGATIVE_RE = re.compile(
     re.I,
 )
 PDF_ALLOWED_ORIGIN_RE = re.compile(
-    r"(?:developer|developers|cmsapiportal|developermarketplace|apix\.|interop|interoperability)",
+    r"(?:developer|developers|devportal|cmsapiportal|developermarketplace|apix\.|interop|interoperability|"
+    r"/providers?(?:/|$|\b)|/news|/bulletins?|/alerts?|/updates?|/communications?)",
     re.I,
 )
 RELEASE_DATE_RE = re.compile(
@@ -154,7 +190,7 @@ INLINE_URL_RE = re.compile(r"https?://[^\s<>\"')\]}]+", re.I)
 FHIR_BASE_OR_OP_URL_RE = re.compile(
     r"(?:/fhir(?:/|$|\b)|/r4(?:/|$|\b)|/dstu2(?:/|$|\b)|/stu3(?:/|$|\b)|/cds-services(?:/|$|\b)|"
     r"/metadata(?:\?|$|\b)|/\.well-known/smart-configuration|/claim/\$submit|/claim/\$inquire|"
-    r"/priorauthorizationsupport|/clinicaldataexchange)",
+    r"/priorauthorizationsupport|/priorauthorization(?:/|$|\b)|/clinicaldataexchange)",
     re.I,
 )
 NON_PAYER_SPEC_HOSTS = frozenset(
@@ -226,23 +262,30 @@ NAMED_PA_HUB_PATTERNS: dict[str, re.Pattern[str]] = {
     "cohere-health": re.compile(r"\bcohere\s+health\b", re.I),
     "1uphealth": re.compile(r"(?:\b1up\s*health\b|\b1up\.health\b|\b1up\s+gateway\b)", re.I),
     "intersystems": re.compile(r"\bintersystems\b", re.I),
+    "smile-digital": re.compile(r"\bsmile\s+digital(?:\s+health)?\b", re.I),
+    "stellarus": re.compile(r"\bstellarus\b", re.I),
+    "edifecs": re.compile(r"\bedifecs\b", re.I),
     "bcbsa-opala": re.compile(r"\b(?:bcbsa\s+interoperability\s+hub|opala|healthsynq)\b", re.I),
-    "epic": re.compile(r"\bepic\s+(?:payer\s+platform|ehr|crd|prior\s+auth|mychart|client\s+registration)\b", re.I),
+    "epic": re.compile(r"\bepic\s+(?:payer\s+platform|ehr|crd|prior\s+auth|mychart|client\s+registration|on\s+fhir)\b", re.I),
     "athenahealth": re.compile(r"\b(?:athenaone|athenahealth|athenapayer)\b", re.I),
     "evicore": re.compile(r"\bevicore\b", re.I),
     "carelon": re.compile(r"\bcarelon\b", re.I),
     "evolent": re.compile(r"(?:\bevolent\b|\bnew\s+century\s+health\b)", re.I),
 }
 
-# Step 5: Conditional thin-SPA Playwright fallback
+# Step 5: Conditional thin-SPA Playwright fallback (aligned with domain.py dedicated portal host rules)
 DEDICATED_DEV_PORTAL_HOST_RE = re.compile(
-    r"^(?:developer|developers|developerportal|cmsapiportal|developermarketplace)\.",
+    r"(?:^(?:developer|developers|developerportal|devportal(?:-[a-z0-9-]+)?|cmsapiportal|"
+    r"developermarketplace|fhir-developer|public-api|interoperability|interop)\.|"
+    r"(?:\.developer\.|\.apigee\.io$))",
     re.I,
 )
 SPA_ROOT_MARKER_RE = re.compile(
     r"(?:id=[\"']root[\"']|<app-root|__NEXT_DATA__|auraConfig|/lwr/|data-reactroot|id=[\"']app[\"'])",
     re.I,
 )
+_SPA_MAX_CONCURRENCY = 3
+_SPA_SEM_BY_LOOP: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore] = weakref.WeakKeyDictionary()
 
 COMING_SOON_PROXIMITY_RE = re.compile(r"coming\s+soon|future\s+release|planned\s+for|target\s+date", re.I)
 CONCRETE_ENDPOINT_RE = re.compile(
@@ -271,7 +314,9 @@ DEEP_SPEC_PATTERNS: dict[str, re.Pattern[str]] = {
         re.I,
     ),
     "pas_subscription_push": re.compile(
-        r"(?:FHIR\s+(?:R4|R5)\s+Subscription|PAS\s+Subscription|Subscription\s+push|rest-hook|subscription/\$|\$events\b|pas[- ]?subscription|push\s+notification)",
+        r"(?:FHIR\s+(?:R4|R5)\s+Subscription|(?:R4|R5)\s+backport\s+subscription|PAS\s+Subscription|"
+        r"Subscription\s+push|rest-hook|subscription/\$|\$notification[- ]?hook|\$events\b|"
+        r"pas[- ]?subscription|push\s+notification)",
         re.I,
     ),
     "cdex_attachment": re.compile(
@@ -326,13 +371,168 @@ EPA_KEYWORD_PATTERNS: dict[str, re.Pattern[str]] = {
 }
 
 
+def _looks_like_binary_non_html(raw: bytes) -> bool:
+    """Return True if raw bytes begin with common image, archive, or PDF binary magic headers."""
+    if not raw:
+        return True
+    head = raw[:16]
+    if head.startswith((b"%PDF-", b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a", b"PK\x03\x04", b"\x1f\x8b")):
+        return True
+    if head[:4] == b"RIFF" and head[8:12] in (b"WEBP", b"AVI ", b"WAVE"):
+        return True
+    return False
+
+
+def extract_embedded_script_signals(html_bytes: bytes) -> dict[str, Any]:
+    """Extract OpenAPI/Swagger specs, Drupal/Next.js JSON state, and JSON-LD article signals from <script> tags."""
+    empty = {"embedded_text": "", "embedded_urls": [], "openapi_specs_count": 0}
+    if _looks_like_binary_non_html(html_bytes):
+        return empty
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    text_chunks: list[str] = []
+    urls_found: list[str] = []
+    seen_urls: set[str] = set()
+    seen_chunks: set[str] = set()
+    oas_count = 0
+
+    def _record_url(raw_u: Any) -> None:
+        if not isinstance(raw_u, str) or not raw_u.startswith(("https://", "http://")):
+            return
+        clean = _clean_extracted_url(raw_u)
+        if clean and clean not in seen_urls and len(urls_found) < 30:
+            seen_urls.add(clean)
+            urls_found.append(clean)
+
+    def _record_chunk(raw_t: str) -> None:
+        norm = re.sub(r"\s+", " ", (raw_t or "")).strip()
+        if len(norm) < 12:
+            return
+        sig = norm[:160]
+        if sig not in seen_chunks and len(text_chunks) < 24:
+            seen_chunks.add(sig)
+            text_chunks.append(norm[:2400])
+
+    def _walk_json(node: Any, depth: int, budget: list[int], is_ld_json: bool = False) -> None:
+        if depth > 14 or budget[0] <= 0:
+            return
+        budget[0] -= 1
+        if isinstance(node, dict):
+            # 1. Embedded OpenAPI 3.x / Swagger 2.0 specification (e.g. IBM API Connect drupal-settings-json)
+            if ("openapi" in node or "swagger" in node) and isinstance(node.get("paths"), dict):
+                nonlocal oas_count
+                oas_count += 1
+                info = node.get("info") if isinstance(node.get("info"), dict) else {}
+                title = str(info.get("title") or "OpenAPI Spec")
+                ver = str(info.get("version") or "")
+                desc = str(info.get("description") or "")[:1600]
+                servers = [
+                    str(s.get("url"))
+                    for s in (node.get("servers") or [])
+                    if isinstance(s, dict) and isinstance(s.get("url"), str)
+                ]
+                for su in servers:
+                    _record_url(su)
+                paths_dict = node.get("paths") or {}
+                paths_list = [str(pk) for pk in list(paths_dict.keys())[:40]]
+                op_summaries: list[str] = []
+                for p_obj in list(paths_dict.values())[:40]:
+                    if isinstance(p_obj, dict):
+                        for m_obj in p_obj.values():
+                            if isinstance(m_obj, dict):
+                                s_txt = str(m_obj.get("summary") or m_obj.get("description") or "").strip()
+                                if s_txt and len(op_summaries) < 20:
+                                    op_summaries.append(s_txt[:140])
+                sec_urls: list[str] = []
+                comps = node.get("components") if isinstance(node.get("components"), dict) else {}
+                schemes = comps.get("securitySchemes") if isinstance(comps.get("securitySchemes"), dict) else {}
+                for sch in schemes.values():
+                    if isinstance(sch, dict):
+                        flows = sch.get("flows") if isinstance(sch.get("flows"), dict) else {}
+                        for fl in flows.values():
+                            if isinstance(fl, dict):
+                                for tk in ("tokenUrl", "authorizationUrl"):
+                                    if isinstance(fl.get(tk), str):
+                                        sec_urls.append(str(fl[tk]))
+                                        _record_url(fl[tk])
+                summary = (
+                    f"OpenAPI {title} {ver} servers={' '.join(servers)} "
+                    f"oauth={' '.join(sec_urls)} paths={' '.join(paths_list)} "
+                    f"ops={' ; '.join(op_summaries)} {desc}"
+                )
+                _record_chunk(summary)
+                return
+
+            # 2. JSON-LD NewsArticle / BlogPosting / WebPage metadata
+            if is_ld_json and ("@type" in node or "headline" in node or "articleBody" in node):
+                parts = [
+                    str(node.get(k) or "")
+                    for k in ("headline", "name", "datePublished", "dateModified", "description", "articleBody")
+                    if isinstance(node.get(k), str)
+                ]
+                joined = " ".join(parts).strip()
+                if joined and EPA_FEED_OR_CONTEXT_RE.search(joined):
+                    _record_chunk(joined)
+                if isinstance(node.get("url"), str):
+                    _record_url(node["url"])
+
+            for k, v in node.items():
+                if isinstance(v, (dict, list)):
+                    _walk_json(v, depth + 1, budget, is_ld_json=is_ld_json)
+                elif isinstance(v, str):
+                    if v.startswith(("https://", "http://")) and FHIR_BASE_OR_OP_URL_RE.search(v):
+                        _record_url(v)
+                    elif 20 <= len(v) <= 4000 and (
+                        EPA_FEED_OR_CONTEXT_RE.search(v) or CONCRETE_ENDPOINT_RE.search(v)
+                    ):
+                        _record_chunk(v)
+        elif isinstance(node, list):
+            for item in node[:60]:
+                if budget[0] <= 0:
+                    break
+                _walk_json(item, depth + 1, budget, is_ld_json=is_ld_json)
+
+    for sc in soup.find_all("script"):
+        if not isinstance(sc, Tag):
+            continue
+        raw_txt = (sc.string or sc.get_text() or "").strip()
+        if not raw_txt or len(raw_txt) > 2_500_000:
+            continue
+        stype = str(sc.get("type") or "").strip().lower()
+        sid = str(sc.get("id") or "").strip()
+        drupal_sel = str(sc.get("data-drupal-selector") or "").strip().lower()
+        is_ld = stype == "application/ld+json"
+        is_json_tag = (
+            is_ld
+            or stype == "application/json"
+            or sid in ("__NEXT_DATA__", "__NUXT_DATA__")
+            or drupal_sel == "drupal-settings-json"
+        )
+        if is_json_tag:
+            try:
+                parsed = json.loads(raw_txt)
+            except Exception:
+                continue
+            _walk_json(parsed, 0, [4000], is_ld_json=is_ld)
+
+    return {
+        "embedded_text": " ".join(text_chunks)[:16000].strip(),
+        "embedded_urls": urls_found,
+        "openapi_specs_count": oas_count,
+    }
+
+
 def _extract_visible_text(html_bytes: bytes) -> tuple[str, str]:
-    """Return (page_title, normalized_visible_text) from HTML bytes."""
+    """Return (page_title, normalized_visible_text) from HTML bytes, folding in embedded OpenAPI/JSON-LD signals."""
+    if _looks_like_binary_non_html(html_bytes):
+        return "", ""
+    embedded = extract_embedded_script_signals(html_bytes)
     soup = BeautifulSoup(html_bytes, "html.parser")
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
     for tag in soup(["script", "style", "noscript", "svg", "iframe"]):
         tag.decompose()
     text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True)).strip()
+    if embedded["embedded_text"]:
+        text = f"{text} {embedded['embedded_text']}".strip()
     return title[:180], text
 
 
@@ -351,6 +551,9 @@ def _is_drug_formulary_section(heading: str, text: str) -> bool:
 
 def _extract_dom_sections(html_bytes: bytes) -> list[dict[str, Any]]:
     """Segment HTML into logical heading/card blocks so drug formulary PA mentions don't pollute ePA scoring."""
+    if _looks_like_binary_non_html(html_bytes):
+        return []
+    embedded = extract_embedded_script_signals(html_bytes)
     soup = BeautifulSoup(html_bytes, "html.parser")
     for tag in soup(["script", "style", "noscript", "svg", "iframe"]):
         tag.decompose()
@@ -422,6 +625,15 @@ def _extract_dom_sections(html_bytes: bytes) -> list[dict[str, Any]]:
                         "is_drug_formulary": _is_drug_formulary_section(current_heading, blk),
                     }
                 )
+
+    if embedded["embedded_text"]:
+        sections.append(
+            {
+                "heading": "Embedded OpenAPI / Structured Metadata",
+                "text": embedded["embedded_text"],
+                "is_drug_formulary": _is_drug_formulary_section("", embedded["embedded_text"]),
+            }
+        )
 
     return sections
 
@@ -603,7 +815,9 @@ def _extract_same_host_catalog_links(
     max_links: int = 10,
     allowed_hosts: set[str] | None = None,
 ) -> list[str]:
-    """Extract up to max_links same-host or affiliated-host catalog/API links, strictly preserving query strings."""
+    """Extract up to max_links same-host or affiliated-host catalog/API/news links, strictly preserving query strings."""
+    if _looks_like_binary_non_html(html_bytes):
+        return []
     soup = BeautifulSoup(html_bytes, "html.parser")
     base_parsed = urlparse(base_url)
     base_host = (base_parsed.hostname or "").lower()
@@ -647,7 +861,7 @@ def _extract_same_host_catalog_links(
         if parsed.query and re.search(r"(?:tag|apiid|id|category|filter)=", parsed.query, re.I):
             priority += 1
         # Bonus for cross-host affiliated developer/API portals linked from primary pages
-        if target_host not in _normalize_host_variants(base_host) and DEDICATED_DEV_PORTAL_HOST_RE.match(target_host):
+        if target_host not in _normalize_host_variants(base_host) and DEDICATED_DEV_PORTAL_HOST_RE.search(target_host):
             priority += 1
         scored.append((priority, clean_url))
 
@@ -655,13 +869,42 @@ def _extract_same_host_catalog_links(
     return [u for _, u in scored[:max_links]]
 
 
-def _is_gated_pdf_candidate(pdf_url: str, anchor_text: str) -> bool:
-    """Apply positive slug/anchor gate and negative blocklist to a candidate .pdf link."""
+def _is_gated_pdf_candidate(pdf_url: str, anchor_text: str, context_text: str = "") -> bool:
+    """Apply positive slug/anchor/context gate and negative blocklist to a candidate .pdf link."""
     parsed = urlparse(pdf_url)
+    host = (parsed.hostname or "").lower()
+    if host == "epa.gov" or host.endswith(".epa.gov"):
+        return False
     slug = f"{parsed.path} {parsed.query} {anchor_text}".lower()
     if PDF_NEGATIVE_RE.search(slug):
         return False
-    return bool(PDF_POSITIVE_RE.search(slug))
+    if PDF_POSITIVE_RE.search(slug):
+        return True
+    # Context-aware admission for monthly provider newsletters / bulletins with generic filenames
+    if context_text and (PDF_NEWSLETTER_SLUG_RE.search(slug) or len(anchor_text) >= 4):
+        if EPA_FEED_OR_CONTEXT_RE.search(context_text):
+            return True
+    return False
+
+
+def _extract_anchor_context_text(a_tag: Tag, max_chars: int = 320) -> str:
+    """Extract surrounding paragraph/list-item/row/card context around a PDF anchor tag without bleeding into sibling items."""
+    cur: Tag | None = a_tag
+    for _ in range(3):
+        parent = getattr(cur, "parent", None)
+        if not isinstance(parent, Tag):
+            break
+        if parent.name in ("body", "html", "main", "ul", "ol", "table", "tbody", "nav", "footer", "header"):
+            break
+        cur = parent
+        if cur.name in ("li", "p", "tr", "dd", "article", "div", "section"):
+            break
+        txt = re.sub(r"\s+", " ", cur.get_text(" ", strip=True)).strip()
+        if len(txt) >= 60:
+            return txt[:max_chars]
+    if cur is not None and cur is not a_tag:
+        return re.sub(r"\s+", " ", cur.get_text(" ", strip=True)).strip()[:max_chars]
+    return ""
 
 
 def _extract_gated_pdf_links(
@@ -671,7 +914,9 @@ def _extract_gated_pdf_links(
     max_pdfs: int = 5,
     allow_any_origin: bool = False,
 ) -> list[dict[str, str]]:
-    """Extract gated developer/release-note/alert PDF links from developer, watch, or affiliated pages."""
+    """Extract gated developer/release-note/bulletin PDF links from developer, watch, or provider-news pages."""
+    if _looks_like_binary_non_html(html_bytes):
+        return []
     if not allow_any_origin and not PDF_ALLOWED_ORIGIN_RE.search(base_url):
         return []
     soup = BeautifulSoup(html_bytes, "html.parser")
@@ -687,7 +932,8 @@ def _extract_gated_pdf_links(
         if not _looks_like_pdf_url(clean_url):
             continue
         anchor_text = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
-        if not _is_gated_pdf_candidate(clean_url, anchor_text):
+        context_text = _extract_anchor_context_text(a) if isinstance(a, Tag) else ""
+        if not _is_gated_pdf_candidate(clean_url, anchor_text, context_text=context_text):
             continue
         if not is_safe_public_http_url(clean_url, allow_http=False):
             continue
@@ -1104,6 +1350,16 @@ async def _fetch_and_extract_pdf(
     )
 
 
+def _get_spa_semaphore() -> asyncio.Semaphore:
+    """Return an event-loop-scoped semaphore bounding concurrent Chromium SPA renders."""
+    loop = asyncio.get_running_loop()
+    sem = _SPA_SEM_BY_LOOP.get(loop)
+    if sem is None:
+        sem = asyncio.Semaphore(_SPA_MAX_CONCURRENCY)
+        _SPA_SEM_BY_LOOP[loop] = sem
+    return sem
+
+
 def _should_trigger_spa_fallback(
     url: str,
     http_status: int | None,
@@ -1114,7 +1370,7 @@ def _should_trigger_spa_fallback(
     if http_status != 200:
         return False
     host = (urlparse(url).hostname or "").lower()
-    if not DEDICATED_DEV_PORTAL_HOST_RE.match(host):
+    if not DEDICATED_DEV_PORTAL_HOST_RE.search(host):
         return False
     if len(visible_text) < 1500:
         return True
@@ -1141,12 +1397,13 @@ async def _fetch_with_playwright_spa_fallback(
     except ImportError:
         return {"ok": False, "url": url, "error": "playwright not installed"}
 
+    spa_sem = _get_spa_semaphore()
     t0 = time.monotonic()
     xhr_catalog_payloads: list[dict[str, Any]] = []
     rendered_html = ""
     final_url = url
     try:
-        async with async_playwright() as p:
+        async with spa_sem, async_playwright() as p:
             browser = await p.chromium.launch(headless=True)
             context = await browser.new_context(user_agent=USER_AGENT, ignore_https_errors=False)
 
@@ -1286,19 +1543,54 @@ def _slugify_url_for_artifact(url: str) -> str:
     return f"{slug[:80]}_{digest}.html"
 
 
+def _parse_xml_timestamp_utc(raw_ts: str | None) -> datetime | None:
+    """Parse ISO-8601 (<lastmod>/<updated>) or RFC-2822 (<pubDate>) XML timestamps to UTC datetime."""
+    if not raw_ts or not raw_ts.strip():
+        return None
+    s = raw_ts.strip()
+    try:
+        iso_s = s[:-1] + "+00:00" if s.endswith("Z") else s
+        if len(iso_s) == 10 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", iso_s):
+            return datetime.fromisoformat(iso_s).replace(tzinfo=timezone.utc)
+        dt = datetime.fromisoformat(iso_s)
+        return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        pass
+    try:
+        dt_rfc = email.utils.parsedate_to_datetime(s)
+        return dt_rfc.astimezone(timezone.utc) if dt_rfc.tzinfo else dt_rfc.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
 def _parse_sitemap_xml(xml_bytes: bytes) -> tuple[list[str], list[str]]:
-    """Return (child_sitemap_urls, page_urls) from a sitemap or sitemapindex XML payload."""
+    """Backward-compatible wrapper returning (child_sitemap_urls, all_page_urls) from sitemap XML."""
     try:
         root = ET.fromstring(xml_bytes)
     except ET.ParseError:
         return [], []
-    tag = root.tag.lower()
+    tag = root.tag.lower().split("}")[-1]
     child_sitemaps: list[str] = []
     page_urls: list[str] = []
-    if tag.endswith("sitemapindex"):
+    if tag == "sitemapindex":
         for node in root.iter():
             if node.tag.lower().endswith("loc") and node.text:
                 child_sitemaps.append(node.text.strip())
+    elif tag == "rss":
+        for item in root.iter():
+            if item.tag.lower().split("}")[-1] == "item":
+                for ch in item:
+                    if ch.tag.lower().split("}")[-1] == "link" and ch.text:
+                        page_urls.append(ch.text.strip())
+    elif tag == "feed":
+        for entry in root.iter():
+            if entry.tag.lower().split("}")[-1] == "entry":
+                for ch in entry:
+                    if ch.tag.lower().split("}")[-1] == "link":
+                        href = (ch.get("href") or ch.text or "").strip()
+                        if href:
+                            page_urls.append(href)
+                            break
     else:
         for node in root.iter():
             if node.tag.lower().endswith("loc") and node.text:
@@ -1306,17 +1598,181 @@ def _parse_sitemap_xml(xml_bytes: bytes) -> tuple[list[str], list[str]]:
     return child_sitemaps, page_urls
 
 
+def _parse_sitemap_or_feed_candidates(
+    xml_bytes: bytes,
+    *,
+    recent_days: int = 75,
+    now_utc: datetime | None = None,
+) -> tuple[list[str], list[str]]:
+    """Parse <sitemapindex>, <urlset> (with <lastmod> & <news:title>), RSS 2.0, or Atom feeds into prioritized child sitemaps and matched ePA/news URLs."""
+    try:
+        root = ET.fromstring(xml_bytes)
+    except ET.ParseError:
+        return [], []
+
+    ref_now = now_utc or datetime.now(timezone.utc)
+    cutoff = ref_now - timedelta(days=max(1, recent_days))
+    tag = root.tag.lower().split("}")[-1]
+    child_sitemaps: list[str] = []
+    matched_urls: list[str] = []
+
+    def _local_tag(el: ET.Element) -> str:
+        return el.tag.lower().split("}")[-1]
+
+    if tag == "sitemapindex":
+        raw_children: list[str] = []
+        for node in root.iter():
+            if _local_tag(node) == "loc" and node.text:
+                raw_children.append(node.text.strip())
+        # Prioritize news/provider/API/interop sitemaps ahead of generic marketing shards
+        child_sitemaps = sorted(
+            dict.fromkeys(raw_children),
+            key=lambda u: (0 if SITEMAP_CHILD_PRIORITY_RE.search(u) else 1),
+        )
+        return child_sitemaps, []
+
+    if tag in ("rss", "rdf"):
+        for item in root.iter():
+            if _local_tag(item) != "item":
+                continue
+            link_u = ""
+            title_t = ""
+            desc_t = ""
+            for ch in item:
+                lt = _local_tag(ch)
+                if lt == "link" and ch.text and not link_u:
+                    link_u = ch.text.strip()
+                elif lt == "title" and ch.text:
+                    title_t = ch.text.strip()
+                elif lt in ("description", "encoded", "summary") and ch.text:
+                    desc_t = ch.text.strip()[:600]
+            if not link_u or SITEMAP_EXCLUDE_SLUG_RE.search(link_u):
+                continue
+            blob = f"{link_u} {title_t} {desc_t}"
+            if SITEMAP_PRIOR_AUTH_SLUG_RE.search(link_u) or EPA_FEED_OR_CONTEXT_RE.search(blob):
+                if link_u not in matched_urls:
+                    matched_urls.append(link_u)
+        return [], matched_urls
+
+    if tag == "feed":
+        for entry in root.iter():
+            if _local_tag(entry) != "entry":
+                continue
+            link_u = ""
+            title_t = ""
+            sum_t = ""
+            for ch in entry:
+                lt = _local_tag(ch)
+                if lt == "link" and not link_u:
+                    rel = (ch.get("rel") or "alternate").lower()
+                    href = (ch.get("href") or ch.text or "").strip()
+                    if href and rel in ("alternate", ""):
+                        link_u = href
+                elif lt == "title" and ch.text:
+                    title_t = ch.text.strip()
+                elif lt in ("summary", "content") and ch.text:
+                    sum_t = ch.text.strip()[:600]
+            if not link_u or SITEMAP_EXCLUDE_SLUG_RE.search(link_u):
+                continue
+            blob = f"{link_u} {title_t} {sum_t}"
+            if SITEMAP_PRIOR_AUTH_SLUG_RE.search(link_u) or EPA_FEED_OR_CONTEXT_RE.search(blob):
+                if link_u not in matched_urls:
+                    matched_urls.append(link_u)
+        return [], matched_urls
+
+    # Standard <urlset> (including Google News <news:news><news:title> extensions)
+    url_nodes = [el for el in root if _local_tag(el) == "url"]
+    if url_nodes:
+        recent_news_candidates: list[tuple[datetime, str]] = []
+        for u_el in url_nodes:
+            loc_u = ""
+            lastmod_str = ""
+            news_title = ""
+            for desc_el in u_el.iter():
+                lt = _local_tag(desc_el)
+                if lt == "loc" and desc_el.text and not loc_u:
+                    loc_u = desc_el.text.strip()
+                elif lt in ("lastmod", "publication_date") and desc_el.text and not lastmod_str:
+                    lastmod_str = desc_el.text.strip()
+                elif lt == "title" and desc_el.text and not news_title:
+                    news_title = desc_el.text.strip()
+            if not loc_u or SITEMAP_EXCLUDE_SLUG_RE.search(loc_u):
+                continue
+            if SITEMAP_PRIOR_AUTH_SLUG_RE.search(loc_u) or (news_title and EPA_FEED_OR_CONTEXT_RE.search(news_title)):
+                if loc_u not in matched_urls:
+                    matched_urls.append(loc_u)
+                continue
+            if SITEMAP_PROVIDER_NEWS_SLUG_RE.search(loc_u):
+                dt = _parse_xml_timestamp_utc(lastmod_str)
+                if dt and dt >= cutoff:
+                    recent_news_candidates.append((dt, loc_u))
+        # Add up to 6 most-recent provider news/bulletin articles for 1-hop inspection
+        recent_news_candidates.sort(key=lambda pair: pair[0], reverse=True)
+        for _, nu in recent_news_candidates[:6]:
+            if nu not in matched_urls:
+                matched_urls.append(nu)
+    else:
+        for node in root.iter():
+            if _local_tag(node) == "loc" and node.text:
+                u = node.text.strip()
+                if SITEMAP_PRIOR_AUTH_SLUG_RE.search(u) and not SITEMAP_EXCLUDE_SLUG_RE.search(u):
+                    if u not in matched_urls:
+                        matched_urls.append(u)
+
+    return [], matched_urls
+
+
 async def discover_sitemap_spec_urls(
     client: httpx.AsyncClient,
     domain_url: str,
     *,
-    max_sitemaps: int = 8,
+    max_sitemaps: int = 12,
     max_urls: int = 40,
+    allowed_hosts: set[str] | None = None,
 ) -> tuple[list[str], list[dict[str, Any]]]:
-    """Fetch /sitemap.xml (and nested sitemap indexes) on domain_url and filter prior-auth/Da Vinci slugs."""
+    """Fetch sub-path/root /sitemap.xml, robots.txt Sitemap: directives, and RSS/Atom feeds on domain_url."""
     base = domain_url if domain_url.startswith(("http://", "https://")) else f"https://{domain_url}"
-    root_sitemap = urljoin(base.rstrip("/") + "/", "sitemap.xml")
-    queue: list[str] = [root_sitemap]
+    parsed_base = urlparse(base)
+    origin = f"{parsed_base.scheme}://{parsed_base.netloc}"
+    permitted_hosts = set(allowed_hosts) if allowed_hosts else _normalize_host_variants(origin)
+    permitted_hosts.update(_normalize_host_variants(origin))
+
+    queue: list[str] = []
+    base_path = (parsed_base.path or "").strip("/")
+    is_direct_xml_or_feed = base_path.lower().endswith((".xml", "feed", "rss"))
+
+    if is_direct_xml_or_feed:
+        queue.append(base)
+    else:
+        # 1. If domain_url includes a sub-path (e.g. /bsc/fhir-sandbox), probe sub-path sitemap first!
+        if base_path and "." not in Path(base_path).name:
+            sub_sm = urljoin(base.rstrip("/") + "/", "sitemap.xml")
+            queue.append(sub_sm)
+        # 2. Root /sitemap.xml
+        root_sitemap = f"{origin}/sitemap.xml"
+        if root_sitemap not in queue:
+            queue.append(root_sitemap)
+        # 3. Inspect /robots.txt for Sitemap: directives (catches custom/CMS sitemap paths)
+        robots_url = f"{origin}/robots.txt"
+        if is_safe_public_http_url(robots_url, allow_http=False):
+            rob_res = await fetch_public_url_async(
+                client,
+                robots_url,
+                accept="text/plain,*/*;q=0.5",
+                allow_http=False,
+            )
+            rob_body = rob_res.get("body") or b""
+            if rob_res.get("ok") and rob_res.get("status") == 200 and rob_body:
+                rob_txt = rob_body[:65536].decode("utf-8", errors="ignore")
+                rob_sms: list[str] = []
+                for m_sm in re.finditer(r"(?im)^\s*Sitemap:\s*(https?://\S+)", rob_txt):
+                    cand_sm = m_sm.group(1).strip()
+                    sm_host = (urlparse(cand_sm).hostname or "").lower()
+                    if sm_host in permitted_hosts and cand_sm not in queue and cand_sm not in rob_sms:
+                        rob_sms.append(cand_sm)
+                rob_sms.sort(key=lambda u: (0 if SITEMAP_CHILD_PRIORITY_RE.search(u) else 1))
+                queue.extend(rob_sms[:4])
+
     visited: set[str] = set()
     matched_urls: list[str] = []
     sitemap_meta: list[dict[str, Any]] = []
@@ -1331,7 +1787,7 @@ async def discover_sitemap_spec_urls(
         res = await fetch_public_url_async(
             client,
             sm_url,
-            accept="application/xml,text/xml;q=0.9,*/*;q=0.8",
+            accept="application/xml,text/xml,application/rss+xml,application/atom+xml;q=0.9,*/*;q=0.8",
             allow_http=False,
         )
         body = res.get("body") or b""
@@ -1346,14 +1802,13 @@ async def discover_sitemap_spec_urls(
         )
         if not res.get("ok") or res.get("status") != 200 or not body:
             continue
-        child_sms, page_urls = _parse_sitemap_xml(body)
+        child_sms, cand_urls = _parse_sitemap_or_feed_candidates(body)
         for child in child_sms:
-            if child not in visited and len(queue) < max_sitemaps:
+            if child not in visited and child not in queue and len(visited) + len(queue) < max_sitemaps * 2:
                 queue.append(child)
-        for u in page_urls:
-            if SITEMAP_PRIOR_AUTH_SLUG_RE.search(u) and not SITEMAP_EXCLUDE_SLUG_RE.search(u):
-                if u not in matched_urls:
-                    matched_urls.append(u)
+        for u in cand_urls:
+            if u not in matched_urls:
+                matched_urls.append(u)
             if len(matched_urls) >= max_urls:
                 break
 
@@ -1502,10 +1957,20 @@ def extract_deep_spec_signals(pages: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _extract_html_links(base_url: str, html_bytes: bytes, *, max_urls: int = 30) -> list[str]:
-    """Extract clean outbound http(s) links from HTML bytes for technical marker & FHIR base URL inspection."""
+    """Extract clean outbound http(s) links (plus embedded OpenAPI/JSON server URLs) from HTML bytes."""
+    if _looks_like_binary_non_html(html_bytes):
+        return []
+    embedded = extract_embedded_script_signals(html_bytes)
     soup = BeautifulSoup(html_bytes, "html.parser")
     found: list[str] = []
     seen: set[str] = set()
+    for eu in embedded["embedded_urls"]:
+        parsed_eu = urlparse(eu)
+        if parsed_eu.scheme.lower() in ("https", "http") and parsed_eu.netloc and eu not in seen:
+            seen.add(eu)
+            found.append(eu)
+            if len(found) >= max_urls:
+                return found
     for a in soup.find_all("a", href=True):
         raw = (a.get("href") or "").strip()
         if not raw or raw.startswith(("javascript:", "mailto:", "tel:", "#")):
@@ -1518,6 +1983,27 @@ def _extract_html_links(base_url: str, html_bytes: bytes, *, max_urls: int = 30)
             if len(found) >= max_urls:
                 break
     return found
+
+
+def _extract_alternate_feed_urls(base_url: str, html_bytes: bytes, allowed_hosts: set[str] | None = None) -> list[str]:
+    """Discover <link rel='alternate' type='application/rss+xml|application/atom+xml'> feeds on watched HTML pages."""
+    if _looks_like_binary_non_html(html_bytes):
+        return []
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    permitted = set(allowed_hosts) if allowed_hosts else _normalize_host_variants(base_url)
+    permitted.update(_normalize_host_variants(base_url))
+    feeds: list[str] = []
+    for link in soup.find_all("link", href=True):
+        rels = [str(r).lower() for r in (link.get("rel") or [])]
+        ltype = str(link.get("type") or "").lower()
+        if "alternate" not in rels or not ("rss" in ltype or "atom" in ltype):
+            continue
+        clean, _ = urldefrag(urljoin(base_url, str(link.get("href") or "").strip()))
+        parsed = urlparse(clean)
+        if parsed.scheme.lower() == "https" and (parsed.hostname or "").lower() in permitted:
+            if clean not in feeds and is_safe_public_http_url(clean, allow_http=False):
+                feeds.append(clean)
+    return feeds[:3]
 
 
 async def audit_secondary_spec_sources(
@@ -1540,9 +2026,36 @@ async def audit_secondary_spec_sources(
     sitemap_records: list[dict[str, Any]] = []
 
     permitted_hosts: set[str] = set(allowed_hosts or set())
+    sitemap_targets: list[str] = []
+    seen_sm_targets: set[str] = set()
     for dom in secondary_domains:
         permitted_hosts.update(_normalize_host_variants(dom))
-        found, meta_list = await discover_sitemap_spec_urls(client, dom)
+        norm_dom = dom.rstrip("/")
+        if norm_dom and norm_dom not in seen_sm_targets:
+            seen_sm_targets.add(norm_dom)
+            sitemap_targets.append(dom)
+    # Also probe sub-path sitemaps / RSS feeds on dedicated portal sub-roots (e.g. /bsc/fhir-sandbox/, /rss.xml)
+    for wu in known_spec_urls:
+        if not wu or _looks_like_pdf_url(wu):
+            continue
+        pw = urlparse(wu)
+        w_host = (pw.hostname or "").lower()
+        w_path = (pw.path or "").strip("/")
+        is_xml_feed = w_path.lower().endswith((".xml", "/feed", "/rss"))
+        if is_xml_feed and wu not in seen_sm_targets:
+            seen_sm_targets.add(wu)
+            sitemap_targets.append(wu)
+        elif w_path and DEDICATED_DEV_PORTAL_HOST_RE.search(w_host):
+            # Probe first 2 path segments on dedicated portals (e.g. /bsc/fhir-sandbox -> /bsc/fhir-sandbox/sitemap.xml)
+            segs = [s for s in w_path.split("/") if s][:2]
+            if segs:
+                sub_root = f"{pw.scheme}://{pw.netloc}/{'/'.join(segs)}"
+                if sub_root not in seen_sm_targets:
+                    seen_sm_targets.add(sub_root)
+                    sitemap_targets.append(sub_root)
+
+    for target in sitemap_targets:
+        found, meta_list = await discover_sitemap_spec_urls(client, target, allowed_hosts=permitted_hosts or None)
         sitemap_records.extend(meta_list)
         for u in found:
             if u not in sitemap_urls_all:
@@ -1677,6 +2190,30 @@ async def audit_secondary_spec_sources(
                     queue.append((link_u, "catalog_hop", depth + 1))
                     catalog_hops_added += 1
 
+        # Step 3b: Auto-discover <link rel="alternate" type="application/rss+xml|atom+xml"> feeds on watched pages
+        if status == 200 and body and depth == 0 and catalog_hops_added < max_catalog_links_per_hop:
+            for feed_u in _extract_alternate_feed_urls(final_url, body, allowed_hosts=permitted_hosts or None):
+                if feed_u in seen_sm_targets:
+                    continue
+                seen_sm_targets.add(feed_u)
+                feed_items, feed_meta = await discover_sitemap_spec_urls(
+                    client,
+                    feed_u,
+                    max_sitemaps=2,
+                    max_urls=4,
+                    allowed_hosts=permitted_hosts or None,
+                )
+                sitemap_records.extend(feed_meta)
+                for item_u in feed_items:
+                    if (
+                        item_u not in seen_urls
+                        and catalog_hops_added < max_catalog_links_per_hop
+                        and is_safe_public_http_url(item_u, allow_http=False)
+                    ):
+                        seen_urls.add(item_u)
+                        queue.append((item_u, "rss_feed_discovered", 1))
+                        catalog_hops_added += 1
+
         # Step 4: Collect gated developer/alert PDF candidates from watched & affiliated pages
         if status == 200 and body and len(pdf_candidates) < max_pdfs:
             allow_origin = source_kind in ("watch_url", "known_spec_url", "affiliated_hop")
@@ -1736,6 +2273,16 @@ async def audit_secondary_spec_sources(
         pdf_pages.append(pdf_rec)
 
     all_pages_for_signals = archived_pages + pdf_pages
+    for p in all_pages_for_signals:
+        p_txt = str(p.get("visible_text") or "")
+        kw_scan = deterministic_prescreen(p_txt) if p_txt else {
+            "epa_signal_detected": False,
+            "matched_categories": [],
+            "snippets": {},
+        }
+        p["epa_signal_detected"] = kw_scan["epa_signal_detected"]
+        p["matched_categories"] = kw_scan["matched_categories"]
+        p["keyword_snippets"] = kw_scan["snippets"]
     signals = extract_deep_spec_signals(all_pages_for_signals)
 
     # Strip raw visible_text and sections before persisting into portal_audit_report.json
@@ -1895,19 +2442,14 @@ async def audit_single_portal(
 
         tech_markers = scan_technical_markers(text, html_links) if (status == 200 and text) else None
 
-        # Discover cross-host affiliated links and gated PDFs directly on primary portal page
+        # Discover same-host sub-API/news pages, cross-host affiliated links, and gated PDFs on primary portal
         if status == 200 and body and not _is_pdf_response(ctype, body):
-            if allowed_hosts:
-                base_variants = _normalize_host_variants(final_url)
-                cross_links = _extract_same_host_catalog_links(
-                    final_url,
-                    body,
-                    max_links=6,
-                    allowed_hosts=allowed_hosts,
-                )
-                primary_seed_links = [
-                    lu for lu in cross_links if (urlparse(lu).hostname or "").lower() not in base_variants
-                ]
+            primary_seed_links = _extract_same_host_catalog_links(
+                final_url,
+                body,
+                max_links=6,
+                allowed_hosts=allowed_hosts,
+            )
             primary_discovered_pdfs = _extract_gated_pdf_links(
                 final_url,
                 body,
@@ -1944,7 +2486,7 @@ async def audit_single_portal(
         has_secondary_queue = bool(sec_domains or known_urls or primary_seed_links)
         primary_pdf_audit: dict[str, Any] | None = prev.get("primary_pdf_audit") if not changed else None
         if status == 200 and not has_secondary_queue and primary_discovered_pdfs:
-            payer_raw_dir = RAW_PORTALS_DIR / payer_id
+            payer_raw_dir = _safe_payer_subdir(RAW_PORTALS_DIR, payer_id)
             payer_raw_dir.mkdir(parents=True, exist_ok=True)
             pdf_pages: list[dict[str, Any]] = []
             for pdf_info in primary_discovered_pdfs:
@@ -2342,9 +2884,24 @@ def build_disclosures_review_queue(
                     page_wfs = list(sub_wfs)
 
                 marker_snips = list((tm.get("marker_snippets") or {}).values())
-                combined_snips = list(dict.fromkeys([*url_snips, *marker_snips]))[:4]
+                page_cats = list(page.get("matched_categories") or [])
+                epa_bulletin_cats = [c for c in page_cats if c in ("prior_auth_api", "crd", "dtr", "pas")]
+                if epa_bulletin_cats and "cms_0057" in page_cats:
+                    epa_bulletin_cats.append("cms_0057")
+                kw_snip_map = page.get("keyword_snippets") or {}
+                kw_snips: list[str] = []
+                for ck in ("prior_auth_api", "crd", "dtr", "pas", "cms_0057"):
+                    for s in kw_snip_map.get(ck) or []:
+                        if s and s not in kw_snips:
+                            kw_snips.append(str(s))
+                combined_snips = list(dict.fromkeys([*url_snips, *marker_snips, *kw_snips]))[:4]
 
-                if not (page_wfs or t_markers or (source_kind == "gated_pdf" and (t_hubs or rel_notes.get("dates_mentioned")))):
+                if not (
+                    page_wfs
+                    or t_markers
+                    or epa_bulletin_cats
+                    or (source_kind == "gated_pdf" and (t_hubs or rel_notes.get("dates_mentioned")))
+                ):
                     continue
 
                 dedup_key = (pid, urldefrag(cand_url)[0].rstrip("/"))
@@ -2354,13 +2911,13 @@ def build_disclosures_review_queue(
 
                 cand_host = (urlparse(cand_url).hostname or "").lower()
                 is_off_domain = bool(cand_host and cand_host not in primary_hosts)
-                all_markers = sorted(set([*page_wfs, *t_markers, *(f"hub:{h}" for h in t_hubs)]))
+                all_markers = sorted(set([*page_wfs, *t_markers, *epa_bulletin_cats, *(f"hub:{h}" for h in t_hubs)]))
                 cov_status, is_covered, reason = _evaluate_epa_coverage(
                     candidate_url=cand_url,
                     workflows_detected=page_wfs,
                     tech_markers=t_markers,
                     named_hubs=t_hubs,
-                    matched_categories=[],
+                    matched_categories=epa_bulletin_cats,
                     epa_entry=epa_entry,
                     known_payer_hosts=known_payer_hosts,
                 )
@@ -2373,7 +2930,7 @@ def build_disclosures_review_queue(
                         "is_pdf": source_kind == "gated_pdf" or _looks_like_pdf_url(cand_url),
                         "is_off_domain": is_off_domain,
                         "sha256": page.get("sha256"),
-                        "signal_classification": _classify_signal_strength(page_wfs, t_markers, []),
+                        "signal_classification": _classify_signal_strength(page_wfs, t_markers, epa_bulletin_cats),
                         "workflows_detected": page_wfs,
                         "matched_markers": all_markers,
                         "fhir_base_urls": t_fhir_urls,
@@ -2636,10 +3193,24 @@ async def run_portal_audit(
 
     HASH_CACHE_PATH.write_text(json.dumps(cache, indent=2) + "\n", encoding="utf-8")
 
+    broken_primary_portals = [
+        {
+            "payer_id": r["payer_id"],
+            "display_name": r["display_name"],
+            "developer_portal_url": r["developer_portal_url"],
+            "http_status": r["http_status"],
+            "error": r.get("error"),
+        }
+        for r in results
+        if r["http_status"] is None or r["http_status"] == 404 or int(r["http_status"] or 0) >= 500
+    ]
+
     summary = {
         "generated_at_utc": utc_now_iso(),
         "total_portals": len(results),
         "http_200_count": sum(1 for r in results if r["http_status"] == 200),
+        "waf_or_rate_limited_count": sum(1 for r in results if r["http_status"] in (401, 403, 429)),
+        "broken_primary_portal_count": len(broken_primary_portals),
         "epa_keyword_hits": sum(1 for r in results if r["epa_signal_detected"]),
         "unchanged_cached_count": sum(1 for r in results if r["cache_status"] == "unchanged_cached"),
         "gemini_invoked_count": sum(1 for r in results if r["gemini_extraction"] is not None),
@@ -2649,6 +3220,7 @@ async def run_portal_audit(
         "shared_surfaces_audited_count": len(shared_surfaces_audit),
         "targeted_payer_filter": sorted(requested_ids) if requested_ids else None,
         "use_gemini": use_gemini,
+        "broken_primary_portals": broken_primary_portals,
         "shared_surfaces_audit": shared_surfaces_audit,
         "portals": results,
     }

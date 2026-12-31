@@ -5,20 +5,49 @@
   <subtitle>Field-level weekly diffs of CMS-0057-F payer ePA readiness telemetry and methodology updates.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://payerlantern.org/feed.xml" />
   <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/" />
-  <updated>2026-12-31T14:59:48Z</updated>
+  <updated>2026-12-31T18:30:02Z</updated>
   <author><name>Muhammad Chebli</name></author>
   <rights>CC BY 4.0</rights>
   <entry>
     <id>tag:payerlantern.org,2026:changes/2026-12-31</id>
     <title>Weekly run 2026-12-31: what moved since 2026-12-28</title>
     <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#what-moved" />
-    <updated>2026-12-31T14:59:48Z</updated>
-    <summary>0 new public FHIR ePA workflow specifications detected between 2026-12-28 and 2026-12-31. 6 of 116 plans publish public FHIR ePA specs; 17 live Plan-Net endpoints.</summary>
-    <content type="text">FHIR ePA Specs &amp; Workflows: no changes.
+    <updated>2026-12-31T18:30:02Z</updated>
+    <summary>11 payer(s) changed FHIR ePA workflow posture between 2026-12-28 and 2026-12-31. 8 of 116 plans publish public FHIR ePA specs; 17 live Plan-Net endpoints.</summary>
+    <content type="text">FHIR ePA Specs &amp; Workflows:
+  • Blue Cross and Blue Shield of Kansas: ePA disclosure tier: ePA specs undisclosed → Delegated UM only
+  • Blue Cross and Blue Shield of Nebraska: ePA disclosure tier: ePA specs undisclosed → Delegated UM only
+  • Blue Cross Blue Shield of Michigan: ePA disclosure tier: Delegated UM only → Portal FHIR ePA preview; CRD: Undisclosed → Preview / hub; DTR: Undisclosed → Preview / hub; PAS Submit: Undisclosed → Preview / hub; PAS Subscription: Undisclosed → Preview / hub; Spec / evidence URL: developer.bcbsm.com → www.bcbsm.com/amslibs/content/dam/public/common/documents/bcbsm-epa-supplemental-companion-guide.pdf
+  • Devoted Health: ePA disclosure tier: Delegated UM only → Public FHIR ePA specs; CRD: Undisclosed → Public IG spec; DTR: Undisclosed → Public IG spec; PAS Submit: Undisclosed → Public IG spec; PAS Subscription: Undisclosed → Public IG spec; Spec / evidence URL: www.devoted.com/providers/priorauths-referrals → www.devoted.com/developers/provider-apis/epa-reference-guide
+  • Elevance Health (Anthem): ePA disclosure tier: Delegated UM only → Portal FHIR ePA preview; CRD: Undisclosed → Preview / hub; DTR: Undisclosed → Preview / hub; PAS Submit: Undisclosed → Preview / hub; Spec / evidence URL: providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program → www.anthem.com/developers
+  • EmblemHealth: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon; Spec / evidence URL: www.emblemhealth.com/interoperability → www.emblemhealth.com/legal/interoperability-information
+  • Florida Blue (BCBS FL): ePA disclosure tier: Delegated UM only → Public FHIR ePA specs; CRD: Undisclosed → Auth-gated spec; DTR: Undisclosed → Auth-gated spec; PAS Submit: Undisclosed → Auth-gated spec; PAS Subscription: Undisclosed → Auth-gated spec; Spec / evidence URL: developer.floridablue.com → developer.bcbsfl.com/interop/interop-developer-portal/product/1017
+  • Healthfirst: ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; PAS Submit: Undisclosed → Coming soon
+  • HMSA (BCBS of Hawaii): ePA disclosure tier: ePA specs undisclosed → Delegated UM only
+  • Priority Health (Corewell Health): ePA disclosure tier: ePA specs undisclosed → Portal FHIR ePA preview; CRD: Undisclosed → Preview / hub; DTR: Undisclosed → Preview / hub; PAS Submit: Undisclosed → Preview / hub; PAS Subscription: Undisclosed → Preview / hub; Spec / evidence URL: www.priorityhealth.com/interoperability → www.priorityhealth.com/developers
+  • Sanford Health Plan: ePA disclosure tier: ePA specs undisclosed → Delegated UM only
 Endpoint &amp; SMART Reachability:
+  • AmeriHealth Caritas: Developer portal URL: developer.amerihealthcaritas.com/dvp/v1/apidocumentation → developer.amerihealthcaritas.com
+  • Blue Cross and Blue Shield of Kansas: Developer portal URL: www.bcbsks.com/interoperability → www.bcbsks.com/help/interoperability/member
   • Blue Cross and Blue Shield of Kansas City (Blue KC): Plan-Net resources declared: 6 → 7
+  • Blue Cross and Blue Shield of Nebraska: Developer portal URL: www.nebraskablue.com/Interoperability → www.nebraskablue.com/shop-plans/individual-and-family-plans/Interoperability-Resources
+  • Blue Cross Blue Shield of Massachusetts: Developer portal URL: www.bluecrossma.org/myblue/interoperability → developer.bluecrossma.com/interops-fhir
   • Blue Cross NC: Plan-Net resources declared: 6 → 7
-Hub &amp; UM Attribution: no changes.</content>
+  • EmblemHealth: Developer portal URL: www.emblemhealth.com/interoperability → prodtzinterop.developer.healthtranzformdev.com
+  • HMSA (BCBS of Hawaii): Developer portal URL: hmsa.com/interoperability → hmsa.com/help-center/safely-accessing-your-health-information
+  • L.A. Care Health Plan: Developer portal URL: www.lacare.org/interoperability → www.lacare.org/about/applications
+  • Point32Health (Harvard Pilgrim / Tufts): Developer portal URL: www.point32health.org/interoperability → www.tuftshealthplan.com/legal-notices/interoperability
+  • Priority Health (Corewell Health): Developer portal URL: www.priorityhealth.com/interoperability → www.priorityhealth.com/developers
+  • SCAN Health Plan: Developer portal URL: www.scanhealthplan.com/interoperability → www.scanhealthplan.com/Help-Center/frequently-asked-questions/Apps-for-Health-Data
+Hub &amp; UM Attribution:
+  • Blue Cross and Blue Shield of Kansas: Delegated UM carve-outs updated: unmapped → EviCore
+  • Blue Cross and Blue Shield of Nebraska: Delegated UM carve-outs updated: unmapped → Evolent
+  • Blue Cross Blue Shield of Michigan: Delegated UM carve-outs updated: Carelon MBM → Carelon MBM, Availity Hub
+  • Devoted Health: Delegated UM carve-outs updated: Liberty Dental → Unified on FHIR (Excl. Dental)
+  • Florida Blue (BCBS FL): Delegated UM carve-out disclosure text updated
+  • HMSA (BCBS of Hawaii): Delegated UM carve-outs updated: unmapped → Carelon, Evolent
+  • Point32Health (Harvard Pilgrim / Tufts): Delegated UM carve-out disclosure text updated
+  • Sanford Health Plan: Delegated UM carve-outs updated: unmapped → EviCore</content>
   </entry>
   <entry>
     <id>tag:payerlantern.org,2026:changes/2026-12-28</id>

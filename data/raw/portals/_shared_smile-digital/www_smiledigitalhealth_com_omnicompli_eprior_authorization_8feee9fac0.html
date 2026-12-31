@@ -1,0 +1,2511 @@
+<!doctype html><html lang="en"><head>
+    <meta charset="utf-8">
+    <title>OmniCompli ePrior Authorization | Smile Digital Health</title>
+    <link rel="shortcut icon" href="https://www.smiledigitalhealth.com/hubfs/SDH_favicon.svg">
+    <meta name="description" content="OmniCompli ePrior Authorization embeds Payer requirements under CMS-0057-F into existing clinical workflows.">
+
+    <style>@font-face {
+        font-family: "Montserrat";
+        font-weight: 100;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/100.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/100.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 200;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/200.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/200.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/300.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/300.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/500.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/500.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/600.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/600.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/700.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/700.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/italic.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/italic.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+body {
+                font-family: Montserrat;
+            }
+        @font-face {
+        font-family: "Montserrat";
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/300.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/300.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/500.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/500.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/600.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/600.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/700.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/700.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+@font-face {
+        font-family: "Montserrat";
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+        src: url("/_hcms/googlefonts/Montserrat/italic.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/italic.woff") format("woff"),
+             url("/_hcms/googlefonts/Montserrat/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Montserrat/regular.woff") format("woff");
+    }
+.pwr-header__skip {
+                font-family: Montserrat;
+            }</style>
+
+    
+
+    
+
+    
+
+    
+        
+        
+    
+    
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script src="/hs/hsstatic/jquery-libs/static-1.4/jquery/jquery-1.11.2.js"></script>
+<script>hsjQuery = window['jQuery'];</script>
+    <meta property="og:description" content="OmniCompli ePrior Authorization embeds Payer requirements under CMS-0057-F into existing clinical workflows.">
+    <meta property="og:title" content="OmniCompli ePrior Authorization | Smile Digital Health">
+    <meta name="twitter:description" content="OmniCompli ePrior Authorization embeds Payer requirements under CMS-0057-F into existing clinical workflows.">
+    <meta name="twitter:title" content="OmniCompli ePrior Authorization | Smile Digital Health">
+
+    
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Smile CDR Inc. (doing business as Smile Digital Health)",
+        "logo": { 
+            "@type": "ImageObject",
+            "url": "https://www.smiledigitalhealth.com/hubfs/2026/Omni/Smile_logo_web.svg"
+        },
+        "url": "https://www.smiledigitalhealth.com/omnicompli/eprior-authorization",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Canada",
+            "addressRegion": "ON",
+            "addressLocality": "Toronto",
+            "postalCode":"M6G 1B4",
+            "streetAddress": "622 College Street"
+        },
+        "knowsLanguage": "en"
+    }
+</script>
+    <style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:content-box !important;box-sizing:content-box !important;vertical-align:middle}.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px}.hs-breadcrumb-menu-divider:before{content:'›';padding-left:10px}.hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 20px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:none;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1px, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;width:1px}
+</style>
+
+<link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471615/1796934647452/template_pwr.min.css">
+
+        <style>
+            body {
+                margin:0px;
+            }
+            img:not([src]):not([srcset]) {
+                visibility:hidden;
+            }
+        </style>
+    
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684589/1796934643484/template_pwr-defer.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684589/1796934643484/template_pwr-defer.min.css"></noscript>
+<link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179003134544/1796934626526/template_child.min.css">
+<link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471361/1796934662668/template_pwr-burger.min.css" fetchpriority="low">
+<link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684570/1796934673052/template_scroll-shadow.min.css" fetchpriority="low">
+<link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471382/1796934641209/template_pwr-search.min.css" defer="true">
+<link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684563/1796934668482/template_pwr-form.min.css" defer="true">
+<style>#hs_cos_wrapper_header_page .hs-search-field__suggestions li a { padding-right:130px; }
+
+#hs_cos_wrapper_header_page .hs-search-field__suggestions a:before { content:''; }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-header-advanced-mm:nth-child(1) .pwr-adc__wrapper { --col-padding:10px; }
+
+#hs_cos_wrapper_header_page .pwr-header-advanced-mm:nth-child(1) .pwr-adc__content-wrappers { gap:13px; }
+</style>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471395/1796934643312/template_advanced-content.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" fetchpriority="low">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471395/1796934643312/template_advanced-content.min.css"></noscript>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-1-1:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--1-1-1-1 { color:#081733; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-1-2:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--1-1-2-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-1-3:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--1-1-3-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-1-4:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--1-1-4-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-2-1:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--1-2-1-1 { color:#081733; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-2-2:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-2-3:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-2-4:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-2-5:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-3-1:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--1-3-1-1 { color:#081733; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-3-2:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-3-3:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-1-3-4:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-header-advanced-mm:nth-child(2) .pwr-adc__wrapper { --col-padding:20px; }
+
+#hs_cos_wrapper_header_page .pwr-header-advanced-mm:nth-child(2) .pwr-adc__content-wrappers { gap:13px; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-2-1-1:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--2-1-1-1 { color:#081733; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-2-1-2:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--2-1-2-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-2-1-3:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--2-1-3-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-2-1-4:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--2-1-4-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-2-1-5:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--2-1-5-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-header-advanced-mm:nth-child(3) .pwr-adc__wrapper { --col-padding:20px; }
+
+#hs_cos_wrapper_header_page .pwr-header-advanced-mm:nth-child(3) .pwr-adc__content-wrappers { gap:13px; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-3-1-1:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--3-1-1-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-3-1-2:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--3-1-2-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-header-advanced-mm:nth-child(4) .pwr-adc__wrapper { --col-padding:20px; }
+
+#hs_cos_wrapper_header_page .pwr-header-advanced-mm:nth-child(4) .pwr-adc__content-wrappers { gap:13px; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-4-1-1:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--4-1-1-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-4-1-2:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--4-1-2-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-4-1-3:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--4-1-3-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-4-1-4:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--4-1-4-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-4-1-5:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--4-1-5-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-header-advanced-mm:nth-child(5) .pwr-adc__wrapper { --col-padding:20px; }
+
+#hs_cos_wrapper_header_page .pwr-header-advanced-mm:nth-child(5) .pwr-adc__content-wrappers { gap:13px; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-5-1-1:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--5-1-1-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-5-1-2:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--5-1-2-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-5-1-3:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--5-1-3-1 { color:#494a52; }
+</style>
+<style>#hs_cos_wrapper_header_page a.pwr-adc__content-wrapper--ix-5-1-4:hover:before { background-color:rgba(74,170,212,0.5); }
+</style>
+<style>#hs_cos_wrapper_header_page .pwr-adc-content__title--5-1-4-1 { color:#494a52; }
+</style>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684570/1796934673052/template_scroll-shadow.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" fetchpriority="low">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684570/1796934673052/template_scroll-shadow.min.css"></noscript>
+<style type="text/css">#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__link-container {
+  font-size:16px;
+  font-weight:500;
+  margin-left:-1.25em;
+  margin-right:-1.25em;
+  letter-spacing:0px;
+}
+
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__link,
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__link--external {
+  margin-left:1.25em;
+  margin-right:1.25em;
+  opacity:1.0;
+}
+
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__content.pwr-scroll-shadow__wrapper--hor { --mask-width:calc(4*1.25em); }
+
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__content.pwr-scroll-shadow__wrapper--hor-coloured::before,
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__content.pwr-scroll-shadow__wrapper--hor-coloured::after { width:calc(4*1.25em); }
+
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__link,
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__link--external,
+#hs_cos_wrapper_module_17720453618145 .pwr--dark .pwr-sticky-sub-menu__link,
+#hs_cos_wrapper_module_17720453618145 .pwr--dark .pwr-sticky-sub-menu__link--external { color:#ffffff; }
+
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu--mobile-open .pwr-sticky-sub-menu__link,
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu--mobile-open .pwr-sticky-sub-menu__link--external { font-size:16px; }
+
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__link:hover,
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__link--external:hover,
+#hs_cos_wrapper_module_17720453618145 .pwr--dark .pwr-sticky-sub-menu__link:hover,
+#hs_cos_wrapper_module_17720453618145 .pwr--dark .pwr-sticky-sub-menu__link--external:hover,
+#hs_cos_wrapper_module_17720453618145 .pwr-sticky-sub-menu__link--active {
+  color:rgba(64,199,147,1.0) !important;
+  opacity:1;
+}
+</style>
+<link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080137/1796934669938/template_pwr-sticky.min.css">
+<style>#hs_cos_wrapper_module_1771965314638 .pwr-sec__title-intro { color:#04aad4; }
+</style>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471368/1796934674367/template_pwr-sec-txt.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471368/1796934674367/template_pwr-sec-txt.min.css"></noscript>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080191/1796934642433/template_pwr-sec-cta.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" fetchpriority="low">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080191/1796934642433/template_pwr-sec-cta.min.css"></noscript>
+<style>#hs_cos_wrapper_module_17725726933135 .pwr-sec__title-intro { color:#04aad4; }
+</style>
+<style>#hs_cos_wrapper_module_17936558010274 .pwr-sec__title-intro { color:#04aad4; }
+</style>
+<style>#hs_cos_wrapper_module_17936573457253 .pwr-sec__title-intro { color:#04aad4; }
+</style>
+<link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471392/1796934635501/template_pwr-boxed.min.css">
+<style>#hs_cos_wrapper_module_17936573457253 [class*="pwr-sec--boxed-w-content-"],
+#hs_cos_wrapper_module_17936573457253 .pwr-sec--boxed-w-full { border-radius:16px; }
+
+#hs_cos_wrapper_module_17936573457253 .pwr-sec--boxed-w-full { --sp-sec-boxed-hor-desktop:0px; }
+</style>
+<style>#hs_cos_wrapper_module_1793657358406 .pwr-sec__title-intro { color:#04aad4; }
+</style>
+<style>#hs_cos_wrapper_module_1793657358406 [class*="pwr-sec--boxed-w-content-"],
+#hs_cos_wrapper_module_1793657358406 .pwr-sec--boxed-w-full { border-radius:16px; }
+
+#hs_cos_wrapper_module_1793657358406 .pwr-sec--boxed-w-full { --sp-sec-boxed-hor-desktop:0px; }
+</style>
+<style>#hs_cos_wrapper_module_1793657363602 .pwr-sec__title-intro { color:#04aad4; }
+</style>
+<style>#hs_cos_wrapper_module_17936558794844 .pwr-sec__title-intro { color:#04aad4; }
+</style>
+<style>#hs_cos_wrapper_module_1793657800588 .pwr-sec__title-intro { color:#04aad4; }
+</style>
+<style>#hs_cos_wrapper_module_1793657800588 [class*="pwr-sec--boxed-w-content-"],
+#hs_cos_wrapper_module_1793657800588 .pwr-sec--boxed-w-full { border-radius:16px; }
+
+#hs_cos_wrapper_module_1793657800588 .pwr-sec--boxed-w-full { --sp-sec-boxed-hor-desktop:0px; }
+</style>
+<style>#hs_cos_wrapper_module_1793657990137 .pwr-sec__title-intro { color:#04aad4; }
+</style>
+<style>#hs_cos_wrapper_module_1793657990137 [class*="pwr-sec--boxed-w-content-"],
+#hs_cos_wrapper_module_1793657990137 .pwr-sec--boxed-w-full { border-radius:16px; }
+
+#hs_cos_wrapper_module_1793657990137 .pwr-sec--boxed-w-full { --sp-sec-boxed-hor-desktop:0px; }
+</style>
+<style>#hs_cos_wrapper_module_17729309588028 .pwr-sec__title-intro { color:#04aad4; }
+</style>
+<style>#hs_cos_wrapper_module_17725743564045 [class*="pwr-sec--boxed-w-content-"],
+#hs_cos_wrapper_module_17725743564045 .pwr-sec--boxed-w-full { border-radius:16px; }
+
+#hs_cos_wrapper_module_17725743564045 .pwr-sec--boxed-w-full { --sp-sec-boxed-hor-desktop:0px; }
+</style>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080190/1796934666169/template_pwr-sec-testimonials.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080190/1796934666169/template_pwr-sec-testimonials.min.css"></noscript>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684590/1796934640619/template__swiper-bundle.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684590/1796934640619/template__swiper-bundle.min.css"></noscript>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080132/1796934664432/template_pwr-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080132/1796934664432/template_pwr-slider.min.css"></noscript>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080128/1796934663748/template_pwr-testimonial.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080128/1796934663748/template_pwr-testimonial.min.css"></noscript>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080129/1796934648366/template_pwr-avatar.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080129/1796934648366/template_pwr-avatar.min.css"></noscript>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684545/1796934649129/template_pwr-footer.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" fetchpriority="low">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684545/1796934649129/template_pwr-footer.min.css"></noscript>
+<style>#hs_cos_wrapper_footer_page .pwr-footer__content .pwr-adc__wrapper { --col-padding:10px; }
+</style>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471370/1796934663697/template_pwr-social.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471370/1796934663697/template_pwr-social.min.css"></noscript>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471620/1796934631702/template_pwr-transitions.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471620/1796934631702/template_pwr-transitions.min.css"></noscript>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080204/1796934634027/template_custom-styles.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080204/1796934634027/template_custom-styles.min.css"></noscript>
+<link class="hs-async-css" rel="preload" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179003134544/1796934626526/template_child.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179003134544/1796934626526/template_child.min.css"></noscript>
+<!-- Editor Styles -->
+<style id="hs_editor_style" type="text/css">
+.dnd_area-row-0-force-full-width-section > .row-fluid {
+  max-width: none !important;
+}
+.dnd_area-row-1-force-full-width-section > .row-fluid {
+  max-width: none !important;
+}
+.dnd_area-row-2-max-width-section-centering > .row-fluid {
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.dnd_area-row-3-max-width-section-centering > .row-fluid {
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.dnd_area-row-6-max-width-section-centering > .row-fluid {
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.dnd_area-row-8-max-width-section-centering > .row-fluid {
+  max-width: 1200px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.module_17729309588025-flexbox-positioning {
+  display: -ms-flexbox !important;
+  -ms-flex-direction: column !important;
+  -ms-flex-align: center !important;
+  -ms-flex-pack: start;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start;
+}
+.module_17729309588025-flexbox-positioning > div {
+  max-width: 100%;
+  flex-shrink: 0 !important;
+}
+/* HubSpot Non-stacked Media Query Styles */
+@media (min-width:768px) {
+  .dnd_area-row-2-vertical-alignment > .row-fluid {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: row;
+    display: flex !important;
+    flex-direction: row;
+  }
+  .dnd_area-row-3-vertical-alignment > .row-fluid {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: row;
+    display: flex !important;
+    flex-direction: row;
+  }
+  .dnd_area-row-6-vertical-alignment > .row-fluid {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: row;
+    display: flex !important;
+    flex-direction: row;
+  }
+  .dnd_area-row-8-vertical-alignment > .row-fluid {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: row;
+    display: flex !important;
+    flex-direction: row;
+  }
+  .dnd_area-row-10-vertical-alignment > .row-fluid {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: row;
+    display: flex !important;
+    flex-direction: row;
+  }
+  .dnd_area-row-11-vertical-alignment > .row-fluid {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: row;
+    display: flex !important;
+    flex-direction: row;
+  }
+  .cell_17713611690813-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_17713611690813-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_17713611690813-row-0-vertical-alignment > .row-fluid {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: row;
+    display: flex !important;
+    flex-direction: row;
+  }
+  .cell_1771890453231-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_1771890453231-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_17725726933133-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_17725726933133-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_1793656267017-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_1793656267017-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_17936558010272-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_17936558010272-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_1793656249031-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_1793656249031-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_17936558794842-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_17936558794842-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_17729309588023-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_17729309588023-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_17729309588022-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_17729309588022-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_1793656134690-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_1793656134690-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_17725743564043-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_17725743564043-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+  .cell_1793656020100-vertical-alignment {
+    display: -ms-flexbox !important;
+    -ms-flex-direction: column !important;
+    -ms-flex-pack: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cell_1793656020100-vertical-alignment > div {
+    flex-shrink: 0 !important;
+  }
+}
+/* HubSpot Styles (default) */
+.dnd_area-row-0-padding {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+.dnd_area-row-1-padding {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+.dnd_area-row-1-background-layers {
+  background-image: linear-gradient(rgba(0, 0, 0, 1), rgba(0, 0, 0, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-2-padding {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+.dnd_area-row-2-background-layers {
+  background-image: linear-gradient(to bottom, rgba(23, 42, 77, 1), rgba(8, 23, 51, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-3-padding {
+  padding-top: 3rem !important;
+  padding-bottom: 5rem !important;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+.dnd_area-row-3-background-layers {
+  background-image: linear-gradient(rgba(23, 42, 77, 1), rgba(23, 42, 77, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-4-padding {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+.dnd_area-row-5-padding {
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+}
+.dnd_area-row-5-background-layers {
+  background-image: linear-gradient(rgba(8, 23, 51, 1), rgba(8, 23, 51, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-6-padding {
+  padding-top: 3rem !important;
+  padding-bottom: 4rem !important;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+.dnd_area-row-6-background-layers {
+  background-image: linear-gradient(rgba(23, 42, 77, 1), rgba(23, 42, 77, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-7-padding {
+  padding-top: 0rem !important;
+  padding-bottom: 1rem !important;
+}
+.dnd_area-row-7-background-layers {
+  background-image: linear-gradient(rgba(8, 23, 51, 1), rgba(8, 23, 51, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-8-padding {
+  padding-top: 3rem !important;
+  padding-bottom: 5rem !important;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+.dnd_area-row-8-background-layers {
+  background-image: linear-gradient(rgba(23, 42, 77, 1), rgba(23, 42, 77, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-9-padding {
+  padding-top: 0rem !important;
+  padding-bottom: 1rem !important;
+}
+.dnd_area-row-9-background-layers {
+  background-image: linear-gradient(rgba(8, 23, 51, 1), rgba(8, 23, 51, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-10-padding {
+  padding-top: 3rem !important;
+  padding-bottom: 4rem !important;
+}
+.dnd_area-row-10-background-layers {
+  background-image: linear-gradient(to bottom, rgba(23, 42, 77, 1), rgba(8, 23, 51, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-11-padding {
+  padding-top: 0rem !important;
+  padding-bottom: 4rem !important;
+}
+.dnd_area-row-11-background-layers {
+  background-image: linear-gradient(rgba(8, 23, 51, 1), rgba(8, 23, 51, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-12-padding {
+  padding-top: 0rem !important;
+  padding-bottom: 1rem !important;
+}
+.dnd_area-row-12-background-layers {
+  background-image: linear-gradient(rgba(23, 42, 77, 1), rgba(23, 42, 77, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.dnd_area-row-13-padding {
+  padding-top: 2rem !important;
+  padding-bottom: 3rem !important;
+}
+.dnd_area-row-13-hidden {
+  display: none !important;
+}
+.dnd_area-row-13-background-layers {
+  background-image: linear-gradient(rgba(0, 0, 51, 1), rgba(0, 0, 51, 1)) !important;
+  background-position: left top !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+.cell_17729413610423-padding {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+.cell_17718873549053-padding {
+  padding-top: 0px !important;
+}
+/* HubSpot Styles (mobile) */
+@media (max-width: 767px) {
+  .dnd_area-row-0-hidden {
+    display: block !important;
+  }
+  .dnd_area-row-2-padding {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .dnd_area-row-3-padding {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .dnd_area-row-6-padding {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .dnd_area-row-8-padding {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .dnd_area-row-10-padding {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .dnd_area-row-11-padding {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .dnd_area-row-13-padding {
+    padding-top: 1rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .module_17702334537123-padding > #hs_cos_wrapper_module_17702334537123 {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_17702334537123-hidden {
+    display: block !important;
+  }
+  .module_1771965314638-padding > #hs_cos_wrapper_module_1771965314638 {
+    padding-top: 1rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_1771965314638-hidden {
+    display: block !important;
+  }
+  .module_17719650232298-padding > #hs_cos_wrapper_module_17719650232298 {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_17725726933135-padding > #hs_cos_wrapper_module_17725726933135 {
+    padding-top: 1rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_1793655768529-padding > #hs_cos_wrapper_module_1793655768529 {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_17936558010274-padding > #hs_cos_wrapper_module_17936558010274 {
+    padding-top: 1rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_1793657358406-padding > #hs_cos_wrapper_module_1793657358406 {
+    padding-top: 1rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_17936573457253-padding > #hs_cos_wrapper_module_17936573457253 {
+    padding-top: 1rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_1793657363602-padding > #hs_cos_wrapper_module_1793657363602 {
+    padding-top: 1rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_17936558794844-padding > #hs_cos_wrapper_module_17936558794844 {
+    padding-top: 1rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_1793657990137-padding > #hs_cos_wrapper_module_1793657990137 {
+    padding-top: 1rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_1793657800588-padding > #hs_cos_wrapper_module_1793657800588 {
+    padding-top: 1rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .module_17729309588025-padding > #hs_cos_wrapper_module_17729309588025 {
+    padding-bottom: 2rem !important;
+  }
+  .module_17936561346903-hidden {
+    display: none !important;
+  }
+  .module_17725743564045-padding > #hs_cos_wrapper_module_17725743564045 {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  .widget_1793656117992-hidden {
+    display: none !important;
+  }
+}
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","contentUrl":"https://2855430.fs1.hubspotusercontent-na1.net/hubfs/2855430/video_assets/226286465357/inherited/web_optimized.mp4","dateModified":"2026-11-06T19:26:32.701Z","description":"See OmniCompli ePrior Authorization in action.","duration":"PT32S","height":1080,"name":"ePrior_Auth_Animation-2026","thumbnailUrl":"https://www.smiledigitalhealth.com/hubfs/epriorauthanimation-2026.mp4/medium.jpg","uploadDate":"2026-11-02T21:59:35.280Z","width":1920}</script>
+
+    
+<!--  Added by GoogleAnalytics4 integration -->
+<script data-cookieconsent="ignore">
+var _hsp = window._hsp = window._hsp || [];
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+
+var useGoogleConsentModeV2 = true;
+var waitForUpdateMillis = 1000;
+
+
+if (!window._hsGoogleConsentRunOnce) {
+  window._hsGoogleConsentRunOnce = true;
+
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'analytics_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'wait_for_update': waitForUpdateMillis
+  });
+
+  if (useGoogleConsentModeV2) {
+    _hsp.push(['useGoogleConsentModeV2'])
+  } else {
+    _hsp.push(['addPrivacyConsentListener', function(consent){
+      var hasAnalyticsConsent = consent && (consent.allowed || (consent.categories && consent.categories.analytics));
+      var hasAdsConsent = consent && (consent.allowed || (consent.categories && consent.categories.advertisement));
+
+      gtag('consent', 'update', {
+        'ad_storage': hasAdsConsent ? 'granted' : 'denied',
+        'analytics_storage': hasAnalyticsConsent ? 'granted' : 'denied',
+        'ad_user_data': hasAdsConsent ? 'granted' : 'denied',
+        'ad_personalization': hasAdsConsent ? 'granted' : 'denied'
+      });
+    }]);
+  }
+}
+
+gtag('js', new Date());
+gtag('set', 'developer_id.dZTQ1Zm', true);
+gtag('config', 'G-WNKEE3YJMP');
+</script>
+<script data-cookieconsent="ignore" async src="https://www.googletagmanager.com/gtag/js?id=G-WNKEE3YJMP"></script>
+
+<!-- /Added by GoogleAnalytics4 integration -->
+
+<!--  Added by GoogleTagManager integration -->
+<script data-cookieconsent="ignore">
+var _hsp = window._hsp = window._hsp || [];
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+
+var useGoogleConsentModeV2 = true;
+var waitForUpdateMillis = 1000;
+
+if (useGoogleConsentModeV2) {
+
+  gtag('set','developer_id.dZTQ1Zm',true);
+
+  gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'analytics_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'wait_for_update': waitForUpdateMillis
+  });
+}
+
+var hsLoadGtm = function loadGtm() {
+    if(window._hsGtmLoadOnce) {
+      return;
+    }
+
+    if (useGoogleConsentModeV2) {
+      _hsp.push(['useGoogleConsentModeV2'])
+    }
+
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PSK4FD4D');
+
+    window._hsGtmLoadOnce = true;
+};
+
+_hsp.push(['addPrivacyConsentListener', function(consent){
+  if(consent.allowed || (consent.categories && consent.categories.analytics)){
+    hsLoadGtm();
+  }
+}]);
+
+</script>
+
+<!-- /Added by GoogleTagManager integration -->
+
+    <link rel="canonical" href="https://www.smiledigitalhealth.com/omnicompli/eprior-authorization">
+
+
+<!-- Global site tag (gtag.js) - Google Analytics Universal -->
+
+
+<!-- Hotjar Tracking Code for https://www.smiledigitalhealth.com/-->
+
+
+<!-- Pardot Via Google Tag Manager start -->
+
+
+
+
+<meta property="og:url" content="https://www.smiledigitalhealth.com/omnicompli/eprior-authorization">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="content-language" content="en">
+
+
+
+
+
+
+  
+  <meta name="generator" content="HubSpot"></head>
+  <body>
+<!--  Added by GoogleTagManager integration -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSK4FD4D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- /Added by GoogleTagManager integration -->
+
+    <div class="body-wrapper   hs-content-id-226284936713 hs-site-page page  
+    pwr-v--47  pwr--mobile-parallax-off line-numbers" data-aos-global-disable="phone" data-aos-global-offset="250" data-aos-global-delay="50" data-aos-global-duration="400"><div id="hs_cos_wrapper_page_settings" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"></div><div data-global-resource-path="POWER child THEME X Arun/templates/partials/header.html"><header class="header">
+
+    
+    <a href="#main-content" class="pwr-header__skip">Skip to content</a><div class="header__container"><div id="hs_cos_wrapper_header_page" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><!-- templateType: none -->
+<style>
+    .pwr--page-editor-fix {
+        max-height: 120px;
+    }
+ </style>
+
+
+
+<div id="pwr-js-burger" class="pwr-burger closed vanilla pwr--dark pwr--page-editor-fix ">
+  <a href="#" id="pwr-js-burger__trigger-close" aria-label="Close Burger Menu" class="pwr-burger__trigger-close vanilla">
+    Close <span class="pwr-burger__icon-close"></span>
+  </a>
+          
+            
+          
+          <div class="pwr-burger__menu pwr-js-menu pwr-scroll-shadow__wrapper pwr-scroll-shadow__wrapper--vert pwr-scroll-shadow__root pwr-scroll-shadow__root--vert"><span id="hs_cos_wrapper_header_page_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_menu" style="" data-hs-cos-general-type="widget" data-hs-cos-type="menu"><div id="hs_menu_wrapper_header_page_" class="hs-menu-wrapper active-branch no-flyouts hs-menu-flow-vertical" role="navigation" data-sitemap-name="default" data-menu-id="208583716636" aria-label="Navigation Menu">
+ <ul role="menu" class="active-branch">
+  <li class="hs-menu-item hs-menu-depth-1 hs-item-has-children active-branch" role="none"><a href="https://www.smiledigitalhealth.com/omni" aria-haspopup="true" aria-expanded="false" role="menuitem">Smile Omni</a>
+   <ul role="menu" class="hs-menu-children-wrapper active-branch">
+    <li class="hs-menu-item hs-menu-depth-2 hs-item-has-children" role="none"><a href="https://www.smiledigitalhealth.com/omnivera" role="menuitem">OmniVera</a>
+     <ul role="menu" class="hs-menu-children-wrapper">
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnivera/health-data-platform" role="menuitem">Health Data Platform</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnivera/data-quality-plus" role="menuitem">Data Quality+</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnivera/data-access-plus" role="menuitem">Data Access+</a></li>
+     </ul></li>
+    <li class="hs-menu-item hs-menu-depth-2 hs-item-has-children active-branch" role="none"><a href="https://www.smiledigitalhealth.com/omnicompli" role="menuitem">OmniCompli</a>
+     <ul role="menu" class="hs-menu-children-wrapper active-branch">
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnicompli/cms-suite" role="menuitem">CMS Suite</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnicompli/cms-suite-plus" role="menuitem">CMS Suite+</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnicompli/cms-concierge" role="menuitem">CMS Concierge</a></li>
+      <li class="hs-menu-item hs-menu-depth-3 active active-branch" role="none"><a href="https://www.smiledigitalhealth.com/omnicompli/eprior-authorization" role="menuitem">ePrior Authorization</a></li>
+     </ul></li>
+    <li class="hs-menu-item hs-menu-depth-2 hs-item-has-children" role="none"><a href="https://www.smiledigitalhealth.com/omniq" role="menuitem">OmniQ</a>
+     <ul role="menu" class="hs-menu-children-wrapper">
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omniq/dqm-measures-for-hedis" role="menuitem">dQM - Measures for HEDIS®</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omniq/dqm-custom-measures" role="menuitem">Custom Measures</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omniq/intelligence-hub" role="menuitem">Intelligence Hub</a></li>
+     </ul></li>
+   </ul></li>
+  <li class="hs-menu-item hs-menu-depth-1 hs-item-has-children" role="none"><a href="https://www.smiledigitalhealth.com/omniconcierge" aria-haspopup="true" aria-expanded="false" role="menuitem">OmniConcierge </a>
+   <ul role="menu" class="hs-menu-children-wrapper">
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/omniconcierge/managed-services" role="menuitem">Managed Services</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/omniconcierge/professional-services" role="menuitem">Professional Services</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/omniconcierge/knowledge" role="menuitem">Knowledge &amp; Training</a></li>
+   </ul></li>
+  <li class="hs-menu-item hs-menu-depth-1 hs-item-has-children" role="none"><a href="javascript:;" aria-haspopup="true" aria-expanded="false" role="menuitem">Partnership</a>
+   <ul role="menu" class="hs-menu-children-wrapper">
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/partners" role="menuitem">Our Partners</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/training/smile-certification-programs" role="menuitem">Smile Certification Programs</a></li>
+   </ul></li>
+  <li class="hs-menu-item hs-menu-depth-1 hs-item-has-children" role="none"><a href="javascript:;" aria-haspopup="true" aria-expanded="false" role="menuitem">Who We Are</a>
+   <ul role="menu" class="hs-menu-children-wrapper">
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="/about-us" role="menuitem">About Smile</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="/careers" role="menuitem">Careers at Smile</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="/smile-security-certifications" role="menuitem">Security at Smile</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="/open-standards-community" role="menuitem">Open Standards Community</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/international-privacy-regulations" role="menuitem">International Privacy Regulations</a></li>
+   </ul></li>
+  <li class="hs-menu-item hs-menu-depth-1 hs-item-has-children" role="none"><a href="javascript:;" aria-haspopup="true" aria-expanded="false" role="menuitem">Resources</a>
+   <ul role="menu" class="hs-menu-children-wrapper">
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/events" role="menuitem">Events</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/our-blog" role="menuitem">Our Blog</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/usecases" role="menuitem">Use Cases</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/whitepaper" role="menuitem">White Papers</a></li>
+   </ul></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://smilecdr.com/docs/welcome/table_of_contents.html" role="menuitem">Smile Docs</a></li>
+ </ul>
+</div></span></div><div class="pwr-burger-bottom-bar pwr-a11y-menu"><div class="pwr-burger-bottom-bar__item hs-search-field">
+      <a href="#" id="pwr-js-burger-search__trigger" class="pwr-burger-bottom-bar__item-link pwr-burger-search__trigger" tabindex="-1">
+        <div class="pwr-header-right-bar__icon pwr--padding-r-sm"><span id="hs_cos_wrapper_header_page_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_icon" style="" data-hs-cos-general-type="widget" data-hs-cos-type="icon"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 512 512" aria-hidden="true"><g id="search1_layer"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z" /></g></svg></span></div>
+        <span>SEARCH</span>
+        <div class="pwr-menu_submenu-btn keyboard-clickable" role="menuitem" tabindex="0" aria-label="Expand SEARCH">
+        <div class="pwr-menu_submenu-arrow"></div>
+    </div>
+      </a>
+      <div id="pwr-js-burger-search__inner" class="pwr-burger-bottom-bar__inner pwr-burger-search__inner pwr-form pwr-form--style-1">
+    <div id="hs-search-field__translations"></div>
+
+    <div class="hs-search-field__bar"> 
+        <form action="/hs-search-results">
+            <div class="pwr--relative">
+                <input type="text" id="pwr-js-burger-search__input" class="pwr-burger-search__input hs-search-field__input" name="term" autocomplete="off" aria-label="Enter search Term" placeholder="Type search here">
+          <button class="pwr-search-field__icon" type="submit" aria-label="Perform Search"><span id="hs_cos_wrapper_header_page_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_icon" style="" data-hs-cos-general-type="widget" data-hs-cos-type="icon"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 512 512" aria-hidden="true"><g id="search2_layer"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z" /></g></svg></span></button>
+            </div>
+            <input type="hidden" name="limit" value="5"><input type="hidden" name="property" value="title"><input type="hidden" name="property" value="description"><input type="hidden" name="property" value="author_full_name"><input type="hidden" name="property" value="author_handle"><input type="hidden" name="property" value="tag"><input type="hidden" name="type" value="SITE_PAGE"><input type="hidden" name="type" value="LISTING_PAGE"><input type="hidden" name="type" value="BLOG_POST"></form>
+    </div></div>
+    </div><div class="pwr-burger-bottom-bar__item pwr-cta pwr-cta--regular-border  ">                   
+        <a href="https://www.smiledigitalhealth.com/contact-us" target="_blank" rel="noopener" class="pwr-cta_button " role="button">Contact Us</a>
+      </div></div>
+</div><div id="pwr-header-fixed__spacer" class="pwr-header-fixed__spacer vanilla"></div><div id="pwr-header-fixed" class="pwr-header vanilla pwr-header-fixed  pwr--dark  pwr-header--dark-on-scroll pwr-header--light-dropdown pwr--page-editor-fix " data-mm-anim-fot-reveal="true" data-mm-anim-slide="true" data-mm-anim-fade="true">
+  <div class="page-center pwr-header--padding">
+    <div class="pwr-header-full pwr--clearfix">
+      <div class="pwr-header-logo pwr-header-logo--has-sticky"><a class="pwr-header__logo-link" href="https://www.smiledigitalhealth.com" aria-label="Back to Home">
+        
+        
+        
+        <img src="https://www.smiledigitalhealth.com/hubfs/2026/Omni/Smile_logo_web.svg" alt="Smile Digital Health" class="pwr-header-logo__img" width="120" height="66"><img src="https://www.smiledigitalhealth.com/hubfs/2026/Omni/Smile_logo_web.svg" alt="Smile Digital Health" class="pwr-header-logo__img--sticky" width="120" height="66" fetchpriority="low" decoding="async"></a>
+      </div><div id="pwr-js-header__menu" class="pwr-header__menu pwr-header__menu--narrow-24 pwr-header__menu--mega-menu pwr-header__menu--adv-mega-menu pwr-header__menu--mega-menu-content-width " style="left: 16%;"><div class="pwr-js-menu"><span id="hs_cos_wrapper_header_page_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_menu" style="" data-hs-cos-general-type="widget" data-hs-cos-type="menu"><div id="hs_menu_wrapper_header_page_" class="hs-menu-wrapper active-branch flyouts hs-menu-flow-horizontal" role="navigation" data-sitemap-name="default" data-menu-id="208583716636" aria-label="Navigation Menu">
+ <ul role="menu" class="active-branch">
+  <li class="hs-menu-item hs-menu-depth-1 hs-item-has-children active-branch" role="none"><a href="https://www.smiledigitalhealth.com/omni" aria-haspopup="true" aria-expanded="false" role="menuitem">Smile Omni</a>
+   <ul role="menu" class="hs-menu-children-wrapper active-branch">
+    <li class="hs-menu-item hs-menu-depth-2 hs-item-has-children" role="none"><a href="https://www.smiledigitalhealth.com/omnivera" role="menuitem">OmniVera</a>
+     <ul role="menu" class="hs-menu-children-wrapper">
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnivera/health-data-platform" role="menuitem">Health Data Platform</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnivera/data-quality-plus" role="menuitem">Data Quality+</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnivera/data-access-plus" role="menuitem">Data Access+</a></li>
+     </ul></li>
+    <li class="hs-menu-item hs-menu-depth-2 hs-item-has-children active-branch" role="none"><a href="https://www.smiledigitalhealth.com/omnicompli" role="menuitem">OmniCompli</a>
+     <ul role="menu" class="hs-menu-children-wrapper active-branch">
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnicompli/cms-suite" role="menuitem">CMS Suite</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnicompli/cms-suite-plus" role="menuitem">CMS Suite+</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omnicompli/cms-concierge" role="menuitem">CMS Concierge</a></li>
+      <li class="hs-menu-item hs-menu-depth-3 active active-branch" role="none"><a href="https://www.smiledigitalhealth.com/omnicompli/eprior-authorization" role="menuitem">ePrior Authorization</a></li>
+     </ul></li>
+    <li class="hs-menu-item hs-menu-depth-2 hs-item-has-children" role="none"><a href="https://www.smiledigitalhealth.com/omniq" role="menuitem">OmniQ</a>
+     <ul role="menu" class="hs-menu-children-wrapper">
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omniq/dqm-measures-for-hedis" role="menuitem">dQM - Measures for HEDIS®</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omniq/dqm-custom-measures" role="menuitem">Custom Measures</a></li>
+      <li class="hs-menu-item hs-menu-depth-3" role="none"><a href="https://www.smiledigitalhealth.com/omniq/intelligence-hub" role="menuitem">Intelligence Hub</a></li>
+     </ul></li>
+   </ul></li>
+  <li class="hs-menu-item hs-menu-depth-1 hs-item-has-children" role="none"><a href="https://www.smiledigitalhealth.com/omniconcierge" aria-haspopup="true" aria-expanded="false" role="menuitem">OmniConcierge </a>
+   <ul role="menu" class="hs-menu-children-wrapper">
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/omniconcierge/managed-services" role="menuitem">Managed Services</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/omniconcierge/professional-services" role="menuitem">Professional Services</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/omniconcierge/knowledge" role="menuitem">Knowledge &amp; Training</a></li>
+   </ul></li>
+  <li class="hs-menu-item hs-menu-depth-1 hs-item-has-children" role="none"><a href="javascript:;" aria-haspopup="true" aria-expanded="false" role="menuitem">Partnership</a>
+   <ul role="menu" class="hs-menu-children-wrapper">
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/partners" role="menuitem">Our Partners</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/training/smile-certification-programs" role="menuitem">Smile Certification Programs</a></li>
+   </ul></li>
+  <li class="hs-menu-item hs-menu-depth-1 hs-item-has-children" role="none"><a href="javascript:;" aria-haspopup="true" aria-expanded="false" role="menuitem">Who We Are</a>
+   <ul role="menu" class="hs-menu-children-wrapper">
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="/about-us" role="menuitem">About Smile</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="/careers" role="menuitem">Careers at Smile</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="/smile-security-certifications" role="menuitem">Security at Smile</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="/open-standards-community" role="menuitem">Open Standards Community</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/international-privacy-regulations" role="menuitem">International Privacy Regulations</a></li>
+   </ul></li>
+  <li class="hs-menu-item hs-menu-depth-1 hs-item-has-children" role="none"><a href="javascript:;" aria-haspopup="true" aria-expanded="false" role="menuitem">Resources</a>
+   <ul role="menu" class="hs-menu-children-wrapper">
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/events" role="menuitem">Events</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/our-blog" role="menuitem">Our Blog</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/usecases" role="menuitem">Use Cases</a></li>
+    <li class="hs-menu-item hs-menu-depth-2" role="none"><a href="https://www.smiledigitalhealth.com/whitepaper" role="menuitem">White Papers</a></li>
+   </ul></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://smilecdr.com/docs/welcome/table_of_contents.html" role="menuitem">Smile Docs</a></li>
+ </ul>
+</div></span></div></div><div id="pwr-js-header-right-bar" class="pwr-header-right-bar "><div class="pwr-header-right-bar__item vanilla pwr-header-right-bar__search focus-target__icon">
+          <a href="#" id="pwr-js-header-search__trigger" aria-label="Open Search" class="pwr-header-right-bar__link">
+            <div class="pwr-header-right-bar__icon"><span id="hs_cos_wrapper_header_page_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_icon" style="" data-hs-cos-general-type="widget" data-hs-cos-type="icon"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 512 512" aria-hidden="true"><g id="search3_layer"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z" /></g></svg></span></div>
+          </a>
+        </div><div class="pwr-header-right-bar__item pwr-header-right-bar__cta pwr-cta pwr-cta--regular-border  ">
+            <a href="https://www.smiledigitalhealth.com/contact-us" target="_blank" rel="noopener" class="pwr-cta_button " role="button">Contact Us</a>
+          </div></div><div id="pwr-js-header-search" class="pwr-header-search vanilla hs-search-field">
+        <div class="pwr-header-search__inner">
+    <div id="hs-search-field__translations"></div>
+
+    <div class="hs-search-field__bar"> 
+        <form action="/hs-search-results">
+            <div class="pwr--relative">
+                <input type="text" id="pwr-header-search__input" class="pwr-header-search__input hs-search-field__input hs-search-field__input" name="term" autocomplete="off" aria-label="Enter search Term" placeholder="">
+            <button class="pwr-search-field__icon" type="submit" aria-label="Perform Search"><span id="hs_cos_wrapper_header_page_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_icon" style="" data-hs-cos-general-type="widget" data-hs-cos-type="icon"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 512 512" aria-hidden="true"><g id="search4_layer"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z" /></g></svg></span></button>
+            <a href="#" id="pwr-js-header-search__close" aria-label="Close Search" class="pwr-header-search__close">
+              <span class="pwr-header-search__close-icon"></span>
+            </a>
+            </div>
+            <input type="hidden" name="limit" value="5"><input type="hidden" name="property" value="title"><input type="hidden" name="property" value="description"><input type="hidden" name="property" value="author_full_name"><input type="hidden" name="property" value="author_handle"><input type="hidden" name="property" value="tag"><input type="hidden" name="type" value="SITE_PAGE"><input type="hidden" name="type" value="LISTING_PAGE"><input type="hidden" name="type" value="BLOG_POST"><div class="hs-search-field__suggestions">
+                <div class="pwr-suggestions-panel">
+                    <div class="pwr-suggestions--title"></div>
+                    <div class="pwr-suggestions-wrapper"></div>
+                </div>
+            </div></form>
+    </div></div>
+      </div><a href="#" id="pwr-js-burger__trigger-open" aria-label="Open Burger Menu" " class="pwr-burger__trigger-open vanilla keyboard-clickable  pwr-burger__trigger-open--mobile-only">
+        <div class="pwr-burger__icon-open">
+          <span></span>
+        </div>
+      </a></div>
+  </div>
+        
+        <div class="pwr-header-advanced-mms"><div class="pwr-header-advanced-mm pwr-header-advanced-mm--custom-width pwr-header-advanced-mm--shadow pwr-header-advanced-mm--border-radius-bottom  pwr--relative" data-target="1" style="max-width: 750px;">
+                    <div class="pwr-adc pwr-adc__height-mode--standard pwr-adc--border-top pwr--light lazyload" style="">
+                        <div class="pwr-adc__wrapper"><div class="pwr-adc-main  pwr--relative"><div class="pwr-adc__cols pwr-adc-main__cols   pwr--relative">
+	<div class="pwr-adc__col pwr-adc__col--width-4 pwr--light pwr--align-fcol-t   pwr--relative lazyload" style="background-color: rgba(255, 255, 255, 1.0); ">
+        
+
+        <div class="pwr-adc__content-wrappers "><a href="https://www.smiledigitalhealth.com/omnivera" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-1-1 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--dark pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="1">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-1-1-1" style="font-size: max(var(--fs-min), calc(18px * var(--adv-fs-factor, 1) ) ); line-height: 1.1111111111111112em;">OmniVera</div></div></a><a href="https://www.smiledigitalhealth.com/omnivera/health-data-platform" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-1-2 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--dark pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="2">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-1-2-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Health Data Platform</div></div></a><a href="https://www.smiledigitalhealth.com/omnivera/data-quality-plus" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-1-3 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--dark pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="3">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-1-3-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Data Quality+</div></div></a><a href="https://www.smiledigitalhealth.com/omnivera/data-access-plus" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-1-4 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--dark pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="4">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-1-4-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Data Access+</div></div></a></div>								
+	</div>
+	<div class="pwr-adc__col pwr-adc__col--width-4 pwr--light pwr--align-fcol-t   pwr--relative lazyload" style="background-color: rgba(255, 255, 255, 1.0); ">
+        
+
+        <div class="pwr-adc__content-wrappers "><a href="https://www.smiledigitalhealth.com/omnicompli" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-2-1 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="1">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-2-1-1" style="font-size: max(var(--fs-min), calc(18px * var(--adv-fs-factor, 1) ) ); line-height: 1.1111111111111112em;">OmniCompli</div></div></a><a href="https://www.smiledigitalhealth.com/omnicompli/cms-suite" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-2-2 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="2">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-2-2-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">CMS Suite</div></div></a><a href="https://www.smiledigitalhealth.com/omnicompli/cms-suite-plus" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-2-3 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="3">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-2-3-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">CMS Suite+</div></div></a><a href="https://www.smiledigitalhealth.com/omnicompli/cms-concierge" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-2-4 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="4">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-2-4-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">CMS Concierge</div></div></a><a href="https://www.smiledigitalhealth.com/omnicompli/eprior-authorization" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-2-5 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="5">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-2-5-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">ePrior Authorization</div></div></a></div>								
+	</div>
+	<div class="pwr-adc__col pwr-adc__col--width-4 pwr--light pwr--align-fcol-t   pwr--relative lazyload" style="background-color: rgba(255, 255, 255, 1.0); ">
+        
+
+        <div class="pwr-adc__content-wrappers "><a href="https://www.smiledigitalhealth.com/omniq" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-3-1 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="1">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-3-1-1" style="font-size: max(var(--fs-min), calc(18px * var(--adv-fs-factor, 1) ) ); line-height: 1.1111111111111112em;">OmniQ</div></div></a><a href="https://www.smiledigitalhealth.com/omniq/dqm-measures-for-hedis" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-3-2 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="2">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-3-2-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Measures for HEDIS®</div></div></a><a href="https://www.smiledigitalhealth.com/omniq/dqm-custom-measures" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-3-3 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="3">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-3-3-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Custom Measures</div></div></a><a href="https://www.smiledigitalhealth.com/omniq/intelligence-hub" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-1-3-4 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="4">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--1-3-4-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Intelligence Hub</div></div></a></div>								
+	</div></div>
+                            </div></div>
+                    </div>				
+                </div><div class="pwr-header-advanced-mm pwr-header-advanced-mm--custom-width pwr-header-advanced-mm--shadow pwr-header-advanced-mm--border-radius-bottom  pwr--relative" data-target="2" style="max-width: 250px;">
+                    <div class="pwr-adc pwr-adc__height-mode--standard pwr-adc--border-top pwr--dark lazyload" style="">
+                        <div class="pwr-adc__wrapper"><div class="pwr-adc-main  pwr--relative"><div class="pwr-adc__cols pwr-adc-main__cols   pwr--relative">
+	<div class="pwr-adc__col pwr-adc__col--width-12 pwr--light pwr--align-fcol-t   pwr--relative lazyload" style="background-color: rgba(255, 255, 255, 1.0); ">
+        
+
+        <div class="pwr-adc__content-wrappers "><a href="https://www.smiledigitalhealth.com/omniconcierge" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-2-1-1 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="1">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--2-1-1-1" style="font-size: max(var(--fs-min), calc(18px * var(--adv-fs-factor, 1) ) ); line-height: 1.1111111111111112em;">OmniConcierge</div></div></a><a href="https://www.smiledigitalhealth.com/omniconcierge/managed-services" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-2-1-2 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="2">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--2-1-2-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Managed Services</div></div></a><a href="https://www.smiledigitalhealth.com/omniconcierge/professional-services" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-2-1-3 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="3">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--2-1-3-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Professional Services</div></div></a><a href="https://www.smiledigitalhealth.com/omniconcierge/support-services" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-2-1-4 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="4">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--2-1-4-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Support Services</div></div></a><a href="https://www.smiledigitalhealth.com/omniconcierge/knowledge" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-2-1-5 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 20px; border-radius: 6px;" data-index="5">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--2-1-5-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Knowledge &amp; Training</div></div></a></div>								
+	</div></div>
+                            </div></div>
+                    </div>				
+                </div><div class="pwr-header-advanced-mm pwr-header-advanced-mm--custom-width pwr-header-advanced-mm--shadow pwr-header-advanced-mm--border-radius-bottom  pwr--relative" data-target="3" style="max-width: 250px;">
+                    <div class="pwr-adc pwr-adc__height-mode--standard pwr-adc--border-top pwr--dark lazyload" style="">
+                        <div class="pwr-adc__wrapper"><div class="pwr-adc-main  pwr--relative"><div class="pwr-adc__cols pwr-adc-main__cols   pwr--relative">
+	<div class="pwr-adc__col pwr-adc__col--width-12 pwr--light pwr--align-fcol-t   pwr--relative lazyload" style="background-color: rgba(255, 255, 255, 1.0); ">
+        
+
+        <div class="pwr-adc__content-wrappers "><a href="https://www.smiledigitalhealth.com/partners" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-3-1-1 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="1">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--3-1-1-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Our Partners</div></div></a><a href="https://www.smiledigitalhealth.com/training/smile-certification-programs" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-3-1-2 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="2">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--3-1-2-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Smile Certification Programs</div></div></a></div>								
+	</div></div>
+                            </div></div>
+                    </div>				
+                </div><div class="pwr-header-advanced-mm pwr-header-advanced-mm--custom-width pwr-header-advanced-mm--shadow pwr-header-advanced-mm--border-radius-bottom  pwr--relative" data-target="4" style="max-width: 250px;">
+                    <div class="pwr-adc pwr-adc__height-mode--standard pwr-adc--border-top pwr--dark lazyload" style="">
+                        <div class="pwr-adc__wrapper"><div class="pwr-adc-main  pwr--relative"><div class="pwr-adc__cols pwr-adc-main__cols   pwr--relative">
+	<div class="pwr-adc__col pwr-adc__col--width-12 pwr--light pwr--align-fcol-t   pwr--relative lazyload" style="background-color: rgba(255, 255, 255, 1.0); ">
+        
+
+        <div class="pwr-adc__content-wrappers "><a href="https://www.smiledigitalhealth.com/about-us" rel=" nofollow" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-4-1-1 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="1">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--4-1-1-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">About Smile</div></div></a><a href="https://www.smiledigitalhealth.com/careers" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-4-1-2 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="2">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--4-1-2-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Careers at Smile</div></div></a><a href="https://www.smiledigitalhealth.com/smile-security-certifications" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-4-1-3 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="3">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--4-1-3-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Security at Smile</div></div></a><a href="https://www.smiledigitalhealth.com/open-standards-community" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-4-1-4 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="4">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--4-1-4-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Open Standards Community</div></div></a><a href="https://www.smiledigitalhealth.com/international-privacy-regulations" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-4-1-5 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="5">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--4-1-5-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">International Privacy Regulations</div></div></a></div>								
+	</div></div>
+                            </div></div>
+                    </div>				
+                </div><div class="pwr-header-advanced-mm pwr-header-advanced-mm--custom-width pwr-header-advanced-mm--shadow pwr-header-advanced-mm--border-radius-bottom  pwr--relative" data-target="5" style="max-width: 250px;">
+                    <div class="pwr-adc pwr-adc__height-mode--standard pwr-adc--border-top pwr--dark lazyload" style="background-color: rgba(255, 255, 255, 1.0); ">
+                        <div class="pwr-adc__wrapper"><div class="pwr-adc-main  pwr--relative"><div class="pwr-adc__cols pwr-adc-main__cols   pwr--relative">
+	<div class="pwr-adc__col pwr-adc__col--width-12 pwr--light pwr--align-fcol-t   pwr--relative lazyload" style="">
+        
+
+        <div class="pwr-adc__content-wrappers "><a href="https://www.smiledigitalhealth.com/events" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-5-1-1 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="1">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--5-1-1-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Events</div></div></a><a href="https://www.smiledigitalhealth.com/our-blog" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-5-1-2 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="2">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--5-1-2-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Our Blog</div></div></a><a href="https://www.smiledigitalhealth.com/usecases" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-5-1-3 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="3">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--5-1-3-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">Use Cases</div></div></a><a href="https://www.smiledigitalhealth.com/whitepaper" rel=" nofollow" class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-5-1-4 pwr-adc__content-wrapper--padding pwr-adc__content-wrapper--border-radius 
+                            pwr--align-fcol-t   pwr--align-l   pwr--light pwr--relative lazyload " style="
+        
+    padding: 5px 10px; border-radius: 6px;" data-index="4">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title--5-1-4-1" style="font-size: max(var(--fs-min), calc(17px * var(--adv-fs-factor, 1) ) ); line-height: 1.1764705882352942em;">White Papers</div></div></a></div>								
+	</div></div>
+                            </div></div>
+                    </div>				
+                </div></div></div></div></div>
+
+    <div class="container-fluid header-bottom__container">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+
+</header></div><main id="main-content" class="body-container-wrapper">
+    <div class="body-container"><div class="container-fluid">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-1 dnd_area-row-0-force-full-width-section dnd-section dnd_area-row-0-padding dnd_area-row-0-hidden">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_17702334537123-padding module_17702334537123-hidden dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17702334537123" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><div class="pwr-hero vanilla pwr-hero--content-height  pwr--dark pwr--margin-t-0 pwr--margin-b-0    lazyload" style=""><picture class="pwr--abs-full pwr-bg"><source srcset="https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=300&amp;name=omnicompli_header.jpg 300w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=575&amp;name=omnicompli_header.jpg 575w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=767&amp;name=omnicompli_header.jpg 767w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=862&amp;name=omnicompli_header.jpg 862w" media="(max-width: 575px)" \><source srcset="https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=767&amp;name=omnicompli_header.jpg 767w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=991&amp;name=omnicompli_header.jpg 991w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=1150&amp;name=omnicompli_header.jpg 1150w" media="(max-width: 767px)" \>
+                <source srcset="https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=991&amp;name=omnicompli_header.jpg 991w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=1199&amp;name=omnicompli_header.jpg 1199w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=1486&amp;name=omnicompli_header.jpg 1486w" media="(max-width: 991px)" \>
+                <source srcset="https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=1199&amp;name=omnicompli_header.jpg 1199w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=1798&amp;name=omnicompli_header.jpg 1798w" media="(max-width: 1199px)" \><source srcset="https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=2000&amp;name=omnicompli_header.jpg 2000w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=3000&amp;name=omnicompli_header.jpg 3000w" media="(max-width: 2000px)" \><img src="https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=300&amp;name=omnicompli_header.jpg" srcset="https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=300&amp;name=omnicompli_header.jpg 300w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=575&amp;name=omnicompli_header.jpg 575w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=767&amp;name=omnicompli_header.jpg 767w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=991&amp;name=omnicompli_header.jpg 991w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=1199&amp;name=omnicompli_header.jpg 1199w, https://www.smiledigitalhealth.com/hs-fs/hubfs/omnicompli_header.jpg?width=2000&amp;name=omnicompli_header.jpg 2000w" alt="OmniCompli - CMS Suite+" style="object-fit: cover;object-position: center;width:100%;height:100%;background-color: rgba( 23, 42, 77, 1.0);" fetchpriority="high" decoding="sync">
+
+        </picture><div class="pwr--abs-full pwr-bg-overlay" style="background-color: rgba(23, 27, 37, 0.0)"></div><div class="page-center pwr-hero__info-box  "><div class="pwr-rich-text pwr-hero__desc pwr-hero__desc--larger pwr--max-width-100" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <h3 class="omni-solution-h3 fw-300 omnicompli-clr">OmniCompli</h3>
+<h1 class="pwr-hero__title pwr-heading-style--h1">ePrior Authorization</h1>
+          </div></div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-2 dnd_area-row-1-padding dnd_area-row-1-background-color dnd-section dnd_area-row-1-background-layers dnd_area-row-1-force-full-width-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-3 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17720453618145" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+        
+            
+        
+<div id="pwr-js-sticky-sub-menu--position-probe" class="pwr-sticky-sub-menu--position-probe vanilla"></div>
+<div id="pwr-js-sticky-sub-menu" class="pwr-sticky-sub-menu vanilla pwr-sticky-sub-menu--match-height  pwr--dark     pwr--margin-t-0 pwr--margin-b-0 omnivera-clr" style="background-color: rgba(0, 0, 34, 1.0); ">
+  
+  
+
+  <div class="pwr-sticky-sub-menu__content-wrapper">
+    <div class="pwr-sticky-sub-menu__content pwr--relative page-center  pwr-scroll-shadow__wrapper pwr-scroll-shadow__wrapper--hor ">
+        <nav class="pwr-sticky-sub-menu__link-container pwr-scroll-shadow__root pwr-scroll-shadow__root--hor" aria-label="On-Page Navigation">
+            <ul class="pwr-sticky-sub-menu__link-list pwr--reset"><li class="pwr-sticky-sub-menu__link-wrapper"><a href="https://www.smiledigitalhealth.com/omnicompli/cms-suite" class="pwr-sticky-sub-menu__link--external ">CMS Suite</a></li><li class="pwr-sticky-sub-menu__link-wrapper"><a href="https://www.smiledigitalhealth.com/omnicompli/cms-suite-plus" class="pwr-sticky-sub-menu__link--external ">CMS Suite+</a></li><li class="pwr-sticky-sub-menu__link-wrapper"><a href="https://www.smiledigitalhealth.com/omnicompli/cms-concierge" class="pwr-sticky-sub-menu__link--external ">CMS Concierge</a></li><li class="pwr-sticky-sub-menu__link-wrapper"><a href="https://www.smiledigitalhealth.com/omnicompli/eprior-authorization" class="pwr-sticky-sub-menu__link--external ">ePrior Authorization</a></li></ul>
+        </nav>
+    </div></div>
+  
+  <a href="#" id="pwr-js-sticky-sub-menu__btn" class="pwr-sticky-sub-menu__btn pwr-sticky-sub-menu__btn--bottom-right" aria-label="Show On-Page Navigation" style="bottom:10px;">
+    <div class="pwr-sticky-sub-menu__btn--icon-open">
+      <span></span>
+    </div>
+    <span class="pwr-sticky-sub-menu__btn--icon-close"></span>
+  </a>
+</div>
+<div id="pwr-js-sticky-sub-menu--placeholder" class="pwr-sticky-sub-menu--placeholder pwr-sticky-sub-menu--match-height"></div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-4 dnd_area-row-2-background-layers dnd_area-row-2-padding dnd_area-row-2-background-gradient dnd_area-row-2-max-width-section-centering dnd-section dnd_area-row-2-vertical-alignment">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell cell_17713611690813-vertical-alignment dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-5 dnd-row cell_17713611690813-row-0-vertical-alignment">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell cell_1771890453231-vertical-alignment dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-6 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_1771965314638-hidden module_1771965314638-padding dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_1771965314638" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group  pwr--dark pwr--padding-t-0 pwr--padding-b-0 pwr--margin-t-0 pwr--margin-b-0    lazyload" tmp-data-aos="fade-up" tmp-data-aos-delay="50" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <div class="omni-solution-logo"><img src="https://www.smiledigitalhealth.com/hubfs/2026/Omni/OmniCompli_dark-1.svg" width="260" height="47" loading="lazy" alt="OmniCompli - The Unified Source of Compliance" style="width: 260px; height: auto; max-width: 100%;"><br><span class="omnicompli-clr omni-solution-logo__tag">ePRIOR AUTHORIZATION</span></div>
+<h2><br>Prior Authorization, Embedded in the Clinical Workflow</h2>
+<p>&nbsp;<span>OmniCompli™ ePrior Authorization embeds Payer requirements under CMS-0057-F into existing clinical workflows. Delivered as a SMART on FHIR</span><span><sup>®</sup></span><span> app, ePrior Authorization launches within the EHR, which remains the system of record, and communicates through a managed payer gateway. It is built on HL7</span><span><sup>®</sup></span><span> FHIR, Clinical Quality Language (CQL), and Da Vinci Coverage Requirements Discovery (CRD), Documentation Templates and Rules (DTR) and Prior Authorization Support (PAS) Implementation Guides (IGs). </span>&nbsp;</p>
+<p>With the new electronic prior authorization measure required beginning in CY 2028 for eligible hospitals, critical access hospitals and MIPS eligible clinicians, OmniCompli ePrior Authorization aligns with Payer requirements under CMS-0057-F.&nbsp;</p>
+<p><strong>For EHR Vendors, </strong>ePrior Authorization provides a reusable, standards-based architecture that reduces the need for separate customized technical integration projects. Provider-side workflows connect securely to the prior authorization APIs and workflows that Payers must offer under CMS-0057-F.&nbsp;<strong><br></strong></p>
+<p><strong>For Providers,</strong> Payer coverage requirements are checked, and the questionnaire is pre-populated from authorized EHR FHIR data before returning to the clinician. ePrior Authorization reduces clinical and administrative delays and friction, and improves documentation completeness.</p>
+<p><strong>For Payer delegates,</strong> the FHIR and CQL-based API proxy ensures existing adjudication systems remain in place, integration efforts are contained, and a defensible compliance plan is in place.<strong><br></strong></p>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-7 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_17719650232298-padding dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17719650232298" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+
+<div class="pwr-sec-cta vanilla pwr-sec-cta--cta-only pwr--dark pwr--sec-padding-t-md pwr--sec-padding-b-sm pwr--margin-t-0 pwr--margin-b-0    lazyload" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="pwr-sec-cta--content page-center  pwr--relative"><div class="pwr-sec-cta__cta-wrapper"><div class="pwr-sec-cta__cta--center pwr-cta pwr-cta--primary-solid pwr-cta--long" data-is-trigger="">
+            <a href="#book-demo" class="pwr-cta_button " role="button">Schedule a Demo</a>
+        </div><div class="pwr-sec-cta__cta--center pwr-cta pwr-cta--custom-01  " data-is-trigger="">
+            <a href="#eprior-auth-in-action" class="pwr-cta_button " role="button">See ePrior Authorization in Action</a>
+        </div><div class="pwr-sec-cta__cta--center pwr-cta pwr-cta--custom-02  " data-is-trigger="">
+            <a href="https://go.smiledigitalhealth.com/omnicompli-eprior-auth-infosheet" target="_blank" rel="noopener nofollow" class="pwr-cta_button " role="button">ePrior Authorization Overview</a>
+        </div></div></div>
+    
+    
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-8 dnd_area-row-3-max-width-section-centering dnd-section dnd_area-row-3-padding dnd_area-row-3-background-layers dnd_area-row-3-background-color dnd_area-row-3-vertical-alignment">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column cell_17725726933133-vertical-alignment" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-9 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_17725726933135-padding dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17725726933135" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group  pwr--dark pwr--padding-t-0 pwr--padding-b-0 pwr--margin-t-0 pwr--margin-b-0    lazyload" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__intro-sec pwr-sec__intro-sec"><h2 class="pwr-sec__title pwr-heading-style--default  pwr-sec-txt__title" tmp-data-aos="fade-in" tmp-data-aos-delay="50">The Prior Authorization Challenge</h2></div><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <p>Prior authorization remains fragmented across Payer and Provider systems causing delays and friction. Providers must locate data across multiple systems, and use different portals to re-enter clinical information and track order status. EHR vendors are facing heavy technical labour involving building CRD, DTR and PAS integrations that must connect with multiple Payer systems, and meet certification requirements. Payer delegates must connect legacy prior authorization workflows to FHIR APIs and turn policies into computable rules.</p>
+<p>With CMS-0057-F API requirements taking effect in 2027 and electronic prior authorization measures becoming mandatory for eligible hospitals in 2028, organizations face a compressed timeline to meet new requirements, and resolve existing workflow and integration challenges.</p>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-10 dnd-section dnd_area-row-4-padding">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-11 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1793996236781" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><div id="eprior-auth-in-action" style="height:1px; font-size:0px">&nbsp;</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-12 dnd-section dnd_area-row-5-background-layers dnd_area-row-5-padding dnd_area-row-5-background-color">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell cell_17729413610423-padding dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-13 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17729413610426" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group pwr--align-c pwr--dark pwr--padding-t-0 pwr--padding-b-0 pwr--margin-t-0 pwr--margin-b-0    lazyload" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__intro-sec pwr-sec__intro-sec"><h2 class="pwr-sec__title pwr-heading-style--default  pwr-sec-txt__title" tmp-data-aos="fade-in" tmp-data-aos-delay="50">ePrior Authorization: A Connected Architecture</h2></div><div class="pwr-sec-txt__content pwr-sec-txt__content--top pwr-sec-txt__content--flipped pwr--flip-container pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <div style="margin: 1.5rem auto 0.5rem;"><div class="hs-video-widget" data-hsv-embed-id="a7c54575-8f86-4787-9b5a-db40ca6c89eb">
+  <div class="hs-video-container" style="max-width: 1920px; margin: 0 auto;">
+    <div class="hs-video-wrapper" style="position: relative; height: 0; padding-bottom: 56.25%">
+      <iframe data-hsv-src="https://play.hubspotvideo.com/v/2855430/id/226289153352?muted=true&amp;hidden_controls=true" referrerpolicy="origin" sandbox="allow-forms allow-scripts allow-same-origin allow-popups" allow="autoplay; fullscreen;" style="position: absolute !important; width: 100% !important; height: 100% !important; left: 0; top: 0; border: 0 none; pointer-events: initial" title="HubSpot Video" loading="lazy" data-hsv-id="226289153352" data-hsv-style="" data-hsv-width="1920" data-hsv-height="1080" data-hsv-autoplay="false" data-hsv-loop="false" data-hsv-muted="true" data-hsv-hidden-controls="true" data-hsv-full-width="false"></iframe>
+    </div>
+  </div>
+</div></div>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-14 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_1793655768529-padding dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_1793655768529" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+
+<div class="pwr-sec-cta vanilla pwr-sec-cta--cta-only pwr--dark pwr--sec-padding-t-sm pwr--sec-padding-b-sm pwr--margin-t-0 pwr--margin-b-0    lazyload" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="pwr-sec-cta--content page-center pwr--align-c pwr--relative"><div class="pwr-sec-cta__cta-wrapper"><div class="pwr-sec-cta__cta--center pwr-cta pwr-cta--primary-solid pwr-cta--long" data-is-trigger="">
+            <a href="#book-demo" class="pwr-cta_button " role="button">Schedule a Demo</a>
+        </div></div></div>
+    
+    
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-15 dnd_area-row-6-padding dnd_area-row-6-vertical-alignment dnd-section dnd_area-row-6-max-width-section-centering dnd_area-row-6-background-layers dnd_area-row-6-background-color">
+<div class="row-fluid ">
+<div class="span2 widget-span widget-type-cell cell_1793656249031-vertical-alignment dnd-column" style="" data-widget-type="cell" data-x="0" data-w="2">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-16 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1793656248838" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module widget-type-space" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><span class="hs-horizontal-spacer"></span></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+<div class="span8 widget-span widget-type-cell dnd-column cell_17936558010272-vertical-alignment" style="" data-widget-type="cell" data-x="2" data-w="8">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-17 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_17936558010274-padding dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17936558010274" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group pwr--align-c pwr--dark pwr--padding-t-0 pwr--sec-padding-b-md pwr--margin-t-0 pwr--margin-b-0    lazyload" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__intro-sec pwr-sec__intro-sec"><h2 class="pwr-sec__title pwr-heading-style--default pwr-sec__title--narrow pwr-sec-txt__title" tmp-data-aos="fade-in" tmp-data-aos-delay="50">Built on Da Vinci Standards</h2></div><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <p>ePrior Authorization is built on a reusable standards-aligned foundation which reduces custom integration effort for EHR vendors and keeps prior authorization inside the provider's EHR workflow.</p>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-18 dnd-row">
+<div class="row-fluid ">
+<div class="span6 widget-span widget-type-custom_widget module_17936573457253-padding dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="6">
+<div id="hs_cos_wrapper_module_17936573457253" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group pwr--align-c pwr--dark pwr--sec-padding-t-md pwr--sec-padding-b-md pwr--margin-t-0 pwr--margin-b-0   pwr-sec--boxed-w-full   pwr-sec--shadow  pwr-sec--shadow-dark  blog-pwr-cta lazyload" style="background-color: rgba(8, 23, 51, 1.0); ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__intro-sec pwr-sec__intro-sec"><h4 class="pwr-sec__title pwr-heading-style--default pwr-sec__title--narrow pwr-sec-txt__title" tmp-data-aos="fade-in" tmp-data-aos-delay="50">Standards-aligned</h4></div><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <p><span>SMART on FHIR · OAuth 2.0 / OIDC · </span><span>FHIR R4 · CDS Hooks · </span><span style="white-space-collapse: preserve;"><br></span><span>Da Vinci CRD, DTR, and PAS</span>&nbsp;</p>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+<div class="span6 widget-span widget-type-custom_widget module_1793657358406-padding dnd-module" style="" data-widget-type="custom_widget" data-x="6" data-w="6">
+<div id="hs_cos_wrapper_module_1793657358406" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group pwr--align-c pwr--dark pwr--sec-padding-t-md pwr--sec-padding-b-md pwr--margin-t-0 pwr--margin-b-0   pwr-sec--boxed-w-full   pwr-sec--shadow  pwr-sec--shadow-dark  blog-pwr-cta lazyload" style="background-color: rgba(8, 23, 51, 1.0); ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__intro-sec pwr-sec__intro-sec"><h4 class="pwr-sec__title pwr-heading-style--default pwr-sec__title--narrow pwr-sec-txt__title" tmp-data-aos="fade-in" tmp-data-aos-delay="50">Certification-ready</h4></div><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <p style="line-height: 1.5;"><span>DTR (g)(32) </span><span>· </span><span> CRD (g)(31) </span><span>· <br></span><span>PAS (g)(33) </span><span>· PAS </span><span>(j)(20) </span><span>·<br>PAS </span><span> (j)(21)</span></p>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-19 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_1793657363602-padding dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_1793657363602" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group pwr--align-c pwr--dark pwr--sec-padding-t-md pwr--padding-b-0 pwr--margin-t-0 pwr--margin-b-0    lazyload" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <p><strong>Smile Digital Health helps develop and maintain HAPI FHIR and actively contributes to Da Vinci CRD, DTR and PAS Implementation Guides. The same team builds and implements <a href="/omnicompli" rel="noopener" target="_blank">OmniCompli</a>.</strong></p>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+<div class="span2 widget-span widget-type-cell cell_1793656267017-vertical-alignment dnd-column" style="" data-widget-type="cell" data-x="10" data-w="2">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-20 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17936562670173" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module widget-type-space" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><span class="hs-horizontal-spacer"></span></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-21 dnd_area-row-7-background-color dnd_area-row-7-background-layers dnd-section dnd_area-row-7-padding">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-22 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17729418365134" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module widget-type-text" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><span id="hs_cos_wrapper_module_17729418365134_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_text" style="" data-hs-cos-general-type="widget" data-hs-cos-type="text"></span></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-23 dnd_area-row-8-max-width-section-centering dnd-section dnd_area-row-8-background-layers dnd_area-row-8-padding dnd_area-row-8-vertical-alignment dnd_area-row-8-background-color">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell cell_17936558794842-vertical-alignment dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-24 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_17936558794844-padding dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17936558794844" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group pwr--align-c pwr--dark pwr--padding-t-0 pwr--sec-padding-b-md pwr--margin-t-0 pwr--margin-b-0    lazyload" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__intro-sec pwr-sec__intro-sec"><h2 class="pwr-sec__title pwr-heading-style--default pwr-sec__title--narrow pwr-sec-txt__title" tmp-data-aos="fade-in" tmp-data-aos-delay="50">What ePrior Authorization Makes Possible</h2></div><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <p>ePrior Authorization connects Providers and EHR workflows with Payer and Payer delegate systems through a standards-based approach, with clear responsibilities for each side of the connection.</p>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-25 dnd-row">
+<div class="row-fluid ">
+<div class="span6 widget-span widget-type-custom_widget module_1793657800588-padding dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="6">
+<div id="hs_cos_wrapper_module_1793657800588" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group  pwr--dark pwr--sec-padding-t-sm pwr--sec-padding-b-md pwr--margin-t-0 pwr--margin-b-0   pwr-sec--boxed-w-full   pwr-sec--shadow  pwr-sec--shadow-dark  blog-pwr-cta lazyload" style="background-color: rgba(8, 23, 51, 1.0); ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <h4 style="text-align: center;"><strong><span>What EHR Vendors Get</span></strong></h4>
+<ul>
+<li>
+<p><strong><span>System of Record - </span></strong><span>the EHR remains the system of record.<br></span></p>
+</li>
+</ul>
+<ul>
+<li>
+<p><strong><span>Reduced Integration Effort - </span></strong>Standards-based interoperability across CRD, DTR and PAS ensures reusable development across every connected Payer.</p>
+</li>
+</ul>
+<ul>
+<li>
+<p><strong><span>Faster Provider Adoption - </span></strong>Deployed through Smile-hosted infrastructure, the implementation and maintenance burden for EHR vendors is reduced.</p>
+</li>
+</ul>
+<ul>
+<li>
+<p><strong><span>Certification Ready -</span></strong><span> Built to the HTI-4 electronic prior authorization criteria.<br></span></p>
+</li>
+</ul>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+<div class="span6 widget-span widget-type-custom_widget module_1793657990137-padding dnd-module" style="" data-widget-type="custom_widget" data-x="6" data-w="6">
+<div id="hs_cos_wrapper_module_1793657990137" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group  pwr--dark pwr--sec-padding-t-sm pwr--sec-padding-b-md pwr--margin-t-0 pwr--margin-b-0   pwr-sec--boxed-w-full   pwr-sec--shadow  pwr-sec--shadow-dark  blog-pwr-cta lazyload" style="background-color: rgba(8, 23, 51, 1.0); ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <h4 style="text-align: center;"><strong><span>For Providers</span></strong></h4>
+<ul>
+<li>
+<p><strong><span>Less Administrative Work - </span></strong>Payer requirements and clinical data are pre-populated, reducing chart-chasing, manual entry and duplicated paperwork.</p>
+</li>
+<li>
+<p><strong>Prior Authorization Within the EHR -</strong> Clinical data, order workflows and records are maintained within EHR.</p>
+</li>
+<li>
+<p><strong><span>More Complete Submissions- </span></strong><span>Authorized EHR FHIR data is pre-populated for clinicians.<br></span></p>
+</li>
+<li>
+<p><span><strong>Simplified Payer Connectivity - </strong>A single managed payer gateway for every connected Payer.&nbsp;<br><strong><br></strong></span></p>
+</li>
+</ul>
+<div style="margin-bottom: .rem; display: block; heigght: 1px;">&nbsp;</div>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-26 dnd-section dnd_area-row-9-padding dnd_area-row-9-background-color dnd_area-row-9-background-layers">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-27 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17936564487294" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module widget-type-text" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><span id="hs_cos_wrapper_module_17936564487294_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_text" style="" data-hs-cos-general-type="widget" data-hs-cos-type="text"></span></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-28 dnd_area-row-10-background-gradient dnd-section dnd_area-row-10-background-layers dnd_area-row-10-padding dnd_area-row-10-vertical-alignment">
+<div class="row-fluid ">
+<div class="span5 widget-span widget-type-cell cell_17729309588022-vertical-alignment dnd-column" style="" data-widget-type="cell" data-x="0" data-w="5">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-29 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_17729309588025-padding module_17729309588025-flexbox-positioning dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17729309588025" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module widget-type-linked_image" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+    
+
+
+
+
+
+
+  
+
+
+
+<span id="hs_cos_wrapper_module_17729309588025_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_linked_image" style="" data-hs-cos-general-type="widget" data-hs-cos-type="linked_image"><img src="https://www.smiledigitalhealth.com/hubfs/OmniCompli_VERT_dark_1.svg" class="hs-image-widget " width="340" height="151" alt="OmniCompli - The Unified Source of Compliance" title="OmniCompli - The Unified Source of Compliance" loading="lazy"></span></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+<div class="span7 widget-span widget-type-cell cell_17729309588023-vertical-alignment dnd-column" style="" data-widget-type="cell" data-x="5" data-w="7">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-30 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17729309588028" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group  pwr--dark pwr--padding-t-0 pwr--sec-padding-b-sm pwr--margin-t-0 pwr--margin-b-0    lazyload" tmp-data-aos="fade-up" tmp-data-aos-delay="50" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__intro-sec pwr-sec__intro-sec"><h2 class="pwr-sec__title pwr-heading-style--h2  pwr-sec-txt__title" tmp-data-aos="fade-in" tmp-data-aos-delay="50">Explore OmniCompli</h2></div><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <p>Explore the enterprise-scale compliance foundation engine for Payers with CMS Suite, and compliance automations with CMS Suite+.</p>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-31 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17729309588029" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+
+<div class="pwr-sec-cta vanilla pwr-sec-cta--cta-only pwr--dark pwr--sec-padding-t-sm pwr--sec-padding-b-sm pwr--margin-t-0 pwr--margin-b-0    lazyload" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="pwr-sec-cta--content page-center  pwr--relative"><div class="pwr-sec-cta__cta-wrapper"><div class="pwr-sec-cta__cta--center pwr-cta pwr-cta--custom-02  " data-is-trigger="">
+            <a href="https://www.smiledigitalhealth.com/omnicompli/cms-suite" class="pwr-cta_button " role="button">CMS Suite</a>
+        </div><div class="pwr-sec-cta__cta--center pwr-cta pwr-cta--custom-02  " data-is-trigger="">
+            <a href="https://www.smiledigitalhealth.com/omnicompli/cms-suite-plus" class="pwr-cta_button " role="button">CMS Suite+</a>
+        </div><div class="pwr-sec-cta__cta--center pwr-cta pwr-cta--custom-02  " data-is-trigger="">
+            <a href="https://www.smiledigitalhealth.com/omnicompli/cms-concierge" class="pwr-cta_button " role="button">CMS Concierge</a>
+        </div></div></div>
+    
+    
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-32 dnd_area-row-11-background-layers dnd_area-row-11-vertical-alignment dnd-section dnd_area-row-11-background-color dnd_area-row-11-padding">
+<div class="row-fluid ">
+<div class="span2 widget-span widget-type-cell cell_1793656020100-vertical-alignment dnd-column" style="" data-widget-type="cell" data-x="0" data-w="2">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-33 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module widget_1793656117992-hidden" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_widget_1793656117992" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module widget-type-space" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><span class="hs-horizontal-spacer"></span></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+<div class="span8 widget-span widget-type-cell cell_17725743564043-vertical-alignment dnd-column" style="" data-widget-type="cell" data-x="2" data-w="8">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-34 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_17725743564045-padding dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17725743564045" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+<div class="pwr-anchor vanilla" id="book-demo"></div>
+<div class="pwr-sec-cta vanilla pwr-sec-cta--vertical pwr--dark pwr--sec-padding-t-lg pwr--padding-b-0 pwr--margin-t-0 pwr--margin-b-0   pwr-sec--boxed-w-full   pwr-sec--shadow  pwr-sec--shadow-dark  blog-pwr-cta lazyload" tmp-data-aos="fade-up" tmp-data-aos-delay="50" style="background-color: rgba(23, 42, 77, 1.0); ">
+    
+    
+
+    
+    <div class="pwr-sec-cta--content page-center pwr--align-c pwr--relative"><h2 class="pwr-sec-cta__title pwr-heading-style--h2 pwr-sec-cta__title--vertical  pwr--toc-ignore" tmp-data-aos="fade-in" tmp-data-aos-delay="50">Speak with Our Team</h2><span class="pwr-rich-text pwr-sec-cta__desc pwr-sec-cta__desc--vertical" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+        <p style="margin-top: 2rem;">Speak with a Smile expert about your CMS architecture, prior authorization workflows and payer-connectivity strategy.</p>
+<div style="width: fit-content; margin: 1rem auto;"><iframe style="border: 0px; margin: 0px auto; display: block; max-witdh: 600px;" xml="lang" src="https://go.smiledigitalhealth.com/l/1028393/2026-03-06/3zwxp" width="560" height="720" loading="lazy" data-service="go.smiledigitalhealth" frameborder="0" allowtransparency="true"></iframe></div></span><div class="pwr-sec-cta__cta-wrapper">
+                    
+                    
+                </div></div>
+    
+    
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+<div class="span2 widget-span widget-type-cell cell_1793656134690-vertical-alignment dnd-column" style="" data-widget-type="cell" data-x="10" data-w="2">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-35 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget module_17936561346903-hidden dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17936561346903" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module widget-type-space" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><span class="hs-horizontal-spacer"></span></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-36 dnd_area-row-12-background-color dnd_area-row-12-padding dnd-section dnd_area-row-12-background-layers">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-37 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17936559921755" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module widget-type-text" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><span id="hs_cos_wrapper_module_17936559921755_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_text" style="" data-hs-cos-general-type="widget" data-hs-cos-type="text"></span></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-38 dnd_area-row-13-background-layers dnd_area-row-13-padding dnd_area-row-13-background-color dnd_area-row-13-hidden dnd-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell cell_17718873549053-padding dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-39 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17718873549056" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+<div class="pwr-sec-txt pwr-sec-txt--1col vanilla pwr-mh-group pwr--align-c pwr--dark pwr--padding-t-0 pwr--sec-padding-b-md pwr--margin-t-0 pwr--margin-b-0    lazyload" style="background-color: transparent; ">
+    
+    
+
+    
+    <div class="page-center pwr--relative pwr--clearfix"><div class="pwr-sec-txt__content pwr-sec-txt__content--top  pwr--clearfix "><div class="pwr-rich-text pwr-sec-txt__left" tmp-data-aos="fade-in" tmp-data-aos-delay="50">
+            <h2>Testimonial</h2>
+          </div></div>
+  </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-40 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_module_17718873549057" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+    
+    
+    
+
+<div class="pwr-sec-testimonials vanilla  pwr--dark pwr--sec-padding-t-md pwr--sec-padding-b-md pwr--margin-t-0 pwr--margin-b-0   pwr-sec--shadow  pwr-sec--shadow-dark   lazyload" style="background-color: rgba(0, 29, 83, 1.0); ">
+    
+    
+
+    
+    
+
+  <div class="page-center pwr--relative"></div>
+    
+    
+    
+    <div class="page-center pwr--relative">
+        <div class="pwr-sec-testimonials__slider  pwr--relative " data-loop="true" data-autoplay="false" data-reverse-transition="false" data-autoplay-timeout="5000" data-nav-arrows="true" data-nav-bullets="false">
+            <div class="pwr-swiper ">
+                <div class="swiper-wrapper ">
+                    
+                    <div class="swiper-slide">
+                        <div class="pwr-testimonial " tmp-data-aos="fade-in" tmp-data-aos-delay="50"><div class="pwr-rich-text pwr-testimonial__quote">&nbsp;<em><span>"Smile's steadfast dedication to open standards perfectly aligns with MiHIN’s unwavering drive to establish a forward-looking and market-responsive HIE, facilitating the seamless integration of clean, actionable data, real-time quality measures, point-of-care clinical insights, and more."</span></em>&nbsp;</div><div class="pwr-testimonial__author"><div class="pwr-testimonial__info">
+                                    <span class="pwr-testimonial__name pwr-testimonial__name--has-job-desc">Dr. Tim Pletcher</span><span class="pwr-testimonial__job-title">Executive Director of MiHIN</span></div>
+                            </div></div>
+                    </div></div>
+            </div></div>
+        
+    </div>
+</div></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div></div>
+</main><div data-global-resource-path="POWER child THEME X Arun/templates/partials/footer.html"><footer class="footer"><div class="container-fluid footer-top__container">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+
+	<div class="footer__container"><div id="hs_cos_wrapper_footer_page" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+<!-- templateType: none -->
+<div class="pwr-footer vanilla pwr-form-style-v4 pwr-footer-advanced  pwr--dark pwr--margin-t-0 pwr--margin-b-0    lazyload" style="">
+  
+
+  
+  <div class="pwr-footer__content pwr-adc pwr-adc__height-mode--standard pwr--dark">
+        <div class="pwr-adc__wrapper"><div class="pwr-adc-main page-center pwr--sec-padding-t-md pwr--sec-padding-b-md pwr--margin-t-0 pwr--margin-b-0"><div class="pwr-adc__cols pwr-adc-main__cols   pwr--relative">
+	<div class="pwr-adc__col pwr-adc__col--width-4 pwr--align-fcol-t pwr--align-fcol-t-t  pwr--relative lazyload" style="">
+        
+
+        <div class="pwr-adc__content-wrappers "><div class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-0-1-1 
+                            pwr--align-fcol-t pwr--align-fcol-t-t pwr--align-fcol-m-t pwr--align-c pwr--align-t-c pwr--align-m-c pwr--relative lazyload" style="
+        
+    " data-index="1">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title---1-1-1" style="font-size: max(var(--fs-min), calc(20px * var(--adv-fs-factor, 1) ) ); line-height: 1.2em;">Smile Digital Health Locations</div></div></div><div class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-0-1-2 
+                            pwr--align-fcol-t pwr--align-fcol-t-t pwr--align-fcol-m-t pwr--align-c pwr--align-t-c pwr--align-m-c pwr--relative lazyload" style="
+        
+    " data-index="2">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--text "><div class="pwr-adc-content__text pwr-rich-text"><h5>Corporate Headquarters</h5>
+<p>144 Front St West, Suite 750<br>Toronto, ON M5J 2L7<br>Canada</p>
+<p><a href="mailto:info@smiledigitalhealth.com" rel="noopener"><span class="omnivera-clr">info@smiledigitalhealth.com</span></a></p>
+<p>International Toll-free: +1 877 537 3343</p></div></div></div><div class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-0-1-3 
+                            pwr--align-fcol-t pwr--align-fcol-t-t pwr--align-fcol-m-t pwr--align-c pwr--align-t-c pwr--align-m-c pwr--relative lazyload" style="
+        
+    " data-index="3">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--text "><div class="pwr-adc-content__text pwr-rich-text"><h5>US Office</h5>
+<p>2021 Guadalupe Street, Suite 260<br>Austin, Texas 78705</p>
+<p>&nbsp;</p></div></div><div class="pwr-adc-content pwr-adc-content--social-icons pwr-footer-company-info__icons"><a href="https://www.linkedin.com/company/smile-cdr" target="_blank" rel="noopener nofollow" class="pwr-social-icon focus-target__icon pwr-adc-content__social-icon "><span id="hs_cos_wrapper_footer_page_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_icon" style="" data-hs-cos-general-type="widget" data-hs-cos-type="icon"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 448 512" aria-hidden="true"><g id="linkedin5_layer"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z" /></g></svg></span></a><a href="https://www.youtube.com/channel/UCJQB9nu-b7JwSvpWhNUIuXA" target="_blank" rel="noopener nofollow" class="pwr-social-icon focus-target__icon pwr-adc-content__social-icon "><span id="hs_cos_wrapper_footer_page_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_icon" style="" data-hs-cos-general-type="widget" data-hs-cos-type="icon"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 448 512" aria-hidden="true"><g id="youtube-square6_layer"><path d="M186.8 202.1l95.2 54.1-95.2 54.1V202.1zM448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zm-42 176.3s0-59.6-7.6-88.2c-4.2-15.8-16.5-28.2-32.2-32.4C337.9 128 224 128 224 128s-113.9 0-142.2 7.7c-15.7 4.2-28 16.6-32.2 32.4-7.6 28.5-7.6 88.2-7.6 88.2s0 59.6 7.6 88.2c4.2 15.8 16.5 27.7 32.2 31.9C110.1 384 224 384 224 384s113.9 0 142.2-7.7c15.7-4.2 28-16.1 32.2-31.9 7.6-28.5 7.6-88.1 7.6-88.1z" /></g></svg></span></a><a href="https://www.instagram.com/careersatsmiledigitalhealth" target="_blank" rel="noopener nofollow" class="pwr-social-icon focus-target__icon pwr-adc-content__social-icon "><span id="hs_cos_wrapper_footer_page_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_icon" style="" data-hs-cos-general-type="widget" data-hs-cos-type="icon"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 448 512" aria-hidden="true"><g id="instagram7_layer"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" /></g></svg></span></a></div></div></div>								
+	</div>
+	<div class="pwr-adc__col pwr-adc__col--width-4 pwr--align-fcol-t pwr--align-fcol-t-t  pwr--relative lazyload" style="">
+        
+
+        <div class="pwr-adc__content-wrappers "><div class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-0-2-1 
+                            pwr--align-fcol-t pwr--align-fcol-t-t pwr--align-fcol-m-t pwr--align-c pwr--align-t-c pwr--align-m-c pwr--relative lazyload" style="
+        
+    " data-index="1">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title---2-1-1" style="font-size: max(var(--fs-min), calc(20px * var(--adv-fs-factor, 1) ) ); line-height: 1.2em;">Learn More</div></div><div class="pwr-adc-content pwr-adc-content--menu " style="margin-bottom: 4px;"><div class="pwr-adc-content__menu pwr-js-menu">
+            <span id="hs_cos_wrapper_footer_page_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_menu" style="" data-hs-cos-general-type="widget" data-hs-cos-type="menu"><div id="hs_menu_wrapper_footer_page_" class="hs-menu-wrapper active-branch no-flyouts hs-menu-flow-vertical" role="navigation" data-sitemap-name="default" data-menu-id="114693540508" aria-label="Navigation Menu">
+ <ul role="menu">
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.smiledigitalhealth.com/our-blog" role="menuitem">Our Blog</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.smiledigitalhealth.com/events" role="menuitem">Events</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.smiledigitalhealth.com/careers" role="menuitem">Careers</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.smiledigitalhealth.com/contact-us" role="menuitem">Contact Us</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://smilecdr.com/docs/introduction/table_of_contents.html" role="menuitem">Smile Docs</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.smiledigitalhealth.com/legal" role="menuitem" target="_blank" rel="noopener">Policies and Disclosures</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.smiledigitalhealth.com/privacy-policy#:~:text=When%20do%20we%20disclose%20site%20collected%20information%3F" role="menuitem">Do Not Sell/Share My Information</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.smiledigitalhealth.com/faq" role="menuitem">FAQ</a></li>
+ </ul>
+</div></span>
+        </div></div></div><div class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-0-2-2 
+                            pwr--align-fcol-t pwr--align-fcol-t-t pwr--align-fcol-m-t pwr--align-c pwr--align-t-c pwr--align-m-c pwr--dark pwr--relative lazyload" style="
+        
+    " data-index="2">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--text "><div class="pwr-adc-content__text pwr-rich-text"><button type="button" id="hs_show_banner_button" style="background-color: transparent; border: none; border-radius: 0px; text-decoration: none; font-family: inherit; font-size: inherit; font-weight: normal; line-height: inherit; text-align: left; text-shadow: none; cursor: pointer;" onclick="(function(){
+  var _hsp = window._hsp = window._hsp || [];
+  _hsp.push(['showBanner']);
+})()"><span style="color: #f8f9f8; font-weight: 500;">Cookie Settings</span></button></div></div></div></div>								
+	</div>
+	<div class="pwr-adc__col pwr-adc__col--width-4 pwr--align-fcol-t pwr--align-fcol-t-t  pwr--relative lazyload" style="">
+        
+
+        <div class="pwr-adc__content-wrappers "><div class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-0-3-1 
+                            pwr--align-fcol-t pwr--align-fcol-t-t pwr--align-fcol-m-t pwr--align-c pwr--align-t-c pwr--align-m-c pwr--relative lazyload newsletter" style="
+        
+    " data-index="1">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--title ">
+        <div class="pwr-adc-content__title pwr-adc-content__title---3-1-1" style="font-size: max(var(--fs-min), calc(20px * var(--adv-fs-factor, 1) ) ); line-height: 1.5em;">Subscribe to Our Newsletter</div></div></div><div class="pwr-adc__content-wrapper pwr-adc__content-wrapper--ix-0-3-2 
+                            pwr--align-fcol-t pwr--align-fcol-t-t pwr--align-fcol-m-t pwr--align-c pwr--align-t-c pwr--align-m-c pwr--relative lazyload" style="
+        
+    " data-index="2">
+                    
+
+                    <div class="pwr-adc-content pwr-adc-content--text "><div class="pwr-adc-content__text pwr-rich-text"><iframe id="newsletter-footer" style="border: none; margin: -20px auto 10px; display: block;" title="newsletter-footer-form" xml="lang" src="https://go.smiledigitalhealth.com/l/1028393/2024-10-07/2hb92" width="300" height="320" frameborder="0" allowtransparency="true"></iframe></div></div></div></div>								
+	</div></div>
+            </div><div class="pwr-adc-sub pwr-adc-sub--border-none pwr-adc-sub--content-width pwr--sec-padding-t-sm pwr--sec-padding-b-sm   pwr--dark pwr--relative lazyload" style="">
+            
+
+            <div class="page-center pwr--relative">
+                <div class="pwr-adc__cols pwr-adc-sub__cols  pwr--align-frow-t    pwr--relative">
+    <div class="pwr-adc__col pwr-adc__col--width-12 pwr--align-c pwr--align-t-c pwr--align-m-c  pwr--relative lazyload" style="">
+        <div class="pwr-adc-content pwr-adc-content--text "><div class="pwr-adc-content__text pwr-rich-text"><p><span class="omni-txt-sm">Copyright © 2026 Smile CDR Inc. (doing business as Smile Digital Health)<br>Health Level 7 (HL7®) and Fast Healthcare Interoperability Resources (FHIR®) are the registered trademarks of HL7 and used with the permission of HL7.</span></p>
+<p>&nbsp;</p></div></div></div></div>	
+            </div>
+
+        </div></div>
+    </div>
+
+</div></div></div>
+
+    <div class="container-fluid footer-bottom__container">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+        
+</footer></div></div>
+    
+<!-- HubSpot performance collection script -->
+<script defer src="/hs/hsstatic/content-cwv-embed/static-1.1293/embed.js"></script>
+
+        <script>
+            function isElementUnderViewport(el) {
+                var rect = el.getBoundingClientRect();
+                var windowHeight = (window.innerHeight || document.documentElement.clientHeight);
+                return (rect.top >= windowHeight);
+            }
+            document.addEventListener("DOMContentLoaded", () => {
+                document.querySelectorAll('[tmp-data-aos]').forEach((elem) => {
+                    if (isElementUnderViewport(elem)) {
+                        elem.setAttribute("data-aos", elem.getAttribute("tmp-data-aos"))
+                        elem.setAttribute("data-aos-delay", elem.getAttribute("tmp-data-aos-delay"))
+                        elem.removeAttribute('tmp-data-aos');
+                        elem.removeAttribute('tmp-data-aos-delay');
+                    }
+                });
+                if(typeof AOS !== 'undefined') {
+                    AOS.refreshHard();
+                }
+            });
+        </script>
+    
+<script defer src="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471824/1796934639553/template_pwr.min.js"></script>
+<script src="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179018594080/1796934631970/template_child.min.js"></script>
+<script>
+var hsVars = hsVars || {}; hsVars['language'] = 'en';
+</script>
+
+<script src="/hs/hsstatic/cos-i18n/static-1.53/bundles/project.js"></script>
+<script defer fetchpriority="low" src="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080385/1796934667428/template_pwr-burger.min.js"></script>
+<script defer fetchpriority="low" src="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179017080381/1796934631358/template_scroll-shadow.min.js"></script>
+<script defer fetchpriority="low" src="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684817/1796934647058/template_pwr-search.min.js"></script>
+<script src="/hs/hsstatic/keyboard-accessible-menu-flyouts/static-1.17/bundles/project.js"></script>
+<script defer src="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471845/1796934644474/template_advanced-mm.min.js"></script>
+<script defer src="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684804/1796934629062/template_pwr-sticky-sub-menu.min.js"></script>
+<!-- HubSpot Video embed loader -->
+<script async data-hs-portal-id="2855430" data-hs-ignore="true" data-cookieconsent="ignore" data-hs-page-id="226284936713" src="https://static.hsappstatic.net/video-embed/ex/loader.js"></script>
+<script defer src="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016684819/1796934643816/template__swiper-bundle.min.js"></script>
+<script defer src="https://www.smiledigitalhealth.com/hubfs/hub_generated/template_assets/1/179016471843/1796934636187/template_pwr-swiper.min.js"></script>
+
+<!-- Start of HubSpot Analytics Code -->
+<script type="text/javascript">
+var _hsq = _hsq || [];
+_hsq.push(["setContentType", "standard-page"]);
+_hsq.push(["setCanonicalUrl", "https:\/\/www.smiledigitalhealth.com\/omnicompli\/eprior-authorization"]);
+_hsq.push(["setPageId", "226284936713"]);
+_hsq.push(["setContentMetadata", {
+    "contentPageId": 226284936713,
+    "legacyPageId": "226284936713",
+    "contentFolderId": null,
+    "contentGroupId": null,
+    "abTestId": null,
+    "languageVariantId": 226284936713,
+    "languageCode": "en",
+    
+    
+}]);
+</script>
+
+<script type="text/javascript" id="hs-script-loader" async defer src="/hs/scriptloader/2855430.js"></script>
+<!-- End of HubSpot Analytics Code -->
+
+
+<script type="text/javascript">
+var hsVars = {
+    render_id: "40aceda8-6dcc-49f9-a0c1-59fb1dd5d58c",
+    ticks: 1797957270010,
+    page_id: 226284936713,
+    
+    content_group_id: 0,
+    portal_id: 2855430,
+    app_hs_base_url: "https://app.hubspot.com",
+    cp_hs_base_url: "https://cp.hubspot.com",
+    language: "en",
+    analytics_page_type: "standard-page",
+    scp_content_type: "",
+    
+    analytics_page_id: "226284936713",
+    category_id: 1,
+    folder_id: 0,
+    is_hubspot_user: false
+}
+</script>
+
+
+<script defer src="/hs/hsstatic/HubspotToolsMenu/static-1.640/js/index.js"></script>
+
+
+<!-- Linkedin Insight code - 27 aug2024 Start -->
+
+
+
+<!-- Linkedin Insight code - 27 aug2024 End -->
+
+
+
+
+<!-- Google Tag Manager (noscript) -->
+
+
+
+<!-- End Google Tag Manager (noscript) -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+  
+</body></html>

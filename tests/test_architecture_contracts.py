@@ -545,3 +545,271 @@ def test_github_workflows_enforce_least_privilege_and_pip_upgrade() -> None:
     assert "<14.0.0" in reqs and "<3.0.0" in reqs
 
 
+def test_embedded_script_openapi_and_jsonld_extraction_and_binary_skip() -> None:
+    from pipeline.audit_payer_portals import (
+        _extract_dom_sections,
+        _extract_html_links,
+        _extract_visible_text,
+        _looks_like_binary_non_html,
+        extract_deep_spec_signals,
+        extract_embedded_script_signals,
+    )
+
+    # Binary image magic bytes (WEBP / PNG) must be safely ignored without BeautifulSoup warnings
+    webp_bytes = b"RIFF\x24\x00\x00\x00WEBPVP8 " + b"\x00" * 32
+    assert _looks_like_binary_non_html(webp_bytes) is True
+    assert _extract_visible_text(webp_bytes) == ("", "")
+
+    # IBM API Connect / Drupal drupal-settings-json with embedded OpenAPI 3.0.0 + JSON-LD NewsArticle
+    drupal_html = b"""<!DOCTYPE html>
+    <html><head><title>Prior Authorization Product</title>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "NewsArticle",
+       "headline": "CMS-0057-F Prior Authorization API Launch",
+       "datePublished": "2026-12-22",
+       "url": "https://www.example-payer.com/providers/news/cms-0057-launch"}
+    </script>
+    <script type="application/json" data-drupal-selector="drupal-settings-json">
+      {"apic_api": {"schema": {
+        "openapi": "3.0.0",
+        "info": {"title": "Prior Authorization API", "version": "2.0.4",
+                 "description": "Implements Da Vinci CRD, DTR, and PAS workflows."},
+        "servers": [{"url": "https://apigw.example-payer.com/interop/PriorAuthorization/v1"}],
+        "components": {"securitySchemes": {"OAuth2": {"type": "oauth2", "flows": {
+          "clientCredentials": {"tokenUrl": "https://authz.example-payer.com/oauth2/access_token"}
+        }}}},
+        "paths": {
+          "/cds-services": {"get": {"summary": "CRD discovery"}},
+          "/cds-services/order-sign": {"post": {"summary": "CRD order-sign"}},
+          "/Questionnaire/$questionnaire-package": {"post": {"summary": "DTR package"}},
+          "/Claim/$submit": {"post": {"summary": "PAS submit"}},
+          "/Claim/$inquire": {"post": {"summary": "PAS inquire"}},
+          "/Subscription": {"post": {"summary": "PAS R5 backport subscription"}}
+        }
+      }}}
+    </script></head><body><h1>Developer Catalog</h1></body></html>"""
+
+    emb = extract_embedded_script_signals(drupal_html)
+    assert emb["openapi_specs_count"] == 1
+    assert "https://apigw.example-payer.com/interop/PriorAuthorization/v1" in emb["embedded_urls"]
+    assert "https://authz.example-payer.com/oauth2/access_token" in emb["embedded_urls"]
+    assert "/Questionnaire/$questionnaire-package" in emb["embedded_text"]
+    assert "CMS-0057-F Prior Authorization API Launch" in emb["embedded_text"]
+
+    _, vis_text = _extract_visible_text(drupal_html)
+    sections = _extract_dom_sections(drupal_html)
+    links = _extract_html_links("https://developer.example-payer.com/product/1017", drupal_html)
+    assert "https://apigw.example-payer.com/interop/PriorAuthorization/v1" in links
+    assert "/Claim/$submit" in vis_text
+
+    signals = extract_deep_spec_signals(
+        [
+            {
+                "url": "https://developer.example-payer.com/product/1017",
+                "page_title": "Prior Authorization Product",
+                "http_status": 200,
+                "visible_text": vis_text,
+                "sections": sections,
+            }
+        ]
+    )
+    assert signals["workflows_detected"]["crd"] is True
+    assert signals["workflows_detected"]["dtr"] is True
+    assert signals["workflows_detected"]["pas_submit"] is True
+    assert signals["workflows_detected"]["pas_inquire"] is True
+    assert signals["workflows_detected"]["pas_subscription_push"] is True
+
+
+def test_sitemap_robots_rss_atom_lastmod_and_x12_exclusion() -> None:
+    from datetime import datetime, timezone
+    from pipeline.audit_payer_portals import _parse_sitemap_or_feed_candidates, discover_sitemap_spec_urls
+
+    fixed_now = datetime(2026, 12, 31, 12, 0, 0, tzinfo=timezone.utc)
+
+    # 1. URLSet with recent provider news (<lastmod> <= 75 days), stale news (> 75 days), and X12 837 companion guide
+    urlset_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>https://www.google.com/providers/news/december-2026-monthly-update</loc>
+        <lastmod>2026-12-18</lastmod>
+      </url>
+      <url>
+        <loc>https://www.google.com/providers/news/old-spring-update</loc>
+        <lastmod>2025-04-01</lastmod>
+      </url>
+      <url>
+        <loc>https://www.google.com/edi/837p-companion-guide-fhir-crosswalk</loc>
+        <lastmod>2026-12-20</lastmod>
+      </url>
+      <url>
+        <loc>https://www.google.com/developers/prior-authorization-api</loc>
+      </url>
+    </urlset>"""
+    children, matched = _parse_sitemap_or_feed_candidates(urlset_xml, recent_days=75, now_utc=fixed_now)
+    assert children == []
+    assert "https://www.google.com/providers/news/december-2026-monthly-update" in matched
+    assert "https://www.google.com/developers/prior-authorization-api" in matched
+    assert "https://www.google.com/providers/news/old-spring-update" not in matched
+    assert all("837p-companion-guide" not in u for u in matched)
+
+    # 2. RSS 2.0 feed where URL slug is generic but <title>/<description> announce CMS-0057-F ePA
+    rss_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0"><channel><title>Provider News</title>
+      <item>
+        <title>New Health Information Sharing Options on Jan. 1 (CMS-0057-F)</title>
+        <link>https://www.google.com/articles/post-99412</link>
+        <description>Launching Provider Access API and Prior Authorization API in 2027.</description>
+      </item>
+      <item>
+        <title>Holiday Office Hours</title>
+        <link>https://www.google.com/articles/post-99413</link>
+        <description>Customer service closed New Year's Day.</description>
+      </item>
+    </channel></rss>"""
+    _, rss_matched = _parse_sitemap_or_feed_candidates(rss_xml, now_utc=fixed_now)
+    assert rss_matched == ["https://www.google.com/articles/post-99412"]
+
+    # 3. End-to-end sub-path sitemap + robots.txt Sitemap: directive discovery via MockTransport
+    sub_sitemap = b"""<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url><loc>https://www.google.com/bsc/fhir-sandbox/product/prior-authorization</loc></url>
+    </urlset>"""
+    news_sitemap = b"""<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url><loc>https://www.google.com/provider/news/cms-0057-interoperability-bulletin</loc></url>
+    </urlset>"""
+
+    def _mock_sitemap_handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if path == "/bsc/fhir-sandbox/sitemap.xml":
+            return httpx.Response(200, content=sub_sitemap, headers={"Content-Type": "application/xml"})
+        if path == "/robots.txt":
+            return httpx.Response(
+                200,
+                content=b"User-agent: *\nSitemap: https://www.google.com/provider-news-sitemap.xml\n",
+                headers={"Content-Type": "text/plain"},
+            )
+        if path == "/provider-news-sitemap.xml":
+            return httpx.Response(200, content=news_sitemap, headers={"Content-Type": "application/xml"})
+        return httpx.Response(404, content=b"Not found")
+
+    async def _run_sitemap_discovery() -> None:
+        transport = httpx.MockTransport(_mock_sitemap_handler)
+        async with httpx.AsyncClient(transport=transport) as client:
+            urls, records = await discover_sitemap_spec_urls(
+                client,
+                "https://www.google.com/bsc/fhir-sandbox/",
+            )
+            assert "https://www.google.com/bsc/fhir-sandbox/product/prior-authorization" in urls
+            assert "https://www.google.com/provider/news/cms-0057-interoperability-bulletin" in urls
+            assert any(r["url"].endswith("/provider-news-sitemap.xml") and r["http_status"] == 200 for r in records)
+
+    asyncio.run(_run_sitemap_discovery())
+
+
+def test_context_aware_pdf_gating_and_epa_gov_exclusion() -> None:
+    from pipeline.audit_payer_portals import _extract_gated_pdf_links, _is_gated_pdf_candidate
+
+    # U.S. Environmental Protection Agency (epa.gov) links must never pass the ePA PDF gate
+    assert _is_gated_pdf_candidate(
+        "https://www.epa.gov/sites/default/files/documents/asthma_guidelines_epa.pdf",
+        "EPA Asthma Management Guidelines",
+    ) is False
+
+    # Member/provider handbooks remain blocked even if surrounding text mentions interoperability
+    assert _is_gated_pdf_candidate(
+        "https://www.payer.example/docs/2026-provider-manual.pdf",
+        "Download PDF",
+        context_text="Includes CMS-0057-F Prior Authorization API updates",
+    ) is False
+
+    # Generic monthly newsletter filename admitted when surrounding HTML context mentions CMS-0057-F / Prior Auth API
+    newsletter_html = b"""<html><body>
+      <div class="bulletin-item">
+        <h3>December 2026 Office Visit Provider Newsletter</h3>
+        <p>Read our latest CMS-0057-F Prior Authorization API and Provider Access onboarding instructions.</p>
+        <a href="/content/dam/bulletins/december-2026-issue.pdf">Download Newsletter (PDF)</a>
+      </div>
+      <div class="bulletin-item">
+        <h3> Wellness &amp; Flu Shot Flyer </h3>
+        <a href="/content/dam/bulletins/flu-shot-flyer.pdf">Download Flyer (PDF)</a>
+      </div>
+      <a href="https://www.epa.gov/asthma/epa-asthma-report.pdf">EPA Report</a>
+    </body></html>"""
+    pdfs = _extract_gated_pdf_links("https://www.google.com/providers/news", newsletter_html)
+    pdf_urls = [p["url"] for p in pdfs]
+    assert "https://www.google.com/content/dam/bulletins/december-2026-issue.pdf" in pdf_urls
+    assert all("flu-shot-flyer" not in u and "epa.gov" not in u for u in pdf_urls)
+
+
+def test_dedicated_dev_portal_host_detection_and_secondary_bulletin_queue(tmp_path: Path) -> None:
+    from pipeline.audit_payer_portals import (
+        DEDICATED_DEV_PORTAL_HOST_RE,
+        _should_trigger_spa_fallback,
+        build_disclosures_review_queue,
+    )
+
+    for dedicated in (
+        "devportal.healthfirst.org",
+        "devportal-dev.blueshieldca.com",
+        "abcbs-prod-devportal.apigee.io",
+        "prodtzinterop.developer.healthtranzformdev.com",
+        "fhir-developer.anthem.com",
+        "public-api.cloverhealth.com",
+        "interoperability.hcsc.com",
+        "interop.bcbsri.com",
+    ):
+        assert DEDICATED_DEV_PORTAL_HOST_RE.search(dedicated), f"Expected dedicated dev portal match for {dedicated}"
+        assert _should_trigger_spa_fallback(f"https://{dedicated}/", 200, b"<html><div id='root'></div></html>", "") is True
+
+    for non_dev in ("www.humana.com", "www.emblemhealth.com", "www.lacare.org"):
+        assert DEDICATED_DEV_PORTAL_HOST_RE.search(non_dev) is None
+
+    # Secondary provider news bulletin matching prior_auth_api + cms_0057 surfaces in review queue even if primary portal has 0 hits
+    synthetic_report = {
+        "generated_at_utc": "2026-12-31T18:00:00Z",
+        "portals": [
+            {
+                "payer_id": "iehp",
+                "display_name": "Inland Empire Health Plan (IEHP)",
+                "developer_portal_url": "https://www.iehp.org/devportal/index.html",
+                "final_url": "https://www.iehp.org/devportal/index.html",
+                "http_status": 200,
+                "epa_signal_detected": False,
+                "matched_categories": [],
+                "snippets": {},
+                "technical_markers": {"matched_markers": [], "fhir_base_urls": [], "named_pa_hubs": []},
+                "secondary_spec_audit": {
+                    "workflows_detected": {},
+                    "evidence": {},
+                    "archived_pages": [
+                        {
+                            "url": "https://www.iehp.org/en/providers/provider-news/2026-12-cms-0057-update",
+                            "final_url": "https://www.iehp.org/en/providers/provider-news/2026-12-cms-0057-update",
+                            "http_status": 200,
+                            "source_kind": "sitemap_discovered",
+                            "sha256": "deadbeef" * 8,
+                            "epa_signal_detected": True,
+                            "matched_categories": ["cms_0057", "prior_auth_api"],
+                            "keyword_snippets": {
+                                "prior_auth_api": ["IEHP will launch a CMS-0057-F Prior Authorization API for providers."]
+                            },
+                            "technical_markers": {"matched_markers": [], "fhir_base_urls": [], "named_pa_hubs": []},
+                            "extracted_urls": [],
+                        }
+                    ],
+                },
+            }
+        ],
+    }
+    out = tmp_path / "synthetic_queue.json"
+    q = build_disclosures_review_queue(report=synthetic_report, output_path=out)
+    assert q["summary"]["needs_review_count"] == 1
+    cand = q["candidates"][0]
+    assert cand["payer_id"] == "iehp"
+    assert cand["coverage_status"] == "uncovered_candidate"
+    assert cand["signal_classification"] == "preview_or_bulletin"
+    assert {"cms_0057", "prior_auth_api"} <= set(cand["matched_markers"])
+
+
+

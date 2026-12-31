@@ -1,0 +1,221 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>open.epic :: Log In</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+	<meta property="og:title" content="Epic - open.epic" />
+	<meta property="og:image" content="https://open.epic.com/Content/images/logo_large.png" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:description" content="" />
+	
+	<link href="/Content/css/bootstrap-5.3.3.css" rel="stylesheet" type="text/css" />
+	<link href="/Content/css/SiteFraming.css?v=Y213442.4" rel="stylesheet" type="text/css" />
+		<link href="/Content/Site.css?v=Y201574" rel="stylesheet" type="text/css" />
+	<script src="/Scripts/jquery-3.6.0.min.js"></script>
+	<script src="/Scripts/bootstrap-5.3.3.min.js"></script>
+	<script src="/Controls/CheckButton.js" type="text/javascript"></script>
+	<script src="/Controls/Popup.js" type="text/javascript"></script>
+	<script src="/Controls/_Shared.js?v=Y213442.4" type="text/javascript"></script>
+	
+	<link href="/Content/css/openid?version=R37736" rel="stylesheet"/>
+
+	
+
+	
+
+		<script>
+			var UserWebUrl = 'https://signin.userweb.com/'
+		</script>
+
+	<script type="text/javascript" src="/Scripts/openid-jquery.js?version=721284"></script>
+	<script type="text/javascript" src="/Scripts/openid-en.js?version=R37736"></script>
+
+
+
+
+	<script type="text/javascript">
+		$(document).ready(function ()
+		{
+			openid.init('openid_identifier');
+		});
+
+	</script>
+
+
+</head>
+<body>
+
+	<div id="NavBarLogos">
+		<ul class="external-logos">
+			<li class="external-logo" title="Visit Epic.com">
+				<a href="https://www.epic.com/" class="oe-nav-link external-sites-epic"></a>
+			</li>
+			<li class="external-logo" title="Visit EpicShare"><a href="https://www.epicshare.org/" class="oe-nav-link external-sites-epicshare oe-nav-link-header-selected"></a></li>
+			<li class="external-logo" title="Visit Epic Research">
+				<a href="https://epicresearch.org/" class="oe-nav-link external-sites-epicresearch"></a>
+			</li>
+			<li class="external-logo" title="Visit Cosmos"><a href="https://cosmos.epic.com/" class="oe-nav-link external-sites-cosmos"></a></li>
+			<li class="external-logo" title="Visit MyChart"><a href="https://mychart.org/" class="oe-nav-link external-sites-mychart"></a></li>
+			<li class="external-logo" title="Visit open.epic"><a href="https://open.epic.com" class="oe-nav-link external-sites-openepic"></a></li>
+			<li class="external-logo" title="Visit UserWeb"><a href="https://userweb.epic.com" class="oe-nav-link external-sites-userweb"></a></li>
+			<li class="external-logo" title="Visit Showroom"><a href="https://vendorservices.epic.com/Showroom" class="oe-nav-link external-sites-showroom"></a></li>
+		</ul>
+	</div>
+
+	<div class="page">
+		<div id="msgBox"><div id="msgTitle"></div><div id="msgBody"></div></div>
+		<a class="homelink" href="/">
+			<img class="openEpicLogo" alt="hanging open sign" src="/Content/Images/logo.png?version=R41429" />
+		</a>
+
+
+
+<nav class="menucontainer" aria-label="Site Menu">
+	<ul class="menu">
+
+
+		<li>
+				<button type="button" class="menu-dropdown-button" aria-expanded="false" aria-controls="GetStartedMenu">
+					Get Started
+					<span class="ui-button-icon-secondary ui-icon ui-icon-triangle-1-s" style="display: inline-flex;" aria-hidden="true"></span>
+				</button>
+				<div id="GetStartedMenu" class="hovermenu">
+					<ul>
+						<li><a href="/DeveloperResources">Step-by-Step Developer Guide</a></li>
+						<li><a href="/Playbooks">Data Sharing Playbooks</a></li>
+						<li><a href="/TechnicalSpecifications">Specifications</a></li>
+						<li><a href=https://open.epic.com/Contact#DataSharingGuidance>Technology Guidance Form</a></li>
+						<li><a href=https://open.epic.com/Contact#ConsultantAccess>Access to Epic Software</a></li>
+						<li><a href=https://open.epic.com/Contact#Other>Looking for Something Else?</a></li>
+					</ul>
+				</div>
+		</li>
+					<li><a href="/Account/LogOn">Log In</a></li>
+	</ul>
+</nav>
+
+<nav class="menucontainer mobile" aria-label="Site Menu">
+		<button type="button" class="menu-button" data-bs-toggle="collapse" data-bs-target="#MobileSiteMenu" aria-controls="MobileSiteMenu" aria-expanded="false" aria-label="Site Menu">
+			<span class="menu-icon" aria-hidden="true"></span>
+		</button>
+	<ul class="menu collapse" id="MobileSiteMenu">
+
+
+		<li>
+				<a class="mobile-collapse-button" role="button" data-bs-toggle="collapse" data-bs-target="#GetStartedMobileMenu" aria-controls="GetStartedMobileMenu" aria-expanded="false" href="#">
+					Get Started
+					<span class="ui-button-icon-secondary ui-icon ui-icon-triangle-1-s" style="display: inline-flex;"></span>
+				</a>
+				<ul id="GetStartedMobileMenu" class="collapse mobile-menu">
+					<li><a href="/DeveloperResources">Step-by-Step Developer Guide</a></li>
+					<li><a href="/Playbooks">Data Sharing Playbooks</a></li>
+					<li><a href="/TechnicalSpecifications">Specifications</a></li>
+					<li><a href=https://open.epic.com/Contact#DataSharingGuidance>Technology Guidance Form</a></li>
+					<li><a href=https://open.epic.com/Contact#ConsultantAccess>Access to Epic Software</a></li>
+					<li><a href=https://open.epic.com/Contact#Other>Looking for Something Else?</a></li>
+				</ul>
+		</li>
+			<li id="NavBarMobile">
+				<a class="mobile-collapse-button" role="button" data-bs-toggle="collapse" data-bs-target="#EpicWebsitesMobileMenu" aria-controls="EpicWebsitesMobileMenu" aria-expanded="false" href="#">
+					Epic Websites
+					<span class="ui-button-icon-secondary ui-icon ui-icon-triangle-1-s" style="display: inline-flex;"></span>
+				</a>
+
+				<ul id="EpicWebsitesMobileMenu" class="collapse mobile-menu">
+					<li><a href="https://www.epic.com/"> Epic</a></li>
+					<li><a href="https://www.epicshare.org/">EpicShare</a></li>
+					<li><a href="https://epicresearch.org/">Epic Research</a></li>
+					<li><a href="https://cosmos.epic.com/">Cosmos</a></li>
+					<li><a href="https://mychart.org/">MyChart</a></li>
+					<li><a href="https://open.epic.com">open.epic</a></li>
+					<li><a href="https://userweb.epic.com">UserWeb</a></li>
+					<li><a href="https://vendorservices.epic.com/Showroom">Showroom</a></li>
+				</ul>
+			</li>
+					<li><a href="/Account/LogOn">Log In</a></li>
+	</ul>
+</nav>
+
+		<div class="content">
+				<div style="background-image: url('../Content/Images/homeInfographic2.png'); z-index:-1; background-repeat:no-repeat; background-position:380px 0px; position:absolute;width:100%;height:500px;"></div>
+
+			<main id="main">
+				
+
+
+
+
+<div style="float:left;width:500px;margin-top:100px;">
+
+	<h1>Log in</h1>
+
+	<div style="margin-top: 40px;" class="big">
+		<p>
+			Sign up or log in to get access to documentation and receive updates. Choose your OpenID account provider from the list below to log in.
+			You'll have the opportunity to update your contact email as you finish the sign-up process.
+				<br />
+				<div></div>
+		</p>
+	</div>
+	<form method="post" id="openid_form" style="margin-top: 20px;">
+		<input type="hidden" name="action" value="verify" />
+		<fieldset>
+			<legend style="margin-bottom: 5px;">Account services:</legend>
+			<div id="openid_choice">
+				<div id="openid_btns"></div>
+			</div>
+			<div id="openid_input_area" class="big">
+				<input id="openid_identifier" name="openid_identifier" type="text" value="http://" />
+				<input id="openid_submit" type="submit" value="Go!" />
+			</div>
+			<noscript>
+				<p>
+					OpenID is a service that lets you log on to many different websites using the same username and password.
+					Find out <a href="http://openid.net/what/" target="_blank">more about OpenID</a> and <a href="http://openid.net/get/" target="_blank">how to get an account</a>.
+				</p>
+			</noscript>
+		</fieldset>
+	</form>
+
+</div>
+<div class="clear"></div>
+<script src="/Scripts/jquery.validate.min.js" type="text/javascript"></script>
+<script src="/Scripts/jquery.validate.unobtrusive.min.js" type="text/javascript"></script>
+
+
+
+
+			</main>
+		</div>
+	</div>
+	<footer id="footer">
+		<div id="epic-logo">
+			<a href="http://www.epic.com">
+				<img src="/Content/images/EpicLogo.svg" alt="Epic logo" />
+			</a>
+		</div>
+		<div id="footer-links">
+			<div class="footer-link">
+				<a href="/Home/Contact">Contact</a>
+			</div>
+			<div class="footer-link">
+				<a href="/Home/TermsOfUse">Terms of Use</a>
+			</div>
+			<div class="footer-link">
+				<a href="/Home/PrivacyPolicy">Privacy Policy</a>
+			</div>
+		</div>
+		<div id="copyright">
+			<text>Copyright © 2026 Epic Systems Corporation. (608) 271-9000</text><br />
+<text>HL7, CDA, CCD, FHIR, and the FHIR [FLAME DESIGN] are the registered trademarks of Health Level Seven International. ONC CERTIFIED HIT® is a registered trademark of HHS.</text>
+		</div>
+	</footer>
+
+	<div id="branchIdentifier" style="word-break:break-word;"></div>
+</body>
+</html>

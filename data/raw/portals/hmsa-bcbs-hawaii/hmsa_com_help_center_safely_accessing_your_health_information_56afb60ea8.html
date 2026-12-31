@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<!--[if lt IE 8]>       <html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>          <html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if IE 9]>          <html class="no-js not-ie8 lt-ie10" lang="en"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html class="no-js" lang="en">
+ <!--<![endif]-->
+<head>
+    <meta charset="utf-8" />
+    <title>Accessing and Sharing Your Health Information</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no">
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/assets/core/icons/apple-touch-icon-57x57.png" />
+<link rel="apple-touch-icon" sizes="60x60" href="/assets/core/icons/apple-touch-icon-60x60.png" />
+<link rel="apple-touch-icon" sizes="72x72" href="/assets/core/icons/apple-touch-icon-72x72.png" />
+<link rel="apple-touch-icon" sizes="76x76" href="/assets/core/icons/apple-touch-icon-76x76.png" />
+<link rel="apple-touch-icon" sizes="114x114" href="/assets/core/icons/apple-touch-icon-114x114.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="/assets/core/icons/apple-touch-icon-120x120.png" />
+<link rel="apple-touch-icon" sizes="144x144" href="/assets/core/icons/apple-touch-icon-144x144.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="/assets/core/icons/apple-touch-icon-152x152.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/core/icons/apple-touch-icon-180x180.png" />
+<link rel="icon" type="image/png" href="/assets/core/icons/favicon-32x32.png" sizes="32x32" />
+<link rel="icon" type="image/png" href="/assets/core/icons/favicon-194x194.png" sizes="194x194" />
+<link rel="icon" type="image/png" href="/assets/core/icons/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/png" href="/assets/core/icons/android-chrome-192x192.png" sizes="192x192" />
+<link rel="icon" type="image/png" href="/assets/core/icons/favicon-16x16.png" sizes="16x16" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="mask-icon" href="/assets/core/icons/safari-pinned-tab.svg" color="#237ac5" />
+<meta name="msapplication-TileColor" content="#da532c" />
+<meta name="msapplication-TileImage" content="/assets/core/icons/mstile-144x144.png" />
+<meta name="theme-color" content="#ffffff" />
+
+    
+        
+        <meta name="description" content="Safely Accessing Your Health Information" />
+    
+    
+
+    <!--[if lt IE 8]>
+        <script>
+            window.location = '/errors/unsupported-browser.html';
+        </script>
+        <noscript>
+            <meta http-equiv="refresh" content="0;url=/errors/unsupported-browser.html" />
+        </noscript>
+    <![endif]-->
+
+    <link rel="stylesheet" href="/assets/v/8f68a61d14/core/css/core.min.css" />
+
+    
+    <link rel="stylesheet" href="/assets/v/fe0958d0e9/hmsa/css/hmsa.min.css" />
+    
+    <link rel="stylesheet" href="/assets/v/4e89d7062a/hmsa/css/wellness.min.css" />
+    <link rel="stylesheet" href="/assets/v/1ce4a5c595/hmsa/css/member-tools.min.css" />
+
+
+
+    <!--[if lt IE 9]>
+
+        <noscript>
+            Javascript is disabled on your browser
+        </noscript>
+    <![endif]-->
+    <!--[if gt IE 8]><!-->
+    <script src="/assets/v/2ff29f649d/core/js/lib/modernizr-custom.js"></script>
+    <noscript>
+        <!-- Javascript is disabled -->
+    </noscript>
+    <!--<![endif]-->
+
+    <script>
+    (function (apiKey) {
+        (function (p, e, n, d, o) {
+            var v, w, x, y, z; o = p[d] = p[d] || {}; o._q = o._q || [];
+            v = ['initialize', 'identify', 'updateOptions', 'pageLoad', 'track']; for (w = 0, x = v.length; w < x; ++w)(function (m) {
+                o[m] = o[m] || function () { o._q[m === v[0] ? 'unshift' : 'push']([m].concat([].slice.call(arguments, 0))); };
+            })(v[w]);
+            y = e.createElement(n); y.async = !0; y.src = 'https://cdn.pendo.io/agent/static/' + apiKey + '/pendo.js';
+            z = e.getElementsByTagName(n)[0]; z.parentNode.insertBefore(y, z);
+        })(window, document, 'script', 'pendo');
+
+        function getUTMParams() {
+
+            var urlParams = new URLSearchParams(window.location.search);
+
+            return {
+                utm_source: urlParams.get('utm_source'),
+                utm_medium: urlParams.get('utm_medium'),
+                utm_campaign: urlParams.get('utm_campaign'),
+                utm_content: urlParams.get('utm_content'),
+                utm_term: urlParams.get('utm_term'),
+                utm_ad: urlParams.get('utm_ad'),
+                utm_network: urlParams.get('utm_network'),
+            };
+
+        }
+
+        var utmParams = getUTMParams();
+        var referrer = document.referrer;
+
+        pendo.initialize({
+            visitor: {
+                utm_source: utmParams.utm_source,
+                utm_medium: utmParams.utm_medium,
+                utm_campaign: utmParams.utm_campaign,
+                utm_content: utmParams.utm_content,
+                utm_term: utmParams.utm_term,
+                utm_ad: utmParams.utm_ad,
+                utm_network: utmParams.utm_network,
+                referrer: referrer
+            }
+        });
+    })('18ea3971-5106-442e-50c6-1699ce50e64f');
+</script>
+
+
+    
+    <script type="text/javascript">
+        !function () { "use strict"; var o = window.jstag || (window.jstag = {}), r = []; function n(e) { o[e] = function () { for (var n = arguments.length, t = new Array(n), i = 0; i < n; i++)t[i] = arguments[i]; r.push([e, t]) } } n("send"), n("mock"), n("identify"), n("pageView"), n("unblock"), n("getid"), n("setid"), n("loadEntity"), n("getEntity"), n("on"), n("once"), n("call"), o.loadScript = function (n, t, i) { var e = document.createElement("script"); e.async = !0, e.src = n, e.onload = t, e.onerror = i; var o = document.getElementsByTagName("script")[0], r = o && o.parentNode || document.head || document.body, c = o || r.lastChild; return null != c ? r.insertBefore(e, c) : r.appendChild(e), this }, o.init = function n(t) { return this.config = t, this.loadScript(t.src, function () { if (o.init === n) throw new Error("Load error!"); o.init(o.config), function () { for (var n = 0; n < r.length; n++) { var t = r[n][0], i = r[n][1]; o[t].apply(o, i) } r = void 0 }() }), this } }();
+        // Define config and initialize Lytics tracking tag.
+        // - The setup below will disable the automatic sending of Page Analysis Information (to prevent duplicative sends, as this same information will be included in the jstag.pageView() call below, by default)
+        jstag.init({
+            src: 'https://c.lytics.io/api/tag/c49bf1f630befc0b9833eb40fd7356fd/latest.min.js'
+        });
+
+        // You may need to send a page view, depending on your use-case
+        jstag.pageView();
+    </script>
+
+</head>
+<body>
+
+    
+
+<script src="/assets/v/5b63fee7f5/core/js/lib/jquery-3.7.1.min.js"></script>
+
+
+
+
+<div class="loader-blur hide formsloader-blur"></div>
+
+<div class="loader hide formsloader">
+    <span class="loader-side loader-left">
+        <span class="loader-fill"></span>
+    </span>
+
+    <span class="loader-side loader-right">
+        <span class="loader-fill"></span>
+    </span>
+</div>
+
+
+
+
+<div class="bar"></div>
+
+
+
+            <header class="stage" id="header">
+                <div id="main"> <a href="#main" aria-label="skip-content" class="nav-skip visually-hidden">Skip to Content</a></div>
+
+                <a href="/" class="logo">
+                    <p><span class="visually-hidden">Hawaii Medical Service Association (HMSA) - Blue Cross Blue Shield of Hawaii</span></p>
+                </a>
+                <ul class="nav-util">
+<li class="mobile-show"><a href="/search/providers/"><span class="icon-aid"></span><span class="tablet-hide">Find a Doctor</span></a></li><li class="tablet-show"><a href="#search" data-toggle="tablet-hide" data-target=".site-search"><span class="icon-search"></span><span class="visually-hidden">Search</span></a></li><li class="mobile-show"><a href="#menu" data-toggle="mobile-hide" data-target=".mobile-menu"><span class="icon-menu"></span><span class="visually-hidden">Menu</span></a></li>                </ul>
+<div class="nav-global-top"><a href="/employers/" class="mobile-hide">Employers</a><span class="mobile-hide">|</span><a href="/prc/" class="mobile-hide">Providers</a> <a href="/search/providers/" class="nav-find-a-doc mobile-hide"><span class="icon-aid"></span>Find a Doctor</a> <a href="https://members.hmsa.com/" class="nav-login-tab button button-primary"><span class="icon-lock"></span><span class="mobile-hide">My Account</span> Login</a></div>
+                <nav class="mobile-hide">
+<ul class="main-nav" id="main_menu"><li aria-haspopup="true" aria-owns="doormat-health-plans" class="doormat--selected"><a href="/health-plans/">Health Plans<span class="visually-hidden"></span></a></li><li aria-haspopup="true" aria-owns="doormat-well-being"><a href="/well-being/">Well-being<span class="visually-hidden"></span></a></li><li aria-haspopup="true" aria-owns="doormat-help-center"><a href="/help-center/">Help Center<span class="visually-hidden"></span></a></li><li aria-haspopup="true" aria-owns="doormat-contact"><a href="/contact/">Contact<span class="visually-hidden"></span></a></li></ul>                </nav>
+
+                <div class="text-size">
+                    <ul style="list-style-type:none">
+                        <li style="cursor:pointer">
+                            Text Size:
+                            <a onclick="addClass('normal','larger','largest')" class="ml-1" title="normal text" style="text-decoration:underline; font-size:1.0em;" tabindex="0">A</a>
+                            <a onclick="addClass('larger','largest')" title="larger text" style="text-decoration:underline; font-size:1.2em" tabindex="0">A</a>
+                            <a onclick="addClass('largest', 'larger')" title="largest text" style="text-decoration:underline; font-size:1.4em" tabindex="0">A</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <form method="get" action="/search/index/" class="site-search inline-search inline-search-fluid tablet-hide">
+                    <div class="input-fluid">
+                        <label for="SearchSite" class="visually-hidden">Search Site</label>
+                        <input id="SearchSite" name="q" type="search" placeholder="Search..." />
+                    </div>
+                    <div>
+                        <button class="searchbutton button button-primary" type="submit">
+                            <span class="icon-search"></span><span class="visually-hidden">Search</span>
+                        </button>
+                    </div>
+                </form>
+            </header>
+            <div class="doormat__wrapper">
+<div aria-hidden="true" data-doormat-height="0" class="doormat stage mobile-hide row" id="doormat-health-plans">
+  <div class="doormat__col ">
+    <p class="collapse-bottom"><a href="/health-plans/individuals-families/" class="doormat__col-header">Individuals &amp; Families</a></p>
+    <ul class="unstyled-list doormat__list" id="sub_menu">
+      <li class="doormat__list--item"><a href="/health-plans/individuals-families/metallic-plans/">Compare Plans</a></li>
+      <li class="doormat__list--item"><a href="/health-plans/individuals-families/dental-plans/">Dental Plans</a></li>
+      <li class="doormat__list--item"><a href="/health-plans/individuals-families/archived-plans/">Archived Plans</a></li>
+    </ul>
+  </div>
+  <div class="doormat__col ">
+    <p class="collapse-bottom"><a href="/health-plans/medicare/" class="doormat__col-header">HMSA Medicare Advantage</a></p>
+    <ul class="unstyled-list doormat__list">
+      <li class="doormat__list--item"><a href="/health-plans/medicare/2027/oahu-plans/">2027 Oahu Plans</a></li>
+      <li class="doormat__list--item"><a href="/health-plans/medicare/2027/neighbor-island-plans/">2027 Neighbor Island Plans</a></li>
+      <li class="doormat__list--item"><a href="/health-plans/medicare/2027/dual-care/">2027 Dual Care Plan</a></li>
+      <li class="doormat__list--item"><a href="/health-plans/medicare/2026/oahu-plans/">2026 Oahu Plans</a></li>
+      <li class="doormat__list--item"><a href="/health-plans/medicare/2026/neighbor-island-plans/">2026 Neighbor Island Plans</a></li>
+      <li class="doormat__list--item"><a href="/health-plans/medicare/2026/dual-care/">2026 Dual Care Plan</a></li>
+      <li class="doormat__list--item"><a href="/health-plans/medicare/resources/">Member Resources</a></li>
+      <li class="doormat__list--item"><a href="/health-plans/medicare/workshops/">Medicare Workshops</a></li>
+      <li class="doormat__list--item"><a href="/help-center/planning-for-medicare">Planning for Medicare</a></li>
+      
+      <li class="doormat__list--item"><a href="/health-plans/medicare/travel-program/">Travel Program</a></li>
+    </ul>
+  </div>
+  <div class="doormat__col ">
+    <ul class="unstyled-list doormat__list">
+      <li class="doormat__list--item"><a href="/health-plans/through-an-employer/" class="doormat__col-header doormat--fake-header">Through an Employer</a></li>
+      <li class="doormat__list--item"><a href="/health-plans/quest/" class="doormat__col-header doormat--isolate">QUEST (Medicaid)</a></li>
+    </ul>
+  </div>
+  <div class="doormat__feature tablet-hide doormat__feature--healthplans doormat__feature--no-pad">
+    <h1 class="visually-hidden">Health Plans</h1><img src="/Media/Default/images/doormat-pre-retirement.jpg" alt="Ready to retire?" class="doormat__feature--image-wide" />
+    <div class="doormat__feature--content">
+      <h2 class="h4"><a href="/help-center/planning-for-medicare/">Planning for Medicare</a></h2>
+      <p>Start planning for your health care now.</p>
+    </div>
+  </div>
+</div>
+<div aria-hidden="true" data-doormat-height="0" class="doormat stage mobile-hide row" id="doormat-well-being">
+  <div class="doormat__col "><span class="doormat__col-header">Lifestyle Resources</span>
+    <ul class="unstyled-list doormat__list">
+      <li class="doormat__list--item"><a href="/well-being/member-discounts/">Member Discounts</a></li>
+      <li class="doormat__list--item"><a href="/well-being/member-discounts/active-and-fit/">Active&amp;Fit® Program</a></li>
+      <li class="doormat__list--item"><a href="/well-being/member-discounts/hmsa365/">HMSA365 Discounts</a></li>
+    </ul>
+  </div>
+  <div class="doormat__col "><span class="doormat__col-header">Health Resources</span>
+    <ul class="unstyled-list doormat__list">
+      <li class="doormat__list--item"><a href="/well-being/online-care/">HMSA’s Online Care</a></li>
+      <li class="doormat__list--item"><a href="/well-being/maternal-health/">Maternal Health</a></li>
+      <li class="doormat__list--item"><a href="/well-being/stop-smoking/">Quitting Tobacco &amp; Cravings</a></li>
+      <li class="doormat__list--item"><a href="/well-being/telehealth/">Telehealth</a></li>
+    </ul>
+  </div>
+  <div class="doormat__col "><span class="doormat__col-header">Medical Resources</span>
+    <ul class="unstyled-list doormat__list expand-bottom">
+      <li class="doormat__list--item"><a href="/well-being/health-well-being-support/">Health Condition Support and Resources</a></li>
+    </ul><span class="doormat__col-header">Preventive Care</span>
+    <ul class="unstyled-list doormat__list">
+      <li class="doormat__list--item"><a href="/well-being/diabetes-prevention/">HMSA Diabetes Prevention Program</a></li>
+      <li class="doormat__list--item"><a href="/well-being/workshops/">Health Education Workshops</a></li>
+      <li class="doormat__list--item"><a href="/well-being/mental-health-resources/">Mental Health</a></li>
+    </ul>
+  </div>
+  <div class="doormat__col "><span class="doormat__col-header">Health and Well-being Support</span>
+    <ul class="unstyled-list doormat__list">
+      <li class="doormat__list--item"><a href="/well-being/advanced-care/">Advanced Care Program</a></li>
+      <li class="doormat__list--item"><a href="/well-being/ed-care-pathways-program/">ED Care Pathways Program</a></li>
+      <li class="doormat__list--item"><a href="/well-being/gender-identity-services/">Gender Identity Services</a></li>
+      <li class="doormat__list--item"><a href="/well-being/healthy-living/">Healthy Living</a></li>
+      <li class="doormat__list--item"><a href="/well-being/high-risk-pregnancy/">High-Risk Pregnancy Program</a></li>
+      <li class="doormat__list--item"><a href="/well-being/transitions-of-care/">Transitions of Care Program</a></li>
+    </ul>
+  </div>
+</div>
+<div aria-hidden="true" data-doormat-height="0" class="doormat stage mobile-hide row" id="doormat-help-center">
+  <div class="doormat__col "><span class="doormat__col-header">Resources</span>
+    <ul class="unstyled-list doormat__list">
+      <li class="doormat__list--item"><a href="/help-center/search/?tags=covid19">Coronavirus/COVID-19</a></li>
+      <li class="doormat__list--item"><a href="/help-center/member-resources/">Member Resources</a></li>
+      <li class="doormat__list--item"><a href="/help-center/aca-plan-resources/">ACA Plan Resources</a></li>
+      <li class="doormat__list--item"><a href="/help-center/health-care-plain-and-simple">Health Care: Plain &amp; Simple</a></li>
+      <li class="doormat__list--item"><a href="/help-center/member-handbook/?">Member Handbook</a></li>
+      <li class="doormat__list--item"><a href="/help-center/fraud/">Fraud and Abuse</a></li>
+      <li class="doormat__list--item"><a href="/help-center/fraud/fraud-abuse-form/">Fraud and Abuse Form</a></li>
+      <li class="doormat__list--item"><a href="/help-center/glossary/">Glossary</a></li>
+      <li class="doormat__list--item"><a href="/help-center/appeals-grievances/">Appeals &amp; Grievances</a></li>
+    </ul>
+  </div>
+  <div class="doormat__col "><span class="doormat__col-header">Tools</span>
+    <ul class="unstyled-list doormat__list">
+      <li class="doormat__list--item"><a href="/help-center/fsa-calculator/">FSA calculator</a></li>
+      <li class="doormat__list--item"><a href="/help-center/rtm/">RTM Denial Code Lookup</a></li>
+    </ul>
+  </div>
+  <div class="doormat__col ">
+    <p class="collapse-bottom"><a href="/help-center/need-a-form/" class="doormat__col-header">Forms</a></p>
+    <ul class="unstyled-list doormat__list">
+      <li class="doormat__list--item"><a href="/help-center/need-a-form/#planenrollment">Plan enrollment</a></li>
+      <li class="doormat__list--item"><a href="/help-center/need-a-form/#manageplan">Manage plan</a></li>
+      <li class="doormat__list--item"><a href="/help-center/need-a-form/#claims">Claims</a></li>
+      <li class="doormat__list--item"><a href="/help-center/need-a-form/#appeals">Appeals</a></li>
+    </ul>
+  </div>
+  <div style="height: 268px;" class="doormat__feature tablet-hide doormat__feature--helpcenter doormat__feature--no-pad">
+    <h1 class="visually-hidden">Help Center</h1><img src="https://images.contentstack.io/v3/assets/blt0806fe74ab541751/blt5d7d95c03454a822/671f0c9d5fe9d4912d60c0db/doormat-my-account.jpg" alt="Ready to retire?" class="doormat__feature--image-wide" />
+    <div class="doormat__feature--content">
+      <h2 style="margin-top: 10px;" class="h4 collapse-bottom"><a href="/my-account/">HMSA’s My Account</a></h2>
+      <p>Manage your plan online with HMSA’s My Account. My Account gives you convenient access to your health plan information.</p>
+    </div>
+  </div>
+</div>
+<div aria-hidden="true" data-doormat-height="0" class="doormat stage mobile-hide row " id="doormat-contact">
+  <div class="doormat__col ">
+    <p class="collapse-bottom"><a href="/contact/#" class="doormat__col-header" id="doormat-link-contact-heading">Contact Us</a></p>
+    <ul class="unstyled-list doormat__list">
+      <li class="doormat__list--item"><a href="/contact#phone" id="doormat-link-contact-byphone">By Phone</a></li>
+      <li class="doormat__list--item"><a href="/contact#person" id="doormat-link-contact-inperson">In Person</a></li>
+      <li class="doormat__list--item"><a href="/contact#social-media" id="doormat-link-contact-bysocial">Online</a></li>
+    </ul>
+  </div>
+  <div class="doormat__feature doormat__feature--contact doormat__feature--2x doormat__feature--contact span6 style= ">
+    <h1 class="visually-hidden">Contact Us</h1><img src="/Media/default/images/doormat-contact.jpg" alt="Contact HMSA" class="doormat__feature--image-tall" />
+    <div class="tablet-hide doormat__feature--content-right">
+      <h2 class="h4 collapse-bottom expand-top">HMSA Neighborhood Centers</h2>
+      <p class="expand-bottom-less">Take control of your health care by getting answers to your questions from someone who knows. Our representatives can help you learn about your bill, make payments, check on a claim, explore well-being resources, or start a new plan.</p>
+      <p><a href="/contact/#person" class="button button-primary" id="doormat-ad-contact-visit-a-center">Visit a Center</a></p>
+    </div>
+  </div>
+</div><ul class="mobile-menu mobile-hide mobile-show">
+  <li data-section="health-plans" class="menu-mobile-item "><a href="/health-plans/">Health Plans</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+    <ul>
+      <li data-section="individuals-&-families" class="menu-mobile-item  "><a href="/health-plans/individuals-families/">Individuals &amp; Families</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+        <ul>
+          <li data-section="compare-plans" class="menu-mobile-item  "><a href="/health-plans/individuals-families/metallic-plans/">Compare Plans</a></li>
+          <li data-section="dental-plans" class="menu-mobile-item  "><a href="/health-plans/individuals-families/dental-plans/">Dental Plans</a></li>
+          <li data-section="archived-plans" class="menu-mobile-item  "><a href="/health-plans/individuals-families/archived-plans/">Archived Plans</a></li>
+        </ul>
+      </li>
+      <li data-section="hmsa-medicare-advantage" class="menu-mobile-item  "><a href="/health-plans/medicare/">HMSA Medicare Advantage</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+        <ul>
+          <li data-section="2026-oahu-plans" class="menu-mobile-item  "><a href="/health-plans/medicare/2027/oahu-plans/">2027 Oahu Plans</a></li>
+          <li data-section="2026-neighbor-island-plans" class="menu-mobile-item  "><a href="/health-plans/medicare/2027/neighbor-island-plans/">2027 Neighbor Island Plans</a></li>
+          <li data-section="2026-dual-care-plan" class="menu-mobile-item  "><a href="/health-plans/medicare/2027/dual-care/">2027 Dual Care Plan</a></li>
+          <li data-section="2026-oahu-plans" class="menu-mobile-item  "><a href="/health-plans/medicare/2026/oahu-plans/">2026 Oahu Plans</a></li>
+          <li data-section="2026-neighbor-island-plans" class="menu-mobile-item  "><a href="/health-plans/medicare/2026/neighbor-island-plans/">2026 Neighbor Island Plans</a></li>
+          <li data-section="2026-dual-care-plan" class="menu-mobile-item  "><a href="/health-plans/medicare/2026/dual-care/">2026 Dual Care Plan</a></li>
+          <li data-section="member-resources" class="menu-mobile-item  "><a href="/health-plans/medicare/resources/">Member Resources</a></li>
+          <li data-section="medicare-workshops" class="menu-mobile-item  "><a href="/health-plans/medicare/workshops/">Medicare Workshops</a></li>
+          <li data-section="planning-for-medicare" class="menu-mobile-item  "><a href="/help-center/planning-for-medicare">Planning for Medicare</a></li>
+       
+          <li data-section="travel-program" class="menu-mobile-item  "><a href="/health-plans/medicare/travel-program/">Travel Program</a></li>
+        </ul>
+      </li>
+      <li data-section="through-an-employer" class="menu-mobile-item  "><a href="/health-plans/through-an-employer/">Through an Employer</a></li>
+      <li data-section="quest-integration" class="menu-mobile-item  "><a href="/health-plans/quest/">QUEST (Medicaid)</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+        <ul>
+          <li data-section="need-help?" class="menu-mobile-item  "><a href="/health-plans/quest/need-help/">Need help?</a></li>
+          <li data-section="non-discrimination-notice" class="menu-mobile-item  "><a href="/health-plans/quest/non-discrimination-notice/">Non-Discrimination Notice</a></li>
+        </ul>
+      </li>
+      <li data-section="employers" class="menu-mobile-item  "><a href="/employers/?">Employers</a></li>
+    </ul>
+  </li>
+  <li data-section="well-being" class="menu-mobile-item  "><a href="/well-being/">Well-being</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+    <ul>
+      <li data-section="member-discounts" class="menu-mobile-item  "><a href="/well-being/member-discounts/">Member Discounts</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+        <ul>
+          <li data-section="active&fit®-program" class="menu-mobile-item  "><a href="/well-being/active-and-fit/">Active&amp;Fit® Program</a></li>
+          <li data-section="hmsa365-discounts" class="menu-mobile-item  "><a href="/well-being/hmsa365/">HMSA365 Discounts</a></li>
+        </ul>
+      </li>
+      <li data-section="hmsa's-online-care" class="menu-mobile-item  "><a href="/well-being/online-care/">HMSA’s Online Care</a></li>
+      <li data-section="maternal-health" class="menu-mobile-item  "><a href="/well-being/maternal-health/">Maternal Health</a></li>
+      <li data-section="quitting-tobacco-&-cravings" class="menu-mobile-item  "><a href="/well-being/stop-smoking/">Quitting Tobacco &amp; Cravings</a></li>
+      <li data-section="telehealth" class="menu-mobile-item  "><a href="/well-being/telehealth/">Telehealth</a></li>
+      <li data-section="health-and-well-being-support" class="menu-mobile-item  "><a href="/well-being/health-well-being-support/">Health Condition Support and Resources</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+        <ul>
+          <li data-section="copd" class="menu-mobile-item  "><a href="/well-being/health-well-being-support/copd/">COPD</a></li>
+          <li data-section="cad" class="menu-mobile-item  "><a href="/well-being/health-well-being-support/cad/">CAD</a></li>
+          <li data-section="ckd" class="menu-mobile-item  "><a href="/well-being/health-well-being-support/ckd/">CKD</a></li>
+          <li data-section="chf" class="menu-mobile-item  "><a href="/well-being/health-well-being-support/chf/">CHF</a></li>
+          <li data-section="asthma" class="menu-mobile-item  "><a href="/well-being/health-well-being-support/asthma/">Asthma</a></li>
+          <li data-section="diabetes" class="menu-mobile-item  "><a href="/well-being/health-well-being-support/diabetes/">Diabetes</a></li>
+          <li data-section="hypertension" class="menu-mobile-item  "><a href="/well-being/health-well-being-support/hypertension/">Hypertension</a></li>
+        </ul>
+      </li>
+      <li data-section="hmsa-diabetes-prevention-program" class="menu-mobile-item  "><a href="/well-being/diabetes-prevention/">HMSA Diabetes Prevention Program</a></li>
+      <li data-section="health-education-workshops" class="menu-mobile-item  "><a href="/well-being/workshops/">Health Education Workshops</a></li>
+      <li data-section="mental-health" class="menu-mobile-item  "><a href="/well-being/mental-health-resources/">Mental Health</a></li>
+      <li data-section="advanced-care" class="menu-mobile-item  "><a href="/well-being/advanced-care/">Advanced Care Program</a></li>
+      <li data-section="ed-care-pathways-program" class="menu-mobile-item  "><a href="/well-being/ed-care-pathways-program/">ED Care Pathways Program</a></li>
+      <li data-section="gender-identity-services" class="menu-mobile-item  "><a href="/well-being/gender-identity-services/">Gender Identity Services</a></li>
+      <li data-section="healthy-living" class="menu-mobile-item  "><a href="/well-being/healthy-living/">Healthy Living</a></li>
+      <li data-section="high-risk-pregnancy" class="menu-mobile-item  "><a href="/well-being/high-risk-pregnancy/">High-Risk Pregnancy Program</a></li>
+      <li data-section="transitions-of-care" class="menu-mobile-item  "><a href="/well-being/transitions-of-care/">Transitions of Care Program</a></li>
+    </ul>
+  </li>
+  <li data-section="help-center" class="menu-mobile-item  "><a href="/help-center/">Help Center</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+    <ul>
+      <li data-section="coronavirus/covid-19" class="menu-mobile-item  "><a href="/help-center/search/?tags=covid19">Coronavirus/COVID-19</a></li>
+      <li data-section="member-resources" class="menu-mobile-item  "><a href="/help-center/member-resources/">Member Resources</a></li>
+      <li data-section="aca-plan-resources" class="menu-mobile-item  "><a href="/help-center/aca-plan-resources/">ACA Plan Resources</a></li>
+      <li data-section="health-care:-plain-&-simple" class="menu-mobile-item  "><a href="/help-center/health-care-plain-and-simple">Health Care: Plain &amp; Simple</a></li>
+      <li data-section="member-handbook" class="menu-mobile-item  "><a href="/help-center/member-handbook/?">Member Handbook</a></li>
+      <li data-section="fraud-and-abuse" class="menu-mobile-item  "><a href="/help-center/fraud/">Fraud and Abuse</a></li>
+      <li data-section="fraud-and-abuse-form" class="menu-mobile-item  "><a href="/help-center/fraud/fraud-abuse-form/">Fraud and Abuse Form</a></li>
+      <li data-section="glossary" class="menu-mobile-item  "><a href="/help-center/glossary/">Glossary</a></li>
+      <li data-section="appeals-&-grievances" class="menu-mobile-item  "><a href="/help-center/appeals-grievances/">Appeals &amp; Grievances</a></li>
+      <li data-section="fsa-calculator" class="menu-mobile-item  "><a href="/help-center/fsa-calculator/">FSA calculator</a></li>
+      <li data-section="rtm-denial-code-lookup" class="menu-mobile-item  "><a href="/help-center/rtm/">RTM Denial Code Lookup</a></li>
+      <li data-section="forms" class="menu-mobile-item  "><a href="/help-center/need-a-form/">Forms</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+        <ul>
+          <li data-section="plan-enrollment" class="menu-mobile-item  "><a href="/help-center/need-a-form/?category=Plan enrollment">Plan enrollment</a></li>
+          <li data-section="manage-plan" class="menu-mobile-item  "><a href="/help-center/need-a-form/?category=Manage plan">Manage plan</a></li>
+          <li data-section="claims" class="menu-mobile-item  "><a href="/help-center/need-a-form/?category=Claims">Claims</a></li>
+          <li data-section="appeals" class="menu-mobile-item  "><a href="/help-center/need-a-form/?category=Appeals">Appeals</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li data-section="contact" class="menu-mobile-item  "><a href="/contact/">Contact</a></li>
+  <li data-section="employers" class="menu-mobile-item  "><a href="/employers/#">Employers</a></li>
+  <li data-section="providers" class="menu-mobile-item  "><a href="/prc/">Providers</a></li>
+  <li data-section="about" class="menu-mobile-item  "><a href="/about/">About</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+    <ul>
+      <li data-section="history" class="menu-mobile-item  "><a href="/about/history/">History</a></li>
+      <li data-section="financial-information" class="menu-mobile-item  "><a href="/about/financial-information/">Financial Information</a></li>
+      <li data-section="in-our-community" class="menu-mobile-item  "><a href="/about/in-our-community/">In Our Community</a></li>
+      <li data-section="quality" class="menu-mobile-item  "><a href="/about/quality/">Quality</a></li>
+      <li data-section="why-they-chose-hmsa" class="menu-mobile-item  "><a href="/about/why-they-chose-hmsa/">My HMSA Story</a></li>
+    </ul>
+  </li>
+  <li data-section="careers" class="menu-mobile-item  "><a href="/careers/">Careers</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+    <ul>
+      <li data-section="employee-benefits" class="menu-mobile-item  "><a href="/careers/benefits/">Employee Benefits</a></li>
+      <li data-section="departments" class="menu-mobile-item  "><a href="/careers/departments/">Departments</a></li>
+      <li data-section="find-a-job" class="menu-mobile-item  "><a href="https://recruiting.adp.com/srccar/public/RTI.home?c=2165301&d=External">Find a Job</a></li>
+    </ul>
+  </li>
+  <li data-section="media-center" class="menu-mobile-item  "><a href="/media-center/">Media Center</a></li>
+  <li data-section="awards-and-scholarships" class="menu-mobile-item  "><a href="/awards-and-scholarships/">Awards and Scholarships</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+    <ul>
+      <li data-section="hmsa-kaimana-awards-&-scholarships-program" class="menu-mobile-item  "><a href="/awards-and-scholarships/hmsa-kaimana-awards-and-scholarship-program/">HMSA Kaimana Awards &amp; Scholarships Program</a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a> <a href="#" class="more"><span class="icon-plus"></span><span class="hide-text">More</span></a>
+        <ul>
+          <li data-section="kaimana-award-recipients" class="menu-mobile-item  "><a href="/awards-and-scholarships/hmsa-kaimana-awards-and-scholarship-program/kaimana-award-recipients/">Kaimana Award Recipients</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li data-section="sitemap" class="menu-mobile-item  "><a href="/about/sitemap">Sitemap</a></li>
+</ul>            </div>
+    <div class="pattern-main">
+        <main id="main" class="main stage">
+            
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script type="text/javascript">
+        $(document).ready(function () {
+            if ($("#articletag").val() != "tags") {
+                $("#aside").css("display", "none");
+            }
+
+            var x = new Date();
+            var url = 'https://hmsa-cost-transparency-west2.s3.us-west-2.amazonaws.com/';
+            var getYear = x.getFullYear();
+            var getMonth = (x.getMonth()+1) < 10 ? "0" + (x.getMonth()+1) : (x.getMonth()+1);
+            var fullyear =  getYear + '-' + getMonth + '-';
+            var MRFUrl = url + fullyear + '01_hmsa_index.json';
+            $("#MRFLink").append('<a href="' + MRFUrl + '">' + MRFUrl + '</a>');
+            if (getMonth < 7 && getYear == 2022)
+            {
+                $("#MRFLink").remove();
+            }
+        });
+</script>
+
+
+    <div class="breadcrumb">
+        <a href="/">Home</a>
+        /
+        <a href="/help-center/">Help Center</a>
+        /
+        <span>Accessing and Sharing Your Health Information</span>
+
+        <div class="pull-right print-share">
+            <a href="javascript:window.print()" class="mobile-hide">
+                <span class="icon-print"></span> Print
+            </a>
+
+            <span class="anchor no-visited expand-left-less" tabindex="0" data-widget="tooltip" data-template-class="tooltip-share" data-tooltip-content="<a href='https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Fhmsa.com%2Fhelp-center%2Fhow-to-get-health-insurance%2F'><span class='icon-facebook'></span></a><a href='http://twitter.com/home?status=How%20to%20get%20health%20insurance%20http%3A%2F%2Fhmsa.com%2Fhelp-center%2Fhow-to-get-health-insurance%2F'><span class='icon-twitter'></span></a>">
+                <span class="icon-share"></span> Share
+            </span>
+        </div>
+    </div>
+    <h1 class="collapse-bottom">Accessing and Sharing Your Health Information</h1>
+        <div class="row">
+            <article class="span9 tablet-span12">
+<p>Federal and state requirements are making it easier for you to securely access and share your health information. This is called interoperability, which allows doctors, health plans, and other health care organizations to share information.</p><h2>Your health information. Your choices.</h2><p>At HMSA, we want to make it easier for you to access your health information, share it with those who help care for you, and make informed decisions about your health.</p><p>Sharing your health information can help your doctors better understand your health needs, make it easier to manage your care, and help you when you change health plans.</p><p>You have choices about how your health information is shared. We’re here to help you understand those choices and protect your privacy.</p><p>Beginning Jan. 1, 2027, additional ways to share your health information will be available to members of eligible health plans.</p><h2>Ways to access and share your health information</h2><p>There are three ways you can access or share your health information electronically:</p><ul><li><strong>Access your own health information:</strong> View your health information using an app you choose.</li><li><strong>Share information with your health care providers:</strong> Help your doctors and other health care providers better understand your health history.</li><li><strong>Share information between health plans:</strong> Help your health information follow you when you change health plans or have more than one health plan.</li></ul><p>Each option has different privacy choices. You can decide which options are right for you.</p><h2>Accessing your own health information</h2><p>You can use a health app of your choice on your smartphone, tablet, or other supported device to securely view health information that HMSA has about you. This may include information about your doctor visits, medical claims, medications, and other health care services.</p><p>Having this information at your fingertips can help you better understand your health care, keep track of the services you've received, and make informed decisions about your health. You choose which app to use and whether to allow it to access your information.</p><h3>Frequently Asked Questions: Accessing your own health information</h3><div class="toggle"><h3 data-toggle="hide" class="toggle-header">How can this help me?</h3><div class="toggle-body hide"><p class="expand-top-less">Having your health information available in one place may help you:</p><ul><li>Keep track of your health history.</li><li>Prepare for doctor appointments.</li><li>Review your past medical visits and services.</li><li>Better understand your health care expenses.</li><li>Manage your health and ongoing medical conditions.</li><li>Share information with a trusted caregiver or family member, if you choose.</li></ul></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">What health information can I access?</h3><div class="toggle-body hide"><p class="expand-top-less">Depending on the information HMSA has about you, you may be able to access:</p><ul><li>Health history dating back to Jan. 1, 2016.</li><li>Medical claims, which are records of health care services billed to HMSA.</li><li>Information about your doctor visits and hospital stays.</li><li>Medical conditions and diagnoses.</li><li>Medications, allergies, and laboratory results, when available.</li><li>Information about care management and coordination services.</li><li>Information about certain requests for approval of medical services, known as prior authorizations.</li><li>Information about certain health care costs.</li></ul><p>HMSA may not have all the information in your doctor’s medical records.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">Who receives my information?</h3><div class="toggle-body hide"><p class="expand-top-less">Your information is sent to the app you choose and authorize. These apps are offered by companies outside of HMSA.</p><p>Before giving an app permission to access your information, review its privacy policy so you understand how your information may be used or shared.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">How do I give permission to share my information with an app?</h3><div class="toggle-body hide"><ol class="expand-top-less"><li>Choose an app that can connect to HMSA.</li><li>Follow the app’s instructions to connect to your HMSA account.</li><li>Review the information the app is requesting.</li><li>Give permission if you are comfortable sharing your information.</li></ol><p class="expand-top-less">HMSA shares information only with apps that have registered with HMSA and that you have authorized.</p><p>You do not have to use an app to receive health care or maintain your HMSA coverage.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">When I use a third-party app to access my health information, does the Health Insurance Portability and Accountability Act of 1996 (HIPAA) protect me?</h3><div class="toggle-body hide"><p class="expand-top-less">Third-party apps aren’t subject to HIPAA, a federal law that mandates national standards to protect the privacy and security of protected health information. Instead, it has its own privacy policy about how they will use, share, and possibly sell your information. Learn more at <a href="/privacy/hipaa-compliance">hmsa.com/privacy/hipaa-compliance</a>.</p><p>The Federal Trade Commission Act protects against deceptive acts such as going against its own privacy policy. A third-party app that violates the terms of its privacy notice is subject to the Federal Trade Commission (FTC). Learn more about the FTC at <a href="http://www.consumer.ftc.gov/articles/0018-understanding-mobile-apps" rel="external" target="_blank">consumer.ftc.gov/articles/0018-understanding-mobile-apps</a>.</p><p>If you think that a third-party app inappropriately used, shared, or sold your information, file a complaint at <a href="http://www.reportfraud.ftc.gov" rel="external" target="_blank">reportfraud.ftc.gov</a>.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">Does HIPAA still cover my health information?</h3><div class="toggle-body hide"><p class="expand-top-less">Yes. The U.S. Department of Health and Human Services’ Office for Civil Rights (OCR) enforces the HIPAA Privacy, Security, and Breach Notification Rules. HMSA complies with HIPAA. For more information about your rights under HIPAA and who must comply with HIPAA, visit <a href="https://www.hhs.gov/hipaa/for-individuals/index.html" rel="external" target="_blank">hhs.gov/hipaa/for-individuals/index.html.</a></p><p>Learn more about filing a complaint with OCR about HIPAA requirements at <a href="https://www.hhs.gov/hipaa/filing-a-complaint/index.html" rel="external" target="_blank">hhs.gov/hipaa/filing-a-complaint/index.html.</a></p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">How do I choose a third-party app?</h3><div class="toggle-body hide"><p class="expand-top-less">Ask yourself the following questions:</p><strong>Sharing information</strong><ul><li>Will the third-party app sell my data?</li><li>Will the third-party app share my data with anyone?</li><li>How will the third-party app use my data and why?</li><li>Will the third-party app let me control how it sells, shares, or uses my data?</li></ul><strong>Communication</strong><ul><li>How will the third-party app let me know if there are changes in its privacy practices?</li><li>How will the third-party app respond to user complaints?</li></ul><strong>Access and security</strong><ul><li>Will the third-party app collect non-health data such as my location?</li><li>How will the third-party app protect my data?</li><li>Will the third-party app have access to the data of anyone else on my plan?</li><li>Will the third-party app let me correct wrong information? (Any information you correct in the third-party app won’t change the information that comes from HMSA.)</li></ul><strong>Canceling</strong><ul><li>If I want to stop using the third-party app, how do I cancel?</li><li>What is their policy for deleting my data once I stop using it?</li><li>Do I have to do anything else besides deleting it from my device?</li></ul><strong>Where can I download a third-party app to access my health information?</strong><ul><li><a href="https://developer.apple.com/app-store/" rel="external" target="_blank">App Store</a></li><li><a href="http://play.google.com/" rel="external" target="_blank">Google Play</a></li></ul></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">Once I authorize the release of my health data, will HMSA only share information from my current HMSA health plan?</h3><div class="toggle-body hide"><p class="expand-top-less">HMSA will share information from any HMSA plan that is linked to your account. For example, if you’re currently an HMSA Akamai Advantage member, and last year you had an HMSA PPO plan from your employer, HMSA will share information from both your Akamai Advantage and your PPO plans.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">Can I use any third-party app to access my health information?</h3><div class="toggle-body hide"><p class="expand-top-less">HMSA will only share health information with third-party apps that have registered with HMSA.</p></div></div><h2>Sharing your health information with your doctors</h2><p>Beginning Jan. 1, 2027, eligible doctors and other health care providers will be able to securely request certain health information from HMSA to help care for you if they have a treatment relationship with you. This may include information about your doctor visits, medications, and health care services.</p><p>Having access to this information can help your doctors better understand your health needs, coordinate your care, and make informed decisions about your treatment. If you like, you can choose not to share your information through this service.</p><h3>Frequently Asked Questions: Sharing your health information with your doctors</h3><div class="toggle"><h3 data-toggle="hide" class="toggle-header">How can sharing my information help me?</h3><div class="toggle-body hide"><p class="expand-top-less">Sharing your health information with your providers may help them:</p><ul><li>Better understand your medical history.</li><li>Learn about care you received from other providers.</li><li>Coordinate your care with other members of your health care team.</li><li>Avoid unnecessary or repeated medical tests.</li><li>Make more informed decisions about your treatment.</li><li>Better understand your health needs when you visit a new provider.</li></ul><p>For example, if you see both a primary care doctor and a heart specialist, sharing your health information may help them better understand your overall health and coordinate your care.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">Who can receive my health information?</h3><div class="toggle-body hide"><p class="expand-top-less">HMSA will only share information through this service with eligible providers in your health plan’s network who have a treatment relationship with you.</p><p>A treatment relationship means that the doctor or other health care provider is involved in providing or managing your health care.</p><p>HMSA has a process to confirm that an appropriate treatment relationship exists before sharing your information through this service.</p><p>A provider cannot receive your information through this service simply because they are part of HMSA’s provider network.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">What information may be shared?</h3><div class="toggle-body hide"><p class="expand-top-less">Depending on the information HMSA has about you, your eligible health care providers may receive:</p><ul><li>Records of medical services you have received.</li><li>Information about doctor visits and hospital stays.</li><li>Medical conditions and diagnoses.</li><li>Medications and allergies.</li><li>Laboratory and other test results.</li><li>Information about treatments and procedures.</li><li>Other available information about your health and care.</li><li>Information about certain requests for approval of medical services, also called prior authorizations.</li></ul><p>This information may include sensitive details about your health.</p><p>Information about your share of health care costs, payments made to providers, and prior authorization requests for prescription drugs is not included in this service.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">Do I need to give permission?</h3><div class="toggle-body hide"><p class="expand-top-less">No. Unless you tell HMSA not to share your information through this service, your eligible health care providers may request it to help care for you.</p><p>You have the right to stop this type of sharing at any time. This is called opting out.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">How do I stop sharing my information with providers?</h3><div class="toggle-body hide"><p class="expand-top-less"><strong>Opt out — choose not to share.</strong></p><p>If you do not want HMSA to share your health information with providers through this service:</p><ol><li>Call HMSA Customer Services at <a href="tel:1-808-948-6111">1-808-948-6111</a> or <a href="tel:1-800-776-4672">1-800-776-4672</a></li><li>Tell our representative that you want to stop sharing your health information through the Provider Access service.</li><li>Our representative will help you complete your request.</li></ol><p>You do not need a computer, smartphone, or app to make this choice.</p><p>If you choose not to share your information, your providers may have less information about care you received elsewhere. They may need to ask you for additional information or obtain it through other methods.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">What if I change my mind and want to share my information again?</h3><div class="toggle-body hide"><p class="expand-top-less"><strong>Opt back in — allow sharing again.</strong></p><p>If you previously asked HMSA to stop sharing your information through this service, you can choose to allow sharing again at any time.</p><p>Call HMSA Customer Services at <a href="tel:1-808-948-6111">1-808-948-6111</a> or <a href="1-800-776-4672">1-800-776-4672</a>. Tell our representative that you want to allow your eligible health care providers to access your information through the Provider Access service.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">Will opting out affect my health care or coverage?</h3><div class="toggle-body hide"><p class="expand-top-less">No. Choosing not to share your information through this service will not change your HMSA benefits, eligibility, or ability to receive covered health care services.</p><p>Your providers and HMSA may still exchange information through other methods as permitted or required by law, including information needed for your treatment or payment for health care services.</p><p>Opting out does not remove information that a provider has already received.</p></div></div><h2>Sharing your health information between health plans</h2><p>Your health history is important, even when you change health plans. Beginning Jan. 1, 2027, HMSA will be able to securely share certain health information with other eligible health plans when you give permission.</p><p>This may include information about your doctor visits, medical claims, medications, and other health care services.</p><p>Sharing this information can help your new health plan better understand your health history, coordinate your care, and make your transition to a new health plan easier. You decide whether to allow your health information to be shared.</p><h3>Frequently Asked Questions: Sharing your health information between health plans</h3><div class="toggle"><h3 data-toggle="hide" class="toggle-header">How can sharing my information help me?</h3><div class="toggle-body hide"><p class="expand-top-less">Sharing information between health plans may:</p><ul><li>Help your new health plan better understand your health history.</li><li>Reduce the need to provide the same health information again.</li><li>Support ongoing treatment when you change health plans.</li><li>Help your new health plan understand your existing medical conditions and care needs.</li><li>Improve care coordination if you have more than one health plan.</li><li>Help your new health plan understand certain medical services previously approved by another health plan.</li></ul><p>For example, if you join HMSA after receiving treatment for diabetes under another health plan, information from your previous plan may help HMSA better understand your ongoing care needs.</p><p>Sharing information does not guarantee that a new health plan will cover the same services or honor all approvals from your previous health plan.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">Who can receive my health information?</h3><div class="toggle-body hide"><p class="expand-top-less">With the required permission, health information may be exchanged between:</p><ul><li>HMSA and your previous health plan when you become an HMSA member.</li><li>HMSA and your new health plan when you leave HMSA.</li><li>HMSA and another health plan that covers you at the same time.</li></ul><p>This service is intended to share information between eligible health plans that provide or previously provided your health coverage.</p><p>Your information is not made available to the general public through this service.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">What information may be shared?</h3><div class="toggle-body hide"><p class="expand-top-less">Health plans may exchange available health information from the past five years, including:</p><ul><li>Records of medical services you have received.</li><li>Information about doctor visits and hospital stays.</li><li>Medical conditions and diagnoses.</li><li>Medications and allergies.</li><li>Laboratory and other test results.</li><li>Information about treatments and procedures.</li><li>Other available information about your health and care.</li><li>Information about certain previously requested or approved medical services.</li></ul><p>This information may include sensitive details about your health.</p><p>Information about your share of health care costs, payments made to providers, denied prior authorization requests, and prior authorization requests for prescription drugs is not included in this service.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">Do I need to give permission?</h3><div class="toggle-body hide"><p class="expand-top-less">Yes. Sharing information between health plans through this service requires your permission. This is called opting in.</p><p>If you do not give permission, HMSA will not initiate this type of information exchange on your behalf.</p><p>You can choose to give permission later if you change your mind.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">How do I give permission to share my information between health plans?</h3><div class="toggle-body hide"><p class="expand-top-less"><strong>Opt in — choose to share.</strong></p><p>If you want HMSA to exchange your health information with your previous or other current health plans:</p><ol><li>Call HMSA Customer Services at <a href="tel:1-808-948-6111">1-808-948-6111</a> or <a href="tel:1-800-776-4672">1-800-776-4672</a>.</li><li>Tell our representative that you want to share your health information between health plans through the Payer-to-Payer service.</li><li>Provide information about your previous or other current health plans, as needed.</li><li>Our representative will help you complete your request.<br /></li></ol><p>If you are leaving HMSA and joining another health plan, contact your new health plan to give permission for it to request your information from HMSA.</p><p>You do not need a computer, smartphone, or app to give permission.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">What if I do not want to share my information?</h3><div class="toggle-body hide"><p class="expand-top-less">If you have not given permission, you do not need to take any action.</p><p>If you choose not to share, your new health plan may have less information about your health history. You may need to provide information about your previous care through other methods.</p><p>Your choice will not affect your eligibility for HMSA coverage or your health plan benefits.</p></div></div><div class="toggle"><h3 data-toggle="hide" class="toggle-header">What if I gave permission but changed my mind?</h3><div class="toggle-body hide"><p class="expand-top-less"><strong>Opt out — withdraw your permission.</strong></p><p>You can withdraw your permission at any time.</p><ol><li>Call HMSA Customer Services at <a href="tel:1-808-948-6111">1-808-948-6111</a> or <a href="tel:1-800-776-4672">1-800-776-4672</a>.</li><li>Tell our representative that you no longer want HMSA to exchange your health information through the Payer-to-Payer service.</li><li>Our representative will help you withdraw your permission.<br /></li></ol><p>If you gave permission to another health plan, contact that health plan to withdraw the permission you gave them.</p><p>Withdrawing permission stops future sharing based on that permission. It does not remove information that has already been shared.</p><p>Health plans may still exchange information through other methods as permitted or required by law.</p><p>You can choose to give permission again at any time.</p></div></div><h2>Additional resources</h2><p>Learn more about federal requirements for accessing and sharing health information:</p><p><a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f" target="_blank" rel="external">Centers for Medicare &amp; Medicaid Services — Interoperability and Prior Authorization</a></p><p>For more information about HMSA and HIPAA compliance, visit <a href="/privacy/hipaa-compliance">hmsa.com/privacy/hipaa-compliance</a>. To learn more about HMSA’s privacy notice or to see how to file a complaint, visit <a href="/privacy/notice">hmsa.com/privacy/notice</a>.</p><h2>Complaint</h2><p>If you're concerned about how a third party handles your health information, you can file a complaint with the appropriate federal agency. Depending on who holds your health data, you can submit a complaint to either the HHS Office for Civil Rights (OCR) or the Federal Trade Commission (FTC):</p><ul><li><a href="https://ocrportal.hhs.gov/ocr/smartscreen/main.jsf" target="_blank" rel="external">HHS OCR Complaint Portal:</a> Submit a health information privacy or security complaint against a HIPAA-covered entity or business associate.</li><li><a href="https://reportfraud.ftc.gov/" target="_blank" rel="external">FTC Report Fraud Portal:</a> Report misuse of health data or unfair privacy practices by non-HIPAA apps and companies.</li></ul><h3>How to File a Complaint with HHS OCR</h3><p>You must generally submit your complaint in writing within 180 days of when you learned about the violation.</p><ol><li>Submit online. Open the HHS OCR Complaint Portal, choose the Health Information Privacy option, and complete the form.</li><li>Submit by mail or email. Send a written complaint or the downloadable form package from the <a href="https://www.hhs.gov/hipaa/filing-a-complaint/index.html" target="_blank" rel="external">HHS HIPAA Complaint Page</a> to <a href="mailto:OCRComplaint@hhs.gov">OCRComplaint@hhs.gov</a> or mail it to Centralized Case Management Operations, U.S. Department of Health and Human Services, 200 Independence Avenue, S.W., Room 509F HHH Bldg., Washington, D.C. 20201.</li><li>Include required details. Provide your contact information, the name of the organization involved, a description of what happened with dates, and your signature.</li><li>Get filing assistance. Call OCR toll-free at <a href="tel:1-800-368-1019">1-800-368-1019</a> (TDD: <a href="tel:1-800-537-7697">1-800-537-7697</a>) or email <a href="mailto:OCRMail@hhs.gov">OCRMail@hhs.gov</a> if you need help or language accommodations.</li></ol><h3>How to File a Complaint with the FTC</h3><p>If a third-party app you connected to your health records violated your privacy or engaged in deceptive practices, report it to the FTC.</p><ol><li>Submit online. Go to the FTC ReportFraud Portal, click Report Now, and select Health followed by Any other health care problem.</li><li>Describe the issue. Enter the name of the app or company, explain how your health data was misused or exposed, and include any supporting dates or details.</li><li>Submit by phone. Call the FTC Consumer Response Center toll-free at <a href="tel:1-877-382-4357">1-877-FTC-HELP</a> (<a href="tel:1-877-382-4357">1-877-382-4357</a>) or TTY <a href="tel:1-866-653-4261">1-866-653-4261</a> to file your report by phone.</li><li>Report medical identity theft. If someone used your personal data to get medical care, file a separate recovery report at <a href="https://www.identitytheft.gov/" target="_blank" rel="external">IdentityTheft.gov</a>.</li></ol>
+                <div class="row">
+                        <div class="article-meta">CURRENT AS OF 12/18/2026</div>
+                </div>
+            </article>
+
+            <aside class="span3 tablet-break tablet-span5 mobile-break mobile-span12" id="aside">
+                <div class="sidebar article-tags print-hide">
+                    <h2 class="sidebar-heading-no-border">Article tags</h2>
+                    <div class="sidebar-body">
+                        <p>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=third-party" class="button button-tag">third party</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=privacy" class="button button-tag">privacy</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=protect" class="button button-tag">protect</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=data" class="button button-tag">data</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=access" class="button button-tag">access</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=information" class="button button-tag">information</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=cms" class="button button-tag">cms</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=interoperability" class="button button-tag">interoperability</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=medicare" class="button button-tag">medicare</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=medicaid" class="button button-tag">medicaid</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=aca" class="button button-tag">aca</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=federal" class="button button-tag">federal</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=plans" class="button button-tag">plans</a>
+                                    <input type='hidden' id="articletag" value="tags" />
+                                    <a href="/help-center/search/?tags=apps" class="button button-tag">apps</a>
+                        </p>
+                    </div>
+                </div>
+                
+            </aside>
+        </div>
+
+        </main>
+    </div>
+
+
+
+
+            <footer data-enhance="false" data-ajax="false" class="pattern-footer">
+<div class="nav-bar">
+  <div class="stage">
+    <ul class="pull-left">
+      <li><a href="/about/">About</a></li>
+      <li><a href="/careers/">Careers</a></li>
+      <li><a href="/media-center/">Media Center</a></li>
+      <li><a href="/awards-and-scholarships/">Awards and Scholarships</a></li>
+      <li><a href="/about/sitemap">Sitemap</a></li>
+    </ul>
+    <ul class="pull-right nav-roles">
+      <li><a href="/employers/#">Employers</a></li>
+      <li><a href="/prc/">Providers</a></li>
+    </ul>
+  </div>
+</div>
+                <div class="stage">
+                    <div class="row">
+<div class="span7 print-span12 tablet-span12">
+  <p class="disclaimer collapse-bottom">HMSA, An Independent Licensee of the Blue Cross and Blue Shield Association<br />© 2026 Hawaii Medical Service Association All rights reserved</p>
+</div>
+<div class="span5 print-break print-span12 tablet-break tablet-span12 text-right tablet-text-left"></div>                        <div class="span5 print-break print-span12 tablet-break tablet-span12 text-right tablet-text-left">
+
+        
+
+        <div class="disclaimer collapse-bottom">
+            <ul>
+
+            </ul>
+        </div>
+                            </div>
+                    </div>
+
+<ul class="pull-left nav-legal">
+  <li><a href="/privacy/">Privacy Statement</a></li>
+  <li><a href="/terms-of-use/">Terms of Use</a></li>
+  <li><a href="/legal-notices/">Legal Notices</a></li>
+  <li><a href="/non-discrimination-notice/">Non-discrimination Notice</a></li>
+  <li><a href="/accessibility-statement/">Accessibility Statement</a></li>
+</ul>
+
+<ul class="pull-left nav-legal">
+</ul>                    <div class="pull-right nav-social" style="margin: 0; padding: 0 20px;">
+<p class="collapse-bottom" style="margin-left: 8px; color: white;">Follow us for the latest updates:</p>
+<ul><li><a href="http://www.facebook.com/hmsahawaii/" title="Facebook" target="_blank"><span class="icon-facebook"></span><span class="visually-hidden">Facebook</span></a></li><li><a href="https://www.instagram.com/hmsahawaii/" title="Instagram" target="_blank"><span class="icon-instagram"></span><span class="visually-hidden">Instagram</span></a></li><li><a href="https://www.youtube.com/@hmsahawaii/" title="YouTube" target="_blank"><span class="icon-youtube"></span><span class="visually-hidden">YouTube</span></a></li><li><a href="http://www.linkedin.com/company/hmsahawaii/" title="LinkedIn" target="_blank"><span class="icon-linkedin"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://twitter.com/hmsahawaii/" title="Twitter" target="_blank"><span class="icon-twitter"></span><span class="visually-hidden">Twitter</span></a></li></ul></div>
+                </div>
+
+<div class="footer-secondary pattern-main">
+  <div class="stage">
+    <p class="h4 collapse-bottom">Need a Language Interpreter?</p>
+    <ul class="footer-links">
+      <li><a href="/need-a-language-interpreter/#hawaiian">Pono i ka māhele ʻōlelo?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#visayan">Kailangan mo ba ng wikang tagapagsalin?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#chinese">需要口譯員嗎?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#chinese-simplified">需要语言翻译吗?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#ilocano">Kasapulan ti mangipatarus iti pagsasao?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#japanese">通訳が必要ですか?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#korean">통역이 필요하십니까?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#laotian">ຕ້ອງການຜູ້ແປພາສາບໍ?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#marshallese">Aikuj am ri-ukook in kajin?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#pohnpeian">Anahne soun kawehwe lokaia?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#faasamoa">Pe mana’omia se tagata faaliliu o le gagana?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#espanol">Necesita un intérprete de idiomas?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#tagalog">Kailangan ng tagasalin-wika?</a><sup class="links-number print-only"></sup> |</li>
+       <li><a href="/need-a-language-interpreter/#thai">ต้องการล่ามแปลภาษาไหม?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#fakatonga">Fiema’u ha tokotaha Fakatonu Lea?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#trukese">Mi namwot epwe wor noum chon chiaku?</a><sup class="links-number print-only"></sup> |</li>
+      <li><a href="/need-a-language-interpreter/#viet">Quý vị có cần người phiên dịch không?</a><sup class="links-number print-only"></sup></li>
+    </ul><span class="hide">P000608</span>
+  </div>
+</div>            </footer>
+
+
+
+    <!-- Privacy policy at http://tag.brandcdn.com/privacy -->
+    <script type="text/javascript" src="//tag.brandcdn.com/autoscript/hmsa_vg1wak5vouvtvda9/HMSA.js"></script>
+
+
+    
+    
+
+
+    <script src="/assets/v/2c95a3a2ce/core/js/core.min.js"></script>
+
+    <script type="text/javascript">
+        $('[data-displaystartdate]').each(function () {
+       var flag = 'Prod';
+
+
+       if (flag.toLowerCase() == 'test') {
+           var displaystartdate = '11/20/2019';
+           var displayenddate = '12/16/2019';
+           var currentdate = '12/20/2019';
+       }
+       else {
+           //data-displaystartdate -> should be the date from which morning it should show up.For eg. If you give date as 9/14 then it will display starting 9/14 00:01(midnight)
+           //data-displayenddate  -> should be the date till which it should show up.For eg.If you give date as 9/14 then it will display till 9/14 23:59.(midnight)
+           $(this).attr('data-currentdate', '12/31/2026 8:19:36 AM')
+           var displaystartdate = $(this).attr('data-displaystartdate');
+           var displayenddate = $(this).attr('data-displayenddate');
+           var currentdate = $(this).attr('data-currentdate');
+       }
+
+       if (new Date(displaystartdate) <= new Date(currentdate) && new Date(currentdate) <= new Date(displayenddate)) {
+           //alert('date valid');
+       }
+       else {
+           $(this).addClass('hide');
+       }
+
+   });
+    </script>
+    <noscript>
+        <!-- Please enable JavaScript in your browser to access full functionality of the site.-->
+    </noscript>
+
+    
+        <script src="/assets/v/00fd0c29e0/hmsa/js/text-size-feature.min.js"></script>
+        <script type="text/javascript">
+            if (!$.fn.andSelf) {
+                $.fn.andSelf = function () {
+                    return this.addBack.apply(this, arguments);
+                };
+            }
+            var url = window.location.href;
+            if (!url.match("\/employers\/\#$")) {
+                $(".menu-mobile-item a").each(function () {
+                    if (url.startsWith(this.href)) {
+                        $(this).closest("li").addClass("selected");
+                    }
+
+                    if (url.match("\/employers\/([A-Za-z\-]+)")) {
+                        if (this.href.match("\/employers\/\#$")) {
+                            $(this).closest("li").addClass("selected");
+                        }
+                    }
+                });
+            }
+            if (url.match("/employers/")) {
+                document.addEventListener('DOMContentLoaded', function () {
+                    const menuItems = document.querySelectorAll('li[role="menuitem"] > a');
+
+                    menuItems.forEach(function (item) {
+                        item.addEventListener('mouseover', function () {
+                            item.style.backgroundColor = '#237ac5';
+                            item.style.color = '#fff';
+                        });
+
+                        item.addEventListener('mouseout', function () {
+                            item.style.backgroundColor = '';
+                            item.style.color = '';
+                        });
+                    });
+                });
+            }
+        </script>
+
+        
+    <script src="/assets/v/156bfbb80d/hmsa/js/member-tools.min.js"></script>
+    <script src="/assets/redesign/js/drug-formulary-list.min.js?v=20200624"></script>
+    <script src="/assets/v/1ffb141966/hmsa/js/fsa-calculator.min.js"></script>
+    <script src="/assets/v/3f0fcedfcf/hmsa/js/rtm-messages.min.js"></script>
+
+    
+
+    <!-- Security fix for missing  noopener noreferrer in anchor tags-->
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function () {
+            var links = document.querySelectorAll('a[target="_blank"]');
+            links.forEach(function (link) {
+                var currentRel = link.getAttribute('rel') || '';
+                if (!currentRel.includes('noopener') || !currentRel.includes('noreferrer')) {
+                    link.setAttribute('rel', (currentRel + ' noopener noreferrer').trim());
+                }
+            });
+        });
+    </script>
+
+    <!-- Begin TVSquared Page Visits Tracking Code -->
+    <script type="text/javascript">
+        var _tvq = window._tvq = window._tvq || [];
+        (function () {
+            var u = (("https:" == document.location.protocol) ?
+                "https://collector-47465.us.tvsquared.com/"
+                :
+                "http://collector-47465.us.tvsquared.com/");
+            _tvq.push(['setSiteId', "TV-5427543645-1"]);
+            _tvq.push(['setTrackerUrl', u + 'tv2track.php']);
+            _tvq.push([function () {
+                this.deleteCustomVariable(5, 'page')
+            }]);
+            _tvq.push(['trackPageView']);
+            var d = document,
+                g = d.createElement('script'),
+                s = d.getElementsByTagName('script')[0];
+            g.type = 'text/javascript';
+            g.defer = true;
+            g.async = true;
+            g.src = u + 'tv2track.js';
+            s.parentNode.insertBefore(g, s);
+        })();
+    </script>
+    <!-- End TVSquared Tracking Code -->
+
+</body>
+</html>
