@@ -165,7 +165,7 @@ open-lantern-payers/
 │   ├── refresh_web_dataset.py      # Dataset, llms.txt / llms-full.txt & JSON Schema builder
 │   ├── build_payer_pages.py        # Static SSR per-payer dossier HTML, 1200x630 OG cards & sitemap
 │   ├── build_change_history.py     # Per-run snapshots, run-to-run diffs & flapping detection
-│   ├── build_linkedin_carousel.py  # Data-driven 6-slide 4:5 LinkedIn carousel PDF & OG card generator
+│   ├── build_linkedin_carousel.py  # Data-driven 4-slide 4:5 LinkedIn carousel PDF & OG card generator
 │   └── common.py                   # SHA-256 sidecars, USPS Pub 28, E.164, Luhn NPI helpers
 ├── data/
 │   ├── raw/plannet/                # Live raw /metadata & smoke responses + .meta.json
