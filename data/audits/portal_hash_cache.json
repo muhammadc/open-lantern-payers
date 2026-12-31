@@ -1,7 +1,7 @@
 {
   "uhc-optum": {
     "text_sha256": "09628716da692461913ecf30a837153f2982fa4419f66c4f0ce1de774536c5a2",
-    "audited_at_utc": "2026-12-28T11:48:28Z",
+    "audited_at_utc": "2026-12-31T14:51:00Z",
     "prescreen": {
       "epa_signal_detected": true,
       "matched_categories": [
@@ -51,29 +51,12 @@
     "gemini_extraction": null
   },
   "centene": {
-    "text_sha256": "7197fc8b40773582d21cc81eeed8022c81629a95cadac095c89f7ac55eea7961",
-    "audited_at_utc": "2026-12-28T11:51:15Z",
+    "text_sha256": "634aa836f82f2f6255025dd8bf29c76b051a64e5f1112e6a643b91c4850a950c",
+    "audited_at_utc": "2026-12-31T14:59:26Z",
     "prescreen": {
-      "epa_signal_detected": true,
-      "matched_categories": [
-        "cms_0057",
-        "payer_to_payer",
-        "provider_access"
-      ],
-      "snippets": {
-        "cms_0057": [
-          "ation FHIR Payer to Payer Payer to Payer API required under CMS-0057-F. Members and their personal representatives can ask Centene to connect with the",
-          "or Auth To meet the CMS/ONC Interop Prior Auth Final Rules (CMS-0057-F), we will need automated intake of Authorizations from EMRs using FHIR standard"
-        ],
-        "provider_access": [
-          "ces 7 hours ago View Documentation FHIR Provider Access The Provider Access API, mandated by CMS-0057-F, enables providers with verified treatment relationship",
-          "Resources 0 Plans 3.0.0 9 days ago FHIR Provider Access The Provider Access API, mandated by CMS-0057-F, enables providers with verified treatment relationship"
-        ],
-        "payer_to_payer": [
-          "Resources 9 days ago View Documentation FHIR Payer to Payer Payer to Payer API required under CMS-0057-F. Members and their personal representatives can ask C",
-          "on 2 Resources 0 Plans 2.0.1 9 days ago FHIR Payer to Payer Payer to Payer API required under CMS-0057-F. Members and their personal representatives can ask C"
-        ]
-      }
+      "epa_signal_detected": false,
+      "matched_categories": [],
+      "snippets": {}
     },
     "technical_markers": {
       "matched_markers": [],
@@ -86,8 +69,8 @@
     "gemini_extraction": null
   },
   "humana": {
-    "text_sha256": "74af6aa98705ef9ccda8879589117a6514a0e510e1cc72e3198043728dda88c3",
-    "audited_at_utc": "2026-12-28T11:51:16Z",
+    "text_sha256": "345a6616557b77f95e8a2943fa3b3c02b3c3978ba9be8120caf62ee40e111d30",
+    "audited_at_utc": "2026-12-31T14:59:27Z",
     "prescreen": {
       "epa_signal_detected": true,
       "matched_categories": [
@@ -116,8 +99,8 @@
     "gemini_extraction": null
   },
   "bcbs-nc": {
-    "text_sha256": "f084253f3dce241a72f882c1568a52183c69dea2cfe5bcfa4302a13274cb8688",
-    "audited_at_utc": "2026-12-28T11:49:44Z",
+    "text_sha256": "a99d3d95b8cc75498cf4730e833068f27eab71be9402015a6e43cd76512d3b5e",
+    "audited_at_utc": "2026-12-31T14:51:21Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -145,7 +128,7 @@
   },
   "carefirst": {
     "text_sha256": "e4a35c91c9d3cc68b1c85ba5da9332e3032ccc965e76ecb8409ab2a77e4e8c71",
-    "audited_at_utc": "2026-12-28T11:48:29Z",
+    "audited_at_utc": "2026-12-31T14:51:00Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -162,8 +145,8 @@
     "gemini_extraction": null
   },
   "aetna": {
-    "text_sha256": "0561c6add40a4a75a63bd885be45a78fb44a6c1715840f7b5f642c973bcf1956",
-    "audited_at_utc": "2026-12-28T11:50:24Z",
+    "text_sha256": "2c373865f672b1d09e21a2fcff15cdb41de0981d4362fe32dfd592a47bd1b28c",
+    "audited_at_utc": "2026-12-31T14:51:32Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -172,9 +155,7 @@
     "technical_markers": {
       "matched_markers": [],
       "fhir_base_urls": [],
-      "named_pa_hubs": [
-        "1uphealth"
-      ],
+      "named_pa_hubs": [],
       "marker_snippets": {},
       "has_concrete_technical_spec": false
     },
@@ -182,14 +163,43 @@
     "gemini_extraction": null
   },
   "elevance-anthem": {
-    "text_sha256": "c021019a26a970e3ed471873dcd1f81ce58e10446b46088d04b5260dc96262b9",
-    "audited_at_utc": "2026-12-28T11:48:28Z",
+    "text_sha256": "d5c29e5680a0dca8848afd6ad78b935f3f1e017a547c0ac9298d09723568e18c",
+    "audited_at_utc": "2026-12-31T14:51:00Z",
     "prescreen": {
-      "epa_signal_detected": false,
+      "epa_signal_detected": true,
       "matched_categories": [
-        "delegated_um"
+        "crd",
+        "delegated_um",
+        "dtr",
+        "pas",
+        "payer_to_payer",
+        "prior_auth_api",
+        "provider_access"
       ],
       "snippets": {
+        "prior_auth_api": [
+          "ata Access implementation guides. Access Payer-to-Payer API Prior Authorization APIs The prior authorization APIs allow providers to determine if prior authorizati",
+          "des. Access Payer-to-Payer API Prior Authorization APIs The prior authorization APIs allow providers to determine if prior authorization is needed for a specific p"
+        ],
+        "crd": [
+          "ntation follows the DaVinci Burden Reduction APIs including Coverage Requirements Discovery (CRD) STU 2.1, Document Templates and Rules (DTR) STU 2.1, and Prior Authorizat",
+          "n Reduction APIs including Coverage Requirements Discovery (CRD) STU 2.1, Document Templates and Rules (DTR) STU 2.1, and Prior Authorization S"
+        ],
+        "dtr": [
+          "ents Discovery (CRD) STU 2.1, Document Templates and Rules (DTR) STU 2.1, and Prior Authorization Support (PAS) STU 2.1. Access Prior Authoriza"
+        ],
+        "pas": [
+          "D) STU 2.1, Document Templates and Rules (DTR) STU 2.1, and Prior Authorization Support (PAS) STU 2.1. Access Prior Authorization APIs . Opens in new window Formulary",
+          "s and Rules (DTR) STU 2.1, and Prior Authorization Support (PAS) STU 2.1. Access Prior Authorization APIs . Opens in new window Formulary API T"
+        ],
+        "provider_access": [
+          "n FHIR v 2.2.0. Access Patient Access API Registration Form Provider Access API The Provider Access API enables authorized in-network providers with a treatmen",
+          "atient Access API Registration Form Provider Access API The Provider Access API enables authorized in-network providers with a treatment relationship to secure"
+        ],
+        "payer_to_payer": [
+          "nformation. Go to Provider Access API . Opens in new window Payer-to-Payer API The Payer-to-Payer API enables an authorized requesting payer to securely reque",
+          "der Access API . Opens in new window Payer-to-Payer API The Payer-to-Payer API enables an authorized requesting payer to securely request and receive a member"
+        ],
         "delegated_um": [
           "sconsin. Sydney Care is offered through an arrangement with Carelon Digital Platforms, Inc. Sydney Health and Sydney Care are service marks of Care",
           "ms, Inc. Sydney Health and Sydney Care are service marks of Carelon Digital Platforms, Inc., \u00a9 2024. Legal Disclosure Terms of Use Protecting Your"
@@ -204,6 +214,7 @@
         "https://www.healthit.gov/topic/standards-technology/standards/fhir-fact-sheets"
       ],
       "named_pa_hubs": [
+        "availity",
         "carelon"
       ],
       "marker_snippets": {
@@ -215,34 +226,53 @@
     "gemini_extraction": null
   },
   "bcbs-mi": {
-    "text_sha256": "9308accf53d64fe3a2493181c49e17bca09a497bf2a116fa37c949a349ba710f",
-    "audited_at_utc": "2026-12-28T11:48:30Z",
+    "text_sha256": "d0ca121e1e5bb9ebaf442967d813a93c7e12a7651b214a2d6db4385e1e75f34b",
+    "audited_at_utc": "2026-12-31T14:51:00Z",
     "prescreen": {
-      "epa_signal_detected": false,
-      "matched_categories": [],
-      "snippets": {}
+      "epa_signal_detected": true,
+      "matched_categories": [
+        "availity",
+        "cms_0057",
+        "fhir_vendors",
+        "payer_to_payer",
+        "prior_auth_api",
+        "provider_access"
+      ],
+      "snippets": {
+        "cms_0057": [
+          "ctronic access to health information. A federal rule called CMS-0057-F requires certain health plans to make health information easier to share electr",
+          "tion for members in applicable Blue Cross and BCN products. CMS-0057-F does not itself require providers to use the Provider Access API. If your organ"
+        ],
+        "prior_auth_api": [
+          "ts for supported medical items and services. The CMS-0057-F Prior Authorization API requirements exclude drugs. For requests the API does not support, continue to",
+          "t, check the status of, update, or cancel ePA requests. CMS Prior Authorization API FAQs \u2014 Learn what the CMS rule requires. Ask your electronic health record (EHR"
+        ],
+        "provider_access": [
+          "ation, contact the FTC or use the FTC complaint assistant . Provider Access API How your health plan shares information with your providers Blue Cross Blue Shi",
+          "te permission for your information to be shared through the Provider Access API. If you do not want your information shared through this connection, you can st"
+        ],
+        "payer_to_payer": [
+          "n/off\u201d switch to turn provider sharing back on at any time. Payer-to-Payer Data Exchange Bring your health information with you when your health coverage changes Changi",
+          "ation from a previous or concurrent health plan through the Payer-to-Payer API. Giving permission is called opting in. You are not required to opt in, and you"
+        ],
+        "availity": [
+          "e Network, start with the Payer-to-Payer Companion Guide in Availity Essentials . Follow the guide to connect to Availity's Payer-to-Payer Connectiv",
+          "ide in Availity Essentials . Follow the guide to connect to Availity's Payer-to-Payer Connectivity Hub, complete onboarding and test your connection"
+        ],
+        "fhir_vendors": [
+          "y and Patient Access Final Rule and ONC technical guidance. Onyx is Blue Cross Blue Shield of Michigan's CMS-0057-F Patient Access technical par",
+          "ess technical partner for Patient Access API. To access the Onyx environment, use this Registration Portal link. The BCBSM Interoperability App"
+        ]
+      }
     },
     "technical_markers": {
-      "matched_markers": [
-        "fhir_base_url"
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "named_pa_hubs": [
+        "availity"
       ],
-      "fhir_base_urls": [
-        "https://api.interopstation.com/bcbsm/fhir/Endpoint",
-        "https://api.interopstation.com/bcbsm/fhir/HealthcareService",
-        "https://api.interopstation.com/bcbsm/fhir/InsurancePlan",
-        "https://api.interopstation.com/bcbsm/fhir/Location",
-        "https://api.interopstation.com/bcbsm/fhir/OrganizationAffiliation",
-        "https://api.interopstation.com/bcbsm/fhir/Organization",
-        "https://api.interopstation.com/bcbsm/fhir/PractitionerRole",
-        "https://api.interopstation.com/bcbsm/fhir/Practitioner",
-        "https://api.interopstation.com/bcbsm/fhir/List",
-        "https://api.interopstation.com/bcbsm/fhir/MedicationKnowledge"
-      ],
-      "named_pa_hubs": [],
-      "marker_snippets": {
-        "fhir_base_url": "https://api.interopstation.com/bcbsm/fhir/Endpoint"
-      },
-      "has_concrete_technical_spec": true
+      "marker_snippets": {},
+      "has_concrete_technical_spec": false
     },
     "primary_pdf_audit": null,
     "gemini_extraction": null
@@ -278,7 +308,7 @@
   },
   "ibx": {
     "text_sha256": "d814c62a0c3142512ffc008a48fac76a1f49d71ee2941a58d32830e4c5011f85",
-    "audited_at_utc": "2026-12-28T11:48:28Z",
+    "audited_at_utc": "2026-12-31T14:51:00Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -296,7 +326,7 @@
   },
   "molina": {
     "text_sha256": "f3a541caed52f7bf5a1679bb95f10f871c4c745917951fd943186bf44a00130d",
-    "audited_at_utc": "2026-12-28T11:48:33Z",
+    "audited_at_utc": "2026-12-31T14:51:02Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -320,7 +350,7 @@
   },
   "capital-bc": {
     "text_sha256": "188a74391f1d92b05ee81c803bec3e65f7fad2a3fb6c9185c18cc25da5506343",
-    "audited_at_utc": "2026-12-28T11:48:29Z",
+    "audited_at_utc": "2026-12-31T14:51:00Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -343,38 +373,47 @@
     "gemini_extraction": null
   },
   "devoted-health": {
-    "text_sha256": "2fe60919afab03fbd5a44812c042e58d176f8552a0a42f80da644669d18777f6",
-    "audited_at_utc": "2026-12-28T11:48:52Z",
+    "text_sha256": "ac055701cbae750af28803b8413b26dc222bba5188327b1de41ae13ec126a302",
+    "audited_at_utc": "2026-12-31T14:51:15Z",
     "prescreen": {
-      "epa_signal_detected": false,
-      "matched_categories": [],
-      "snippets": {}
+      "epa_signal_detected": true,
+      "matched_categories": [
+        "cms_0057",
+        "payer_to_payer",
+        "prior_auth_api",
+        "provider_access"
+      ],
+      "snippets": {
+        "cms_0057": [
+          "he CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F). All of our APIs: Leverage the HL7 Fast Healthcare Interoperability Resources"
+        ],
+        "prior_auth_api": [
+          "ers who have opted in. Payer-to-Payer API Provider Access & Prior Authorization APIs For provider organizations and their health IT systems. Provider Access API al",
+          "est data for the Devoted Health members attributed to them. Prior Authorization API allows in-network and out-of-network providers to check prior authorization req"
+        ],
+        "provider_access": [
+          "e. For member data, the Patient Access, Payer-to-Payer, and Provider Access APIs use US Core 6.1.0, USCDI v3, and CARIN Blue Button 2.2.0. Use secure, standard",
+          "PIs For provider organizations and their health IT systems. Provider Access API allows in-network providers to request data for the Devoted Health members attr"
+        ],
+        "payer_to_payer": [
+          "clinical data with the apps they choose. Patient Access API Payer-to-Payer API For health plans. Enables other health plans to request data for current and fo",
+          "urrent and former Devoted Health members who have opted in. Payer-to-Payer API Provider Access & Prior Authorization APIs For provider organizations and their"
+        ]
+      }
     },
     "technical_markers": {
-      "matched_markers": [
-        "CapabilityStatement",
-        "fhir_base_url"
-      ],
-      "fhir_base_urls": [
-        "https://fhir.devoted.com/fhir",
-        "https://fhir.devoted.com/fhir/metadata",
-        "https://api.prod.devoted.com/fhir",
-        "https://api.prod.devoted.com/fhir/metadata",
-        "https://devoted.com/developers/fhir/swagger"
-      ],
+      "matched_markers": [],
+      "fhir_base_urls": [],
       "named_pa_hubs": [],
-      "marker_snippets": {
-        "CapabilityStatement": "ment URL for the Provider Directory APIs : https://fhir.devoted.com/fhir/metadata Swagger documentation for the Provider Directory APIs: https://fhir.devoted.com Provider",
-        "fhir_base_url": "https://fhir.devoted.com/fhir"
-      },
-      "has_concrete_technical_spec": true
+      "marker_snippets": {},
+      "has_concrete_technical_spec": false
     },
     "primary_pdf_audit": null,
     "gemini_extraction": null
   },
   "florida-blue": {
     "text_sha256": "d3b35311f72caf08e59623ad8864bda0d6648f93c20126326d81a28a383034f6",
-    "audited_at_utc": "2026-12-28T11:48:31Z",
+    "audited_at_utc": "2026-12-31T14:51:01Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -402,7 +441,7 @@
   },
   "caresource": {
     "text_sha256": "19d300b4f2dc0ab0c261dac9fc46b10b2b0f14b9af2f462ea3e6eb1632efcbb4",
-    "audited_at_utc": "2026-12-28T11:48:33Z",
+    "audited_at_utc": "2026-12-31T14:51:02Z",
     "prescreen": {
       "epa_signal_detected": true,
       "matched_categories": [
@@ -472,7 +511,7 @@
   },
   "christus-health-plan": {
     "text_sha256": "4a01c3f29f1620d77ba6e4d0d0024026e2dab330d023fdbdeb55cd4423161909",
-    "audited_at_utc": "2026-12-28T11:49:01Z",
+    "audited_at_utc": "2026-12-31T14:51:18Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -500,7 +539,7 @@
   },
   "kaiser-permanente": {
     "text_sha256": "852bd5f707a29a6cc0e8edea80f8e5d97c685cac5725cdb9f4519cdafcfa2cf2",
-    "audited_at_utc": "2026-12-28T11:51:14Z",
+    "audited_at_utc": "2026-12-31T14:59:37Z",
     "prescreen": {
       "epa_signal_detected": true,
       "matched_categories": [
@@ -529,7 +568,7 @@
   },
   "healthpartners": {
     "text_sha256": "374c048e14409310d9055230d0fa121608d129b516d3969871206092be85840a",
-    "audited_at_utc": "2026-12-28T11:49:22Z",
+    "audited_at_utc": "2026-12-31T14:51:32Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -555,7 +594,7 @@
   },
   "st-lukes-health-plan": {
     "text_sha256": "16db4bbaceddfea21170a9f1d6e5bfa2fa59fdd05736c121d34476da614b0154",
-    "audited_at_utc": "2026-12-28T11:49:02Z",
+    "audited_at_utc": "2026-12-31T14:51:18Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -573,7 +612,7 @@
   },
   "premera-bc": {
     "text_sha256": "6d1c60e1c49e6b7f2a62178f95098d8b0894077c5398ed39657cc1c68153f28e",
-    "audited_at_utc": "2026-12-28T11:49:07Z",
+    "audited_at_utc": "2026-12-31T14:51:30Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -609,7 +648,7 @@
   },
   "bcbs-sc": {
     "text_sha256": "fa1569c217f2d67164311fc4f6f6c2c68ae06c9b07ba64f3dfbbb0bb521d91cc",
-    "audited_at_utc": "2026-12-28T11:49:24Z",
+    "audited_at_utc": "2026-12-31T14:51:36Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -633,7 +672,7 @@
   },
   "excellus-bcbs": {
     "text_sha256": "ce17cf8e926c403aeb9c359b403873b425ed144c633df54cea17acbd5f3d8878",
-    "audited_at_utc": "2026-12-28T11:49:19Z",
+    "audited_at_utc": "2026-12-31T14:51:30Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -663,7 +702,7 @@
   },
   "horizon-bcbsnj": {
     "text_sha256": "70e6a44e850398d9b525ee44e43da1594d35fc3a36f96563fc6c36f2c6b1a136",
-    "audited_at_utc": "2026-12-28T11:49:31Z",
+    "audited_at_utc": "2026-12-31T14:51:39Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -690,8 +729,8 @@
     "gemini_extraction": null
   },
   "bcbs-al": {
-    "text_sha256": "4fa9b36d1342812e3971851c6ab299542de312d69c3a88c6834b641069d93ad0",
-    "audited_at_utc": "2026-12-28T11:49:20Z",
+    "text_sha256": "7432ba9159acc290892503280829c28dbdaea68d24853dbf9030c004119304ce",
+    "audited_at_utc": "2026-12-31T14:51:31Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -700,7 +739,9 @@
     "technical_markers": {
       "matched_markers": [],
       "fhir_base_urls": [],
-      "named_pa_hubs": [],
+      "named_pa_hubs": [
+        "onyx-safhir"
+      ],
       "marker_snippets": {},
       "has_concrete_technical_spec": false
     },
@@ -719,7 +760,7 @@
   },
   "bcbs-la": {
     "text_sha256": "c5ba5fd9948e7cca26ec1a5e587112a13db6285598dc266bf01fe0a2575ef47e",
-    "audited_at_utc": "2026-12-28T11:49:29Z",
+    "audited_at_utc": "2026-12-31T14:51:39Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -790,7 +831,7 @@
           "url": "https://www.lablue.com/-/media/Files/Footer/Third-Party%20Client%20Application%20Onboarding%20Guide%20pdf.pdf",
           "final_url": "https://www.lablue.com/-/media/Files/Footer/Third-Party%20Client%20Application%20Onboarding%20Guide%20pdf.pdf",
           "http_status": 200,
-          "cache_status": "http_304_not_modified",
+          "cache_status": "sha256_unchanged",
           "page_title": "Guide to Using Pharmacy APIs",
           "visible_text_chars": 3059,
           "pdf_total_pages": 3,
@@ -825,18 +866,26 @@
     "gemini_extraction": null
   },
   "selecthealth": {
-    "text_sha256": "eb0a9a2e4539f09a6399ac5f7a143d284cb3e8acab3f6e5698fcf0bf9bb73aa7",
-    "audited_at_utc": "2026-12-14T11:45:44Z",
+    "text_sha256": "a1554f03986cdeb018acf75905f8234976d6f06f630cbf0ed28fe95ada9b3064",
+    "audited_at_utc": "2026-12-31T14:51:41Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {}
     },
+    "technical_markers": {
+      "matched_markers": [],
+      "fhir_base_urls": [],
+      "named_pa_hubs": [],
+      "marker_snippets": {},
+      "has_concrete_technical_spec": false
+    },
+    "primary_pdf_audit": null,
     "gemini_extraction": null
   },
   "bcbs-az": {
     "text_sha256": "77ff921abb69c75591b939969ce1e19a0a7b183a7426132174c599f7e6377a3b",
-    "audited_at_utc": "2026-12-28T11:49:34Z",
+    "audited_at_utc": "2026-12-31T14:51:40Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -981,7 +1030,7 @@
   },
   "bcbs-tn": {
     "text_sha256": "0a017b81f1bc854610d7575cc6d1c6acd8f674ed6d16031105b23c57df8a39a8",
-    "audited_at_utc": "2026-12-28T11:49:32Z",
+    "audited_at_utc": "2026-12-31T14:51:40Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -1014,18 +1063,50 @@
     "gemini_extraction": null
   },
   "blue-shield-ca": {
-    "text_sha256": "570481825b6fa423ab84bb1581a756937d7c5080f1c868afdf3b93c8a63bb6a8",
-    "audited_at_utc": "2026-12-14T11:45:44Z",
+    "text_sha256": "bb46ef93f97188ba59fb072eb91e2d91b99ef94633b3884593fa90b4b48b730d",
+    "audited_at_utc": "2026-12-31T14:51:00Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
       "snippets": {}
     },
+    "technical_markers": {
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/776",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/forum/1",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sitemap"
+      ],
+      "named_pa_hubs": [],
+      "marker_snippets": {
+        "fhir_base_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/"
+      },
+      "has_concrete_technical_spec": true
+    },
+    "primary_pdf_audit": null,
     "gemini_extraction": null
   },
   "regence": {
     "text_sha256": "e3ce1f51b1fc5b5ecb4a5f3c5d7d80de28b6e8057f36a7f473408a86a48e1c60",
-    "audited_at_utc": "2026-12-28T11:49:33Z",
+    "audited_at_utc": "2026-12-31T14:51:40Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1043,7 +1124,7 @@
   },
   "upmc-health-plan": {
     "text_sha256": "54c9f2d9418bfc297933c23fce9b616e9eb4e4eb7feb7bb437d39c3baa2b1506",
-    "audited_at_utc": "2026-12-28T11:49:00Z",
+    "audited_at_utc": "2026-12-31T14:51:23Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1080,8 +1161,8 @@
     "gemini_extraction": null
   },
   "geisinger": {
-    "text_sha256": "0b8e6cb65746a7fcb616593107adb51f73f7e6c3893888ef44ab70d8187fed80",
-    "audited_at_utc": "2026-12-28T11:49:39Z",
+    "text_sha256": "f1fae8a4b10eb39d5d23fa30b38f52c4af83eac74b4295f05cfabc209c790987",
+    "audited_at_utc": "2026-12-31T14:51:42Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1109,7 +1190,7 @@
   },
   "arkansas-bcbs": {
     "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "audited_at_utc": "2026-12-28T11:49:40Z",
+    "audited_at_utc": "2026-12-31T14:51:45Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1121,7 +1202,7 @@
   },
   "wellmark-bcbs": {
     "text_sha256": "575c4ee8a5b0132760c88ad145d7512c8cd75960f0e19a79558b86de775e1ab5",
-    "audited_at_utc": "2026-12-28T11:50:55Z",
+    "audited_at_utc": "2026-12-31T14:52:22Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1168,8 +1249,8 @@
     "gemini_extraction": null
   },
   "hpsj": {
-    "text_sha256": "889ccf0877a30df73b3c56249dc82185b499edf97f02ef4793ce91e38ccaad88",
-    "audited_at_utc": "2026-12-28T11:49:45Z",
+    "text_sha256": "527d2ebb13aec59eaa0f92ab7ebe6ff41aa00b7687c474a38920882df548fd11",
+    "audited_at_utc": "2026-12-31T14:51:52Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1196,12 +1277,18 @@
     "gemini_extraction": null
   },
   "bcbs-north-dakota": {
-    "text_sha256": "786cfd32d275e919aadbe24e199f94288268ed8d66fd89439c04758bfd573748",
-    "audited_at_utc": "2026-12-28T11:49:41Z",
+    "text_sha256": "02610378925df76b4a974d64279d08603e66c4fac790e2c12a6cc6d97520cbcc",
+    "audited_at_utc": "2026-12-31T14:51:50Z",
     "prescreen": {
       "epa_signal_detected": false,
-      "matched_categories": [],
-      "snippets": {}
+      "matched_categories": [
+        "availity"
+      ],
+      "snippets": {
+        "availity": [
+          "t for support. If you are a provider, please sign into your Availity account and use the live chat. Employers should contact their Account Executive"
+        ]
+      }
     },
     "technical_markers": {
       "matched_markers": [],
@@ -1312,8 +1399,8 @@
     "gemini_extraction": null
   },
   "kern-health-systems": {
-    "text_sha256": "cdf3160662d4b42b6e5db8b588c5dcee68a7b97723c7616485be2e5fde21be3f",
-    "audited_at_utc": "2026-12-28T11:49:47Z",
+    "text_sha256": "704ad52f234052f2e09e2ed625b0813772cc8613f0a6fe799299cc96402ef26c",
+    "audited_at_utc": "2026-12-31T14:51:55Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1330,8 +1417,8 @@
     "gemini_extraction": null
   },
   "ccah": {
-    "text_sha256": "13ab30e955cfa00277610f88633163d32dbc2e66ebdf2175944a18683e90183e",
-    "audited_at_utc": "2026-12-28T11:49:49Z",
+    "text_sha256": "ae61f5704d30fd6351d54cd6c5b4f3ece0f5b0d516ea3e34a2b29086b792b321",
+    "audited_at_utc": "2026-12-31T14:51:56Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -1339,7 +1426,7 @@
       ],
       "snippets": {
         "coming_soon": [
-          "LEARN MORE Prepare for the Medi-Cal FFS transition Starting January 1, 2027, certain Medi-Cal members will transition from Alliance managed care to Medi-Ca"
+          "flu vaccine. LEARN MORE Medi-Cal FFS provider toolkit As of January 1, 2027, certain Medi-Cal members have transitioned from Alliance managed care to Medi-"
         ]
       }
     },
@@ -1354,8 +1441,8 @@
     "gemini_extraction": null
   },
   "scfhp": {
-    "text_sha256": "f14ac52d885f564499d67471b0199d9ec202e87943a3b73b420d87a8d975eb95",
-    "audited_at_utc": "2026-12-28T11:49:54Z",
+    "text_sha256": "932f4d98f06b5906b08743a81fa229750bd1c1360b9fb0ef2bb54ba6813052aa",
+    "audited_at_utc": "2026-12-31T14:51:59Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1426,7 +1513,7 @@
           "url": "https://www.scfhp.com/media/p/19832/scfhp-prior-authorization-metrics-report-2025.pdf",
           "final_url": "https://res.cloudinary.com/dpmykpsih/image/upload/santa-clara-site-299/media/10b834372f224fe28dd4d54eab8a931e/scfhp-prior-authorization-metrics-report-2025.pdf",
           "http_status": 200,
-          "cache_status": "http_304_not_modified",
+          "cache_status": "sha256_unchanged",
           "page_title": "Prior Authorization Metrics Report",
           "visible_text_chars": 4082,
           "pdf_total_pages": 5,
@@ -1467,7 +1554,7 @@
   },
   "community-health-group-ca": {
     "text_sha256": "af4f6443ff5d6b201453564cb14b684ef045c5a38dac7dfe578def687f4ef02a",
-    "audited_at_utc": "2026-12-28T11:49:46Z",
+    "audited_at_utc": "2026-12-31T14:51:55Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -1499,7 +1586,7 @@
   },
   "hpsm": {
     "text_sha256": "5da3b19a9420c9ccc1dff50d0f33752615819e8ea452dee390d841a98f62e0ef",
-    "audited_at_utc": "2026-12-28T11:49:52Z",
+    "audited_at_utc": "2026-12-31T14:51:58Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1526,8 +1613,8 @@
     "gemini_extraction": null
   },
   "wellsense-health-plan": {
-    "text_sha256": "79d7f7090d2243e3ea5b9e9adbe1624bc68d50d171d129fcad50585d658c5104",
-    "audited_at_utc": "2026-12-28T11:50:15Z",
+    "text_sha256": "5daa8dcbc41de3a8ed1aa1572beabce7cb8ade874cca3935d20f6ea17f8645fc",
+    "audited_at_utc": "2026-12-31T14:52:18Z",
     "prescreen": {
       "epa_signal_detected": true,
       "matched_categories": [
@@ -1580,7 +1667,7 @@
           "url": "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_MA_Clarity.pdf?hsLang=en",
           "final_url": "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_MA_Clarity.pdf?hsLang=en",
           "http_status": 200,
-          "cache_status": "http_304_not_modified",
+          "cache_status": "sha256_unchanged",
           "page_title": "Massachusetts Clarity",
           "visible_text_chars": 0,
           "pdf_total_pages": 1,
@@ -1606,7 +1693,7 @@
           "url": "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_MassHealth.pdf?hsLang=en",
           "final_url": "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_MassHealth.pdf?hsLang=en",
           "http_status": 200,
-          "cache_status": "http_304_not_modified",
+          "cache_status": "sha256_unchanged",
           "page_title": "Massachusetts Medicaid",
           "visible_text_chars": 0,
           "pdf_total_pages": 1,
@@ -1632,7 +1719,7 @@
           "url": "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_NH_Clarity.pdf?hsLang=en",
           "final_url": "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_NH_Clarity.pdf?hsLang=en",
           "http_status": 200,
-          "cache_status": "http_304_not_modified",
+          "cache_status": "sha256_unchanged",
           "page_title": "New Hampshire Clarity",
           "visible_text_chars": 0,
           "pdf_total_pages": 1,
@@ -1658,7 +1745,7 @@
           "url": "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_NH_Medicaid.pdf?hsLang=en",
           "final_url": "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_NH_Medicaid.pdf?hsLang=en",
           "http_status": 200,
-          "cache_status": "http_304_not_modified",
+          "cache_status": "sha256_unchanged",
           "page_title": "New Hampshire Medicaid",
           "visible_text_chars": 0,
           "pdf_total_pages": 1,
@@ -1684,7 +1771,7 @@
           "url": "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_NH_Medicare.pdf?hsLang=en",
           "final_url": "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_NH_Medicare.pdf?hsLang=en",
           "http_status": 200,
-          "cache_status": "http_304_not_modified",
+          "cache_status": "sha256_unchanged",
           "page_title": "New Hampshire Medicare Advantage",
           "visible_text_chars": 0,
           "pdf_total_pages": 1,
@@ -1712,7 +1799,7 @@
   },
   "gold-coast-health-plan": {
     "text_sha256": "f5988c76ec7f71dfa65a71589b40e505d06eeec8827b3018acedef714449e6e9",
-    "audited_at_utc": "2026-12-28T11:49:50Z",
+    "audited_at_utc": "2026-12-31T14:51:57Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -1766,7 +1853,7 @@
   },
   "healthshare-of-oregon": {
     "text_sha256": "bcdd28d40aae15483d221197a5bef2224d8023aa4868d2e3139a5a0e2a2a18b9",
-    "audited_at_utc": "2026-12-28T11:49:57Z",
+    "audited_at_utc": "2026-12-31T14:52:04Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1784,7 +1871,7 @@
   },
   "healthfirst-ny": {
     "text_sha256": "d8c24fd4498314d9dfd43ee09a7b3331d28a6cc14aadd819a0c53dff0909a026",
-    "audited_at_utc": "2026-12-28T11:49:54Z",
+    "audited_at_utc": "2026-12-31T14:51:58Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1820,7 +1907,7 @@
   },
   "mcs-puerto-rico": {
     "text_sha256": "fcc6e0db5920e9dda494c25da44373cc84c03c2cbc3dea3b129d53e55e117857",
-    "audited_at_utc": "2026-12-28T11:49:56Z",
+    "audited_at_utc": "2026-12-31T14:52:13Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1838,7 +1925,7 @@
   },
   "sentara-health-plans": {
     "text_sha256": "31724b67ef7bd9f8a652bff71c074b52304e13e2057f3f49273c0b68aaf4cb24",
-    "audited_at_utc": "2026-12-28T11:49:56Z",
+    "audited_at_utc": "2026-12-31T14:51:59Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -1874,7 +1961,7 @@
   },
   "presbyterian-nm": {
     "text_sha256": "e68d79d68660250b3dc25f8ffecd7be8d1b2e040fe733c2bdc968e2f52bc89ca",
-    "audited_at_utc": "2026-12-28T11:50:01Z",
+    "audited_at_utc": "2026-12-31T14:52:06Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2151,7 +2238,7 @@
   },
   "health-partners-plan": {
     "text_sha256": "49db8d1254468cbc51df5fc2041ee7386ca2b73f131687d026fb49d756c91070",
-    "audited_at_utc": "2026-12-28T11:50:07Z",
+    "audited_at_utc": "2026-12-31T14:52:16Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2240,7 +2327,7 @@
   },
   "johns-hopkins-hp": {
     "text_sha256": "c09b724b67d4d1f27dfec58ad6d5980d3e61ce58bea1da96d1c51ae753ccad27",
-    "audited_at_utc": "2026-12-28T11:50:02Z",
+    "audited_at_utc": "2026-12-31T14:52:13Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2271,8 +2358,8 @@
     "gemini_extraction": null
   },
   "pacificsource": {
-    "text_sha256": "4ad53f429c4d22b6859fa347d07346242fe45b923e20dcd16777b4e3c1f7a639",
-    "audited_at_utc": "2026-12-28T11:50:07Z",
+    "text_sha256": "525430ea77ce2c85b1998355d7f765239cf3b855fe2865a684433ad1b69519c9",
+    "audited_at_utc": "2026-12-31T14:52:14Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2290,7 +2377,7 @@
   },
   "iehp": {
     "text_sha256": "745e52fa9a55266e1b84b8fdbe16b4d15d2ba7aa32409d1af7ac3881285254a6",
-    "audited_at_utc": "2026-12-28T11:49:43Z",
+    "audited_at_utc": "2026-12-31T14:51:51Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2317,8 +2404,8 @@
     "gemini_extraction": null
   },
   "triple-s-pr": {
-    "text_sha256": "ca39d04c5b754e835600e138e287a00924e2ac60531fad0c656b1952e6d1a0f9",
-    "audited_at_utc": "2026-12-28T11:49:46Z",
+    "text_sha256": "89ada9100e5d69b78ffea93aeda3a941cc869cc8e5f469b96402f1020e0b96bd",
+    "audited_at_utc": "2026-12-31T14:51:51Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2346,7 +2433,7 @@
   },
   "maryland-care": {
     "text_sha256": "d61648ebea6ce66ca1c1d3dc98b0b404b5a0051cf075f232eed02b888bc8830d",
-    "audited_at_utc": "2026-12-28T11:50:13Z",
+    "audited_at_utc": "2026-12-31T14:52:18Z",
     "prescreen": {
       "epa_signal_detected": true,
       "matched_categories": [
@@ -2370,7 +2457,7 @@
   },
   "alignment-healthcare": {
     "text_sha256": "1f535bcde23daf4f0e89eb27ee58b8c9753079b9f15e75e8b2d714bf30008de7",
-    "audited_at_utc": "2026-12-28T11:50:12Z",
+    "audited_at_utc": "2026-12-31T14:52:17Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2388,7 +2475,7 @@
   },
   "trillium-health-resources": {
     "text_sha256": "c5cc5e3be20f5bded96162efc4409ce1d912a75b64b8d20f382478c9c4302983",
-    "audited_at_utc": "2026-12-28T11:50:15Z",
+    "audited_at_utc": "2026-12-31T14:52:19Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2424,7 +2511,7 @@
   },
   "clover-health": {
     "text_sha256": "e1c2b788809a0ae1f9b81c5f54c5d92e176a944843740dc9e080d9a79b24d2bf",
-    "audited_at_utc": "2026-12-28T11:50:21Z",
+    "audited_at_utc": "2026-12-31T14:52:20Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2442,7 +2529,7 @@
   },
   "network-health": {
     "text_sha256": "f78ccc3446dbce0988d8a1b03f801f7d04045db623dc320cd04d3cac89896549",
-    "audited_at_utc": "2026-12-28T11:50:19Z",
+    "audited_at_utc": "2026-12-31T14:52:20Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2459,8 +2546,8 @@
     "gemini_extraction": null
   },
   "nhpri": {
-    "text_sha256": "a61475329e458c2744e8550bcdb607b335b3a2eb6071755313f3bc2ad4f36c57",
-    "audited_at_utc": "2026-12-28T11:50:19Z",
+    "text_sha256": "3066c0b2179e386d9d48436f9b29a1097e85b0c88176c0a43d3450708835456d",
+    "audited_at_utc": "2026-12-31T14:52:20Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2496,7 +2583,7 @@
   },
   "independent-health-ny": {
     "text_sha256": "d31259814470137adf65f1ba7c31633688cc3b1c75ea9cd173eb4577dedd491d",
-    "audited_at_utc": "2026-12-28T11:50:26Z",
+    "audited_at_utc": "2026-12-31T14:52:22Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2553,7 +2640,7 @@
           "url": "https://www.healthit.gov/isa/sites/isa/files/2020-07/USCDI-Version-1-July-2020-Errata-Final.pdf",
           "final_url": "https://isp.healthit.gov/sites/default/files/2020-07/USCDI-Version-1-July-2020-Errata-Final.pdf",
           "http_status": 200,
-          "cache_status": "http_304_not_modified",
+          "cache_status": "sha256_unchanged",
           "page_title": "ONC U.S. Core Data for Interoperability (USCDI) v1",
           "visible_text_chars": 11060,
           "pdf_total_pages": 14,
@@ -2614,7 +2701,7 @@
   },
   "mvp-health-care": {
     "text_sha256": "4941074fda9b75cc0f6b792b8d98b06d875c3f7c7b6a9c30e0a350160bef08a0",
-    "audited_at_utc": "2026-12-28T11:50:15Z",
+    "audited_at_utc": "2026-12-31T14:52:20Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -2675,7 +2762,7 @@
   },
   "mclaren-health-plan": {
     "text_sha256": "8d57c8eec90112e07eaf9051872f250731eabca39092cc3ca7bb3c4450d89056",
-    "audited_at_utc": "2026-12-28T11:50:14Z",
+    "audited_at_utc": "2026-12-31T14:52:18Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -2740,7 +2827,7 @@
           "url": "https://www.mclarenhealthplan.org/Uploads/Public/Documents/HealthPlan/documents/Interoperability%20FAQs%20Resources%20Regarding%20Privacy%20and%20Security.pdf",
           "final_url": "https://www.mclarenhealthplan.org/Uploads/Public/Documents/HealthPlan/documents/Interoperability%20FAQs%20Resources%20Regarding%20Privacy%20and%20Security.pdf",
           "http_status": 200,
-          "cache_status": "http_304_not_modified",
+          "cache_status": "sha256_unchanged",
           "page_title": "Interoperability FAQs \u2013 Resources Regarding Privacy and Security For Members",
           "visible_text_chars": 6271,
           "pdf_total_pages": 3,
@@ -2785,7 +2872,7 @@
   },
   "medstar-family-choice": {
     "text_sha256": "3614cb233d39e0aea8517b16e82140af996c40173452239773b268243d17365e",
-    "audited_at_utc": "2026-12-28T11:50:19Z",
+    "audited_at_utc": "2026-12-31T14:52:21Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2802,8 +2889,8 @@
     "gemini_extraction": null
   },
   "hap-henry-ford": {
-    "text_sha256": "e9986d4fd969ebac69aebed7d0dbf5d1b83fa10a31adabf285326f5e3787247a",
-    "audited_at_utc": "2026-12-28T11:50:20Z",
+    "text_sha256": "51a22ead5f52394ec1b7e2b30c1c484f0fba977db5bfcea3ee5f573087adcd55",
+    "audited_at_utc": "2026-12-31T14:52:20Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -2848,12 +2935,29 @@
     "gemini_extraction": null
   },
   "sanford-health-plan": {
-    "text_sha256": "3c81d2a3312baab78dadcf31fcf7789ae10621f5cbbf15f4d9a81fb6499e628f",
-    "audited_at_utc": "2026-12-28T11:50:27Z",
+    "text_sha256": "84f62ab66efaf9a6e4e0fb6f2da54d62f753a08d33a3b06ef98e53b35d1d3cde",
+    "audited_at_utc": "2026-12-31T14:52:23Z",
     "prescreen": {
-      "epa_signal_detected": false,
-      "matched_categories": [],
-      "snippets": {}
+      "epa_signal_detected": true,
+      "matched_categories": [
+        "cms_0057",
+        "payer_to_payer",
+        "provider_access"
+      ],
+      "snippets": {
+        "cms_0057": [
+          "he CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F). At Sanford Health Plan, we are committed to supporting secure, standards-base",
+          "(CMS) Interoperability and Prior Authorization Final Rule (CMS-0057), refer to the CMS-0057 Access Playbook and the Provider Manual for connection"
+        ],
+        "provider_access": [
+          "uthorization information maintained by Sanford Health Plan. Provider Access API The Provider Access API allows providers with an established treatment relation",
+          "maintained by Sanford Health Plan. Provider Access API The Provider Access API allows providers with an established treatment relationship to request secure a"
+        ],
+        "payer_to_payer": [
+          "ustomer service at (800) 752-5863 (TTY: 711) for assistance Payer-to-Payer API The Payer-to-Payer API supports the secure exchange of health information betwe",
+          ") 752-5863 (TTY: 711) for assistance Payer-to-Payer API The Payer-to-Payer API supports the secure exchange of health information between participating health"
+        ]
+      }
     },
     "technical_markers": {
       "matched_markers": [],
@@ -2922,7 +3026,7 @@
           "final_url": "https://www.sanfordhealthplan.com/-/media/files/documents/final_hp-b133-south-dakota-31195-cms-interoperability.pdf",
           "http_status": 200,
           "cache_status": "sha256_unchanged",
-          "page_title": "South Dakota issuer prior authorization metrics 2025",
+          "page_title": "2025 South Dakota Issuer Prior Authorization Metrics",
           "visible_text_chars": 3427,
           "pdf_total_pages": 2,
           "pdf_pages_read": 2,
@@ -2947,7 +3051,7 @@
             "workflow_environments": {},
             "lob_exclusions": []
           },
-          "origin_url": "https://www.sanfordhealthplan.com/interoperability-and-patient-access-rule",
+          "origin_url": "https://www.sanfordhealthplan.com/interoperability",
           "artifact_path": "data/raw/portals/sanford-health-plan/www_sanfordhealthplan_com_media_files_documents_final_hp_b133_south_dakota_31195_808096280b.pdf",
           "sha256": "7fb952c939e1ea001bcf8e475a35f4a5be1610bd6da8a952fd706bb5efde86bb",
           "source_kind": "gated_pdf",
@@ -2958,7 +3062,7 @@
           "final_url": "https://www.sanfordhealthplan.com/-/media/files/documents/final_hp-b134-minnesota-52346-cms-interoperability.pdf",
           "http_status": 200,
           "cache_status": "sha256_unchanged",
-          "page_title": "Minnesota issuer prior authorization metrics 2025",
+          "page_title": "2025 Minnesota Issuer Prior Authorization Metrics",
           "visible_text_chars": 3391,
           "pdf_total_pages": 2,
           "pdf_pages_read": 2,
@@ -2983,7 +3087,7 @@
             "workflow_environments": {},
             "lob_exclusions": []
           },
-          "origin_url": "https://www.sanfordhealthplan.com/interoperability-and-patient-access-rule",
+          "origin_url": "https://www.sanfordhealthplan.com/interoperability",
           "artifact_path": "data/raw/portals/sanford-health-plan/www_sanfordhealthplan_com_media_files_documents_final_hp_b134_minnesota_52346_cm_400a81f325.pdf",
           "sha256": "7dfdbb18a85262af1855475158f1306d37a751af85e2312814c195fa29d1944a",
           "source_kind": "gated_pdf",
@@ -2994,7 +3098,7 @@
           "final_url": "https://www.sanfordhealthplan.com/-/media/files/documents/final_hp-b132-north-dakota-89364-cms-interoperability.pdf",
           "http_status": 200,
           "cache_status": "sha256_unchanged",
-          "page_title": "North Dakota issuer prior authorization metrics 2025",
+          "page_title": "2025 North Dakota Issuer Prior Authorization Metrics",
           "visible_text_chars": 3423,
           "pdf_total_pages": 2,
           "pdf_pages_read": 2,
@@ -3019,7 +3123,7 @@
             "workflow_environments": {},
             "lob_exclusions": []
           },
-          "origin_url": "https://www.sanfordhealthplan.com/interoperability-and-patient-access-rule",
+          "origin_url": "https://www.sanfordhealthplan.com/interoperability",
           "artifact_path": "data/raw/portals/sanford-health-plan/www_sanfordhealthplan_com_media_files_documents_final_hp_b132_north_dakota_89364_d0035392df.pdf",
           "sha256": "9ca99cc85e423f76e086a9bb021d7bce5cd2bc822018dc94a803f990acda237a",
           "source_kind": "gated_pdf",
@@ -3049,7 +3153,7 @@
   },
   "texas-childrens-hp": {
     "text_sha256": "5636f262c444b0a6a8b1c46fb88651a62e2a13a7c6fab156b183c1486721b558",
-    "audited_at_utc": "2026-12-28T11:50:05Z",
+    "audited_at_utc": "2026-12-31T14:52:15Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -3103,7 +3207,7 @@
           "url": "https://www.texaschildrenshealthplan.org/sites/default/files/2026-03/MK-2603-539%20PRIOR%20AUTHORIZATION%20PDF%20%28With%20Metrics%29.pdf",
           "final_url": "https://www.texaschildrenshealthplan.org/sites/default/files/2026-03/MK-2603-539%20PRIOR%20AUTHORIZATION%20PDF%20%28With%20Metrics%29.pdf",
           "http_status": 200,
-          "cache_status": "http_304_not_modified",
+          "cache_status": "sha256_unchanged",
           "page_title": "Prior Authorization Metrics PDF",
           "visible_text_chars": 4321,
           "pdf_total_pages": 4,
@@ -3138,7 +3242,7 @@
   },
   "bcbs-rhode-island": {
     "text_sha256": "5cedb3c6b2c2cffb8bbd9a5442df05f08b6b4414d7766a845314ff0e178c4f3a",
-    "audited_at_utc": "2026-12-28T11:50:26Z",
+    "audited_at_utc": "2026-12-31T14:52:22Z",
     "prescreen": {
       "epa_signal_detected": true,
       "matched_categories": [
@@ -3197,7 +3301,7 @@
   },
   "blue-kc": {
     "text_sha256": "9bf058364efbff842c7e7dd7f35a95e57982d2c8e6357bb0c145f744e7dc13b7",
-    "audited_at_utc": "2026-12-28T11:50:29Z",
+    "audited_at_utc": "2026-12-31T14:52:22Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -3222,7 +3326,7 @@
   },
   "parkland-community-hp": {
     "text_sha256": "95bda6fd57b295a395852ec05a02007a42bc2a39729808b00bd4c1b689169550",
-    "audited_at_utc": "2026-12-28T11:50:31Z",
+    "audited_at_utc": "2026-12-31T14:52:23Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -3240,7 +3344,7 @@
   },
   "fallon-health": {
     "text_sha256": "b4cf87d7dfdffd712e787ff45d381c0011dbb0f77317273843b8f2adb8167111",
-    "audited_at_utc": "2026-12-28T11:50:36Z",
+    "audited_at_utc": "2026-12-31T14:52:24Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -3392,7 +3496,7 @@
   },
   "mgb-health-plan": {
     "text_sha256": "2e9d978a1cf219cfa59fe6fc901783f1ad63788444daf6b3c94d8d1738e67043",
-    "audited_at_utc": "2026-12-28T11:50:30Z",
+    "audited_at_utc": "2026-12-31T14:52:24Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -3419,7 +3523,7 @@
   },
   "sharp-health-plan": {
     "text_sha256": "36dbefeba006d4d5126e081955d47d3cbd2e63ff19641209b49399e9864f8c00",
-    "audited_at_utc": "2026-12-28T11:50:39Z",
+    "audited_at_utc": "2026-12-31T14:52:25Z",
     "prescreen": {
       "epa_signal_detected": true,
       "matched_categories": [
@@ -3489,7 +3593,7 @@
   },
   "healthspring": {
     "text_sha256": "77bb728f0ccce20313373a0104c80718ebf564de45485a4d6649d0eb5c1b2af7",
-    "audited_at_utc": "2026-12-28T11:50:24Z",
+    "audited_at_utc": "2026-12-31T14:52:22Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -3507,7 +3611,7 @@
   },
   "cook-childrens-hp": {
     "text_sha256": "12a072812e7b76d0c9becc9b1469a85a6fe6e8b8a5d9033d8b22de0d99fde615",
-    "audited_at_utc": "2026-12-28T11:50:36Z",
+    "audited_at_utc": "2026-12-31T14:52:25Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -3543,7 +3647,7 @@
   },
   "university-of-utah-health-plans": {
     "text_sha256": "5a88b707c15565a5b2c8c1901a5242b983ad1c6c5b4a4673376e26bbe5f9e0b3",
-    "audited_at_utc": "2026-12-28T11:50:50Z",
+    "audited_at_utc": "2026-12-31T14:52:31Z",
     "prescreen": {
       "epa_signal_detected": true,
       "matched_categories": [
@@ -3581,7 +3685,7 @@
   },
   "medical-mutual-of-ohio": {
     "text_sha256": "1f0e89aab66486e91eba166dee634e0c30032d65473e641fa7ef037a076d4a0e",
-    "audited_at_utc": "2026-12-28T11:50:39Z",
+    "audited_at_utc": "2026-12-31T14:52:27Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -3608,8 +3712,8 @@
     "gemini_extraction": null
   },
   "baylor-scott-white-hp": {
-    "text_sha256": "cbe74f19cc07afc15dc2eded0289f387c6e14f669cdcc3b4d098c153903a5a75",
-    "audited_at_utc": "2026-12-28T11:50:44Z",
+    "text_sha256": "8dd91c9d0c4dbccc11a974e951c35fdd463e12422256c220149796244e7e356b",
+    "audited_at_utc": "2026-12-31T14:52:29Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [],
@@ -3627,7 +3731,7 @@
   },
   "cdphp": {
     "text_sha256": "7e3637dd7661478ec3146f88a4d1d74ade547f5e7337a6776be55b650de37fb3",
-    "audited_at_utc": "2026-12-28T11:50:51Z",
+    "audited_at_utc": "2026-12-31T14:52:31Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -3661,7 +3765,7 @@
   },
   "careoregon": {
     "text_sha256": "f8995279b3f460be34524e8ecb513b422275296ce7a4c126a166e23e78226d39",
-    "audited_at_utc": "2026-12-28T11:50:44Z",
+    "audited_at_utc": "2026-12-31T14:52:26Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -3689,7 +3793,7 @@
   },
   "security-health-plan": {
     "text_sha256": "822ecfea96b58b385e58a023287753895ff5127ad4c805fab1ae39b6b371e9f6",
-    "audited_at_utc": "2026-12-28T11:50:59Z",
+    "audited_at_utc": "2026-12-31T14:52:38Z",
     "prescreen": {
       "epa_signal_detected": false,
       "matched_categories": [
@@ -3859,7 +3963,7 @@
       },
       "artifact_path": "data/raw/portals/uhc-optum/www_uhcprovider_com_en_restricted_data_exchange_html_1a398e9d1a.pdf",
       "origin_url": "watch_url",
-      "cached_at_utc": "2026-12-28T11:49:10Z"
+      "cached_at_utc": "2026-12-31T14:51:31Z"
     },
     "https://chppayment.christushealth.org/documents/CHRISTUSHealth/Evergreen/Api/CHRISTUS-Health-Plan-Provider-Directory-FHIR-API%20(6)%201.pdf": {
       "sha256": "cc40987919781db09a7c7891a0c8c56414dbfeef464770fabf51c7f0653c02fa",
@@ -3913,12 +4017,12 @@
       },
       "artifact_path": "data/raw/portals/christus-health-plan/chppayment_christushealth_org_documents_christushealth_evergreen_api_christus_he_2838b88e11.pdf",
       "origin_url": "https://www.christushealthplan.org/privacy-and-patient-rights/interoperability/provider-directory-api",
-      "cached_at_utc": "2026-12-21T13:06:20Z"
+      "cached_at_utc": "2026-12-31T14:51:29Z"
     },
     "https://www.bcbsil.com/docs/provider/il/education/forms/il-uniform-pa-form.pdf": {
       "sha256": "9c0f93324c7e6664213801763d406793c178eecc2a498cdcae95ed36d759fde2",
-      "etag": "\"194a8-662dfcf195a86-gzip\"",
-      "last_modified": "Fri, 18 Dec 2026 03:07:32 GMT",
+      "etag": "\"194a8-663dfd76e9985-gzip\"",
+      "last_modified": "Wed, 30 Dec 2026 20:35:03 GMT",
       "final_url": "https://www.bcbsil.com/docs/provider/il/education/forms/il-uniform-pa-form.pdf",
       "page_title": "submit the uniform prior authorization form",
       "pdf_bytes": 103592,
@@ -3942,12 +4046,12 @@
       },
       "artifact_path": "data/raw/portals/hcsc/www_bcbsil_com_docs_provider_il_education_forms_il_uniform_pa_form_pdf_f8bf876835.pdf",
       "origin_url": "https://www.bcbsil.com/provider/claims/claims-eligibility/utilization-management/prior-authorization",
-      "cached_at_utc": "2026-12-21T13:06:22Z"
+      "cached_at_utc": "2026-12-31T14:51:34Z"
     },
     "https://www.highmark.com/content/dam/digital-marketing/en/highmark/highmarkdotcom/pdfs/patient-access-api.pdf": {
       "sha256": "4b6f2a206743ba0165e401f4c06555120e73089ee5403b128f4ed7f01a8204d2",
-      "etag": "\"2b62a-6633d7ea11334\"",
-      "last_modified": "Tue, 22 Dec 2026 18:53:48 GMT",
+      "etag": "\"2b62a-6633a73fd8921\"",
+      "last_modified": "Tue, 22 Dec 2026 15:16:05 GMT",
       "final_url": "https://www.highmark.com/content/dam/digital-marketing/en/highmark/highmarkdotcom/pdfs/patient-access-api.pdf",
       "page_title": "1. Patient Access API (Enhanced)",
       "pdf_bytes": 177706,
@@ -3978,7 +4082,7 @@
       },
       "artifact_path": "data/raw/portals/highmark/www_highmark_com_content_dam_digital_marketing_en_highmark_highmarkdotcom_pdfs_p_7fca0a4341.pdf",
       "origin_url": "https://www.highmark.com/cms-onc-interoperability-prior-authorization-rule",
-      "cached_at_utc": "2026-12-28T11:49:35Z"
+      "cached_at_utc": "2026-12-31T14:51:49Z"
     },
     "https://www.lablue.com/-/media/Files/Footer/Third-Party%20Client%20Application%20Onboarding%20Guide%20pdf.pdf": {
       "sha256": "ba0f36e23d2a66dba5195b192e5ac5cf9011db8fc527ec64532035a387c30886",
@@ -4010,12 +4114,12 @@
       },
       "artifact_path": "data/raw/portals/bcbs-la/www_lablue_com_media_files_footer_third_party_20client_20application_20onboardin_ab8e523fdb.pdf",
       "origin_url": "https://www.lablue.com/footer/third-party-apps",
-      "cached_at_utc": "2026-12-21T13:06:23Z"
+      "cached_at_utc": "2026-12-31T14:51:39Z"
     },
     "https://www.highmark.com/content/dam/digital-marketing/en/highmark/highmarkdotcom/pdfs/provider-access-api.pdf": {
       "sha256": "9c4a36e785e3181543d7738f88ca44596f72cadc2825967557c0afe9a5a81d6a",
-      "etag": "\"1fa95-6633a81ebda0b\"",
-      "last_modified": "Tue, 22 Dec 2026 15:19:59 GMT",
+      "etag": "\"1fa95-66339d5adbd14\"",
+      "last_modified": "Tue, 22 Dec 2026 14:31:49 GMT",
       "final_url": "https://www.highmark.com/content/dam/digital-marketing/en/highmark/highmarkdotcom/pdfs/provider-access-api.pdf",
       "page_title": "2. Provider Access API (NEW)",
       "pdf_bytes": 129685,
@@ -4042,12 +4146,12 @@
       },
       "artifact_path": "data/raw/portals/highmark/www_highmark_com_content_dam_digital_marketing_en_highmark_highmarkdotcom_pdfs_p_7256b7addf.pdf",
       "origin_url": "https://www.highmark.com/cms-onc-interoperability-prior-authorization-rule",
-      "cached_at_utc": "2026-12-28T11:49:35Z"
+      "cached_at_utc": "2026-12-31T14:51:49Z"
     },
     "https://www.bcbsil.com/docs/provider/il/education/ivr-caller-guide-bh-ip-preauth.pdf": {
       "sha256": "ad39db4ea95838fa263eb231cef670619a01abd4bc00e0f824527f2c78c1645d",
-      "etag": "\"4a9e1-662df42655ef8-gzip\"",
-      "last_modified": "Fri, 18 Dec 2026 02:28:11 GMT",
+      "etag": "\"4a9e1-663ec08d24eef-gzip\"",
+      "last_modified": "Thu, 31 Dec 2026 11:07:51 GMT",
       "final_url": "https://www.bcbsil.com/docs/provider/il/education/ivr-caller-guide-bh-ip-preauth.pdf",
       "page_title": "Behavioral Health Inpatient Prior Authorization IVR Caller Guide",
       "pdf_bytes": 305633,
@@ -4075,12 +4179,12 @@
       },
       "artifact_path": "data/raw/portals/hcsc/www_bcbsil_com_docs_provider_il_education_ivr_caller_guide_bh_ip_preauth_pdf_cce092380b.pdf",
       "origin_url": "https://www.bcbsil.com/provider/claims/claims-eligibility/utilization-management/prior-authorization",
-      "cached_at_utc": "2026-12-21T13:06:24Z"
+      "cached_at_utc": "2026-12-31T14:51:36Z"
     },
     "https://www.highmark.com/content/dam/digital-marketing/en/highmark/highmarkdotcom/pdfs/payer-to-payer-api.pdf": {
       "sha256": "a472cc7edec32f54eb3866161991fcebbc2f4f8473654e7bba462898550555a9",
-      "etag": "\"23fb0-6633f6fc9e508\"",
-      "last_modified": "Tue, 22 Dec 2026 21:12:49 GMT",
+      "etag": "\"23fb0-66340a7ad0fa6\"",
+      "last_modified": "Tue, 22 Dec 2026 22:40:02 GMT",
       "final_url": "https://www.highmark.com/content/dam/digital-marketing/en/highmark/highmarkdotcom/pdfs/payer-to-payer-api.pdf",
       "page_title": "3. Payer-to-Payer API (NEW)",
       "pdf_bytes": 147376,
@@ -4112,12 +4216,12 @@
       },
       "artifact_path": "data/raw/portals/highmark/www_highmark_com_content_dam_digital_marketing_en_highmark_highmarkdotcom_pdfs_p_59de4a3d0a.pdf",
       "origin_url": "https://www.highmark.com/cms-onc-interoperability-prior-authorization-rule",
-      "cached_at_utc": "2026-12-28T11:49:35Z"
+      "cached_at_utc": "2026-12-31T14:51:49Z"
     },
     "https://www.bcbsil.com/docs/provider/il/education/inpatient-preauth.pdf": {
       "sha256": "f7d4574ccfc51e86db0900334555d295f100320efebc7c60fffc9f016119c1a5",
-      "etag": "\"59acc-662e3ed9d76fe-gzip\"",
-      "last_modified": "Fri, 18 Dec 2026 08:02:23 GMT",
+      "etag": "W/\"59acc-663deb0e845a0-gzip\"",
+      "last_modified": "Wed, 30 Dec 2026 19:12:42 GMT",
       "final_url": "https://www.bcbsil.com/docs/provider/il/education/inpatient-preauth.pdf",
       "page_title": "Inpatient Prior Authorization - IVR Caller Guide",
       "pdf_bytes": 367308,
@@ -4148,12 +4252,12 @@
       },
       "artifact_path": "data/raw/portals/hcsc/www_bcbsil_com_docs_provider_il_education_inpatient_preauth_pdf_b46122b19b.pdf",
       "origin_url": "https://www.bcbsil.com/provider/claims/claims-eligibility/utilization-management/prior-authorization",
-      "cached_at_utc": "2026-12-21T13:06:24Z"
+      "cached_at_utc": "2026-12-31T14:51:36Z"
     },
     "https://www.highmark.com/content/dam/digital-marketing/en/highmark/highmarkdotcom/pdfs/prior-authorization-api.pdf": {
       "sha256": "01a993cbfc5bdbd197952fe185c6c72e6cd88e76a1ba75c09120a08a93d49070",
-      "etag": "\"227a9-6633a818d637f\"",
-      "last_modified": "Tue, 22 Dec 2026 15:19:53 GMT",
+      "etag": "\"227a9-6633a7413d820\"",
+      "last_modified": "Tue, 22 Dec 2026 15:16:06 GMT",
       "final_url": "https://www.highmark.com/content/dam/digital-marketing/en/highmark/highmarkdotcom/pdfs/prior-authorization-api.pdf",
       "page_title": "4. Prior Authorization API (NEW)",
       "pdf_bytes": 141225,
@@ -4177,14 +4281,14 @@
         "marker_snippets": {},
         "has_concrete_technical_spec": false
       },
-      "artifact_path": "data/raw/portals/bcbs-wyoming/www_highmark_com_content_dam_digital_marketing_en_highmark_highmarkdotcom_pdfs_p_1edc70254e.pdf",
-      "origin_url": "https://www.bcbswy.com/interoperability-prior-authorization-rule/",
-      "cached_at_utc": "2026-12-28T11:50:02Z"
+      "artifact_path": "data/raw/portals/highmark/www_highmark_com_content_dam_digital_marketing_en_highmark_highmarkdotcom_pdfs_p_1edc70254e.pdf",
+      "origin_url": "https://www.highmark.com/cms-onc-interoperability-prior-authorization-rule",
+      "cached_at_utc": "2026-12-31T14:51:50Z"
     },
     "https://www.bcbsil.com/docs/provider/il/education/outpatient-preauth.pdf": {
       "sha256": "da6787d4c532d9e0b69fb2603edea0bd96f035637a5aed0b76df9483bb1ef91b",
-      "etag": "W/\"5a5ba-662e6fea50651-gzip\"",
-      "last_modified": "Fri, 18 Dec 2026 11:41:54 GMT",
+      "etag": "\"5a5ba-663df465b2fc0-gzip\"",
+      "last_modified": "Wed, 30 Dec 2026 19:54:29 GMT",
       "final_url": "https://www.bcbsil.com/docs/provider/il/education/outpatient-preauth.pdf",
       "page_title": "Outpatient Prior Authorization - IVR Caller Guide",
       "pdf_bytes": 370106,
@@ -4215,12 +4319,12 @@
       },
       "artifact_path": "data/raw/portals/hcsc/www_bcbsil_com_docs_provider_il_education_outpatient_preauth_pdf_56a0b1bf15.pdf",
       "origin_url": "https://www.bcbsil.com/provider/claims/claims-eligibility/utilization-management/prior-authorization",
-      "cached_at_utc": "2026-12-21T13:06:25Z"
+      "cached_at_utc": "2026-12-31T14:51:38Z"
     },
     "https://www.bcbsil.com/docs/provider/il/education/preauth-check-status.pdf": {
       "sha256": "5b71c581a59df1545809d5e0068caa614db65d11031768e13b0ed8abf9c102ba",
-      "etag": "\"51d69-662dffd6a64fd-gzip\"",
-      "last_modified": "Fri, 18 Dec 2026 03:20:29 GMT",
+      "etag": "\"51d69-663df34beaf98-gzip\"",
+      "last_modified": "Wed, 30 Dec 2026 19:49:34 GMT",
       "final_url": "https://www.bcbsil.com/docs/provider/il/education/preauth-check-status.pdf",
       "page_title": "Prior Authorization: Check Request Status - IVR Caller Guide",
       "pdf_bytes": 335209,
@@ -4251,7 +4355,7 @@
       },
       "artifact_path": "data/raw/portals/hcsc/www_bcbsil_com_docs_provider_il_education_preauth_check_status_pdf_dd2fbf8e38.pdf",
       "origin_url": "https://www.bcbsil.com/provider/claims/claims-eligibility/utilization-management/prior-authorization",
-      "cached_at_utc": "2026-12-21T13:06:26Z"
+      "cached_at_utc": "2026-12-31T14:51:38Z"
     },
     "https://assets.azblue.com/m/3a748505efc6198f/original/2025-ACA-Prior-Auth-Metrics-Report.pdf": {
       "sha256": "a55f51d9fef968c913b0cf182615a48d9e0015f4c1a30195e95d3cf58002d6fb",
@@ -4286,7 +4390,7 @@
       },
       "artifact_path": "data/raw/portals/bcbs-az/assets_azblue_com_m_3a748505efc6198f_original_2025_aca_prior_auth_metrics_report_3cd203851f.pdf",
       "origin_url": "https://www.azblue.com/interoperability",
-      "cached_at_utc": "2026-12-28T11:49:34Z"
+      "cached_at_utc": "2026-12-31T14:51:40Z"
     },
     "https://assets.azblue.com/m/4f85025f7b61a595/original/2025-MA-Prior-Auth-Metrics-Report.pdf": {
       "sha256": "35a48f477a0595e86c666e26e91b37f9fcf6832ce986b88d8dbee01318681a64",
@@ -4322,7 +4426,7 @@
       },
       "artifact_path": "data/raw/portals/bcbs-az/assets_azblue_com_m_4f85025f7b61a595_original_2025_ma_prior_auth_metrics_report__2d40d8d209.pdf",
       "origin_url": "https://www.azblue.com/interoperability",
-      "cached_at_utc": "2026-12-28T11:49:34Z"
+      "cached_at_utc": "2026-12-31T14:51:40Z"
     },
     "https://providers.carelonmedicalbenefitsmanagement.com/postacute/wp-content/uploads/sites/52/2023/04/Carelon_DMEPOS-Prior-Authorization-Request-Form_fillable-07.24.23-101926.pdf": {
       "sha256": "1e75789be4ecdc89fdfd3593dab0c6b8c7bb983e260758f28ecdf0aaf7f9d979",
@@ -4352,9 +4456,9 @@
         "marker_snippets": {},
         "has_concrete_technical_spec": false
       },
-      "artifact_path": "data/raw/portals/elevance-anthem/providers_carelonmedicalbenefitsmanagement_com_postacute_wp_content_uploads_site_e8f205342c.pdf",
+      "artifact_path": "data/raw/portals/_shared_carelon/providers_carelonmedicalbenefitsmanagement_com_postacute_wp_content_uploads_site_e8f205342c.pdf",
       "origin_url": "https://providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program/",
-      "cached_at_utc": "2026-12-21T13:06:35Z"
+      "cached_at_utc": "2026-12-31T14:53:20Z"
     },
     "https://www.point32health.org/documents/sample-prior-authorization-indicators-pp": {
       "sha256": "9d88bb961ebb3ae66c34c5c1ef11df5c031a82a6d3fd4679f4d02cc566fa8402",
@@ -4385,7 +4489,7 @@
       },
       "artifact_path": "data/raw/portals/point32health/www_point32health_org_documents_sample_prior_authorization_indicators_pp_27c25cd123.pdf",
       "origin_url": "sitemap_discovered",
-      "cached_at_utc": "2026-12-28T11:49:40Z"
+      "cached_at_utc": "2026-12-31T14:51:45Z"
     },
     "https://www.point32health.org/documents/thp-oncology-standard-prior-authorization-form": {
       "sha256": "daf3b722bd4321f88e438deeafa088357d1735dad71398ec62160ee583d0adfb",
@@ -4416,7 +4520,7 @@
       },
       "artifact_path": "data/raw/portals/point32health/www_point32health_org_documents_thp_oncology_standard_prior_authorization_form_657e0df292.pdf",
       "origin_url": "sitemap_discovered",
-      "cached_at_utc": "2026-12-28T11:49:42Z"
+      "cached_at_utc": "2026-12-31T14:51:45Z"
     },
     "https://www.point32health.org/documents/thp-prior-authorization-submission-and-inquiry-qrg": {
       "sha256": "9a61f8a65e031daa9509d9e2e8a1974776cf6de7fe794994284c4c5ac417438c",
@@ -4447,7 +4551,7 @@
       },
       "artifact_path": "data/raw/portals/point32health/www_point32health_org_documents_thp_prior_authorization_submission_and_inquiry_q_25ffb62f79.pdf",
       "origin_url": "sitemap_discovered",
-      "cached_at_utc": "2026-12-28T11:49:42Z"
+      "cached_at_utc": "2026-12-31T14:51:46Z"
     },
     "https://www.point32health.org/documents/d-1-prior-authorization-policy-pm": {
       "sha256": "5d51edc35eb58c01daabe6ba489d1eb9fd0bbdb5cc67c20d7f19607f42eb8e63",
@@ -4491,7 +4595,7 @@
       },
       "artifact_path": "data/raw/portals/point32health/www_point32health_org_documents_d_1_prior_authorization_policy_pm_e2f9a1d2a8.pdf",
       "origin_url": "sitemap_discovered",
-      "cached_at_utc": "2026-12-28T11:49:42Z"
+      "cached_at_utc": "2026-12-31T14:51:47Z"
     },
     "https://www.point32health.org/documents/g-notification-prior-auth-denial-appeals-pm": {
       "sha256": "8d6d56ebe7fcbd8e6810d1268376a844f99deabec7f7de051ddbab2ad4e58643",
@@ -4527,7 +4631,7 @@
       },
       "artifact_path": "data/raw/portals/point32health/www_point32health_org_documents_g_notification_prior_auth_denial_appeals_pm_e8ddae1688.pdf",
       "origin_url": "sitemap_discovered",
-      "cached_at_utc": "2026-12-28T11:49:44Z"
+      "cached_at_utc": "2026-12-31T14:51:48Z"
     },
     "https://www.point32health.org/documents/masshealth-dme-medical-supplies-prior-auth-form-1": {
       "sha256": "cab625a708179a98341b6f7da009986d28125d76c37e53ab8a4ce6f7dcc857a4",
@@ -4556,7 +4660,7 @@
       },
       "artifact_path": "data/raw/portals/point32health/www_point32health_org_documents_masshealth_dme_medical_supplies_prior_auth_form__2b046cbb53.pdf",
       "origin_url": "sitemap_discovered",
-      "cached_at_utc": "2026-12-28T11:49:48Z"
+      "cached_at_utc": "2026-12-31T14:51:49Z"
     },
     "https://www.point32health.org/documents/rit-personal-assistance-supports-prior-authoriza-form": {
       "sha256": "8c052af53e5d9b3d6e25ae58d26cb683da338281c2c8409ca8b820fcdf089563",
@@ -4585,7 +4689,7 @@
       },
       "artifact_path": "data/raw/portals/point32health/www_point32health_org_documents_rit_personal_assistance_supports_prior_authoriza_8120957e9a.pdf",
       "origin_url": "sitemap_discovered",
-      "cached_at_utc": "2026-12-28T11:49:48Z"
+      "cached_at_utc": "2026-12-31T14:51:50Z"
     },
     "https://www.point32health.org/documents/rit-prior-authorization-request-form": {
       "sha256": "a61ffe25fe87dba351d44dc21077b98744c0cbf3faa17994c5ab2df8407e96e6",
@@ -4614,7 +4718,7 @@
       },
       "artifact_path": "data/raw/portals/point32health/www_point32health_org_documents_rit_prior_authorization_request_form_a06758c95f.pdf",
       "origin_url": "sitemap_discovered",
-      "cached_at_utc": "2026-12-28T11:49:49Z"
+      "cached_at_utc": "2026-12-31T14:51:50Z"
     },
     "https://www.elevancehealth.com/content/dam/elevance-health/articles/ppi_assets/52/Advancing%20Interoperability%20Requires%20Close%20Collaboration%20between%20Plans%20and%20Providers.pdf": {
       "sha256": "c6d3516b93f2c59a91da1cf1af08c311e56d86bef4587ef4155a89a65995efec",
@@ -4683,7 +4787,7 @@
       },
       "artifact_path": "data/raw/portals/elevance-anthem/www_elevancehealth_com_content_dam_elevance_health_articles_ppi_assets_52_advanc_b5c2275a67.pdf",
       "origin_url": "https://www.elevancehealth.com/public-policy-institute/advancing-interoperability-requires-close-collaboration-between-plans-and-providers",
-      "cached_at_utc": "2026-12-21T13:06:45Z"
+      "cached_at_utc": "2026-12-31T14:52:14Z"
     },
     "https://www.point32health.org/documents/standardized-prior-authorization-request-form": {
       "sha256": "f1ba3fdc6cb01a4b45e28172ee0f54d334f2cc64f55ec31c0a0bbdf535cfe3f0",
@@ -4724,7 +4828,7 @@
       },
       "artifact_path": "data/raw/portals/point32health/www_point32health_org_documents_standardized_prior_authorization_request_form_4b798927fb.pdf",
       "origin_url": "sitemap_discovered",
-      "cached_at_utc": "2026-12-28T11:49:51Z"
+      "cached_at_utc": "2026-12-31T14:51:51Z"
     },
     "https://www.scfhp.com/media/p/19832/scfhp-prior-authorization-metrics-report-2025.pdf": {
       "sha256": "c68dd4f75599d8598bcf3ccd6b0dbb324b0efab8fe50fde3d2b135da0a1a80e9",
@@ -4761,7 +4865,7 @@
       },
       "artifact_path": "data/raw/portals/scfhp/www_scfhp_com_media_p_19832_scfhp_prior_authorization_metrics_report_2025_pdf_46a6345fbd.pdf",
       "origin_url": "https://www.scfhp.com/",
-      "cached_at_utc": "2026-12-21T13:06:52Z"
+      "cached_at_utc": "2026-12-31T14:51:59Z"
     },
     "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_MA_Clarity.pdf?hsLang=en": {
       "sha256": "a225b752dbd2760c5cda6fe74443b1db94e720ced69fb478e154ca0404dba40f",
@@ -4785,7 +4889,7 @@
       },
       "artifact_path": "data/raw/portals/wellsense-health-plan/www_wellsense_org_hubfs_about_interoperability_prior_auth_report_cy2025_ma_clari_0f4b91e25a.pdf",
       "origin_url": "https://www.wellsense.org/about-us/interoperability",
-      "cached_at_utc": "2026-12-21T13:06:53Z"
+      "cached_at_utc": "2026-12-31T14:52:08Z"
     },
     "https://www.point32health.org/documents/navigating-prior-authorization-qrg": {
       "sha256": "7483fefb292746d1bbef13e1072d0205bf7891b51b9ed790124e50ccc5821fb5",
@@ -4834,7 +4938,7 @@
       },
       "artifact_path": "data/raw/portals/point32health/www_point32health_org_documents_navigating_prior_authorization_qrg_d0130e6fbf.pdf",
       "origin_url": "sitemap_discovered",
-      "cached_at_utc": "2026-12-28T11:50:02Z"
+      "cached_at_utc": "2026-12-31T14:51:57Z"
     },
     "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_MassHealth.pdf?hsLang=en": {
       "sha256": "1e006a5bd0f9a5268d49cc482c3e1588c64a9f21652c04be955f5d5bbc76a2cd",
@@ -4858,7 +4962,7 @@
       },
       "artifact_path": "data/raw/portals/wellsense-health-plan/www_wellsense_org_hubfs_about_interoperability_prior_auth_report_cy2025_massheal_9843db890b.pdf",
       "origin_url": "https://www.wellsense.org/about-us/interoperability",
-      "cached_at_utc": "2026-12-21T13:07:00Z"
+      "cached_at_utc": "2026-12-31T14:52:14Z"
     },
     "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_NH_Clarity.pdf?hsLang=en": {
       "sha256": "1ad0aae9ab9c6583fda1083da685388f7e9e22627f43edda703ed72924c36887",
@@ -4882,7 +4986,7 @@
       },
       "artifact_path": "data/raw/portals/wellsense-health-plan/www_wellsense_org_hubfs_about_interoperability_prior_auth_report_cy2025_nh_clari_bef9ca59f5.pdf",
       "origin_url": "https://www.wellsense.org/about-us/interoperability",
-      "cached_at_utc": "2026-12-21T13:07:06Z"
+      "cached_at_utc": "2026-12-31T14:52:16Z"
     },
     "https://www.texaschildrenshealthplan.org/sites/default/files/2026-03/MK-2603-539%20PRIOR%20AUTHORIZATION%20PDF%20%28With%20Metrics%29.pdf": {
       "sha256": "163b017717ef0e62796cac59e246b2baeee2066f3002558acffd632a54fe1801",
@@ -4913,7 +5017,7 @@
       },
       "artifact_path": "data/raw/portals/texas-childrens-hp/www_texaschildrenshealthplan_org_sites_default_files_2026_03_mk_2603_539_20prior_776ff993fd.pdf",
       "origin_url": "https://www.texaschildrenshealthplan.org/interoperability",
-      "cached_at_utc": "2026-12-21T13:07:09Z"
+      "cached_at_utc": "2026-12-31T14:52:15Z"
     },
     "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_NH_Medicaid.pdf?hsLang=en": {
       "sha256": "a9dc6385ab871a9507e4815ac98aa35b7b5c6bb87c6f9d6bd90e54c8a1d13d31",
@@ -4937,7 +5041,7 @@
       },
       "artifact_path": "data/raw/portals/wellsense-health-plan/www_wellsense_org_hubfs_about_interoperability_prior_auth_report_cy2025_nh_medic_dea2442d5a.pdf",
       "origin_url": "https://www.wellsense.org/about-us/interoperability",
-      "cached_at_utc": "2026-12-21T13:07:10Z"
+      "cached_at_utc": "2026-12-31T14:52:16Z"
     },
     "https://www.wellsense.org/hubfs/About/Interoperability/Prior_Auth_Report_CY2025_NH_Medicare.pdf?hsLang=en": {
       "sha256": "607bace58d9525b7ee58a8f514e29a379be4f56ebdfc69bb18f9d770fa45a3e8",
@@ -4961,7 +5065,7 @@
       },
       "artifact_path": "data/raw/portals/wellsense-health-plan/www_wellsense_org_hubfs_about_interoperability_prior_auth_report_cy2025_nh_medic_7ebb4f2958.pdf",
       "origin_url": "https://www.wellsense.org/about-us/interoperability",
-      "cached_at_utc": "2026-12-21T13:07:10Z"
+      "cached_at_utc": "2026-12-31T14:52:18Z"
     },
     "https://www.mclarenhealthplan.org/Uploads/Public/Documents/HealthPlan/documents/Interoperability%20FAQs%20Resources%20Regarding%20Privacy%20and%20Security.pdf": {
       "sha256": "f9fc957af1dd73023a7f33b804089061f85e1b8370883f4b3dd4cdbe03bb40af",
@@ -5002,7 +5106,7 @@
       },
       "artifact_path": "data/raw/portals/mclaren-health-plan/www_mclarenhealthplan_org_uploads_public_documents_healthplan_documents_interope_1792d96bb8.pdf",
       "origin_url": "https://www.mclarenhealthplan.org/mclaren-health-plan/interoperability",
-      "cached_at_utc": "2026-12-21T13:07:12Z"
+      "cached_at_utc": "2026-12-31T14:52:18Z"
     },
     "https://www.jeffersonhealthplans.com/content/dam/jeffersonhealthplans/documents/jhp-corporate/interoperability-user-guide-05312026.pdf": {
       "sha256": "9881760299f1fe4a3c7a2cf318930877e0ad658f873f3a4adfd8b77076bff285",
@@ -5033,14 +5137,14 @@
       },
       "artifact_path": "data/raw/portals/health-partners-plan/www_jeffersonhealthplans_com_content_dam_jeffersonhealthplans_documents_jhp_corp_f81173f15d.pdf",
       "origin_url": "https://www.jeffersonhealthplans.com/home/about-us/interoperability/",
-      "cached_at_utc": "2026-12-28T11:50:07Z"
+      "cached_at_utc": "2026-12-31T14:52:16Z"
     },
     "https://www.sanfordhealthplan.com/-/media/files/documents/final_hp-b133-south-dakota-31195-cms-interoperability.pdf": {
       "sha256": "7fb952c939e1ea001bcf8e475a35f4a5be1610bd6da8a952fd706bb5efde86bb",
       "etag": null,
       "last_modified": "Thu, 30 Jul 2026 18:52:33 GMT",
       "final_url": "https://www.sanfordhealthplan.com/-/media/files/documents/final_hp-b133-south-dakota-31195-cms-interoperability.pdf",
-      "page_title": "South Dakota issuer prior authorization metrics 2025",
+      "page_title": "2025 South Dakota Issuer Prior Authorization Metrics",
       "pdf_bytes": 120882,
       "pdf_total_pages": 2,
       "pdf_pages_read": 2,
@@ -5066,8 +5170,8 @@
         "has_concrete_technical_spec": false
       },
       "artifact_path": "data/raw/portals/sanford-health-plan/www_sanfordhealthplan_com_media_files_documents_final_hp_b133_south_dakota_31195_808096280b.pdf",
-      "origin_url": "https://www.sanfordhealthplan.com/interoperability-and-patient-access-rule",
-      "cached_at_utc": "2026-12-28T11:50:25Z"
+      "origin_url": "https://www.sanfordhealthplan.com/interoperability",
+      "cached_at_utc": "2026-12-31T14:52:22Z"
     },
     "https://networkhealth.com/__assets/pdf/legal/interoperability/epic-member-patient-access-guide.pdf": {
       "sha256": "9beec50d0c79d98b121abea35d6164176dc655503187af86f628c0066ac039c5",
@@ -5103,7 +5207,7 @@
       "etag": null,
       "last_modified": "Thu, 30 Jul 2026 18:55:29 GMT",
       "final_url": "https://www.sanfordhealthplan.com/-/media/files/documents/final_hp-b134-minnesota-52346-cms-interoperability.pdf",
-      "page_title": "Minnesota issuer prior authorization metrics 2025",
+      "page_title": "2025 Minnesota Issuer Prior Authorization Metrics",
       "pdf_bytes": 120480,
       "pdf_total_pages": 2,
       "pdf_pages_read": 2,
@@ -5129,8 +5233,8 @@
         "has_concrete_technical_spec": false
       },
       "artifact_path": "data/raw/portals/sanford-health-plan/www_sanfordhealthplan_com_media_files_documents_final_hp_b134_minnesota_52346_cm_400a81f325.pdf",
-      "origin_url": "https://www.sanfordhealthplan.com/interoperability-and-patient-access-rule",
-      "cached_at_utc": "2026-12-28T11:50:26Z"
+      "origin_url": "https://www.sanfordhealthplan.com/interoperability",
+      "cached_at_utc": "2026-12-31T14:52:23Z"
     },
     "https://networkhealth.com/__assets/pdf/legal/interoperability-faqs.pdf": {
       "sha256": "7defae32f2c5cbaf0375adb66d80ff3e504f4b593a447da9503468793b834b82",
@@ -5173,7 +5277,7 @@
       "etag": null,
       "last_modified": "Thu, 30 Jul 2026 18:57:18 GMT",
       "final_url": "https://www.sanfordhealthplan.com/-/media/files/documents/final_hp-b132-north-dakota-89364-cms-interoperability.pdf",
-      "page_title": "North Dakota issuer prior authorization metrics 2025",
+      "page_title": "2025 North Dakota Issuer Prior Authorization Metrics",
       "pdf_bytes": 120912,
       "pdf_total_pages": 2,
       "pdf_pages_read": 2,
@@ -5199,8 +5303,8 @@
         "has_concrete_technical_spec": false
       },
       "artifact_path": "data/raw/portals/sanford-health-plan/www_sanfordhealthplan_com_media_files_documents_final_hp_b132_north_dakota_89364_d0035392df.pdf",
-      "origin_url": "https://www.sanfordhealthplan.com/interoperability-and-patient-access-rule",
-      "cached_at_utc": "2026-12-28T11:50:27Z"
+      "origin_url": "https://www.sanfordhealthplan.com/interoperability",
+      "cached_at_utc": "2026-12-31T14:52:23Z"
     },
     "https://networkhealth.com/__assets/pdf/legal/interoperability/epic-member-payer-access-guide.pdf": {
       "sha256": "2c6f0104869037e8bc6ea314cadc511f3712e3c9cb6f71698140966775379659",
@@ -5301,7 +5405,7 @@
       },
       "artifact_path": "data/raw/portals/independent-health-ny/www_healthit_gov_isa_sites_isa_files_2020_07_uscdi_version_1_july_2020_errata_fi_a72875809b.pdf",
       "origin_url": "https://www.independenthealth.com/individuals-and-families/tools-forms-and-more/interop-api-developer",
-      "cached_at_utc": "2026-12-21T13:07:26Z"
+      "cached_at_utc": "2026-12-31T14:52:22Z"
     },
     "https://www.vnshealthplans.org/wp-content/uploads/2026/05/Interoperability-Report-Requiring-PA_5.13.26.pdf": {
       "sha256": "7208162d882e0327028c1ff3f001130bd47fb6a421f634aa5b5ea59e481e202b",
@@ -5399,7 +5503,7 @@
       },
       "artifact_path": "data/raw/portals/bcbs-rhode-island/www_bcbsri_com_sites_default_files_developers_patient_access_api_2026_10_27_pdf_969b68e332.pdf",
       "origin_url": "https://www.bcbsri.com/developers",
-      "cached_at_utc": "2026-12-21T13:07:31Z"
+      "cached_at_utc": "2026-12-31T14:52:30Z"
     },
     "https://www.bcbsri.com/sites/default/files/developers/BCBSRI_FHIR_Technical_Documentation_v2.2.pdf": {
       "sha256": "7d1853163979f0f49dccad4622f2db149cb277a9b85f16c5aa4292d16b1291fb",
@@ -5443,7 +5547,7 @@
       },
       "artifact_path": "data/raw/portals/bcbs-rhode-island/www_bcbsri_com_sites_default_files_developers_bcbsri_fhir_technical_documentatio_46dea14278.pdf",
       "origin_url": "https://www.bcbsri.com/developers",
-      "cached_at_utc": "2026-12-21T13:07:33Z"
+      "cached_at_utc": "2026-12-31T14:52:32Z"
     },
     "https://www.amerihealthcaritasdc.com/content/dam/amerihealth-caritas/acdc/pdf/provider/forms/2026/102926-provider-alert-cms-interoperability-prior-auth-requirements.pdf.coredownload.inline.pdf": {
       "sha256": "316748c2301e266daaab1fbfe4fea0717293c73a300b181ad31d0a835dc99723",
@@ -5476,7 +5580,7 @@
       },
       "artifact_path": "data/raw/portals/amerihealth-caritas/www_amerihealthcaritasdc_com_content_dam_amerihealth_caritas_acdc_pdf_provider_f_d5a5c7445a.pdf",
       "origin_url": "watch_url",
-      "cached_at_utc": "2026-12-28T11:50:48Z"
+      "cached_at_utc": "2026-12-31T14:52:34Z"
     },
     "https://bluekcmemberportal.azureedge.net/pdf/myhealthdata/OnyxOS-ProviderAccessAPI-UserManual.pdf": {
       "sha256": "00163d0747ee973b12c04b11cdcb8efa14b3036263c6a6eb36b661b7cae04740",
@@ -5522,7 +5626,7 @@
       },
       "artifact_path": "data/raw/portals/blue-kc/bluekcmemberportal_azureedge_net_pdf_myhealthdata_onyxos_provideraccessapi_userm_d55d6c4a86.pdf",
       "origin_url": "https://www.bluekc.com/my-health-data/",
-      "cached_at_utc": "2026-12-21T13:07:44Z"
+      "cached_at_utc": "2026-12-31T14:52:38Z"
     },
     "https://digital-assets.wellmark.com/adobe/assets/urn:aaid:aem:c9cd0b44-9e66-4e5c-a5ac-e0a4fd447822/original/as/PersonalRepAppointment.pdf": {
       "sha256": "413e15e1bf03c1938810442b52f7889b748a5cb7860ce733c7e09c00b530298e",
@@ -5554,7 +5658,7 @@
       },
       "artifact_path": "data/raw/portals/wellmark-bcbs/digital_assets_wellmark_com_adobe_assets_urn_aaid_aem_c9cd0b44_9e66_4e5c_a5ac_e0_e88ee10681.pdf",
       "origin_url": "https://www.wellmark.com/member/interoperability-personal-representative",
-      "cached_at_utc": "2026-12-21T13:07:56Z"
+      "cached_at_utc": "2026-12-31T14:52:45Z"
     },
     "https://digital-assets.wellmark.com/adobe/assets/urn:aaid:aem:d40ea447-c2ff-4de6-9387-d4f85cad58df/original/as/Interoperability%20Personal%20Rep%20Form%20A%20T-2323559.pdf": {
       "sha256": "fe1dac80eed9d438035d4baf51bb12141989ae540ca39e915c6ea5d7baa35888",
@@ -5595,7 +5699,7 @@
       },
       "artifact_path": "data/raw/portals/wellmark-bcbs/digital_assets_wellmark_com_adobe_assets_urn_aaid_aem_d40ea447_c2ff_4de6_9387_d4_d9db521ff8.pdf",
       "origin_url": "https://www.wellmark.com/member/interoperability-personal-representative",
-      "cached_at_utc": "2026-12-21T13:07:57Z"
+      "cached_at_utc": "2026-12-31T14:52:45Z"
     },
     "https://digital-assets.wellmark.com/adobe/assets/urn:aaid:aem:f6dc5baf-f6cb-4b25-93bd-62e8247ca312/original/as/Interoperability%20Personal%20Rep%20Form%20B%20T-2323560.pdf": {
       "sha256": "cf8288ddd71f407f6af32198e898a3ee431b20886c502edcd0e9cdc768fbbe3a",
@@ -5636,7 +5740,7 @@
       },
       "artifact_path": "data/raw/portals/wellmark-bcbs/digital_assets_wellmark_com_adobe_assets_urn_aaid_aem_f6dc5baf_f6cb_4b25_93bd_62_de28ff5144.pdf",
       "origin_url": "https://www.wellmark.com/member/interoperability-personal-representative",
-      "cached_at_utc": "2026-12-21T13:07:58Z"
+      "cached_at_utc": "2026-12-31T14:52:45Z"
     },
     "https://digital-assets.wellmark.com/adobe/assets/urn:aaid:aem:20ae3605-9705-402f-adf2-5adf8fbd1ab9/original/as/T-2321330-10-26-AN-T.pdf": {
       "sha256": "a1d0c02b626410e79093b6e7163aa88fb58f66f90fdcc453ccbcc7c63582a3b7",
@@ -5668,7 +5772,7 @@
       },
       "artifact_path": "data/raw/portals/wellmark-bcbs/digital_assets_wellmark_com_adobe_assets_urn_aaid_aem_20ae3605_9705_402f_adf2_5a_f03c303578.pdf",
       "origin_url": "https://www.wellmark.com/member/interoperability-personal-representative",
-      "cached_at_utc": "2026-12-21T13:07:59Z"
+      "cached_at_utc": "2026-12-31T14:52:45Z"
     },
     "https://www.commonwealthcarealliance.org/wp-content/uploads/2026/12/MA-Multi-P-5944916-Interoperability-Network-Notification-1.pdf": {
       "sha256": "16709f0ca3f7d878d854177b50775ba000b24c4e863488f60d73f00829b70b04",
@@ -5789,7 +5893,7 @@
       },
       "artifact_path": "data/raw/portals/aetna/developerportal_aetna_com_managedcontent_pdfs_previous_releases_pdf_32976a16d0.pdf",
       "origin_url": "watch_url",
-      "cached_at_utc": "2026-12-28T11:51:32Z"
+      "cached_at_utc": "2026-12-31T14:52:44Z"
     },
     "https://www.marylandphysicianscare.com/wp-content/uploads/2026/03/ePA_ProviderEd_SummaryofWhatisComing-MPC_102626-converted-1.pdf": {
       "sha256": "668c9a0277f86b97ef0e869a6f69127cbb1090a747026e2c1d6ea28a25a665ab",
@@ -5826,7 +5930,7 @@
       },
       "artifact_path": "data/raw/portals/maryland-care/www_marylandphysicianscare_com_wp_content_uploads_2026_03_epa_providered_summary_8958de4625.pdf",
       "origin_url": "https://www.marylandphysicianscare.com/interoperability/",
-      "cached_at_utc": "2026-12-21T13:08:17Z"
+      "cached_at_utc": "2026-12-31T14:53:11Z"
     },
     "https://www.marylandphysicianscare.com/wp-content/uploads/2023/10/High-Cost-Low-Volume-Drug-Risk-Mitigation-RX.PA_.014.MPC-Final.pdf": {
       "sha256": "8d2c117fbe0fb5d5c611419532dcfea48f3cc9452806e1b5a1f8e6f43171329d",
@@ -5855,7 +5959,7 @@
       },
       "artifact_path": "data/raw/portals/maryland-care/www_marylandphysicianscare_com_wp_content_uploads_2023_10_high_cost_low_volume_d_96cad558bf.pdf",
       "origin_url": "https://www.marylandphysicianscare.com/providers/services-prior-authorization/",
-      "cached_at_utc": "2026-12-21T13:08:18Z"
+      "cached_at_utc": "2026-12-31T14:53:11Z"
     },
     "https://www.evicore.com/sites/default/files/2024-07/How_to_Speed_Up_Prior_Authorization_7.24.24.pdf": {
       "sha256": "538e691a528bb540acfafaa5cfc4ae1c74ed381e7c77191a8e958e9ff2175139",
@@ -5889,7 +5993,7 @@
       },
       "artifact_path": "data/raw/portals/_shared_evicore-evernorth/www_evicore_com_sites_default_files_2024_07_how_to_speed_up_prior_authorization__62bdea5710.pdf",
       "origin_url": "https://www.evicore.com/provider",
-      "cached_at_utc": "2026-12-21T13:08:50Z"
+      "cached_at_utc": "2026-12-31T14:53:17Z"
     },
     "https://www.evicore.com/sites/default/files/2023-07/Creating%20a%20Request%20with%20Multiple%20CPT%20Codes.pdf": {
       "sha256": "ca955fffa4233160b02514c49692bc6e7d4e264af4fc04e9fcda549092740d7e",
@@ -5920,7 +6024,7 @@
       },
       "artifact_path": "data/raw/portals/_shared_evicore-evernorth/www_evicore_com_sites_default_files_2023_07_creating_20a_20request_20with_20mult_b74d500984.pdf",
       "origin_url": "https://www.evicore.com/provider",
-      "cached_at_utc": "2026-12-21T13:08:50Z"
+      "cached_at_utc": "2026-12-31T14:53:17Z"
     },
     "https://www.evicore.com/sites/default/files/2026-03/FAQ-Conservative-Therapies-03-11-2026.pdf": {
       "sha256": "eaee06922195a05c8e8a4c5260ffb130a67992914d4e16c09b4a905568913e3a",
@@ -5955,7 +6059,7 @@
       },
       "artifact_path": "data/raw/portals/_shared_evicore-evernorth/www_evicore_com_sites_default_files_2026_03_faq_conservative_therapies_03_11_202_d8a9b9033b.pdf",
       "origin_url": "https://www.evicore.com/provider",
-      "cached_at_utc": "2026-12-21T13:08:51Z"
+      "cached_at_utc": "2026-12-31T14:53:18Z"
     },
     "https://bluekcmemberportal.azureedge.net/pdf/2026/PAA-Implementation-Config-Guide.pdf": {
       "sha256": "a42e2af1d91da4fe48730cf79a3f98379e2a7df5d196c93587fc64e975490200",
@@ -5993,7 +6097,7 @@
       },
       "artifact_path": "data/raw/portals/blue-kc/bluekcmemberportal_azureedge_net_pdf_2026_paa_implementation_config_guide_pdf_b71c9bfd3d.pdf",
       "origin_url": "https://www.bluekc.com/my-health-data/",
-      "cached_at_utc": "2026-12-28T11:51:07Z"
+      "cached_at_utc": "2026-12-31T14:52:36Z"
     },
     "https://bluekcmemberportal.azureedge.net/pdf/2026/ePA-Implementation-Config-Guide.pdf": {
       "sha256": "aec062c7d18c12f1c12f10321f028db1947728023a077437dadbda30087b329b",
@@ -6039,7 +6143,143 @@
       },
       "artifact_path": "data/raw/portals/blue-kc/bluekcmemberportal_azureedge_net_pdf_2026_epa_implementation_config_guide_pdf_8ed5a3ba53.pdf",
       "origin_url": "https://www.bluekc.com/my-health-data/",
-      "cached_at_utc": "2026-12-28T11:51:09Z"
+      "cached_at_utc": "2026-12-31T14:52:38Z"
+    },
+    "https://www.bcbsm.com/amslibs/content/dam/public/common/documents/bcbsm-epa-supplemental-companion-guide.pdf": {
+      "sha256": "5f6cdd1071b5d1f418263e36342b9ac349b937f95a1fd7f1ca98371b676078c7",
+      "etag": "\"0x8DF5F97A0EEC248\"",
+      "last_modified": "Mon, 21 Dec 2026 19:21:35 GMT",
+      "final_url": "https://www.bcbsm.com/amslibs/content/dam/public/common/documents/bcbsm-epa-supplemental-companion-guide.pdf",
+      "page_title": "BCBSM Electronic Prior Authorization (ePA) Supplemental Companion Guide (PDF)",
+      "pdf_bytes": 193993,
+      "pdf_total_pages": 5,
+      "pdf_pages_read": 5,
+      "visible_text_chars": 11471,
+      "cached_text": "BCBSM ePA Supplemental Companion Guide Confidential - approved for external publication | 1 BCBSM Electronic Prior Authorization (ePA) Supplemental Companion Guide Supports provider, EHR, clearinghouse, and implementation partner use of BCBSM/BCN electronic prior authorization workflows Document control Value Version 0.1 Prepared for BCBSM business and IT owners Date December 11, 2026 Primary scope BCBSM-specific requirements that supplement Availity and HL7 Da Vinci guidance 1. Purpose, audience, and precedence 1.1 Purpose The guide describes BCBSM and BCN requirements that go beyond or are more specific than standard Availity gateway and HL7 Da Vinci requirements. It does not duplicate the full technical specifications. 1.2 Intended audience \u2022 Provider organizations and hospitals \u2022 EHR and practice-management vendors \u2022 Clearinghouses and implementation partners \u2022 BCBSM/BCN business, IT, operations, and support teams \u2022 Utilization-management vendors where a provider-facing rule must be consistently applied 1.3 Order of precedence Priority Authoritative source Scope and application 1 HL7 Da Vinci CRD, DTR, PAS, and related implementation guides Defines FHIR profiles, operations, cardinalities, terminology, and conformance requirements. 2 Availity Da Vinci Prior Authorization Companion Guide Defines gateway onboarding, routing, endpoints, authentication, orchestration, and Availity-specific exchange requirements. 3 This BCBSM supplemental companion guide Provides BCBSM/BCN-specific identifiers, business rules, supported values, and provider-facing clarifications. BCBSM ePA Supplemental Companion Guide Confidential - approved for external publication | 2 Version note: Internal implementation materials currently reference Da Vinci version 2.1.0, while the current public PAS publication is 2.2.1. 2. Solution scope and operating model Provider systems connect through Availity. Availity provides the gateway and routing layer. BCBSM/BCN or a delegated utilization-management vendor processes the request based on program ownership and routing configuration. Workflow Included in supplemental guide Primary supplemental focus CRD Dedicated requirements section BCBSM payer identification, provider-facing messages, delegation and unsupported- hook behavior. DTR Dedicated requirements section Member and provider demographics, service date, questionnaire package completeness, and attachment linkage. PAS Dedicated requirements section Submission, updates, inquiries, cancellations, responses, subscriptions, and field-level BCBSM requirements. 3. Provider onboarding and connectivity Availity manages provider gateway onboarding. Refer to the Availity companion guide linked below. Companion Guides 4. BCBSM and BCN identifiers Data element Proposed requirement FHIR location / note Payer name Use the approved legal or display name for the member product: BCBS MICHIGAN AND BLUE CARE NETWORK. Organization.name / Claim.insurer Payer ID Use BCBSM payer ID 00710 where the BCBSM payer identifier is required. Organization.identifier / Coverage.payor Member ID Send the member alpha prefix plus the 9- digit contract number unless a workflow- specific approved rule states otherwise. Patient.identifier and/or Coverage.subscriberId Member identifier type Use the value \"MB\". identifier.type.coding.code Group number Use qualifier/type 6P when an actual group number is supplied. Patient/Coverage identifier Provider NPI Use the US NPI identifier system and a valid NPI. Practitioner/Organization.identifier Provider address Supply a complete address, including the ZIP code, when required for processing or routing. PractitionerRole/Organization/Location.address Provider contact Supply direct phone and email when required for case follow-up. PractitionerRole.telecom 5. CRD request and response requirements 5.1 CRD prerequisite for DTR and PAS (CRD-001) Proposed provider instruction: For the currently supported BCBSM/BCN ePA workflow through Availity, complete the applicable CRD transaction before initiating downstream DTR or PAS. Retain the correlation information returned by CRD. BCBSM ePA Supplemental Companion Guide Confidential - approved for external publication | 3 5.2 Coverage Assertion ID correlation (CRD-002) Proposed provider instruction: Preserve the Coverage Assertion ID associated with the CRD determination and provide it in downstream transactions when required by the approved Availity transaction pattern. 5.3 Payer identification and delegated routing (CRD-003) Proposed provider instruction: Identify the applicable BCBSM/BCN coverage and payer using the approved identifiers. Follow the Availity routing process for BCBSM-managed and delegated utilization-management programs. 5.4 Supported CDS Hooks (CRD-004) Proposed provider instruction: Invoke only the CDS Hooks and services supported by the BCBSM/Availity production configuration. 5.5 Discovery and prefetch (CRD-005) Proposed provider instruction: Use the published Availity instructions to identify the CRD service, supported hooks, and required prefetch/context information. 5.6 Coverage resource association (CRD-006) Proposed provider instruction: Include the applicable Coverage information in the CRD request as required by the adopted profile and supported gateway pattern. 5.7 Service location and dates (CRD-007) Proposed provider instruction: Provide the service location and requested service dates where relevant to the applicable hook and supported FHIR resource. 5.8 Authorization determination messages (CRD-008) Proposed provider instruction: Review the CRD response for prior-authorization and documentation requirements. A no- prior-authorization indication must not be interpreted as a guarantee of benefits, medical necessity, or payment. 5.9 Documentation needed indicator (CRD-009) Proposed provider instruction: When the CRD response indicates that additional clinical documentation is needed, use the supported DTR path for the applicable program. 6. DTR questionnaire and documentation requirements 6.1 CRD context for DTR (DTR-001) Proposed provider instruction: Initiate DTR using the applicable CRD context and identifiers where required by the supported BCBSM/Availity workflow. 6.2 Questionnaire and guideline selection (DTR-002) Proposed provider instruction: Retrieve the questionnaire or guideline identified for the applicable service/procedure and BCBSM program using the supported DTR questionnaire-package operation. 6.3 Provider and organization references (DTR-003) Proposed provider instruction: Supply complete and resolvable Practitioner, PractitionerRole, Organization, and Location references when required by the applicable DTR profile and supported program. 6.4 Completed QuestionnaireResponse and PAS linkage (DTR-004) Proposed provider instruction: When the applicable program supports it, include or reference the completed QuestionnaireResponse with the PAS submission using the approved supporting-information and attachment pattern. Preserve case and service correlation identifiers. BCBSM ePA Supplemental Companion Guide Confidential - approved for external publication | 4 6.6 Questionnaire error reporting (DTR-006) Proposed provider instruction: Follow the supported DTR error response and questionnaire-error reporting process where implemented. 7. PAS request requirements This section contains proposed provider instructions. The decision notes below identify items that still need confirmation. 7.1 Place of service (PAS-001) Proposed provider instruction: Report the case-level place of service in the approved PAS Claim item location. Do not send conflicting case-level and service-level place-of-service values. 7.2 Requesting provider (PAS-002) Proposed provider instruction: Report a valid NPI for the requesting provider. Use the applicable individual/group or facility provider role and ensure all references resolve to complete Practitioner, PractitionerRole, and/or Organization resources. 7.3 Provider roles (PAS-003) Proposed provider instruction: When applicable, identify Facility (FA), Treating (SJ), Admitting (AAJ), Attending (71), Surgeon (72), Primary Care Provider (P3), and Requesting Provider (1P) using the approved X12-derived role code system. 7.4 Case identifiers (PAS-004) Proposed provider instruction: For update, inquiry, or cancel activity, include the identifiers required to correlate the transaction to the original authorization. Use the approved administrative reference and authorization number extensions at case level when applicable. 7.5 Case setting (PAS-005) Proposed provider instruction: Use SC for specialty referral, AR for admission review, or HS for pre-certification/pre- authorization, as applicable. 7.6 Certification type (PAS-006) Proposed provider instruction: Use I for an initial request. For updates, use only BCBSM-approved certification types, including extension and revised values where supported. 7.7 Service lines (PAS-007) Proposed provider instruction: Outpatient and referral requests must contain at least one valid CPT or HCPCS service line. Inpatient requests must contain the applicable professional procedure or institutional service information. 7.8 Service dates (PAS-008) Proposed provider instruction: For outpatient requests, provide both start and end service dates when required by the receiving BCBSM workflow. For inpatient requests, provide the requested admission date and proposed length of stay. 7.9 Diagnosis (PAS-009) Proposed provider instruction: Report valid ICD-10 diagnosis codes within the limits below: Diagnosis limits: \u2022 1 principal diagnosis \u2022 Up to 4 secondary diagnoses \u2022 Up to 5 diagnosis codes in total BCBSM ePA Supplemental Companion Guide Confidential - approved for external publication | 5 7.10 Units and visits (PAS-010) Proposed provider instruction: Report requested days, units, or visits using the approved qualifier and a valid quantity for the case type. 7.11 Bundle integrity (PAS-011) Proposed provider instruction: Ensure every reference resolves to a resource in the Bundle, identifiers use approved system URIs, and resource IDs are unique. Populate required Organization names and active indicators, and validate the JSON before submission. 7.12 CRD required before PAS submission (PAS-012) Proposed provider instruction: Complete Coverage Requirements Discovery (CRD) for the request before submitting a Prior Authorization Support (PAS) transaction through Availity. Standalone PAS submissions without a preceding CRD transaction are not supported in the current ePA workflow. If you receive an error indicating missing CRD information, complete CRD and resubmit the PAS request. 8. PAS response and lifecycle requirements Scenario Proposed provider guidance Initial response Expect a ClaimResponse that may be complete, pended/queued, partially approved, denied, or cancelled. Pended/queued A queued response confirms receipt but may not contain the final authorization status. Use the supported subscription or inquiry path for the final outcome. Inquiry Include the identifiers and service information required by the supported inquiry pattern. Some vendor workflows may require both the original Claim ID and the authorization ID. Update Resubmit the full applicable request content and identify changed/cancelled items using the supported PAS update profile and extensions. Cancel Use the supported PAS update/cancel pattern and retain original correlation identifiers.",
+      "extracted_urls": [
+        "https://essentials.availity.com/availity/help-open/oxy_ex-1/onb-implementation-docs/developers/_topics/c_companion_guides.html"
+      ],
+      "pdf_release_notes": {
+        "pdf_url": "https://www.bcbsm.com/amslibs/content/dam/public/common/documents/bcbsm-epa-supplemental-companion-guide.pdf",
+        "dates_mentioned": [
+          "December 11, 2026"
+        ],
+        "workflow_environments": {
+          "crd": [
+            "production"
+          ]
+        },
+        "lob_exclusions": []
+      },
+      "technical_markers": {
+        "matched_markers": [],
+        "fhir_base_urls": [],
+        "named_pa_hubs": [
+          "availity"
+        ],
+        "marker_snippets": {},
+        "has_concrete_technical_spec": false
+      },
+      "artifact_path": "data/raw/portals/bcbs-mi/www_bcbsm_com_amslibs_content_dam_public_common_documents_bcbsm_epa_supplemental_d81f3cd127.pdf",
+      "origin_url": "https://www.bcbsm.com/important-information/privacy-practices/patient-access/",
+      "cached_at_utc": "2026-12-31T14:51:24Z"
+    },
+    "https://www.bcbsm.com/amslibs/content/dam/public/common/documents/interoperability-app-developer-guide.pdf": {
+      "sha256": "def97b9a5b0c8510f5f8395e39b4e8e8c44fb55b40cb53c20c0ec4d7c982907c",
+      "etag": "\"0x8DF5F97A1175250\"",
+      "last_modified": "Mon, 21 Dec 2026 19:21:35 GMT",
+      "final_url": "https://www.bcbsm.com/amslibs/content/dam/public/common/documents/interoperability-app-developer-guide.pdf",
+      "page_title": "BCBSM Interoperability App Developer Guide (PDF)",
+      "pdf_bytes": 1351446,
+      "pdf_total_pages": 29,
+      "pdf_pages_read": 25,
+      "visible_text_chars": 18744,
+      "cached_text": "Interoperability: Guide for App Developers Purpose of this Document This user manual is designed to provide clear, step-by-step guidance for using the OnyxOS Registration Portal platform. It outlines all key functionalities relevant to Developers, and describes the key steps required for registration, login, application creation and account management. Introduction The OnyxOS Registration Portal serves as a secure, centralized, and structured platform for the onboarding and management of all user roles within the OnyxOS ecosystem, including Developers, Payers, Providers and UM Vendors. It is designed to facilitate the seamless registration of user accounts, the creation and configuration of applications, and the submission of requisite client information for review and approval. The portal also governs the issuance of access credentials, which are granted on a per-organization and per-application basis, ensuring tailored and secure access that meets the specific requirements of each entity. By providing a streamlined, role-aware workflow, the OnyxOS Registration Portal empowers developers, payers, and providers to efficiently register their accounts, manage application lifecycle activities, and obtain the necessary access tokens required for successful integration and production-level operations. In release 4.0 a single account can hold more than one role (Developer, Payer, Provider and UM Vendor). Users choose their roles when they register and can add or remove roles later on the Edit Profile page (\u201cMy Roles\u201d). A role cannot be removed while applications are still registered under it. To move between roles, click your profile picture or initials in the top- right corner and choose \u201cSwitch to <role>\u201d. The Home page, the Applications page and the application types you can create always match the role you are using, which is shown under your name in the navigation bar. To reach the Onyx portal use this link Registration Portal. Landing Page The landing page is the starting point for all users. It shows the OnyxOS logo, the heading \u201cManage your OnyxOS Applications\u201d, and a role picker for new users. Choose your roles. Under \u201cWhich roles describe you?\u201d, select every role that applies to you. You can select more than one: \u2022 Developer \u2013 Patient Access API and Real-time Pharmacy Benefit Check \u2022 Payer \u2013 Payer to Payer \u2022 Provider \u2013 Provider Access API and Electronic Prior Authorization \u2022 UM Vendor \u2013 UM Vendor applications Register or log in. Click \u201cRegister\u201d to create an account with the selected roles. The Register button stays disabled until at least one role is selected. Existing users click \u201cLogin\u201d, or the \u201cAlready have an account? Log in\u201d link. Below the role picker, the page lists recent releases and short introductions to OnyxOS applications, the Registration Portal and developers. Registration Flow When you register a new account, you must provide and verify a mobile phone number as part of the registration process. This phone number becomes your MFA contact for all future logins. Step 1: Registration Page Select your roles on the landing page and click \u201cRegister\u201d. Read the Terms of Use and Privacy Policy in the \u201cCreate Your OnyxOS Account\u201d window and click \u201cI Agree to These Terms\u201d. The registration form opens at the \u201cAccount details\u201d step, showing the roles you are registering as. (If you open the form without choosing roles first, a \u201cChoose role\u201d step comes first: select your roles and click \u201cContinue\u201d.) Fill in First Name, Last Name, Username, Organization Name and Email. The Username and Email must be unique: if either is already registered, an error appears beneath the field and \u201cCreate Account\u201d stays disabled until you enter a unique value. Organization identifiers. If you register as a Payer, Provider or UM Vendor, Organization Name is required and an Organization Identifiers section appears. Enter at least a TIN (Taxpayer Identification Number) or EIN (Employer Identification Number). Providers can also enter an NPI (National Provider Identifier); for Providers, at least one of TIN, EIN or NPI is required. Profile picture (optional). You can upload a profile picture. It is shown in the top navigation bar instead of your initials. Step 2: Set Password and Phone Number You will be prompted to set a password and provide a mandatory mobile phone number. The password must be at least 8 characters and contain at least one uppercase letter, one lowercase letter, one number, and one special character (e.g. @, #, $, %). The phone number is required and will be used for all future MFA verifications. Only US phone numbers are accepted. Step 3: Send OTP Click \"Send OTP\". This generates a one-time code and sends it to your mobile phone via SMS. Step 4: Enter OTP and Verify Enter the 6-digit code you received via SMS into the Verification Code field and click \"Verify\". If the code is valid, your phone number is confirmed and MFA is enabled on your account. If the code is incorrect, an error is shown and you may re-enter or request a new code. Step 5: Complete the CAPTCHA Complete the CAPTCHA challenge, then click Create account button. Step 6: Verify the registered email address After completing the registration, you will receive an e-mail to verify the registered email address. Click on the mail and verify the email address. Step 7: Login with CAPTCHA After your email is verified, you are redirected to the Login page. Enter your newly created username/email and password, complete the CAPTCHA, and click Login. The Login button remains disabled until the CAPTCHA is solved. Step 8: Choose Verification Method After submitting your credentials, a \"Choose Verification Method\" pop-up appears. Select either SMS (OTP sent to your registered phone) or TOTP (via an authenticator app, if already enrolled). The OTP will be sent to your registered mobile number. Step 9: Enter OTP to Complete Login A verification dialog shows your masked phone number. Enter the OTP received via SMS and click \"Verify\". If the OTP is valid, you are redirected to the dashboard. If the OTP is invalid, you remain on this screen to re-enter or resend the code. You may click \"Resend Code\" after the countdown timer expires. Step 10: Home Page Once the OTP is confirmed, your account is active with MFA enabled and you land on the Home page of your first role. Every later login uses the Existing User Login flow below. Existing User Login Flow When an existing user logs in, the system checks the MFA status on their account and directs them through one of two paths. Step 1: Login Page Navigate to the Login page, enter your username or email and password, solve the CAPTCHA, and click Login. If your credentials are incorrect, an error is displayed and you remain on the login page. If credentials are valid, the system checks your MFA status. Step 2: MFA Status Check If MFA is not yet set up, you are directed through Path A to complete MFA setup. If MFA is already configured, you are directed through Path B to verify your identity. Path A \u2014 MFA Not Yet Set Up: Path A, Step 3: Set Up Two-Factor Authentication A \"Set Up Two-Factor Authentication\" modal appears over the login page. It displays your phone number on file (masked, e.g. (***) ***-6053) and prompts you to confirm or enter a different number. Click \"Send Verification Code\" that sends an OTP to the displayed number. Path A, Step 4: Enter OTP and Enable MFA An \"Enter Verification Code\" dialog shows the number the code was sent to. Enter the 6- digit code and click \"Verify & Enable MFA\". It verifies the code if valid. MFA is now fully configured. You may also click \"Change number\" to use a different phone, or \"Resend Code\" once the timer expires. Path A, Step 5: Dashboard After MFA is enabled, you are redirected to the Dashboard. All future logins will follow Path B. Path B \u2014 MFA Already Configured: Path B, Step 3: Choose Verification Method A \"Choose Verification Method\" modal appears with two options: SMS and TOTP. SMS sends a one-time code to your registered phone. TOTP uses a code from your authenticator app (available only if you have enrolled a TOTP device). Select your preferred method to proceed. Path B, Step 4: OTP Verification Page If you selected SMS: a dialog shows your masked phone number and a code entry field. Enter the OTP received via SMS and click \"Verify\". It verifies the code. If valid, you are taken to the Home page. If invalid, the page shows an error and you may re-enter or resend the code. If you selected TOTP: see the Authenticator App (TOTP) section. Path B, Step 5: Home Page Once the OTP or TOTP code is confirmed, a session is created and you are taken to the Home page. Session timeout For security, you are signed out after 30 minutes of inactivity. Two minutes before that, a \u201cStill there?\u201d message appears in the bottom-right corner; click \u201cStay signed in\u201d to continue. Typing, clicking or scrolling also keeps your session active, across all open portal tabs. If your session ends, click \u201cLog in again\u201d; after logging in you return to the page you were on. Updating Your MFA Phone Number A logged-in user can update the phone number linked to their MFA from the Profile / Account Settings page. The new number must be verified via OTP before the change is saved. This ensures only the real account owner can change the MFA contact. Step 1: Open Account Settings While logged in, navigate to your Profile or Account Settings page. Your current phone number is displayed (masked) alongside a \"MFA Enabled\" status badge. An Edit or Change option is available to update the number. Step 2: Enter New Phone Number In the Edit Account Settings form, type your new mobile phone number in the \"Mobile Phone Number\" field and click \"Send OTP\". The current number is shown above for reference. Step 3: OTP Sent to New Number This step sends a verification OTP to the new phone number via SMS. The screen confirms that the code has been sent. Step 4: Enter OTP and Verify Enter the OTP received on your new phone into the \"Enter OTP code\" field and click \"Verify OTP\". This verifies the code. If valid, you may proceed to click \"Confirm Changes\". If invalid, an error is shown and you may re-enter or resend. Step 5: Confirmation After the OTP is verified and changes are confirmed, your account settings page shows a success banner (\"Your account settings have been updated\"). The new phone number is now your MFA contact for all future logins. Authenticator App (TOTP) TOTP (Time-based One-Time Password) is an optional second-factor method that generates 6-digit codes via a compatible authenticator app such as Google Authenticator, Authy, or Microsoft Authenticator. Once enrolled, you can choose TOTP instead of SMS at login. SMS MFA remains available as a backup at all times. Prerequisite: SMS MFA must already be enabled on your account before you can enroll a TOTP device. If SMS MFA is not active, the Authenticator App card on your profile will appear locked and the Enable button will be disabled. Enrolling an Authenticator App Step 1: Open Account Settings Log in and navigate to your Profile or Account Settings page from the top-right Account menu. The Authenticator App (TOTP) card is visible under the phone number section. If SMS MFA is active, the card shows a pink \"Not set up\" pill and a black \"Enable\" button. If SMS MFA is inactive, the card is shown in a locked/amber state and the button is disabled. Step 2: Click \"Enable\" Click the \"Enable\" button. The portal sends a request to create a new TOTP factor. Step 3: Scan the QR Code A QR code is rendered on screen. Open your authenticator app (Google Authenticator, Authy, Microsoft Authenticator, or any TOTP-compatible app) and scan the QR code. The QR code auto-blurs after 30 seconds. click \"Reveal QR Code\" to show it again and restart the 30-second timer. Step 4: Enter 6-Digit Code and Confirm After scanning, your authenticator app will display a 6-digit code. Enter this code in the \"Enter 6-digit code from your app\" field and click \"Confirm\". The portal validates that the input is exactly 6 digits, then forwards it for verification. If the code is wrong, a user-friendly error is shown, and you can re-enter without restarting. Step 5: Enrollment is Complete On success, the Authenticator App card updates inline (no page reload) to show a green \"Authenticator App Active\" pill. A red \"Remove\" button also appears. From this point on, you can select TOTP at the login verification modal. SMS MFA remains available as an alternative method. Logging In with TOTP Step 1: Username and Password Navigate to the Login page, enter your username or email and password, complete the CAPTCHA, and click Login. On success, the system enters a pre-authentication state - your credentials are validated but access is not yet granted until MFA is verified. Step 2: Choose Verification Method A \"Choose Verification Method\" modal appears with SMS and TOTP buttons. The TOTP button is enabled only if you have a confirmed TOTP device on your account. Click \"TOTP\" to proceed with authenticator-based verification. Selecting TOTP skips the SMS \"Send OTP\" step entirely - no code is sent over SMS. Step 3: Enter 6-Digit Code from Authenticator App A modal prompt \"Enter code from your authenticator app\". Open your authenticator app and enter the current 6-digit code displayed for this account. Click \"Verify\". The portal submits the code for verification. If the code is invalid, the page shows an error and you may try again. Step 4: Login Completed Once the portal confirms the code, the login is complete and you are taken to the Home page. Removing the Authenticator App Step 1: Click \"Remove\" Log in and navigate to your Profile or Account Settings page. While the Authenticator App card shows \"Authenticator App Active\", click the red \"Remove\" button. An inline confirmation panel appears within the card - no separate modal is used. The panel shows \"Remove authenticator app?\" with \"Yes, remove it\" and \"Cancel\" buttons. Step 2: Confirm Removal Click \"Yes, remove it\". The portal sends a delete request to remove the TOTP factor. It returns success or error. Step 3: Card Resets to \"Not Set Up\" The Authenticator App card updates inline to show the pink \"Not set up\" pill and the \"Enable\" button again. Your account remains protected by SMS MFA. You can re-enroll a TOTP device at any time by clicking Enable again. Managing Your Roles Switching Between Roles If your account has more than one role, click your profile picture or initials and choose \u201cSwitch to Developer\u201d, \u201cSwitch to Payer\u201d, \u201cSwitch to Provider\u201d, \u201cSwitch to UM Vendor\u201d or, if you have Payer Admin access, \u201cSwitch to PayerAdmin\u201d. The role you are using is not listed. The Home page, application counts, the Applications page and the application types you can create always match the role you are using: Role Application types Developer Patient Access API, Real-time Pharmacy Benefit Check Payer Payer to Payer Provider Electronic Prior Authorization, Provider Access API UM Vendor UM Vendor Adding or Removing a Role Open the account menu, click \u201cProfile\u201d, then edit your profile. On the Edit Profile page, the \u201cMy Roles\u201d section shows the four roles. Select or clear roles and click \u201cConfirm Changes\u201d (or \u201cGo Back\u201d to cancel). Adding Payer, Provider or UM Vendor requires Organization Name and organization identifiers, as during registration. A role cannot be removed while you still have applications registered under it. The portal shows how many, for example: \u201cA role can't be removed while it has registered applications: Provider (2 applications).\u201d Profile Picture On the Edit Profile page you can upload a new profile picture or remove the current one. Your picture replaces your initials in the navigation bar. Home Page The Home page greets you by name (\u201cHello <first name>.\u201d) and shows your role and organization. It contains: \u2022 Application summary \u2013 how many application registrations you have and how many are waiting on a decision, with a donut chart and counts for Pending approval, Approved, Rejected and Revoked. \u2022 New application tiles \u2013 one tile per program, for example \u201cNew Gainwell application\u201d. Each tile creates an application for that program's data providers. \u2022 View applications \u2013 opens the Applications page. \u2022 Certification \u2013 opens My Certifications. Applications Page Click \u201cView applications\u201d on the Home page, or \u201cAll applications\u201d in the left menu, to see every application registration for your current role and where it stands with each data provider. Finding Applications \u2022 Status tabs \u2013 Pending approval, Approved, Rejected and Revoked, each with a count. \u2022 API filter \u2013 \u201cAll APIs\u201d or one API (shown when your role has more than one application type). \u2022 Environment filter \u2013 All, Production or Non-production. \u2022 Search \u2013 search by application name, data provider, program or ID. \u2022 New application buttons \u2013 create an application for a program, as on the Home page. Application Cards Each application is shown as a card with its name and data provider. Click a card to expand it and see the API, environment, program, created and decision dates, and the developer's email. The buttons depend on the status: Application Cards Status Buttons All Registration details \u2013 view everything entered for the application. Pending approval Clone application Approved Application credentials, JSON signature, Clone application Rejected View deny reason (the reason the Payer Admin entered), Clone application Revoked Clone application \u201cClone application\u201d opens the registration form pre-filled with this application's details, so you can reuse it as a template. Developer Portal If you are not registered with the OnyxOS Registration Portal, please register to gain access to your developer account. Registration Flow for Developer On the landing page, select Developer (and any other roles that apply to you), click \u201cRegister\u201d and follow the below flows: \u2022 Registration Flow \u2022 Authenticator App (TOTP) Home Page After you log in, the Home page shows a summary of your applications and a \"New <program> application\" tile for each program. To start a new application, click the tile for the program you want. For details, see Home Page If your account has more than one role, use the account menu to switch roles. The Home page and Applications page then show only that role's applications. To add or remove a role, or to change your profile picture, open \"Profile\" and edit your profile. For details, see Managing Your Roles. Application creation flow When you click a \u201cNew <program> application\u201d tile, the \u201cSelect Application Type\u201d window opens. Select either Patient Access API or Real-time Pharmacy Benefit Check. A type is greyed out if the program has no data providers for it yet.",
+      "extracted_urls": [
+        "https://api-dmdh-prd.safhir.io/registration-portal/"
+      ],
+      "pdf_release_notes": {
+        "pdf_url": "https://www.bcbsm.com/amslibs/content/dam/public/common/documents/interoperability-app-developer-guide.pdf",
+        "dates_mentioned": [],
+        "workflow_environments": {},
+        "lob_exclusions": []
+      },
+      "technical_markers": {
+        "matched_markers": [],
+        "fhir_base_urls": [],
+        "named_pa_hubs": [
+          "onyx-safhir"
+        ],
+        "marker_snippets": {},
+        "has_concrete_technical_spec": false
+      },
+      "artifact_path": "data/raw/portals/bcbs-mi/www_bcbsm_com_amslibs_content_dam_public_common_documents_interoperability_app_d_c1b00647dc.pdf",
+      "origin_url": "https://www.bcbsm.com/important-information/privacy-practices/patient-access/",
+      "cached_at_utc": "2026-12-31T14:51:29Z"
+    },
+    "https://image.info.blueshieldca.com/lib/fe3611717164047b751273/m/1/656ad549-9956-4307-9b5b-08d8f144540a.pdf?utm_source=sfmc&utm_medium=email&utm_campaign=261209_DAP186538_Interoperability_API_XLOB_BKR_OP&utm_term=CMS-0057-F+FAQs&utm_id=1413108&sfmc_id=981748807": {
+      "sha256": "b6ea9de46f602082d2a5759e91de2b3cdfa8694260f8cc5af7e66d3b5d31336f",
+      "etag": "\"d0000099dfae69ecb9aa1e407a667f5c:1796690519.062976\"",
+      "last_modified": "Tue, 08 Dec 2026 00:41:59 GMT",
+      "final_url": "https://image.info.blueshieldca.com/lib/fe3611717164047b751273/m/1/656ad549-9956-4307-9b5b-08d8f144540a.pdf?utm_source=sfmc&utm_medium=email&utm_campaign=261209_DAP186538_Interoperability_API_XLOB_BKR_OP&utm_term=CMS-0057-F+FAQs&utm_id=1413108&sfmc_id=981748807",
+      "page_title": "CMS-0057-F FAQs",
+      "pdf_bytes": 151510,
+      "pdf_total_pages": 6,
+      "pdf_pages_read": 6,
+      "visible_text_chars": 12700,
+      "cached_text": "Updated December 1, 2026 1 CMS-0057-F \u2013 Interoperability: Provider Access API & Payer-to-Payer API External FAQs Table of Contents General General \u2022 Communications \u2022 Program Details \u2022 Provider Access API \u2022 Payer-to-Payer API Fully-Insured Self-funded Government Markets Miscellaneous 1. What is CMS-0057-F? A recent federal rule called the CMS Interoperability and Prior Authorization final rule requires Blue Shield of California to offer secure tools to share member health data with their providers and other health plans. These tools, or application program interfaces (API), are called the Provider Access API and the Payer-to-Payer API. They help make member health data easier to access, provide better care coordination, and improve member healthcare experience. 2. Who does it apply to? Medicare, Individual & Family, MedSupp, and Medi-Cal. Fully-Insured and Flex-Funded Small Business, Middle Market, and Premier Groups, including Fully-Insured Large Group grandfathered plans. This also includes retiree plans that are fully-insured DMHC products. Please note that this does not apply to self-funded ASO group plans. 3. What is the effective date? January 1, 2027. 4. For the Provider Access API tool, will members be required to opt in or opt out prior to their renewal date on or after January 1, 2027? Per federal mandate, all members will be automatically opted in to participate in the Provider Access API tool on January 1, 2027. This means we will share member health information with providers with whom members have a treatment relationship. Their providers can access detailed information about their health history through this API tool. Members will be able to opt out of, and opt back into, this tool through their data sharing preferences on their member portal under My Profile or contacting Customer Service. Members can change their health information sharing preferences for this API at any time. Whether they choose to opt out or opt back in is completely voluntary. Updated December 1, 2026 2 5. For the Payer-to-Payer API tool, will members be required to opt in or opt out prior to their renewal date on or after January 1, 2027? All members are opted out of this tool by default. Effective January 1, 2027 for renewing members, and upon enrollment for new members from January 1 and after, members will be able to opt into, and opt back out of, this tool through their data sharing preferences on their member portal under My Profile or by contacting Customer Service. Members can change their health information sharing preferences at any time. Whether they choose to opt in is completely voluntary. 6. Will Plan IDs or product IDs (M #s) be impacted by CMS-0057-F? There is no impact or change to benefits or coverage, so product IDs (M#) or static plan IDs for any of our groups will not change. 7. What does SB 1419, as amended by AB 2198 entail? These mandates establish requirements under section 1374.196 of the California Health and Safety Code for health plans to establish and maintain APIs for the benefit of members and providers. The mandates mirror the regulatory framework as implemented by the requirements of CMS-0057-F. Communications Fully Insured Premier, Midmarket, and Small Business 8. How will employer groups be notified of these changes? We will send an initial informational email communication to all employer groups on December 11, 2026. All employer groups will then receive an email communication with the mandated member notice by January 1, 2027. We will send an email communication with the notice annually upon renewal. 9. How and when will members be notified? The mandated member notice will be available on Health Plan Document Center to provide notice to members. Individual & Family and Medicare Advantage 10. How will Individual & Family and Medicare Advantage members be notified? Renewing subscribers will receive a notice from Blue Shield by mail or email with information about these new data-sharing options by January 1, 2027. New subscribers will receive this notice within a week of enrollment. Program Details 11. Who is eligible for the data sharing tools described by CMS-0057-F? All covered members, except members covered with a self-funded employer, will have access to the Updated December 1, 2026 3 Provider Access API and Payer-to-Payer API tools. 12. What are some benefits of these new data sharing tools? This information sharing can create a better overall member healthcare experience by: \u2022 Providing more complete medical records \u2022 Better coordinating care \u2022 Improving prior authorization processes \u2022 Ensuring members receive care in a timely manner \u2022 Ensuring continuity of care, and \u2022 Reduction in care disruptions 13. What information may be shared by Blue Shield through these new data sharing tools? \u2022 Claims and encounters \u2022 Records of their healthcare visits and services, also called clinical records \u2022 Prior authorization requests 14. What information will not be shared by Blue Shield through these new data sharing tools? \u2022 Payments to providers \u2022 Cost sharing details \u2022 Prior authorization requests that were denied or drug-related \u2022 Treatment for substance use disorders, mental health treatment, HIV status, and other sensitive information 15. Who can make changes to their data sharing preferences? All members have control over their own data. They can make their own data sharing selections. In some cases, a parent, guardian or other person may have authority to act on behalf of an individual in making decisions related to data sharing selections. 16. How can members change their data sharing preferences? Members can change their health information sharing preferences at any time. Per federal mandate, all members will be automatically opted in to participate in the Provider Access API tool on January 1, 2027. After that, whether they choose to opt out or opt back in is completely voluntary. Members can sign in to their account in the Member Portal and select their preference under My profile or by contacting Customer Service. 17. Are there other tools where member data sharing can occur? Yes. Data sharing may also occur in other API tools, such as the Patient Access API. You can learn more about that tool at blueshieldca.com/datasharing. Provider Access API 18. What is the Provider Access API tool? Updated December 1, 2026 4 The \u201cProvider Access API\u201d is a digital tool that shares member health information with providers with whom members have an existing treatment relationship. Their providers can access detailed information about their health history through this tool. If members opt out of Provider Access API data sharing, existing laws, such as HIPAA or state law, may still allow their provider to request and receive certain information they need to treat them. Member health care data is protected by privacy and security measures. 19. Are members automatically opted into the Provider Access API tool? Yes. Per federal mandate, starting January 1, 2027, all Blue Shield members, except members covered with a self-funded employer, are automatically opted in to allow Blue Shield of California to share access to their health information through the Provider Access API. 20. Are members required to remain opted into the Provider Access API tool? No. Members control whether their providers have access to their health care data through the API and can change their \u201copt in\u201d to \u201copt out\u201d of API data sharing at any time. 21. When can members opt out of the Provider Access API tool? Beginning January 1, 2027, upon enrollment, members can change their health information sharing preferences at any time. 22. Can members select specific providers to share their health information with through the Provider Access API? No. They can only choose to share their health information with all of their providers or none of them. They can\u2019t select specific individual providers to share their health information with. 23. Who will Blue Shield share member health information with through the Provider Access API? Blue Shield grants access to member health information only to providers members engage with for treatment. Payer-to-Payer API 24. What is the Payer-to-Payer Access API tool? The \u201cPayer-to-Payer API\u201d is a digital tool that enables secure data sharing between health plans. If members give Blue Shield of California permission, we can request health information from their other current, or previous health plans from up to the past five years. Member health care data is protected by privacy and security measures. 25. Are members automatically opted into the Payer-to-Payer API tool? No. We will not opt members into sharing their health information automatically through the Payer- to-Payer API. Members will need to provide \u201copt in\u201d consent along with information about their coverage from their other previous or current health plans through the member portal or by contacting Customer Service. Updated December 1, 2026 5 26. When can members opt into the Payer-to-Payer API tool? Beginning January 1, 2027, upon enrollment, members can change their health information sharing preferences at any time through the member portal or by contacting Customer Service. 27. Who will Blue Shield share member health information with through the Payer-to-Payer API opt in? Member data will only be shared with health plans that members are, or were previously, enrolled with. 28. Can Blue Shield request member health information from other previous health plans from the previous year through the Payer-to-Payer API opt in? Yes. Blue Shield can request health information from other current or previous health plans for members from up to the past five (5) years. 29. Will Blue Shield request member health information from other concurrent health plans through the Payer-to-Payer API opt in? Yes, if opted-in. If members have two or more health plans, we will request their data from their other health plans at least every three (3) months to ensure we can work with them to align member coverage as best as possible. 30. Will other concurrent health plans request member health information from Blue Shield, if the member is opted-in to the Blue Shield Payer-to-Payer API? Yes, if opted-in to the other health plan\u2019s Payer-to-Payer API, as well as opted in to Blue Shield\u2019s Payer-to-Payer API. 31. Once members opt in to the Payer-to-Payer API, how long does permission remain in effect? Permission to request health information remains in effect for 1 year. After that, members will need to renew permission annually as required. We will not delete any records received from other health plans. However, we will stop exchanging member data with other health plans. Once the member opts back in to the Payer-to-Payer API, we will continue to refresh their data at least every three (3) months for 1 year. Fully-Insured 32. Will there be updates to the renewal kits? No. There is no impact or change to benefits or coverage, so plan documents for employer groups will not change. 33. Will endorsements be necessary for 2027 plan materials? No. There is no impact or change to benefits or coverage, so plan documents for employer groups will not change. Updated December 1, 2026 6 Self-Funded 34. Can ASO groups opt in to provide these data-sharing options as required for Fully-Insured Middle Market and Premier groups? ASO groups are not required to provide access to these tools. They will not have the ability to opt in. 35. What is the process for ASO groups to opt in? ASO groups are not required to provide access to these tools. They will not have the ability to opt in. Government Markets 36. Do Individual & Family and Medicare Advantage members need to take any action when they receive the notice? No immediate action is required. The notice explains the new data-sharing options available to members and how they can manage their preferences. Members can change their health information sharing preferences through their Member Portal or by contacting Customer Service. 37. Do brokers need to take any action on behalf of their Individual & Family or Medicare Advantage clients? No action is required from brokers. Blue Shield will notify impacted members directly. Brokers can use these FAQs and other available resources to help answer member questions about the new data- sharing options. Miscellaneous 38. How did we communicate the mandate requirements to providers? No separate communication from Blue Shield to providers, including HMO providers, regarding CMS- 0057-F is deemed necessary at this time. 39. Are sample member letters available on Broker Connection? Sample member letters CMS-0057-F are available on Broker Connection.",
+      "extracted_urls": [
+        "http://www.blueshieldca.com/datasharing"
+      ],
+      "pdf_release_notes": {
+        "pdf_url": "https://image.info.blueshieldca.com/lib/fe3611717164047b751273/m/1/656ad549-9956-4307-9b5b-08d8f144540a.pdf?utm_source=sfmc&utm_medium=email&utm_campaign=261209_DAP186538_Interoperability_API_XLOB_BKR_OP&utm_term=CMS-0057-F+FAQs&utm_id=1413108&sfmc_id=981748807",
+        "dates_mentioned": [
+          "December 1, 2026",
+          "January 1, 2027",
+          "December 11, 2026"
+        ],
+        "workflow_environments": {},
+        "lob_exclusions": []
+      },
+      "technical_markers": {
+        "matched_markers": [],
+        "fhir_base_urls": [],
+        "named_pa_hubs": [],
+        "marker_snippets": {},
+        "has_concrete_technical_spec": false
+      },
+      "artifact_path": "data/raw/portals/blue-shield-ca/image_info_blueshieldca_com_lib_fe3611717164047b751273_m_1_656ad549_9956_4307_9b_65eeaf755c.pdf",
+      "origin_url": "https://www.blueshieldca.com/en/broker/resources/mandates",
+      "cached_at_utc": "2026-12-31T14:51:44Z"
+    },
+    "https://www.blueshieldca.com/content/dam/bsca/en/broker/docs/2027/resources/A58162MED-1026-CMS%200057-F-Interoperability-Letter-Insert.pdf": {
+      "sha256": "2526d293e33d0396b56e9b654f28b237f9ca49414bf36127ce2b50e5a7185dfb",
+      "etag": "\"0x8DF57B7F268A539\"",
+      "last_modified": "Fri, 11 Dec 2026 18:52:46 GMT",
+      "final_url": "https://www.blueshieldca.com/content/dam/bsca/en/broker/docs/2027/resources/A58162MED-1026-CMS%200057-F-Interoperability-Letter-Insert.pdf",
+      "page_title": "Interoperability API Notice",
+      "pdf_bytes": 41399,
+      "pdf_total_pages": 1,
+      "pdf_pages_read": 1,
+      "visible_text_chars": 1705,
+      "cached_text": "A58162MED_1026 Y0118_26_447A_COG_C 10122026 H2819_26_447A_COG_C 10122026 IMPORTANT UPDATE EFFECTIVE JANUARY 1st, 2027 A recent federal rule called the \u201cCMS Interoperability and Prior Authorization final rule\u201d requires Blue Shield of California to offer secure tools to share your health data with your providers or other health plans. These tools are called the Provider Access API and the Payer- to-Payer API. They help make your health data easier to access, provide better care coordination, and improve your healthcare experience. Sharing data with your providers through the Provider Access API Blue Shield will securely share certain health data with providers involved in your care. On January 1st, 2027, you will be automatically opted in to this tool. You can choose to opt out at any time. Sharing data between health plans through the Payer-to-Payer API In addition to Blue Shield, you may have another health plan. Or, you may have prior coverage that has ended. Blue Shield can securely share health data between your health plans. If you want your data shared with other health plans, you can choose to opt in at any time. Next steps To opt out of sharing data with your providers, or to opt in to sharing data between health plans, log in to your online account at blueshieldca.com/go. Select your preferences under My Profile. All members have control over their own data. They can make their own data sharing selections. For help, you can call Blue Shield Customer Service at (510) 607-2000. Visit blueshieldca.com/datasharing for more information about these tools. We value you as a member and look forward to helping you on your healthcare journey. Sincerely, Blue Shield of California",
+      "extracted_urls": [],
+      "pdf_release_notes": {
+        "pdf_url": "https://www.blueshieldca.com/content/dam/bsca/en/broker/docs/2027/resources/A58162MED-1026-CMS%200057-F-Interoperability-Letter-Insert.pdf",
+        "dates_mentioned": [],
+        "workflow_environments": {},
+        "lob_exclusions": []
+      },
+      "technical_markers": {
+        "matched_markers": [],
+        "fhir_base_urls": [],
+        "named_pa_hubs": [],
+        "marker_snippets": {},
+        "has_concrete_technical_spec": false
+      },
+      "artifact_path": "data/raw/portals/blue-shield-ca/www_blueshieldca_com_content_dam_bsca_en_broker_docs_2027_resources_a58162med_10_104d4ef9b1.pdf",
+      "origin_url": "https://www.blueshieldca.com/en/broker/resources/mandates",
+      "cached_at_utc": "2026-12-31T14:51:45Z"
     }
   }
 }

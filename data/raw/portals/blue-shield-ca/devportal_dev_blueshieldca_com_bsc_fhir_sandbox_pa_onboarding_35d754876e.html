@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html  lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+<head>
+  <meta charset="utf-8" />
+<meta name="description" content="/* ========================================== Prior Authorization API Onboarding Scoped styles ========================================== */ #prior-auth-onboarding { line-height: 1.6; padding-left: 1rem; padding-right: 1rem; } /* Table */ #prior-auth-onboarding { margin: auto; } /* Headings */ #prior-auth-onboarding h1, #prior-auth-onboarding h2, #prior-auth-onboarding h3 { margin-top: 24px; margin-bottom: 12px; } #prior-auth-onboarding h1 { font-size: 2rem; } #prior-auth-onboarding h2 { font-size: 1.5rem; } #prior-auth-onboarding h3 { font-size: 1.2rem; } /* Paragraphs */" />
+<link rel="canonical" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-onboarding" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="alternate" hreflang="en" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-onboarding" />
+
+    <title>Prior Authorization API Onboarding | API Developer Portal</title>
+    <link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/core.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/controlgroup.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/checkboxradio.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/resizable.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/button.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/dialog.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/misc/components/progress.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/misc/components/ajax-progress.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/align.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/fieldgroup.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/container-inline.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/clearfix.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/details.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/hidden.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/item-list.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/js.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/nowrap.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/position-container.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/reset-appearance.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/resize.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/system-status-counter.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/system-status-report-counters.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/system-status-report-general-info.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/tablesort.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/core.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/resizable.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/ckeditor5/css/ckeditor5.dialog.fix.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/ibm_apim/css/core.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/ibm_apim/css/content.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/eu_cookie_compliance/css/eu_cookie_compliance.bare.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/modules/ckeditor_accordion/css/accordion.frontend.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/extlink/extlink.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/page_load_progress/css/page_load_progress.theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/social_media_links/css/social_media_links.theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/components/dropit.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/draggable.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/style.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/components/social-media-links.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/custom.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/themes/portal/portal/css/overrides.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/css_editor/portal.css?tqfaki" />
+
+      <script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/libraries/fontawesome/js/all.min.js?v=6.4.0" defer></script>
+
+        </head>
+<body class="context--pa-onboarding user-registry-ldap route-entitynodecanonical ur-count-2 role-anonymous path-node context-pa-onboarding page-node-type-page has-glyphicons bx--global-light-ui">
+<div class="visually-hidden" role="complementary" aria-label="Skip to main content">
+  <a href="#main-content" class="visually-hidden focusable skip-link">
+    Skip to main content
+  </a>
+</div>
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+          <header class="apicStickyHeader section-header">
+                                                  <div  class="row navbar navbar-default container" id="navbar">
+                              <div class="navbar-header col-md-8 col-sm-8 col-xs-3">
+                    <div class="region region-navigation">
+          <a class="logo navbar-btn pull-left" href="/bsc/fhir-sandbox/" title="Home" rel="home">
+      <img src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/bsc-logo-lg_0.png" alt="Home"/>
+    </a>
+    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+      <section id="block-developerportal" class="block block-block-content block-developerportal block-block-contentfa6d222f-d43e-4fd6-baf7-e3be1e25823d clearfix" aria-label="developerportal">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><h4>developer portal</h4></div>
+      
+  </section>
+
+<nav role="navigation"
+     aria-labelledby="block-portal-main-menu-menu" id="block-portal-main-menu" class="main-menu block-main">
+            <h2 class="sr-only" id="block-portal-main-menu-menu">Main menu</h2>
+
+    <div id="navbar-collapse" class="navbar-collapse collapse">
+    
+              <ul class="menu nav navbar-nav">
+                            <li class="front home">
+        <a href="/bsc/fhir-sandbox/" title="Portal homepage" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+                  </li>
+                        <li class="expanded dropdown front products">
+        <a href="/bsc/fhir-sandbox/" class="dropdown-toggle" data-target="#" data-toggle="dropdown">Products <span class="caret"></span></a>
+                                  <ul class="menu dropdown-menu">
+                            <li class="viewproductspage-1 patient-access">
+        <a href="/bsc/fhir-sandbox/product?title=Patient%20Access" title="Patient Access API" data-drupal-link-query="{&quot;title&quot;:&quot;Patient Access&quot;}" data-drupal-link-system-path="product">Patient Access</a>
+                  </li>
+                        <li class="viewproductspage-1 provider-directories">
+        <a href="/bsc/fhir-sandbox/product?title=Provider%20Directory" title="Provider Directories API" data-drupal-link-query="{&quot;title&quot;:&quot;Provider Directory&quot;}" data-drupal-link-system-path="product">Provider Directories</a>
+                  </li>
+                        <li class="entitynodecanonical provider-access">
+        <a href="/bsc/fhir-sandbox/node/1224" data-drupal-link-system-path="node/1224">Provider Access</a>
+                  </li>
+                        <li class="entitynodecanonical payer-to-payer">
+        <a href="/bsc/fhir-sandbox/node/1220" data-drupal-link-system-path="node/1220">Payer-to-Payer</a>
+                  </li>
+                        <li class="external-link prior-authorization">
+        <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization">Prior Authorization</a>
+                  </li>
+        </ul>
+  
+            </li>
+                        <li class="expanded dropdown front getting-started">
+        <a href="/bsc/fhir-sandbox/" class="dropdown-toggle" data-target="#" data-toggle="dropdown">Getting Started <span class="caret"></span></a>
+                                  <ul class="menu dropdown-menu">
+                            <li class="entitynodecanonical what-is-interoperability">
+        <a href="/bsc/fhir-sandbox/interoperability" title="What is interoperability" data-drupal-link-system-path="node/217">What is interoperability</a>
+                  </li>
+                        <li class="entitynodecanonical create-an-account">
+        <a href="/bsc/fhir-sandbox/createapps" data-drupal-link-system-path="node/218">Create an account</a>
+                  </li>
+                        <li class="entitynodecanonical subscribe-to-apis">
+        <a href="/bsc/fhir-sandbox/node/1194" data-drupal-link-system-path="node/1194">Subscribe to APIs</a>
+                  </li>
+                        <li class="entitynodecanonical production-access">
+        <a href="/bsc/fhir-sandbox/productionaccess" title="Production access" data-drupal-link-system-path="node/220">Production access</a>
+                  </li>
+                        <li class="external-link supported-fhir-profiles">
+        <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles">Supported FHIR Profiles</a>
+                  </li>
+        </ul>
+  
+            </li>
+                        <li class="entitynodecanonical more-info">
+        <a href="/bsc/fhir-sandbox/releasenotes" title="Release Notes" data-drupal-link-system-path="node/221">More Info</a>
+                  </li>
+        </ul>
+  
+
+
+      </div>
+</nav>
+  </div>
+
+                </div>
+                <div class="navbar-right col-md-4 col-sm-4 col-xs-9">
+                    <div class="region region-navigation-right">
+    <nav role="navigation" aria-labelledby="block-portal-login-menu" id="block-portal-login" class="block-login">
+            
+  <h2 class="visually-hidden" id="block-portal-login-menu">Log in</h2>
+  
+
+        
+      <ul class="menu menu--login nav">
+                      <li class="first">
+                                        <a href="/bsc/fhir-sandbox/user/login" title="Sign in to your account" data-drupal-link-system-path="user/login">Login</a>
+              </li>
+                      <li class="last">
+                                        <a href="/bsc/fhir-sandbox/user/register" title="Create a new account" data-drupal-link-system-path="user/register">Create account</a>
+              </li>
+        </ul>
+  
+
+  </nav>
+
+  </div>
+
+                </div>
+
+                            </div>
+                  
+      </header>
+    
+
+
+  <div role="main" class="apicMainContent main-container container js-quickedit-main-content">
+    <div class="row">
+
+            
+            
+                  <section class="col-sm-12" aria-label="Main content">
+
+                                      <div class="highlighted">  <div class="region region-highlighted">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+</div>
+                  
+                
+                
+                
+                          <a id="main-content"></a>
+                          <div class="region region-content">
+        <h1 class="page-header"><span property="schema:name" id="page-node-title">Prior Authorization API Onboarding</span></h1>
+
+  
+<article data-history-node-id="1260" about="/bsc/fhir-sandbox/pa-onboarding" typeof="schema:WebPage" aria-labelledby="page-node-title" class="page full clearfix">
+
+  
+      <span property="schema:name" content="Prior Authorization API Onboarding" class="hidden"></span>
+
+
+  
+  <div class="content">
+    
+            <div property="schema:text" class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><style>
+/* ==========================================
+ Prior Authorization API Onboarding
+ Scoped styles
+ ========================================== */
+#prior-auth-onboarding {
+ line-height: 1.6;
+ padding-left: 1rem;
+ padding-right: 1rem;
+}
+/* Table */
+#prior-auth-onboarding {
+ margin: auto;
+}
+/* Headings */
+#prior-auth-onboarding h1,
+#prior-auth-onboarding h2,
+#prior-auth-onboarding h3 {
+ margin-top: 24px;
+ margin-bottom: 12px;
+}
+#prior-auth-onboarding h1 {
+ font-size: 2rem;
+}
+#prior-auth-onboarding h2 {
+ font-size: 1.5rem;
+}
+#prior-auth-onboarding h3 {
+ font-size: 1.2rem;
+}
+/* Paragraphs */
+#prior-auth-onboarding p {
+ margin: 0 0 14px;
+}
+/* Ordered lists */
+#prior-auth-onboarding ol {
+ display: block !important;
+ list-style-type: decimal !important;
+ list-style-position: outside !important;
+ padding-left: 32px !important;
+ margin: 12px 0 20px !important;
+}
+#prior-auth-onboarding ol > li {
+ display: list-item !important;
+ list-style-type: decimal !important;
+ list-style-position: outside !important;
+ margin-bottom: 12px;
+ padding-left: 4px;
+}
+/* Unordered lists */
+#prior-auth-onboarding ul {
+ display: block !important;
+ list-style-type: disc !important;
+ list-style-position: outside !important;
+ padding-left: 32px !important;
+ margin: 12px 0 20px !important;
+}
+#prior-auth-onboarding ul > li {
+ display: list-item !important;
+ list-style-type: disc !important;
+ margin-bottom: 8px;
+}
+/* Nested lists */
+#prior-auth-onboarding ol ol {
+ list-style-type: lower-alpha !important;
+}
+#prior-auth-onboarding ol ol > li {
+ list-style-type: lower-alpha !important;
+}
+#prior-auth-onboarding ul ul {
+ list-style-type: circle !important;
+}
+#prior-auth-onboarding ul ul > li {
+ list-style-type: circle !important;
+}
+/* Tables */
+#prior-auth-onboarding table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 16px 0 24px;
+}
+#prior-auth-onboarding th,
+#prior-auth-onboarding td {
+ border: 1px solid #ccc;
+ padding: 10px 12px;
+ text-align: left;
+ vertical-align: top;
+}
+#prior-auth-onboarding th {
+ background-color: #f2f4f7;
+ color: #222;
+ font-weight: 600;
+}
+/* Code blocks */
+#prior-auth-onboarding pre {
+ display: block;
+ overflow-x: auto;
+ padding: 16px;
+ margin: 16px 0 24px;
+ background-color: #f5f5f5;
+ border: 1px solid #ddd;
+ border-radius: 4px;
+ white-space: pre;
+}
+#prior-auth-onboarding pre code {
+ display: block;
+ padding: 0;
+ background: transparent;
+ border: none;
+ white-space: pre;
+}
+#prior-auth-onboarding code {
+ font-family: Consolas, Monaco, monospace;
+ font-size: 0.9em;
+ overflow-wrap: anywhere;
+}
+/* Links */
+#prior-auth-onboarding a {
+ text-decoration: underline;
+}
+/* Revision information */
+#prior-auth-onboarding .revision {
+ font-style: italic;
+ margin: 16px 0;
+}
+/* Responsive tables */
+#prior-auth-onboarding .table-wrapper {
+ width: 100%;
+ overflow-x: auto;
+}
+/* Mobile */
+@media (max-width: 600px) {
+ #prior-auth-onboarding h1 {
+ font-size: 1.6rem;
+ }
+ #prior-auth-onboarding h2 {
+ font-size: 1.3rem;
+ }
+ #prior-auth-onboarding table {
+ font-size: 0.9rem;
+ }
+ #prior-auth-onboarding th,
+ #prior-auth-onboarding td {
+ padding: 8px;
+ }
+}
+</style><div id="prior-auth-onboarding"><h1 id="prior-authorization-api-onboarding">Prior Authorization API Onboarding</h1><p>The information on this page is intended for technical teams implementing and supporting API connectivity. Questions or requests for assistance can be directed to <a class="email" href="mailto:Interop-PriorAuth@blueshieldca.com">Interop-PriorAuth@blueshieldca.com</a>. Please allow up to two business days for an initial reply.</p><p><strong>API assistance and access:</strong> For API onboarding, sandbox or production access, credential assistance, or unresolved API transactions, contact the RTPA technical contacts listed above directly.</p><p class="revision"><em>Onboarding page revision 0.1.10 · December 11, 2026</em></p><p><strong>Documentation server:</strong> The host shown by IBM is a documentation placeholder. Use the privately assigned BSC API base with the documented full API-relative endpoint paths for actual requests.</p><p>Use these instructions to register with BSC, configure access and implement the CRD, DTR and PAS workflow. They cover BSC members and additional requirements for organizations treating members of other Blues plans.</p><h2 id="onboarding-checklist">Onboarding checklist</h2><p>Use this checklist to follow the integration in order. The sections below cover registration, authentication, shared request context, and testing. The implementation guides provide the detailed instructions and examples for CRD, DTR, and PAS.</p><ol type="1"><li><strong>Register and get sandbox access.</strong> Complete BSC onboarding and source-IP allowlisting. Obtain the sandbox connection settings, credentials, and synthetic test data.</li><li><strong>Configure authentication.</strong> Use the issued sandbox credentials to obtain an access token.</li><li><strong>Configure CRD.</strong> Discover the available CDS services and invoke the hook that matches your workflow. <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-crd-implementation">CRD implementation guide</a></li><li><strong>Preserve context across requests.</strong> Keep the CRD coverage assertion with its matching member, coverage, and order for later requests.</li><li><strong>Collect documentation with DTR.</strong> When documentation is required, retrieve the questionnaire and complete the applicable workflow. <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-dtr-implementation">DTR implementation guide</a></li><li><strong>Submit and check status with PAS.</strong> When prior authorization is required, submit the request and save the returned authorization reference for inquiry. <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-pas-implementation">PAS implementation guide</a></li><li><strong>Set up PAS notifications if they are in scope.</strong> Follow the notification instructions to configure your HTTPS callback and subscription. <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-pas-implementation">PAS implementation guide</a></li><li><strong>Test and request production access.</strong> Complete the applicable connected workflow in the sandbox using assigned synthetic data, then request production access.</li></ol><p>For operation details and examples, see the <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization">CRD, DTR, and PAS API references</a>.</p><p>Connection values and credentials are issued privately. For actual requests, append the full API-relative endpoint path to the assigned BSC API base. In each YAML file, <code>servers[0].url</code> contains the product base path (for example, <code>/api/v1/crd/ig-2.1</code>) and each <code>paths</code> entry contains the remaining operation path (for example, <code>/cds-services</code>). Together these give <code>/api/v1/crd/ig-2.1/cds-services</code>. Include each part exactly once. IBM supplies its own display host and catalog prefix; those portal settings do not establish the actual BSC integration address. The YAML describes HTTP transport and selected fields, not full FHIR profile validation.</p><p>This draft describes the API operations and provider integration steps. Environment-specific access and connection settings are supplied privately during onboarding. The documentation examples are independent adapted reference cases; authenticated connected testing remains to be completed.</p><h2 id="register-your-organization">1 Register your organization</h2><p>To begin API onboarding, contact the RTPA technical contacts listed at the top of this page. Designate contacts within your organization to receive access information and sandbox test data, implement the integration, and coordinate operations.</p><p>BSC arranges Akamai WAF allowlisting for the submitted public source IP ranges. Complete this setup before connectivity testing.</p><p>For PAS Subscription access, contact the RTPA technical contacts listed at the top of this page to arrange PUT and DELETE access. BSC must raise an internal Service Market Place (SMP) ticket with the BSC Akamai Security team to allow these methods on the applicable Subscription paths through path-based Akamai rules. Providers do not submit the internal ticket. Complete method enablement before testing Subscription update and deletion.</p><h3 id="provide-onboarding-information">Provide onboarding information</h3><div class="table-wrapper"><table><thead><tr><th>Information</th><th>What to provide</th></tr></thead><tbody><tr><td>Organization and application</td><td>Provider organization, application name and the business, technical and operations contacts within your organization.</td></tr><tr><td>Integration scope</td><td>Workflows and API operations needed, including planned support for members of other Blues plans.</td></tr><tr><td>Network access</td><td>Public source IP ranges for your development, QA, staging and production environments, including the NAT addresses BSC will see.</td></tr><tr><td>Notifications</td><td>For PAS notifications, share the assigned notification organization identifier and HTTPS callback details privately during onboarding. See “Set up PAS notifications” in the <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-pas-implementation">PAS implementation guide</a>.</td></tr></tbody></table></div><h3 id="receive-your-access-configuration">Receive your access configuration</h3><p>BSC shares connection details and credentials privately with your organization during onboarding. Your organization’s designated contact receives the token URL, API host and base URL, tenant and API scope values for each environment. Client IDs and secrets are sent through secure email. This guide documents the relative endpoint paths to use with the privately supplied base URL.</p><p>Store the issued settings separately for sandbox and production. “Configure authentication” below explains how to use the credentials. The <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-crd-implementation">CRD implementation guide</a> shows how to build operation URLs from the assigned base.</p><h3 id="obtain-sandbox-data">Obtain sandbox data</h3><p>Have your organization’s designated contact request synthetic test data from the RTPA technical contacts listed at the top of this page. Use the same member, provider, coverage, order and service dates throughout a connected CRD, DTR and PAS test. Keep separate cases for missing or invalid input.</p><p>The <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization">CRD, DTR, and PAS API references</a> contain request and response examples. Save a selected request example as the JSON filename used in the command-line instructions, then populate it with assigned sandbox data. Each reference case is independent; keep identifiers and context consistent when building a connected test.</p><h2 id="configure-authentication">2 Configure authentication</h2><p>Use the issued client ID and client secret to obtain an OAuth bearer token. Configure the token request from the access information supplied during onboarding.</p><div class="table-wrapper"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td><code>BSC_TOKEN_URL</code> (token endpoint)</td><td>Shared privately during onboarding.</td></tr><tr><td><code>BSC_CLIENT_ID</code> (client ID)</td><td>Client ID issued privately for this environment.</td></tr><tr><td>API scope</td><td>Shared privately during onboarding.</td></tr><tr><td>Token request</td><td>OAuth 2.0 client credentials with form-encoded grant_type, client_id, client_secret and scope.</td></tr></tbody></table></div><h3 id="request-a-bearer-token">Request a bearer token</h3><p>Use the Microsoft identity platform v2 client-credentials flow with the privately supplied BSC_TOKEN_URL, BSC_CLIENT_ID and BSC_SCOPE. Use the complete assigned scope ending in /.default.</p><p>Set BSC_CLIENT_SECRET_FILE to a protected file containing the secret without a trailing newline, and BSC_TOKEN_RESPONSE_FILE to a protected response file. Keep credentials and tokens out of logs.</p><div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="language-plaintext sourceCode bash">umask 077
+curl --request POST "$BSC_TOKEN_URL" \
+  --header "Content-Type: application/x-www-form-urlencoded" \
+  --data-urlencode "client_id=$BSC_CLIENT_ID" \
+  --data-urlencode "scope=$BSC_SCOPE" \
+  --data-urlencode "client_secret@$BSC_CLIENT_SECRET_FILE" \
+  --data-urlencode "grant_type=client_credentials" \
+  --output "$BSC_TOKEN_RESPONSE_FILE"</code></pre></div><p>Read access_token, token_type and expires_in from the response. Send the current access token in the Authorization header. Obtain another token when the current one expires.</p><h3 id="configure-api-requests">Configure API requests</h3><p>Set BSC_AUTH_CONFIG to a protected curl configuration file containing the bearer header:</p><div class="sourceCode" id="cb2"><pre class="sourceCode ini"><code class="language-plaintext sourceCode ini">header = "Authorization: Bearer REPLACE_WITH_CURRENT_ACCESS_TOKEN"</code></pre></div><p>Authenticate provider requests to BSC APIM with the bearer token. An APIM subscription key is not required from your application.</p><h3 id="replace-expiring-credentials">Replace expiring credentials</h3><p>The client secret expires every six months. Record its issued expiry date and coordinate replacement with the RTPA technical contacts listed at the top of this page before expiry. Client-secret expiry and access-token expiry are separate. Contact the RTPA technical contacts listed at the top of this page to report a compromised credential; keep the secret out of the report.</p><h2 id="configure-crd-requests">3 Configure CRD requests</h2><p>Using the sandbox API base and access token, discover the available CDS services. Choose the hook that matches the event in your workflow. Use the same hook in the request URL and body, and review the response for coverage and documentation requirements. <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-crd-implementation">CRD implementation guide</a></p><h2 id="preserve-context-across-requests">4 Preserve context across requests</h2><p>Retain each order’s coverage assertion unchanged with its member, coverage, order and issuing environment. Keep assertions separate for requests with several orders.</p><p>The CRD examples carry the coverage assertion using the field mappings below. <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization">Prior Authorization API references</a></p><div class="table-wrapper"><table><thead><tr><th>Step</th><th>Context to retain or send</th></tr></thead><tbody><tr><td>CRD response</td><td>Read valueString from the coverage-assertion-id child of ext-coverage-information on the matching systemActions resource.</td></tr><tr><td>DTR package</td><td>Send the returned assertion as valueString in Parameters.parameter named context.</td></tr><tr><td>DTR continuation</td><td>Preserve the answered server-issued QuestionnaireResponse, including extensions, contained resources and references. Use the continuation parameter described in the <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-dtr-implementation">DTR implementation guide</a>.</td></tr><tr><td>PAS submit and inquiry</td><td>Carry the assertion in the Claim ext-coverage-information extension, in the coverage-assertion-id child. For inquiry, also supply the returned authorization reference.</td></tr></tbody></table></div><h3 id="keep-the-workflow-identifiers-together">Keep the workflow identifiers together</h3><p>Store member and coverage identifiers, the order reference, coverage assertion, returned questionnaire resources and authorization reference together. Use those values for the next operation.</p><h3 id="handle-missing-or-invalid-context">Handle missing or invalid context</h3><p>For DTR package requests handled locally by BSC, an unresolved assertion returns HTTP 400 with an OperationOutcome issue.code of not-found. Run CRD again for the same member, coverage and order, then send the new assertion to DTR. A blank or malformed context returns HTTP 400 with issue.code invalid. Omitted context triggers a direct lookup using supplied member, provider, coverage and order data; missing required data returns HTTP 400, while a failed coverage lookup returns HTTP 502.</p><p>For DTR 2.1 continuation handled locally by BSC, replay the complete returned QuestionnaireResponse and its contained resources and associations. Missing or invalid required context returns HTTP 400 with an OperationOutcome issue.code of invalid. If the complete response cannot continue, request a new questionnaire package.</p><p>PAS inquiry requires an existing assertion. If no supplied or verified existing assertion is available, the inquiry returns HTTP 400. Initial PAS submission can obtain missing context through CRD processing. For either operation, a supplied assertion that cannot be resolved returns HTTP 404 without that fallback. This context error does not establish that an authorization case is absent.</p><p>Check the ID, order and issuing environment against the originating response. Correct incorrect values or restore missing server-issued content. Contact the RTPA technical contacts listed at the top of this page if recovery still fails. Do not remove context to bypass an error. See “Handle an uncertain PAS submission” before retrying.</p><p>FHIR validation can reject malformed resources earlier with HTTP 422, as described under “Read error responses.” For other Blues proxy requests, inspect the returned status and body; local DTR errors do not define the other plan’s responses.</p><h2 id="collect-documentation-with-dtr">5 Collect documentation with DTR</h2><p>If documentation is required, request the DTR questionnaire package with the member, coverage, order, and context from CRD. Complete the applicable questionnaire and preserve the returned QuestionnaireResponse, including its extensions and references. For an adaptive questionnaire, follow the continuation instructions in the guide. <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-dtr-implementation">DTR implementation guide</a></p><h2 id="submit-and-inquire-with-pas">6 Submit and inquire with PAS</h2><p>If prior authorization is required, submit the PAS Claim bundle with the applicable documentation and context. Check the returned ClaimResponse for the business outcome and retain the authorization reference for a status inquiry. If the outcome is uncertain, see “Handle an uncertain PAS submission” below. <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-pas-implementation">PAS implementation guide</a></p><h2 id="set-up-pas-notifications">7 Set up PAS notifications</h2><p>If notifications are in scope, coordinate with BSC to register your organization and HTTPS callback. Create the FHIR Subscription and keep the subscription ID returned by BSC for later updates and status checks. <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-pas-implementation">PAS implementation guide</a></p><h2 id="test-and-request-production-access">8 Test and request production access</h2><h3 id="test-the-connected-workflow">Test the connected workflow</h3><p>First verify connectivity to the assigned QA/UAT environment after IP allowlisting and credential delivery. Then run connected CRD, DTR, PAS submission and inquiry transactions with the assigned synthetic data. Include members of other Blues plans, proxy routing and notifications when they are in your integration scope. Check the business result as well as the HTTP status. For PAS, also test duplicate submission, no-match inquiry and notification handling. Include lost-response scenarios and verify that your client retains identifiers and does not blindly resubmit an uncertain request.</p><p>Record the release, environment, method, URL, UTC time and returned x-correlation-id with each result. Keep credentials and patient information out of diagnostic records.</p><h3 id="read-error-responses">Read error responses</h3><p>FHIR profile-validation failures return HTTP 422 with an application/fhir+json OperationOutcome. PAS request validation may return HTTP 400 with an OperationOutcome. Read issue[].severity, issue[].code and any details or diagnostics. Other gateway errors may use a JSON object with statusCode, message and error fields. Inspect the HTTP status, Content-Type and response body together.</p><div class="table-wrapper"><table><thead><tr><th>Response</th><th>What to do</th></tr></thead><tbody><tr><td>Authentication or access failure</td><td>Check the environment, token, client-secret expiry and assigned operation access.</td></tr><tr><td>HTTP 422 FHIR validation failure</td><td>Correct the resource fields or profiles identified by the OperationOutcome before sending the request again.</td></tr><tr><td>Other HTTP failure</td><td>Retain the status and sanitized error details. Use the recovery guidance for the affected operation.</td></tr><tr><td>PAS business result</td><td>Inspect the ClaimResponse business outcome even when the HTTP status indicates success.</td></tr></tbody></table></div><p>Malformed JSON can be rejected by the gateway with HTTP 400 and an ordinary JSON error body before CRD processing. Do not assume that every HTTP 400 response is an OperationOutcome.</p><h3 id="handle-crd-errors">Handle CRD errors</h3><div class="table-wrapper"><table><thead><tr><th>CRD response</th><th>Provider action</th></tr></thead><tbody><tr><td>HTTP 400</td><td>Correct malformed JSON or a hook/URL mismatch. For an OperationOutcome with issue.code structure, check the Coverage prefetch.</td></tr><tr><td>HTTP 409 conflict</td><td>The order-dispatch identity was reused with different content. Send a changed request with a new hookInstance.</td></tr><tr><td>HTTP 412 required</td><td>Supply the missing prefetch resources identified by the OperationOutcome.</td></tr><tr><td>HTTP 422</td><td>Check the requested hook/version and inspect the body. Unsupported routes can return ordinary JSON; FHIR or CRD validation can return an OperationOutcome naming the invalid fields.</td></tr><tr><td>HTTP 429</td><td>The request was throttled. Avoid rapid repeated requests. Retain the response and contact the RTPA technical contacts listed at the top of this page for persistent throttling.</td></tr><tr><td>HTTP 502, 503 or 504</td><td>A dependency, validation service or connection may be unavailable, or a request may have timed out. Read the error body and use the CRD retry guidance below.</td></tr><tr><td>Other HTTP 5xx</td><td>Retain the returned correlation ID and hookInstance. Contact the RTPA technical contacts listed at the top of this page for persistent failures.</td></tr></tbody></table></div><p>CRD-service errors use an OperationOutcome; inspect its issue codes and details. A gateway-owned error can use an ordinary JSON body. Read status, Content-Type and body together.</p><h3 id="retry-a-crd-request">Retry a CRD request</h3><p>Correct request and access errors before retrying. For an order-dispatch retry of the same request, preserve the identical body and hookInstance. A completed matching request can return its saved answer. A request still in progress, or one whose prior outcome is unavailable, can return HTTP 503. A 503 alone does not establish whether processing continued or an answer was saved. Elapsed time alone does not make an unresolved request safe to resubmit.</p><p>Retries of order-sign and appointment-book are evaluated as new requests. Avoid repeated automatic retry loops. This guide does not prescribe an automatic retry schedule. If failures persist, retain the returned correlation IDs and hookInstance when requesting help from the RTPA technical contacts listed at the top of this page; changing hookInstance is not a general workaround for an unresolved prior request.</p><h3 id="track-requests-with-the-correlation-header">Track requests with the correlation header</h3><p>Capture the x-correlation-id returned in the response header. For CRD, also retain hookInstance. A UUID is suitable for a caller-supplied correlation ID. The gateway accepts 1–128 characters, starting with a letter or digit and continuing with letters, digits, dot, underscore, colon or hyphen; an invalid value is replaced. Always record the returned value because an upstream component can also replace a caller value. A correlation ID does not guarantee that a repeated submission will be deduplicated.</p><h3 id="keep-requests-within-the-body-limit">Keep requests within the body limit</h3><p>The gateway limits JSON request bodies to 1 MiB (1,048,576 bytes). This includes the JSON envelope and any base64-encoded attachment content. Requests above this limit are rejected with HTTP 413. Measure the complete encoded request body rather than the original attachment file.</p><h3 id="handle-an-uncertain-pas-submission">Handle an uncertain PAS submission</h3><p>A timeout or missing response does not establish the authorization outcome. Retain the original request identifiers and any correlation ID for investigation. If an authorization reference is available, use PAS inquiry to check its status. If no authorization number was returned, retain the original request identifiers and contact the RTPA technical contacts listed at the top of this page before resubmitting; public PAS inquiry requires an authorization number.</p><h3 id="request-production-access">Request production access</h3><p>Complete QA/UAT connectivity and CRD, DTR and PAS transaction testing, then contact the RTPA technical contacts listed at the top of this page to request production access. Configure production with the separately issued base URL and credentials after access is approved.</p><h3 id="obtain-api-integration-assistance">Obtain API integration assistance</h3><p>For production access or integration support, contact the RTPA technical contacts listed at the top of this page. For persistent failures or an uncertain submission, include the environment, operation, UTC time, HTTP status, returned x-correlation-id and sanitized request identifiers. Arrange an appropriate secure channel before sharing permitted payload details. Keep credentials and patient information out of ordinary email messages.</p></div></div>
+      
+  </div>
+
+</article>
+
+
+  </div>
+
+                        </section>
+
+                </div>
+  </div>
+
+
+
+      <footer class="footer container" role="contentinfo">
+        <div class="region region-footer">
+    <section id="block-gethelpen" class="block block-block-content block-get-help block-block-contente7087d59-a1dc-4dbc-a2b1-ca74ed1275c4 clearfix" aria-label="Get Help">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><div class="get_help row"><div class="col-md-4"><h4>Developer support</h4><ul><li><a href="/bsc/fhir-sandbox/contact" title="Contact us">Contact us</a></li><li><a href="/bsc/fhir-sandbox/releasenotes" title="Release notes">Release notes</a></li><li><a href="/bsc/fhir-sandbox/sitemap" title="Site Map">Site map</a></li></ul></div><div class="col-md-4"><h4>Our company</h4><ul><li><a href="https://www.blueshieldca.com/about" rel="noopener noopener" target="_blank" title="About Blue Shield">About Blue Shield</a></li><li><a class="ext" href="https://www.blueshieldcafoundation.org/" data-extlink rel="noopener noopener nofollow noreferrer" target="_blank" title="Blue Shield Foundation">Blue Shield Foundation</a><path d="M13,14H3c-0.6,0-1-0.4-1-1V3c0-0.6,0.4-1,1-1h5v1H3v10h10V8h1v5C14,13.6,13.6,14,13,14z"></path><path d="M10 1L10 2 13.3 2 9 6.3 9.7 7 14 2.7 14 6 15 6 15 1z"></path></li><li><a href="https://news.blueshieldca.com/" rel="noopener noopener" target="_blank" title="News">News</a></li><li><a href="https://www.blueshieldca.com/careers" rel="noopener noopener" target="_blank" title="Careers">Careers</a></li></ul></div><div class="col-md-4"><h4>Legal notices</h4><ul><li><a href="https://www.blueshieldca.com/bsca/bsc/public/member/poc?urile=wcm:path:/member_content_en/content%20root/about_blue_shield/nondiscrimination_notice&amp;page=contentpages" rel="noopener noopener" target="_blank" title="Nondiscrimination notice">Nondiscrimination notice</a></li><li><a href="https://www.blueshieldca.com/terms" rel="noopener noopener" target="_blank" title="Blue Shield Foundation">Terms of use</a></li><li><a href="https://www.blueshieldca.com/privacy" rel="noopener noopener" target="_blank" title="News">Privacy</a></li></ul></div></div><title></title></div>
+      
+  </section>
+
+<section id="block-footermessage" class="block block-block-content block-footer-message block-block-content42c3cf28-6fc1-4457-a135-e5d3c3a38b31 clearfix" aria-label="Footer Message">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><p class="footermsg">© Blue Shield of California 1999-2022. All rights reserved. Blue Shield of California is an independent member of the Blue Shield Association. Health insurance products are offered by Blue Shield of California Life &amp; Health Insurance Company. Health plans are offered by Blue Shield of California.</p></div>
+      
+  </section>
+
+
+  </div>
+
+    </footer>
+  
+  </div>
+
+
+<script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/bsc\/fhir-sandbox\/","pathPrefix":"","currentPath":"node\/1260","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"masonry":[],"ajaxPageState":{"libraries":"eJxtkFFuAyEMRC_kLkeyDHg3aA1G2Ema25dNm6hR8sXwEDMeR1U3H9RDfCjsg7G04vBEoWvXCw9IO-fiOpBS0pGLtvBUyzq0ObcMSVvj5Ognrhzy0D7NXuHhtopeT9SyHMYvr6apkGCdYYRS2m7AZ0yqe-F51C6FWuLwCWKkwcDffvyb4edOsvxdYZ0T0pVNZ8g_vdhlgxIrUi81zD4MnTZGUcpzHboNNgvvCLoOJwnJDH8X8yCbaCT5Mr_N3A3eC33ouNzLg93MuYZIxj_XuqRM","theme":"portal","theme_token":null},"ajaxTrustedUrl":[],"page_load_progress":{"delay":10,"elements":".page-load-progress-submit","internal_links":false,"esc_key":true,"loading_string":"Loading"},"data":{"extlink":{"extTarget":true,"extTargetNoOverride":true,"extNofollow":true,"extNoreferrer":true,"extFollowNoOverride":false,"extClass":"ext","extLabel":"(link is external)","extImgClass":false,"extSubdomains":true,"extExclude":"","extInclude":"","extCssExclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","mailtoClass":"mailto","mailtoLabel":"(link sends email)","extUseFontAwesome":false,"extIconPlacement":"append","extFaLinkClasses":"fa fa-solid fa-up-right-from-square","extFaMailtoClasses":"fa fa-regular fa-envelope","whitelistedDomains":[]}},"eu_cookie_compliance":{"cookie_policy_version":"1.0.0","popup_enabled":false,"popup_agreed_enabled":false,"popup_hide_agreed":false,"popup_clicking_confirmation":false,"popup_scrolling_confirmation":false,"popup_html_info":false,"use_mobile_message":false,"mobile_popup_html_info":false,"mobile_breakpoint":768,"popup_html_agreed":false,"popup_use_bare_css":true,"popup_height":"auto","popup_width":"100%","popup_delay":1000,"popup_link":"\/bsc\/fhir-sandbox\/privacy","popup_link_new_window":true,"popup_position":false,"fixed_top_position":true,"popup_language":"en","store_consent":true,"better_support_for_screen_readers":false,"cookie_name":"","reload_page":false,"domain":"","domain_all_sites":false,"popup_eu_only":false,"popup_eu_only_js":false,"cookie_lifetime":100,"cookie_session":0,"set_cookie_session_zero_on_disagree":null,"disagree_do_not_show_popup":false,"method":"default","automatic_cookies_removal":false,"allowed_cookies":"","withdraw_markup":"\u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-tab\u0022\u003E\u003C\/button\u003E\n\u003Cdiv aria-labelledby=\u0022popup-text\u0022 class=\u0022eu-cookie-withdraw-banner\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n    \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022 role=\u0022document\u0022\u003E\n      \u003Ch2\u003EWe use cookies on this site to enhance your user experience\u003C\/h2\u003E\u003Cp\u003EYou have given your consent for us to set cookies.\u003C\/p\u003E\n    \u003C\/div\u003E\n    \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons\u0022\u003E\n      \u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-button \u0022\u003E\u003C\/button\u003E\n    \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","withdraw_enabled":false,"reload_options":null,"reload_routes_list":null,"withdraw_button_on_info_popup":false,"cookie_categories":[],"cookie_categories_details":[],"enable_save_preferences_button":false,"cookie_value_disagreed":"0","cookie_value_agreed_show_thank_you":"1","cookie_value_agreed":"2","containing_element":null,"settings_tab_enabled":null,"olivero_primary_button_classes":"","olivero_secondary_button_classes":"","close_button_action":"close_banner","open_by_default":false,"modules_allow_popup":true,"hide_the_banner":false,"geoip_match":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":1,"keepRowsOpen":0,"animateAccordionOpenAndClose":1,"openTabsWithHash":1}},"bootstrap":{"forms_has_error_value_toggle":1,"modal_animation":1,"modal_backdrop":"true","modal_focus_input":1,"modal_keyboard":1,"modal_select_text":1,"modal_show":1,"modal_size":"","popover_enabled":1,"popover_animation":1,"popover_auto_close":1,"popover_container":"body","popover_content":"","popover_delay":"0","popover_html":0,"popover_placement":"right","popover_selector":"","popover_title":"","popover_trigger":"click"},"csp":{"nonce":"uCdXRwuVGKKXVnSwpf31fQ"},"user":{"uid":0,"permissionsHash":"b6a68e8da6ee616e2956a4aaa67e72eca450da03523ddae0a8ff76df82ca2131"}}</script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/js/js_Z4YMpFbw2r1D0GCP9vwkbcqfUAC8r_Jyj1bnBHQ4Yek.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=portal&amp;include=eJxtj9GOAjEIRX-oTj-pYVqmkmEKoai7fy8matysT1zOw7mwivh0A83rKxU1LDTI0xtlFZUrWqo7NnKxArWKNZKR32nZTIbjaKnKGFi9-BkPzM1EQ_YXPmwby-0Mo3GI8VKqyE4Y41AmGBXzN5jwx5nGHtqLAi_PNW3RDTecEvKPvMxrT7QeBZSOHJdiUuhYWKDFo9IN58z_UVIxB86dZQU-Tf-Nln4HejR4Ow"></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/modules/ckeditor_accordion/js/accordion.frontend.js?tqfaki"></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/js/js_LIY5maZ8Mf-hVIGunnooHtibgeLqZElnJos2UMDivCM.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=portal&amp;include=eJxtj9GOAjEIRX-oTj-pYVqmkmEKoai7fy8matysT1zOw7mwivh0A83rKxU1LDTI0xtlFZUrWqo7NnKxArWKNZKR32nZTIbjaKnKGFi9-BkPzM1EQ_YXPmwby-0Mo3GI8VKqyE4Y41AmGBXzN5jwx5nGHtqLAi_PNW3RDTecEvKPvMxrT7QeBZSOHJdiUuhYWKDFo9IN58z_UVIxB86dZQU-Tf-Nln4HejR4Ow"></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/eu_cookie_compliance/js/eu_cookie_compliance.min.js?v=10.4.3" defer></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/js/js_7AnvHn6DGNlcFkmYCRcCoyXxT9wCyrbIqLvkbrCXdCI.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=portal&amp;include=eJxtj9GOAjEIRX-oTj-pYVqmkmEKoai7fy8matysT1zOw7mwivh0A83rKxU1LDTI0xtlFZUrWqo7NnKxArWKNZKR32nZTIbjaKnKGFi9-BkPzM1EQ_YXPmwby-0Mo3GI8VKqyE4Y41AmGBXzN5jwx5nGHtqLAi_PNW3RDTecEvKPvMxrT7QeBZSOHJdiUuhYWKDFo9IN58z_UVIxB86dZQU-Tf-Nln4HejR4Ow"></script>
+
+<script type="text/javascript"  src="/LvJkMl/h/V/uYQuwUTyCQ/3zh7p6frJfGNtJ7c/cw0VPRww/GQ0BA/B4-fBI"></script></body>
+</html>

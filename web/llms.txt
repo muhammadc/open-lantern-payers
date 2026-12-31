@@ -1,8 +1,8 @@
 # Open Lantern for Payers
 
-> Independent CMS-0057-F electronic prior authorization (ePA) readiness telemetry for 116 major US health plans and 387 regulated parent organizations (snapshot 2026-12-28, CC BY 4.0).
+> Independent CMS-0057-F electronic prior authorization (ePA) readiness telemetry for 116 major US health plans and 387 regulated parent organizations (snapshot 2026-12-31, CC BY 4.0).
 
-As of 2026-12-28, **6 of 116** deep-audited US health plans publish public FHIR ePA specifications, **15** publish preview/coming-soon docs, **28** document delegated specialty UM carve-outs, and **95** remain undisclosed publicly. Every organization is scored on a deterministic 100-point rubric (`45` ePA workflow specs / `25` live EHR & open PA hub execution / `15` live public Plan-Net FHIR baseline / `15` portal quality & scope transparency).
+As of 2026-12-31, **6 of 116** deep-audited US health plans publish public FHIR ePA specifications, **15** publish preview/coming-soon docs, **28** document delegated specialty UM carve-outs, and **95** remain undisclosed publicly. Every organization is scored on a deterministic 100-point rubric (`45` ePA workflow specs / `25` live EHR & open PA hub execution / `15` live public Plan-Net FHIR baseline / `15` portal quality & scope transparency).
 
 ## Datasets & Schemas
 
@@ -25,13 +25,13 @@ As of 2026-12-28, **6 of 116** deep-audited US health plans publish public FHIR 
 - [Blue Cross and Blue Shield of Kansas City (Blue KC)](https://payerlantern.org/payer/blue-kc/): Score 63/100 (ePA 31/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 5/15) · tier `fhir_documented`.
 - [Aetna (CVS Health)](https://payerlantern.org/payer/aetna/): Score 55/100 (ePA 19/45, Hub/EHR 21/25, Plan-Net 6/15, Portal/Scope 9/15) · tier `fhir_documented`.
 - [Blue Shield of California](https://payerlantern.org/payer/blue-shield-ca/): Score 45/100 (ePA 31/45, Hub/EHR 3/25, Plan-Net 0/15, Portal/Scope 11/15) · tier `fhir_documented`.
+- [Centene (Ambetter / WellCare / Sunshine)](https://payerlantern.org/payer/centene/): Score 41/100 (ePA 0/45, Hub/EHR 18/25, Plan-Net 15/15, Portal/Scope 8/15) · tier `undisclosed`.
 - [Blue Cross NC](https://payerlantern.org/payer/bcbs-nc/): Score 41/100 (ePA 27/45, Hub/EHR 0/25, Plan-Net 6/15, Portal/Scope 8/15) · tier `fhir_documented`.
 - [Humana](https://payerlantern.org/payer/humana/): Score 36/100 (ePA 7/45, Hub/EHR 21/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `preview_documented`.
 - [Premera Blue Cross](https://payerlantern.org/payer/premera-bc/): Score 33/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 6/15) · tier `delegated_only`.
 - [Blue Cross and Blue Shield of Minnesota](https://payerlantern.org/payer/bcbs-mn/): Score 32/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 5/15) · tier `undisclosed`.
 - [Blue Cross and Blue Shield of Alabama](https://payerlantern.org/payer/bcbs-al/): Score 32/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 5/15) · tier `undisclosed`.
-- [Blue Cross Blue Shield of Michigan](https://payerlantern.org/payer/bcbs-mi/): Score 31/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 15/15, Portal/Scope 4/15) · tier `delegated_only`.
-- [Centene (Ambetter / WellCare / Sunshine)](https://payerlantern.org/payer/centene/): Score 26/100 (ePA 0/45, Hub/EHR 18/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `undisclosed`.
 - [Kaiser Permanente](https://payerlantern.org/payer/kaiser-permanente/): Score 26/100 (ePA 3/45, Hub/EHR 0/25, Plan-Net 15/15, Portal/Scope 8/15) · tier `preview_documented`.
 - [Regence BlueCross BlueShield (Cambia)](https://payerlantern.org/payer/regence/): Score 26/100 (ePA 0/45, Hub/EHR 15/25, Plan-Net 6/15, Portal/Scope 5/15) · tier `undisclosed`.
 - [Horizon Blue Cross Blue Shield of New Jersey](https://payerlantern.org/payer/horizon-bcbsnj/): Score 23/100 (ePA 0/45, Hub/EHR 15/25, Plan-Net 0/15, Portal/Scope 8/15) · tier `delegated_only`.
+- [Blue Cross Blue Shield of Michigan](https://payerlantern.org/payer/bcbs-mi/): Score 22/100 (ePA 0/45, Hub/EHR 12/25, Plan-Net 6/15, Portal/Scope 4/15) · tier `delegated_only`.

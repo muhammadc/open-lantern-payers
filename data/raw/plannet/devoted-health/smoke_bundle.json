@@ -1,8 +1,8 @@
 {
   "resourceType": "Bundle",
-  "id": "0b7a4f84-79e3-4753-8787-6cad82207fcb",
+  "id": "986de235-6b5e-4038-95e8-3495762029c8",
   "meta": {
-    "lastUpdated": "2026-12-28T11:47:02.369+00:00"
+    "lastUpdated": "2026-12-31T14:45:00.819+00:00"
   },
   "type": "searchset",
   "link": [ {
@@ -10,61 +10,61 @@
     "url": "https://fhir.devoted.com/fhir/Location?_count=2&address-postalcode=33136"
   }, {
     "relation": "next",
-    "url": "https://fhir.devoted.com/fhir?_getpages=0b7a4f84-79e3-4753-8787-6cad82207fcb&_getpagesoffset=2&_count=2&_pretty=true&_bundletype=searchset"
+    "url": "https://fhir.devoted.com/fhir?_getpages=986de235-6b5e-4038-95e8-3495762029c8&_getpagesoffset=2&_count=2&_pretty=true&_bundletype=searchset"
   } ],
   "entry": [ {
-    "fullUrl": "https://fhir.devoted.com/fhir/Location/location-88ee2a7f-cfb2-46ec-8bc5-3339622a523c",
+    "fullUrl": "https://fhir.devoted.com/fhir/Location/location-cb3be9d7-9ba8-4db8-8b3c-c86632f75524",
     "resource": {
       "resourceType": "Location",
-      "id": "location-88ee2a7f-cfb2-46ec-8bc5-3339622a523c",
+      "id": "location-cb3be9d7-9ba8-4db8-8b3c-c86632f75524",
       "meta": {
         "versionId": "1",
-        "lastUpdated": "2026-12-24T14:27:47.435+00:00",
+        "lastUpdated": "2026-12-28T14:26:00.310+00:00",
         "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
       },
       "status": "active",
       "address": {
         "use": "work",
         "type": "both",
-        "text": "1801 NW 9th Ave, Suite 206, Miami, FL 33136, US",
-        "line": [ "1801 NW 9th Ave", "Suite 206" ],
+        "text": "1611 NW 12th Ave Ste 4A, Miami, FL 33136, US",
+        "line": [ "1611 NW 12th Ave Ste 4A" ],
         "city": "Miami",
         "state": "FL",
         "postalCode": "33136",
         "country": "US"
       },
       "position": {
-        "longitude": -80.21015000000000,
-        "latitude": 25.79240000000000
+        "longitude": -80.21494000000000,
+        "latitude": 25.79052000000000
       }
     },
     "search": {
       "mode": "match"
     }
   }, {
-    "fullUrl": "https://fhir.devoted.com/fhir/Location/location-ee002a59-8048-4772-a36d-3721ad07fce9",
+    "fullUrl": "https://fhir.devoted.com/fhir/Location/location-30ac5450-6b7f-4f45-b62c-14f8606f3bf9",
     "resource": {
       "resourceType": "Location",
-      "id": "location-ee002a59-8048-4772-a36d-3721ad07fce9",
+      "id": "location-30ac5450-6b7f-4f45-b62c-14f8606f3bf9",
       "meta": {
         "versionId": "1",
-        "lastUpdated": "2026-12-24T14:27:52.934+00:00",
+        "lastUpdated": "2026-12-28T14:26:00.310+00:00",
         "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
       },
       "status": "active",
       "address": {
         "use": "work",
         "type": "both",
-        "text": "1801 NW 9th Ave, Suite 209, Miami, FL 33136, US",
-        "line": [ "1801 NW 9th Ave", "Suite 209" ],
+        "text": "1611 NW 12th Ave Ste 121, Miami, FL 33136, US",
+        "line": [ "1611 NW 12th Ave Ste 121" ],
         "city": "Miami",
         "state": "FL",
         "postalCode": "33136",
         "country": "US"
       },
       "position": {
-        "longitude": -80.21015000000000,
-        "latitude": 25.79240000000000
+        "longitude": -80.21494000000000,
+        "latitude": 25.79052000000000
       }
     },
     "search": {

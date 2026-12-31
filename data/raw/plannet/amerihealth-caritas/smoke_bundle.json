@@ -2,7 +2,7 @@
   "resourceType": "Bundle",
   "id": "0",
   "type": "searchset",
-  "total": 61016,
+  "total": 60960,
   "link": [ {
     "relation": "self",
     "url": "/v1/fhir/Location?_count=2"
@@ -11,13 +11,13 @@
     "url": "/v1/fhir/Location?_count=2&_getpagesoffset=2"
   } ],
   "entry": [ {
-    "fullUrl": "/v1/fhir/Location/location-3545928618231253-7082800753925144",
+    "fullUrl": "/v1/fhir/Location/location-3304965692278636-8403874953393714",
     "resource": {
       "resourceType": "Location",
-      "id": "location-3545928618231253-7082800753925144",
+      "id": "location-3304965692278636-8403874953393714",
       "meta": {
         "versionId": "1.0",
-        "lastUpdated": "2026-12-25T14:53:07.000+00:00",
+        "lastUpdated": "2026-12-30T23:38:09.000+00:00",
         "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
       },
       "identifier": [ {
@@ -28,11 +28,11 @@
             "display": "Healthsparq Provider Location key"
           } ]
         },
-        "value": "3545928618231253-7082800753925144"
+        "value": "3304965692278636-8403874953393714"
       } ],
       "status": "active",
-      "name": "JEFFERSON HEART INSTITUTE",
-      "alias": [ "ANDRIA H JONES", "JEFFERSON HEART INSTITUTE" ],
+      "name": "CHCA CARDIOLOGY",
+      "alias": [ "RUCHI GUPTA", "CHCA CARDIOLOGY" ],
       "type": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
@@ -41,28 +41,28 @@
         } ]
       } ],
       "telecom": [ {
-        "system": "phone",
-        "value": "2159555050",
+        "system": "fax",
+        "value": "6104375232",
         "use": "work"
       }, {
-        "system": "fax",
-        "value": "2159551174",
+        "system": "phone",
+        "value": "6104376687",
         "use": "work"
       } ],
       "address": {
         "use": "work",
         "type": "physical",
-        "text": "1101 CHESTNUT ST 9TH FL Address(address1=1101 CHESTNUT ST 9TH FL, address2=null, city=PHILADELPHIA, state=PA, zip=19107, postalSubCode=null, county=Philadelphia, country=US, point=Point(latitude=39.950523, longitude=-75.15911), distance=0.0)",
-        "line": [ "1101 CHESTNUT ST 9TH FL" ],
-        "city": "PHILADELPHIA",
-        "district": "Philadelphia",
+        "text": "1605 N CEDAR CREST BLVD STE 117 AND 119 Address(address1=1605 N CEDAR CREST BLVD STE 117 AND 119, address2=null, city=ALLENTOWN, state=PA, zip=18104, postalSubCode=null, county=Lehigh, country=US, point=Point(latitude=40.61489, longitude=-75.53159), distance=0.0)",
+        "line": [ "1605 N CEDAR CREST BLVD STE 117 AND 119" ],
+        "city": "ALLENTOWN",
+        "district": "Lehigh",
         "state": "PA",
-        "postalCode": "19107",
+        "postalCode": "18104",
         "country": "US"
       },
       "position": {
-        "longitude": 39.950523,
-        "latitude": -75.15911
+        "longitude": 40.61489,
+        "latitude": -75.53159
       },
       "managingOrganization": {
         "extension": [ {
@@ -84,13 +84,13 @@
       } ]
     }
   }, {
-    "fullUrl": "/v1/fhir/Location/location-5546496236694949-4566624046102929",
+    "fullUrl": "/v1/fhir/Location/location-3491657761539074-1251963415573748",
     "resource": {
       "resourceType": "Location",
-      "id": "location-5546496236694949-4566624046102929",
+      "id": "location-3491657761539074-1251963415573748",
       "meta": {
         "versionId": "1.0",
-        "lastUpdated": "2026-12-25T14:53:07.000+00:00",
+        "lastUpdated": "2026-12-30T23:38:09.000+00:00",
         "profile": [ "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-Location" ]
       },
       "identifier": [ {
@@ -101,11 +101,11 @@
             "display": "Healthsparq Provider Location key"
           } ]
         },
-        "value": "5546496236694949-4566624046102929"
+        "value": "3491657761539074-1251963415573748"
       } ],
       "status": "active",
-      "name": "CHOP PEDIATRIC AND ADOLESCENT CARE HAVERFORD",
-      "alias": [ "RYAN M MASCIO", "CHOP PEDIATRIC AND ADOLESCENT CARE HAVERFORD" ],
+      "name": "UROLOGY FOR CHILDREN LLC",
+      "alias": [ "GREGORY E DEAN", "UROLOGY FOR CHILDREN LLC" ],
       "type": [ {
         "coding": [ {
           "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
@@ -114,28 +114,24 @@
         } ]
       } ],
       "telecom": [ {
-        "system": "fax",
-        "value": "6106581998",
-        "use": "work"
-      }, {
         "system": "phone",
-        "value": "6106580999",
+        "value": "8567517880",
         "use": "work"
       } ],
       "address": {
         "use": "work",
         "type": "physical",
-        "text": "663 W LANCASTER AVE Address(address1=663 W LANCASTER AVE, address2=null, city=BRYN MAWR, state=PA, zip=19010, postalSubCode=null, county=Montgomery, country=US, point=Point(latitude=40.019157, longitude=-75.31293), distance=0.0)",
-        "line": [ "663 W LANCASTER AVE" ],
-        "city": "BRYN MAWR",
-        "district": "Montgomery",
+        "text": "859 TOWN CENTER DR Address(address1=859 TOWN CENTER DR, address2=null, city=LANGHORNE, state=PA, zip=19047, postalSubCode=null, county=Bucks, country=US, point=Point(latitude=40.188396, longitude=-74.88162), distance=0.0)",
+        "line": [ "859 TOWN CENTER DR" ],
+        "city": "LANGHORNE",
+        "district": "Bucks",
         "state": "PA",
-        "postalCode": "19010",
+        "postalCode": "19047",
         "country": "US"
       },
       "position": {
-        "longitude": 40.019157,
-        "latitude": -75.31293
+        "longitude": 40.188396,
+        "latitude": -74.88162
       },
       "managingOrganization": {
         "extension": [ {

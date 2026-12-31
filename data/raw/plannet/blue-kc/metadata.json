@@ -1,6 +1,6 @@
 {
   "status": "active",
-  "date": "2026-11-26T04:39:20Z",
+  "date": "2026-12-25T03:47:56Z",
   "kind": "instance",
   "implementation": {
     "description": "Zelis FHIR provider directory API"
@@ -393,6 +393,55 @@
           "conditionalUpdate": false,
           "conditionalDelete": "not-supported",
           "searchParam": [
+            {
+              "name": "_id",
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+              "type": "token",
+              "documentation": "The ID of the resource"
+            },
+            {
+              "name": "_lastUpdated",
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+              "type": "date",
+              "documentation": "Filter resources by Resource.meta.lastUpdated using FHIR date prefixes; only whole-second precision is supported"
+            },
+            {
+              "name": "_sort",
+              "type": "string",
+              "documentation": "Sort by last updated timestamp; supported values are _lastUpdated and -_lastUpdated"
+            },
+            {
+              "name": "_count",
+              "type": "number",
+              "documentation": "Maximum number of results per page (default 20, maximum 50); _count=0 returns only the total"
+            }
+          ]
+        },
+        {
+          "type": "HealthcareService",
+          "profile": "http://hl7.org/fhir/us/davinci-pdex-plan-net/StructureDefinition/plannet-HealthcareService",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            }
+          ],
+          "versioning": "no-version",
+          "readHistory": false,
+          "updateCreate": false,
+          "conditionalCreate": false,
+          "conditionalRead": "not-supported",
+          "conditionalUpdate": false,
+          "conditionalDelete": "not-supported",
+          "searchParam": [
+            {
+              "name": "location",
+              "definition": "http://hl7.org/fhir/SearchParameter/HealthcareService-location",
+              "type": "reference",
+              "documentation": "Select Virtual Care services at the specified Location logical ID or Location/id reference"
+            },
             {
               "name": "_id",
               "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",

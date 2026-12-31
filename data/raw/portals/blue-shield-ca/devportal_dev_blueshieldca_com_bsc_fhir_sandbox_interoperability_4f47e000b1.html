@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html  lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+<head>
+  <meta charset="utf-8" />
+<meta name="description" content="What is interoperability?The Centers for Medicare and Medicaid Services (“CMS”) announced the Interoperability mandate to (among other things) impose on certain lines of business the obligation to implement four Application Programming Interface (“API”) products.The four APIs are:" />
+<link rel="canonical" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="alternate" hreflang="en" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability" />
+
+    <title>Interoperability | API Developer Portal</title>
+    <link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/core.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/controlgroup.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/checkboxradio.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/resizable.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/button.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/dialog.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/misc/components/progress.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/misc/components/ajax-progress.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/align.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/fieldgroup.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/container-inline.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/clearfix.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/details.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/hidden.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/item-list.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/js.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/nowrap.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/position-container.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/reset-appearance.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/resize.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/system-status-counter.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/system-status-report-counters.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/system-status-report-general-info.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/tablesort.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/core.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/resizable.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/ckeditor5/css/ckeditor5.dialog.fix.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/ibm_apim/css/core.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/ibm_apim/css/content.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/eu_cookie_compliance/css/eu_cookie_compliance.bare.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/modules/ckeditor_accordion/css/accordion.frontend.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/extlink/extlink.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/page_load_progress/css/page_load_progress.theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/social_media_links/css/social_media_links.theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/components/dropit.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/draggable.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/style.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/components/social-media-links.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/custom.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/themes/portal/portal/css/overrides.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/css_editor/portal.css?tqfaki" />
+
+      <script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/libraries/fontawesome/js/all.min.js?v=6.4.0" defer></script>
+
+        </head>
+<body class="context--interoperability user-registry-ldap route-entitynodecanonical ur-count-2 role-anonymous path-node context-interoperability page-node-type-page has-glyphicons bx--global-light-ui">
+<div class="visually-hidden" role="complementary" aria-label="Skip to main content">
+  <a href="#main-content" class="visually-hidden focusable skip-link">
+    Skip to main content
+  </a>
+</div>
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+          <header class="apicStickyHeader section-header">
+                                                  <div  class="row navbar navbar-default container" id="navbar">
+                              <div class="navbar-header col-md-8 col-sm-8 col-xs-3">
+                    <div class="region region-navigation">
+          <a class="logo navbar-btn pull-left" href="/bsc/fhir-sandbox/" title="Home" rel="home">
+      <img src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/bsc-logo-lg_0.png" alt="Home"/>
+    </a>
+    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+      <section id="block-developerportal" class="block block-block-content block-developerportal block-block-contentfa6d222f-d43e-4fd6-baf7-e3be1e25823d clearfix" aria-label="developerportal">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><h4>developer portal</h4></div>
+      
+  </section>
+
+<nav role="navigation"
+     aria-labelledby="block-portal-main-menu-menu" id="block-portal-main-menu" class="main-menu block-main">
+            <h2 class="sr-only" id="block-portal-main-menu-menu">Main menu</h2>
+
+    <div id="navbar-collapse" class="navbar-collapse collapse">
+    
+              <ul class="menu nav navbar-nav">
+                            <li class="front home">
+        <a href="/bsc/fhir-sandbox/" title="Portal homepage" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+                  </li>
+                        <li class="expanded dropdown front products">
+        <a href="/bsc/fhir-sandbox/" class="dropdown-toggle" data-target="#" data-toggle="dropdown">Products <span class="caret"></span></a>
+                                  <ul class="menu dropdown-menu">
+                            <li class="viewproductspage-1 patient-access">
+        <a href="/bsc/fhir-sandbox/product?title=Patient%20Access" title="Patient Access API" data-drupal-link-query="{&quot;title&quot;:&quot;Patient Access&quot;}" data-drupal-link-system-path="product">Patient Access</a>
+                  </li>
+                        <li class="viewproductspage-1 provider-directories">
+        <a href="/bsc/fhir-sandbox/product?title=Provider%20Directory" title="Provider Directories API" data-drupal-link-query="{&quot;title&quot;:&quot;Provider Directory&quot;}" data-drupal-link-system-path="product">Provider Directories</a>
+                  </li>
+                        <li class="entitynodecanonical provider-access">
+        <a href="/bsc/fhir-sandbox/node/1224" data-drupal-link-system-path="node/1224">Provider Access</a>
+                  </li>
+                        <li class="entitynodecanonical payer-to-payer">
+        <a href="/bsc/fhir-sandbox/node/1220" data-drupal-link-system-path="node/1220">Payer-to-Payer</a>
+                  </li>
+                        <li class="external-link prior-authorization">
+        <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization">Prior Authorization</a>
+                  </li>
+        </ul>
+  
+            </li>
+                        <li class="expanded dropdown active front getting-started">
+        <a href="/bsc/fhir-sandbox/" class="dropdown-toggle" data-target="#" data-toggle="dropdown">Getting Started <span class="caret"></span></a>
+                                  <ul class="menu dropdown-menu">
+                            <li class="active entitynodecanonical what-is-interoperability">
+        <a href="/bsc/fhir-sandbox/interoperability" title="What is interoperability" data-drupal-link-system-path="node/217" class="is-active" aria-current="page">What is interoperability</a>
+                  </li>
+                        <li class="entitynodecanonical create-an-account">
+        <a href="/bsc/fhir-sandbox/createapps" data-drupal-link-system-path="node/218">Create an account</a>
+                  </li>
+                        <li class="entitynodecanonical subscribe-to-apis">
+        <a href="/bsc/fhir-sandbox/node/1194" data-drupal-link-system-path="node/1194">Subscribe to APIs</a>
+                  </li>
+                        <li class="entitynodecanonical production-access">
+        <a href="/bsc/fhir-sandbox/productionaccess" title="Production access" data-drupal-link-system-path="node/220">Production access</a>
+                  </li>
+                        <li class="external-link supported-fhir-profiles">
+        <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles">Supported FHIR Profiles</a>
+                  </li>
+        </ul>
+  
+            </li>
+                        <li class="entitynodecanonical more-info">
+        <a href="/bsc/fhir-sandbox/releasenotes" title="Release Notes" data-drupal-link-system-path="node/221">More Info</a>
+                  </li>
+        </ul>
+  
+
+
+      </div>
+</nav>
+  </div>
+
+                </div>
+                <div class="navbar-right col-md-4 col-sm-4 col-xs-9">
+                    <div class="region region-navigation-right">
+    <nav role="navigation" aria-labelledby="block-portal-login-menu" id="block-portal-login" class="block-login">
+            
+  <h2 class="visually-hidden" id="block-portal-login-menu">Log in</h2>
+  
+
+        
+      <ul class="menu menu--login nav">
+                      <li class="first">
+                                        <a href="/bsc/fhir-sandbox/user/login" title="Sign in to your account" data-drupal-link-system-path="user/login">Login</a>
+              </li>
+                      <li class="last">
+                                        <a href="/bsc/fhir-sandbox/user/register" title="Create a new account" data-drupal-link-system-path="user/register">Create account</a>
+              </li>
+        </ul>
+  
+
+  </nav>
+
+  </div>
+
+                </div>
+
+                            </div>
+                  
+      </header>
+    
+
+
+  <div role="main" class="apicMainContent main-container container js-quickedit-main-content">
+    <div class="row">
+
+            
+            
+                  <section class="col-sm-12" aria-label="Main content">
+
+                                      <div class="highlighted">  <div class="region region-highlighted">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+</div>
+                  
+                
+                
+                
+                          <a id="main-content"></a>
+                          <div class="region region-content">
+        <h1 class="page-header"><span property="schema:name" id="page-node-title">Interoperability</span></h1>
+
+  
+<article data-history-node-id="217" about="/bsc/fhir-sandbox/interoperability" typeof="schema:WebPage" aria-labelledby="page-node-title" class="page full clearfix">
+
+  
+      <span property="schema:name" content="Interoperability" class="hidden"></span>
+
+
+  
+  <div class="content">
+    
+            <div property="schema:text" class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><div class="container"><h1>What is interoperability?</h1><p>The Centers for Medicare and Medicaid Services (“CMS”) announced the Interoperability mandate to (among other things) impose on certain lines of business the obligation to implement four Application Programming Interface (“API”) products.</p><p>The four APIs are:</p><ul class="list-disc"><li>Patient Access API</li><li>Provider Directory API</li><li>Provider Access API</li><li>Payer-to-Payer Data Exchange</li></ul><h2>Patient Access API</h2><h3>The Basic Requirement</h3><p>Covered Health Plans must implement and maintain [an API] that permits third-party applications to retrieve, with the approval and at the direction of a current [member or the member’s] personal representative, data specified in [the Interoperability Rule] through the use of common technologies and without special effort from the enrollee.</p><h3>What data is included?</h3><ul class="list-disc"><li>Data concerning adjudicated claims (without provider remittances and Member cost sharing)</li><li>Encounter data from capitated providers</li><li>Clinical data if the Covered Health Plan maintains any such data</li><li>Prior authorization request information, including status, date of approval or denial, items and services approved, end date for approved request, denial reason, and related documentation submitted by providers for the prior authorization request.</li><li>If members have consented to having Blue Shield receive their records from other health plans, the member record set may also include other health plan data.</li></ul><h3>Technical Requirements</h3><p>CMS adopted two technical standards for the Patient Access API:</p><ul class="list-disc l-h-2"><li>the <a href="https://hl7.org/fhir/">HL7 Fast Healthcare Interoperability Resources (FHIR)</a></li><li>the <a href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core 1.0</a></li></ul><p>The FHIR standard includes three implementation specifications:</p><ul class="list-disc l-h-2"><li>HL7FHIR <a href="https://hl7.org/fhir/us/core/STU6.1/">US Core Implementation Guide</a> STU 3.1.0</li><li>HL7SMART <a href="https://hl7.org/fhir/smart-app-launch/index.html">Application Launch Framework Implementation Guide</a> Release 1.0.0 including mandatory support for the ‘‘SMART Core Capabilities’’</li><li><a href="https://hl7.org/fhir/uv/bulkdata/en/">&gt;FHIR Bulk Data Access</a> (Flat FHIR)(v1.0.0: STU 1), including mandatory support for the ‘‘group-export’’ ‘‘Operation Definition.’’</li></ul><p>These standards establish the format for data to be disclosed through the Patient Access API.</p><p>In addition, CMS adopted “content and vocabulary standards” for data to be included in the Patient Access API. There are two such standards, each of which applies “where applicable to the data type or element, as appropriate.” The first standard is the <a href="https://isp.healthit.gov/united-states-core-data-interoperability-uscdi#uscdi-v3">United States Core Data for Interoperability, version 1 (“USCDI”)</a> . The second standard is the HIPAA Transactions Rule together with the “Standards for Electronic Prescribing” transaction applicable to Medicare Part D plan sponsors (including MAOs that offer MA-PD plans). The requirements for this second standard relate to standardized electronic transactions that health plans, providers, and other parties exchange, such as health care claims, remittance advice, and eligibility inquiries.</p><h2>Provider Directory API</h2><h3>The Basic Requirement</h3><p>A Covered Health Plan (other than a QHP Issuer) “must implement and maintain a publicly accessible [Provider Directory API]” that “is accessible via a public-facing digital endpoint on the [Covered Health Plan’s] website.” The Provider Directory API must be accessible by any member of the public - it cannot be limited to a health plan’s members - and “any person using commonly available technology to browse the internet [should be able to] access the information without any preconditions or additional steps.”</p><h3>What data is included?</h3><p>The Provider Directory API “must provide a complete and accurate directory of” the Covered Health Plan’s “network of contracted providers.”</p><p>The data elements required vary by plans and may include (but are not limited to) the following:</p><ul class="list-disc l-h-2"><li>Names</li><li>Addresses</li><li>Phone numbers</li><li>Specialties</li><li>The provider’s group affiliation</li><li>The provider’s Website URL</li><li>Whether the provider will accept new patients</li><li>The provider’s cultural and linguistic capabilities</li><li>Whether the provider’s office/facility has accommodations for people with physical disabilities</li></ul><h3>Technical Requirements</h3><p>CMS adopted below technical standards for the Provider Directory API:</p><ul class="list-disc l-h-2"><li>the <a href="https://hl7.org/fhir/">HL7 Fast Healthcare Interoperability Resources (FHIR)</a></li></ul><p>The FHIR standard includes implementation specifications:</p><ul class="list-disc l-h-2"><li>HL7FHIR <a href="https://hl7.org/fhir/us/davinci-pdex-plan-net/STU1.2/artifacts.html">US Core Implementation Guide</a> STU 3.1.0</li><li><a href="https://hl7.org/fhir/uv/bulkdata/en/">&gt;FHIR Bulk Data Access</a> (Flat FHIR)(v1.0.0: STU 1), including mandatory support for the ‘‘group-export’’ ‘‘Operation Definition.’’</li></ul><p>These standards establish the format for data to be disclosed through the Provider Directory API.</p><p class="m-b-3">The technical requirements for the Provider Directory API are the same as those for the Patient Access API, except that, since no protected health information is involved, “the security protocols related to user authentication and authorization and any other protocols that restrict the availability of this information to particular persons or organizations” do not apply to the Provider Directory API.</p><h2>Provider Access API</h2><h3>The Basic Requirement</h3><p>Covered Health Plans must implement and maintain a Provider Access API to make current patients’ information available to certain in-network providers, at the provider’s request. CMS expects that a provider will request and receive access to the patient’s information through and incorporate the information into their Electronic Health Record, practice management system, or other technology for treatment purposes.</p><h3>What data is included?</h3><ul class="list-disc l-h-2"><li>Data concerning adjudicated claims (without provider remittances and Member cost sharing)</li><li>Encounter data from capitated providers</li><li>Clinical data if the Covered Health Plan maintains any such data</li><li>Prior authorization request information, including status, date of approval or denial, items and services approved, end date for approved request, denial reason, and related documentation submitted by providers for the prior authorization request.</li><li>If members have consented to having Blue Shield receive their records from other health plans, the member record set may also include other health plan data.</li></ul><h3>Provider-Member Attribution</h3><p>CMS has adopted “attribution requirement” which makes Blue Shield of California establish a process for identifying providers with a treatment relationship and to make the Provider Access API available to these attributed providers. Specifically, an Impacted Payer must allow a provider to obtain a Member’s data through the Provider Access API if</p><ul class="list-disc l-h-2"><li>The Member is attributed to the provider (based on the impacted payer’s attribution process);</li><li>The Impacted Payer has authenticated the identity of the provider;</li><li>The Member has not opted out of the disclosure (as described in the preceding; and</li><li>The disclosure is not prohibited by other laws.</li></ul><h3>Member opt-out</h3><p>Interoperability mandate requires Blue Shield of California to give members (or their 'personal representatives,' as that term is used in the HIPAA Privacy Rule) the opportunity to 'opt-out' of disclosures to health care providers through the Provider Access API. We have established and maintain a process for these opt-outs and allow a member to change their permission at any time through member portal or customer service. We do apply a member’s opt out to all providers.</p><h3>Technical Requirements</h3><p>CMS adopted below technical standards for the Provider Access API:</p><ul class="list-disc l-h-2"><li>the <a href="https://hl7.org/fhir/R4/">HL7 Fast Healthcare Interoperability Resources (FHIR)</a></li><li>the <a href="https://hl7.org/fhir/smart-app-launch/STU2/backend-services.html">SMART Backend Services Authorization</a></li><li>the <a href="https://hl7.org/fhir/us/carin-bb/STU2.1/">CARIN IG for Blue Button® STU 2.1.0</a></li><li>the <a href="https://build.fhir.org/ig/HL7/davinci-epdx/provider-access-api.html">Provider Access API - Da Vinci Payer Data Exchange v2.2.1</a></li><li>the <a href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core 1.0</a></li></ul><p>The FHIR standard includes below implementation specifications:</p><ul class="list-disc l-h-2"><li>HL7FHIR <a href="https://hl7.org/fhir/us/core/STU6.1/index.html">US Core Implementation Guide</a></li><li>HL7SMART <a href="https://build.fhir.org/ig/HL7/smart-app-launch/en/app-launch.html">Application Launch Framework Implementation Guide</a> Release 1.0.0 including mandatory support for the ‘‘SMART Core Capabilities’’</li><li><a href="https://hl7.org/fhir/uv/bulkdata/en/">&gt;FHIR Bulk Data Access</a> (Flat FHIR)(v1.0.0: STU 1), including mandatory support for the ‘‘group-export’’ ‘‘Operation Definition.’’</li></ul><h2>Payer-to-Payer Data Exchange</h2><h3>The Basic Requirement</h3><p>Covered Health Plans must implement and maintain a Payer-to-Payer API to ensure that data follow members through the health care system and improve continuity of care. The rule requires that an Impacted Payer provide a former Member’s protected health information to the Member’s new health plan, as well as providing a current member’s protected health information to the Member’s 'concurrent' health plan (i.e., a plan under which the Member has coverage at the same time the member is covered by the Impacted Payer). Moreover, Impacted Payers will be required to request a member’s protected health information from the member’s previous health plans. In contrast to the Provider Access API, members will need to opt in to the process before a Payer may permit other health plans to access its API.</p><h3>What data is included?</h3><ul class="list-disc l-h-2"><li>Data concerning adjudicated claims (without provider remittances and Member cost sharing).</li><li>Encounter data from capitated providers.</li><li>All data classes and data elements in the USCDI v3 standard.</li><li>The information about prior authorizations requests included in the Patient Access API, except for information about denied prior authorizations.</li><li>Unstructured administrative and clinical documentation submitted by a provider related to prior authorizations.</li></ul><h3>Member Opt-In</h3><p>Blue Shield of California has established and maintained a process to allow members or their personal representatives to opt into the payer-to-payer data exchange with the member’s previous payer(s) and concurrent payer(s) and to change their permission at any time. As of 01/01/2027, our process gives this choice to the existing members and to new Members by the later of one week after the Member’s coverage begins, or one week after the we accept enrollment of the member from CMS. In addition, if a member fails to respond or requests additional information, we make reasonable efforts to engage with the member to collect this information presumably, meaning collecting the member’s permission.</p><h3>Technical Requirements</h3><p>CMS adopted below technical standards for the Payer-to-Payer data exchange API:</p><ul class="list-disc l-h-2"><li>the <a href="https://hl7.org/fhir/R4/">HL7 Fast Healthcare Interoperability Resources (FHIR)</a></li><li>the <a href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core 1.0</a></li></ul><p>The FHIR standard includes below implementation specifications:</p><ul class="list-disc l-h-2"><li>HL7FHIR <a href="https://hl7.org/fhir/us/core/STU6.1/index.html">US Core Implementation Guide</a> STU 3.1.0</li><li>HL7SMART <a href="https://hl7.org/fhir/smart-app-launch/1.0.0/">Application Launch Framework Implementation Guide</a> Release 1.0.0 including mandatory support for the ‘‘SMART Core Capabilities’’</li><li>the <a href="https://build.fhir.org/ig/HL7/davinci-epdx/payertopayerexchange.html">Payer-to-Payer Exchange (single member) - Da Vinci Payer Data Exchange v2.2.1</a> STU 3.1.0</li><li>the <a href="https://build.fhir.org/ig/HL7/davinci-epdx/payertopayerbulkexchange.html">Payer-to-Payer Exchange (bulk) - Da Vinci Payer Data Exchange v2.2.1</a> STU 3.1.0</li><li><a href="https://hl7.org/fhir/smart-app-launch/index.html">&gt;FHIR Bulk Data Access</a> (Flat FHIR)(v1.0.0: STU 1), including mandatory support for the ‘‘group-export’’ ‘‘Operation Definition.’’</li></ul></div></div>
+      
+  </div>
+
+</article>
+
+
+  </div>
+
+                        </section>
+
+                </div>
+  </div>
+
+
+
+      <footer class="footer container" role="contentinfo">
+        <div class="region region-footer">
+    <section id="block-gethelpen" class="block block-block-content block-get-help block-block-contente7087d59-a1dc-4dbc-a2b1-ca74ed1275c4 clearfix" aria-label="Get Help">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><div class="get_help row"><div class="col-md-4"><h4>Developer support</h4><ul><li><a href="/bsc/fhir-sandbox/contact" title="Contact us">Contact us</a></li><li><a href="/bsc/fhir-sandbox/releasenotes" title="Release notes">Release notes</a></li><li><a href="/bsc/fhir-sandbox/sitemap" title="Site Map">Site map</a></li></ul></div><div class="col-md-4"><h4>Our company</h4><ul><li><a href="https://www.blueshieldca.com/about" rel="noopener noopener" target="_blank" title="About Blue Shield">About Blue Shield</a></li><li><a class="ext" href="https://www.blueshieldcafoundation.org/" data-extlink rel="noopener noopener nofollow noreferrer" target="_blank" title="Blue Shield Foundation">Blue Shield Foundation</a><path d="M13,14H3c-0.6,0-1-0.4-1-1V3c0-0.6,0.4-1,1-1h5v1H3v10h10V8h1v5C14,13.6,13.6,14,13,14z"></path><path d="M10 1L10 2 13.3 2 9 6.3 9.7 7 14 2.7 14 6 15 6 15 1z"></path></li><li><a href="https://news.blueshieldca.com/" rel="noopener noopener" target="_blank" title="News">News</a></li><li><a href="https://www.blueshieldca.com/careers" rel="noopener noopener" target="_blank" title="Careers">Careers</a></li></ul></div><div class="col-md-4"><h4>Legal notices</h4><ul><li><a href="https://www.blueshieldca.com/bsca/bsc/public/member/poc?urile=wcm:path:/member_content_en/content%20root/about_blue_shield/nondiscrimination_notice&amp;page=contentpages" rel="noopener noopener" target="_blank" title="Nondiscrimination notice">Nondiscrimination notice</a></li><li><a href="https://www.blueshieldca.com/terms" rel="noopener noopener" target="_blank" title="Blue Shield Foundation">Terms of use</a></li><li><a href="https://www.blueshieldca.com/privacy" rel="noopener noopener" target="_blank" title="News">Privacy</a></li></ul></div></div><title></title></div>
+      
+  </section>
+
+<section id="block-footermessage" class="block block-block-content block-footer-message block-block-content42c3cf28-6fc1-4457-a135-e5d3c3a38b31 clearfix" aria-label="Footer Message">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><p class="footermsg">© Blue Shield of California 1999-2022. All rights reserved. Blue Shield of California is an independent member of the Blue Shield Association. Health insurance products are offered by Blue Shield of California Life &amp; Health Insurance Company. Health plans are offered by Blue Shield of California.</p></div>
+      
+  </section>
+
+
+  </div>
+
+    </footer>
+  
+  </div>
+
+
+<script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/bsc\/fhir-sandbox\/","pathPrefix":"","currentPath":"node\/217","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"masonry":[],"ajaxPageState":{"libraries":"eJxtkFFuAyEMRC_kLkeyDHg3aA1G2Ema25dNm6hR8sXwEDMeR1U3H9RDfCjsg7G04vBEoWvXCw9IO-fiOpBS0pGLtvBUyzq0ObcMSVvj5Ognrhzy0D7NXuHhtopeT9SyHMYvr6apkGCdYYRS2m7AZ0yqe-F51C6FWuLwCWKkwcDffvyb4edOsvxdYZ0T0pVNZ8g_vdhlgxIrUi81zD4MnTZGUcpzHboNNgvvCLoOJwnJDH8X8yCbaCT5Mr_N3A3eC33ouNzLg93MuYZIxj_XuqRM","theme":"portal","theme_token":null},"ajaxTrustedUrl":[],"page_load_progress":{"delay":10,"elements":".page-load-progress-submit","internal_links":false,"esc_key":true,"loading_string":"Loading"},"data":{"extlink":{"extTarget":true,"extTargetNoOverride":true,"extNofollow":true,"extNoreferrer":true,"extFollowNoOverride":false,"extClass":"ext","extLabel":"(link is external)","extImgClass":false,"extSubdomains":true,"extExclude":"","extInclude":"","extCssExclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","mailtoClass":"mailto","mailtoLabel":"(link sends email)","extUseFontAwesome":false,"extIconPlacement":"append","extFaLinkClasses":"fa fa-solid fa-up-right-from-square","extFaMailtoClasses":"fa fa-regular fa-envelope","whitelistedDomains":[]}},"eu_cookie_compliance":{"cookie_policy_version":"1.0.0","popup_enabled":false,"popup_agreed_enabled":false,"popup_hide_agreed":false,"popup_clicking_confirmation":false,"popup_scrolling_confirmation":false,"popup_html_info":false,"use_mobile_message":false,"mobile_popup_html_info":false,"mobile_breakpoint":768,"popup_html_agreed":false,"popup_use_bare_css":true,"popup_height":"auto","popup_width":"100%","popup_delay":1000,"popup_link":"\/bsc\/fhir-sandbox\/privacy","popup_link_new_window":true,"popup_position":false,"fixed_top_position":true,"popup_language":"en","store_consent":true,"better_support_for_screen_readers":false,"cookie_name":"","reload_page":false,"domain":"","domain_all_sites":false,"popup_eu_only":false,"popup_eu_only_js":false,"cookie_lifetime":100,"cookie_session":0,"set_cookie_session_zero_on_disagree":null,"disagree_do_not_show_popup":false,"method":"default","automatic_cookies_removal":false,"allowed_cookies":"","withdraw_markup":"\u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-tab\u0022\u003E\u003C\/button\u003E\n\u003Cdiv aria-labelledby=\u0022popup-text\u0022 class=\u0022eu-cookie-withdraw-banner\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n    \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022 role=\u0022document\u0022\u003E\n      \u003Ch2\u003EWe use cookies on this site to enhance your user experience\u003C\/h2\u003E\u003Cp\u003EYou have given your consent for us to set cookies.\u003C\/p\u003E\n    \u003C\/div\u003E\n    \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons\u0022\u003E\n      \u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-button \u0022\u003E\u003C\/button\u003E\n    \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","withdraw_enabled":false,"reload_options":null,"reload_routes_list":null,"withdraw_button_on_info_popup":false,"cookie_categories":[],"cookie_categories_details":[],"enable_save_preferences_button":false,"cookie_value_disagreed":"0","cookie_value_agreed_show_thank_you":"1","cookie_value_agreed":"2","containing_element":null,"settings_tab_enabled":null,"olivero_primary_button_classes":"","olivero_secondary_button_classes":"","close_button_action":"close_banner","open_by_default":false,"modules_allow_popup":true,"hide_the_banner":false,"geoip_match":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":1,"keepRowsOpen":0,"animateAccordionOpenAndClose":1,"openTabsWithHash":1}},"bootstrap":{"forms_has_error_value_toggle":1,"modal_animation":1,"modal_backdrop":"true","modal_focus_input":1,"modal_keyboard":1,"modal_select_text":1,"modal_show":1,"modal_size":"","popover_enabled":1,"popover_animation":1,"popover_auto_close":1,"popover_container":"body","popover_content":"","popover_delay":"0","popover_html":0,"popover_placement":"right","popover_selector":"","popover_title":"","popover_trigger":"click"},"csp":{"nonce":"jCO6lqUTT6Lueb7VNg_DQQ"},"user":{"uid":0,"permissionsHash":"b6a68e8da6ee616e2956a4aaa67e72eca450da03523ddae0a8ff76df82ca2131"}}</script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/js/js_Z4YMpFbw2r1D0GCP9vwkbcqfUAC8r_Jyj1bnBHQ4Yek.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=portal&amp;include=eJxtj9GOAjEIRX-oTj-pYVqmkmEKoai7fy8matysT1zOw7mwivh0A83rKxU1LDTI0xtlFZUrWqo7NnKxArWKNZKR32nZTIbjaKnKGFi9-BkPzM1EQ_YXPmwby-0Mo3GI8VKqyE4Y41AmGBXzN5jwx5nGHtqLAi_PNW3RDTecEvKPvMxrT7QeBZSOHJdiUuhYWKDFo9IN58z_UVIxB86dZQU-Tf-Nln4HejR4Ow"></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/modules/ckeditor_accordion/js/accordion.frontend.js?tqfaki"></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/js/js_LIY5maZ8Mf-hVIGunnooHtibgeLqZElnJos2UMDivCM.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=portal&amp;include=eJxtj9GOAjEIRX-oTj-pYVqmkmEKoai7fy8matysT1zOw7mwivh0A83rKxU1LDTI0xtlFZUrWqo7NnKxArWKNZKR32nZTIbjaKnKGFi9-BkPzM1EQ_YXPmwby-0Mo3GI8VKqyE4Y41AmGBXzN5jwx5nGHtqLAi_PNW3RDTecEvKPvMxrT7QeBZSOHJdiUuhYWKDFo9IN58z_UVIxB86dZQU-Tf-Nln4HejR4Ow"></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/eu_cookie_compliance/js/eu_cookie_compliance.min.js?v=10.4.3" defer></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/js/js_7AnvHn6DGNlcFkmYCRcCoyXxT9wCyrbIqLvkbrCXdCI.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=portal&amp;include=eJxtj9GOAjEIRX-oTj-pYVqmkmEKoai7fy8matysT1zOw7mwivh0A83rKxU1LDTI0xtlFZUrWqo7NnKxArWKNZKR32nZTIbjaKnKGFi9-BkPzM1EQ_YXPmwby-0Mo3GI8VKqyE4Y41AmGBXzN5jwx5nGHtqLAi_PNW3RDTecEvKPvMxrT7QeBZSOHJdiUuhYWKDFo9IN58z_UVIxB86dZQU-Tf-Nln4HejR4Ow"></script>
+
+<script type="text/javascript"  src="/LvJkMl/h/V/uYQuwUTyCQ/3zh7p6frJfGNtJ7c/cw0VPRww/GQ0BA/B4-fBI"></script></body>
+</html>

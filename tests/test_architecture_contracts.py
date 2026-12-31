@@ -232,9 +232,10 @@ def test_ssrf_guard_blocks_malicious_redirect_hops_before_dispatch(tmp_path: Pat
         assert ok_sync["status"] == 200
         assert requested_urls == ["https://www.google.com/hop1", "https://www.google.com/hop2"]
 
-    # Path traversal containment check for payer_id directories
+    # Path traversal containment check for payer_id and _shared_<surface_id> directories
     assert _safe_payer_subdir(tmp_path, "horizon-bcbsnj") == (tmp_path / "horizon-bcbsnj").resolve()
-    for bad_slug in ("../etc", "..", "payer/evil", "", ".hidden", "UPPER"):
+    assert _safe_payer_subdir(tmp_path, "_shared_athenahealth-ehr") == (tmp_path / "_shared_athenahealth-ehr").resolve()
+    for bad_slug in ("../etc", "..", "payer/evil", "", ".hidden", "UPPER", "_arbitrary"):
         with pytest.raises(ValueError, match="Unsafe payer_id"):
             _safe_payer_subdir(tmp_path, bad_slug)
 

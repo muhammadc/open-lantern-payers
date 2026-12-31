@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html  lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+<head>
+  <meta charset="utf-8" />
+<link rel="canonical" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Prior Authorization - API Developer Portal | API Developer Portal</title>
+    <link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/core.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/controlgroup.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/checkboxradio.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/resizable.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/button.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/dialog.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/misc/components/progress.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/misc/components/ajax-progress.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/align.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/fieldgroup.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/container-inline.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/clearfix.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/details.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/hidden.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/item-list.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/js.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/nowrap.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/position-container.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/reset-appearance.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/resize.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/system-status-counter.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/system-status-report-counters.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/system-status-report-general-info.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/system/css/components/tablesort.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/apic_api/css/api.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/case_study/css/case_study.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/core.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/resizable.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/ckeditor5/css/ckeditor5.dialog.fix.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/ibm_apim/css/core.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/ibm_apim/css/content.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/product/css/product.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/product/css/productrecommendations.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/social_media_links/css/font-awesome.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/modules/views/css/views.module.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/eu_cookie_compliance/css/eu_cookie_compliance.bare.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/core/assets/vendor/jquery.ui/themes/base/theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/modules/ckeditor_accordion/css/accordion.frontend.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/extlink/extlink.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/page_load_progress/css/page_load_progress.theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/social_media_links/css/social_media_links.theme.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/font-awesome.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/css-stars.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/bars-square.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/bars-pill.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/bars-movie.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/bars-horizontal.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/fontawesome-stars.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/fontawesome-stars-o.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/bars-reversed.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/bootstrap-stars.min.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/votingapi_widgets/css/fivestar.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/components/dropit.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/jquery_ui/assets/vendor/jquery.ui/themes/base/draggable.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/style.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/components/social-media-links.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/themes/connect_theme/css/custom.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/themes/portal/portal/css/overrides.css?tqfaki" />
+<link rel="stylesheet" media="all" href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/css_editor/portal.css?tqfaki" />
+
+      <script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/libraries/fontawesome/js/all.min.js?v=6.4.0" defer></script>
+
+        </head>
+<body class="context--product-prior-authorization user-registry-ldap route-productview ur-count-2 role-anonymous path-product context-product-prior-authorization has-glyphicons bx--global-light-ui">
+<div class="visually-hidden" role="complementary" aria-label="Skip to main content">
+  <a href="#main-content" class="visually-hidden focusable skip-link">
+    Skip to main content
+  </a>
+</div>
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+          <header class="apicStickyHeader section-header">
+                                                  <div  class="row navbar navbar-default container" id="navbar">
+                              <div class="navbar-header col-md-8 col-sm-8 col-xs-3">
+                    <div class="region region-navigation">
+          <a class="logo navbar-btn pull-left" href="/bsc/fhir-sandbox/" title="Home" rel="home">
+      <img src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/bsc-logo-lg_0.png" alt="Home"/>
+    </a>
+    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+      <section id="block-developerportal" class="block block-block-content block-developerportal block-block-contentfa6d222f-d43e-4fd6-baf7-e3be1e25823d clearfix" aria-label="developerportal">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><h4>developer portal</h4></div>
+      
+  </section>
+
+<nav role="navigation"
+     aria-labelledby="block-portal-main-menu-menu" id="block-portal-main-menu" class="main-menu block-main">
+            <h2 class="sr-only" id="block-portal-main-menu-menu">Main menu</h2>
+
+    <div id="navbar-collapse" class="navbar-collapse collapse">
+    
+              <ul class="menu nav navbar-nav">
+                            <li class="front home">
+        <a href="/bsc/fhir-sandbox/" title="Portal homepage" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+                  </li>
+                        <li class="expanded dropdown front products">
+        <a href="/bsc/fhir-sandbox/" class="dropdown-toggle" data-target="#" data-toggle="dropdown">Products <span class="caret"></span></a>
+                                  <ul class="menu dropdown-menu">
+                            <li class="viewproductspage-1 patient-access">
+        <a href="/bsc/fhir-sandbox/product?title=Patient%20Access" title="Patient Access API" data-drupal-link-query="{&quot;title&quot;:&quot;Patient Access&quot;}" data-drupal-link-system-path="product">Patient Access</a>
+                  </li>
+                        <li class="viewproductspage-1 provider-directories">
+        <a href="/bsc/fhir-sandbox/product?title=Provider%20Directory" title="Provider Directories API" data-drupal-link-query="{&quot;title&quot;:&quot;Provider Directory&quot;}" data-drupal-link-system-path="product">Provider Directories</a>
+                  </li>
+                        <li class="entitynodecanonical provider-access">
+        <a href="/bsc/fhir-sandbox/node/1224" data-drupal-link-system-path="node/1224">Provider Access</a>
+                  </li>
+                        <li class="entitynodecanonical payer-to-payer">
+        <a href="/bsc/fhir-sandbox/node/1220" data-drupal-link-system-path="node/1220">Payer-to-Payer</a>
+                  </li>
+                        <li class="external-link prior-authorization">
+        <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization">Prior Authorization</a>
+                  </li>
+        </ul>
+  
+            </li>
+                        <li class="expanded dropdown front getting-started">
+        <a href="/bsc/fhir-sandbox/" class="dropdown-toggle" data-target="#" data-toggle="dropdown">Getting Started <span class="caret"></span></a>
+                                  <ul class="menu dropdown-menu">
+                            <li class="entitynodecanonical what-is-interoperability">
+        <a href="/bsc/fhir-sandbox/interoperability" title="What is interoperability" data-drupal-link-system-path="node/217">What is interoperability</a>
+                  </li>
+                        <li class="entitynodecanonical create-an-account">
+        <a href="/bsc/fhir-sandbox/createapps" data-drupal-link-system-path="node/218">Create an account</a>
+                  </li>
+                        <li class="entitynodecanonical subscribe-to-apis">
+        <a href="/bsc/fhir-sandbox/node/1194" data-drupal-link-system-path="node/1194">Subscribe to APIs</a>
+                  </li>
+                        <li class="entitynodecanonical production-access">
+        <a href="/bsc/fhir-sandbox/productionaccess" title="Production access" data-drupal-link-system-path="node/220">Production access</a>
+                  </li>
+                        <li class="external-link supported-fhir-profiles">
+        <a href="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles">Supported FHIR Profiles</a>
+                  </li>
+        </ul>
+  
+            </li>
+                        <li class="entitynodecanonical more-info">
+        <a href="/bsc/fhir-sandbox/releasenotes" title="Release Notes" data-drupal-link-system-path="node/221">More Info</a>
+                  </li>
+        </ul>
+  
+
+
+      </div>
+</nav>
+  </div>
+
+                </div>
+                <div class="navbar-right col-md-4 col-sm-4 col-xs-9">
+                    <div class="region region-navigation-right">
+    <nav role="navigation" aria-labelledby="block-portal-login-menu" id="block-portal-login" class="block-login">
+            
+  <h2 class="visually-hidden" id="block-portal-login-menu">Log in</h2>
+  
+
+        
+      <ul class="menu menu--login nav">
+                      <li class="first">
+                                        <a href="/bsc/fhir-sandbox/user/login" title="Sign in to your account" data-drupal-link-system-path="user/login">Login</a>
+              </li>
+                      <li class="last">
+                                        <a href="/bsc/fhir-sandbox/user/register" title="Create a new account" data-drupal-link-system-path="user/register">Create account</a>
+              </li>
+        </ul>
+  
+
+  </nav>
+
+  </div>
+
+                </div>
+
+                            </div>
+                  
+      </header>
+    
+
+
+  <div role="main" class="apicMainContent main-container container js-quickedit-main-content">
+    <div class="row">
+
+            
+            
+                  <section class="col-sm-12" aria-label="Main content">
+
+                                      <div class="highlighted">  <div class="region region-highlighted">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+</div>
+                  
+                
+                
+                
+                          <a id="main-content"></a>
+                          <div class="region region-content">
+      <article id="node-1296"  data-history-node-id="1296" about="/bsc/fhir-sandbox/node/1296" aria-labelledby="node-1296-title" class="node node--id-1296 node--type-product node--view-mode-full productnodeid-1296 producttitle-prior-authorization productversion-018 productstate-published" aria-label="Prior Authorization">
+  <div class="apicProduct">
+    <header class="node__header--has-meta node__header apicProductHeader">
+      <div class="breadcrumb">
+        <a href="/bsc/fhir-sandbox/product">Products</a> /
+      </div>
+      <div class="apicProductTitle">
+                  <div class="apicProductIcon">
+            <img src="/bsc/fhir-sandbox/modules/product/images/product_11.png" alt=""/>
+          </div>
+                <div class="apicProductTitleText">
+          <h1 class="productName apicTruncate">
+                <span id="node-1296-title"
+                      class="field field-name-title field-formatter-string field-type-string field-label-hidden">
+<span>Prior Authorization</span>
+</span>
+          </h1>
+                      <span class="apicProductVersion">
+            <div class="field field--name-apic-version field--type-string field--label-hidden field--item">0.1.8</div>
+      </span>
+                    
+            <div class="field field--name-apic-rating field--type-voting-api-field field--label-hidden field--item"><div class="votingapi-widgets fivestar form-group"><form class="node-product-1296-vote-apic-rating__vote-vote-votingapi-fivestar-form vote-form" id="vote-form" data-drupal-selector="node-product-1296-vote-apic-rating-vote-vote-votingapi-fivestar-form" action="/bsc/fhir-sandbox/product/prior-authorization" method="post" accept-charset="UTF-8">
+  <div class="bx--form-item js-form-item form-item js-form-type-select form-type-select js-form-item-value form-item-value form-no-label form-disabled form-group">
+        <div class="select-wrapper"><select autocomplete="off" data-result-value="-1" data-vote-value="-1" data-style="bootstrap-stars" data-show-own-vote="false" disabled="disabled" data-drupal-selector="edit-value" class="form-select form-control" id="edit-value" name="value" aria-labelledby="edit-value-label"><option
+            value="1">Poor</option><option
+            value="2">Not so poor</option><option
+            value="3">Average</option><option
+            value="4">Good</option><option
+            value="5">Very good</option></select></div>
+        </div>
+<input autocomplete="off" data-drupal-selector="form-wuxo4a1siqqy1j8nhtjfmq1jmrj7rpdsvgdijjsfdgq" type="hidden" name="form_build_id" value="form-wuxo4a1SIqQy1j8NhtJfmq1jmRj7RPdSvGdIJJsfdGQ" /><input data-drupal-selector="edit-node-product-1296-vote-apic-rating-vote-vote-votingapi-fivestar-form" type="hidden" name="form_id" value="node_product_1296_vote_apic_rating__vote_vote_votingapi_fivestar_form" /><button data-drupal-selector="edit-submit" class="button button--primary js-form-submit form-submit btn-success btn icon-before" type="submit" id="edit-submit--2" name="op" value="Save"><span class="icon glyphicon glyphicon-ok" aria-hidden="true"></span>
+Save</button>
+</form>
+</div>
+</div>
+      
+        </div>
+              </div>
+    </header>
+    <div class="SplitPane vertical">
+            <div class="mainProductContent Pane vertical Pane2">
+                <div
+            class="node__content apicProductBody apisandplans ">
+          <div class="apicProductTags">
+            
+          </div>
+                              <div class="apicAttachments">
+            
+          </div>
+                      <div class="customDocPages">
+              <div class="field--label">Documentation</div>
+              <div class="field--item">
+                                  <div class="docPage prior-authorization-api-onboarding">
+                    <a href="/bsc/fhir-sandbox/pa-onboarding">Prior Authorization API Onboarding</a>
+                  </div>
+                              </div>
+            </div>
+                                <div class="customFields">
+                              <div class="product-billing-url">
+                  
+                </div>
+                          </div>
+                              <div class="field apis">
+            <h3 class="field__label label">APIs</h3>
+            <ul class="apicProductApiList">
+              <div class="views-element-container form-group"><div class="apicProductApiList view view-product-content view-id-product_content view-display-id-page_1 js-view-dom-id-2a924b1068b9a50212302a250d57ca2258117462ce0b5742773c9ad38d7e2c9e">
+  
+    
+      
+      <div class="view-content">
+      <ul id="views-bootstrap-product-content-page-1"  class="views-bootstrap-list-group views-view-list-group list-group">
+          <li class="list-group-item">
+                    <p class="list-group-item-text">
+
+<article id="node-1281"  data-history-node-id="1281" about="/bsc/fhir-sandbox/node/1281" aria-labelledby="node-1281-title" class="node node--id-1281 node--type-api node--view-mode-embedded apititle-crd---coverage-requirements-discovery apiversion-018 apistate-online apienforced-1 bx--card" aria-label="CRD - Coverage Requirements Discovery">
+          <div class="apicApiCard apicApiEmbedded">
+          <div class="apicCardIcon">
+        <img class="bx--about__icon" src="/bsc/fhir-sandbox/modules/apic_api/images/api_18.png" alt=""/>
+      </div>
+        <div class="apicApiCardMain">
+      <div class="bx--about__title--name" data-toggle="tooltip" data-placement="bottom"
+           title="CRD - Coverage Requirements Discovery">
+                <a href="/bsc/fhir-sandbox/product/prior-authorization/api/pa-crd-ref" rel="bookmark">
+                      <span id="node-1281-title" class="apicApiName apicTruncate">
+<span>CRD - Coverage Requirements Discovery</span>
+</span>
+                          <div class="apicApiCardVersion">
+            <div class="field field--name-apic-version field--type-string field--label-hidden field--item">0.1.8</div>
+      </div>
+                      </a>
+      </div>
+              <div class="apicApiDesc apicFade"
+             title="## Audience and technical assistance
+
+The information on this page is intended for technical teams implementing and supporting API connectivity. Questions or requests for assistance can be directed to . Please allow up to two business days for an initial reply.
+
+**API assistance and access:** For API onboarding, sandbox or production access, credential assistance, or unresolved API transactions, contact the RTPA technical contacts listed above directly.
+
+## Documentation server
+
+The IBM Developer Portal supplies the host and any catalog prefix shown in this reference. Treat that displayed host as a documentation placeholder. For actual requests, use the BSC API base URL supplied privately during onboarding. The API-relative endpoint paths are unchanged: combine the server path with the operation path exactly once.
+
+## Overview
+
+Identify coverage and documentation requirements during the provider workflow. Use CDS service discovery, then invoke the hook matching the provider event. Preserve the complete subscriber ID including its Plan prefix and retain each order-specific coverage assertion for DTR and PAS.
+
+Uses FHIR R4 4.0.1 and the Da Vinci CRD 2.1.0 onboarding baseline. Connection details and assigned scope are supplied privately during BSC onboarding. Obtain a Microsoft identity platform v2 client-credentials token and send Authorization: Bearer . The provider does not send an APIM subscription key.
+
+The servers entry contains this product’s API base path; each paths entry contains the remaining operation path. Schemas describe transport envelopes and selected integration fields; full FHIR profile validation is separate. Examples are independent adapted reference cases, not a proven connected workflow.">
+            <div class="field field--name-apic-description field--type-text-long field--label-hidden field--item">  <h2>Audience and technical assistance</h2>
+<p>The information on this page is intended for technical teams implementing and supporting API connectivity. Questions or requests for assistance can be directed to &lt;interop-priorauth&gt;. Please allow up to two business days for an initial reply.</p>
+<p><strong>API assistance and access:</strong> For API onboarding, sandbox or production access, credential assistance, or unresolved API transactions, contact the RTPA technical contacts listed above directly.</p>
+<h2>Documentation server</h2>
+<p>The IBM Developer Portal supplies the host and any catalog prefix shown in this reference. Treat that displayed host&lt;/interop-priorauth&gt;</p>
+
+</div>
+      </div>
+            <div class="apicCardFooter">
+        <div class="apicProtocol bx--tertiary-text">
+          
+            <div class="field field--name-api-protocol field--type-list-string field--label-hidden field--item">REST</div>
+      
+        </div>
+                  <div class="apicState bx--tertiary-text">
+            
+            <div class="field field--name-api-state field--type-list-string field--label-hidden field--item">Online</div>
+      
+          </div>
+              </div>
+    </div>
+  </div>
+</article>
+</p>
+      </li>
+          <li class="list-group-item">
+                    <p class="list-group-item-text">
+
+<article id="node-1280"  data-history-node-id="1280" about="/bsc/fhir-sandbox/node/1280" aria-labelledby="node-1280-title" class="node node--id-1280 node--type-api node--view-mode-embedded apititle-dtr---documentation-template--coverage-rules apiversion-018 apistate-online apienforced-1 bx--card" aria-label="DTR - Documentation Template &amp; Coverage Rules">
+          <div class="apicApiCard apicApiEmbedded">
+          <div class="apicCardIcon">
+        <img class="bx--about__icon" src="/bsc/fhir-sandbox/modules/apic_api/images/api_14.png" alt=""/>
+      </div>
+        <div class="apicApiCardMain">
+      <div class="bx--about__title--name" data-toggle="tooltip" data-placement="bottom"
+           title="DTR - Documentation Template &amp; Coverage Rules">
+                <a href="/bsc/fhir-sandbox/product/prior-authorization/api/pa-dtr-ref" rel="bookmark">
+                      <span id="node-1280-title" class="apicApiName apicTruncate">
+<span>DTR - Documentation Template &amp; Coverage Rules</span>
+</span>
+                          <div class="apicApiCardVersion">
+            <div class="field field--name-apic-version field--type-string field--label-hidden field--item">0.1.8</div>
+      </div>
+                      </a>
+      </div>
+              <div class="apicApiDesc apicFade"
+             title="## Audience and technical assistance
+
+The information on this page is intended for technical teams implementing and supporting API connectivity. Questions or requests for assistance can be directed to . Please allow up to two business days for an initial reply.
+
+**API assistance and access:** For API onboarding, sandbox or production access, credential assistance, or unresolved API transactions, contact the RTPA technical contacts listed above directly.
+
+## Documentation server
+
+The IBM Developer Portal supplies the host and any catalog prefix shown in this reference. Treat that displayed host as a documentation placeholder. For actual requests, use the BSC API base URL supplied privately during onboarding. The API-relative endpoint paths are unchanged: combine the server path with the operation path exactly once.
+
+## Overview
+
+Retrieve documentation packages, continue adaptive questionnaires and report questionnaire errors. Preserve complete server-issued resources, context, extensions and versioned references. For other Blues plans, follow returned adaptive and terminology proxy URLs and inspect each continuation response for changes.
+
+Uses FHIR R4 4.0.1 and the Da Vinci DTR 2.1.0 onboarding baseline. Connection details and assigned scope are supplied privately during BSC onboarding. Obtain a Microsoft identity platform v2 client-credentials token and send Authorization: Bearer . The provider does not send an APIM subscription key.
+
+The servers entry contains this product’s API base path; each paths entry contains the remaining operation path. Schemas describe transport envelopes and selected integration fields; full FHIR profile validation is separate. Examples are independent adapted reference cases, not a proven connected workflow.">
+            <div class="field field--name-apic-description field--type-text-long field--label-hidden field--item">  <h2>Audience and technical assistance</h2>
+<p>The information on this page is intended for technical teams implementing and supporting API connectivity. Questions or requests for assistance can be directed to &lt;interop-priorauth&gt;. Please allow up to two business days for an initial reply.</p>
+<p><strong>API assistance and access:</strong> For API onboarding, sandbox or production access, credential assistance, or unresolved API transactions, contact the RTPA technical contacts listed above directly.</p>
+<h2>Documentation server</h2>
+<p>The IBM Developer Portal supplies the host and any catalog prefix shown in this reference. Treat that displayed host&lt;/interop-priorauth&gt;</p>
+
+</div>
+      </div>
+            <div class="apicCardFooter">
+        <div class="apicProtocol bx--tertiary-text">
+          
+            <div class="field field--name-api-protocol field--type-list-string field--label-hidden field--item">REST</div>
+      
+        </div>
+                  <div class="apicState bx--tertiary-text">
+            
+            <div class="field field--name-api-state field--type-list-string field--label-hidden field--item">Online</div>
+      
+          </div>
+              </div>
+    </div>
+  </div>
+</article>
+</p>
+      </li>
+          <li class="list-group-item">
+                    <p class="list-group-item-text">
+
+<article id="node-1279"  data-history-node-id="1279" about="/bsc/fhir-sandbox/node/1279" aria-labelledby="node-1279-title" class="node node--id-1279 node--type-api node--view-mode-embedded apititle-pas---prior-authorization-support apiversion-018 apistate-online apienforced-1 bx--card" aria-label="PAS - Prior Authorization Support">
+          <div class="apicApiCard apicApiEmbedded">
+          <div class="apicCardIcon">
+        <img class="bx--about__icon" src="/bsc/fhir-sandbox/modules/apic_api/images/api_05.png" alt=""/>
+      </div>
+        <div class="apicApiCardMain">
+      <div class="bx--about__title--name" data-toggle="tooltip" data-placement="bottom"
+           title="PAS - Prior Authorization Support">
+                <a href="/bsc/fhir-sandbox/product/prior-authorization/api/pr-pas-ref" rel="bookmark">
+                      <span id="node-1279-title" class="apicApiName apicTruncate">
+<span>PAS - Prior Authorization Support</span>
+</span>
+                          <div class="apicApiCardVersion">
+            <div class="field field--name-apic-version field--type-string field--label-hidden field--item">0.1.8</div>
+      </div>
+                      </a>
+      </div>
+              <div class="apicApiDesc apicFade"
+             title="## Audience and technical assistance
+
+The information on this page is intended for technical teams implementing and supporting API connectivity. Questions or requests for assistance can be directed to . Please allow up to two business days for an initial reply.
+
+**API assistance and access:** For API onboarding, sandbox or production access, credential assistance, or unresolved API transactions, contact the RTPA technical contacts listed above directly.
+
+## Documentation server
+
+The IBM Developer Portal supplies the host and any catalog prefix shown in this reference. Treat that displayed host as a documentation placeholder. For actual requests, use the BSC API base URL supplied privately during onboarding. The API-relative endpoint paths are unchanged: combine the server path with the operation path exactly once.
+
+## Overview
+
+Submit prior authorization requests, inquire using the returned authorization number, upload follow-up attachments using CDex 2.1 and manage provider notification subscriptions. Evaluate business outcomes separately from HTTP success. Notifications are delivered to the provider HTTPS callback configured in Subscription.channel.endpoint.
+
+Uses FHIR R4 4.0.1 and the Da Vinci PAS 2.1.0 onboarding baseline. Connection details and assigned scope are supplied privately during BSC onboarding. Obtain a Microsoft identity platform v2 client-credentials token and send Authorization: Bearer . The provider does not send an APIM subscription key.
+
+The servers entry contains this product’s API base path; each paths entry contains the remaining operation path. Schemas describe transport envelopes and selected integration fields; full FHIR profile validation is separate. Examples are independent adapted reference cases, not a proven connected workflow.">
+            <div class="field field--name-apic-description field--type-text-long field--label-hidden field--item">  <h2>Audience and technical assistance</h2>
+<p>The information on this page is intended for technical teams implementing and supporting API connectivity. Questions or requests for assistance can be directed to &lt;interop-priorauth&gt;. Please allow up to two business days for an initial reply.</p>
+<p><strong>API assistance and access:</strong> For API onboarding, sandbox or production access, credential assistance, or unresolved API transactions, contact the RTPA technical contacts listed above directly.</p>
+<h2>Documentation server</h2>
+<p>The IBM Developer Portal supplies the host and any catalog prefix shown in this reference. Treat that displayed host&lt;/interop-priorauth&gt;</p>
+
+</div>
+      </div>
+            <div class="apicCardFooter">
+        <div class="apicProtocol bx--tertiary-text">
+          
+            <div class="field field--name-api-protocol field--type-list-string field--label-hidden field--item">REST</div>
+      
+        </div>
+                  <div class="apicState bx--tertiary-text">
+            
+            <div class="field field--name-api-state field--type-list-string field--label-hidden field--item">Online</div>
+      
+          </div>
+              </div>
+    </div>
+  </div>
+</article>
+</p>
+      </li>
+    </ul>
+
+    </div>
+  
+      
+          </div>
+</div>
+
+            </ul>
+          </div>
+                                              <div class="field plans">
+              <h3 class="field__label label">Plans</h3>
+              <div class="subHeading">
+                                  <div class="notLoggedIn">
+                    <p>
+                                                                                              In order to subscribe, you must <a href="/bsc/fhir-sandbox/user/register">create an account</a> or <a
+                            href="/bsc/fhir-sandbox/user/login">sign in</a>.                      </p>
+                  </div>
+                              </div>
+
+              <div class="planComparisonTable">
+    <div class="apicPlans">
+          <div class="planCard">
+
+        
+        <h2 class="planTitle productive-heading-03">
+          <span class="text" title="Default Plan">Default Plan</span>
+        </h2>
+
+                  <div class="planRatesAndBilling hasRates ">
+                          <p class="productive-heading-02">
+                                  100 calls per hour
+                              </p>
+            
+                      </div>
+        
+        
+                              <a class="btn btn-sm btn-primary"
+              href="/bsc/fhir-sandbox/subscription_noplan/?productId=1296&planTitle=Default Plan&planId=/consumer-api/products/523fde98-e80a-4e53-a084-e6c1b8a65202:default">
+              Select
+            </a>
+                  
+                  <div class="planDescription body-short-01">
+            <span title="Default Plan"><p>Default Plan</p>
+</span>
+          </div>
+        
+        
+        <div class="planApis">
+                    
+          <ul class="planApiList">
+                          <li>
+                <div class="planApiCheckMark">
+                  <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <polygon points="13 24 4 15 5.414 13.586 13 21.171 26.586 7.586 28 9 13 24"/>
+  <rect data-name="&lt;Transparent Rectangle&gt;" class="cls-1" />
+</svg>
+
+                </div>
+                <span class="planApiTitle body-short-01" title="PAS - Prior Authorization Support">
+                  PAS - Prior Authorization Support
+                </span>
+                <span class="planApiVersion body-short-01">
+                  0.1.8
+                </span>
+              </li>
+                          <li>
+                <div class="planApiCheckMark">
+                  <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <polygon points="13 24 4 15 5.414 13.586 13 21.171 26.586 7.586 28 9 13 24"/>
+  <rect data-name="&lt;Transparent Rectangle&gt;" class="cls-1" />
+</svg>
+
+                </div>
+                <span class="planApiTitle body-short-01" title="DTR - Documentation Template &amp; Coverage Rules">
+                  DTR - Documentation Template &amp; Coverage Rules
+                </span>
+                <span class="planApiVersion body-short-01">
+                  0.1.8
+                </span>
+              </li>
+                          <li>
+                <div class="planApiCheckMark">
+                  <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <polygon points="13 24 4 15 5.414 13.586 13 21.171 26.586 7.586 28 9 13 24"/>
+  <rect data-name="&lt;Transparent Rectangle&gt;" class="cls-1" />
+</svg>
+
+                </div>
+                <span class="planApiTitle body-short-01" title="CRD - Coverage Requirements Discovery">
+                  CRD - Coverage Requirements Discovery
+                </span>
+                <span class="planApiVersion body-short-01">
+                  0.1.8
+                </span>
+              </li>
+                      </ul>
+        </div>
+
+                  <div class="planViewDetails">
+            <a href="#" data-toggle="modal" data-target="#planModal1" class="planDetailsButton">View details</a>
+          </div>
+              </div>
+
+      <div id="planModal1" class="modal fade">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="planDetail--header">
+              <a href="javascript:" data-toggle="modal" data-target="#planModal1" class="planDetail--modalClose" 
+              title=Close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><polygon class="cls-1" points="24 9.4 22.6 8 16 14.6 9.4 8 8 9.4 14.6 16 8 22.6 9.4 24 16 17.4 22.6 24 24 22.6 17.4 16 24 9.4"/><rect class="cls-2" width="32" height="32"/></svg></a>
+              <h2 class="productive-heading-04">Default Plan</h2>
+              <div class="body-short-01">
+                <p>Default Plan</p>
+
+              </div>
+                            <div class="planDetail--subscribe">
+                                  <a class="btn btn-sm btn-primary"
+                     href="/bsc/fhir-sandbox/subscription_noplan?productId=1296&planTitle=Default Plan&planId=/consumer-api/products/523fde98-e80a-4e53-a084-e6c1b8a65202:default">
+                    Select
+                  </a>
+                                <div class="planDetail--planInfo">
+                                      <p class="planDetail--info productive-heading-02">
+                                              100 calls per hour
+                                          </p>
+                                                    </div>
+              </div>
+            </div>
+            <div class="planDetail--content">
+              <p class="productive-heading-03">APIs</p>
+              <table class="plansTable">
+                <thead>
+                <tr>
+                  <th><span id="twistieHeader" class="apicTwistieIcon" title="Expand / Collapse All API Details"><i
+                            class="fa fa-angle-down" data-twistieheaderid="twistie_header"></i></span></th>
+                  <th>Title</th>
+                  <th>Version</th>
+                  <th>Type</th>
+                  <th class="fixedPlanColumnWidth">Rate limits</th>
+                </tr>
+                </thead>
+                <tbody>
+                                                    <tr class="tableRow">
+                    <td><span class="apicTwistieIcon rowTwistie" title="Expand / Collapse API Details" data-rowid=1 ><i
+                            class="fa fa-angle-down" data-twistieid="twistie_1"></i></span></td>
+                    <td>PAS - Prior Authorization Support</td>
+                    <td>0.1.8</td>
+                    <td>REST</td>
+                    <td>
+                                              100 calls per hour
+                                          </td>
+                  </tr>
+                                                            <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /Claim/$submit-attachment
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /Claim/$submit
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /Claim/$inquire
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /Subscription
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="get" colspan="3"><span class="verb">GET</span> /Subscription/{subscriptionId}
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                          <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="put" colspan="3"><span class="verb">PUT</span> /Subscription/{subscriptionId}
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                          <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="delete" colspan="3"><span class="verb">DELETE</span> /Subscription/{subscriptionId}
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /Subscription/$status
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_1" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="get" colspan="3"><span class="verb">GET</span> /Subscription/{subscriptionId}/$status
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                          <tr class="tableRow">
+                    <td><span class="apicTwistieIcon rowTwistie" title="Expand / Collapse API Details" data-rowid=2 ><i
+                            class="fa fa-angle-down" data-twistieid="twistie_2"></i></span></td>
+                    <td>DTR - Documentation Template &amp; Coverage Rules</td>
+                    <td>0.1.8</td>
+                    <td>REST</td>
+                    <td>
+                                              100 calls per hour
+                                          </td>
+                  </tr>
+                                                            <tr data-twistierowid="row_2" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /fhir/Questionnaire/$questionnaire-package
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_2" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /fhir/Questionnaire/$next-question
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_2" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /fhir/Questionnaire/$log-questionnaire-errors
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                          <tr class="tableRow">
+                    <td><span class="apicTwistieIcon rowTwistie" title="Expand / Collapse API Details" data-rowid=3 ><i
+                            class="fa fa-angle-down" data-twistieid="twistie_3"></i></span></td>
+                    <td>CRD - Coverage Requirements Discovery</td>
+                    <td>0.1.8</td>
+                    <td>REST</td>
+                    <td>
+                                              100 calls per hour
+                                          </td>
+                  </tr>
+                                                            <tr data-twistierowid="row_3" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="get" colspan="3"><span class="verb">GET</span> /cds-services
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_3" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /cds-services/order-dispatch
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_3" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /cds-services/order-sign
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                                <tr data-twistierowid="row_3" class="tableRow twistieRow hiddenRow">
+                        <td/>
+                                                  <td class="post" colspan="3"><span class="verb">POST</span> /cds-services/appointment-book
+                          </td>
+                                                <td>
+                                                      100 calls per hour
+                                                  </td>
+                      </tr>
+                                                                      </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+</div>
+            </div>
+                                                              <div class="contentInnerWrapper" id="contentWrapper">
+              
+
+            </div>
+                              <div class="comments"><section aria-label="Comments">
+  
+  
+
+  
+</section>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+
+  </div>
+
+                        </section>
+
+                </div>
+  </div>
+
+
+
+      <footer class="footer container" role="contentinfo">
+        <div class="region region-footer">
+    <section id="block-gethelpen" class="block block-block-content block-get-help block-block-contente7087d59-a1dc-4dbc-a2b1-ca74ed1275c4 clearfix" aria-label="Get Help">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><div class="get_help row"><div class="col-md-4"><h4>Developer support</h4><ul><li><a href="/bsc/fhir-sandbox/contact" title="Contact us">Contact us</a></li><li><a href="/bsc/fhir-sandbox/releasenotes" title="Release notes">Release notes</a></li><li><a href="/bsc/fhir-sandbox/sitemap" title="Site Map">Site map</a></li></ul></div><div class="col-md-4"><h4>Our company</h4><ul><li><a href="https://www.blueshieldca.com/about" rel="noopener noopener" target="_blank" title="About Blue Shield">About Blue Shield</a></li><li><a class="ext" href="https://www.blueshieldcafoundation.org/" data-extlink rel="noopener noopener nofollow noreferrer" target="_blank" title="Blue Shield Foundation">Blue Shield Foundation</a><path d="M13,14H3c-0.6,0-1-0.4-1-1V3c0-0.6,0.4-1,1-1h5v1H3v10h10V8h1v5C14,13.6,13.6,14,13,14z"></path><path d="M10 1L10 2 13.3 2 9 6.3 9.7 7 14 2.7 14 6 15 6 15 1z"></path></li><li><a href="https://news.blueshieldca.com/" rel="noopener noopener" target="_blank" title="News">News</a></li><li><a href="https://www.blueshieldca.com/careers" rel="noopener noopener" target="_blank" title="Careers">Careers</a></li></ul></div><div class="col-md-4"><h4>Legal notices</h4><ul><li><a href="https://www.blueshieldca.com/bsca/bsc/public/member/poc?urile=wcm:path:/member_content_en/content%20root/about_blue_shield/nondiscrimination_notice&amp;page=contentpages" rel="noopener noopener" target="_blank" title="Nondiscrimination notice">Nondiscrimination notice</a></li><li><a href="https://www.blueshieldca.com/terms" rel="noopener noopener" target="_blank" title="Blue Shield Foundation">Terms of use</a></li><li><a href="https://www.blueshieldca.com/privacy" rel="noopener noopener" target="_blank" title="News">Privacy</a></li></ul></div></div><title></title></div>
+      
+  </section>
+
+<section id="block-footermessage" class="block block-block-content block-footer-message block-block-content42c3cf28-6fc1-4457-a135-e5d3c3a38b31 clearfix" aria-label="Footer Message">
+  
+    
+
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><p class="footermsg">© Blue Shield of California 1999-2022. All rights reserved. Blue Shield of California is an independent member of the Blue Shield Association. Health insurance products are offered by Blue Shield of California Life &amp; Health Insurance Company. Health plans are offered by Blue Shield of California.</p></div>
+      
+  </section>
+
+
+  </div>
+
+    </footer>
+  
+  </div>
+
+
+<script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/bsc\/fhir-sandbox\/","pathPrefix":"","currentPath":"product\/prior-authorization","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"masonry":[],"ajaxPageState":{"libraries":"eJxtUFGWwyAIvJAbj-QjSlK2Rlwgyfb2S9puX_vaH4VBZ4aBTjlBpziCUg5wa3vUddQsNGIYmU1NoMdHlbpgokb2NOzceUMJGRST2loud8p8xkLGkiBnlkLc4qMaJuFm2ErI3BpmS3bCBWMR7s7-Ch70U-X9BK3UQ-llqpwJalpcDFKldlZ_IBjJ-aVBHb5_VpTLMLEsAdeUmc-Efi29ErSM8ROYRhAM-GsHo9tauzPd2zC5d9hR2eWf6kG3OdC4HLEu8TAROsyYKkPx5HgWVI3vUOgsBjVm1XSL7B-ZK49Qv9QurjsH_1DWbPd83xd_MXPswg2bfXr4Dg3XNINe1HA5FDBshLvG6zksrlwdYnMjvl_aqcxoLkkbqoH8Ad7G6eg","theme":"portal","theme_token":null},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true,"\/bsc\/fhir-sandbox\/product\/prior-authorization?ajax_form=1":true},"page_load_progress":{"delay":10,"elements":".page-load-progress-submit","internal_links":false,"esc_key":true,"loading_string":"Loading"},"data":{"extlink":{"extTarget":true,"extTargetNoOverride":true,"extNofollow":true,"extNoreferrer":true,"extFollowNoOverride":false,"extClass":"ext","extLabel":"(link is external)","extImgClass":false,"extSubdomains":true,"extExclude":"","extInclude":"","extCssExclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","mailtoClass":"mailto","mailtoLabel":"(link sends email)","extUseFontAwesome":false,"extIconPlacement":"append","extFaLinkClasses":"fa fa-solid fa-up-right-from-square","extFaMailtoClasses":"fa fa-regular fa-envelope","whitelistedDomains":[]}},"eu_cookie_compliance":{"cookie_policy_version":"1.0.0","popup_enabled":false,"popup_agreed_enabled":false,"popup_hide_agreed":false,"popup_clicking_confirmation":false,"popup_scrolling_confirmation":false,"popup_html_info":false,"use_mobile_message":false,"mobile_popup_html_info":false,"mobile_breakpoint":768,"popup_html_agreed":false,"popup_use_bare_css":true,"popup_height":"auto","popup_width":"100%","popup_delay":1000,"popup_link":"\/bsc\/fhir-sandbox\/privacy","popup_link_new_window":true,"popup_position":false,"fixed_top_position":true,"popup_language":"en","store_consent":true,"better_support_for_screen_readers":false,"cookie_name":"","reload_page":false,"domain":"","domain_all_sites":false,"popup_eu_only":false,"popup_eu_only_js":false,"cookie_lifetime":100,"cookie_session":0,"set_cookie_session_zero_on_disagree":null,"disagree_do_not_show_popup":false,"method":"default","automatic_cookies_removal":false,"allowed_cookies":"","withdraw_markup":"\u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-tab\u0022\u003E\u003C\/button\u003E\n\u003Cdiv aria-labelledby=\u0022popup-text\u0022 class=\u0022eu-cookie-withdraw-banner\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n    \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022 role=\u0022document\u0022\u003E\n      \u003Ch2\u003EWe use cookies on this site to enhance your user experience\u003C\/h2\u003E\u003Cp\u003EYou have given your consent for us to set cookies.\u003C\/p\u003E\n    \u003C\/div\u003E\n    \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons\u0022\u003E\n      \u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-button \u0022\u003E\u003C\/button\u003E\n    \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","withdraw_enabled":false,"reload_options":null,"reload_routes_list":null,"withdraw_button_on_info_popup":false,"cookie_categories":[],"cookie_categories_details":[],"enable_save_preferences_button":false,"cookie_value_disagreed":"0","cookie_value_agreed_show_thank_you":"1","cookie_value_agreed":"2","containing_element":null,"settings_tab_enabled":null,"olivero_primary_button_classes":"","olivero_secondary_button_classes":"","close_button_action":"close_banner","open_by_default":false,"modules_allow_popup":true,"hide_the_banner":false,"geoip_match":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":1,"keepRowsOpen":0,"animateAccordionOpenAndClose":1,"openTabsWithHash":1}},"bootstrap":{"forms_has_error_value_toggle":1,"modal_animation":1,"modal_backdrop":"true","modal_focus_input":1,"modal_keyboard":1,"modal_select_text":1,"modal_show":1,"modal_size":"","popover_enabled":1,"popover_animation":1,"popover_auto_close":1,"popover_container":"body","popover_content":"","popover_delay":"0","popover_html":0,"popover_placement":"right","popover_selector":"","popover_title":"","popover_trigger":"click"},"csp":{"nonce":"9BK4QQimmGHUeU0r6GExCQ"},"ajax":{"edit-submit--2":{"callback":[{},"ajaxSubmit"],"event":"click","wrapper":"vote-form","progress":{"type":null},"url":"\/bsc\/fhir-sandbox\/product\/prior-authorization?ajax_form=1","httpMethod":"POST","dialogType":"ajax","submit":{"_triggering_element_name":"op","_triggering_element_value":"Save"}}},"user":{"uid":0,"permissionsHash":"b6a68e8da6ee616e2956a4aaa67e72eca450da03523ddae0a8ff76df82ca2131"}}</script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/js/js_u1Q6dfO5dTockVoAGx4Nv0Ah9izI1dekIYPZ38uTOs0.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=portal&amp;include=eJxtkFFuxDAIRC_kxkeyiE28NI5xgSTN7Uuk1Wqr9svjQcxDA4NygjGi7rNmoRnDzGxqAiO-VBqCiTrZ23Dw4AMlZFBManu54gxKOeQVCxlLgpxZCnGPLzUtwt2wl5C5d8yW7IEbxiI8PP23eccvjc8H9NJuEgtG8nXp0KbPrx3lmhaWLeCeMvNK6M82GkHPGP8zA35bo746cB8e8vyGxa-CE5Ud-6YnPWqgefOGaIs3PwyomBpD8U64CqrGv1YYLAYt1sYztA-1yyk1-Ljs2Z49HWxuenI6qVQ0jQsdqAbyA2dooHs"></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/modules/ckeditor_accordion/js/accordion.frontend.js?tqfaki"></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/js/js_RTQ0l3WGieRjQfRSzVUEZyuHAQlRZB0gIVasnLYDonQ.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=portal&amp;include=eJxtkFFuxDAIRC_kxkeyiE28NI5xgSTN7Uuk1Wqr9svjQcxDA4NygjGi7rNmoRnDzGxqAiO-VBqCiTrZ23Dw4AMlZFBManu54gxKOeQVCxlLgpxZCnGPLzUtwt2wl5C5d8yW7IEbxiI8PP23eccvjc8H9NJuEgtG8nXp0KbPrx3lmhaWLeCeMvNK6M82GkHPGP8zA35bo746cB8e8vyGxa-CE5Ud-6YnPWqgefOGaIs3PwyomBpD8U64CqrGv1YYLAYt1sYztA-1yyk1-Ljs2Z49HWxuenI6qVQ0jQsdqAbyA2dooHs"></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/modules/eu_cookie_compliance/js/eu_cookie_compliance.min.js?v=10.4.3" defer></script>
+<script src="https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sites/bsc.fhir-sandbox.devportal-dev.blueshieldca.com/files/js/js_-XV6DxLnIEU2pep9STHvVuLXB7GxSkW8t-EAlmNAH7k.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=portal&amp;include=eJxtkFFuxDAIRC_kxkeyiE28NI5xgSTN7Uuk1Wqr9svjQcxDA4NygjGi7rNmoRnDzGxqAiO-VBqCiTrZ23Dw4AMlZFBManu54gxKOeQVCxlLgpxZCnGPLzUtwt2wl5C5d8yW7IEbxiI8PP23eccvjc8H9NJuEgtG8nXp0KbPrx3lmhaWLeCeMvNK6M82GkHPGP8zA35bo746cB8e8vyGxa-CE5Ud-6YnPWqgefOGaIs3PwyomBpD8U64CqrGv1YYLAYt1sYztA-1yyk1-Ljs2Z49HWxuenI6qVQ0jQsdqAbyA2dooHs"></script>
+
+<script type="text/javascript"  src="/LvJkMl/h/V/uYQuwUTyCQ/3zh7p6frJfGNtJ7c/cw0VPRww/GQ0BA/B4-fBI"></script></body>
+</html>

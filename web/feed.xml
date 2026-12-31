@@ -5,15 +5,27 @@
   <subtitle>Field-level weekly diffs of CMS-0057-F payer ePA readiness telemetry and methodology updates.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://payerlantern.org/feed.xml" />
   <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/" />
-  <updated>2026-12-28T11:51:52Z</updated>
+  <updated>2026-12-31T14:59:48Z</updated>
   <author><name>Muhammad Chebli</name></author>
   <rights>CC BY 4.0</rights>
   <entry>
+    <id>tag:payerlantern.org,2026:changes/2026-12-31</id>
+    <title>Weekly run 2026-12-31: what moved since 2026-12-28</title>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#what-moved" />
+    <updated>2026-12-31T14:59:48Z</updated>
+    <summary>0 new public FHIR ePA workflow specifications detected between 2026-12-28 and 2026-12-31. 6 of 116 plans publish public FHIR ePA specs; 17 live Plan-Net endpoints.</summary>
+    <content type="text">FHIR ePA Specs &amp; Workflows: no changes.
+Endpoint &amp; SMART Reachability:
+  • Blue Cross and Blue Shield of Kansas City (Blue KC): Plan-Net resources declared: 6 → 7
+  • Blue Cross NC: Plan-Net resources declared: 6 → 7
+Hub &amp; UM Attribution: no changes.</content>
+  </entry>
+  <entry>
     <id>tag:payerlantern.org,2026:changes/2026-12-28</id>
     <title>Weekly run 2026-12-28: what moved since 2026-12-21</title>
-    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#what-moved" />
-    <updated>2026-12-28T11:51:52Z</updated>
-    <summary>2 payer(s) changed FHIR ePA workflow posture between 2026-12-21 and 2026-12-28. 6 of 116 plans publish public FHIR ePA specs; 17 live Plan-Net endpoints.</summary>
+    <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>2 ePA spec · 1 reachability · 1 attribution</summary>
     <content type="text">FHIR ePA Specs &amp; Workflows:
   • Blue Cross and Blue Shield of Kansas City (Blue KC): ePA disclosure tier: ePA specs undisclosed → Public FHIR ePA specs; CRD: Undisclosed → Auth-gated spec; DTR: Undisclosed → Auth-gated spec; PAS Submit: Undisclosed → Auth-gated spec; PAS Subscription: Undisclosed → Auth-gated spec; Spec / evidence URL: data.bluekc.com → bluekcmemberportal.azureedge.net/pdf/2026/ePA-Implementation-Config-Guide.pdf
   • Blue Shield of California: ePA disclosure tier: ePA specs undisclosed → Public FHIR ePA specs; CRD: Undisclosed → Auth-gated spec; DTR: Undisclosed → Auth-gated spec; PAS Submit: Undisclosed → Auth-gated spec; PAS Subscription: Undisclosed → Auth-gated spec; Spec / evidence URL: developer.blueshieldca.com → devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization
@@ -73,11 +85,10 @@ Hub &amp; UM Attribution:
     <title>Weekly run 2026-12-14: what moved since 2026-12-13</title>
     <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
     <updated>2026-12-14T00:00:00Z</updated>
-    <summary>0 ePA spec · 2 reachability · 3 attribution</summary>
+    <summary>0 ePA spec · 1 reachability · 3 attribution</summary>
     <content type="text">FHIR ePA Specs &amp; Workflows: no changes.
 Endpoint &amp; SMART Reachability:
   • Blue Cross &amp; Blue Shield of Rhode Island (BCBSRI): Plan-Net FHIR base URL: — → transmitapi.goperspecta.com/v2/bcbsri; Plan-Net posture: Gated / unavailable (A0) → Open FHIR (A3) (/metadata HTTP no response → 200; search smoke test HTTP 200)
-  • Centene (Ambetter / WellCare / Sunshine): Plan-Net posture: Open FHIR (A3) → Gated / unavailable (A0) (/metadata HTTP 200 → 403; search smoke test HTTP 200 → 403)
 Hub &amp; UM Attribution:
   • Blue Cross &amp; Blue Shield of Rhode Island (BCBSRI): Delegated UM carve-outs updated: unmapped → EviCore
   • Blue Cross and Blue Shield of Kansas City (Blue KC): OnyxOS ePA hub listing added
@@ -99,10 +110,9 @@ Hub &amp; UM Attribution: no changes.</content>
     <title>Weekly run 2026-12-08: what moved since 2026-12-07</title>
     <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
     <updated>2026-12-08T00:00:00Z</updated>
-    <summary>0 ePA spec · 1 reachability · 0 attribution</summary>
+    <summary>0 ePA spec · 0 reachability · 0 attribution</summary>
     <content type="text">FHIR ePA Specs &amp; Workflows: no changes.
-Endpoint &amp; SMART Reachability:
-  • Centene (Ambetter / WellCare / Sunshine): Plan-Net posture: Gated / unavailable (A0) → Open FHIR (A3) (/metadata HTTP 403 → 200; search smoke test HTTP 403 → 200)
+Endpoint &amp; SMART Reachability: no changes.
 Hub &amp; UM Attribution: no changes.</content>
   </entry>
   <entry>
@@ -110,10 +120,9 @@ Hub &amp; UM Attribution: no changes.</content>
     <title>Weekly run 2026-12-07: what moved since 2026-12-06</title>
     <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
     <updated>2026-12-07T00:00:00Z</updated>
-    <summary>0 ePA spec · 2 reachability · 0 attribution</summary>
+    <summary>0 ePA spec · 1 reachability · 0 attribution</summary>
     <content type="text">FHIR ePA Specs &amp; Workflows: no changes.
 Endpoint &amp; SMART Reachability:
-  • Centene (Ambetter / WellCare / Sunshine): Plan-Net posture: Open FHIR (A2) → Gated / unavailable (A0) (/metadata HTTP 200 → 403; search smoke test HTTP 200 → 403)
   • Independence Blue Cross (IBX): Plan-Net posture: Gated / unavailable (A0) → Open FHIR (A2) (/metadata HTTP 404 → 400; search smoke test HTTP 404 → 200)
 Hub &amp; UM Attribution: no changes.</content>
   </entry>
@@ -122,10 +131,9 @@ Hub &amp; UM Attribution: no changes.</content>
     <title>Weekly run 2026-12-06: what moved since 2026-12-05</title>
     <link rel="alternate" type="text/html" href="https://payerlantern.org/changes/#prior-runs" />
     <updated>2026-12-06T00:00:00Z</updated>
-    <summary>0 ePA spec · 2 reachability · 0 attribution · +60 cohort</summary>
+    <summary>0 ePA spec · 1 reachability · 0 attribution · +60 cohort</summary>
     <content type="text">FHIR ePA Specs &amp; Workflows: no changes.
 Endpoint &amp; SMART Reachability:
-  • Centene (Ambetter / WellCare / Sunshine): Plan-Net posture: Open FHIR (A3) → Open FHIR (A2)
   • Independence Blue Cross (IBX): Plan-Net posture: Open FHIR (A2) → Gated / unavailable (A0) (/metadata HTTP 400 → 404; search smoke test HTTP 200 → 404)
 Hub &amp; UM Attribution: no changes.</content>
   </entry>

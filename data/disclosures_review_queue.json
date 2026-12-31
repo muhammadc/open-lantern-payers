@@ -1,67 +1,294 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-28T12:44:26Z",
-  "source_portal_report_utc": "2026-12-28T11:51:52Z",
+  "generated_at_utc": "2026-12-31T14:59:49Z",
+  "source_portal_report_utc": "2026-12-31T14:59:48Z",
   "epa_disclosures_audit_date_utc": "2026-12-21T00:00:00Z",
   "summary": {
-    "total_candidates": 80,
-    "needs_review_count": 0,
-    "uncovered_candidate_count": 0,
+    "total_candidates": 90,
+    "needs_review_count": 7,
+    "uncovered_candidate_count": 7,
     "partial_gap_count": 0,
-    "already_covered_count": 80,
-    "pdf_candidate_count": 24,
-    "off_domain_candidate_count": 21,
-    "technical_spec_count": 41
+    "already_covered_count": 83,
+    "pdf_candidate_count": 26,
+    "off_domain_candidate_count": 23,
+    "technical_spec_count": 48
   },
   "candidates": [
     {
-      "payer_id": "aetna",
-      "display_name": "Aetna (CVS Health)",
-      "candidate_url": "https://developerportal.aetna.com/gettingstarted",
+      "payer_id": "elevance-anthem",
+      "display_name": "Elevance Health (Anthem)",
+      "candidate_url": "https://www.anthem.com/developers",
       "source_kind": "watch_url",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "3845fb286ddfa3c0cf54484b46a598404fac10fad612428e17c0510433f0d9fc",
+      "sha256": "fc6a56ece7cac8db7965577ee3d8e8a14673b3764d95b0afb3af2aca42265920",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [
+        "crd",
+        "dtr"
+      ],
+      "matched_markers": [
+        "crd",
+        "dtr",
+        "fhir_base_url",
+        "hub:availity",
+        "hub:carelon"
+      ],
+      "fhir_base_urls": [
+        "https://www.healthit.gov/topic/standards-technology/standards/fhir-fact-sheets"
+      ],
+      "extracted_urls": [
+        "https://www.anthem.com/developers/get-notifications",
+        "https://www.anthem.com/content/dam/global/forms/portal-api-endpoint-form/abcbs/Anthem-IOProviderDirectoryAndFormulary-API-Documentation.pdf",
+        "https://www.anthem.com/developers/request-anthem-io",
+        "https://developer.availity.com/",
+        "https://www.anthem.com/developers/payer-request",
+        "https://www.anthem.com/developers/provider-directory-api-request",
+        "https://www.healthit.gov/topic/standards-technology/standards/fhir-fact-sheets",
+        "https://www.hl7.org/",
+        "https://www.cms.gov/files/document/cms-9115-f.pdf",
+        "https://www.anthem.com/content/dam/digital/developers-portal/Anthem-IOProviderDirectoryAndFormulary-API-Documentation.pdf",
+        "https://hl7.org/fhir/smart-app-launch/1.0.0/",
+        "https://www.anthem.com/legal-disclosure",
+        "https://www.anthem.com/terms-of-use",
+        "https://www.anthem.com/privacy",
+        "https://www.anthem.com/accessibility"
+      ],
+      "snippets": [
+        "ntation follows the DaVinci Burden Reduction APIs including Coverage Requirements Discovery (CRD) STU 2.1, Document Templates and Rules (DTR) STU 2.1, and Prior Authorization Support (PAS) ST",
+        "ents Discovery (CRD) STU 2.1, Document Templates and Rules (DTR) STU 2.1, and Prior Authorization Support (PAS) STU 2.1. Access Prior Authorization APIs . Opens in",
+        "https://www.healthit.gov/topic/standards-technology/standards/fhir-fact-sheets"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['crd', 'dtr'])."
+    },
+    {
+      "payer_id": "florida-blue",
+      "display_name": "Florida Blue (BCBS FL)",
+      "candidate_url": "https://developer.bcbsfl.com/interop/interop-developer-portal/product/1017",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "88dd28d468d87c97bdb22cfea5c54ba3d36873c399df089dd5b528b6170d93bb",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "$inquire",
+        "$submit",
+        "davinci-crd",
+        "davinci-dtr",
+        "davinci-pas"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://floridablue.com",
+        "https://www.floridablue.com/general/contact-us",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/product",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/support",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/user/login",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/search/content",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/product/1017/api/prior-authorization-api",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/product/1017/api/prior-auth-pas-attachment-api",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/product/1017/api/prior-auth-notification-api",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/subscription_noplan/?productId=1017&planTitle=Notification API Plan&planId=/consumer-api/products/5b47194a-9426-4ef1-8a97-c5cf126c9e44:notification-api-plan",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/subscription_noplan?productId=1017&planTitle=Notification API Plan&planId=/consumer-api/products/5b47194a-9426-4ef1-8a97-c5cf126c9e44:notification-api-plan",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/subscription_noplan/?productId=1017&planTitle=PAS Attachment API Plan&planId=/consumer-api/products/5b47194a-9426-4ef1-8a97-c5cf126c9e44:pas-attachement-api-plan",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/subscription_noplan?productId=1017&planTitle=PAS Attachment API Plan&planId=/consumer-api/products/5b47194a-9426-4ef1-8a97-c5cf126c9e44:pas-attachement-api-plan",
+        "https://developer.bcbsfl.com/interop/interop-developer-portal/subscription_noplan/?productId=1017&planTitle=Prior Authorization API Plan&planId=/consumer-api/products/5b47194a-9426-4ef1-8a97-c5cf126c9e44:prior-authorization-api-plan"
+      ],
+      "snippets": [
+        "thorization API 2.0.4 REST 100 calls per hour GET /cds-services 100 calls per hour POST /cds-services/appointment-book 100 calls per hour POST /cds-servi",
+        "-discharge 100 calls per hour POST /Questionnaire/$questionnaire-package 100 calls per hour POST /ValueSet/$expand 100 calls per hour POST /Questionnaire/$next-qu",
+        "Prior Auth Notification API 1.0.1 API for sending DaVinci PAS event notifications via FHIR Parameters resource. REST Online Plans In order to subscribe",
+        "S Attachment API 1.0.0 REST 2 rate limits * POST /$submit-attachment 2 rate limits * Prior Authorization API Plan 100 calls per hour Select Prior Authorizatio"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://developer.floridablue.com/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['$inquire', '$submit', 'davinci-crd', 'davinci-dtr', 'davinci-pas'])."
+    },
+    {
+      "payer_id": "premera-bc",
+      "display_name": "Premera Blue Cross",
+      "candidate_url": "https://docs.opala.com/davinci-payer-data-exchange/",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": true,
+      "sha256": "59500e779cbc7172395b5cae2e983870e8d310a32b1abf24259a0550ced5aaad",
       "signal_classification": "technical_spec",
       "workflows_detected": [],
       "matched_markers": [
         "fhir_base_url",
-        "hub:1uphealth"
+        "hub:bcbsa-opala"
       ],
       "fhir_base_urls": [
-        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir",
-        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v1/patientaccess",
-        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v2/patientaccess",
-        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token",
-        "https://apix.cvshealth.com/provider/fhir/auth/oauth2/v1/token",
-        "https://apix-sit1.cvshealth.com/provider/fhir/auth/oauth2/v1/token",
-        "https://apif1.aetna.com/fhir"
+        "https://docs.opala.com/fhir-resources-and-interactions"
       ],
       "extracted_urls": [
-        "https://developerportal.aetna.com/welcome",
-        "https://developerportal.aetna.com/gettingstarted",
-        "https://developerportal.aetna.com/support",
-        "https://developerportal.aetna.com/fhirapiasegregation",
-        "https://developerportal.aetna.com/announcement",
-        "https://developer.console.1up.health/",
-        "https://yourdomain.com",
-        "https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/authorize?aud=https://vteapif1.aetna.com/fhirdemo",
-        "https://vteapif1.aetna.com/fhirdemo/v1/fhirserver_auth/oauth2/token",
-        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir",
-        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v1/patientaccess",
-        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir/v2/patientaccess",
-        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/token",
-        "https://apix.cvshealth.com/provider/fhir/auth/oauth2/v1/token",
-        "https://apix-sit1.cvshealth.com/provider/fhir/auth/oauth2/v1/token"
+        "https://docs.opala.com",
+        "https://docs.opala.com/smart-on-fhir",
+        "https://docs.opala.com/patient-access-api",
+        "https://docs.opala.com/provider-directory-api",
+        "https://docs.opala.com/payer-to-payer-api",
+        "https://docs.opala.com/provider-access-api/",
+        "https://docs.opala.com/formulary-api/",
+        "https://docs.opala.com/prior-auth-introduction/",
+        "https://opala.com/contact-us/",
+        "https://docs.opala.com/patient-access-api-introduction",
+        "https://docs.opala.com/fhir-resources-and-interactions",
+        "https://docs.opala.com/coverage",
+        "https://docs.opala.com/pa-api-opalas",
+        "https://docs.opala.com/carin-4-bluebutton",
+        "https://docs.opala.com/davinci-payer-data-exchange"
       ],
       "snippets": [
-        "https://apif1.aetna.com/fhir/v1/fhirserver_auth/oauth2/authorize?aud=https://apif1.aetna.com/fhir"
+        "https://docs.opala.com/fhir-resources-and-interactions"
       ],
-      "current_disclosure_tier": "fhir_documented",
-      "current_evidence_url": "https://developerportal.aetna.com/managedcontent/pdfs/Previous_Releases.pdf",
-      "coverage_status": "already_covered",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://www.premera.com/wa/provider/utilization-review/carelon-medical-benefits-management/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['fhir_base_url'])."
+    },
+    {
+      "payer_id": "bcbs-mi",
+      "display_name": "Blue Cross Blue Shield of Michigan",
+      "candidate_url": "https://www.bcbsm.com/amslibs/content/dam/public/common/documents/bcbsm-epa-supplemental-companion-guide.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "5f6cdd1071b5d1f418263e36342b9ac349b937f95a1fd7f1ca98371b676078c7",
+      "signal_classification": "workflow_or_preview_disclosure",
+      "workflows_detected": [
+        "crd",
+        "dtr",
+        "pas_submit"
+      ],
+      "matched_markers": [
+        "crd",
+        "dtr",
+        "hub:availity",
+        "pas_submit"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://essentials.availity.com/availity/help-open/oxy_ex-1/onb-implementation-docs/developers/_topics/c_companion_guides.html"
+      ],
+      "snippets": [
+        "y Authoritative source Scope and application 1 HL7 Da Vinci CRD, DTR, PAS, and related implementation guides Defines FHIR profiles, operations, cardinalities, term",
+        "horitative source Scope and application 1 HL7 Da Vinci CRD, DTR, PAS, and related implementation guides Defines FHIR profiles, operations, cardinalities, terminolo",
+        "rements Discovery (CRD) for the request before submitting a Prior Authorization Support (PAS) transaction through Availity. Standalone PAS submissions without a preceding CRD transaction are not supported in the current ePA workflow. If you receive an error indicating missing CRD information, complete CRD and resubmit the PAS request. 8. PAS response and lifecycle requirements Scenario Proposed provider guidance Initial response Expect a ClaimResponse that may be complete, pended/queued, partially approved, denied, or cancelled. Pended/queued A queued response confirms receipt but may not contain the final authorization status. Use the supported subscription or inquiry path for the final outcome. Inquiry Include the identifiers and service information required by the supported inquiry pattern. Some vendor workflows may require both the original Claim ID and the authorization ID. Update Resubmit the full applicable request content and identify changed/cancelled items using the supported PAS up"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://developer.bcbsm.com/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['crd', 'dtr', 'pas_submit'])."
+    },
+    {
+      "payer_id": "bcbs-mi",
+      "display_name": "Blue Cross Blue Shield of Michigan",
+      "candidate_url": "https://www.bcbsm.com/important-information/privacy-practices/patient-access/",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "d0ca121e1e5bb9ebaf442967d813a93c7e12a7651b214a2d6db4385e1e75f34b",
+      "signal_classification": "workflow_or_preview_disclosure",
+      "workflows_detected": [
+        "crd",
+        "dtr",
+        "pas_submit"
+      ],
+      "matched_markers": [
+        "availity",
+        "cms_0057",
+        "crd",
+        "dtr",
+        "fhir_vendors",
+        "hub:availity",
+        "pas",
+        "payer_to_payer",
+        "prior_auth_api",
+        "provider_access",
+        "secondary_spec_verified"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [],
+      "snippets": [
+        "ctronic access to health information. A federal rule called CMS-0057-F requires certain health plans to make health information easier to share electr",
+        "tion for members in applicable Blue Cross and BCN products. CMS-0057-F does not itself require providers to use the Provider Access API. If your organ",
+        "ts for supported medical items and services. The CMS-0057-F Prior Authorization API requirements exclude drugs. For requests the API does not support, continue to",
+        "t, check the status of, update, or cancel ePA requests. CMS Prior Authorization API FAQs \u2014 Learn what the CMS rule requires. Ask your electronic health record (EHR"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://developer.bcbsm.com/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['crd', 'dtr', 'pas_submit'])."
+    },
+    {
+      "payer_id": "devoted-health",
+      "display_name": "Devoted Health",
+      "candidate_url": "https://www.devoted.com/developers/",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "ac055701cbae750af28803b8413b26dc222bba5188327b1de41ae13ec126a302",
+      "signal_classification": "preview_or_bulletin",
+      "workflows_detected": [],
+      "matched_markers": [
+        "cms_0057",
+        "payer_to_payer",
+        "prior_auth_api",
+        "provider_access"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [],
+      "snippets": [
+        "he CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F). All of our APIs: Leverage the HL7 Fast Healthcare Interoperability Resources",
+        "ers who have opted in. Payer-to-Payer API Provider Access & Prior Authorization APIs For provider organizations and their health IT systems. Provider Access API al",
+        "est data for the Devoted Health members attributed to them. Prior Authorization API allows in-network and out-of-network providers to check prior authorization req",
+        "e. For member data, the Patient Access, Payer-to-Payer, and Provider Access APIs use US Core 6.1.0, USCDI v3, and CARIN Blue Button 2.2.0. Use secure, standard"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://www.devoted.com/providers/priorauths-referrals/",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='delegated_only' in config/epa_disclosures.json while candidate exhibits ePA markers (['cms_0057', 'payer_to_payer', 'prior_auth_api', 'provider_access'])."
+    },
+    {
+      "payer_id": "sanford-health-plan",
+      "display_name": "Sanford Health Plan",
+      "candidate_url": "https://www.sanfordhealthplan.com/interoperability",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "84f62ab66efaf9a6e4e0fb6f2da54d62f753a08d33a3b06ef98e53b35d1d3cde",
+      "signal_classification": "preview_or_bulletin",
+      "workflows_detected": [],
+      "matched_markers": [
+        "cms_0057",
+        "payer_to_payer",
+        "provider_access"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [],
+      "snippets": [
+        "he CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F). At Sanford Health Plan, we are committed to supporting secure, standards-base",
+        "(CMS) Interoperability and Prior Authorization Final Rule (CMS-0057), refer to the CMS-0057 Access Playbook and the Provider Manual for connection",
+        "uthorization information maintained by Sanford Health Plan. Provider Access API The Provider Access API allows providers with an established treatment relation",
+        "maintained by Sanford Health Plan. Provider Access API The Provider Access API allows providers with an established treatment relationship to request secure a"
+      ],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.sanfordhealthplan.com/interoperability-and-patient-access-rule",
+      "coverage_status": "uncovered_candidate",
+      "already_covered_in_epa_disclosures": false,
+      "review_reason": "Payer is currently tier='undisclosed' in config/epa_disclosures.json while candidate exhibits ePA markers (['cms_0057', 'payer_to_payer', 'provider_access'])."
     },
     {
       "payer_id": "aetna",
@@ -196,13 +423,625 @@
       "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='fhir_documented')."
     },
     {
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "b19311365c08d869eaf49cddec8145514a5717fd59f4b3cae5c669edb1d491c9",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/776",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/forum/1",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sitemap"
+      ],
+      "extracted_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/qa2/createapps"
+      ],
+      "snippets": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "3a32420afc5ae430c92153a98c0ce4b67c554806f7eff1813f29e78865003d04",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/image-captcha-refresh/contact_message_feedback_form",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sitemap"
+      ],
+      "extracted_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/image-captcha-refresh/contact_message_feedback_form"
+      ],
+      "snippets": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "b4ea5e7a7dc089de37fba4f54f79d9ce2260f493af6ee9dd1baff64d187fd10c",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sitemap"
+      ],
+      "extracted_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact"
+      ],
+      "snippets": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "f27eeec2f6aceaf801144fe53ee0496cd2e907c0ec5d89bb8e16703c10a6969b",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register"
+      ],
+      "extracted_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://hl7.org/fhir/"
+      ],
+      "snippets": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-onboarding",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "46bbd8db649cf8b387192730cf4765c4094cf71e70f651b0647f02a99d96df6a",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [
+        "crd",
+        "dtr",
+        "pas_subscription_push"
+      ],
+      "matched_markers": [
+        "crd",
+        "davinci-crd",
+        "dtr",
+        "fhir_base_url",
+        "pas_subscription_push"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-crd-implementation",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-dtr-implementation",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-pas-implementation",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sitemap"
+      ],
+      "extracted_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-crd-implementation"
+      ],
+      "snippets": [
+        "ns to register with BSC, configure access and implement the CRD, DTR and PAS workflow. They cover BSC members and additional requirements for organizations treatin",
+        "register with BSC, configure access and implement the CRD, DTR and PAS workflow. They cover BSC members and additional requirements for organizations treating mem",
+        "anges. Complete this setup before connectivity testing. For PAS Subscription access, contact the RTPA technical contacts listed at the top of this page to arrange PUT and DELET",
+        "entication. Use the issued sandbox credentials to obtain an access token. Configure CRD. Discover the available CDS services and invoke the hook that matches your workflow."
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows (['crd', 'dtr', 'pas_subscription_push']) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "source_kind": "watch_url",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "d35b7687881964fb8b08605887204df5391a20ccf072a439c5383fb07603e913",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [
+        "crd",
+        "dtr"
+      ],
+      "matched_markers": [
+        "$inquire",
+        "$submit",
+        "crd",
+        "davinci-crd",
+        "davinci-dtr",
+        "dtr",
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/pa-onboarding",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization/api/pa-crd-ref",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization/api/pa-dtr-ref",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization/api/pr-pas-ref",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/subscription_noplan/?productId=1296&planTitle=Default Plan&planId=/consumer-api/products/523fde98-e80a-4e53-a084-e6c1b8a65202:default"
+      ],
+      "extracted_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product"
+      ],
+      "snippets": [
+        "CRD - Coverage Requirements Discovery 0.1.8 Audience and technical assistance The information on this p",
+        "DTR - Documentation Template & Coverage Rules 0.1.8 Audience and technical assistance The information o",
+        "ments Discovery 0.1.8 REST 100 calls per hour GET /cds-services 100 calls per hour POST /cds-services/order-dispatch 100 calls per hour POST /cds-service",
+        "REST 100 calls per hour POST /fhir/Questionnaire/$questionnaire-package 100 calls per hour POST /fhir/Questionnaire/$next-question 100 calls per hour POST /fhir/"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='fhir_documented')."
+    },
+    {
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization/api/pa-crd-ref",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "60290b41a3aa3478fdc78593cd565b9c46f5a39249bef9904b4e85f62d677aa4",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/subscription?productId=1296",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sitemap"
+      ],
+      "extracted_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product"
+      ],
+      "snippets": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization/api/pa-dtr-ref",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "f1321895ed0e8b61d815d4f4bb53c9ecb086234431b95c1e4b8cd0f39c186df6",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/subscription?productId=1296",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sitemap"
+      ],
+      "extracted_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product"
+      ],
+      "snippets": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization/api/pr-pas-ref",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "dc9f0ded163e1b57d5a9377bd33a899ce2c94b911476768fc8aa4ad4116a910e",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/subscription?productId=1296",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sitemap"
+      ],
+      "extracted_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product"
+      ],
+      "snippets": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+      "source_kind": "catalog_hop",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "c44499d285a565c24e5e0bf6315ac74ab77435f49d6b1a3ade9004bd319c3d4c",
+      "signal_classification": "technical_spec",
+      "workflows_detected": [],
+      "matched_markers": [
+        "fhir_base_url"
+      ],
+      "fhir_base_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/password",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login?registry_url=/consumer-api/user-registries/1ec6dc66-d3db-4eca-9b3d-e8ed5e43147e",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login?registry_url=/admin",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/password?registry_url=/consumer-api/user-registries/bccdb4f4-96a4-41cc-9242-48f05de73f2c",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/contact",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/sitemap"
+      ],
+      "extracted_urls": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Patient%20Access",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product?title=Provider%20Directory",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1224",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1220",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/interoperability",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/createapps",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/node/1194",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/productionaccess",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/supportedProfiles",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/releasenotes",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/login",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/register",
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/user/password"
+      ],
+      "snippets": [
+        "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/"
+      ],
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
+    },
+    {
       "payer_id": "capital-bc",
       "display_name": "Capital Blue Cross",
       "candidate_url": "https://www.capbluecross.com/wps/portal/cap/about/developer",
       "source_kind": "watch_url",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "6853defc5225457f08ab75155ae8c0ce432116ab29760243573e23ae233fc80b",
+      "sha256": "3722c47f04f2757bbf1578a1a4df08e2918433ea337bad04d5f828acd4a90a87",
       "signal_classification": "technical_spec",
       "workflows_detected": [],
       "matched_markers": [
@@ -666,7 +1505,7 @@
       "source_kind": "primary_portal",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "0561c6add40a4a75a63bd885be45a78fb44a6c1715840f7b5f642c973bcf1956",
+      "sha256": "2c373865f672b1d09e21a2fcff15cdb41de0981d4362fe32dfd592a47bd1b28c",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "crd",
@@ -677,7 +1516,6 @@
         "cdex",
         "crd",
         "dtr",
-        "hub:1uphealth",
         "pas",
         "secondary_spec_verified"
       ],
@@ -697,7 +1535,7 @@
       "source_kind": "primary_portal",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "f084253f3dce241a72f882c1568a52183c69dea2cfe5bcfa4302a13274cb8688",
+      "sha256": "a99d3d95b8cc75498cf4730e833068f27eab71be9402015a6e43cd76512d3b5e",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "crd",
@@ -724,7 +1562,7 @@
       "source_kind": "watch_url",
       "is_pdf": false,
       "is_off_domain": true,
-      "sha256": "8a2b09416fa812e675bbea251f47932ef28cb94203c6b3964f619f373543a609",
+      "sha256": "dd04f3212e4a0b2a469edda553af029725aa0e6584af15315e42fd408c6b9bfd",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "crd",
@@ -836,7 +1674,7 @@
       "source_kind": "watch_url",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "47748365bdd41e0d582a7cfebbc3708f6d8ba9c93338f75061717ad94599d6db",
+      "sha256": "2c1c9cdf63d2e567eed528b4ffdd0b1ddee15c86693b1f2b0205bdccf9c1de8e",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "crd"
@@ -867,7 +1705,7 @@
       "source_kind": "sitemap_discovered",
       "is_pdf": false,
       "is_off_domain": true,
-      "sha256": "2c3656bd9fede9e8694934f49aebad36f2ac052185a824986b213d564b7cd9bc",
+      "sha256": "3d816115f618f0306f334eb3f2eba7e2bbf439025e4b7c28134979466268c292",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "cdex_submit_attachment"
@@ -910,7 +1748,7 @@
       "source_kind": "sitemap_discovered",
       "is_pdf": false,
       "is_off_domain": true,
-      "sha256": "c8c3c0b5af141cd01664e043a18076a7c83873a5ff411ffa9f454447bfe18726",
+      "sha256": "5cb6e550996515be2d849d741df2e6b64926d6f6f705d2be05b8650a6bb5fea5",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "cdex_submit_attachment"
@@ -984,7 +1822,7 @@
       "source_kind": "watch_url",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "757e711cedbcc355f8ee55e1f8975c3730a15652ac54d104714313bd251b0e6f",
+      "sha256": "2563ba2e7993fa508e2fce93cd71ea96f5c07074de05b115d8a074ecc2065f94",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "crd",
@@ -1107,37 +1945,6 @@
       "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='preview_documented')."
     },
     {
-      "payer_id": "commonwealth-care-alliance",
-      "display_name": "Commonwealth Care Alliance (CCA)",
-      "candidate_url": "https://www.caresource.com/about-us/legal/interoperability-apis/",
-      "source_kind": "primary_portal",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "19d300b4f2dc0ab0c261dac9fc46b10b2b0f14b9af2f462ea3e6eb1632efcbb4",
-      "signal_classification": "preview_or_bulletin",
-      "workflows_detected": [],
-      "matched_markers": [
-        "cms_0057",
-        "coming_soon",
-        "payer_to_payer",
-        "prior_auth_api",
-        "provider_access"
-      ],
-      "fhir_base_urls": [],
-      "extracted_urls": [],
-      "snippets": [
-        "h information and public access to provider directory data. CMS-0057-F Overview: CMS-0057-F expands healthcare interoperability requirements by enabli",
-        "lic access to provider directory data. CMS-0057-F Overview: CMS-0057-F expands healthcare interoperability requirements by enabling standards-based da",
-        "Introduced the Provider Access API, Payer-to-Payer API, and Prior Authorization APIs to support provider access to patient information, payer-to-payer data exchang",
-        "ces, and integration guidance. What changed: Introduced the Provider Access API, Payer-to-Payer API, and Prior Authorization APIs to support provider access to"
-      ],
-      "current_disclosure_tier": "preview_documented",
-      "current_evidence_url": "https://www.commonwealthcarealliance.org/wp-content/uploads/2026/12/MA-Multi-P-5944916-Interoperability-Network-Notification-1.pdf",
-      "coverage_status": "already_covered",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Domain and detected workflows (['cms_0057', 'coming_soon', 'payer_to_payer', 'prior_auth_api', 'provider_access']) already covered under tier='preview_documented'."
-    },
-    {
       "payer_id": "kaiser-permanente",
       "display_name": "Kaiser Permanente",
       "candidate_url": "https://developer.kp.org/",
@@ -1208,6 +2015,32 @@
       "coverage_status": "already_covered",
       "already_covered_in_epa_disclosures": true,
       "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='undisclosed'."
+    },
+    {
+      "payer_id": "bcbs-mi",
+      "display_name": "Blue Cross Blue Shield of Michigan",
+      "candidate_url": "https://www.bcbsm.com/amslibs/content/dam/public/common/documents/interoperability-app-developer-guide.pdf",
+      "source_kind": "gated_pdf",
+      "is_pdf": true,
+      "is_off_domain": false,
+      "sha256": "def97b9a5b0c8510f5f8395e39b4e8e8c44fb55b40cb53c20c0ec4d7c982907c",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [
+        "hub:onyx-safhir"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [
+        "https://api-dmdh-prd.safhir.io/registration-portal/"
+      ],
+      "snippets": [
+        "application lifecycle activities, and obtain the necessary access tokens required for successful integration and production-level operations. In release 4.0 a single accou"
+      ],
+      "current_disclosure_tier": "delegated_only",
+      "current_evidence_url": "https://developer.bcbsm.com/",
+      "coverage_status": "already_covered",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Delegated UM / non-ePA mention already accounted for under tier='delegated_only'."
     },
     {
       "payer_id": "bcbs-rhode-island",
@@ -1306,28 +2139,26 @@
       "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
     },
     {
-      "payer_id": "commonwealth-care-alliance",
-      "display_name": "Commonwealth Care Alliance (CCA)",
-      "candidate_url": "https://www.commonwealthcarealliance.org/wp-content/uploads/2026/12/MA-Multi-P-5944916-Interoperability-Network-Notification-1.pdf",
+      "payer_id": "blue-shield-ca",
+      "display_name": "Blue Shield of California",
+      "candidate_url": "https://image.info.blueshieldca.com/lib/fe3611717164047b751273/m/1/656ad549-9956-4307-9b5b-08d8f144540a.pdf?utm_source=sfmc&utm_medium=email&utm_campaign=261209_DAP186538_Interoperability_API_XLOB_BKR_OP&utm_term=CMS-0057-F+FAQs&utm_id=1413108&sfmc_id=981748807",
       "source_kind": "gated_pdf",
       "is_pdf": true,
-      "is_off_domain": false,
-      "sha256": "16709f0ca3f7d878d854177b50775ba000b24c4e863488f60d73f00829b70b04",
+      "is_off_domain": true,
+      "sha256": "b6ea9de46f602082d2a5759e91de2b3cdfa8694260f8cc5af7e66d3b5d31336f",
       "signal_classification": "delegation_or_hub_mention",
       "workflows_detected": [],
       "matched_markers": [],
       "fhir_base_urls": [],
       "extracted_urls": [
-        "https://www.caresource.com/members/contact-us/",
-        "https://healthplanresources.com/",
-        "https://www.caresource.com/about-us/legal/interoperability-apis/"
+        "http://www.blueshieldca.com/datasharing"
       ],
       "snippets": [],
-      "current_disclosure_tier": "preview_documented",
-      "current_evidence_url": "https://www.commonwealthcarealliance.org/wp-content/uploads/2026/12/MA-Multi-P-5944916-Interoperability-Network-Notification-1.pdf",
+      "current_disclosure_tier": "fhir_documented",
+      "current_evidence_url": "https://devportal-dev.blueshieldca.com/bsc/fhir-sandbox/product/prior-authorization",
       "coverage_status": "already_covered",
       "already_covered_in_epa_disclosures": true,
-      "review_reason": "Exact evidence_url already curated in config/epa_disclosures.json (tier='preview_documented')."
+      "review_reason": "Domain and detected workflows ([]) already covered under tier='fhir_documented'."
     },
     {
       "payer_id": "elevance-anthem",
@@ -1735,41 +2566,6 @@
       "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed."
     },
     {
-      "payer_id": "bcbs-mi",
-      "display_name": "Blue Cross Blue Shield of Michigan",
-      "candidate_url": "https://www.bcbsm.com/important-information/privacy-practices/patient-access/",
-      "source_kind": "primary_portal",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "9308accf53d64fe3a2493181c49e17bca09a497bf2a116fa37c949a349ba710f",
-      "signal_classification": "technical_spec",
-      "workflows_detected": [],
-      "matched_markers": [
-        "fhir_base_url"
-      ],
-      "fhir_base_urls": [
-        "https://api.interopstation.com/bcbsm/fhir/Endpoint",
-        "https://api.interopstation.com/bcbsm/fhir/HealthcareService",
-        "https://api.interopstation.com/bcbsm/fhir/InsurancePlan",
-        "https://api.interopstation.com/bcbsm/fhir/Location",
-        "https://api.interopstation.com/bcbsm/fhir/OrganizationAffiliation",
-        "https://api.interopstation.com/bcbsm/fhir/Organization",
-        "https://api.interopstation.com/bcbsm/fhir/PractitionerRole",
-        "https://api.interopstation.com/bcbsm/fhir/Practitioner",
-        "https://api.interopstation.com/bcbsm/fhir/List",
-        "https://api.interopstation.com/bcbsm/fhir/MedicationKnowledge"
-      ],
-      "extracted_urls": [],
-      "snippets": [
-        "https://api.interopstation.com/bcbsm/fhir/Endpoint"
-      ],
-      "current_disclosure_tier": "delegated_only",
-      "current_evidence_url": "https://developer.bcbsm.com/",
-      "coverage_status": "dismissed_false_positive",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed."
-    },
-    {
       "payer_id": "bcbs-sc",
       "display_name": "BlueCross BlueShield of South Carolina",
       "candidate_url": "https://www.southcarolinablues.com/en/home/universal/interdev/developers/provider-directory-api.html",
@@ -2079,88 +2875,13 @@
       "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed."
     },
     {
-      "payer_id": "devoted-health",
-      "display_name": "Devoted Health",
-      "candidate_url": "https://www.devoted.com/developers/",
-      "source_kind": "primary_portal",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "2fe60919afab03fbd5a44812c042e58d176f8552a0a42f80da644669d18777f6",
-      "signal_classification": "technical_spec",
-      "workflows_detected": [],
-      "matched_markers": [
-        "CapabilityStatement",
-        "fhir_base_url"
-      ],
-      "fhir_base_urls": [
-        "https://fhir.devoted.com/fhir",
-        "https://fhir.devoted.com/fhir/metadata",
-        "https://api.prod.devoted.com/fhir",
-        "https://api.prod.devoted.com/fhir/metadata",
-        "https://devoted.com/developers/fhir/swagger"
-      ],
-      "extracted_urls": [],
-      "snippets": [
-        "ment URL for the Provider Directory APIs : https://fhir.devoted.com/fhir/metadata Swagger documentation for the Provider Directory APIs: https://fhir.devoted.com Provider",
-        "https://fhir.devoted.com/fhir"
-      ],
-      "current_disclosure_tier": "delegated_only",
-      "current_evidence_url": "https://www.devoted.com/providers/priorauths-referrals/",
-      "coverage_status": "dismissed_false_positive",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed."
-    },
-    {
-      "payer_id": "elevance-anthem",
-      "display_name": "Elevance Health (Anthem)",
-      "candidate_url": "https://www.anthem.com/developers",
-      "source_kind": "watch_url",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "12ae934d729d95a6b1bd23e61d6f052aa1269a98ab9cf118e3417755ee8a68e8",
-      "signal_classification": "technical_spec",
-      "workflows_detected": [],
-      "matched_markers": [
-        "fhir_base_url",
-        "hub:carelon"
-      ],
-      "fhir_base_urls": [
-        "https://www.healthit.gov/topic/standards-technology/standards/fhir-fact-sheets"
-      ],
-      "extracted_urls": [
-        "https://www.anthem.com/developers/get-notifications",
-        "https://www.anthem.com/content/dam/digital/developers-portal/Anthem-IOProviderDirectoryAndFormulary-API-Documentation.pdf",
-        "https://www.anthem.com/developers/request-anthem-io",
-        "https://www.anthem.com/developers/provider-directory-api-request",
-        "https://www.healthit.gov/topic/standards-technology/standards/fhir-fact-sheets",
-        "https://www.hl7.org/",
-        "https://www.cms.gov/files/document/cms-9115-f.pdf",
-        "https://hl7.org/fhir/smart-app-launch/1.0.0/",
-        "https://www.anthem.com/legal-disclosure",
-        "https://www.anthem.com/terms-of-use",
-        "https://www.anthem.com/privacy",
-        "https://www.anthem.com/accessibility",
-        "https://www.anthem.com/nondiscrimination",
-        "https://www.fighthealthcarefraud.com/",
-        "https://www.anthem.com/machine-readable-file"
-      ],
-      "snippets": [
-        "https://www.healthit.gov/topic/standards-technology/standards/fhir-fact-sheets"
-      ],
-      "current_disclosure_tier": "delegated_only",
-      "current_evidence_url": "https://providers.carelonmedicalbenefitsmanagement.com/postacute/provider-materials/anthem-provider-resources/dmepos-program/",
-      "coverage_status": "dismissed_false_positive",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed."
-    },
-    {
       "payer_id": "excellus-bcbs",
       "display_name": "Excellus BlueCross BlueShield",
       "candidate_url": "https://news.excellusbcbs.com/developer-info/interoperability-apis",
       "source_kind": "catalog_hop",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "afb3fe970c05d7fe4e5be3444ab1d8eba23cb48b9092f0777786171edcd6a711",
+      "sha256": "6a47fbc0e5e3f602fea7e769420b8e7be22a8e1bef7afb3657e1cbcd5388f9d3",
       "signal_classification": "technical_spec",
       "workflows_detected": [],
       "matched_markers": [
@@ -2331,7 +3052,7 @@
       "source_kind": "sitemap_discovered",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "89ef233549159d5304005a52880655d019b458a95e0fbd31f7505da19ca94bbb",
+      "sha256": "e9b89a1fa3ad96230645bb2140700594429cd6f45a95645ffc69c12ebece568f",
       "signal_classification": "technical_spec",
       "workflows_detected": [],
       "matched_markers": [
@@ -2406,63 +3127,13 @@
       "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed."
     },
     {
-      "payer_id": "network-health",
-      "display_name": "Network Health",
-      "candidate_url": "https://networkhealth.com/legal/interoperability-apis",
-      "source_kind": "catalog_hop",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "39ae9a4615c44e13c4f60fdc54f2d1c14c29860dc0fc5bc04f798c0bdad41f2d",
-      "signal_classification": "technical_spec",
-      "workflows_detected": [],
-      "matched_markers": [
-        "CapabilityStatement",
-        "fhir_base_url",
-        "hub:1uphealth"
-      ],
-      "fhir_base_urls": [
-        "https://epicproxy.et1476.epichosted.com/APIPROXYPRD/api/FHIR/R4",
-        "https://epicproxy.et1476.epichosted.com/APIPROXYPRD/api/FHIR/R4/metadata",
-        "https://api.networkhealthfhir.com/r4/public/",
-        "https://gateway.1up.health/v1/network/r4/public/MedicationKnowledge",
-        "https://epicproxy.et1476.epichosted.com/APIPROXYPRD/api/FHIR/BulkPublish/Public/PlanNet",
-        "https://open.epic.com/Interface/FHIR"
-      ],
-      "extracted_urls": [
-        "https://networkhealth.com/find-a-doctor",
-        "https://networkhealth.com/find-a-pharmacy",
-        "https://networkhealth.com/look-up-medications",
-        "https://networkhealth.com/index.html",
-        "https://login.networkhealth.com/",
-        "https://networkhealth.com/contact-us/index.html",
-        "https://networkhealth.com/medicare/enroll-now",
-        "https://networkhealth.com/medicare/find-and-compare-plans",
-        "https://networkhealth.com/medicare/extra-benefits",
-        "https://networkhealth.com/medicare/request-appointment",
-        "https://networkhealth.com/medicare/request-information",
-        "https://networkhealth.com/medicare/attend-an-event",
-        "https://networkhealth.com/medicare/new-to-medicare",
-        "https://networkhealth.com/medicare/medicare-advantage-plans-for-wisconsin-veterans",
-        "https://networkhealth.com/employer/small-business.html"
-      ],
-      "snippets": [
-        "://epicproxy.et1476.epichosted.com/APIPROXYPRD/api/FHIR/R4/metadata Patient Access API (pharmacy location) https://api.networkhealthfhir.com/r4/public/ https",
-        "https://epicproxy.et1476.epichosted.com/APIPROXYPRD/api/FHIR/R4"
-      ],
-      "current_disclosure_tier": "undisclosed",
-      "current_evidence_url": "https://networkhealth.com/interoperability",
-      "coverage_status": "dismissed_false_positive",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed."
-    },
-    {
       "payer_id": "premera-bc",
       "display_name": "Premera Blue Cross",
       "candidate_url": "https://docs.opala.com/developer-toolkit-premera/",
       "source_kind": "affiliated_hop",
       "is_pdf": false,
       "is_off_domain": true,
-      "sha256": "92a5a8726a19cded739839cc503172b9715a7afaf1a58be23fca025718e20201",
+      "sha256": "0984bbf61212a01761bc6e6ca7c0eadbd49ebd442ebb3345c7e2478193c5d161",
       "signal_classification": "technical_spec",
       "workflows_detected": [],
       "matched_markers": [
@@ -2507,7 +3178,7 @@
       "source_kind": "watch_url",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "e3c947e47b682710d799f4c3bcee581637d0f1c2518b2e6e920e8cb1b409e283",
+      "sha256": "baf646e3454c7e754c236d061383d6f4b1293f4b5e846f65a28725657dbddd29",
       "signal_classification": "technical_spec",
       "workflows_detected": [],
       "matched_markers": [
@@ -2542,33 +3213,6 @@
       ],
       "current_disclosure_tier": "delegated_only",
       "current_evidence_url": "https://www.premera.com/wa/provider/utilization-review/carelon-medical-benefits-management/",
-      "coverage_status": "dismissed_false_positive",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed."
-    },
-    {
-      "payer_id": "quartz-health",
-      "display_name": "Quartz Health Solutions",
-      "candidate_url": "https://quartzbenefits.com/contact-quartz/interoperability-apis/",
-      "source_kind": "primary_portal",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "dc8a8a158a623cd7bb71fe10c418f58f3203c5c0a62006565d5ce8db011afe45",
-      "signal_classification": "technical_spec",
-      "workflows_detected": [],
-      "matched_markers": [
-        "fhir_base_url"
-      ],
-      "fhir_base_urls": [
-        "https://epicproxy.hosp.wisc.edu/FhirProxy/UWHEALTH/api/FHIR/R4",
-        "http://quartzfhir.healthsparq.com/api/provider-fhir-service/v1/fhir\u2019"
-      ],
-      "extracted_urls": [],
-      "snippets": [
-        "https://epicproxy.hosp.wisc.edu/FhirProxy/UWHEALTH/api/FHIR/R4"
-      ],
-      "current_disclosure_tier": "undisclosed",
-      "current_evidence_url": "https://quartzbenefits.com/contact-quartz/interoperability-apis/",
       "coverage_status": "dismissed_false_positive",
       "already_covered_in_epa_disclosures": true,
       "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: CMS-9115-F baseline APIs only (Patient Access, Plan-Net Provider Directory, or Drug Formulary); no Da Vinci CRD/DTR/PAS ePA specification disclosed."
@@ -2641,7 +3285,7 @@
       "source_kind": "sitemap_discovered",
       "is_pdf": false,
       "is_off_domain": true,
-      "sha256": "7adcf9f04d9665ad68fa0c09dcb0cd0b7177e70652181df2fc35fe10c67c6e4b",
+      "sha256": "4f25716a4d949a80d90d619f0460e6238eda41ce1f152df638b4369f396b44f8",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "crd",
@@ -2690,7 +3334,7 @@
       "source_kind": "sitemap_discovered",
       "is_pdf": false,
       "is_off_domain": true,
-      "sha256": "6391a87cdc2a9cbf10b12b16e397f89c3bb15aedbf7ab3060ccdb0977af1fc99",
+      "sha256": "4d677afec8525c187c56c94719ffa0d2d601ea961dcb3b0b940601cfea0f57f8",
       "signal_classification": "workflow_or_preview_disclosure",
       "workflows_detected": [
         "crd",
@@ -2728,68 +3372,6 @@
       "coverage_status": "dismissed_false_positive",
       "already_covered_in_epa_disclosures": true,
       "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: Third-party 1upHealth marketing webinar/blog posts describing general platform capabilities, not payer-specific CMS-0057-F ePA endpoint specs."
-    },
-    {
-      "payer_id": "bcbs-wyoming",
-      "display_name": "Blue Cross Blue Shield of Wyoming",
-      "candidate_url": "https://www.bcbswy.com/interoperability-prior-authorization-rule/",
-      "source_kind": "primary_portal",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "94fd8f05c311d91a6c1bc1737bcff5dc9cf2532978d0fe12ff20fefc126e5c85",
-      "signal_classification": "preview_or_bulletin",
-      "workflows_detected": [],
-      "matched_markers": [
-        "cms_0057",
-        "hub:availity",
-        "payer_to_payer",
-        "prior_auth_api",
-        "provider_access"
-      ],
-      "fhir_base_urls": [],
-      "extracted_urls": [],
-      "snippets": [
-        "t Search CMS Interoperability and Prior Authorization Rule (CMS-0057-F) What is the CMS Interoperability and Prior Authorization Rule? The CMS Interop",
-        "ule? The CMS Interoperability and Prior Authorization Rule (CMS-0057-F), finalized in 2024, is the current federal mandate designed to modernize healt",
-        "his supports continuity of care and reduces duplication. 4. Prior Authorization API (NEW) \u2013 Supports a fully electronic prior authorization process that allows pro",
-        "(approved, denied, or additional information required) The Prior Authorization API supports an end-to-end electronic workflow, enabling more timely determination,"
-      ],
-      "current_disclosure_tier": "undisclosed",
-      "current_evidence_url": "https://www.bcbswy.com/interoperability/",
-      "coverage_status": "dismissed_false_positive",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Reviewed 2026-12-28T00:00:00Z and dismissed: Educational and policy bulletin summarizing the CMS-0057-F mandate with Highmark affiliate overview PDFs; lacks concrete Da Vinci CRD/DTR/PAS technical specifications or developer endpoints."
-    },
-    {
-      "payer_id": "centene",
-      "display_name": "Centene (Ambetter / WellCare / Sunshine)",
-      "candidate_url": "https://developermarketplace.centene.com",
-      "source_kind": "primary_portal",
-      "is_pdf": false,
-      "is_off_domain": false,
-      "sha256": "7197fc8b40773582d21cc81eeed8022c81629a95cadac095c89f7ac55eea7961",
-      "signal_classification": "preview_or_bulletin",
-      "workflows_detected": [],
-      "matched_markers": [
-        "athenaone_fhir_pa",
-        "cms_0057",
-        "payer_to_payer",
-        "provider_access",
-        "secondary_spec_verified"
-      ],
-      "fhir_base_urls": [],
-      "extracted_urls": [],
-      "snippets": [
-        "ation FHIR Payer to Payer Payer to Payer API required under CMS-0057-F. Members and their personal representatives can ask Centene to connect with the",
-        "or Auth To meet the CMS/ONC Interop Prior Auth Final Rules (CMS-0057-F), we will need automated intake of Authorizations from EMRs using FHIR standard",
-        "ces 7 hours ago View Documentation FHIR Provider Access The Provider Access API, mandated by CMS-0057-F, enables providers with verified treatment relationship",
-        "Resources 0 Plans 3.0.0 9 days ago FHIR Provider Access The Provider Access API, mandated by CMS-0057-F, enables providers with verified treatment relationship"
-      ],
-      "current_disclosure_tier": "undisclosed",
-      "current_evidence_url": "https://www.centene.com/developer-fhir-apis.html",
-      "coverage_status": "dismissed_false_positive",
-      "already_covered_in_epa_disclosures": true,
-      "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: athenaOne FHIR Prior Authorization API signal is already scored in the hub/EHR score (s_hub); CMS-0057 marketplace catalog mentions are kept undisclosed here to avoid double-counting."
     },
     {
       "payer_id": "centene",
@@ -2841,7 +3423,7 @@
       "source_kind": "primary_portal",
       "is_pdf": false,
       "is_off_domain": false,
-      "sha256": "79d7f7090d2243e3ea5b9e9adbe1624bc68d50d171d129fcad50585d658c5104",
+      "sha256": "5daa8dcbc41de3a8ed1aa1572beabce7cb8ade874cca3935d20f6ea17f8645fc",
       "signal_classification": "preview_or_bulletin",
       "workflows_detected": [],
       "matched_markers": [
@@ -2857,6 +3439,29 @@
       "coverage_status": "dismissed_false_positive",
       "already_covered_in_epa_disclosures": true,
       "review_reason": "Reviewed 2026-12-20T00:00:00Z and dismissed: CMS-0057-F mention on the interoperability page is PA metrics reporting only; no FHIR ePA disclosure."
+    },
+    {
+      "payer_id": "centene",
+      "display_name": "Centene (Ambetter / WellCare / Sunshine)",
+      "candidate_url": "https://developermarketplace.centene.com",
+      "source_kind": "primary_portal",
+      "is_pdf": false,
+      "is_off_domain": false,
+      "sha256": "634aa836f82f2f6255025dd8bf29c76b051a64e5f1112e6a643b91c4850a950c",
+      "signal_classification": "delegation_or_hub_mention",
+      "workflows_detected": [],
+      "matched_markers": [
+        "athenaone_fhir_pa",
+        "secondary_spec_verified"
+      ],
+      "fhir_base_urls": [],
+      "extracted_urls": [],
+      "snippets": [],
+      "current_disclosure_tier": "undisclosed",
+      "current_evidence_url": "https://www.centene.com/developer-fhir-apis.html",
+      "coverage_status": "dismissed_false_positive",
+      "already_covered_in_epa_disclosures": true,
+      "review_reason": "Reviewed 2026-12-21T00:00:00Z and dismissed: athenaOne FHIR Prior Authorization API signal is already scored in the hub/EHR score (s_hub); CMS-0057 marketplace catalog mentions are kept undisclosed here to avoid double-counting."
     }
   ]
 }

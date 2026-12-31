@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T11:46:56Z",
+  "generated_at_utc": "2026-12-31T15:03:37Z",
   "hubs": [
     {
       "hub_id": "availity",
@@ -16,6 +16,9 @@
       "as_of_label": "November 1st, 2026",
       "go_live_banner": "Expected rolling go-lives throughout H1 2027. A confirmed January 1, 2027 live payer list will be provided as that date approaches.",
       "scraped_at_utc": "2026-12-28T11:46:55Z",
+      "env_urls_scraped_at_utc": "2026-12-31T15:03:37Z",
+      "fetch_status": "cached_waf_fallback",
+      "env_urls_fetch_status": "live",
       "payer_list_sha256": "135f2daebeba2a06b1438202042c38b7b84281d45a0775db91cb2832ca307621",
       "env_urls_sha256": "b4e9e8706577b2402f07edec97150162f10948623a9ba581afa71fb1a0f24776",
       "environments": [
@@ -211,20 +214,23 @@
           "provider_access": false,
           "prior_auth": true
         }
-      ]
+      ],
+      "last_attempt_at_utc": "2026-12-31T15:03:37Z",
+      "fallback_reason": "payer_list: HTTP 403 (cf-mitigated: challenge) from https://www.availity.com/cms-0057-f-payer-list/"
     },
     {
       "hub_id": "onyx-safhir",
       "hub_name": "OnyxOS / Safhir Registration Portal (Onyx Technology)",
       "hub_type": "Multi-Payer & State Medicaid FHIR API Platform",
       "visibility_posture": "Open Public Data-Providers Roster (OAuth 2.0 / JWKS Onboarding)",
-      "scraped_at_utc": "2026-12-28T11:46:56Z",
+      "scraped_at_utc": "2026-12-31T15:03:37Z",
+      "fetch_status": "live",
       "payer_list_url": "https://developer.safhir.io/portal/data-providers/list",
       "portal_url": "https://developer.safhir.io/portal/",
       "docs_url": "https://docs.safhir.io/safhir_api_documentation.html",
       "production_gateway_url": "https://developer.safhir.io/portal/",
       "go_live_banner": "Live production active organizations listed on OnyxOS / Safhir (TEST/STG/Sandbox and inactive rows excluded). Requires OAuth 2.0 / JWKS app registration and per-payer approval.",
-      "payer_list_sha256": "790ded44f810f5f0ab3d277457ef073673e5b38210c7f35aa5ef83ee75679e79",
+      "payer_list_sha256": "46502634a41eb9b9bbd1c86f4fc9b7df5199c782fb1ff66b07a9d5ba1c2bcbce",
       "summary": {
         "total_listed_payers": 61,
         "prior_auth_count": 32,

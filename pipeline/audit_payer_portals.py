@@ -47,7 +47,7 @@ HASH_CACHE_PATH = AUDITS_DIR / "portal_hash_cache.json"
 REPORT_PATH = AUDITS_DIR / "portal_audit_report.json"
 REVIEW_QUEUE_PATH = DATA_DIR / "disclosures_review_queue.json"
 RAW_PORTALS_DIR = DATA_DIR / "raw" / "portals"
-_SAFE_PAYER_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+_SAFE_PAYER_SLUG_RE = re.compile(r"^(?:_shared_)?[a-z0-9][a-z0-9_-]*$")
 
 
 def _safe_payer_subdir(base_dir: Path, payer_id: str) -> Path:
@@ -1151,16 +1151,19 @@ async def _fetch_with_playwright_spa_fallback(
             context = await browser.new_context(user_agent=USER_AGENT, ignore_https_errors=False)
 
             async def _ssrf_route_guard(route: Any) -> None:
-                req = route.request
-                req_url = str(req.url or "")
-                scheme = urlparse(req_url).scheme.lower()
-                if scheme in ("data", "blob") and req.resource_type in ("image", "font", "stylesheet", "media"):
+                try:
+                    req = route.request
+                    req_url = str(req.url or "")
+                    scheme = urlparse(req_url).scheme.lower()
+                    if scheme in ("data", "blob") and req.resource_type in ("image", "font", "stylesheet", "media"):
+                        await route.continue_()
+                        return
+                    if not is_safe_public_http_url(req_url, allow_http=False):
+                        await route.abort("blockedbyclient")
+                        return
                     await route.continue_()
+                except Exception:
                     return
-                if not is_safe_public_http_url(req_url, allow_http=False):
-                    await route.abort("blockedbyclient")
-                    return
-                await route.continue_()
 
             await context.route("**/*", _ssrf_route_guard)
             page = await context.new_page()
@@ -1191,9 +1194,11 @@ async def _fetch_with_playwright_spa_fallback(
             await page.wait_for_timeout(1200)
             final_url = page.url
             if not is_safe_public_http_url(final_url, allow_http=False):
+                await context.unroute_all(behavior="ignoreErrors")
                 await browser.close()
                 return {"ok": False, "url": final_url, "error": "Blocked unsafe final SPA URL"}
             rendered_html = await page.content()
+            await context.unroute_all(behavior="ignoreErrors")
             await browser.close()
     except Exception as exc:
         return {
