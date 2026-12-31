@@ -68,7 +68,7 @@ jobs:
 
       - name: Scrape live intermediary hub rosters (Availity & OnyxOS/Safhir CMS-0057-F)
         run: |
-          PYTHONPATH=. python -m pipeline.ingest_intermediary_hubs
+          PYTHONPATH=. python -m pipeline.ingest_intermediary_hubs --emit-github-notices
 
       - name: Run live 116-payer Plan-Net conformance probe
         run: |

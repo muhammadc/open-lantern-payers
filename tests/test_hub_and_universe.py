@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 import duckdb
 
@@ -450,3 +451,225 @@ def test_portal_audit_report_contract() -> None:
     rep = json.loads(PORTAL_REPORT_PATH.read_text(encoding="utf-8"))
     assert rep["total_portals"] == 116
     assert rep["http_200_count"] >= 70
+
+
+def _build_synthetic_availity_html(as_of: str = "December 28th, 2026", count: int = 12) -> bytes:
+    known_rows = [
+        ("Horizon Blue Cross Blue Shield of New Jersey", "✓", "✓", "✓"),
+        ("Health Care Service Corporation (HCSC)", "✓", "✓", "✓"),
+        ("Blue Cross Blue Shield of Michigan", "✓", "✓", "✓"),
+        ("Regence", "✓", "✓", "✓"),
+        ("Oscar Health", "", "✓", "✓"),
+        ("Premera Blue Cross", "✓", "✓", "✓"),
+    ]
+    while len(known_rows) < count:
+        idx = len(known_rows) + 1
+        known_rows.append((f"Regional Health Plan {idx}", "", "✓", "✓"))
+    trs = "\n".join(
+        f"<tr><td>{name}</td><td>{p2p}</td><td>{prov}</td><td>{pa}</td></tr>"
+        for name, p2p, prov, pa in known_rows[:count]
+    )
+    html = f"""<!doctype html>
+    <html><body>
+      <p>As of {as_of}</p>
+      <p>Expected rolling go-lives across H1 2027.</p>
+      <table>
+        <tr><th>Payer</th><th>Payer-to-Payer</th><th>Provider Access</th><th>Prior Auth</th></tr>
+        {trs}
+      </table>
+    </body></html>"""
+    return html.encode("utf-8")
+
+
+def _build_synthetic_availity_env_html(version: str = "12.16.2026.1", prod_ip: str = "To be determined") -> bytes:
+    html = f"""<!doctype html>
+    <html><body>
+      <h1>DaVinci Prior Authorization Companion Guide Version {version}</h1>
+      <table>
+        <tr><th>Environment</th><th>URL</th><th>IP Address</th></tr>
+        <tr><td>Production Environment</td><td>https://api.availity.com</td><td>{prod_ip}</td></tr>
+        <tr><td>Non-Production Environment</td><td>https://qua.api.availity.com</td><td>198.51.100.10</td></tr>
+      </table>
+    </body></html>"""
+    return html.encode("utf-8")
+
+
+def _build_synthetic_onyx_html(count: int = 26) -> bytes:
+    seed = [
+        ("Wellmark Blue Cross and Blue Shield", "Patient Access (PAA), Electronic Prior Authorization (ePA)", "Active"),
+        ("SCAN Health Plan", "Electronic Prior Authorization (ePA), Provider Access (PVA)", "Active"),
+        ("Point32Health", "Electronic Prior Authorization (ePA)", "Active"),
+        ("Neighborhood Health Plan of Rhode Island", "Electronic Prior Authorization (ePA)", "Active"),
+        ("MedStar Family Choice", "Electronic Prior Authorization (ePA)", "Active"),
+    ]
+    while len(seed) < count:
+        idx = len(seed) + 1
+        seed.append((f"Active Medicaid Plan {idx}", "Patient Access (PAA), Electronic Prior Authorization (ePA)", "Active"))
+    trs = "\n".join(f"<tr><td>{n}</td><td>{apps}</td><td>{st}</td></tr>" for n, apps, st in seed[:count])
+    html = f"""<!doctype html>
+    <html><body>
+      <table>
+        <tr><th>Organization</th><th>Applications</th><th>Status</th></tr>
+        {trs}
+      </table>
+    </body></html>"""
+    return html.encode("utf-8")
+
+
+def test_availity_cloudflare_403_preserves_cache_updates_essentials_and_onyx(
+    tmp_path: Path,
+    monkeypatch: Any,
+    capsys: Any,
+) -> None:
+    import httpx
+    import pytest
+
+    import pipeline.common as common_mod
+    from pipeline.ingest_intermediary_hubs import (
+        AVAILITY_ENV_URLS_PAGE,
+        AVAILITY_PAYER_LIST_URL,
+        ONYX_SAFHIR_PROVIDERS_URL,
+        ingest_all_hubs,
+    )
+
+    allowed = {AVAILITY_PAYER_LIST_URL, AVAILITY_ENV_URLS_PAGE, ONYX_SAFHIR_PROVIDERS_URL}
+    monkeypatch.setattr(common_mod, "is_safe_public_http_url", lambda url, allow_http=False: url in allowed)
+
+    # 1. Seed initial clean live snapshot at T0 (2026-12-28)
+    t0_availity_html = _build_synthetic_availity_html(as_of="December 28th, 2026", count=14)
+    t0_env_html = _build_synthetic_availity_env_html(version="12.16.2026.1", prod_ip="To be determined")
+    t0_onyx_html = _build_synthetic_onyx_html(count=26)
+
+    def _t0_handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        if u == AVAILITY_PAYER_LIST_URL:
+            return httpx.Response(200, content=t0_availity_html, headers={"Content-Type": "text/html"})
+        if u == AVAILITY_ENV_URLS_PAGE:
+            return httpx.Response(200, content=t0_env_html, headers={"Content-Type": "text/html"})
+        if u == ONYX_SAFHIR_PROVIDERS_URL:
+            return httpx.Response(200, content=t0_onyx_html, headers={"Content-Type": "text/html"})
+        raise AssertionError(f"Unexpected URL: {u}")
+
+    with httpx.Client(transport=httpx.MockTransport(_t0_handler)) as c0:
+        snap0 = ingest_all_hubs(
+            raw_hubs_dir=tmp_path,
+            client=c0,
+            emit_github_notices=True,
+            now_iso="2026-12-28T11:46:55Z",
+        )
+    av0 = next(h for h in snap0["hubs"] if h["hub_id"] == "availity")
+    assert av0["fetch_status"] == "live"
+    assert av0["summary"]["total_listed_payers"] == 14
+    orig_html_bytes = (tmp_path / "availity_cms_0057_payer_list.html").read_bytes()
+    orig_meta_text = (tmp_path / "availity_cms_0057_payer_list.html.meta.json").read_text(encoding="utf-8")
+
+    # 2. Simulate Cloudflare HTTP 403 (cf-mitigated: challenge) on www.availity.com at T1 (20 days later -> STALE)
+    #    while essentials.availity.com publishes Guide v01.15.2027.1 and OnyxOS adds 2 new active orgs.
+    t1_env_html = _build_synthetic_availity_env_html(version="01.15.2027.1", prod_ip="203.0.113.44")
+    t1_onyx_html = _build_synthetic_onyx_html(count=28)
+
+    def _t1_cf_challenge_handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        if u == AVAILITY_PAYER_LIST_URL:
+            return httpx.Response(
+                403,
+                content=b"<html><title>Just a moment...</title></html>",
+                headers={"Content-Type": "text/html", "cf-mitigated": "challenge"},
+            )
+        if u == AVAILITY_ENV_URLS_PAGE:
+            return httpx.Response(200, content=t1_env_html, headers={"Content-Type": "text/html"})
+        if u == ONYX_SAFHIR_PROVIDERS_URL:
+            return httpx.Response(200, content=t1_onyx_html, headers={"Content-Type": "text/html"})
+        raise AssertionError(f"Unexpected URL: {u}")
+
+    capsys.readouterr()
+    with httpx.Client(transport=httpx.MockTransport(_t1_cf_challenge_handler)) as c1:
+        snap1 = ingest_all_hubs(
+            raw_hubs_dir=tmp_path,
+            client=c1,
+            stale_days=14,
+            emit_github_notices=True,
+            now_iso="2027-01-17T12:45:00Z",
+        )
+
+    out = capsys.readouterr().out
+    assert "::warning title=Availity Payer List Stale Cache (>14d)::" in out
+    assert "cf-mitigated: challenge" in out
+    assert "--availity-html" in out
+
+    av1 = next(h for h in snap1["hubs"] if h["hub_id"] == "availity")
+    ox1 = next(h for h in snap1["hubs"] if h["hub_id"] == "onyx-safhir")
+
+    # Payer list & raw HTML sidecar preserved intact; essentials.availity.com + OnyxOS updated live!
+    assert av1["fetch_status"] == "cached_waf_fallback"
+    assert av1["env_urls_fetch_status"] == "live"
+    assert av1["scraped_at_utc"] == "2026-12-28T11:46:55Z"
+    assert av1["last_attempt_at_utc"] == "2027-01-17T12:45:00Z"
+    assert av1["summary"]["total_listed_payers"] == 14
+    assert av1["payer_list_sha256"] == av0["payer_list_sha256"]
+    assert av1["companion_guide_version"] == "01.15.2027.1"
+    assert av1["production_ip_status"] == "203.0.113.44"
+    assert ox1["fetch_status"] == "live"
+    assert ox1["summary"]["total_listed_payers"] == 28
+    assert (tmp_path / "availity_cms_0057_payer_list.html").read_bytes() == orig_html_bytes
+    assert (tmp_path / "availity_cms_0057_payer_list.html.meta.json").read_text(encoding="utf-8") == orig_meta_text
+
+    # 3. Simulate HTTP 200 OK WAF JS interstitial (<10 payers): raw HTML sidecar MUST NOT be clobbered
+    def _t2_200_interstitial_handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        if u == AVAILITY_PAYER_LIST_URL:
+            return httpx.Response(200, content=b"<html><body>Enable JavaScript and cookies to continue</body></html>")
+        if u == AVAILITY_ENV_URLS_PAGE:
+            return httpx.Response(200, content=t1_env_html)
+        if u == ONYX_SAFHIR_PROVIDERS_URL:
+            return httpx.Response(200, content=t1_onyx_html)
+        raise AssertionError(f"Unexpected URL: {u}")
+
+    with httpx.Client(transport=httpx.MockTransport(_t2_200_interstitial_handler)) as c2:
+        snap2 = ingest_all_hubs(
+            raw_hubs_dir=tmp_path,
+            client=c2,
+            emit_github_notices=False,
+            now_iso="2027-01-18T12:45:00Z",
+        )
+    av2 = next(h for h in snap2["hubs"] if h["hub_id"] == "availity")
+    assert av2["fetch_status"] == "cached_waf_fallback"
+    assert (tmp_path / "availity_cms_0057_payer_list.html").read_bytes() == orig_html_bytes
+
+    # 4. --strict mode fails closed instead of falling back
+    with httpx.Client(transport=httpx.MockTransport(_t1_cf_challenge_handler)) as c_strict:
+        with pytest.raises(httpx.HTTPStatusError):
+            ingest_all_hubs(raw_hubs_dir=tmp_path, client=c_strict, strict=True)
+
+    # 5. Offline --availity-html refresh updates roster & sidecar without hitting www.availity.com
+    saved_html_path = tmp_path / "browser_saved_availity.html"
+    saved_html_path.write_bytes(_build_synthetic_availity_html(as_of="January 19th, 2027", count=19))
+
+    requested_urls: list[str] = []
+
+    def _t3_offline_handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        requested_urls.append(u)
+        if u == AVAILITY_PAYER_LIST_URL:
+            raise AssertionError("www.availity.com should not be fetched when --availity-html is supplied")
+        if u == AVAILITY_ENV_URLS_PAGE:
+            return httpx.Response(200, content=t1_env_html)
+        if u == ONYX_SAFHIR_PROVIDERS_URL:
+            return httpx.Response(200, content=t1_onyx_html)
+        raise AssertionError(f"Unexpected URL: {u}")
+
+    with httpx.Client(transport=httpx.MockTransport(_t3_offline_handler)) as c3:
+        snap3 = ingest_all_hubs(
+            raw_hubs_dir=tmp_path,
+            client=c3,
+            availity_html_path=saved_html_path,
+            now_iso="2027-01-19T15:00:00Z",
+        )
+    av3 = next(h for h in snap3["hubs"] if h["hub_id"] == "availity")
+    assert AVAILITY_PAYER_LIST_URL not in requested_urls
+    assert av3["fetch_status"] == "offline_html"
+    assert av3["as_of_label"] == "January 19th, 2027"
+    assert av3["summary"]["total_listed_payers"] == 19
+    assert av3["scraped_at_utc"] == "2027-01-19T15:00:00Z"
+    assert av3["payer_list_sha256"] != av0["payer_list_sha256"]
+
