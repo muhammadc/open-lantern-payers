@@ -232,7 +232,11 @@ def build_payer_record(
         hub_labels = _extract_hub_labels_deep(raw)
         disc_label, disc_color = _disclosure_badge(epa.get("disclosure_tier"), hub_labels)
         plannet_label, plannet_color = _plannet_badge(raw.get("access_posture"))
-        um_short = [str(x) for x in (epa.get("delegated_um_short") or []) if x]
+        um_short = [
+            str(x)
+            for x in (epa.get("delegated_um_short") or [])
+            if x and str(x).strip().lower() != "undisclosed"
+        ]
         lives = fmt_lives(raw.get("regulated_enrollment"))
         lobs = [str(x) for x in (epa.get("mandated_lobs") or raw.get("lines_of_business") or []) if x]
         cal = str(raw.get("compliance_calendar") or "Jan 1, 2027")

@@ -683,6 +683,25 @@ def run_ui_verification() -> None:
             page.wait_for_selector("#view-dossier:not([hidden])")
             assert page.locator(".dossier-source-pill").inner_text().strip() == "Portal Preview"
 
+            # 5) Devoted Health: Unified on FHIR positive UM pill & direct 4/4 open-spec verdict without false hub/carve-out warnings
+            page.goto(f"{base_url}/?payer=devoted-health", wait_until="networkidle")
+            page.wait_for_selector("#view-dossier:not([hidden])")
+            devoted_verdict = page.locator(".dossier-verdict-copy").inner_text().strip()
+            assert "delegated medical UM unified on FHIR" in devoted_verdict, f"Unexpected Devoted verdict: {devoted_verdict!r}"
+            assert "carve-outs still apply" not in devoted_verdict, f"False carve-out warning in Devoted verdict: {devoted_verdict!r}"
+            assert "intermediary hub listing" not in devoted_verdict, f"False hub defect in Devoted verdict: {devoted_verdict!r}"
+            devoted_shell = page.locator("#dossier-shell").inner_text()
+            assert "specialty PA may bypass payer FHIR API" not in devoted_shell
+            assert page.locator(".dossier-pill.tone-ok", has_text="Unified on FHIR").count() == 1
+
+            # 6) Community Health Group CA: secondary_spec_domain without auth_gated_gateway stays Published / open-spec
+            page.goto(f"{base_url}/?payer=community-health-group-ca", wait_until="networkidle")
+            page.wait_for_selector("#view-dossier:not([hidden])")
+            chg_verdict = page.locator(".dossier-verdict-copy").inner_text().strip()
+            assert "Open FHIR ePA specs are published for all 4 Da Vinci workflows on api-chgsd-prd.safhir.io" in chg_verdict
+            assert "auth-gated gateway" not in chg_verdict
+            assert page.locator(".dossier-source-pill").inner_text().strip() == "API Portal (api-chgsd-prd.safhir.io)"
+
             ctx.close()
 
             # --- 2. Mobile 390x844 Zero-Overflow Verification ---

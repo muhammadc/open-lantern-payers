@@ -1429,7 +1429,10 @@
 
   function shortScopeLabel(epa, payerId = null) {
     const tier = (epa || {}).disclosure_tier;
-    if (tier === "fhir_documented") return `<span class="wf-badge wf-doc">Docs · No CPT List</span>`;
+    if (tier === "fhir_documented") {
+      const cptTxt = hasMachineReadableCptList(epa) ? "Docs · CPT List" : "Docs · No CPT List";
+      return `<span class="wf-badge wf-doc">${cptTxt}</span>`;
+    }
     if (tier === "preview_documented") return `<span class="wf-badge wf-preview">Preview Only</span>`;
     const hub = payerId ? getHubSignal(payerId) : null;
     if (hub) {
@@ -1833,8 +1836,8 @@
   }
 
   /* Deterministic CMS-0057-F ePA Verdict Helpers */
-  function formatShortList(items = [], maxVisible = 2) {
-    const clean = [...new Set(items.filter(Boolean).map(s => String(s).trim()))];
+  function formatShortList(items = [], maxVisible = 2, overflowUnit = "other") {
+    const clean = [...new Set(items.filter(Boolean).map((s) => String(s).trim()))];
     if (clean.length === 0) return "";
     if (clean.length === 1) return clean[0];
     if (clean.length === 2) return `${clean[0]} and ${clean[1]}`;
@@ -1842,7 +1845,30 @@
       return `${clean.slice(0, -1).join(", ")}, and ${clean[clean.length - 1]}`;
     }
     const remainder = clean.length - maxVisible;
-    return `${clean.slice(0, maxVisible).join(", ")}, and ${remainder} ${remainder === 1 ? "other" : "others"}`;
+    const suffix =
+      overflowUnit === "other"
+        ? remainder === 1
+          ? "1 other"
+          : `${remainder} others`
+        : remainder === 1
+        ? `1 other ${overflowUnit}`
+        : `${remainder} other ${overflowUnit}s`;
+    return `${clean.slice(0, maxVisible).join(", ")}, and ${suffix}`;
+  }
+
+  function joinClauses(clauses = []) {
+    const clean = clauses.map((s) => String(s || "").trim()).filter(Boolean);
+    if (clean.length === 0) return "";
+    if (clean.length === 1) return clean[0];
+    if (clean.length === 2) return `${clean[0]} and ${clean[1]}`;
+    return `${clean.slice(0, -1).join(", ")}, and ${clean[clean.length - 1]}`;
+  }
+
+  function formatCarveoutSubject(umVendors = []) {
+    const clean = [...new Set((umVendors || []).filter(Boolean).map((s) => String(s).trim()))];
+    if (!clean.length) return "";
+    const formatted = formatShortList(clean, 3, "vendor");
+    return clean.length > 3 ? `specialty carve-outs (${formatted})` : `${formatted} carve-outs`;
   }
 
   function buildEpaVerdict({
@@ -1851,31 +1877,70 @@
     workflowCount = 0,
     hubNames = [],
     ehrSignals = [],
+    liveEhr = "",
+    cmsEarlyAdopter = false,
     umVendors = [],
+    umUnifiedOnFhir = false,
     hasCptList = false,
     secondaryDomain = null,
     hasAuthGated = false,
     hasInquireOnly = false,
     specCaveats = [],
+    hasVerifiedFhir = false,
   }) {
+    const hubs = formatShortList(hubNames);
+
     if (!isDeepAudited) {
+      if (hasVerifiedFhir && hubs) {
+        return `Listed in the CMS-0057-F regulated directory with a live FHIR R4 Provider Directory and ${hubs} PA hub routing; standalone ePA portal workflows have not been deep-audited.`;
+      }
+      if (hubs) {
+        return `Listed in the CMS-0057-F regulated directory with active ${hubs} PA hub routing; standalone developer portal ePA workflows have not been deep-audited.`;
+      }
+      if (hasVerifiedFhir) {
+        return "Listed in the CMS-0057-F regulated directory with a live public FHIR R4 Provider Directory; standalone ePA workflows have not been deep-audited.";
+      }
       return "Listed in the CMS-0057-F regulated directory; public developer portal and FHIR ePA workflows have not been deep-audited.";
     }
 
-    const hubs = formatShortList(hubNames);
-    const ehrs = formatShortList(ehrSignals);
-    const um = formatShortList(umVendors);
+    const legacyEhrList = Array.isArray(ehrSignals) ? ehrSignals.map((s) => String(s || "").trim()).filter(Boolean) : [];
+    const resolvedLiveEhr =
+      String(liveEhr || "").trim() ||
+      formatShortList(legacyEhrList.filter((s) => s.toLowerCase() !== "cms early adopter"));
+    const resolvedEarlyAdopter =
+      Boolean(cmsEarlyAdopter) || legacyEhrList.some((s) => s.toLowerCase() === "cms early adopter");
+
+    const umList = umUnifiedOnFhir ? [] : Array.isArray(umVendors) ? umVendors : [];
+    const um = formatShortList(umList, 3, "vendor");
+    const carveoutSubject = formatCarveoutSubject(umList);
     const count = Math.max(0, Math.min(4, Number(workflowCount) || 0));
     const caveats = new Set(Array.isArray(specCaveats) ? specCaveats : []);
+    const isAuthGated = Boolean(hasAuthGated) || caveats.has("auth_gated_gateway");
 
     if (portalTier === "open_specs") {
-      if (hasAuthGated || secondaryDomain) {
+      if (isAuthGated) {
         const portalLoc = secondaryDomain ? ` on ${secondaryDomain} (auth-gated gateway)` : " (auth-gated gateway)";
-        const subNote = hasInquireOnly
-          ? "polling-only $inquire (no push Subscription)"
-          : null;
+        const countLabel = count === 4 ? "all 4" : `${count} of 4`;
+        let channelTxt = "";
+        if (resolvedLiveEhr && hubs) {
+          channelTxt = ` alongside ${resolvedLiveEhr}${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""} and ${hubs} hub routing`;
+        } else if (resolvedLiveEhr) {
+          channelTxt = ` alongside ${resolvedLiveEhr}${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""}`;
+        } else if (hubs) {
+          channelTxt = ` with ${hubs} hub routing${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""}`;
+        } else if (resolvedEarlyAdopter) {
+          channelTxt = " with a CMS Early Adopter pledge";
+        }
+        if (umUnifiedOnFhir) {
+          channelTxt += channelTxt.includes(" with ")
+            ? " and delegated medical UM unified on FHIR"
+            : " with delegated medical UM unified on FHIR";
+        }
+
         const caveatParts = [];
-        if (subNote) caveatParts.push(subNote);
+        if (hasInquireOnly) {
+          caveatParts.push("polling-only $inquire is used (no push Subscription)");
+        }
         if (caveats.has("commercial_bundle_unscoped_lob")) {
           caveatParts.push("commercial v1 bundles lack a contract-level regulated LOB matrix");
         }
@@ -1888,68 +1953,123 @@
         if (caveats.has("non_standard_payload_or_path")) {
           caveatParts.push("custom non-Da-Vinci REST paths are used");
         }
-        if (um) caveatParts.push(`${um} carve-outs apply`);
-        const suffix = caveatParts.length ? `, though ${caveatParts.join(", ")}` : "";
-        return `Verified FHIR ePA specs cover ${count} of 4 Da Vinci workflows${portalLoc}${ehrs ? ` alongside ${ehrs}` : ""}${suffix}.`;
+        if (carveoutSubject) {
+          caveatParts.push(
+            caveats.has("lob_scope_exclusion")
+              ? `${carveoutSubject} remain separate`
+              : `${carveoutSubject} apply`
+          );
+        }
+        if (!caveatParts.length && !hasCptList) {
+          caveatParts.push("no machine-readable CPT list is published yet");
+        }
+        const suffix = caveatParts.length ? `, though ${joinClauses(caveatParts)}` : "";
+        return `Verified FHIR ePA specs cover ${countLabel} Da Vinci workflows${portalLoc}${channelTxt}${suffix}.`;
       }
 
-      const lead =
+      const loc = secondaryDomain ? ` on ${secondaryDomain}` : "";
+      let lead =
         count === 4
-          ? "Open FHIR ePA specs are published for all 4 Da Vinci workflows"
-          : `Open FHIR ePA specs are published for ${count} of 4 Da Vinci workflows`;
+          ? `Open FHIR ePA specs are published for all 4 Da Vinci workflows${loc}`
+          : `Open FHIR ePA specs are published for ${count} of 4 Da Vinci workflows${loc}`;
 
-      if (hubs && um) {
-        return `${lead} with ${hubs} hub routing, though ${um} carve-outs still apply.`;
+      let usedWith = false;
+      if (resolvedLiveEhr && hubs) {
+        lead += ` alongside ${resolvedLiveEhr}${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""} and ${hubs} hub routing`;
+      } else if (resolvedLiveEhr) {
+        lead += ` alongside ${resolvedLiveEhr}${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""}`;
+      } else if (hubs) {
+        lead += ` with ${hubs} hub routing${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""}`;
+        usedWith = true;
+      } else if (resolvedEarlyAdopter) {
+        lead += " alongside a CMS Early Adopter pledge";
       }
-      if (!hubs && um) {
-        return `${lead}, but no intermediary hub listing exists and ${um} carve-outs still apply.`;
+
+      if (umUnifiedOnFhir) {
+        lead += usedWith
+          ? " and delegated medical UM unified on FHIR"
+          : " with delegated medical UM unified on FHIR";
       }
-      if (hubs && !hasCptList) {
-        return `${lead} with ${hubs} hub routing, though no machine-readable CPT list is published.`;
+
+      const openCaveats = [];
+      if (hasInquireOnly) {
+        openCaveats.push("polling-only $inquire is used (no push Subscription)");
       }
-      if (hubs && hasCptList) {
-        return `${lead} with ${hubs} hub routing and a published machine-readable CPT list.`;
+      if (carveoutSubject) {
+        openCaveats.push(`${carveoutSubject} still apply`);
       }
-      if (!hubs && ehrs) {
-        return `${lead} alongside ${ehrs}, though no open intermediary hub listing was found.`;
+      if (count < 4) {
+        openCaveats.push("remaining workflows are not yet published");
+      } else if (!resolvedLiveEhr && !hubs) {
+        if (!carveoutSubject && !hasCptList) {
+          openCaveats.push("no public EHR rollout or machine-readable CPT list is disclosed yet");
+        } else {
+          openCaveats.push("no public EHR rollout is disclosed yet");
+        }
+      } else if (!carveoutSubject && !hasCptList) {
+        openCaveats.push("no machine-readable CPT list is published yet");
       }
-      return hasCptList
-        ? `${lead}, though no open intermediary hub listing was found.`
-        : `${lead}, but no intermediary hub listing or machine-readable CPT list has been published.`;
+
+      if (!openCaveats.length) {
+        return hasCptList ? `${lead}, including a machine-readable CPT list.` : `${lead}.`;
+      }
+      return `${lead}, though ${joinClauses(openCaveats)}.`;
     }
 
     if (portalTier === "preview") {
-      if (hubs && um) {
-        return `Portal previews upcoming FHIR ePA support alongside ${hubs} hub activity, but full specs are unposted and ${um} carve-outs apply.`;
+      let channelPhrase = "";
+      if (resolvedLiveEhr && hubs) {
+        channelPhrase = ` alongside ${resolvedLiveEhr}${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""} and ${hubs} hub activity`;
+      } else if (resolvedLiveEhr) {
+        channelPhrase = ` alongside ${resolvedLiveEhr}${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""}`;
+      } else if (hubs) {
+        channelPhrase = ` alongside ${hubs} hub activity${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""}`;
+      } else if (resolvedEarlyAdopter) {
+        channelPhrase = " alongside a CMS Early Adopter pledge";
       }
-      if (hubs) {
-        return `Portal previews upcoming FHIR ePA support alongside ${hubs} hub activity, though full public specs are not yet published.`;
+
+      if (channelPhrase && carveoutSubject) {
+        return `Portal previews upcoming FHIR ePA support${channelPhrase}, but full public specs remain unpublished and ${carveoutSubject} apply.`;
       }
-      if (um) {
-        return `Portal previews upcoming FHIR ePA support, but full specs and hub listings are absent and ${um} carve-outs apply.`;
+      if (channelPhrase) {
+        return `Portal previews upcoming FHIR ePA support${channelPhrase}, though full public specs are not yet published.`;
       }
-      if (ehrs) {
-        return `Portal previews upcoming FHIR ePA support alongside ${ehrs}, though full public specs are not yet published.`;
+      if (carveoutSubject) {
+        return `Portal previews upcoming FHIR ePA support, but full public specs are not yet published and ${carveoutSubject} apply.`;
       }
-      return "Portal previews upcoming FHIR ePA support, but full public specs and intermediary hub listings are not yet published.";
+      return "Portal previews upcoming FHIR ePA support, but full public Da Vinci specs and live EHR or hub signals are not yet disclosed.";
     }
 
-    if (hubs || ehrs) {
-      let lead;
-      if (hubs && ehrs) {
-        lead = `Bilateral EHR / hub signals are active via ${ehrs} and ${hubs}, while public portal specs remain undisclosed`;
-      } else if (hubs) {
-        lead = `No open portal specs yet, though ePA activity appears via ${hubs}`;
-      } else {
-        lead = `Bilateral EHR Only — ${ehrs} is active, while public developer portal specs remain undisclosed`;
+    if (hubs || resolvedLiveEhr || resolvedEarlyAdopter) {
+      if (resolvedLiveEhr && hubs) {
+        const lead = `Bilateral EHR and hub signals are active via ${resolvedLiveEhr} and ${hubs}${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""}`;
+        if (carveoutSubject) {
+          return `${lead}, while public portal specs remain undisclosed and ${carveoutSubject} may still bypass FHIR workflows.`;
+        }
+        return hasCptList
+          ? `${lead}, while public developer portal specs remain undisclosed.`
+          : `${lead}, while public developer portal specs and machine-readable CPT lists remain undisclosed.`;
       }
-
-      if (um) {
-        return `${lead}; ${um} carve-outs may still bypass FHIR workflows.`;
+      if (resolvedLiveEhr) {
+        const lead = `Bilateral EHR rollout is active via ${resolvedLiveEhr}${resolvedEarlyAdopter ? " (CMS Early Adopter)" : ""}`;
+        if (carveoutSubject) {
+          return `${lead}, while public developer portal specs remain undisclosed and ${carveoutSubject} may still bypass FHIR workflows.`;
+        }
+        return hasCptList
+          ? `${lead}, while public developer portal specs remain undisclosed.`
+          : `${lead}, while public developer portal specs and machine-readable CPT lists remain undisclosed.`;
       }
-      return hasCptList
-        ? `${lead}.`
-        : `${lead}; machine-readable CPT lists also remain undisclosed.`;
+      if (hubs) {
+        const lead = `No public portal specs are published yet, though ePA activity appears via ${hubs}${resolvedEarlyAdopter ? " alongside a CMS Early Adopter pledge" : ""}`;
+        if (carveoutSubject) {
+          return `${lead}; ${carveoutSubject} may still bypass FHIR workflows.`;
+        }
+        return hasCptList
+          ? `${lead}.`
+          : `${lead}; machine-readable CPT lists also remain undisclosed.`;
+      }
+      const lead = "Payer holds a CMS Early Adopter pledge, while public developer portal specs and live EHR or hub signals remain undisclosed";
+      return carveoutSubject ? `${lead} and ${carveoutSubject} apply.` : `${lead}.`;
     }
 
     if (um) {
@@ -1969,14 +2089,19 @@
     "undisclosed",
     "integrated um",
     "integrated group um",
+    "unified on fhir",
+    "unified on fhir (excl. dental)",
     "portal only",
     "connect portal",
     "jiva portal",
     "prism",
+    "edifecs gateway",
     "availity",
+    "availity hub",
     "availity / portal",
     "availity / regional",
     "availity icr",
+    "carelon criteria (select)",
     "dual portal split",
     "state plan matrices",
     "state carve-outs",
@@ -2007,12 +2132,16 @@
     return paHubs;
   }
 
+  function extractLiveEhrName(p) {
+    if (!p || !p.live_ehr_signal) return "";
+    const clean = String(p.live_ehr_signal).replace(/\s*\([^)]*\)\s*$/, "").trim();
+    return clean || String(p.live_ehr_signal).trim();
+  }
+
   function extractEhrSignals(p) {
     const out = [];
-    if (p && p.live_ehr_signal) {
-      const clean = String(p.live_ehr_signal).replace(/\s*\([^)]*\)\s*$/, "").trim();
-      out.push(clean || String(p.live_ehr_signal).trim());
-    }
+    const live = extractLiveEhrName(p);
+    if (live) out.push(live);
     if (p && p.cms_early_adopter) {
       out.push("CMS Early Adopter");
     }
@@ -2020,10 +2149,11 @@
   }
 
   function extractUmVendors(epa) {
-    const list = epa && Array.isArray(epa.delegated_um_short) ? epa.delegated_um_short : [];
+    if (!epa || epa.delegated_um_mapped_on_fhir === true) return [];
+    const list = Array.isArray(epa.delegated_um_short) ? epa.delegated_um_short : [];
     return list.filter((item) => {
       const norm = String(item || "").trim().toLowerCase();
-      return norm && !NON_DELEGATED_UM_LABELS.has(norm);
+      return norm && !NON_DELEGATED_UM_LABELS.has(norm) && !norm.startsWith("unified on fhir");
     });
   }
 
@@ -2049,12 +2179,17 @@
     const workflowCount = DA_VINCI_WORKFLOWS.filter(
       (w) => wf[w.key] === "documented_ig" || wf[w.key] === "documented_auth_gated"
     ).length;
-    const hasAuthGated = DA_VINCI_WORKFLOWS.some((w) => wf[w.key] === "documented_auth_gated");
+    const specCaveats = Array.isArray(epa.spec_caveats) ? epa.spec_caveats : [];
+    const hasAuthGated =
+      DA_VINCI_WORKFLOWS.some((w) => wf[w.key] === "documented_auth_gated") ||
+      specCaveats.includes("auth_gated_gateway");
     const hasInquireOnly = wf.pas_updates_push === "inquire_only";
     const secondaryDomain = epa.secondary_spec_domain || null;
-    const specCaveats = Array.isArray(epa.spec_caveats) ? epa.spec_caveats : [];
     const hubNames = extractLivePaHubs(p).map((h) => h.name);
+    const liveEhr = extractLiveEhrName(p);
+    const cmsEarlyAdopter = Boolean(p && p.cms_early_adopter);
     const ehrSignals = extractEhrSignals(p);
+    const umUnifiedOnFhir = epa.delegated_um_mapped_on_fhir === true;
     const umVendors = extractUmVendors(epa);
     const hasCptList = hasMachineReadableCptList(epa);
     return {
@@ -2063,7 +2198,10 @@
       workflowCount,
       hubNames,
       ehrSignals,
+      liveEhr,
+      cmsEarlyAdopter,
       umVendors,
+      umUnifiedOnFhir,
       hasCptList,
       secondaryDomain,
       hasAuthGated,
@@ -2370,7 +2508,7 @@
     const wfSourceLabel =
       verdictInput.portalTier === "open_specs"
         ? verdictInput.secondaryDomain
-          ? `Parent Portal (${verdictInput.secondaryDomain})`
+          ? `API Portal (${verdictInput.secondaryDomain})`
           : "Public Developer Portal"
         : verdictInput.portalTier === "preview"
         ? "Portal Preview"
@@ -2426,7 +2564,7 @@
     // Section 3 Left Card — How to Connect
     const directPortalPill =
       verdictInput.portalTier === "open_specs"
-        ? verdictInput.hasAuthGated || verdictInput.secondaryDomain
+        ? verdictInput.hasAuthGated
           ? {
               label: "Auth-Gated",
               tone: "tone-warn",
@@ -2437,9 +2575,14 @@
           : {
               label: "Published",
               tone: "tone-ok",
-              sub: disclosedIgSummary
-                ? `Standalone Da Vinci FHIR docs · ${disclosedIgSummary}`
-                : "Standalone Da Vinci FHIR docs",
+              sub: [
+                verdictInput.secondaryDomain
+                  ? `Standalone Da Vinci FHIR docs on ${verdictInput.secondaryDomain}`
+                  : "Standalone Da Vinci FHIR docs",
+                disclosedIgSummary,
+              ]
+                .filter(Boolean)
+                .join(" · "),
             }
         : verdictInput.portalTier === "preview"
         ? {
@@ -2513,7 +2656,18 @@
 
     // Section 3 Right Card — Where ePA Breaks Down
     const compactUm = formatCompactUmPill(umVendors);
-    const umRow = umVendors.length
+    const umRow = verdictInput.umUnifiedOnFhir
+      ? {
+          label: "Unified on FHIR",
+          tone: "tone-ok",
+          sub:
+            epa.delegated_um_carveouts ||
+            "Delegated medical and specialty UM unified behind payer FHIR ePA gateway",
+          title:
+            epa.delegated_um_carveouts ||
+            "Delegated medical and specialty UM unified behind payer FHIR ePA gateway",
+        }
+      : umVendors.length
       ? {
           label: compactUm.label,
           tone: "tone-warn",
@@ -2652,7 +2806,7 @@
       <section class="surface-card dossier-rubric-card" id="dossier-score-breakdown" hidden aria-label="100-Point Readiness Score Breakdown">
         <div class="dossier-rubric-head">
           <span class="dossier-micro-label">DETERMINISTIC 100-POINT RUBRIC BREAKDOWN</span>
-          <span class="muted-caption">80 pts CMS-0057-F ePA · 20 pts FHIR Baseline &amp; Portal</span>
+          <span class="muted-caption">70 pts CMS-0057-F ePA · 30 pts FHIR Baseline &amp; Portal</span>
         </div>
         ${renderScoreBreakdownHtml(scoreBreakdown)}
       </section>
@@ -2885,7 +3039,17 @@
     enterDossierShell(org.id, "registry", org.name, opts);
 
     const issueUrl = buildCorrectRecordUrl(org);
-    const verdictText = buildEpaVerdict({ isDeepAudited: false });
+    const regPaHubs = [];
+    if (org.av_pa) regPaHubs.push("Availity PA");
+    if (org.ox_pa) regPaHubs.push("OnyxOS / Safhir");
+    const regNonPaHubs = [];
+    if (!org.av_pa && (org.av_prv || org.av_p2p)) regNonPaHubs.push("Availity (Non-PA)");
+    if (!org.ox_pa && (org.ox_prv || org.ox_p2p)) regNonPaHubs.push("OnyxOS (Non-PA)");
+    const verdictText = buildEpaVerdict({
+      isDeepAudited: false,
+      hubNames: regPaHubs,
+      hasVerifiedFhir: org.status === "verified_fhir",
+    });
     const statesList = Array.isArray(org.states) ? org.states : [];
     const statesStr = statesList.length
       ? statesList.length <= 6
@@ -2933,14 +3097,6 @@
     if (!smaQhpNotes.length) {
       smaQhpNotes.push("Tracked via CMS MA / Medicaid MCO / QHP enrollment registries");
     }
-
-    // Hub signals for registry org
-    const regPaHubs = [];
-    if (org.av_pa) regPaHubs.push("Availity PA");
-    if (org.ox_pa) regPaHubs.push("OnyxOS / Safhir");
-    const regNonPaHubs = [];
-    if (!org.av_pa && (org.av_prv || org.av_p2p)) regNonPaHubs.push("Availity (Non-PA)");
-    if (!org.ox_pa && (org.ox_prv || org.ox_p2p)) regNonPaHubs.push("OnyxOS (Non-PA)");
 
     let regHubRow;
     if (regPaHubs.length) {
@@ -3957,7 +4113,13 @@
                 const tag = isLocal
                   ? `<span class="badge badge-a3">${esc(st)}</span>`
                   : `<span class="badge badge-a0">Nat</span>`;
-                const umShort = (epa.delegated_um_short || []).filter((x) => x !== "Undisclosed").join(", ");
+                const umVendorsShort = extractUmVendors(epa).join(", ");
+                const umSubHtml =
+                  epa.delegated_um_mapped_on_fhir === true
+                    ? `<div class="payer-seg-sub" title="${esc(epa.delegated_um_carveouts || "Delegated medical/specialty UM unified behind payer FHIR API")}">UM Posture: Unified on FHIR</div>`
+                    : umVendorsShort
+                    ? `<div class="payer-seg-sub" title="Delegated Utilization Management (specialty prior-auth vendors)">PA Vendors: ${esc(umVendorsShort)}</div>`
+                    : "";
                 const hub = getHubSignal(p.payer_id);
                 const hubSub = hub
                   ? `<div style="margin-top:4px"><span class="wf-badge wf-rx" title="${esc(hub.note)}">${esc(hub.shortLabel)}</span></div>`
@@ -3966,7 +4128,7 @@
                 <tr class="clickable" data-payer-row="${esc(p.payer_id)}">
                   <td>
                     <div class="payer-name-cell">${esc(p.display_name)} ${tag}</div>
-                    ${umShort ? `<div class="payer-seg-sub" title="Delegated Utilization Management (specialty prior-auth vendors)">PA Vendors: ${esc(umShort)}</div>` : ""}
+                    ${umSubHtml}
                     ${hubSub}
                   </td>
                   <td>${wfMiniStrip(wf)}</td>
@@ -4616,7 +4778,8 @@
         const id = String(pt.hub_id || "");
         const vp = String(pt.visibility_posture || "").toLowerCase();
         if (id === "ehr-networks") {
-          return "Confirmed live EHR launches scored (+20 pts in EHR/Hub); unnamed pilots unscored";
+          const ehrPts = (getScoreWeights() && getScoreWeights().live_ehr_signal) || 18;
+          return `Confirmed live EHR launches scored (+${ehrPts} pts in EHR/Hub); unnamed pilots unscored`;
         }
         if (id === "bcbsa-hub") {
           return "Unscored until plan-by-plan public FHIR roster is published";
